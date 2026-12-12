@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:08:23Z",
+ "created": "2026-12-12T19:51:30Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 2039,
-  "people_scored": 120,
-  "cost_usd": 0.0114,
-  "seconds": 161.0,
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 2335,
+  "people_scored": 139,
+  "cost_usd": 0.0,
+  "seconds": 0.6,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 69,
-  "cache_hits": 2,
-  "openalex_budget_left_usd": 0.8551,
-  "papers_embedded_now": 1985,
-  "llm_calls": 1,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 767,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 10.62,
-   "search": 6.84,
-   "embed_part": 135.9,
-   "works_and_embed": 137.47,
-   "score": 0.01,
-   "entities": 0.97,
-   "seniority": 4.08,
-   "network": 0.98,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 0.35,
+   "embedding_only": 0.26,
+   "search_works_embed": 0.44,
+   "score": 0.02,
+   "entities": 0.04,
+   "seniority": 0.02,
+   "network": 0.03,
+   "why_wait": 0.0
   },
   "before_year": 2025,
-  "eval_seconds": 161.07,
-  "pipeline_sha1": "60b0564a98"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.56,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,45 +75,45 @@
    "label": "Food Delivery Gig Work",
    "query": "This study examines the working conditions and experiences of couriers in platform-based food delivery, focusing on precarity, isolation, and well-being among gig workers in online labour platforms.",
    "papers_found": 50,
-   "n_close": 50,
+   "n_close": 59,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 50 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 59 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Algorithmic Management",
    "query": "Algorithmic management refers to the use of learning algorithms to allocate, monitor, evaluate, and control workers on digital labour platforms, raising concerns about opacity, surveillance, and worker autonomy.",
    "papers_found": 50,
-   "n_close": 26,
+   "n_close": 29,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 26 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 29 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Algoactivism",
    "query": "This paper investigates algoactivism, the individual and collective tactics through which workers resist, game, and contest algorithmic control, including folk theories and conspiracy theorizing about how platform algorithms operate.",
    "papers_found": 50,
-   "n_close": 51,
+   "n_close": 59,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 51 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 59 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "Stress Coping Theory",
    "query": "Drawing on transactional stress and coping theory, this study examines how employees appraise technology-related threats and use emotion-focused and problem-focused, proactive and reactive coping strategies, shaping resilience, emotional exhaustion, and disengagement.",
    "papers_found": 50,
-   "n_close": 37,
+   "n_close": 45,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 37 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 45 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Q-Methodology",
    "query": "Q-methodology combines Q-sort ranking of statements with by-person factor analysis to identify shared subjective viewpoints and derive typologies of participants' perceptions and attitudes.",
    "papers_found": 50,
-   "n_close": 19,
+   "n_close": 18,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 19 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 18 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -122,15 +131,15 @@
   ],
   "a2": [
    "A5100659937",
+   "A5048712438",
    "A5040259613",
+   "A5082598024",
    "A5008470831",
    "A5063830838",
    "A5057709356",
    "A5032060919",
    "A5081947398",
-   "A5086059698",
-   "A5012592520",
-   "A5049441782"
+   "A5086059698"
   ],
   "a3": [
    "A5057709356",
@@ -140,9 +149,9 @@
    "A5028424767",
    "A5049831156",
    "A5086059698",
+   "A5048712438",
    "A5012592520",
-   "A5049441782",
-   "A5002666826"
+   "A5049441782"
   ],
   "a4": [
    "A5027531950",
@@ -172,36 +181,38 @@
  "top_overall": [
   "A5057709356",
   "A5032060919",
+  "A5048712438",
+  "A5082598024",
+  "A5052106123",
+  "A5086059698",
+  "A5026102884",
+  "A5053977111",
   "A5100659937",
   "A5040259613",
-  "A5052106123",
+  "A5064948649",
   "A5049441782",
-  "A5086059698",
+  "A5039141735",
+  "A5021652566",
+  "A5040233487",
+  "A5051697832",
   "A5063830838",
-  "A5053977111",
-  "A5052551956",
-  "A5001685140",
   "A5008470831",
-  "A5026102884",
   "A5060992372",
-  "A5032850518",
-  "A5084265580",
-  "A5049831156",
-  "A5012592520",
-  "A5089242807",
-  "A5055504412"
+  "A5012592520"
  ],
  "teams": {
   "supervisor": {
    "members": [
     "A5057709356",
+    "A5001685140",
+    "A5042921426",
     "A5087535608"
    ],
    "covers": {
-    "a1": "A5057709356",
+    "a1": "A5001685140",
     "a2": "A5057709356",
     "a3": "A5057709356",
-    "a4": "A5057709356",
+    "a4": "A5042921426",
     "a5": "A5087535608"
    },
    "missing": []
@@ -209,29 +220,32 @@
   "reviewer": {
    "members": [
     "A5057709356",
-    "A5068326262",
-    "A5032060919"
+    "A5001685140",
+    "A5027531950",
+    "A5068326262"
    ],
    "covers": {
-    "a1": "A5032060919",
+    "a1": "A5001685140",
     "a2": "A5057709356",
     "a3": "A5057709356",
-    "a4": "A5032060919",
+    "a4": "A5027531950",
     "a5": "A5068326262"
    },
    "missing": [],
-   "early_pick": "A5068326262"
+   "early_pick": "A5027531950"
   },
   "collaborator": {
    "members": [
     "A5057709356",
+    "A5001685140",
+    "A5027531950",
     "A5068326262"
    ],
    "covers": {
-    "a1": "A5057709356",
+    "a1": "A5001685140",
     "a2": "A5057709356",
     "a3": "A5057709356",
-    "a4": "A5057709356",
+    "a4": "A5027531950",
     "a5": "A5068326262"
    },
    "missing": []
@@ -240,6 +254,37 @@
  "circles": [
   {
    "id": 1,
+   "members": [
+    "A5006018801",
+    "A5021652566",
+    "A5028424767",
+    "A5031505649",
+    "A5048712438",
+    "A5049831156",
+    "A5055504412",
+    "A5076811550",
+    "A5092561026",
+    "A5123417053"
+   ],
+   "label": "Algoactivism"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5003355168",
+    "A5003885286",
+    "A5012592520",
+    "A5014649472",
+    "A5016523064",
+    "A5042921426",
+    "A5044721278",
+    "A5049441782",
+    "A5084265580"
+   ],
+   "label": "Stress Coping Theory"
+  },
+  {
+   "id": 3,
    "members": [
     "A5025113008",
     "A5054624773",
@@ -251,23 +296,10 @@
     "A5082089422",
     "A5089242807"
    ],
-   "label": null
+   "label": "Algoactivism"
   },
   {
-   "id": 2,
-   "members": [
-    "A5003355168",
-    "A5003885286",
-    "A5014649472",
-    "A5016523064",
-    "A5042921426",
-    "A5044721278",
-    "A5084265580"
-   ],
-   "label": null
-  },
-  {
-   "id": 3,
+   "id": 4,
    "members": [
     "A5008470831",
     "A5040259613",
@@ -276,19 +308,7 @@
     "A5100659937",
     "A5101998484"
    ],
-   "label": null
-  },
-  {
-   "id": 4,
-   "members": [
-    "A5006018801",
-    "A5028424767",
-    "A5031505649",
-    "A5049831156",
-    "A5055504412",
-    "A5076811550"
-   ],
-   "label": null
+   "label": "Algoactivism"
   },
   {
    "id": 5,
@@ -299,146 +319,151 @@
     "A5067673144",
     "A5081925452"
    ],
-   "label": null
+   "label": "Food Delivery Gig Work"
   },
   {
    "id": 6,
+   "members": [
+    "A5026102884",
+    "A5032060919",
+    "A5036420502",
+    "A5039141735",
+    "A5064948649"
+   ],
+   "label": "Food Delivery Gig Work"
+  },
+  {
+   "id": 7,
    "members": [
     "A5001685140",
     "A5024113142",
     "A5043428654",
     "A5052551956"
    ],
-   "label": "Nottingham Trent University"
+   "label": "Food Delivery Gig Work"
   },
   {
-   "id": 7,
+   "id": 8,
    "members": [
     "A5000932424",
     "A5006966594",
     "A5024379604",
     "A5086530950"
    ],
-   "label": null
+   "label": "Food Delivery Gig Work"
   },
   {
-   "id": 8,
+   "id": 9,
+   "members": [
+    "A5006646109",
+    "A5040233487",
+    "A5051697832"
+   ],
+   "label": "Algoactivism"
+  },
+  {
+   "id": 10,
    "members": [
     "A5014390893",
     "A5066350804",
     "A5068326262"
    ],
-   "label": null
+   "label": "Q-Methodology"
   },
   {
-   "id": 9,
+   "id": 11,
    "members": [
     "A5017341770",
     "A5041253569",
     "A5075620072"
    ],
-   "label": "The University of Melbourne"
+   "label": "Q-Methodology"
   },
   {
-   "id": 10,
-   "members": [
-    "A5026102884",
-    "A5032060919",
-    "A5036420502"
-   ],
-   "label": "BI Norwegian Business School"
-  },
-  {
-   "id": 11,
+   "id": 12,
    "members": [
     "A5001724453",
     "A5011438175",
     "A5017086721"
    ],
-   "label": "The University of Queensland"
+   "label": "Food Delivery Gig Work"
   },
   {
-   "id": 12,
+   "id": 13,
    "members": [
     "A5006816330",
     "A5045376699",
     "A5112687522"
    ],
-   "label": "Technical University of Denmark"
+   "label": "Stress Coping Theory"
   },
   {
-   "id": 13,
+   "id": 14,
    "members": [
     "A5015200302",
     "A5044233783",
     "A5101668999"
    ],
-   "label": null
+   "label": "Stress Coping Theory"
   },
   {
-   "id": 14,
+   "id": 15,
+   "members": [
+    "A5004704778",
+    "A5078165189",
+    "A5093653058"
+   ],
+   "label": "Food Delivery Gig Work"
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5003031088",
+    "A5091729958",
+    "A5110374241"
+   ],
+   "label": "Stress Coping Theory"
+  },
+  {
+   "id": 17,
    "members": [
     "A5011536590",
     "A5042654684",
     "A5044885255"
    ],
-   "label": null
-  },
-  {
-   "id": 15,
-   "members": [
-    "A5052106123",
-    "A5057709356"
-   ],
-   "label": null
-  },
-  {
-   "id": 16,
-   "members": [
-    "A5040233487",
-    "A5051697832"
-   ],
-   "label": null
-  },
-  {
-   "id": 17,
-   "members": [
-    "A5065678811",
-    "A5087535608"
-   ],
-   "label": null
+   "label": "Q-Methodology"
   },
   {
    "id": 18,
    "members": [
-    "A5012592520",
-    "A5049441782"
+    "A5052106123",
+    "A5057709356"
    ],
-   "label": "University of Göttingen"
+   "label": "Algoactivism"
   },
   {
    "id": 19,
    "members": [
-    "A5032846022",
-    "A5101816659"
+    "A5065678811",
+    "A5087535608"
    ],
-   "label": null
+   "label": "Q-Methodology"
   },
   {
    "id": 20,
    "members": [
-    "A5012280666",
-    "A5051870056"
+    "A5032846022",
+    "A5101816659"
    ],
-   "label": "California State University, Monterey Bay"
+   "label": "Q-Methodology"
   },
   {
    "id": 21,
    "members": [
-    "A5004704778",
-    "A5078165189"
+    "A5012280666",
+    "A5051870056"
    ],
-   "label": null
+   "label": "Stress Coping Theory"
   },
   {
    "id": 22,
@@ -446,7 +471,7 @@
     "A5012542798",
     "A5046635452"
    ],
-   "label": "University of Bergen"
+   "label": "Stress Coping Theory"
   },
   {
    "id": 23,
@@ -454,7 +479,7 @@
     "A5012993458",
     "A5072583503"
    ],
-   "label": null
+   "label": "Algoactivism"
   },
   {
    "id": 24,
@@ -462,140 +487,147 @@
     "A5027810797",
     "A5077158914"
    ],
-   "label": null
+   "label": "Q-Methodology"
   },
   {
    "id": 25,
    "members": [
     "A5058445715"
    ],
-   "label": null
+   "label": "Food Delivery Gig Work"
   },
   {
    "id": 26,
    "members": [
     "A5053977111"
    ],
-   "label": null
+   "label": "Food Delivery Gig Work"
   },
   {
    "id": 27,
    "members": [
     "A5027531950"
    ],
-   "label": null
+   "label": "Stress Coping Theory"
   },
   {
    "id": 28,
    "members": [
     "A5060992372"
    ],
-   "label": null
+   "label": "Food Delivery Gig Work"
   },
   {
    "id": 29,
    "members": [
     "A5028808281"
    ],
-   "label": null
+   "label": "Food Delivery Gig Work"
   },
   {
    "id": 30,
    "members": [
     "A5086059698"
    ],
-   "label": null
+   "label": "Food Delivery Gig Work"
   },
   {
    "id": 31,
    "members": [
     "A5034579323"
    ],
-   "label": null
+   "label": "Food Delivery Gig Work"
   },
   {
    "id": 32,
    "members": [
     "A5002666826"
    ],
-   "label": null
+   "label": "Food Delivery Gig Work"
   },
   {
    "id": 33,
    "members": [
     "A5005528136"
    ],
-   "label": null
+   "label": "Stress Coping Theory"
   },
   {
    "id": 34,
    "members": [
-    "A5032850518"
+    "A5082598024"
    ],
-   "label": null
+   "label": "Algorithmic Management"
   },
   {
    "id": 35,
    "members": [
-    "A5063505292"
+    "A5032850518"
    ],
-   "label": null
+   "label": "Food Delivery Gig Work"
   },
   {
    "id": 36,
    "members": [
-    "A5049458904"
+    "A5063505292"
    ],
-   "label": null
+   "label": "Food Delivery Gig Work"
   },
   {
    "id": 37,
    "members": [
-    "A5035224685"
+    "A5049458904"
    ],
-   "label": null
+   "label": "Q-Methodology"
   },
   {
    "id": 38,
    "members": [
-    "A5038856273"
+    "A5035224685"
    ],
-   "label": null
+   "label": "Stress Coping Theory"
   },
   {
    "id": 39,
    "members": [
-    "A5005106728"
+    "A5038856273"
    ],
-   "label": null
+   "label": "Q-Methodology"
   },
   {
    "id": 40,
    "members": [
-    "A5042332285"
+    "A5005106728"
    ],
-   "label": null
+   "label": "Algoactivism"
   },
   {
    "id": 41,
    "members": [
-    "A5005476655"
+    "A5042332285"
    ],
-   "label": null
+   "label": "Q-Methodology"
   },
   {
    "id": 42,
    "members": [
-    "A5029528799"
+    "A5005476655"
    ],
-   "label": null
+   "label": "Stress Coping Theory"
   },
   {
    "id": 43,
    "members": [
     "A5018120704"
    ],
-   "label": null
+   "label": "Q-Methodology"
+  },
+  {
+   "id": 44,
+   "members": [
+    "A5081786449"
+   ],
+   "label": "Stress Coping Theory"
   }
  ],
  "coauthor_edges": [
@@ -640,6 +672,16 @@
    7
   ],
   [
+   "A5003031088",
+   "A5091729958",
+   1
+  ],
+  [
+   "A5003031088",
+   "A5110374241",
+   3
+  ],
+  [
    "A5003355168",
    "A5003885286",
    5
@@ -670,6 +712,11 @@
    1
   ],
   [
+   "A5004704778",
+   "A5093653058",
+   1
+  ],
+  [
    "A5005523245",
    "A5030374921",
    4
@@ -688,6 +735,16 @@
    "A5006018801",
    "A5076811550",
    1
+  ],
+  [
+   "A5006646109",
+   "A5040233487",
+   2
+  ],
+  [
+   "A5006646109",
+   "A5051697832",
+   3
   ],
   [
    "A5006816330",
@@ -718,6 +775,11 @@
    "A5008470831",
    "A5040259613",
    4
+  ],
+  [
+   "A5008470831",
+   "A5064948649",
+   3
   ],
   [
    "A5008470831",
@@ -820,6 +882,26 @@
    6
   ],
   [
+   "A5021652566",
+   "A5048712438",
+   5
+  ],
+  [
+   "A5021652566",
+   "A5055504412",
+   1
+  ],
+  [
+   "A5021652566",
+   "A5092561026",
+   2
+  ],
+  [
+   "A5021652566",
+   "A5123417053",
+   2
+  ],
+  [
    "A5024379604",
    "A5086530950",
    2
@@ -890,6 +972,16 @@
    12
   ],
   [
+   "A5032060919",
+   "A5039141735",
+   2
+  ],
+  [
+   "A5032060919",
+   "A5064948649",
+   7
+  ],
+  [
    "A5032846022",
    "A5101816659",
    7
@@ -898,6 +990,11 @@
    "A5036754764",
    "A5067673144",
    1
+  ],
+  [
+   "A5039141735",
+   "A5064948649",
+   9
   ],
   [
    "A5040233487",
@@ -953,6 +1050,21 @@
    "A5045376699",
    "A5112687522",
    5
+  ],
+  [
+   "A5048712438",
+   "A5055504412",
+   1
+  ],
+  [
+   "A5048712438",
+   "A5076811550",
+   1
+  ],
+  [
+   "A5048712438",
+   "A5084265580",
+   3
   ],
   [
    "A5049441782",
@@ -1040,6 +1152,11 @@
    3
   ],
   [
+   "A5078165189",
+   "A5093653058",
+   1
+  ],
+  [
    "A5080676944",
    "A5100659937",
    1
@@ -1065,6 +1182,16 @@
    3
   ],
   [
+   "A5091729958",
+   "A5110374241",
+   1
+  ],
+  [
+   "A5092561026",
+   "A5123417053",
+   2
+  ],
+  [
    "A5100659937",
    "A5101998484",
    1
@@ -1082,6 +1209,7 @@
     "a4": 0.416
    },
    "fit_best": 0.988,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1094,10 +1222,10 @@
     "recent_papers": 9,
     "last_author_share": 0.5,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Lecturer",
     "note": null
    },
-   "circle": 6,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -1133,6 +1261,7 @@
     "a4": 0.433
    },
    "fit_best": 0.988,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1145,10 +1274,10 @@
     "recent_papers": 15,
     "last_author_share": 0.32,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Professor of Work and Employment Relations",
     "note": null
    },
-   "circle": 6,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -1177,7 +1306,7 @@
   {
    "id": "A5057709356",
    "name": "Lindsey D. Cameron",
-   "institution": "Institute for Advanced Study",
+   "institution": "University of Pennsylvania",
    "fit": {
     "a1": 0.617,
     "a2": 0.658,
@@ -1185,6 +1314,7 @@
     "a4": 0.504
    },
    "fit_best": 0.892,
+   "whole_rank": 3,
    "aspects_covered": [
     "a3",
     "a2",
@@ -1198,10 +1328,10 @@
     "recent_papers": 13,
     "last_author_share": 0.11,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 15,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -1236,6 +1366,7 @@
     "a4": 0.506
    },
    "fit_best": 0.887,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -1273,6 +1404,7 @@
     "a4": 0.488
    },
    "fit_best": 0.875,
+   "whole_rank": 3,
    "aspects_covered": [
     "a3",
     "a2",
@@ -1284,12 +1416,12 @@
     "first_year": 2016,
     "career_years": 8,
     "recent_papers": 24,
-    "last_author_share": 0.47,
+    "last_author_share": 0.5,
     "supervises": 2,
     "orcid_title": null,
     "note": null
    },
-   "circle": 15,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -1324,6 +1456,7 @@
     "a4": 0.487
    },
    "fit_best": 0.856,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -1374,6 +1507,7 @@
     "a3": 0.529
    },
    "fit_best": 0.83,
+   "whole_rank": 22,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1424,6 +1558,7 @@
     "a3": 0.471
    },
    "fit_best": 0.824,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3"
@@ -1435,10 +1570,10 @@
     "recent_papers": 8,
     "last_author_share": 0.6,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Senior Lecturer",
     "note": null
    },
-   "circle": 3,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -1472,6 +1607,7 @@
     "a4": 0.823
    },
    "fit_best": 0.823,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1520,6 +1656,7 @@
     "a3": 0.807
    },
    "fit_best": 0.807,
+   "whole_rank": 17,
    "aspects_covered": [
     "a3",
     "a1"
@@ -1529,12 +1666,12 @@
     "first_year": 2005,
     "career_years": 19,
     "recent_papers": 22,
-    "last_author_share": 0.26,
+    "last_author_share": 0.24,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 16,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -1563,12 +1700,13 @@
   {
    "id": "A5051697832",
    "name": "Emiliano Treré",
-   "institution": "Universidade de Santiago de Compostela",
+   "institution": "Cardiff University",
    "fit": {
     "a1": 0.622,
     "a3": 0.807
    },
    "fit_best": 0.807,
+   "whole_rank": 17,
    "aspects_covered": [
     "a3",
     "a1"
@@ -1578,12 +1716,12 @@
     "first_year": 2011,
     "career_years": 13,
     "recent_papers": 28,
-    "last_author_share": 0.56,
+    "last_author_share": 0.6,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Investigador Distinguido ATRAE",
     "note": null
    },
-   "circle": 16,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -1617,6 +1755,7 @@
     "a4": 0.804
    },
    "fit_best": 0.804,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1627,7 +1766,7 @@
     "recent_papers": 14,
     "last_author_share": 0.29,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": "possible merged profile: 2 paper(s) in 2001-2003, then none until 2009; career counted from 2009"
    },
    "circle": 2,
@@ -1667,6 +1806,7 @@
     "a4": 0.489
    },
    "fit_best": 0.793,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3",
@@ -1680,10 +1820,10 @@
     "recent_papers": 16,
     "last_author_share": 0.41,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Assistant professor",
     "note": null
    },
-   "circle": 3,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -1717,6 +1857,7 @@
     "a1": 0.789
    },
    "fit_best": 0.789,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1730,7 +1871,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -1764,6 +1905,7 @@
     "a4": 0.766
    },
    "fit_best": 0.766,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1772,7 +1914,7 @@
     "first_year": 2010,
     "career_years": 14,
     "recent_papers": 24,
-    "last_author_share": 0.47,
+    "last_author_share": 0.36,
     "supervises": 4,
     "orcid_title": null,
     "note": null
@@ -1806,13 +1948,14 @@
   {
    "id": "A5060992372",
    "name": "Cosmin Popan",
-   "institution": "New Europe College",
+   "institution": "Manchester Metropolitan University",
    "fit": {
     "a1": 0.766,
     "a2": 0.444,
     "a3": 0.573
    },
    "fit_best": 0.766,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1862,6 +2005,7 @@
     "a5": 0.761
    },
    "fit_best": 0.761,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1875,7 +2019,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -1896,6 +2040,7 @@
     "a3": 0.754
    },
    "fit_best": 0.754,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2"
@@ -1907,10 +2052,10 @@
     "recent_papers": 14,
     "last_author_share": 0.27,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 4,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1945,6 +2090,7 @@
     "a3": 0.502
    },
    "fit_best": 0.752,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3"
@@ -1995,6 +2141,7 @@
     "a3": 0.744
    },
    "fit_best": 0.744,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2",
@@ -2010,7 +2157,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -2039,11 +2186,12 @@
   {
    "id": "A5016523064",
    "name": "Christian Maier",
-   "institution": "University of Bayreuth",
+   "institution": "University of Bamberg",
    "fit": {
     "a4": 0.741
    },
    "fit_best": 0.741,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2051,9 +2199,9 @@
    "seniority": {
     "first_year": 2006,
     "career_years": 18,
-    "recent_papers": 30,
-    "last_author_share": 0.23,
-    "supervises": 3,
+    "recent_papers": 31,
+    "last_author_share": 0.24,
+    "supervises": 4,
     "orcid_title": null,
     "note": null
    },
@@ -2086,13 +2234,14 @@
   {
    "id": "A5086059698",
    "name": "Sophia Galière",
-   "institution": "Centre National de la Recherche Scientifique",
+   "institution": "Université Côte d'Azur",
    "fit": {
     "a1": 0.735,
     "a2": 0.605,
     "a3": 0.73
    },
    "fit_best": 0.735,
+   "whole_rank": 15,
    "aspects_covered": [
     "a1",
     "a3",
@@ -2144,6 +2293,7 @@
     "a4": 0.727
    },
    "fit_best": 0.727,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1",
@@ -2154,8 +2304,8 @@
     "first_year": 1998,
     "career_years": 26,
     "recent_papers": 27,
-    "last_author_share": 0.31,
-    "supervises": 2,
+    "last_author_share": 0.27,
+    "supervises": 4,
     "orcid_title": null,
     "note": null
    },
@@ -2193,6 +2343,7 @@
     "a4": 0.725
    },
    "fit_best": 0.725,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2233,6 +2384,60 @@
    ]
   },
   {
+   "id": "A5048712438",
+   "name": "Martin J. Wiener",
+   "institution": "Technische Universität Dresden",
+   "fit": {
+    "a1": 0.452,
+    "a2": 0.723,
+    "a3": 0.702,
+    "a4": 0.497
+   },
+   "fit_best": 0.723,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a2",
+    "a3",
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1971,
+    "career_years": 53,
+    "recent_papers": 17,
+    "last_author_share": 0.47,
+    "supervises": 5,
+    "orcid_title": "Academic Staff, Full Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4412229205",
+     "title": "Job Crafting in The Era of Algorithmic Management",
+     "year": 2023,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4400443847",
+     "title": "Workers’ Judgments of Organizational and Technological Characteristics of Algorithmic Control",
+     "year": 2024,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4281623989",
+     "title": "Examining the Impact of Algorithmic Control on Uber Drivers’ Technostress",
+     "year": 2022,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
    "id": "A5087535608",
    "name": "Stephen C. Wingreen",
    "institution": "University of Canterbury",
@@ -2241,6 +2446,7 @@
     "a5": 0.714
    },
    "fit_best": 0.714,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4"
@@ -2255,7 +2461,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -2282,55 +2488,6 @@
    ]
   },
   {
-   "id": "A5002666826",
-   "name": "Lorenzo Cini",
-   "institution": "University of Naples Federico II",
-   "fit": {
-    "a1": 0.712,
-    "a3": 0.678
-   },
-   "fit_best": 0.712,
-   "aspects_covered": [
-    "a1",
-    "a3"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2012,
-    "career_years": 12,
-    "recent_papers": 26,
-    "last_author_share": 0.68,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 32,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4386925123",
-     "title": "Challenges to Collective Action in Digital Work",
-     "year": 2022,
-     "sim": 0.81
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4298145121",
-     "title": "Resisting algorithmic control: Understanding the rise and variety of platform worker mobilisations",
-     "year": 2022,
-     "sim": 0.812
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4386925187",
-     "title": "Labour Conflicts in the Digital Age: A Comparative Perspective",
-     "year": 2022,
-     "sim": 0.807
-    }
-   ]
-  },
-  {
    "id": "A5063830838",
    "name": "Antonio Aloisi",
    "institution": "IE University",
@@ -2340,6 +2497,7 @@
     "a3": 0.628
    },
    "fit_best": 0.706,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2",
@@ -2350,12 +2508,12 @@
     "first_year": 2015,
     "career_years": 9,
     "recent_papers": 24,
-    "last_author_share": 0.17,
+    "last_author_share": 0.14,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Global Emile Noël Research Fellow",
     "note": null
    },
-   "circle": 1,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -2392,6 +2550,7 @@
     "a4": 0.546
    },
    "fit_best": 0.704,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -2403,12 +2562,12 @@
     "first_year": 2009,
     "career_years": 15,
     "recent_papers": 14,
-    "last_author_share": 0.24,
+    "last_author_share": 0.22,
     "supervises": 3,
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -2444,6 +2603,7 @@
     "a3": 0.699
    },
    "fit_best": 0.699,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2",
@@ -2459,7 +2619,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 2 paper(s) in 1994-2011, then none until 2020; career counted from 2020"
    },
-   "circle": 18,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -2496,6 +2656,7 @@
     "a4": 0.422
    },
    "fit_best": 0.699,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2",
@@ -2512,7 +2673,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 18,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -2541,11 +2702,12 @@
   {
    "id": "A5005528136",
    "name": "Marion Korosec-Serfaty",
-   "institution": "Université du Québec à Montréal",
+   "institution": "HEC Montréal",
    "fit": {
     "a4": 0.695
    },
    "fit_best": 0.695,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2556,7 +2718,7 @@
     "recent_papers": 3,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
    "circle": 33,
@@ -2586,6 +2748,56 @@
    ]
   },
   {
+   "id": "A5021652566",
+   "name": "Ulrich Remus",
+   "institution": "Universität Innsbruck",
+   "fit": {
+    "a2": 0.532,
+    "a3": 0.693
+   },
+   "fit_best": 0.693,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 11,
+    "last_author_share": 0.68,
+    "supervises": 6,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W7125091335",
+     "title": "Proceedings of the 32nd European Conference on Information Systems (ECIS2024) / Avital, M. ; Karahanna, E. ; Themistocleous, M. ; et al. / Towards a multi-level model of resistance - a computational trace-data approach",
+     "year": 2024,
+     "sim": 0.816
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3209987253",
+     "title": "Obscure Oversight: Opacity Drives Sensemaking and Resistance Behavior in Algorithmic Management",
+     "year": 2021,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3164019293",
+     "title": "Algorithms in the Driver's Seat: Explaining Workers' Reactions to Algorithmic Control",
+     "year": 2021,
+     "sim": 0.784
+    }
+   ]
+  },
+  {
    "id": "A5017341770",
    "name": "Adrian Lundberg",
    "institution": "Malmö University",
@@ -2593,6 +2805,7 @@
     "a5": 0.69
    },
    "fit_best": 0.69,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2601,12 +2814,12 @@
     "first_year": 2016,
     "career_years": 8,
     "recent_papers": 28,
-    "last_author_share": 0.39,
-    "supervises": 0,
-    "orcid_title": null,
+    "last_author_share": 0.41,
+    "supervises": 1,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 9,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -2640,6 +2853,7 @@
     "a5": 0.69
    },
    "fit_best": 0.69,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2653,7 +2867,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -2687,6 +2901,7 @@
     "a5": 0.69
    },
    "fit_best": 0.69,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2697,10 +2912,10 @@
     "recent_papers": 8,
     "last_author_share": 0.75,
     "supervises": 1,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Research Fellow",
+    "note": "ORCID title 'Research Fellow' does not fit a senior band; the profile may merge two people"
    },
-   "circle": 9,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -2727,6 +2942,60 @@
    ]
   },
   {
+   "id": "A5082598024",
+   "name": "James Duggan",
+   "institution": "University College Cork",
+   "fit": {
+    "a1": 0.605,
+    "a2": 0.689,
+    "a3": 0.642,
+    "a4": 0.479
+   },
+   "fit_best": 0.689,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a2",
+    "a3",
+    "a1",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 34,
+    "recent_papers": 9,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Senior Lecturer in Human Resource Management",
+    "note": null
+   },
+   "circle": 34,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4400440001",
+     "title": "Tensions in Algorithmic HRM: Examining the Reactions of App-Workers",
+     "year": 2024,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4366774081",
+     "title": "Algorithmic HRM control in the gig economy: The app‐worker perspective",
+     "year": 2023,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3174388525",
+     "title": "Technology, algorithms, and digital platform organisations",
+     "year": 2021,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
    "id": "A5044721278",
    "name": "Maximilian Valta",
    "institution": "University of Bamberg",
@@ -2734,6 +3003,7 @@
     "a4": 0.688
    },
    "fit_best": 0.688,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2784,6 +3054,7 @@
     "a4": 0.512
    },
    "fit_best": 0.687,
+   "whole_rank": 2,
    "aspects_covered": [
     "a1",
     "a3",
@@ -2800,7 +3071,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 10,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2836,6 +3107,7 @@
     "a3": 0.55
    },
    "fit_best": 0.683,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -2851,7 +3123,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -2878,53 +3150,54 @@
    ]
   },
   {
-   "id": "A5032850518",
-   "name": "Sung Yul Ryoo",
-   "institution": "Daejin University",
+   "id": "A5064948649",
+   "name": "Christian Fieseler",
+   "institution": "BI Norwegian Business School",
    "fit": {
-    "a1": 0.671,
-    "a2": 0.502,
-    "a3": 0.606
+    "a1": 0.675,
+    "a3": 0.612,
+    "a4": 0.552
    },
-   "fit_best": 0.671,
+   "fit_best": 0.675,
+   "whole_rank": 25,
    "aspects_covered": [
     "a1",
     "a3",
-    "a2"
+    "a4"
    ],
    "band": "senior",
    "seniority": {
-    "first_year": 2007,
-    "career_years": 17,
-    "recent_papers": 7,
-    "last_author_share": 0.54,
-    "supervises": 3,
-    "orcid_title": null,
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 17,
+    "last_author_share": 0.55,
+    "supervises": 2,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 34,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W4322502820",
-     "title": "Presenting a Digital Labor Platform Model: Integrating Platform Labor and Shadow Work Perspectives",
-     "year": 2023,
-     "sim": 0.826
+     "work_id": "W4292448901",
+     "title": "A Relational Work Perspective on the Gig Economy: Doing Creative Work on Digital Labour Platforms",
+     "year": 2022,
+     "sim": 0.808
     },
     {
      "aspect": "a3",
-     "work_id": "W4319439020",
-     "title": "How Does Algorithm Control Affect Platform Workers’ Responses? Algorithm as a Digital Taylorism",
-     "year": 2023,
-     "sim": 0.81
+     "work_id": "W7208132954",
+     "title": "They want to break free? Framing the AI discourse between doomsday machine and salvation engine",
+     "year": 2022,
+     "sim": 0.788
     },
     {
-     "aspect": "a2",
-     "work_id": "W4400556841",
-     "title": "An Empirical Study on Job Embracing by Mobile Platform Workers",
+     "aspect": "a4",
+     "work_id": "W4404326384",
+     "title": "Algorithmic Paranoia: Gig Workers' Affective Experience of Abusive Algorithmic Management",
      "year": 2024,
-     "sim": 0.653
+     "sim": 0.775
     }
    ]
   },
@@ -2936,6 +3209,7 @@
     "a4": 0.655
    },
    "fit_best": 0.655,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2946,10 +3220,10 @@
     "recent_papers": 4,
     "last_author_share": 0.27,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 12,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -2983,6 +3257,7 @@
     "a5": 0.652
    },
    "fit_best": 0.652,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2993,10 +3268,10 @@
     "recent_papers": 13,
     "last_author_share": 0.36,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Owner",
     "note": null
    },
-   "circle": 36,
+   "circle": 37,
    "conflict": null,
    "evidence": [
     {
@@ -3032,6 +3307,7 @@
     "a3": 0.642
    },
    "fit_best": 0.642,
+   "whole_rank": 9,
    "aspects_covered": [
     "a3",
     "a1",
@@ -3047,7 +3323,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2004, then none until 2013; career counted from 2013"
    },
-   "circle": 10,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -3074,64 +3350,14 @@
    ]
   },
   {
-   "id": "A5055504412",
-   "name": "Mareike Möhlmann",
-   "institution": "Bentley University",
-   "fit": {
-    "a1": 0.439,
-    "a2": 0.601,
-    "a3": 0.635
-   },
-   "fit_best": 0.635,
-   "aspects_covered": [
-    "a3",
-    "a2",
-    "a1"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2012,
-    "career_years": 12,
-    "recent_papers": 10,
-    "last_author_share": 0.29,
-    "supervises": 3,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 4,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W3182101616",
-     "title": "Algorithmic Management of Work on Online Labor Platforms: When Matching Meets Control",
-     "year": 2021,
-     "sim": 0.813
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4313589447",
-     "title": "Algorithm Sensemaking: How Platform Workers Make Sense of Algorithmic Management",
-     "year": 2023,
-     "sim": 0.755
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3118369658",
-     "title": "Unjustified trust beliefs: Trust conflation on sharing economy platforms",
-     "year": 2021,
-     "sim": 0.701
-    }
-   ]
-  },
-  {
    "id": "A5003355168",
    "name": "Markus Makkonen",
-   "institution": "Tampere University",
+   "institution": "University of Jyväskylä",
    "fit": {
     "a4": 0.631
    },
    "fit_best": 0.631,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -3140,9 +3366,9 @@
     "first_year": 2010,
     "career_years": 14,
     "recent_papers": 22,
-    "last_author_share": 0.07,
+    "last_author_share": 0.11,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
    "circle": 2,
@@ -3181,6 +3407,7 @@
     "a3": 0.5
    },
    "fit_best": 0.621,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -3191,12 +3418,12 @@
     "first_year": 2012,
     "career_years": 12,
     "recent_papers": 26,
-    "last_author_share": 0.35,
+    "last_author_share": 0.38,
     "supervises": 4,
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -3230,6 +3457,7 @@
     "a5": 0.619
    },
    "fit_best": 0.619,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3240,10 +3468,10 @@
     "recent_papers": 11,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor since 2024",
     "note": null
    },
-   "circle": 19,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -3277,6 +3505,7 @@
     "a5": 0.589
    },
    "fit_best": 0.589,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3284,13 +3513,13 @@
    "seniority": {
     "first_year": 2000,
     "career_years": 24,
-    "recent_papers": 30,
-    "last_author_share": 0.24,
-    "supervises": 1,
+    "recent_papers": 31,
+    "last_author_share": 0.23,
+    "supervises": 2,
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -3324,6 +3553,7 @@
     "a5": 0.587
    },
    "fit_best": 0.587,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3337,7 +3567,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 2 paper(s) in 1980-1981, then none until 1987; career counted from 1987"
    },
-   "circle": 38,
+   "circle": 39,
    "conflict": null,
    "evidence": [
     {
@@ -3371,6 +3601,7 @@
     "a5": 0.573
    },
    "fit_best": 0.573,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3381,10 +3612,10 @@
     "recent_papers": 2,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Lecturer",
     "note": null
    },
-   "circle": 40,
+   "circle": 41,
    "conflict": null,
    "evidence": [
     {
@@ -3411,61 +3642,79 @@
    ]
   },
   {
-   "id": "A5089242807",
-   "name": "Michael ‘Six’ Silberman",
-   "institution": "University of Oxford",
+   "id": "A5039141735",
+   "name": "Ana Alačovska",
+   "institution": "Copenhagen Business School",
    "fit": {
-    "a1": 0.569,
-    "a2": 0.572,
-    "a3": 0.556
+    "a1": 0.552,
+    "a3": 0.506,
+    "a4": 0.51
    },
-   "fit_best": 0.572,
+   "fit_best": 0.552,
+   "whole_rank": 25,
    "aspects_covered": [
-    "a2",
     "a1",
+    "a4",
     "a3"
    ],
    "band": "mid",
    "seniority": {
-    "first_year": 2010,
-    "career_years": 14,
-    "recent_papers": 8,
-    "last_author_share": 0.27,
-    "supervises": 0,
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 16,
+    "last_author_share": 0.17,
+    "supervises": 2,
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a2",
-     "work_id": "W7166917847",
-     "title": "Open Letter: Algorithmic Management and the Future of Work in Europe",
-     "year": 2024,
-     "sim": 0.787
+     "aspect": "a1",
+     "work_id": "W4292448901",
+     "title": "A Relational Work Perspective on the Gig Economy: Doing Creative Work on Digital Labour Platforms",
+     "year": 2022,
+     "sim": 0.808
     },
     {
-     "aspect": "a1",
-     "work_id": "W4385153514",
-     "title": "The Concept of the ‘Digital Labour Platform’",
-     "year": 2023,
-     "sim": 0.806
+     "aspect": "a4",
+     "work_id": "W4404326384",
+     "title": "Algorithmic Paranoia: Gig Workers' Affective Experience of Abusive Algorithmic Management",
+     "year": 2024,
+     "sim": 0.775
     },
     {
      "aspect": "a3",
-     "work_id": "W4389132471",
-     "title": "Algorithmic harms and the Code of Ethics of the Association for Computing Machinery",
+     "work_id": "W4327592999",
+     "title": "A Pharmacological Perspective on Technology-Induced Organised Immaturity: The Care-giving Role of the Arts",
      "year": 2023,
-     "sim": 0.782
+     "sim": 0.731
     }
    ]
   }
  ],
  "truth_ranks": {
   "A5006088455": null,
-  "A5021652566": null,
+  "A5021652566": 14,
   "A5021345712": null
  },
- "n_close": 101
+ "n_close": 113,
+ "truth_funnel": {
+  "A5006088455": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5021652566": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5021345712": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

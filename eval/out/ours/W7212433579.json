@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:33:20Z",
+ "created": "2026-12-12T19:52:12Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 1670,
-  "people_scored": 120,
-  "cost_usd": 0.0102,
-  "seconds": 86.7,
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 2118,
+  "people_scored": 149,
+  "cost_usd": 0.0,
+  "seconds": 0.7,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 57,
-  "cache_hits": 3,
-  "openalex_budget_left_usd": 0.3007,
-  "papers_embedded_now": 1514,
-  "llm_calls": 13,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 854,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 8.55,
-   "search": 6.12,
-   "embed_part": 67.17,
-   "works_and_embed": 68.15,
-   "score": 0.03,
-   "entities": 0.81,
-   "seniority": 2.99,
-   "network": 0.09,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 0.51,
+   "embedding_only": 0.42,
+   "search_works_embed": 0.62,
+   "score": 0.02,
+   "entities": 0.05,
+   "seniority": 0.02,
+   "network": 0.03,
+   "why_wait": 0.0
   },
   "before_year": 2026,
-  "eval_seconds": 86.83,
-  "pipeline_sha1": "d6346a50e1"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.74,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,45 +75,45 @@
    "label": "Automation Versus Augmentation",
    "query": "We examine how artificial intelligence can substitute for human labor through automation or complement human capabilities through augmentation, and the organizational and workforce consequences of each emphasis.",
    "papers_found": 50,
-   "n_close": 48,
+   "n_close": 55,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 48 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 55 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Signaling Theory",
    "query": "Drawing on signaling theory, we study how firm announcements convey unobservable information about strategy and quality to investors under information asymmetry.",
    "papers_found": 50,
-   "n_close": 31,
+   "n_close": 38,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 31 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 38 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Long-Term Stock Returns",
    "query": "We estimate long-run abnormal stock returns following corporate announcements using buy-and-hold abnormal returns (BHAR) over 12-month windows to assess investor valuation of strategic investments.",
    "papers_found": 50,
-   "n_close": 11,
+   "n_close": 12,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 11 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 12 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "AI Ethics Concerns",
    "query": "We investigate public opinion about the ethical issues raised by artificial intelligence, including fairness, privacy, and societal inequality, and how such concerns shape evaluations of AI adoption.",
    "papers_found": 50,
-   "n_close": 19,
+   "n_close": 21,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 19 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 21 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "AI Employment Effects",
    "query": "We study how artificial intelligence adoption affects employment, including job displacement through layoffs and job creation through hiring, and how these labor market consequences are perceived.",
    "papers_found": 50,
-   "n_close": 42,
+   "n_close": 54,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 42 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 54 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -130,7 +139,7 @@
    "A5091008528",
    "A5048107075",
    "A5020680328",
-   "A5019779747"
+   "A5084538885"
   ],
   "a3": [
    "A5057889279",
@@ -142,7 +151,7 @@
    "A5113466148",
    "A5102727746",
    "A5045773289",
-   "A5023957547"
+   "A5100372767"
   ],
   "a4": [
    "A5030953998",
@@ -170,72 +179,76 @@
   ]
  },
  "top_overall": [
-  "A5085895259",
-  "A5051026504",
-  "A5034178497",
-  "A5082455601",
-  "A5120013604",
-  "A5012301204",
-  "A5080333791",
-  "A5117473325",
-  "A5039275311",
-  "A5049686126",
-  "A5009459648",
-  "A5082276871",
-  "A5018003395",
-  "A5022969857",
+  "A5029134161",
+  "A5074703746",
+  "A5022355608",
+  "A5024857449",
   "A5002588120",
   "A5026817633",
-  "A5029839974",
-  "A5038255653",
-  "A5055320910",
-  "A5011062401"
+  "A5100372767",
+  "A5085895259",
+  "A5051026504",
+  "A5082455601",
+  "A5034178497",
+  "A5012301204",
+  "A5080121059",
+  "A5057171687",
+  "A5057359607",
+  "A5082276871",
+  "A5117473325",
+  "A5080333791",
+  "A5009459648",
+  "A5120013604"
  ],
  "teams": {
   "supervisor": {
    "members": [
-    "A5085895259",
-    "A5030953998",
-    "A5057889279"
+    "A5029134161",
+    "A5080333791",
+    "A5113466148",
+    "A5030953998"
    ],
    "covers": {
-    "a1": "A5085895259",
-    "a2": "A5085895259",
-    "a3": "A5057889279",
+    "a1": "A5080333791",
+    "a2": "A5113466148",
+    "a3": "A5113466148",
     "a4": "A5030953998",
-    "a5": "A5085895259"
+    "a5": "A5080333791"
    },
    "missing": []
   },
   "reviewer": {
    "members": [
-    "A5085895259",
+    "A5029134161",
+    "A5080333791",
     "A5030953998",
-    "A5057889279",
-    "A5120013604"
-   ],
-   "covers": {
-    "a1": "A5120013604",
-    "a2": "A5085895259",
-    "a3": "A5057889279",
-    "a4": "A5030953998",
-    "a5": "A5085895259"
-   },
-   "missing": [],
-   "early_pick": "A5120013604"
-  },
-  "collaborator": {
-   "members": [
-    "A5085895259",
-    "A5030953998",
+    "A5072743759",
     "A5057889279"
    ],
    "covers": {
-    "a1": "A5085895259",
-    "a2": "A5085895259",
+    "a1": "A5080333791",
+    "a2": "A5072743759",
     "a3": "A5057889279",
     "a4": "A5030953998",
-    "a5": "A5085895259"
+    "a5": "A5080333791"
+   },
+   "missing": [],
+   "early_pick": "A5072743759"
+  },
+  "collaborator": {
+   "members": [
+    "A5029134161",
+    "A5080333791",
+    "A5030953998",
+    "A5072743759",
+    "A5057889279"
+   ],
+   "covers": {
+    "a1": "A5080333791",
+    "a2": "A5072743759",
+    "a3": "A5057889279",
+    "a4": "A5030953998",
+    "a5": "A5080333791"
    },
    "missing": []
   }
@@ -251,7 +264,7 @@
     "A5084984675",
     "A5117769580"
    ],
-   "label": "INSEAD"
+   "label": "AI Employment Effects"
   },
   {
    "id": 2,
@@ -262,334 +275,381 @@
     "A5082276871",
     "A5089967027"
    ],
-   "label": null
+   "label": "AI Ethics Concerns"
   },
   {
    "id": 3,
+   "members": [
+    "A5057171687",
+    "A5057359607",
+    "A5059892487",
+    "A5079664120",
+    "A5080121059"
+   ],
+   "label": "AI Employment Effects"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5017563911",
+    "A5055817496",
+    "A5114583400",
+    "A5116635244",
+    "A5117066490"
+   ],
+   "label": "AI Employment Effects"
+  },
+  {
+   "id": 5,
    "members": [
     "A5039275311",
     "A5051026504",
     "A5085895259",
     "A5116395352"
    ],
-   "label": "Northwestern University"
+   "label": "AI Employment Effects"
   },
   {
-   "id": 4,
+   "id": 6,
    "members": [
     "A5011062401",
     "A5012301204",
     "A5029839974",
     "A5112604849"
    ],
-   "label": null
+   "label": "AI Employment Effects"
   },
   {
-   "id": 5,
+   "id": 7,
    "members": [
     "A5029548567",
     "A5063147354",
     "A5069625710",
     "A5078678577"
    ],
-   "label": null
+   "label": "AI Ethics Concerns"
   },
   {
-   "id": 6,
+   "id": 8,
+   "members": [
+    "A5024857449",
+    "A5055060179",
+    "A5084538885",
+    "A5100372767"
+   ],
+   "label": "Signaling Theory"
+  },
+  {
+   "id": 9,
    "members": [
     "A5004613413",
     "A5019779747",
     "A5034585798",
     "A5064193966"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
-   "id": 7,
+   "id": 10,
    "members": [
     "A5012027621",
     "A5057541630",
     "A5073269010",
     "A5103216912"
    ],
-   "label": null
+   "label": "Automation Versus Augmentation"
   },
   {
-   "id": 8,
+   "id": 11,
    "members": [
     "A5018003395",
     "A5022969857",
     "A5120013604"
    ],
-   "label": "University of Cologne"
+   "label": "Automation Versus Augmentation"
   },
   {
-   "id": 9,
+   "id": 12,
    "members": [
     "A5008430900",
     "A5057889279",
     "A5076539539"
    ],
-   "label": null
+   "label": "Long-Term Stock Returns"
   },
   {
-   "id": 10,
+   "id": 13,
    "members": [
     "A5009151632",
     "A5060563595",
     "A5091008528"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
-   "id": 11,
+   "id": 14,
    "members": [
     "A5048107075",
     "A5081088440",
     "A5090620640"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
-   "id": 12,
+   "id": 15,
    "members": [
     "A5020680328",
     "A5062843383",
     "A5073420895"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
-   "id": 13,
+   "id": 16,
    "members": [
     "A5008496192",
     "A5036018570",
     "A5073684612"
    ],
-   "label": null
+   "label": "Automation Versus Augmentation"
   },
   {
-   "id": 14,
+   "id": 17,
    "members": [
     "A5024071830",
     "A5100390242",
     "A5113466148"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
-   "id": 15,
+   "id": 18,
    "members": [
     "A5000348068",
     "A5025819534",
     "A5086031535"
    ],
-   "label": null
-  },
-  {
-   "id": 16,
-   "members": [
-    "A5080333791",
-    "A5117473325"
-   ],
-   "label": null
-  },
-  {
-   "id": 17,
-   "members": [
-    "A5049686126",
-    "A5055320910"
-   ],
-   "label": "Organisation de Coopération et de Développement Economiques"
-  },
-  {
-   "id": 18,
-   "members": [
-    "A5009459648",
-    "A5029329459"
-   ],
-   "label": null
+   "label": "AI Employment Effects"
   },
   {
    "id": 19,
    "members": [
-    "A5051871900",
-    "A5072743759"
+    "A5080333791",
+    "A5117473325"
    ],
-   "label": "George Washington University"
+   "label": "AI Employment Effects"
   },
   {
    "id": 20,
    "members": [
-    "A5028590706",
-    "A5082455601"
+    "A5049686126",
+    "A5055320910"
    ],
-   "label": "European School of Management and Technology"
+   "label": "AI Employment Effects"
   },
   {
    "id": 21,
    "members": [
-    "A5002588120",
-    "A5026817633"
+    "A5009459648",
+    "A5029329459"
    ],
-   "label": null
+   "label": "Automation Versus Augmentation"
   },
   {
    "id": 22,
    "members": [
-    "A5015423251",
-    "A5016857160"
+    "A5051871900",
+    "A5072743759"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
    "id": 23,
    "members": [
-    "A5093873602",
-    "A5101648516"
+    "A5028590706",
+    "A5082455601"
    ],
-   "label": null
+   "label": "Automation Versus Augmentation"
   },
   {
    "id": 24,
    "members": [
-    "A5050451923",
-    "A5057437083"
+    "A5002588120",
+    "A5026817633"
    ],
-   "label": null
+   "label": "Automation Versus Augmentation"
   },
   {
    "id": 25,
    "members": [
-    "A5008776744",
-    "A5091531196"
+    "A5015423251",
+    "A5016857160"
    ],
-   "label": null
+   "label": "AI Employment Effects"
   },
   {
    "id": 26,
    "members": [
-    "A5032727137",
-    "A5076616129"
+    "A5093873602",
+    "A5101648516"
    ],
-   "label": null
+   "label": "AI Ethics Concerns"
   },
   {
    "id": 27,
    "members": [
-    "A5055046244",
-    "A5117715034"
+    "A5050451923",
+    "A5057437083"
    ],
-   "label": null
+   "label": "AI Employment Effects"
   },
   {
    "id": 28,
    "members": [
-    "A5031442664",
-    "A5100388218"
+    "A5008776744",
+    "A5091531196"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
    "id": 29,
    "members": [
-    "A5007168659",
-    "A5080122749"
+    "A5032727137",
+    "A5076616129"
    ],
-   "label": "Texas A&M University"
+   "label": "Automation Versus Augmentation"
   },
   {
    "id": 30,
    "members": [
-    "A5074075968",
-    "A5102727746"
+    "A5022355608",
+    "A5074703746"
    ],
-   "label": null
+   "label": "Automation Versus Augmentation"
   },
   {
    "id": 31,
    "members": [
-    "A5023957547",
-    "A5045773289"
+    "A5055046244",
+    "A5117715034"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
    "id": 32,
    "members": [
-    "A5046785760"
+    "A5031442664",
+    "A5100388218"
    ],
-   "label": null
+   "label": "Automation Versus Augmentation"
   },
   {
    "id": 33,
    "members": [
-    "A5038255653"
+    "A5007168659",
+    "A5080122749"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
    "id": 34,
    "members": [
-    "A5034178497"
+    "A5074075968",
+    "A5102727746"
    ],
-   "label": null
+   "label": "Long-Term Stock Returns"
   },
   {
    "id": 35,
    "members": [
-    "A5074346486"
+    "A5023957547",
+    "A5045773289"
    ],
-   "label": null
+   "label": "Long-Term Stock Returns"
   },
   {
    "id": 36,
    "members": [
-    "A5084703415"
+    "A5046785760"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
    "id": 37,
    "members": [
-    "A5017563911"
+    "A5038255653"
    ],
-   "label": null
+   "label": "Automation Versus Augmentation"
   },
   {
    "id": 38,
    "members": [
-    "A5078059988"
+    "A5034178497"
    ],
-   "label": null
+   "label": "Automation Versus Augmentation"
   },
   {
    "id": 39,
    "members": [
-    "A5064367400"
+    "A5029134161"
    ],
-   "label": null
+   "label": "Automation Versus Augmentation"
   },
   {
    "id": 40,
    "members": [
-    "A5014565567"
+    "A5074346486"
    ],
-   "label": null
+   "label": "AI Ethics Concerns"
   },
   {
    "id": 41,
    "members": [
-    "A5093492343"
+    "A5084703415"
    ],
-   "label": null
+   "label": "Long-Term Stock Returns"
   },
   {
    "id": 42,
    "members": [
+    "A5078059988"
+   ],
+   "label": "Signaling Theory"
+  },
+  {
+   "id": 43,
+   "members": [
+    "A5064367400"
+   ],
+   "label": "Signaling Theory"
+  },
+  {
+   "id": 44,
+   "members": [
+    "A5014565567"
+   ],
+   "label": "AI Employment Effects"
+  },
+  {
+   "id": 45,
+   "members": [
+    "A5093492343"
+   ],
+   "label": "Signaling Theory"
+  },
+  {
+   "id": 46,
+   "members": [
     "A5063831159"
    ],
-   "label": null
+   "label": "Automation Versus Augmentation"
+  },
+  {
+   "id": 47,
+   "members": [
+    "A5042697409"
+   ],
+   "label": "Signaling Theory"
   }
  ],
  "coauthor_edges": [
@@ -719,6 +779,26 @@
    2
   ],
   [
+   "A5017563911",
+   "A5055817496",
+   1
+  ],
+  [
+   "A5017563911",
+   "A5114583400",
+   2
+  ],
+  [
+   "A5017563911",
+   "A5116635244",
+   2
+  ],
+  [
+   "A5017563911",
+   "A5117066490",
+   1
+  ],
+  [
    "A5018003395",
    "A5022969857",
    5
@@ -747,6 +827,11 @@
    "A5020680328",
    "A5073420895",
    1
+  ],
+  [
+   "A5022355608",
+   "A5074703746",
+   3
   ],
   [
    "A5022969857",
@@ -792,6 +877,21 @@
    "A5024593400",
    "A5117769580",
    1
+  ],
+  [
+   "A5024857449",
+   "A5055060179",
+   5
+  ],
+  [
+   "A5024857449",
+   "A5084538885",
+   7
+  ],
+  [
+   "A5024857449",
+   "A5100372767",
+   2
   ],
   [
    "A5025819534",
@@ -964,6 +1064,46 @@
    1
   ],
   [
+   "A5055060179",
+   "A5084538885",
+   9
+  ],
+  [
+   "A5055060179",
+   "A5100372767",
+   2
+  ],
+  [
+   "A5055817496",
+   "A5114583400",
+   1
+  ],
+  [
+   "A5055817496",
+   "A5116635244",
+   1
+  ],
+  [
+   "A5055817496",
+   "A5117066490",
+   1
+  ],
+  [
+   "A5057171687",
+   "A5057359607",
+   4
+  ],
+  [
+   "A5057171687",
+   "A5080121059",
+   7
+  ],
+  [
+   "A5057359607",
+   "A5080121059",
+   7
+  ],
+  [
    "A5057541630",
    "A5073269010",
    2
@@ -976,6 +1116,16 @@
   [
    "A5057889279",
    "A5076539539",
+   1
+  ],
+  [
+   "A5059892487",
+   "A5079664120",
+   8
+  ],
+  [
+   "A5059892487",
+   "A5080121059",
    1
   ],
   [
@@ -1034,6 +1184,11 @@
    2
   ],
   [
+   "A5079664120",
+   "A5080121059",
+   1
+  ],
+  [
    "A5080333791",
    "A5117473325",
    2
@@ -1047,6 +1202,11 @@
    "A5082276871",
    "A5089967027",
    5
+  ],
+  [
+   "A5084538885",
+   "A5100372767",
+   2
   ],
   [
    "A5084984675",
@@ -1067,6 +1227,21 @@
    "A5100390242",
    "A5113466148",
    2
+  ],
+  [
+   "A5114583400",
+   "A5116635244",
+   2
+  ],
+  [
+   "A5114583400",
+   "A5117066490",
+   1
+  ],
+  [
+   "A5116635244",
+   "A5117066490",
+   1
   ]
  ],
  "paths": {},
@@ -1080,6 +1255,7 @@
     "a5": 0.71
    },
    "fit_best": 1.0,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5"
@@ -1094,7 +1270,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1115,6 +1291,7 @@
     "a5": 0.901
    },
    "fit_best": 0.901,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -1129,7 +1306,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 16,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -1164,6 +1341,7 @@
     "a5": 0.866
    },
    "fit_best": 0.866,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -1175,10 +1353,10 @@
     "recent_papers": 8,
     "last_author_share": 0.9,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1190,10 +1368,10 @@
     },
     {
      "aspect": "a1",
-     "work_id": "W4409085784",
-     "title": "Artificial Intelligence and the Labor Market",
-     "year": 2025,
-     "sim": 0.841
+     "work_id": "W4392862578",
+     "title": "New Frontiers: The Origins and Content of New Work, 1940–2018",
+     "year": 2024,
+     "sim": 0.766
     },
     {
      "aspect": "a5",
@@ -1214,6 +1392,7 @@
     "a5": 0.866
    },
    "fit_best": 0.866,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -1226,10 +1405,10 @@
     "recent_papers": 14,
     "last_author_share": 0.44,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "John L. & Helen Kellogg Professor of Finance",
     "note": null
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1241,10 +1420,10 @@
     },
     {
      "aspect": "a1",
-     "work_id": "W4409085784",
-     "title": "Artificial Intelligence and the Labor Market",
-     "year": 2025,
-     "sim": 0.841
+     "work_id": "W4388647936",
+     "title": "Technology and Labor Displacement: Evidence from Linking Patents with Worker-Level Data",
+     "year": 2023,
+     "sim": 0.757
     },
     {
      "aspect": "a2",
@@ -1265,6 +1444,7 @@
     "a5": 0.866
    },
    "fit_best": 0.866,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -1280,7 +1460,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1292,10 +1472,10 @@
     },
     {
      "aspect": "a1",
-     "work_id": "W4409085784",
-     "title": "Artificial Intelligence and the Labor Market",
-     "year": 2025,
-     "sim": 0.841
+     "work_id": "W4388647936",
+     "title": "Technology and Labor Displacement: Evidence from Linking Patents with Worker-Level Data",
+     "year": 2023,
+     "sim": 0.757
     },
     {
      "aspect": "a2",
@@ -1315,6 +1495,7 @@
     "a5": 0.857
    },
    "fit_best": 0.857,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -1329,7 +1510,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -1348,22 +1529,23 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4205591620",
-     "title": "Artificial intelligence and employment: New cross-country evidence",
-     "year": 2021,
-     "sim": 0.807
+     "work_id": "W4404647964",
+     "title": "Changing patterns of labour supply",
+     "year": 2024,
+     "sim": 0.687
     }
    ]
   },
   {
    "id": "A5117473325",
    "name": "Mark Hellsten",
-   "institution": "Örebro University",
+   "institution": "University of Tübingen",
    "fit": {
     "a1": 0.798,
     "a5": 0.848
    },
    "fit_best": 0.848,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -1378,7 +1560,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 16,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -1413,6 +1595,7 @@
     "a5": 0.725
    },
    "fit_best": 0.818,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5"
@@ -1422,12 +1605,12 @@
     "first_year": 2008,
     "career_years": 17,
     "recent_papers": 23,
-    "last_author_share": 0.2,
+    "last_author_share": 0.21,
     "supervises": 3,
     "orcid_title": null,
     "note": null
    },
-   "circle": 18,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -1461,6 +1644,7 @@
     "a4": 0.801
    },
    "fit_best": 0.801,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1494,6 +1678,7 @@
     "a2": 0.8
    },
    "fit_best": 0.8,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1507,7 +1692,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 19,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -1528,6 +1713,7 @@
     "a5": 0.594
    },
    "fit_best": 0.796,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5"
@@ -1542,7 +1728,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1577,6 +1763,7 @@
     "a5": 0.594
    },
    "fit_best": 0.796,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5"
@@ -1588,10 +1775,10 @@
     "recent_papers": 11,
     "last_author_share": 0.42,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 8,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1626,6 +1813,7 @@
     "a5": 0.549
    },
    "fit_best": 0.774,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5"
@@ -1640,7 +1828,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 20,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -1676,6 +1864,7 @@
     "a5": 0.549
    },
    "fit_best": 0.774,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1685,13 +1874,13 @@
    "seniority": {
     "first_year": 2004,
     "career_years": 21,
-    "recent_papers": 30,
-    "last_author_share": 0.87,
+    "recent_papers": 31,
+    "last_author_share": 0.82,
     "supervises": 2,
     "orcid_title": null,
     "note": null
    },
-   "circle": 20,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -1720,12 +1909,13 @@
   {
    "id": "A5029839974",
    "name": "David Autor",
-   "institution": "Northwestern University",
+   "institution": "National Bureau of Economic Research",
    "fit": {
     "a1": 0.76,
     "a5": 0.594
    },
    "fit_best": 0.76,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5"
@@ -1735,12 +1925,12 @@
     "first_year": 1997,
     "career_years": 28,
     "recent_papers": 30,
-    "last_author_share": 0.04,
+    "last_author_share": 0.03,
     "supervises": 1,
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1988, then none until 1997; career counted from 1997"
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -1759,10 +1949,10 @@
     },
     {
      "aspect": "a1",
-     "work_id": "W4411691679",
-     "title": "Expertise",
-     "year": 2025,
-     "sim": 0.833
+     "work_id": "W4392183541",
+     "title": "Applying AI to Rebuild Middle Class Jobs",
+     "year": 2024,
+     "sim": 0.77
     }
    ]
   },
@@ -1775,6 +1965,7 @@
     "a5": 0.633
    },
    "fit_best": 0.757,
+   "whole_rank": 4,
    "aspects_covered": [
     "a1",
     "a5"
@@ -1786,10 +1977,10 @@
     "recent_papers": 7,
     "last_author_share": 0.27,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Adjunct Senior Fellow",
     "note": null
    },
-   "circle": 21,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -1824,6 +2015,7 @@
     "a5": 0.633
    },
    "fit_best": 0.757,
+   "whole_rank": 4,
    "aspects_covered": [
     "a1",
     "a5"
@@ -1835,10 +2027,10 @@
     "recent_papers": 10,
     "last_author_share": 0.42,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate professor",
     "note": null
    },
-   "circle": 21,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -1873,6 +2065,7 @@
     "a5": 0.745
    },
    "fit_best": 0.745,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -1887,7 +2080,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -1899,17 +2092,17 @@
     },
     {
      "aspect": "a1",
-     "work_id": "W4205591620",
-     "title": "Artificial intelligence and employment: New cross-country evidence",
-     "year": 2021,
-     "sim": 0.763
-    },
-    {
-     "aspect": "a5",
      "work_id": "W4394611493",
      "title": "Artificial intelligence and wage inequality",
      "year": 2024,
-     "sim": 0.757
+     "sim": 0.715
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3126042746",
+     "title": "What happened to jobs at high risk of automation?",
+     "year": 2021,
+     "sim": 0.673
     }
    ]
   },
@@ -1921,6 +2114,7 @@
     "a2": 0.74
    },
    "fit_best": 0.74,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1929,12 +2123,12 @@
     "first_year": 1996,
     "career_years": 29,
     "recent_papers": 24,
-    "last_author_share": 0.39,
-    "supervises": 3,
-    "orcid_title": null,
+    "last_author_share": 0.48,
+    "supervises": 4,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 32,
+   "circle": 36,
    "conflict": null,
    "evidence": [
     {
@@ -1961,55 +2155,6 @@
    ]
   },
   {
-   "id": "A5038255653",
-   "name": "Erik Brynjolfsson",
-   "institution": "National Bureau of Economic Research",
-   "fit": {
-    "a1": 0.738,
-    "a5": 0.61
-   },
-   "fit_best": 0.738,
-   "aspects_covered": [
-    "a1",
-    "a5"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1988,
-    "career_years": 37,
-    "recent_papers": 30,
-    "last_author_share": 0.23,
-    "supervises": 3,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 33,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4417119099",
-     "title": "Future of Work with AI Agents: Auditing Automation and Augmentation Potential across the U.S. Workforce",
-     "year": 2025,
-     "sim": 0.826
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4406716298",
-     "title": "The Rise of Industrial AI in America",
-     "year": 2025,
-     "sim": 0.764
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4407142724",
-     "title": "Generative AI at Work",
-     "year": 2025,
-     "sim": 0.781
-    }
-   ]
-  },
-  {
    "id": "A5034178497",
    "name": "Norbert Huchler",
    "institution": "Institut für Sozialwissenschaftliche Forschung",
@@ -2019,6 +2164,7 @@
     "a5": 0.492
    },
    "fit_best": 0.729,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4",
@@ -2031,10 +2177,10 @@
     "recent_papers": 16,
     "last_author_share": 0.47,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Researcher and Member of Board",
     "note": null
    },
-   "circle": 34,
+   "circle": 38,
    "conflict": null,
    "evidence": [
     {
@@ -2069,6 +2215,7 @@
     "a5": 0.721
    },
    "fit_best": 0.721,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -2080,10 +2227,10 @@
     "recent_papers": 9,
     "last_author_share": 0.62,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 22,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -2118,6 +2265,7 @@
     "a5": 0.714
    },
    "fit_best": 0.714,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -2132,7 +2280,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 22,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -2166,6 +2314,7 @@
     "a3": 0.708
    },
    "fit_best": 0.708,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2179,7 +2328,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 4 paper(s) in 1984-1988, then none until 1994; career counted from 1994"
    },
-   "circle": 9,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -2206,55 +2355,6 @@
    ]
   },
   {
-   "id": "A5011062401",
-   "name": "Pascual Restrepo",
-   "institution": "National Bureau of Economic Research",
-   "fit": {
-    "a1": 0.649,
-    "a5": 0.691
-   },
-   "fit_best": 0.691,
-   "aspects_covered": [
-    "a5",
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2008,
-    "career_years": 17,
-    "recent_papers": 12,
-    "last_author_share": 0.82,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 4,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a5",
-     "work_id": "W4224990248",
-     "title": "Artificial Intelligence and Jobs: Evidence from Online Vacancies",
-     "year": 2022,
-     "sim": 0.82
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4389069603",
-     "title": "Automation: Theory, Evidence, and Outlook",
-     "year": 2023,
-     "sim": 0.795
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4395467285",
-     "title": "Automation: Theory, Evidence, and Outlook",
-     "year": 2024,
-     "sim": 0.785
-    }
-   ]
-  },
-  {
    "id": "A5101648516",
    "name": "Md.Mafiqul Islam",
    "institution": "University of Rajshahi",
@@ -2262,6 +2362,7 @@
     "a4": 0.689
    },
    "fit_best": 0.689,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2272,10 +2373,10 @@
     "recent_papers": 21,
     "last_author_share": 0.67,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Research",
     "note": "possible merged profile: 1 paper(s) in 1999, then none until 2022; career counted from 2022"
    },
-   "circle": 23,
+   "circle": 26,
    "conflict": null,
    "evidence": [
     {
@@ -2302,6 +2403,58 @@
    ]
   },
   {
+   "id": "A5029134161",
+   "name": "Jacques Bughin",
+   "institution": "Université Libre de Bruxelles",
+   "fit": {
+    "a1": 0.686,
+    "a2": 0.482,
+    "a5": 0.573
+   },
+   "fit_best": 0.686,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 35,
+    "recent_papers": 37,
+    "last_author_share": 0.11,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 39,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4415215207",
+     "title": "Worker Representation, Right to Manage, and the Dawn of Artificial Intelligence",
+     "year": 2025,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4403397265",
+     "title": "From experimentation to scaling: what shapes the funnel of AI adoption?",
+     "year": 2024,
+     "sim": 0.78
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4368274970",
+     "title": "DISTRIBUTION DE PRODUCTIVITÉ ASSOCIÉE À L’IA GÉNÉRATIVE EN ENTREPRISE : UNE NOUVELLE FRACTURE NUMÉRIQUE ?",
+     "year": 2023,
+     "sim": 0.766
+    }
+   ]
+  },
+  {
    "id": "A5060563595",
    "name": "Eric Dunaway",
    "institution": "Wabash College",
@@ -2309,6 +2462,7 @@
     "a2": 0.679
    },
    "fit_best": 0.679,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2322,7 +2476,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2012, then none until 2019; career counted from 2019"
    },
-   "circle": 10,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -2334,17 +2488,17 @@
     },
     {
      "aspect": "a2",
-     "work_id": "W4389044009",
-     "title": "Incomplete Information, Signaling, and Competition",
-     "year": 2023,
-     "sim": 0.828
-    },
-    {
-     "aspect": "a2",
      "work_id": "W3118371044",
      "title": "Regulating Imperfectly Competitive Markets",
      "year": 2021,
      "sim": 0.688
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3120885374",
+     "title": "Mergers and Collusion",
+     "year": 2021,
+     "sim": 0.672
     }
    ]
   },
@@ -2356,6 +2510,7 @@
     "a2": 0.675
    },
    "fit_best": 0.675,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2366,10 +2521,10 @@
     "recent_papers": 3,
     "last_author_share": 1.0,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 19,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -2404,6 +2559,7 @@
     "a4": 0.662
    },
    "fit_best": 0.662,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1"
@@ -2418,7 +2574,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2001, then none until 2010; career counted from 2010"
    },
-   "circle": 35,
+   "circle": 40,
    "conflict": null,
    "evidence": [
     {
@@ -2452,6 +2608,7 @@
     "a2": 0.658
    },
    "fit_best": 0.658,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2460,12 +2617,12 @@
     "first_year": 2009,
     "career_years": 16,
     "recent_papers": 20,
-    "last_author_share": 0.14,
+    "last_author_share": 0.12,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -2494,13 +2651,14 @@
   {
    "id": "A5012301204",
    "name": "Daron Acemoğlu",
-   "institution": "New York University Abu Dhabi",
+   "institution": "National Bureau of Economic Research",
    "fit": {
     "a1": 0.644,
     "a4": 0.423,
     "a5": 0.598
    },
    "fit_best": 0.644,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -2510,13 +2668,13 @@
    "seniority": {
     "first_year": 1986,
     "career_years": 39,
-    "recent_papers": 30,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
+    "recent_papers": 73,
+    "last_author_share": 0.01,
+    "supervises": 1,
+    "orcid_title": "MIT Institute Professor",
     "note": null
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2545,11 +2703,12 @@
   {
    "id": "A5091531196",
    "name": "Hyeik Kim",
-   "institution": "University of California, Riverside",
+   "institution": "The Ohio State University",
    "fit": {
     "a2": 0.619
    },
    "fit_best": 0.619,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2563,7 +2722,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 25,
+   "circle": 28,
    "conflict": null,
    "evidence": [
     {
@@ -2592,12 +2751,13 @@
   {
    "id": "A5032063589",
    "name": "Kimon Kieslich",
-   "institution": "University of Hohenheim",
+   "institution": "Heinrich Heine University Düsseldorf",
    "fit": {
     "a1": 0.434,
     "a4": 0.617
    },
    "fit_best": 0.617,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1"
@@ -2609,7 +2769,7 @@
     "recent_papers": 16,
     "last_author_share": 0.1,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Postdoctoral Researcher",
     "note": null
    },
    "circle": 2,
@@ -2646,6 +2806,7 @@
     "a2": 0.612
    },
    "fit_best": 0.612,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2653,13 +2814,13 @@
    "seniority": {
     "first_year": 2008,
     "career_years": 17,
-    "recent_papers": 30,
-    "last_author_share": 0.9,
+    "recent_papers": 47,
+    "last_author_share": 0.95,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 10,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -2693,6 +2854,7 @@
     "a2": 0.594
    },
    "fit_best": 0.594,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2703,10 +2865,10 @@
     "recent_papers": 12,
     "last_author_share": 0.42,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Professor and Eminent Scholar",
     "note": null
    },
-   "circle": 11,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -2740,6 +2902,7 @@
     "a2": 0.593
    },
    "fit_best": 0.593,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2753,7 +2916,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -2788,6 +2951,7 @@
     "a4": 0.59
    },
    "fit_best": 0.59,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1"
@@ -2802,7 +2966,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 23,
+   "circle": 26,
    "conflict": null,
    "evidence": [
     {
@@ -2836,6 +3000,7 @@
     "a3": 0.589
    },
    "fit_best": 0.589,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2849,7 +3014,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 36,
+   "circle": 41,
    "conflict": null,
    "evidence": [
     {
@@ -2884,6 +3049,7 @@
     "a4": 0.581
    },
    "fit_best": 0.581,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1"
@@ -2895,7 +3061,7 @@
     "recent_papers": 14,
     "last_author_share": 0.18,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Academic, Assistant Professor",
     "note": null
    },
    "circle": 2,
@@ -2925,6 +3091,58 @@
    ]
   },
   {
+   "id": "A5074703746",
+   "name": "Samir Mekid",
+   "institution": "King Fahd University of Petroleum and Minerals",
+   "fit": {
+    "a1": 0.579,
+    "a4": 0.446,
+    "a5": 0.438
+   },
+   "fit_best": 0.579,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1992,
+    "career_years": 33,
+    "recent_papers": 30,
+    "last_author_share": 0.41,
+    "supervises": 3,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 30,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4360838298",
+     "title": "The blended future of automation and AI: Examining some long-term societal and ethical impact features",
+     "year": 2023,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4405529007",
+     "title": "Perception and Ethical Challenges for the Future of AI as Encountered by Surveyed New Engineers",
+     "year": 2024,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4416112033",
+     "title": "From collaborative robots to internet of cobots: Innovations, applications, and emerging trends",
+     "year": 2025,
+     "sim": 0.668
+    }
+   ]
+  },
+  {
    "id": "A5082276871",
    "name": "Marco Lünich",
    "institution": "Heinrich Heine University Düsseldorf",
@@ -2934,6 +3152,7 @@
     "a5": 0.42
    },
    "fit_best": 0.578,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1",
@@ -2984,6 +3203,7 @@
     "a4": 0.576
    },
    "fit_best": 0.576,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1"
@@ -2995,10 +3215,10 @@
     "recent_papers": 21,
     "last_author_share": 0.68,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 5,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -3025,49 +3245,202 @@
    ]
   },
   {
-   "id": "A5019779747",
-   "name": "Ehsan Bolandifar",
-   "institution": "Peking University",
+   "id": "A5024857449",
+   "name": "Wei Jiang",
+   "institution": "National Bureau of Economic Research",
    "fit": {
-    "a2": 0.538
+    "a1": 0.568,
+    "a2": 0.442,
+    "a5": 0.564
    },
-   "fit_best": 0.538,
+   "fit_best": 0.568,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 25,
+    "last_author_share": 0.13,
+    "supervises": 1,
+    "orcid_title": "Charles Howard Candler Professor of Finance",
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407086900",
+     "title": "AI and the Extended Workday: Productivity, Contracting Efficiency, and Distribution of Rents",
+     "year": 2025,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4361000950",
+     "title": "How to Talk When a Machine Is Listening: Corporate Disclosure in the Age of AI",
+     "year": 2023,
+     "sim": 0.71
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4385774999",
+     "title": "Shareholder Monitoring through Voting: New Evidence from Proxy Contests",
+     "year": 2023,
+     "sim": 0.738
+    }
+   ]
+  },
+  {
+   "id": "A5084538885",
+   "name": "Baozhong Yang",
+   "institution": "Georgia State University",
+   "fit": {
+    "a2": 0.56
+   },
+   "fit_best": 0.56,
+   "whole_rank": 6,
    "aspects_covered": [
     "a2"
    ],
-   "band": "mid",
+   "band": "senior",
    "seniority": {
-    "first_year": 2013,
-    "career_years": 12,
-    "recent_papers": 4,
-    "last_author_share": 0.0,
-    "supervises": 0,
+    "first_year": 2000,
+    "career_years": 25,
+    "recent_papers": 18,
+    "last_author_share": 0.78,
+    "supervises": 4,
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a2",
-     "work_id": "W4317747761",
-     "title": "Quality Signaling Through Crowdfunding Pricing",
-     "year": 2023,
-     "sim": 0.809
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4399398472",
-     "title": "The Paradox of Budget Transparency in Reward-based Crowdfunding",
-     "year": 2024,
-     "sim": 0.747
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W3119411942",
-     "title": "Managing competitive levers in a collaborative distribution channel",
+     "work_id": "W3157664789",
+     "title": "Copycat Skills and Disclosure Costs: Evidence from Peer Companies’ Digital Footprints",
      "year": 2021,
-     "sim": 0.68
+     "sim": 0.788
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4285542359",
+     "title": "Managerial Risk Assessment and Fund Performance: Evidence from Textual Disclosure",
+     "year": 2022,
+     "sim": 0.753
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4416288057",
+     "title": "The Value of Stock Analysis in News",
+     "year": 2025,
+     "sim": 0.751
+    }
+   ]
+  },
+  {
+   "id": "A5057171687",
+   "name": "Ariel K.H. Lui",
+   "institution": "RMIT University",
+   "fit": {
+    "a1": 0.553,
+    "a5": 0.422
+   },
+   "fit_best": 0.553,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Lecturer",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4367837327",
+     "title": "The implementation of artificial intelligence in organizations: A systematic literature review",
+     "year": 2023,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3129816658",
+     "title": "Impact of artificial intelligence investment on firm value",
+     "year": 2021,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404373812",
+     "title": "AI Orientation, Capabilities, and Business Value: Case Study",
+     "year": 2024,
+     "sim": 0.724
+    }
+   ]
+  },
+  {
+   "id": "A5057359607",
+   "name": "Maggie C. M. Lee",
+   "institution": "Swinburne University of Technology",
+   "fit": {
+    "a1": 0.553,
+    "a5": 0.422
+   },
+   "fit_best": 0.553,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 4,
+    "last_author_share": 0.14,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4367837327",
+     "title": "The implementation of artificial intelligence in organizations: A systematic literature review",
+     "year": 2023,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3129816658",
+     "title": "Impact of artificial intelligence investment on firm value",
+     "year": 2021,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404373812",
+     "title": "AI Orientation, Capabilities, and Business Value: Case Study",
+     "year": 2024,
+     "sim": 0.724
     }
    ]
   },
@@ -3080,6 +3453,7 @@
     "a3": 0.537
    },
    "fit_best": 0.537,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2"
@@ -3088,13 +3462,13 @@
    "seniority": {
     "first_year": 1980,
     "career_years": 45,
-    "recent_papers": 30,
-    "last_author_share": 0.1,
+    "recent_papers": 44,
+    "last_author_share": 0.09,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "JP Morgan Chase Professor of Finance",
     "note": null
    },
-   "circle": 9,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -3123,12 +3497,13 @@
   {
    "id": "A5113466148",
    "name": "Chao Yin",
-   "institution": "Shandong Women’s University",
+   "institution": "University of Edinburgh",
    "fit": {
     "a2": 0.535,
     "a3": 0.479
    },
    "fit_best": 0.535,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3"
@@ -3140,10 +3515,10 @@
     "recent_papers": 8,
     "last_author_share": 0.47,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Senior Lecturer in Finance",
     "note": null
    },
-   "circle": 14,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -3170,6 +3545,58 @@
    ]
   },
   {
+   "id": "A5022355608",
+   "name": "Hisham O. Khogali",
+   "institution": "King Fahd University of Petroleum and Minerals",
+   "fit": {
+    "a1": 0.533,
+    "a4": 0.446,
+    "a5": 0.41
+   },
+   "fit_best": 0.533,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 2,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 30,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4360838298",
+     "title": "The blended future of automation and AI: Examining some long-term societal and ethical impact features",
+     "year": 2023,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4405529007",
+     "title": "Perception and Ethical Challenges for the Future of AI as Encountered by Surveyed New Engineers",
+     "year": 2024,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4412386722",
+     "title": "Intricate and Multifaceted Socio-Ethical Dilemmas Facing the Development of Drone Technology: A Qualitative Exploration",
+     "year": 2025,
+     "sim": 0.632
+    }
+   ]
+  },
+  {
    "id": "A5076539539",
    "name": "Ahmet M. Tuncez",
    "institution": "University of Michigan–Dearborn",
@@ -3177,6 +3604,7 @@
     "a3": 0.531
    },
    "fit_best": 0.531,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3190,7 +3618,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -3217,6 +3645,106 @@
    ]
   },
   {
+   "id": "A5100372767",
+   "name": "Junbo L. Wang",
+   "institution": "City University of Hong Kong",
+   "fit": {
+    "a2": 0.528,
+    "a3": 0.431
+   },
+   "fit_best": 0.528,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 24,
+    "last_author_share": 0.24,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4412633020",
+     "title": "Salience Theory and Cross-Sectional Corporate Bond Returns",
+     "year": 2025,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4387827358",
+     "title": "Extreme illiquidity and stock returns: Evidence from Thailand market",
+     "year": 2023,
+     "sim": 0.737
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4388294770",
+     "title": "Return predictability of prospect theory: Evidence from the Thailand stock market",
+     "year": 2023,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5080121059",
+   "name": "Eric W.T. Ngai",
+   "institution": "Hong Kong Polytechnic University",
+   "fit": {
+    "a1": 0.524,
+    "a2": 0.416
+   },
+   "fit_best": 0.524,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1991,
+    "career_years": 34,
+    "recent_papers": 51,
+    "last_author_share": 0.54,
+    "supervises": 7,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4410250633",
+     "title": "Impact of artificial intelligence (AI) on operational performance: The role of dynamic capabilities",
+     "year": 2025,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4409526602",
+     "title": "Is bottom-of-the-pyramid orientation a new reason for product imitation in emerging markets?",
+     "year": 2025,
+     "sim": 0.748
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393942177",
+     "title": "Resistance to artificial intelligence in health care: Literature review, conceptual framework, and research agenda",
+     "year": 2024,
+     "sim": 0.744
+    }
+   ]
+  },
+  {
    "id": "A5024071830",
    "name": "Yeqin Zeng",
    "institution": "Durham University",
@@ -3225,6 +3753,7 @@
     "a3": 0.51
    },
    "fit_best": 0.516,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3"
@@ -3239,7 +3768,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 14,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -3274,6 +3803,7 @@
     "a3": 0.486
    },
    "fit_best": 0.486,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2"
@@ -3285,10 +3815,10 @@
     "recent_papers": 8,
     "last_author_share": 0.1,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Ad Astra Fellow & Assistant Professor of Finance",
     "note": "possible merged profile: 1 paper(s) in 2008, then none until 2018; career counted from 2018"
    },
-   "circle": 14,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -3317,11 +3847,12 @@
   {
    "id": "A5063147354",
    "name": "Yuko Ikkatai",
-   "institution": "Tokyo University of Science",
+   "institution": "Kavli Institute for the Physics and Mathematics of the Universe",
    "fit": {
     "a4": 0.476
    },
    "fit_best": 0.476,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -3332,10 +3863,10 @@
     "recent_papers": 20,
     "last_author_share": 0.19,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Associate professor",
     "note": null
    },
-   "circle": 5,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -3364,11 +3895,12 @@
   {
    "id": "A5102727746",
    "name": "Paramita Gupta",
-   "institution": "California State Polytechnic University",
+   "institution": "California State University, Long Beach",
    "fit": {
     "a3": 0.467
    },
    "fit_best": 0.467,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3382,7 +3914,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 2 paper(s) in 2010-2011, then none until 2020; career counted from 2020"
    },
-   "circle": 30,
+   "circle": 34,
    "conflict": null,
    "evidence": [
     {
@@ -3416,6 +3948,7 @@
     "a3": 0.436
    },
    "fit_best": 0.436,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3426,10 +3959,10 @@
     "recent_papers": 2,
     "last_author_share": 0.75,
     "supervises": 3,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Director",
+    "note": "ORCID title 'Director' does not fit an early-career band; check the profile"
    },
-   "circle": 31,
+   "circle": 35,
    "conflict": null,
    "evidence": [
     {
@@ -3454,51 +3987,23 @@
      "sim": 0.616
     }
    ]
-  },
-  {
-   "id": "A5023957547",
-   "name": "Delnaz Variava",
-   "institution": null,
-   "fit": {
-    "a3": 0.416
-   },
-   "fit_best": 0.416,
-   "aspects_covered": [
-    "a3"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2022,
-    "career_years": 3,
-    "recent_papers": 0,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": "no papers 2023-2025"
-   },
-   "circle": 31,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4226003777",
-     "title": "Long-Term Abnormal Returns during Pre and Post Merger: Evidence from India",
-     "year": 2022,
-     "sim": 0.832
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4205217482",
-     "title": "Continue Self-Funding or Pitch to Investors? Finding the Right Strategy for Zoivane, a Pet Wellness Brand",
-     "year": 2022,
-     "sim": 0.571
-    }
-   ]
   }
  ],
  "truth_ranks": {
   "A5116226647": null,
   "A5033893808": null
  },
- "n_close": 98
+ "n_close": 115,
+ "truth_funnel": {
+  "A5116226647": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5033893808": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

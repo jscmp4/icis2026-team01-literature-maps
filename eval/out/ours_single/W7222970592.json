@@ -1,0 +1,1349 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:52:20Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 428,
+  "people_scored": 27,
+  "cost_usd": 0.0,
+  "seconds": 0.1,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 138,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.04,
+   "embedding_only": 0.02,
+   "search_works_embed": 0.08,
+   "score": 0.05,
+   "entities": 0.01,
+   "seniority": 0.0,
+   "network": 0.0,
+   "why_wait": 0.0
+  },
+  "before_year": 2026,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.15,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "A growing consensus holds that digital strategy is business strategy. Yet, scholarship on the digital-strategy nexus lacks a first-principled definition of digital strategy, one grounded in the unique ontology of digital objects and a framework to conceptualize it in a manner that captures the novel realities of today's pervasive digital operations and the organizing logic that governs them. This paper addresses the gap by offering a foundational reframing of firm-level strategy guided by the principles of digital logic – the economic regime of value creation and capture predicated on the primacy of digital objects and their runtime orchestration into digital service stacks. We draw on the core guidance view of strategy and define digital strategy as the smallest set of scope, value proposition, and functional choices that, subordinate to the primacy of digital objects, optimally guides all other firm decisions. Based on the definition, we advance a framework for digital strategy formulation and execution comprising three recursive, interdependent activities: digital visioning, digital service stack architecting, and leverage point recognition and manipulation. These activities guide the coherent configuration and deployment of digital service stacks, including their operational, virtual, and contextual embeddings. We use the illustrative case of a century-old, global heavy equipment manufacturer to demonstrate how the firm reframed its strategy under digital logic. The",
+   "papers_found": 50,
+   "n_close": 24,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 24 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5111139750",
+   "A5068013432",
+   "A5050052345",
+   "A5101885020",
+   "A5008471932",
+   "A5003106793",
+   "A5057433158",
+   "A5110608981",
+   "A5089420224",
+   "A5067318283"
+  ]
+ },
+ "top_overall": [
+  "A5068013432",
+  "A5110608981",
+  "A5003106793",
+  "A5008471932",
+  "A5050052345",
+  "A5047009220",
+  "A5111139750",
+  "A5101885020",
+  "A5062948120",
+  "A5019548704",
+  "A5080467218",
+  "A5030343120",
+  "A5057433158",
+  "A5057707415",
+  "A5067318283",
+  "A5089420224",
+  "A5101202188",
+  "A5023696913",
+  "A5061044501",
+  "A5022864575"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5068013432"
+   ],
+   "covers": {
+    "a1": "A5068013432"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5068013432",
+    "A5111139750",
+    "A5050052345"
+   ],
+   "covers": {
+    "a1": "A5111139750"
+   },
+   "missing": [],
+   "early_pick": "A5111139750"
+  },
+  "collaborator": {
+   "members": [
+    "A5068013432"
+   ],
+   "covers": {
+    "a1": "A5068013432"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5008471932",
+    "A5019548704",
+    "A5030343120",
+    "A5057707415",
+    "A5080467218"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5047009220",
+    "A5057433158",
+    "A5067318283",
+    "A5110608981"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5023696913",
+    "A5067873078",
+    "A5075733422",
+    "A5108829847"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5050052345",
+    "A5068013432",
+    "A5101885020"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5007138201",
+    "A5061044501",
+    "A5089420224"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5111139750"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5003106793"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5062948120"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5101202188"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5022864575"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5007138201",
+   "A5061044501",
+   3
+  ],
+  [
+   "A5007138201",
+   "A5089420224",
+   4
+  ],
+  [
+   "A5008471932",
+   "A5019548704",
+   1
+  ],
+  [
+   "A5008471932",
+   "A5030343120",
+   1
+  ],
+  [
+   "A5008471932",
+   "A5057707415",
+   5
+  ],
+  [
+   "A5008471932",
+   "A5080467218",
+   1
+  ],
+  [
+   "A5019548704",
+   "A5030343120",
+   1
+  ],
+  [
+   "A5019548704",
+   "A5057707415",
+   1
+  ],
+  [
+   "A5019548704",
+   "A5080467218",
+   1
+  ],
+  [
+   "A5023696913",
+   "A5067873078",
+   9
+  ],
+  [
+   "A5023696913",
+   "A5075733422",
+   1
+  ],
+  [
+   "A5023696913",
+   "A5108829847",
+   4
+  ],
+  [
+   "A5030343120",
+   "A5057707415",
+   2
+  ],
+  [
+   "A5030343120",
+   "A5080467218",
+   1
+  ],
+  [
+   "A5047009220",
+   "A5057433158",
+   7
+  ],
+  [
+   "A5047009220",
+   "A5067318283",
+   11
+  ],
+  [
+   "A5047009220",
+   "A5110608981",
+   2
+  ],
+  [
+   "A5050052345",
+   "A5068013432",
+   2
+  ],
+  [
+   "A5050052345",
+   "A5101885020",
+   12
+  ],
+  [
+   "A5057433158",
+   "A5067318283",
+   4
+  ],
+  [
+   "A5057433158",
+   "A5110608981",
+   1
+  ],
+  [
+   "A5057707415",
+   "A5080467218",
+   1
+  ],
+  [
+   "A5061044501",
+   "A5089420224",
+   6
+  ],
+  [
+   "A5067318283",
+   "A5110608981",
+   3
+  ],
+  [
+   "A5067873078",
+   "A5075733422",
+   1
+  ],
+  [
+   "A5067873078",
+   "A5108829847",
+   2
+  ],
+  [
+   "A5068013432",
+   "A5101885020",
+   2
+  ],
+  [
+   "A5075733422",
+   "A5108829847",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5111139750",
+   "name": "Malek Ben Hamida",
+   "institution": "Université Toulouse-I-Capitole",
+   "fit": {
+    "a1": 0.921
+   },
+   "fit_best": 0.921,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2018, then none until 2024; career counted from 2024"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391406224",
+     "title": "Towards a Holistic Framework of Digital Strategy:A Systematic Literature Review",
+     "year": 2024,
+     "sim": 0.86
+    }
+   ]
+  },
+  {
+   "id": "A5068013432",
+   "name": "Varun Grover",
+   "institution": "University of Arkansas at Fayetteville",
+   "fit": {
+    "a1": 0.824
+   },
+   "fit_best": 0.824,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1988,
+    "career_years": 37,
+    "recent_papers": 29,
+    "last_author_share": 0.45,
+    "supervises": 9,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400907125",
+     "title": "A foundational perspective of digital business strategy for strategic leaders",
+     "year": 2024,
+     "sim": 0.87
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393936272",
+     "title": "Digital transformation requires digital resource primacy: Clarification and future research directions",
+     "year": 2024,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404034371",
+     "title": "Knowing What to Acquire in the Digital Technology Industry: Balancing Exploitation and Exploration for Superior Performance",
+     "year": 2024,
+     "sim": 0.761
+    }
+   ]
+  },
+  {
+   "id": "A5050052345",
+   "name": "Gabriele Piccoli",
+   "institution": "Louisiana State University",
+   "fit": {
+    "a1": 0.811
+   },
+   "fit_best": 0.811,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 27,
+    "recent_papers": 8,
+    "last_author_share": 0.32,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399127990",
+     "title": "Digital Asset Creation and Orchestration: Empirical Evidence from Industrial Manufacturing",
+     "year": 2024,
+     "sim": 0.839
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393936272",
+     "title": "Digital transformation requires digital resource primacy: Clarification and future research directions",
+     "year": 2024,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405083216",
+     "title": "Disentangling the ‘digital’: A critical review of information technology capabilities, information technology–enabled capabilities and digital capabilities in business research",
+     "year": 2024,
+     "sim": 0.824
+    }
+   ]
+  },
+  {
+   "id": "A5101885020",
+   "name": "Joaquín Rodriguez",
+   "institution": "Grenoble Ecole de Management",
+   "fit": {
+    "a1": 0.807
+   },
+   "fit_best": 0.807,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1961,
+    "career_years": 64,
+    "recent_papers": 14,
+    "last_author_share": 0.38,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1942, then none until 1961; career counted from 1961"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399127990",
+     "title": "Digital Asset Creation and Orchestration: Empirical Evidence from Industrial Manufacturing",
+     "year": 2024,
+     "sim": 0.839
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393936272",
+     "title": "Digital transformation requires digital resource primacy: Clarification and future research directions",
+     "year": 2024,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4371784784",
+     "title": "Digital Strategic Initiatives and Digital Resources: Construct Definition and Future Research Directions",
+     "year": 2022,
+     "sim": 0.818
+    }
+   ]
+  },
+  {
+   "id": "A5008471932",
+   "name": "Saeed Khanagha",
+   "institution": "Vrije Universiteit Amsterdam",
+   "fit": {
+    "a1": 0.772
+   },
+   "fit_best": 0.772,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 19,
+    "last_author_share": 0.16,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4376564194",
+     "title": "Strategic leadership in liminal space: Framing exploration of digital opportunities at hierarchical interfaces",
+     "year": 2023,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416912998",
+     "title": "Navigating uncertainty in a nascent ecosystem: How shifting cognitive frames influence an incumbent firm's platform scope strategies",
+     "year": 2025,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400440714",
+     "title": "Identity, Structure and Strategy: A Longitudinal Study of Ericsson’s Ongoing Digital Transformation",
+     "year": 2024,
+     "sim": 0.812
+    }
+   ]
+  },
+  {
+   "id": "A5003106793",
+   "name": "Anders Pehrsson",
+   "institution": "Linnaeus University",
+   "fit": {
+    "a1": 0.738
+   },
+   "fit_best": 0.738,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1985,
+    "career_years": 40,
+    "recent_papers": 11,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386098447",
+     "title": "The General Model for Digital Business Strategy",
+     "year": 2023,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386098220",
+     "title": "Digital Business Strategy Issues of Manufacturing Companies",
+     "year": 2023,
+     "sim": 0.812
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386098254",
+     "title": "Content of This Volume",
+     "year": 2023,
+     "sim": 0.811
+    }
+   ]
+  },
+  {
+   "id": "A5057433158",
+   "name": "Владимир Владимирович Глухов",
+   "institution": "Peter the Great St. Petersburg Polytechnic University",
+   "fit": {
+    "a1": 0.698
+   },
+   "fit_best": 0.698,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 7,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2002, then none until 2013; career counted from 2013"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4308937685",
+     "title": "Digital strategizing of industrial systems based on sustainable eco-innovation and circular business models in the context of the transition to Industry 5.0",
+     "year": 2022,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313498854",
+     "title": "Methodology for strategic management of the digital potential of complex economic systems based on the platform concept",
+     "year": 2023,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380788970",
+     "title": "Industrial Enterprise Digital Transformation Navigator: Stages and Tools for Strategic Change",
+     "year": 2023,
+     "sim": 0.779
+    }
+   ]
+  },
+  {
+   "id": "A5110608981",
+   "name": "T. A. Gileva",
+   "institution": "Financial University",
+   "fit": {
+    "a1": 0.681
+   },
+   "fit_best": 0.681,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 13,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2006, then none until 2014; career counted from 2014"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399354533",
+     "title": "FRAMEWORK FOR THE DEVELOPMENT OF DIGITAL STRATEGIES FOR INDUSTRIAL COMPANIES: PRINCIPLES, METHODS AND TOOLS",
+     "year": 2024,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313498854",
+     "title": "Methodology for strategic management of the digital potential of complex economic systems based on the platform concept",
+     "year": 2023,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4417193940",
+     "title": "Digital servitisation strategy: Approaches to development and implementation",
+     "year": 2025,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
+   "id": "A5089420224",
+   "name": "Elena Nikolaevna Sheremetyeva",
+   "institution": "Samara State University of Economics",
+   "fit": {
+    "a1": 0.669
+   },
+   "fit_best": 0.669,
+   "whole_rank": 21,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 12,
+    "last_author_share": 0.05,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4361275827",
+     "title": "Digital strategy of enterprise: realities and opportunities for transformation",
+     "year": 2023,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400855911",
+     "title": "Dominant of Digital Transformation of Strategic Management",
+     "year": 2024,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401478792",
+     "title": "Managing the Data Economy in Management",
+     "year": 2024,
+     "sim": 0.778
+    }
+   ]
+  },
+  {
+   "id": "A5067318283",
+   "name": "A. V. Babkin",
+   "institution": "Peter the Great St. Petersburg Polytechnic University",
+   "fit": {
+    "a1": 0.656
+   },
+   "fit_best": 0.656,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 18,
+    "last_author_share": 0.16,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4313498854",
+     "title": "Methodology for strategic management of the digital potential of complex economic systems based on the platform concept",
+     "year": 2023,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413080569",
+     "title": "A Structural-Functional Model for Managing Digital Maturity in a Cluster-Based, Innovation-Active Industrial Ecosystem within Industry 5.0",
+     "year": 2025,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3210001572",
+     "title": "Information-Infrastructure Mechanism for Managing Industrial Enterprise Self-Development in the Setting of Digitization",
+     "year": 2021,
+     "sim": 0.771
+    }
+   ]
+  },
+  {
+   "id": "A5047009220",
+   "name": "Elena Shkarupeta",
+   "institution": "Peter the Great St. Petersburg Polytechnic University",
+   "fit": {
+    "a1": 0.65
+   },
+   "fit_best": 0.65,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 45,
+    "last_author_share": 0.26,
+    "supervises": 4,
+    "orcid_title": "Ведущий научный сотрудник",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4313498854",
+     "title": "Methodology for strategic management of the digital potential of complex economic systems based on the platform concept",
+     "year": 2023,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413080569",
+     "title": "A Structural-Functional Model for Managing Digital Maturity in a Cluster-Based, Innovation-Active Industrial Ecosystem within Industry 5.0",
+     "year": 2025,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4415104216",
+     "title": "A conceptual framework for assessing and managing the intelligence maturity of industrial ecosystems",
+     "year": 2025,
+     "sim": 0.763
+    }
+   ]
+  },
+  {
+   "id": "A5062948120",
+   "name": "Markus Pertlwieser",
+   "institution": null,
+   "fit": {
+    "a1": 0.646
+   },
+   "fit_best": 0.646,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 0,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2010-2011, then none until 2020; career counted from 2020; no papers 2023-2025"
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4285145507",
+     "title": "Wirtschaft: Digitale Plattformen brauchen neue Strategien",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285308674",
+     "title": "Das Richtige digitalisieren: Eine ‚Masterclass‘ zur digitalen Transformation der Wirtschaft",
+     "year": 2022,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285124136",
+     "title": "Neuer Daseinszweck, Beidhändigkeit und das Handwerk der Strategie",
+     "year": 2022,
+     "sim": 0.718
+    }
+   ]
+  },
+  {
+   "id": "A5019548704",
+   "name": "Julian Birkinshaw",
+   "institution": "London Business School",
+   "fit": {
+    "a1": 0.643
+   },
+   "fit_best": 0.643,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 31,
+    "recent_papers": 23,
+    "last_author_share": 0.36,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1970, then none until 1994; career counted from 1994"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3162743317",
+     "title": "Strategizing in a digital world: Overcoming cognitive barriers, reconfiguring routines and introducing new organizational forms",
+     "year": 2021,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4205291524",
+     "title": "Move fast and break things: Reassessing IB research in the light of the digital revolution",
+     "year": 2022,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400997365",
+     "title": "In response to disruption: how and why companies should carefully assess their strategy towards new technologies",
+     "year": 2023,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5023696913",
+   "name": "Oleksandra Mandych",
+   "institution": "State Biotechnological University",
+   "fit": {
+    "a1": 0.613
+   },
+   "fit_best": 0.613,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 31,
+    "last_author_share": 0.09,
+    "supervises": 0,
+    "orcid_title": "Professor of the Department",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7132844111",
+     "title": "Innovative strategies for developing digital business transformation models",
+     "year": 2025,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392906922",
+     "title": "Competitive strategies for digital adaptation of business processes",
+     "year": 2023,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390415231",
+     "title": "СТРАТЕГІЇ УПРАВЛІННЯ КОМПАНІЯМИ В УМОВАХ РОЗВИТКУ ТА ЦИФРОВОЇ АДАПТАЦІЇ З ШІ",
+     "year": 2023,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5101202188",
+   "name": "Feng Li",
+   "institution": "State Power Investment Corporation (China)",
+   "fit": {
+    "a1": 0.593
+   },
+   "fit_best": 0.593,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 3,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4376253970",
+     "title": "What is digital strategy and does it really matter?",
+     "year": 2023,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4376525913",
+     "title": "The Influence Mechanisms of Policy Guidance on the Innovation Performance of Enterprises: A Case Study on High-Technology Shipbuilding Enterprises",
+     "year": 2023,
+     "sim": 0.723
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392522101",
+     "title": "Exploration and Practice of Digital Management System in New Energy Construction Units Based on the \"Project Portfolio\" Model",
+     "year": 2024,
+     "sim": 0.718
+    }
+   ]
+  },
+  {
+   "id": "A5080467218",
+   "name": "Charles W. F. Baden‐Fuller",
+   "institution": "City St George's, University of London",
+   "fit": {
+    "a1": 0.589
+   },
+   "fit_best": 0.589,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1979,
+    "career_years": 46,
+    "recent_papers": 7,
+    "last_author_share": 0.22,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3162743317",
+     "title": "Strategizing in a digital world: Overcoming cognitive barriers, reconfiguring routines and introducing new organizational forms",
+     "year": 2021,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4307563169",
+     "title": "The dynamics of entrepreneurial networking logics: evidence from United Kingdom high-tech start-ups",
+     "year": 2022,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385217044",
+     "title": "Business Models and Strategy",
+     "year": 2023,
+     "sim": 0.731
+    }
+   ]
+  },
+  {
+   "id": "A5061044501",
+   "name": "Valery Glebovich Larionov",
+   "institution": "Bauman Moscow State Technical University",
+   "fit": {
+    "a1": 0.569
+   },
+   "fit_best": 0.569,
+   "whole_rank": 21,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 1,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1990, then none until 2014; career counted from 2014"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4361275827",
+     "title": "Digital strategy of enterprise: realities and opportunities for transformation",
+     "year": 2023,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4220800608",
+     "title": "Digital transformation of economy: challenges and new reality",
+     "year": 2022,
+     "sim": 0.742
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3139455653",
+     "title": "Innovative ecosystems in digital economy",
+     "year": 2021,
+     "sim": 0.735
+    }
+   ]
+  },
+  {
+   "id": "A5030343120",
+   "name": "Oli Radu Mihalache",
+   "institution": "Vrije Universiteit Amsterdam",
+   "fit": {
+    "a1": 0.565
+   },
+   "fit_best": 0.565,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 1,
+    "last_author_share": 0.58,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3162743317",
+     "title": "Strategizing in a digital world: Overcoming cognitive barriers, reconfiguring routines and introducing new organizational forms",
+     "year": 2021,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3151043958",
+     "title": "Business Model Innovation in Transforming Economies: A Co-evolutionary Perspective for a Global and Digital World",
+     "year": 2021,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4213354994",
+     "title": "International Diversification and MNE Innovativeness: A Contingency Perspective of Foreign Subsidiary Portfolio Characteristics",
+     "year": 2021,
+     "sim": 0.735
+    }
+   ]
+  },
+  {
+   "id": "A5022864575",
+   "name": "Oksana Buhaichuk",
+   "institution": "Zaporizhzhia National University",
+   "fit": {
+    "a1": 0.504
+   },
+   "fit_best": 0.504,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4210301850",
+     "title": "HIERARCHY OF CORPORATE INDICATORS OF DIGITAL TRANSFORMATION IN INDUSTRIAL ENTERPRISES",
+     "year": 2021,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400091713",
+     "title": "PHILOSOPHICAL FOUNDATIONS OF THE ORGANIZATION'S DIGITAL STRATEGY: AXIOLOGICAL, ONTOLOGICAL, HERMENEUTICAL APPROACHES",
+     "year": 2024,
+     "sim": 0.755
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285113585",
+     "title": "Foreign concepts of information (digital) economy",
+     "year": 2022,
+     "sim": 0.719
+    }
+   ]
+  },
+  {
+   "id": "A5057707415",
+   "name": "Henk Volberda",
+   "institution": "University of Amsterdam",
+   "fit": {
+    "a1": 0.465
+   },
+   "fit_best": 0.465,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 35,
+    "recent_papers": 26,
+    "last_author_share": 0.4,
+    "supervises": 8,
+    "orcid_title": "Professor of Strategic Management & Innovation",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399385535",
+     "title": "IT as a driver of R&D processes and strategic renewal",
+     "year": 2024,
+     "sim": 0.747
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387819935",
+     "title": "The dynamics of new sharing economy ventures strategies and ecosystem legitimacy: the case of Airbnb",
+     "year": 2023,
+     "sim": 0.746
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4229055109",
+     "title": "Internal and external interfaces of the executive suite: Advancing research on the porous bounds of strategic leadership",
+     "year": 2022,
+     "sim": 0.744
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5050052345": 5,
+  "A5046464686": null,
+  "A5068013432": 1
+ },
+ "n_close": 24,
+ "truth_funnel": {
+  "A5050052345": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5046464686": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5068013432": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  }
+ }
+}

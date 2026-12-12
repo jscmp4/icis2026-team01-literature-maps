@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:08:35Z",
+ "created": "2026-12-12T19:51:31Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 1929,
-  "people_scored": 120,
-  "cost_usd": 0.0103,
-  "seconds": 125.0,
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 2363,
+  "people_scored": 151,
+  "cost_usd": 0.0,
+  "seconds": 0.7,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 58,
-  "cache_hits": 1,
-  "openalex_budget_left_usd": 0.8446,
-  "papers_embedded_now": 1897,
-  "llm_calls": 2,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 673,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 9.3,
-   "search": 6.47,
-   "embed_part": 103.93,
-   "works_and_embed": 106.12,
-   "score": 0.01,
-   "entities": 0.57,
-   "seniority": 2.55,
-   "network": 0.03,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 0.45,
+   "embedding_only": 0.34,
+   "search_works_embed": 0.57,
+   "score": 0.02,
+   "entities": 0.03,
+   "seniority": 0.02,
+   "network": 0.04,
+   "why_wait": 0.0
   },
   "before_year": 2025,
-  "eval_seconds": 125.1,
-  "pipeline_sha1": "60b0564a98"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.68,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,18 +75,18 @@
    "label": "Facial Tracking VR",
    "query": "Facial tracking in virtual reality enables avatars to reproduce users' facial expressions, raising questions about the fidelity and misrepresentation of faces in immersive environments and their use in workplace collaboration.",
    "papers_found": 50,
-   "n_close": 28,
+   "n_close": 43,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 28 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 43 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Diversity and Inclusion",
    "query": "Diversity, equity, and inclusion research examines how technologies create opportunities and barriers for underrepresented groups, including biased representation of race, gender, and identity in digital systems.",
    "papers_found": 50,
-   "n_close": 16,
+   "n_close": 17,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 16 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 17 close (fit >= 0.4)"
   },
   {
    "id": "a3",
@@ -86,7 +95,7 @@
    "papers_found": 50,
    "n_close": 3,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 3 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 3 close (fit >= 0.4)"
   },
   {
    "id": "a4",
@@ -95,16 +104,16 @@
    "papers_found": 50,
    "n_close": 1,
    "thin": true,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 1 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 1 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Organizational Technology Strategy",
    "query": "Organizations adopting immersive technologies must strategically manage tensions between ethical risks and inclusion opportunities, shaping governance and policies for workplace technology use.",
    "papers_found": 50,
-   "n_close": 10,
+   "n_close": 12,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 10 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 12 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -146,82 +155,85 @@
    "A5006539374",
    "A5008567339",
    "A5013401698",
+   "A5041837927",
+   "A5051220564",
    "A5084265580",
    "A5036046476",
-   "A5036837104",
-   "A5024177158",
-   "A5077833261"
+   "A5036837104"
   ]
  },
  "top_overall": [
-  "A5021137442",
-  "A5080831245",
-  "A5000243641",
-  "A5025158941",
-  "A5035052601",
-  "A5078774956",
-  "A5006539374",
-  "A5024177158",
+  "A5051220564",
+  "A5041837927",
   "A5036046476",
+  "A5008567339",
+  "A5013401698",
   "A5084265580",
-  "A5000219142",
-  "A5058668240",
-  "A5063365669",
-  "A5067209047",
-  "A5111899847",
-  "A5114039009",
-  "A5035549734",
-  "A5082194385",
-  "A5011324963",
-  "A5049232311"
+  "A5024177158",
+  "A5088784875",
+  "A5080831245",
+  "A5108125217",
+  "A5035310515",
+  "A5006539374",
+  "A5021137442",
+  "A5059231094",
+  "A5014222815",
+  "A5052090677",
+  "A5050774052",
+  "A5051866237",
+  "A5001935352",
+  "A5015928985"
  ],
  "teams": {
   "supervisor": {
    "members": [
-    "A5021137442",
-    "A5080831245",
+    "A5051220564",
+    "A5000243641",
+    "A5045817768",
     "A5011861720",
     "A5112829030"
    ],
    "covers": {
-    "a1": "A5080831245",
-    "a2": "A5021137442",
+    "a1": "A5000243641",
+    "a2": "A5045817768",
     "a3": "A5011861720",
     "a4": "A5112829030",
-    "a5": "A5080831245"
+    "a5": "A5051220564"
    },
    "missing": []
   },
   "reviewer": {
    "members": [
-    "A5021137442",
-    "A5069675652",
+    "A5051220564",
+    "A5000243641",
+    "A5045817768",
     "A5013700307",
     "A5112829030"
    ],
    "covers": {
-    "a1": "A5021137442",
-    "a2": "A5021137442",
+    "a1": "A5000243641",
+    "a2": "A5045817768",
     "a3": "A5013700307",
     "a4": "A5112829030",
-    "a5": "A5069675652"
+    "a5": "A5051220564"
    },
    "missing": [],
-   "early_pick": "A5069675652"
+   "early_pick": "A5013700307"
   },
   "collaborator": {
    "members": [
-    "A5021137442",
-    "A5069675652",
+    "A5051220564",
+    "A5000243641",
+    "A5045817768",
     "A5013700307",
     "A5112829030"
    ],
    "covers": {
-    "a1": "A5021137442",
-    "a2": "A5021137442",
+    "a1": "A5000243641",
+    "a2": "A5045817768",
     "a3": "A5013700307",
     "a4": "A5112829030",
-    "a5": "A5069675652"
+    "a5": "A5051220564"
    },
    "missing": []
   }
@@ -237,10 +249,21 @@
     "A5067209047",
     "A5082194385"
    ],
-   "label": "Arts et Métiers"
+   "label": "Facial Tracking VR"
   },
   {
    "id": 2,
+   "members": [
+    "A5001935352",
+    "A5014222815",
+    "A5049232311",
+    "A5051866237",
+    "A5052090677"
+   ],
+   "label": "Facial Tracking VR"
+  },
+  {
+   "id": 3,
    "members": [
     "A5018463448",
     "A5024527237",
@@ -248,162 +271,203 @@
     "A5037982625",
     "A5077012508"
    ],
-   "label": "University of Calgary"
+   "label": "Diversity and Inclusion"
   },
   {
-   "id": 3,
+   "id": 4,
+   "members": [
+    "A5015928985",
+    "A5021983040",
+    "A5037464284",
+    "A5068837454",
+    "A5076494415"
+   ],
+   "label": "Facial Tracking VR"
+  },
+  {
+   "id": 5,
    "members": [
     "A5000243641",
     "A5025158941",
     "A5035052601",
     "A5078774956"
    ],
-   "label": "Centre National de la Recherche Scientifique"
+   "label": "Facial Tracking VR"
   },
   {
-   "id": 4,
+   "id": 6,
    "members": [
     "A5043967979",
     "A5100659445",
     "A5111899847",
     "A5114039009"
    ],
-   "label": "Hewlett-Packard (United States)"
+   "label": "Facial Tracking VR"
   },
   {
-   "id": 5,
+   "id": 7,
    "members": [
     "A5020263650",
     "A5054107289",
     "A5056546537",
     "A5090454311"
    ],
-   "label": "City University of New York"
+   "label": "Facial Tracking VR"
   },
   {
-   "id": 6,
+   "id": 8,
    "members": [
     "A5045817768",
     "A5070371256",
     "A5080622233"
    ],
-   "label": "American University"
+   "label": "Diversity and Inclusion"
   },
   {
-   "id": 7,
+   "id": 9,
    "members": [
     "A5021137442",
     "A5023096250",
     "A5070894448"
    ],
-   "label": "University of Copenhagen"
+   "label": "Diversity and Inclusion"
   },
   {
-   "id": 8,
+   "id": 10,
    "members": [
     "A5011861720",
     "A5013700307",
     "A5053804154"
    ],
-   "label": null
+   "label": "AI Ethics Frameworks"
   },
   {
-   "id": 9,
+   "id": 11,
    "members": [
     "A5008567339",
     "A5013401698",
     "A5036046476"
    ],
-   "label": "University of South-Eastern Norway"
-  },
-  {
-   "id": 10,
-   "members": [
-    "A5020492027",
-    "A5064051745"
-   ],
-   "label": null
-  },
-  {
-   "id": 11,
-   "members": [
-    "A5069675652",
-    "A5077833261"
-   ],
-   "label": null
+   "label": "Organizational Technology Strategy"
   },
   {
    "id": 12,
    "members": [
-    "A5006539374",
-    "A5036837104"
+    "A5020492027",
+    "A5064051745"
    ],
-   "label": null
+   "label": "Facial Tracking VR"
   },
   {
    "id": 13,
    "members": [
-    "A5023154495",
-    "A5024177158"
+    "A5041837927",
+    "A5051220564"
    ],
-   "label": null
+   "label": "Facial Tracking VR"
   },
   {
    "id": 14,
    "members": [
-    "A5043278125",
-    "A5084265580"
+    "A5069675652",
+    "A5077833261"
    ],
-   "label": null
+   "label": "Organizational Technology Strategy"
   },
   {
    "id": 15,
    "members": [
-    "A5035549734"
+    "A5035310515",
+    "A5088784875"
    ],
-   "label": null
+   "label": "Facial Tracking VR"
   },
   {
    "id": 16,
    "members": [
-    "A5049232311"
+    "A5006539374",
+    "A5036837104"
    ],
-   "label": null
+   "label": "Organizational Technology Strategy"
   },
   {
    "id": 17,
    "members": [
-    "A5060280374"
+    "A5023154495",
+    "A5024177158"
    ],
-   "label": null
+   "label": "Diversity and Inclusion"
   },
   {
    "id": 18,
    "members": [
-    "A5034887321"
+    "A5043278125",
+    "A5084265580"
    ],
-   "label": null
+   "label": "Diversity and Inclusion"
   },
   {
    "id": 19,
    "members": [
-    "A5080831245"
+    "A5035549734"
    ],
-   "label": null
+   "label": "Facial Tracking VR"
   },
   {
    "id": 20,
    "members": [
-    "A5014181953"
+    "A5060280374"
    ],
-   "label": null
+   "label": "Facial Tracking VR"
   },
   {
    "id": 21,
    "members": [
+    "A5034887321"
+   ],
+   "label": "Diversity and Inclusion"
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5080831245"
+   ],
+   "label": "Organizational Technology Strategy"
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5050774052"
+   ],
+   "label": "Facial Tracking VR"
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5014181953"
+   ],
+   "label": "Diversity and Inclusion"
+  },
+  {
+   "id": 25,
+   "members": [
+    "A5059231094"
+   ],
+   "label": "Facial Tracking VR"
+  },
+  {
+   "id": 26,
+   "members": [
+    "A5108125217"
+   ],
+   "label": "Diversity and Inclusion"
+  },
+  {
+   "id": 27,
+   "members": [
     "A5112829030"
    ],
-   "label": null
+   "label": "Expert Interviews"
   }
  ],
  "coauthor_edges": [
@@ -446,6 +510,26 @@
    "A5000243641",
    "A5078774956",
    9
+  ],
+  [
+   "A5001935352",
+   "A5014222815",
+   7
+  ],
+  [
+   "A5001935352",
+   "A5049232311",
+   1
+  ],
+  [
+   "A5001935352",
+   "A5051866237",
+   22
+  ],
+  [
+   "A5001935352",
+   "A5052090677",
+   12
   ],
   [
    "A5006539374",
@@ -503,6 +587,36 @@
    1
   ],
   [
+   "A5014222815",
+   "A5051866237",
+   11
+  ],
+  [
+   "A5014222815",
+   "A5052090677",
+   9
+  ],
+  [
+   "A5015928985",
+   "A5021983040",
+   2
+  ],
+  [
+   "A5015928985",
+   "A5037464284",
+   2
+  ],
+  [
+   "A5015928985",
+   "A5068837454",
+   3
+  ],
+  [
+   "A5015928985",
+   "A5076494415",
+   1
+  ],
+  [
    "A5018463448",
    "A5024527237",
    3
@@ -551,6 +665,21 @@
    "A5021137442",
    "A5070894448",
    11
+  ],
+  [
+   "A5021983040",
+   "A5037464284",
+   1
+  ],
+  [
+   "A5021983040",
+   "A5068837454",
+   4
+  ],
+  [
+   "A5021983040",
+   "A5076494415",
+   1
   ],
   [
    "A5023096250",
@@ -603,9 +732,29 @@
    3
   ],
   [
+   "A5035310515",
+   "A5088784875",
+   2
+  ],
+  [
+   "A5037464284",
+   "A5068837454",
+   1
+  ],
+  [
+   "A5037464284",
+   "A5076494415",
+   1
+  ],
+  [
    "A5037982625",
    "A5077012508",
    62
+  ],
+  [
+   "A5041837927",
+   "A5051220564",
+   32
   ],
   [
    "A5043278125",
@@ -636,6 +785,11 @@
    "A5045817768",
    "A5080622233",
    6
+  ],
+  [
+   "A5051866237",
+   "A5052090677",
+   11
   ],
   [
    "A5054107289",
@@ -683,6 +837,11 @@
    5
   ],
   [
+   "A5068837454",
+   "A5076494415",
+   1
+  ],
+  [
    "A5069675652",
    "A5077833261",
    1
@@ -718,6 +877,7 @@
     "a1": 0.936
    },
    "fit_best": 0.936,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -731,7 +891,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -760,11 +920,12 @@
   {
    "id": "A5025158941",
    "name": "Olivier Augereau",
-   "institution": "École Centrale de Nantes",
+   "institution": "Centre National de la Recherche Scientifique",
    "fit": {
     "a1": 0.936
    },
    "fit_best": 0.936,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -775,10 +936,10 @@
     "recent_papers": 22,
     "last_author_share": 0.09,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -812,6 +973,7 @@
     "a1": 0.936
    },
    "fit_best": 0.936,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -825,7 +987,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -859,6 +1021,7 @@
     "a1": 0.936
    },
    "fit_best": 0.936,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -869,10 +1032,10 @@
     "recent_papers": 18,
     "last_author_share": 0.55,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -906,6 +1069,7 @@
     "a1": 0.862
    },
    "fit_best": 0.862,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -916,7 +1080,7 @@
     "recent_papers": 3,
     "last_author_share": 0.33,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Postdoctoral researcher",
     "note": null
    },
    "circle": 1,
@@ -953,6 +1117,7 @@
     "a1": 0.862
    },
    "fit_best": 0.862,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -963,7 +1128,7 @@
     "recent_papers": 13,
     "last_author_share": 0.15,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
    "circle": 1,
@@ -1000,6 +1165,7 @@
     "a1": 0.862
    },
    "fit_best": 0.862,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1010,7 +1176,7 @@
     "recent_papers": 11,
     "last_author_share": 0.06,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
    "circle": 1,
@@ -1047,6 +1213,7 @@
     "a1": 0.862
    },
    "fit_best": 0.862,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1094,6 +1261,7 @@
     "a1": 0.86
    },
    "fit_best": 0.86,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1107,7 +1275,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2001, then none until 2007; career counted from 2007"
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -1141,6 +1309,7 @@
     "a1": 0.86
    },
    "fit_best": 0.86,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1154,7 +1323,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -1181,194 +1350,6 @@
    ]
   },
   {
-   "id": "A5035549734",
-   "name": "Yuanjie Wu",
-   "institution": "University of Canterbury",
-   "fit": {
-    "a1": 0.842
-   },
-   "fit_best": 0.842,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2011,
-    "career_years": 13,
-    "recent_papers": 7,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 15,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W3151386648",
-     "title": "Using a Fully Expressive Avatar to Collaborate in Virtual Reality: Evaluation of Task Performance, Presence, and Attraction",
-     "year": 2021,
-     "sim": 0.884
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3154451038",
-     "title": "Development and evaluation of a fully expressive avatar control system for communication and collaboration in virtual reality",
-     "year": 2020,
-     "sim": 0.826
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4383650259",
-     "title": "Exploring Virtual Reality (VR) to Foster Attention in Math Practice – Comparing a VR to a Non-VR Game",
-     "year": 2023,
-     "sim": 0.754
-    }
-   ]
-  },
-  {
-   "id": "A5082194385",
-   "name": "Sylvain Fleury",
-   "institution": "Arts et Métiers",
-   "fit": {
-    "a1": 0.826
-   },
-   "fit_best": 0.826,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2011,
-    "career_years": 13,
-    "recent_papers": 25,
-    "last_author_share": 0.1,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 2004, then none until 2011; career counted from 2011"
-   },
-   "circle": 1,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W3196158305",
-     "title": "Impact of avatar facial anthropomorphism on body ownership, attractiveness and social presence in collaborative tasks in immersive virtual environments",
-     "year": 2021,
-     "sim": 0.852
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3161006655",
-     "title": "Impact of Avatar Anthropomorphism and Task Type on Social Presence in Immersive Collaborative Virtual Environments",
-     "year": 2021,
-     "sim": 0.849
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3159747218",
-     "title": "CRUX: a creativity and user experience model",
-     "year": 2021,
-     "sim": 0.777
-    }
-   ]
-  },
-  {
-   "id": "A5011324963",
-   "name": "Simon Richir",
-   "institution": "Arts et Métiers",
-   "fit": {
-    "a1": 0.731
-   },
-   "fit_best": 0.731,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2001,
-    "career_years": 23,
-    "recent_papers": 25,
-    "last_author_share": 0.82,
-    "supervises": 8,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 1994, then none until 2001; career counted from 2001"
-   },
-   "circle": 1,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W3161006655",
-     "title": "Impact of Avatar Anthropomorphism and Task Type on Social Presence in Immersive Collaborative Virtual Environments",
-     "year": 2021,
-     "sim": 0.849
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3159747218",
-     "title": "CRUX: a creativity and user experience model",
-     "year": 2021,
-     "sim": 0.777
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4296691852",
-     "title": "Studying the effect of symmetry in team structures on collaborative tasks in virtual reality",
-     "year": 2022,
-     "sim": 0.774
-    }
-   ]
-  },
-  {
-   "id": "A5049232311",
-   "name": "Xueni Pan",
-   "institution": "Goldsmiths University of London",
-   "fit": {
-    "a1": 0.724
-   },
-   "fit_best": 0.724,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2006,
-    "career_years": 18,
-    "recent_papers": 18,
-    "last_author_share": 0.5,
-    "supervises": 7,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 16,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4224285610",
-     "title": "Visual Fidelity Effects on Expressive Self-avatar in Virtual Reality: First Impressions Matter",
-     "year": 2022,
-     "sim": 0.814
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4225136053",
-     "title": "Nice is Different than Good: Longitudinal Communicative Effects of Realistic and Cartoon Avatars in Real Mixed Reality Work Meetings",
-     "year": 2022,
-     "sim": 0.811
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3213050300",
-     "title": "Editorial: Meeting Remotely—The Challenges of Optimal Avatar Interaction in VR",
-     "year": 2021,
-     "sim": 0.804
-    }
-   ]
-  },
-  {
    "id": "A5045817768",
    "name": "Filippo Trevisan",
    "institution": "American University",
@@ -1376,6 +1357,7 @@
     "a2": 0.705
    },
    "fit_best": 0.705,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1386,10 +1368,10 @@
     "recent_papers": 13,
     "last_author_share": 0.19,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 6,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1401,17 +1383,17 @@
     },
     {
      "aspect": "a2",
-     "work_id": "W4391904105",
-     "title": "Introduction to the Minitrack on Culture, Identity, and Inclusion",
-     "year": 2023,
-     "sim": 0.784
+     "work_id": "W4211148882",
+     "title": "Beyond accessibility: Exploring digital inclusivity in US progressive politics",
+     "year": 2022,
+     "sim": 0.763
     },
     {
      "aspect": "a2",
-     "work_id": "W4220746809",
-     "title": "Introduction to the Minitrack on Culture, Identity, and Inclusion",
-     "year": 2022,
-     "sim": 0.766
+     "work_id": "W3039836748",
+     "title": "Technology and accessibility in global governance and human rights: the experience of disability rights advocates",
+     "year": 2020,
+     "sim": 0.739
     }
    ]
   },
@@ -1423,6 +1405,7 @@
     "a2": 0.705
    },
    "fit_best": 0.705,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1436,7 +1419,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1448,28 +1431,29 @@
     },
     {
      "aspect": "a2",
-     "work_id": "W4391904105",
-     "title": "Introduction to the Minitrack on Culture, Identity, and Inclusion",
-     "year": 2023,
-     "sim": 0.784
+     "work_id": "W4230603318",
+     "title": "Researching Internet Governance: Methods, Frameworks, Futures",
+     "year": 2020,
+     "sim": 0.681
     },
     {
      "aspect": "a2",
-     "work_id": "W4220746809",
-     "title": "Introduction to the Minitrack on Culture, Identity, and Inclusion",
+     "work_id": "W4296761114",
+     "title": "Inclusive Anticipatory Governance: Cyber Technologies, Absorptive Capacities & The Case of the United Nations Open-Ended Working Group re: ICTS",
      "year": 2022,
-     "sim": 0.766
+     "sim": 0.674
     }
    ]
   },
   {
    "id": "A5080622233",
    "name": "Derrick L. Cogburn",
-   "institution": "Texas State University",
+   "institution": "American University",
    "fit": {
     "a2": 0.705
    },
    "fit_best": 0.705,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1483,7 +1467,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1495,28 +1479,125 @@
     },
     {
      "aspect": "a2",
-     "work_id": "W4391904105",
-     "title": "Introduction to the Minitrack on Culture, Identity, and Inclusion",
-     "year": 2023,
-     "sim": 0.784
+     "work_id": "W3039836748",
+     "title": "Technology and accessibility in global governance and human rights: the experience of disability rights advocates",
+     "year": 2020,
+     "sim": 0.739
     },
     {
      "aspect": "a2",
-     "work_id": "W4220746809",
-     "title": "Introduction to the Minitrack on Culture, Identity, and Inclusion",
+     "work_id": "W4252434673",
+     "title": "Introduction to the Minitrack on Distributed Collaboration in Organizations and Networks",
+     "year": 2020,
+     "sim": 0.689
+    }
+   ]
+  },
+  {
+   "id": "A5014222815",
+   "name": "Julie Williamson",
+   "institution": "University of Glasgow",
+   "fit": {
+    "a1": 0.635
+   },
+   "fit_best": 0.635,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 20,
+    "last_author_share": 0.37,
+    "supervises": 4,
+    "orcid_title": "Professor of Immersive Interaction",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3119894974",
+     "title": "Proxemics and Social Interactions in an Instrumented Virtual Reality Workshop",
+     "year": 2021,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283321124",
+     "title": "Exploring Attitudes Towards Increasing User Awareness of Reality From Within Virtual Reality",
      "year": 2022,
-     "sim": 0.766
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4225163490",
+     "title": "Digital Proxemics: Designing Social and Collaborative Interaction in Virtual Environments",
+     "year": 2022,
+     "sim": 0.782
+    }
+   ]
+  },
+  {
+   "id": "A5052090677",
+   "name": "Joseph O’Hagan",
+   "institution": "University of Glasgow",
+   "fit": {
+    "a1": 0.626
+   },
+   "fit_best": 0.626,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 14,
+    "last_author_share": 0.05,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4283321124",
+     "title": "Exploring Attitudes Towards Increasing User Awareness of Reality From Within Virtual Reality",
+     "year": 2022,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4323966618",
+     "title": "BANS: Evaluation of Bystander Awareness Notification Systems for Productivity in VR",
+     "year": 2023,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4225163490",
+     "title": "Digital Proxemics: Designing Social and Collaborative Interaction in Virtual Environments",
+     "year": 2022,
+     "sim": 0.782
     }
    ]
   },
   {
    "id": "A5077012508",
    "name": "Tanvir Chowdhury Turin",
-   "institution": "Western University",
+   "institution": "University of Calgary",
    "fit": {
     "a2": 0.608
    },
    "fit_best": 0.608,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1524,13 +1605,13 @@
    "seniority": {
     "first_year": 2006,
     "career_years": 18,
-    "recent_papers": 30,
-    "last_author_share": 0.73,
-    "supervises": 10,
-    "orcid_title": null,
+    "recent_papers": 69,
+    "last_author_share": 0.6,
+    "supervises": 16,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1557,6 +1638,106 @@
    ]
   },
   {
+   "id": "A5051220564",
+   "name": "Ben Egliston",
+   "institution": "The University of Sydney",
+   "fit": {
+    "a1": 0.6,
+    "a5": 0.469
+   },
+   "fit_best": 0.6,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 28,
+    "last_author_share": 0.56,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401428977",
+     "title": "Governing Social Virtual Reality: Preparing for the Content, Conduct and Design Challenges of Immersive Social Media",
+     "year": 2024,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4401428990",
+     "title": "Regulating Social VR: Limitations and Tensions in Global Policy and Governance",
+     "year": 2024,
+     "sim": 0.752
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401428926",
+     "title": "Designing for Safety, Privacy and Inclusivity in Social VR",
+     "year": 2024,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5041837927",
+   "name": "Marcus Carter",
+   "institution": "The University of Sydney",
+   "fit": {
+    "a1": 0.594,
+    "a5": 0.469
+   },
+   "fit_best": 0.594,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 28,
+    "last_author_share": 0.35,
+    "supervises": 3,
+    "orcid_title": "Lecturer in Digital Cultures",
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401428977",
+     "title": "Governing Social Virtual Reality: Preparing for the Content, Conduct and Design Challenges of Immersive Social Media",
+     "year": 2024,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4401428990",
+     "title": "Regulating Social VR: Limitations and Tensions in Global Policy and Governance",
+     "year": 2024,
+     "sim": 0.752
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401428926",
+     "title": "Designing for Safety, Privacy and Inclusivity in Social VR",
+     "year": 2024,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
    "id": "A5069675652",
    "name": "Sanna J. Ali",
    "institution": "Stanford University",
@@ -1564,6 +1745,7 @@
     "a5": 0.591
    },
    "fit_best": 0.591,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1577,7 +1759,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2012, then none until 2023; career counted from 2023"
    },
-   "circle": 11,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -1598,6 +1780,7 @@
     "a2": 0.584
    },
    "fit_best": 0.584,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1"
@@ -1612,7 +1795,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -1639,6 +1822,102 @@
    ]
   },
   {
+   "id": "A5051866237",
+   "name": "Mark McGill",
+   "institution": "University of Glasgow",
+   "fit": {
+    "a1": 0.584
+   },
+   "fit_best": 0.584,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 60,
+    "last_author_share": 0.18,
+    "supervises": 3,
+    "orcid_title": "Senior Lecturer in Human-Computer Interaction and Extended Reality (XR)",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4402721850",
+     "title": "Exploring User Placement for VR Remote Collaboration in a Constrained Passenger Space",
+     "year": 2024,
+     "sim": 0.786
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4366550012",
+     "title": "Re-Evaluating VR User Awareness Needs During Bystander Interactions",
+     "year": 2023,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396218106",
+     "title": "Exploring the Perspectives of Social VR-Aware Non-Parent Adults and Parents on Children's Use of Social Virtual Reality",
+     "year": 2024,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5088784875",
+   "name": "Erick José Ramirez",
+   "institution": "Santa Clara University",
+   "fit": {
+    "a1": 0.583
+   },
+   "fit_best": 0.583,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 5,
+    "last_author_share": 0.22,
+    "supervises": 1,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4200134858",
+     "title": "Why It's Unethical to Use VR and AR as “Empathy” Machines",
+     "year": 2021,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3214889115",
+     "title": "AR and the Future of Selves",
+     "year": 2021,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3156724185",
+     "title": "What it’s like to be a _____: why it’s (often) unethical to use VR as an empathy nudging tool",
+     "year": 2021,
+     "sim": 0.769
+    }
+   ]
+  },
+  {
    "id": "A5018463448",
    "name": "Mohammad M. H. Raihan",
    "institution": "University of Calgary",
@@ -1646,6 +1925,7 @@
     "a2": 0.571
    },
    "fit_best": 0.571,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1656,10 +1936,10 @@
     "recent_papers": 16,
     "last_author_share": 0.18,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Faculty",
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1693,6 +1973,7 @@
     "a2": 0.571
    },
    "fit_best": 0.571,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1703,10 +1984,10 @@
     "recent_papers": 3,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Project Manager, Digital Equity",
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1740,6 +2021,7 @@
     "a2": 0.569
    },
    "fit_best": 0.569,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1750,10 +2032,10 @@
     "recent_papers": 15,
     "last_author_share": 0.67,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Postdoctoral researcher",
     "note": null
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -1782,11 +2064,12 @@
   {
    "id": "A5070894448",
    "name": "María Menéndez-Blanco",
-   "institution": "University of Lisbon",
+   "institution": "Free University of Bozen-Bolzano",
    "fit": {
     "a2": 0.569
    },
    "fit_best": 0.569,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1797,10 +2080,10 @@
     "recent_papers": 21,
     "last_author_share": 0.08,
     "supervises": 0,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -1834,6 +2117,7 @@
     "a2": 0.552
    },
    "fit_best": 0.552,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1842,12 +2126,12 @@
     "first_year": 2004,
     "career_years": 20,
     "recent_papers": 26,
-    "last_author_share": 0.43,
+    "last_author_share": 0.28,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 18,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -1874,6 +2158,102 @@
    ]
   },
   {
+   "id": "A5015928985",
+   "name": "Fotis Liarokapis",
+   "institution": "CYENS Centre of Excellence",
+   "fit": {
+    "a1": 0.544
+   },
+   "fit_best": 0.544,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 27,
+    "last_author_share": 0.59,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4367662610",
+     "title": "The Funneling Effect: A prototype implementation of an illusory sense of touch in virtual reality",
+     "year": 2023,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386251001",
+     "title": "Assessing User Experience and Cognitive Workload in Virtual Reality Digital Storytelling",
+     "year": 2023,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390693544",
+     "title": "Mixed Reality, Gamified Presence, and Storytelling for Virtual Museums",
+     "year": 2024,
+     "sim": 0.751
+    }
+   ]
+  },
+  {
+   "id": "A5001935352",
+   "name": "Mohamed Khamis",
+   "institution": "University of Glasgow",
+   "fit": {
+    "a1": 0.536
+   },
+   "fit_best": 0.536,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 66,
+    "last_author_share": 0.47,
+    "supervises": 10,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4366550012",
+     "title": "Re-Evaluating VR User Awareness Needs During Bystander Interactions",
+     "year": 2023,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396218106",
+     "title": "Exploring the Perspectives of Social VR-Aware Non-Parent Adults and Parents on Children's Use of Social Virtual Reality",
+     "year": 2024,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4377996800",
+     "title": "GazeCast: Using Mobile Devices to Allow Gaze-based Interaction on Public Displays",
+     "year": 2023,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
    "id": "A5013700307",
    "name": "Monica Beltrametti",
    "institution": null,
@@ -1881,6 +2261,7 @@
     "a3": 0.525
    },
    "fit_best": 0.525,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1894,7 +2275,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -1915,6 +2296,7 @@
     "a5": 0.518
    },
    "fit_best": 0.518,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -1929,7 +2311,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 19,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -1956,6 +2338,54 @@
    ]
   },
   {
+   "id": "A5050774052",
+   "name": "Aimee Kendall Roundtree",
+   "institution": "Texas State University",
+   "fit": {
+    "a1": 0.514
+   },
+   "fit_best": 0.514,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 8,
+    "last_author_share": 0.4,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 23,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3189736840",
+     "title": "Ethics and Facial Recognition Technology: An Integrative Review",
+     "year": 2021,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3184638748",
+     "title": "Testing Facial Recognition Software for Young Adults and Adolescents: An Integrative Review",
+     "year": 2021,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4382563484",
+     "title": "User Expectations of Facial Recognition in Schools and Universities: Mixed Methods Analysis",
+     "year": 2023,
+     "sim": 0.737
+    }
+   ]
+  },
+  {
    "id": "A5011861720",
    "name": "Josh Cowls",
    "institution": "University of Oxford",
@@ -1963,6 +2393,7 @@
     "a3": 0.503
    },
    "fit_best": 0.503,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1971,12 +2402,12 @@
     "first_year": 2014,
     "career_years": 10,
     "recent_papers": 9,
-    "last_author_share": 0.1,
+    "last_author_share": 0.08,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -1995,22 +2426,23 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4231586238",
-     "title": "A Unified Framework of Five Principles for AI in Society",
+     "work_id": "W4236029148",
+     "title": "The 2020 Yearbook of the Digital Ethics Lab",
      "year": 2021,
-     "sim": 0.747
+     "sim": 0.708
     }
    ]
   },
   {
    "id": "A5006539374",
    "name": "Eric Hawkinson",
-   "institution": "Boise State University",
+   "institution": "Kyoto University of Foreign Studies",
    "fit": {
     "a1": 0.419,
     "a5": 0.497
    },
    "fit_best": 0.497,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -2022,10 +2454,10 @@
     "recent_papers": 13,
     "last_author_share": 0.29,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Adjunct Professor",
     "note": null
    },
-   "circle": 12,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -2060,6 +2492,7 @@
     "a5": 0.416
    },
    "fit_best": 0.489,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a5"
@@ -2071,10 +2504,10 @@
     "recent_papers": 17,
     "last_author_share": 0.08,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Senior Research Fellow",
     "note": null
    },
-   "circle": 13,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -2108,6 +2541,7 @@
     "a5": 0.479
    },
    "fit_best": 0.479,
+   "whole_rank": 9,
    "aspects_covered": [
     "a5"
    ],
@@ -2115,13 +2549,13 @@
    "seniority": {
     "first_year": 1996,
     "career_years": 28,
-    "recent_papers": 30,
-    "last_author_share": 0.55,
+    "recent_papers": 49,
+    "last_author_share": 0.44,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 9,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -2155,6 +2589,7 @@
     "a5": 0.479
    },
    "fit_best": 0.479,
+   "whole_rank": 9,
    "aspects_covered": [
     "a5"
    ],
@@ -2165,10 +2600,10 @@
     "recent_papers": 17,
     "last_author_share": 0.45,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor of Research Ethics and Research Integrity",
     "note": null
    },
-   "circle": 9,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -2203,6 +2638,7 @@
     "a5": 0.423
    },
    "fit_best": 0.476,
+   "whole_rank": 9,
    "aspects_covered": [
     "a1",
     "a5"
@@ -2217,7 +2653,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -2252,6 +2688,7 @@
     "a5": 0.425
    },
    "fit_best": 0.471,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a5"
@@ -2261,12 +2698,12 @@
     "first_year": 1998,
     "career_years": 26,
     "recent_papers": 27,
-    "last_author_share": 0.31,
-    "supervises": 2,
+    "last_author_share": 0.27,
+    "supervises": 4,
     "orcid_title": null,
     "note": null
    },
-   "circle": 14,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -2293,6 +2730,143 @@
    ]
   },
   {
+   "id": "A5035310515",
+   "name": "Miles Elliott",
+   "institution": "Santa Clara University",
+   "fit": {
+    "a1": 0.466
+   },
+   "fit_best": 0.466,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3156724185",
+     "title": "What it’s like to be a _____: why it’s (often) unethical to use VR as an empathy nudging tool",
+     "year": 2021,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3162026166",
+     "title": "An Ethical Code for Commercial VR/AR Applications",
+     "year": 2021,
+     "sim": 0.709
+    }
+   ]
+  },
+  {
+   "id": "A5059231094",
+   "name": "Gal Raz",
+   "institution": "Tel Aviv University",
+   "fit": {
+    "a1": 0.437
+   },
+   "fit_best": 0.437,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 12,
+    "last_author_share": 0.38,
+    "supervises": 3,
+    "orcid_title": "PI",
+    "note": null
+   },
+   "circle": 25,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3111716660",
+     "title": "Author response for \"The moving learner: Object manipulation in virtual reality improves vocabulary learning\"",
+     "year": 2020,
+     "sim": 0.742
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3112958922",
+     "title": "The moving learner: Object manipulation in virtual reality improves vocabulary learning",
+     "year": 2020,
+     "sim": 0.728
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380154165",
+     "title": "Subjective and pupillometric markers of arousal during movie viewing reveal common brain patterns",
+     "year": 2023,
+     "sim": 0.694
+    }
+   ]
+  },
+  {
+   "id": "A5108125217",
+   "name": "Lisa Nakamura",
+   "institution": "University of Michigan",
+   "fit": {
+    "a2": 0.426
+   },
+   "fit_best": 0.426,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 5,
+    "last_author_share": 0.33,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 26,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4308319328",
+     "title": "Systemic and Epistemic Racism in the History of Technology",
+     "year": 2022,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4285564608",
+     "title": "13. “Alllooksame”? Mediating Asian American Visual Cultures of Race on the Web",
+     "year": 2020,
+     "sim": 0.732
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4285791773",
+     "title": "Chapter 2 Cultural Difference, Theory, and Cyberculture Studies: A Case of Mutual Repulsion",
+     "year": 2022,
+     "sim": 0.721
+    }
+   ]
+  },
+  {
    "id": "A5036837104",
    "name": "Jay Klaphake",
    "institution": "Kyoto University of Foreign Studies",
@@ -2300,6 +2874,7 @@
     "a5": 0.417
    },
    "fit_best": 0.417,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2313,7 +2888,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2004, then none until 2010; career counted from 2010"
    },
-   "circle": 12,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -2347,6 +2922,7 @@
     "a4": 0.415
    },
    "fit_best": 0.415,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2360,7 +2936,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 21,
+   "circle": 27,
    "conflict": null,
    "evidence": [
     {
@@ -2394,6 +2970,7 @@
     "a3": 0.404
    },
    "fit_best": 0.404,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2402,12 +2979,12 @@
     "first_year": 1998,
     "career_years": 26,
     "recent_papers": 19,
-    "last_author_share": 0.29,
-    "supervises": 1,
-    "orcid_title": null,
+    "last_author_share": 0.42,
+    "supervises": 4,
+    "orcid_title": "Professor of Law",
     "note": null
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2432,53 +3009,6 @@
      "sim": 0.684
     }
    ]
-  },
-  {
-   "id": "A5077833261",
-   "name": "Andrew Smart",
-   "institution": "Google (United States)",
-   "fit": {
-    "a5": 0.4
-   },
-   "fit_best": 0.4,
-   "aspects_covered": [
-    "a5"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2016,
-    "career_years": 8,
-    "recent_papers": 10,
-    "last_author_share": 0.12,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 2009, then none until 2016; career counted from 2016"
-   },
-   "circle": 11,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a5",
-     "work_id": "W4377009954",
-     "title": "Walking the Walk of AI Ethics: Organizational Challenges and the Individualization of Risk among Ethics Entrepreneurs",
-     "year": 2023,
-     "sim": 0.778
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4366549236",
-     "title": "From Plane Crashes to Algorithmic Harm: Applicability of Safety Engineering Frameworks for Responsible ML",
-     "year": 2023,
-     "sim": 0.686
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4327666588",
-     "title": "The Equitable AI Research Roundtable (EARR): Towards Community-Based Decision Making in Responsible AI Development",
-     "year": 2023,
-     "sim": 0.678
-    }
-   ]
   }
  ],
  "truth_ranks": {
@@ -2489,5 +3019,37 @@
   "A5000269057": null,
   "A5022250559": null
  },
- "n_close": 52
+ "n_close": 68,
+ "truth_funnel": {
+  "A5009459648": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5067925382": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5079048334": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5025995864": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5000269057": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5022250559": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

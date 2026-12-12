@@ -1,0 +1,1365 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:52:22Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 520,
+  "people_scored": 27,
+  "cost_usd": 0.0,
+  "seconds": 0.3,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 300,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.08,
+   "embedding_only": 0.01,
+   "search_works_embed": 0.16,
+   "score": 0.09,
+   "entities": 0.04,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.3,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Practice- and Policy-oriented Abstract Gamification systems such as badge rewards are widely used to encourage user engagement, yet their effectiveness depends heavily on design. This study investigates how badge volume, variety, and valence—the 3Vs—influence knowledge sharing on platforms such as Stack Overflow. Using a structural hidden Markov model with a copula correction for endogeneity, we uncover that badge volume and valence significantly increase both the quantity and quality of user contributions, particularly among inactive and experienced users. However, excessive variety in badge types reduces long-term engagement, suggesting that diversification may dilute motivational focus. Counterfactual simulations reveal that reducing the difficulty of earning answer badges (“volumizing”) enhances contributions, whereas altering the rarity of high-valence badges (e.g., gold) often backfires. These insights highlight the importance of aligning gamification mechanics with user psychology and engagement trajectories. Practically, platforms can personalize badge offerings, offering easy wins for newcomers and prestige rewards for experienced users. Aligning badge incentives with content goals (e.g., Python questions) and visually showcasing rare badge collections can further deepen engagement. Our findings offer actionable guidance for platform designers to refine gamification systems that balance challenge, recognition, and motivation.",
+   "papers_found": 50,
+   "n_close": 26,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 26 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5027068978",
+   "A5049585534",
+   "A5054006651",
+   "A5048891343",
+   "A5111054488",
+   "A5004769409",
+   "A5088010119",
+   "A5085163804",
+   "A5045114890",
+   "A5059580144"
+  ]
+ },
+ "top_overall": [
+  "A5054006651",
+  "A5049585534",
+  "A5027068978",
+  "A5111054488",
+  "A5085163804",
+  "A5024303852",
+  "A5088010119",
+  "A5005646431",
+  "A5059580144",
+  "A5048891343",
+  "A5045114890",
+  "A5100636492",
+  "A5090196793",
+  "A5086952381",
+  "A5004769409",
+  "A5083124500",
+  "A5029925982",
+  "A5041089506",
+  "A5017290939",
+  "A5026376235"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5049585534"
+   ],
+   "covers": {
+    "a1": "A5049585534"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5054006651",
+    "A5027068978",
+    "A5049585534"
+   ],
+   "covers": {
+    "a1": "A5027068978"
+   },
+   "missing": [],
+   "early_pick": "A5054006651"
+  },
+  "collaborator": {
+   "members": [
+    "A5054006651"
+   ],
+   "covers": {
+    "a1": "A5054006651"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5024303852",
+    "A5041089506",
+    "A5045114890",
+    "A5054006651"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5085163804",
+    "A5086952381",
+    "A5100636492",
+    "A5111054488"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5017290939",
+    "A5026376235",
+    "A5029925982",
+    "A5090196793"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5004769409",
+    "A5048891343",
+    "A5058919701"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5059580144",
+    "A5083124500",
+    "A5088010119"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5000343755",
+    "A5015731974",
+    "A5100444393"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5046023786",
+    "A5047273727"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5027068978"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5049585534"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5005646431"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5000343755",
+   "A5015731974",
+   5
+  ],
+  [
+   "A5000343755",
+   "A5100444393",
+   3
+  ],
+  [
+   "A5004769409",
+   "A5048891343",
+   15
+  ],
+  [
+   "A5004769409",
+   "A5058919701",
+   12
+  ],
+  [
+   "A5015731974",
+   "A5100444393",
+   10
+  ],
+  [
+   "A5017290939",
+   "A5026376235",
+   4
+  ],
+  [
+   "A5017290939",
+   "A5029925982",
+   27
+  ],
+  [
+   "A5017290939",
+   "A5090196793",
+   11
+  ],
+  [
+   "A5024303852",
+   "A5041089506",
+   3
+  ],
+  [
+   "A5024303852",
+   "A5045114890",
+   2
+  ],
+  [
+   "A5024303852",
+   "A5054006651",
+   6
+  ],
+  [
+   "A5026376235",
+   "A5029925982",
+   5
+  ],
+  [
+   "A5026376235",
+   "A5090196793",
+   6
+  ],
+  [
+   "A5029925982",
+   "A5090196793",
+   19
+  ],
+  [
+   "A5041089506",
+   "A5045114890",
+   5
+  ],
+  [
+   "A5041089506",
+   "A5054006651",
+   2
+  ],
+  [
+   "A5045114890",
+   "A5054006651",
+   2
+  ],
+  [
+   "A5046023786",
+   "A5047273727",
+   17
+  ],
+  [
+   "A5048891343",
+   "A5058919701",
+   8
+  ],
+  [
+   "A5059580144",
+   "A5083124500",
+   3
+  ],
+  [
+   "A5059580144",
+   "A5088010119",
+   3
+  ],
+  [
+   "A5083124500",
+   "A5088010119",
+   14
+  ],
+  [
+   "A5085163804",
+   "A5086952381",
+   3
+  ],
+  [
+   "A5085163804",
+   "A5100636492",
+   2
+  ],
+  [
+   "A5085163804",
+   "A5111054488",
+   2
+  ],
+  [
+   "A5086952381",
+   "A5100636492",
+   2
+  ],
+  [
+   "A5086952381",
+   "A5111054488",
+   3
+  ],
+  [
+   "A5100636492",
+   "A5111054488",
+   2
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5027068978",
+   "name": "Bo Wen",
+   "institution": "Northern Arizona University",
+   "fit": {
+    "a1": 0.998
+   },
+   "fit_best": 0.998,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388303793",
+     "title": "Contemporaneous effects of gamified reward specificity on knowledge contribution: Evidence from a Q&A community",
+     "year": 2023,
+     "sim": 0.895
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391903381",
+     "title": "Examining Effects of Badge Repeatability and Level on Users’ Knowledge Sharing in Online Q&A Communities",
+     "year": 2023,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401576534",
+     "title": "Influences of Leaderboard Direction on Learning Performance and Satisfaction in Gamified E-Learning",
+     "year": 2024,
+     "sim": 0.837
+    }
+   ]
+  },
+  {
+   "id": "A5049585534",
+   "name": "Langtao Chen",
+   "institution": "Missouri University of Science and Technology",
+   "fit": {
+    "a1": 0.866
+   },
+   "fit_best": 0.866,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 10,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 4 paper(s) in 2004-2005, then none until 2012; career counted from 2012"
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3196834842",
+     "title": "The impact of hierarchical privilege levels and non-hierarchical incentives on continued contribution in online Q&A communities: A motivational model of gamification goals",
+     "year": 2021,
+     "sim": 0.863
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3183200292",
+     "title": "The Effect of Gamification on Knowledge Contribution in Online Q&A Communities: A Perspective of Social Comparison",
+     "year": 2021,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3001268008",
+     "title": "The Impact of Content Commenting on User Continuance in Online Q&A Communities: An Affordance Perspective",
+     "year": 2020,
+     "sim": 0.813
+    }
+   ]
+  },
+  {
+   "id": "A5054006651",
+   "name": "Nicholas Hoernle",
+   "institution": "University of Edinburgh",
+   "fit": {
+    "a1": 0.809
+   },
+   "fit_best": 0.809,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4205446035",
+     "title": "The phantom steering effect in Q&A websites",
+     "year": 2022,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3088940318",
+     "title": "One size does not fit all: A study of badge behavior in stack overflow",
+     "year": 2020,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3011361849",
+     "title": "#Confused and beyond: detecting confusion in course forums using students' hashtags",
+     "year": 2020,
+     "sim": 0.705
+    }
+   ]
+  },
+  {
+   "id": "A5048891343",
+   "name": "Hamza Polat",
+   "institution": "Atatürk University",
+   "fit": {
+    "a1": 0.758
+   },
+   "fit_best": 0.758,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 36,
+    "last_author_share": 0.42,
+    "supervises": 2,
+    "orcid_title": "Associate Proffesor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4313258835",
+     "title": "The Use of Gamification Elements in an Online Introduction to Programming Course",
+     "year": 2022,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239984359",
+     "title": "Games and Gamification in Online Learning",
+     "year": 2023,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7240022463",
+     "title": "Eğitsel Videoların Metaforik İncelenmesi:Öğrenme Deneyimindeki Çeşitlilik",
+     "year": 2024,
+     "sim": 0.71
+    }
+   ]
+  },
+  {
+   "id": "A5111054488",
+   "name": "Jianjun Sun",
+   "institution": "Nanjing University",
+   "fit": {
+    "a1": 0.752
+   },
+   "fit_best": 0.752,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 14,
+    "last_author_share": 0.76,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3093964595",
+     "title": "Does hierarchical badges system affect users’ efforts and opinions? A preliminary study",
+     "year": 2020,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3202970890",
+     "title": "Engaging voluntary contributions in online review platforms: The effects of a hierarchical badges system",
+     "year": 2021,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387512070",
+     "title": "How to poach the talents? Role of social capital and contextual knowledge base",
+     "year": 2023,
+     "sim": 0.736
+    }
+   ]
+  },
+  {
+   "id": "A5004769409",
+   "name": "Halil Kayaduman",
+   "institution": "Inonu University",
+   "fit": {
+    "a1": 0.726
+   },
+   "fit_best": 0.726,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 20,
+    "last_author_share": 0.29,
+    "supervises": 3,
+    "orcid_title": "Assoc. Prof.",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4313258835",
+     "title": "The Use of Gamification Elements in an Online Introduction to Programming Course",
+     "year": 2022,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7240708138",
+     "title": "Açık Eğitsel Kaynak Sunan Platformların Bileşenlerinin İncelenmesi",
+     "year": 2021,
+     "sim": 0.71
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239692055",
+     "title": "Eğitimde sanal dünyalar ve metaverse: Tanımı, olası katkıları ve kullanım örnekleri",
+     "year": 2022,
+     "sim": 0.701
+    }
+   ]
+  },
+  {
+   "id": "A5088010119",
+   "name": "Yao Lu",
+   "institution": "National University of Defense Technology",
+   "fit": {
+    "a1": 0.726
+   },
+   "fit_best": 0.726,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 3,
+    "last_author_share": 0.2,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3215149878",
+     "title": "Motivation under Gamification: An Empirical Study of Developers' Motivations and Contributions in Stack Overflow",
+     "year": 2021,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3096739831",
+     "title": "Haste Makes Waste: An Empirical Study of Fast Answers in Stack Overflow",
+     "year": 2020,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3081769855",
+     "title": "Exploring CQA User Contributions and Their Influence on Answer Distribution.",
+     "year": 2020,
+     "sim": 0.741
+    }
+   ]
+  },
+  {
+   "id": "A5085163804",
+   "name": "Dandan Ma",
+   "institution": "Nanjing University of Finance and Economics",
+   "fit": {
+    "a1": 0.72
+   },
+   "fit_best": 0.72,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 5,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3093964595",
+     "title": "Does hierarchical badges system affect users’ efforts and opinions? A preliminary study",
+     "year": 2020,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3202970890",
+     "title": "Engaging voluntary contributions in online review platforms: The effects of a hierarchical badges system",
+     "year": 2021,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399726162",
+     "title": "Research on information behavior in communities: a scoping review of community types, featured information behavior and research methods",
+     "year": 2024,
+     "sim": 0.695
+    }
+   ]
+  },
+  {
+   "id": "A5045114890",
+   "name": "Gregory Kehne",
+   "institution": "Harvard University",
+   "fit": {
+    "a1": 0.718
+   },
+   "fit_best": 0.718,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 11,
+    "last_author_share": 0.16,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4205446035",
+     "title": "The phantom steering effect in Q&A websites",
+     "year": 2022,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7112512806",
+     "title": "Algorithms for Voting and Group Selection",
+     "year": 2023,
+     "sim": 0.698
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7133205076",
+     "title": "The Distortion of Binomial Voting Defies Expectation",
+     "year": 2023,
+     "sim": 0.697
+    }
+   ]
+  },
+  {
+   "id": "A5059580144",
+   "name": "Zude Li",
+   "institution": "Central South University",
+   "fit": {
+    "a1": 0.697
+   },
+   "fit_best": 0.697,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 0,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3215149878",
+     "title": "Motivation under Gamification: An Empirical Study of Developers' Motivations and Contributions in Stack Overflow",
+     "year": 2021,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3096739831",
+     "title": "Haste Makes Waste: An Empirical Study of Fast Answers in Stack Overflow",
+     "year": 2020,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3002815948",
+     "title": "Improving students’ programming quality with the continuous inspection process: a social coding perspective",
+     "year": 2020,
+     "sim": 0.705
+    }
+   ]
+  },
+  {
+   "id": "A5041089506",
+   "name": "Ariel D. Procaccia",
+   "institution": "Harvard University",
+   "fit": {
+    "a1": 0.672
+   },
+   "fit_best": 0.672,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 30,
+    "recent_papers": 27,
+    "last_author_share": 0.44,
+    "supervises": 7,
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4205446035",
+     "title": "The phantom steering effect in Q&A websites",
+     "year": 2022,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396758689",
+     "title": "Optimal Engagement-Diversity Tradeoffs in Social Media",
+     "year": 2024,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4415798618",
+     "title": "Honor Among Bandits: No-Regret Learning for Online Fair Division",
+     "year": 2024,
+     "sim": 0.723
+    }
+   ]
+  },
+  {
+   "id": "A5024303852",
+   "name": "Kobi Gal",
+   "institution": "Ben-Gurion University of the Negev",
+   "fit": {
+    "a1": 0.655
+   },
+   "fit_best": 0.655,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 38,
+    "last_author_share": 0.49,
+    "supervises": 15,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4205446035",
+     "title": "The phantom steering effect in Q&A websites",
+     "year": 2022,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239612214",
+     "title": "Personalizing Interventions with Diversity Aware Bandits",
+     "year": 2023,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283781743",
+     "title": "Generating Recommendations with Post-Hoc Explanations for Citizen Science",
+     "year": 2022,
+     "sim": 0.727
+    }
+   ]
+  },
+  {
+   "id": "A5083124500",
+   "name": "Xinjun Mao",
+   "institution": "National University of Defense Technology",
+   "fit": {
+    "a1": 0.649
+   },
+   "fit_best": 0.649,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 26,
+    "last_author_share": 0.18,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391640146",
+     "title": "Unveiling the Dynamics of Extrinsic Motivations in Shaping Future Experts’ Contributions to Developer Q&A Communities",
+     "year": 2024,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393407307",
+     "title": "Understanding Developers' Contribution Motivation in Stack Overflow: A Systematic Review",
+     "year": 2023,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399601459",
+     "title": "Self-Supervised Exploration via Temporal Inconsistency in Reinforcement Learning",
+     "year": 2024,
+     "sim": 0.738
+    }
+   ]
+  },
+  {
+   "id": "A5090196793",
+   "name": "Reza Hadi Mogavi",
+   "institution": "University of Waterloo",
+   "fit": {
+    "a1": 0.631
+   },
+   "fit_best": 0.631,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 22,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "CIFAR AI Safety Postdoctoral Fellow",
+    "note": "possible merged profile: 1 paper(s) in 2012, then none until 2019; career counted from 2019"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399245031",
+     "title": "Long-Term Gamification: A Survey",
+     "year": 2024,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4383616835",
+     "title": "Your Favorite Gameplay Speaks Volumes About You: Predicting User Behavior and Hexad Type",
+     "year": 2023,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4224330647",
+     "title": "When Gamification Spoils Your Learning: A Qualitative Case Study of Gamification Misuse in a Language-Learning App",
+     "year": 2022,
+     "sim": 0.758
+    }
+   ]
+  },
+  {
+   "id": "A5005646431",
+   "name": "Lei Wang",
+   "institution": "Pennsylvania State University",
+   "fit": {
+    "a1": 0.591
+   },
+   "fit_best": 0.591,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 4,
+    "last_author_share": 0.29,
+    "supervises": 1,
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4205188544",
+     "title": "Content Spending and Network Quality in Mobile Channels: A Hidden Markov Model of User Engagement and Content Consumption",
+     "year": 2022,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4289225776",
+     "title": "Fun Shopping: A Randomized Field Experiment on Gamification",
+     "year": 2022,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3022690123",
+     "title": "Impact of Gamification on Perceptions of Word-of-Mouth Contributors and Actions of Word-of-Mouth Consumers",
+     "year": 2020,
+     "sim": 0.733
+    }
+   ]
+  },
+  {
+   "id": "A5029925982",
+   "name": "Pan Hui",
+   "institution": "University of Helsinki",
+   "fit": {
+    "a1": 0.539
+   },
+   "fit_best": 0.539,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 179,
+    "last_author_share": 0.68,
+    "supervises": 29,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399245031",
+     "title": "Long-Term Gamification: A Survey",
+     "year": 2024,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400703143",
+     "title": "The Jade Gateway to Exergaming: How Socio-Cultural Factors Shape Exergaming Among East Asian Older Adults",
+     "year": 2024,
+     "sim": 0.724
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393157566",
+     "title": "Perceived User Reachability in Mobile UIs Using Data Analytics and Machine Learning",
+     "year": 2024,
+     "sim": 0.715
+    }
+   ]
+  },
+  {
+   "id": "A5017290939",
+   "name": "Ehsan-Ul Haq",
+   "institution": "Hong Kong University of Science and Technology",
+   "fit": {
+    "a1": 0.535
+   },
+   "fit_best": 0.535,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 24,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Postdoctoral Fellow",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4383616835",
+     "title": "Your Favorite Gameplay Speaks Volumes About You: Predicting User Behavior and Hexad Type",
+     "year": 2023,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4224330647",
+     "title": "When Gamification Spoils Your Learning: A Qualitative Case Study of Gamification Misuse in a Language-Learning App",
+     "year": 2022,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4309618906",
+     "title": "What Do Users Think of Promotional Gamification Schemes? A Qualitative Case Study in a Question Answering Website",
+     "year": 2022,
+     "sim": 0.752
+    }
+   ]
+  },
+  {
+   "id": "A5026376235",
+   "name": "Xiaojuan Ma",
+   "institution": "Hong Kong University of Science and Technology",
+   "fit": {
+    "a1": 0.516
+   },
+   "fit_best": 0.516,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 82,
+    "last_author_share": 0.56,
+    "supervises": 14,
+    "orcid_title": "Assistant Professor, Dept of Computer Science & Engineering",
+    "note": "ORCID title 'Assistant Professor, Dept of Computer Science & Engineering' does not fit a senior band; the profile may merge two people"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4396832045",
+     "title": "Exploring the Evolvement of Artwork Descriptions in Online Creative Community under the Surge of Generative AI: A Case Study of DeviantArt",
+     "year": 2024,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396832313",
+     "title": "“Are You Really Sure?” Understanding the Effects of Human Self-Confidence Calibration in AI-Assisted Decision Making",
+     "year": 2024,
+     "sim": 0.739
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4321392661",
+     "title": "Competent but Rigid: Identifying the Gap in Empowering AI to Participate Equally in Group Decision-Making",
+     "year": 2023,
+     "sim": 0.73
+    }
+   ]
+  },
+  {
+   "id": "A5100636492",
+   "name": "Shuqing Li",
+   "institution": "Nanjing University of Finance and Economics",
+   "fit": {
+    "a1": 0.496
+   },
+   "fit_best": 0.496,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 15,
+    "last_author_share": 0.19,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1989, then none until 2000; career counted from 2000"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3202970890",
+     "title": "Engaging voluntary contributions in online review platforms: The effects of a hierarchical badges system",
+     "year": 2021,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4384302825",
+     "title": "MTTM: Metamorphic Testing for Textual Content Moderation Software",
+     "year": 2023,
+     "sim": 0.695
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405254542",
+     "title": "XRZoo: A Large-Scale and Versatile Dataset of Extended Reality (XR) Applications",
+     "year": 2024,
+     "sim": 0.683
+    }
+   ]
+  },
+  {
+   "id": "A5086952381",
+   "name": "Jia Tina Du",
+   "institution": "Charles Sturt University",
+   "fit": {
+    "a1": 0.424
+   },
+   "fit_best": 0.424,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 30,
+    "last_author_share": 0.17,
+    "supervises": 3,
+    "orcid_title": "Professor and Head of School",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4318613155",
+     "title": "A Critical Approach to Engaging Communities in Information Behavior Research",
+     "year": 2023,
+     "sim": 0.751
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388199364",
+     "title": "Interaction with peers online: LGBTQIA + individuals' information seeking and meaning‐making during the life transitions of identity construction",
+     "year": 2023,
+     "sim": 0.721
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4297373803",
+     "title": "Toward community-engaged information behavior research: A methodological framework",
+     "year": 2022,
+     "sim": 0.719
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5005646431": 8,
+  "A5012507481": null,
+  "A5016483439": null
+ },
+ "n_close": 26,
+ "truth_funnel": {
+  "A5005646431": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5012507481": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5016483439": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

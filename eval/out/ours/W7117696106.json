@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:17:21Z",
+ "created": "2026-12-12T19:51:44Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 4,
-  "papers_read": 1526,
-  "people_scored": 100,
-  "cost_usd": 0.0094,
-  "seconds": 145.5,
+  "searches": 5,
+  "whole_text_papers": 50,
+  "papers_read": 1793,
+  "people_scored": 123,
+  "cost_usd": 0.0,
+  "seconds": 1.1,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 58,
-  "cache_hits": 1,
-  "openalex_budget_left_usd": 0.6499,
-  "papers_embedded_now": 1444,
-  "llm_calls": 5,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 805,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 11.67,
-   "search": 6.37,
-   "embed_part": 120.94,
-   "works_and_embed": 122.21,
-   "score": 0.01,
-   "entities": 1.06,
-   "seniority": 4.07,
-   "network": 0.09,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 0.79,
+   "embedding_only": 0.49,
+   "search_works_embed": 0.91,
+   "score": 0.05,
+   "entities": 0.06,
+   "seniority": 0.02,
+   "network": 0.06,
+   "why_wait": 0.0
   },
   "before_year": 2026,
-  "eval_seconds": 145.57,
-  "pipeline_sha1": "4f2f77223e"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 1.11,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,27 +75,27 @@
    "label": "Blockchain In Organizations",
    "query": "This study examines how organizations adopt blockchain technology across sectors, focusing on its value as a shared ledger that connects stakeholders across the value chain and the business logic behind its intended benefits.",
    "papers_found": 50,
-   "n_close": 53,
+   "n_close": 69,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 100 of their authors scored on their own 2021-2025 papers; 53 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 69 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Ecosystem Orchestration",
    "query": "We examine how focal firms orchestrate business and platform ecosystems, including recruiting complementors, designing the digital hub that connects partners, and setting the rules that coordinate value creation among stakeholders.",
    "papers_found": 50,
-   "n_close": 41,
+   "n_close": 52,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 100 of their authors scored on their own 2021-2025 papers; 41 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 52 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Inter-Organizational Governance",
    "query": "This paper investigates the formulation of governance rules among stakeholders in multi-party digital networks, addressing decision rights, access control, and coordination mechanisms in consortium-based systems.",
    "papers_found": 50,
-   "n_close": 31,
+   "n_close": 41,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 100 of their authors scored on their own 2021-2025 papers; 31 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 41 close (fit >= 0.4)"
   },
   {
    "id": "a4",
@@ -95,7 +104,7 @@
    "papers_found": 50,
    "n_close": 7,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 100 of their authors scored on their own 2021-2025 papers; 7 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 7 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -105,11 +114,11 @@
    "A5025701890",
    "A5069830536",
    "A5076880832",
+   "A5033837862",
    "A5009842399",
    "A5017006415",
    "A5043859418",
-   "A5100749973",
-   "A5083516237"
+   "A5014560103"
   ],
   "a2": [
    "A5043661837",
@@ -125,15 +134,15 @@
   ],
   "a3": [
    "A5057530796",
+   "A5138569390",
+   "A5151005336",
    "A5022195954",
    "A5054035532",
    "A5082582090",
+   "A5086024968",
+   "A5112627567",
    "A5009842399",
-   "A5017006415",
-   "A5049831156",
-   "A5038013541",
-   "A5009045849",
-   "A5005344304"
+   "A5017006415"
   ],
   "a4": [
    "A5040525992",
@@ -148,34 +157,35 @@
  "top_overall": [
   "A5009842399",
   "A5017006415",
+  "A5073822839",
+  "A5033837862",
+  "A5058203456",
+  "A5028621482",
+  "A5074306497",
+  "A5055415810",
+  "A5130676682",
   "A5005344304",
-  "A5043661837",
   "A5049831156",
-  "A5089278100",
-  "A5009303710",
+  "A5043661837",
+  "A5073903997",
   "A5038013541",
   "A5053192762",
+  "A5009303710",
+  "A5089278100",
   "A5004268309",
-  "A5062691608",
-  "A5034801924",
   "A5077586272",
-  "A5003992026",
-  "A5009045849",
-  "A5004995576",
-  "A5018920341",
-  "A5038759186",
-  "A5076880832",
-  "A5017394048"
+  "A5034801924"
  ],
  "teams": {
   "supervisor": {
    "members": [
     "A5009842399",
+    "A5043661837",
     "A5040525992"
    ],
    "covers": {
     "a1": "A5009842399",
-    "a2": "A5009842399",
+    "a2": "A5043661837",
     "a3": "A5009842399",
     "a4": "A5040525992"
    },
@@ -184,13 +194,13 @@
   "reviewer": {
    "members": [
     "A5009842399",
+    "A5043661837",
     "A5040525992",
-    "A5017006415",
     "A5089278100"
    ],
    "covers": {
     "a1": "A5009842399",
-    "a2": "A5089278100",
+    "a2": "A5043661837",
     "a3": "A5009842399",
     "a4": "A5040525992"
    },
@@ -200,11 +210,12 @@
   "collaborator": {
    "members": [
     "A5009842399",
+    "A5043661837",
     "A5040525992"
    ],
    "covers": {
     "a1": "A5009842399",
-    "a2": "A5009842399",
+    "a2": "A5043661837",
     "a3": "A5009842399",
     "a4": "A5040525992"
    },
@@ -215,6 +226,19 @@
   {
    "id": 1,
    "members": [
+    "A5022195954",
+    "A5054035532",
+    "A5082582090",
+    "A5086024968",
+    "A5112627567",
+    "A5138569390",
+    "A5151005336"
+   ],
+   "label": "Inter-Organizational Governance"
+  },
+  {
+   "id": 2,
+   "members": [
     "A5002371565",
     "A5011864443",
     "A5040479320",
@@ -223,10 +247,10 @@
     "A5067832899",
     "A5101658911"
    ],
-   "label": null
+   "label": "Blockchain In Organizations"
   },
   {
-   "id": 2,
+   "id": 3,
    "members": [
     "A5004626627",
     "A5007221717",
@@ -235,217 +259,261 @@
     "A5038759186",
     "A5047360486"
    ],
-   "label": null
+   "label": "Ecosystem Orchestration"
   },
   {
-   "id": 3,
+   "id": 4,
+   "members": [
+    "A5005344304",
+    "A5009303710",
+    "A5028621482",
+    "A5059353526",
+    "A5077586272"
+   ],
+   "label": "Blockchain In Organizations"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5003992026",
+    "A5017394048",
+    "A5053192762",
+    "A5062691608",
+    "A5083706454"
+   ],
+   "label": "Ecosystem Orchestration"
+  },
+  {
+   "id": 6,
    "members": [
     "A5009842399",
     "A5017006415",
     "A5075369384",
     "A5089801753"
    ],
-   "label": "University of Groningen"
+   "label": "Blockchain In Organizations"
   },
   {
-   "id": 4,
-   "members": [
-    "A5003992026",
-    "A5017394048",
-    "A5053192762",
-    "A5062691608"
-   ],
-   "label": "University of St.Gallen"
-  },
-  {
-   "id": 5,
+   "id": 7,
    "members": [
     "A5016210748",
     "A5030338454",
     "A5054399350",
     "A5100749973"
    ],
-   "label": "Brunel University of London"
+   "label": "Blockchain In Organizations"
   },
   {
-   "id": 6,
+   "id": 8,
    "members": [
     "A5004701369",
     "A5020947973",
     "A5048444727",
     "A5083516237"
    ],
-   "label": null
+   "label": "Blockchain In Organizations"
   },
   {
-   "id": 7,
+   "id": 9,
+   "members": [
+    "A5007825964",
+    "A5022199606",
+    "A5058203456",
+    "A5073903997"
+   ],
+   "label": "Blockchain In Organizations"
+  },
+  {
+   "id": 10,
    "members": [
     "A5022959737",
     "A5035327218",
     "A5040729419",
     "A5048383296"
    ],
-   "label": "Satya Wacana Christian University"
+   "label": "Blockchain In Organizations"
   },
   {
-   "id": 8,
+   "id": 11,
    "members": [
     "A5004268309",
     "A5043661837",
     "A5089278100"
    ],
-   "label": null
+   "label": "Ecosystem Orchestration"
   },
   {
-   "id": 9,
+   "id": 12,
    "members": [
     "A5025701890",
     "A5069830536",
     "A5076880832"
    ],
-   "label": "University of the Basque Country"
+   "label": "Blockchain In Organizations"
   },
   {
-   "id": 10,
+   "id": 13,
    "members": [
-    "A5005344304",
-    "A5009303710",
-    "A5077586272"
+    "A5033837862",
+    "A5073822839",
+    "A5130676682"
    ],
-   "label": "Technical University of Munich"
+   "label": "Blockchain In Organizations"
   },
   {
-   "id": 11,
+   "id": 14,
    "members": [
-    "A5022195954",
-    "A5054035532",
-    "A5082582090"
+    "A5014560103",
+    "A5055415810",
+    "A5074306497"
    ],
-   "label": null
+   "label": "Blockchain In Organizations"
   },
   {
-   "id": 12,
+   "id": 15,
    "members": [
     "A5049831156",
     "A5054827955",
     "A5065651477"
    ],
-   "label": "University of Warwick"
+   "label": "Ecosystem Orchestration"
   },
   {
-   "id": 13,
+   "id": 16,
    "members": [
     "A5022699013",
     "A5057538550",
     "A5072243347"
    ],
-   "label": "University of London"
-  },
-  {
-   "id": 14,
-   "members": [
-    "A5020709301",
-    "A5082023456"
-   ],
-   "label": null
-  },
-  {
-   "id": 15,
-   "members": [
-    "A5043859418",
-    "A5077847657"
-   ],
-   "label": null
-  },
-  {
-   "id": 16,
-   "members": [
-    "A5004995576",
-    "A5034801924"
-   ],
-   "label": null
+   "label": "Qualitative Case Research"
   },
   {
    "id": 17,
    "members": [
-    "A5001740323",
-    "A5038013541"
+    "A5020709301",
+    "A5082023456"
    ],
-   "label": null
+   "label": "Blockchain In Organizations"
   },
   {
    "id": 18,
    "members": [
-    "A5018920341",
-    "A5078584958"
+    "A5043859418",
+    "A5077847657"
    ],
-   "label": null
+   "label": "Blockchain In Organizations"
   },
   {
    "id": 19,
    "members": [
-    "A5039717418",
-    "A5040525992"
+    "A5004995576",
+    "A5034801924"
    ],
-   "label": null
+   "label": "Ecosystem Orchestration"
   },
   {
    "id": 20,
    "members": [
-    "A5035455593",
-    "A5091869940"
+    "A5027499624",
+    "A5086847390"
    ],
-   "label": null
+   "label": "Blockchain In Organizations"
   },
   {
    "id": 21,
    "members": [
-    "A5013270592",
-    "A5059870963"
+    "A5001740323",
+    "A5038013541"
    ],
-   "label": null
+   "label": "Ecosystem Orchestration"
   },
   {
    "id": 22,
    "members": [
-    "A5025208672"
+    "A5018920341",
+    "A5078584958"
    ],
-   "label": null
+   "label": "Ecosystem Orchestration"
   },
   {
    "id": 23,
    "members": [
-    "A5057530796"
+    "A5039717418",
+    "A5040525992"
    ],
-   "label": null
+   "label": "Qualitative Case Research"
   },
   {
    "id": 24,
    "members": [
-    "A5052281983"
+    "A5035455593",
+    "A5091869940"
    ],
-   "label": null
+   "label": "Inter-Organizational Governance"
   },
   {
    "id": 25,
    "members": [
-    "A5045502106"
+    "A5013270592",
+    "A5059870963"
    ],
-   "label": null
+   "label": "Inter-Organizational Governance"
   },
   {
    "id": 26,
    "members": [
-    "A5037020023"
+    "A5025208672"
    ],
-   "label": null
+   "label": "Blockchain In Organizations"
   },
   {
    "id": 27,
    "members": [
+    "A5057530796"
+   ],
+   "label": "Inter-Organizational Governance"
+  },
+  {
+   "id": 28,
+   "members": [
+    "A5060464033"
+   ],
+   "label": "Blockchain In Organizations"
+  },
+  {
+   "id": 29,
+   "members": [
+    "A5119891905"
+   ],
+   "label": "Blockchain In Organizations"
+  },
+  {
+   "id": 30,
+   "members": [
+    "A5052281983"
+   ],
+   "label": "Inter-Organizational Governance"
+  },
+  {
+   "id": 31,
+   "members": [
+    "A5045502106"
+   ],
+   "label": "Qualitative Case Research"
+  },
+  {
+   "id": 32,
+   "members": [
+    "A5037020023"
+   ],
+   "label": "Qualitative Case Research"
+  },
+  {
+   "id": 33,
+   "members": [
     "A5002465340"
    ],
-   "label": null
+   "label": "Ecosystem Orchestration"
   }
  ],
  "coauthor_edges": [
@@ -495,6 +563,11 @@
    13
   ],
   [
+   "A5003992026",
+   "A5083706454",
+   3
+  ],
+  [
    "A5004268309",
    "A5043661837",
    5
@@ -541,6 +614,16 @@
   ],
   [
    "A5005344304",
+   "A5028621482",
+   4
+  ],
+  [
+   "A5005344304",
+   "A5059353526",
+   4
+  ],
+  [
+   "A5005344304",
    "A5077586272",
    47
   ],
@@ -553,6 +636,21 @@
    "A5007221717",
    "A5047360486",
    4
+  ],
+  [
+   "A5007825964",
+   "A5022199606",
+   3
+  ],
+  [
+   "A5007825964",
+   "A5058203456",
+   3
+  ],
+  [
+   "A5007825964",
+   "A5073903997",
+   3
   ],
   [
    "A5009045849",
@@ -605,6 +703,16 @@
    2
   ],
   [
+   "A5014560103",
+   "A5055415810",
+   1
+  ],
+  [
+   "A5014560103",
+   "A5074306497",
+   1
+  ],
+  [
    "A5016210748",
    "A5030338454",
    1
@@ -640,6 +748,11 @@
    2
   ],
   [
+   "A5017394048",
+   "A5083706454",
+   1
+  ],
+  [
    "A5018920341",
    "A5078584958",
    2
@@ -668,6 +781,36 @@
    "A5022195954",
    "A5082582090",
    7
+  ],
+  [
+   "A5022195954",
+   "A5086024968",
+   4
+  ],
+  [
+   "A5022195954",
+   "A5112627567",
+   8
+  ],
+  [
+   "A5022195954",
+   "A5138569390",
+   1
+  ],
+  [
+   "A5022195954",
+   "A5151005336",
+   1
+  ],
+  [
+   "A5022199606",
+   "A5058203456",
+   3
+  ],
+  [
+   "A5022199606",
+   "A5073903997",
+   3
   ],
   [
    "A5022699013",
@@ -705,6 +848,26 @@
    4
   ],
   [
+   "A5027499624",
+   "A5086847390",
+   3
+  ],
+  [
+   "A5028621482",
+   "A5055415810",
+   1
+  ],
+  [
+   "A5028621482",
+   "A5059353526",
+   13
+  ],
+  [
+   "A5028621482",
+   "A5077586272",
+   3
+  ],
+  [
    "A5030338454",
    "A5054399350",
    2
@@ -712,6 +875,16 @@
   [
    "A5030338454",
    "A5100749973",
+   2
+  ],
+  [
+   "A5033837862",
+   "A5073822839",
+   10
+  ],
+  [
+   "A5033837862",
+   "A5130676682",
    2
   ],
   [
@@ -800,9 +973,34 @@
    4
   ],
   [
+   "A5053192762",
+   "A5083706454",
+   2
+  ],
+  [
    "A5054035532",
    "A5082582090",
    6
+  ],
+  [
+   "A5054035532",
+   "A5086024968",
+   3
+  ],
+  [
+   "A5054035532",
+   "A5112627567",
+   7
+  ],
+  [
+   "A5054035532",
+   "A5138569390",
+   1
+  ],
+  [
+   "A5054035532",
+   "A5151005336",
+   1
   ],
   [
    "A5054399350",
@@ -815,8 +1013,33 @@
    4
   ],
   [
+   "A5055415810",
+   "A5059353526",
+   1
+  ],
+  [
+   "A5055415810",
+   "A5074306497",
+   10
+  ],
+  [
    "A5057538550",
    "A5072243347",
+   2
+  ],
+  [
+   "A5058203456",
+   "A5073903997",
+   3
+  ],
+  [
+   "A5059353526",
+   "A5077586272",
+   3
+  ],
+  [
+   "A5062691608",
+   "A5083706454",
    2
   ],
   [
@@ -825,9 +1048,64 @@
    5
   ],
   [
+   "A5073822839",
+   "A5130676682",
+   2
+  ],
+  [
    "A5075369384",
    "A5089801753",
    2
+  ],
+  [
+   "A5082582090",
+   "A5086024968",
+   4
+  ],
+  [
+   "A5082582090",
+   "A5112627567",
+   6
+  ],
+  [
+   "A5082582090",
+   "A5138569390",
+   1
+  ],
+  [
+   "A5082582090",
+   "A5151005336",
+   1
+  ],
+  [
+   "A5086024968",
+   "A5112627567",
+   4
+  ],
+  [
+   "A5086024968",
+   "A5138569390",
+   1
+  ],
+  [
+   "A5086024968",
+   "A5151005336",
+   1
+  ],
+  [
+   "A5112627567",
+   "A5138569390",
+   1
+  ],
+  [
+   "A5112627567",
+   "A5151005336",
+   1
+  ],
+  [
+   "A5138569390",
+   "A5151005336",
+   1
   ]
  ],
  "paths": {},
@@ -840,6 +1118,7 @@
     "a1": 0.999
    },
    "fit_best": 0.999,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -853,7 +1132,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 14,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -875,6 +1154,7 @@
     "a3": 0.491
    },
    "fit_best": 0.958,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -890,7 +1170,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -924,6 +1204,7 @@
     "a1": 0.941
    },
    "fit_best": 0.941,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -937,7 +1218,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 22,
+   "circle": 26,
    "conflict": null,
    "evidence": [
     {
@@ -971,6 +1252,7 @@
     "a1": 0.932
    },
    "fit_best": 0.932,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -981,10 +1263,10 @@
     "recent_papers": 4,
     "last_author_share": 1.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Profesor",
     "note": null
    },
-   "circle": 9,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1018,6 +1300,7 @@
     "a1": 0.932
    },
    "fit_best": 0.932,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1028,10 +1311,10 @@
     "recent_papers": 10,
     "last_author_share": 0.16,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Head of Cybersecurity Research & Strategy",
     "note": null
    },
-   "circle": 9,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1066,6 +1349,7 @@
     "a2": 0.602
    },
    "fit_best": 0.932,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2"
@@ -1077,10 +1361,10 @@
     "recent_papers": 5,
     "last_author_share": 0.17,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Full Professor",
     "note": null
    },
-   "circle": 9,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1116,6 +1400,7 @@
     "a3": 0.407
    },
    "fit_best": 0.906,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1131,7 +1416,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1160,13 +1445,14 @@
   {
    "id": "A5089278100",
    "name": "Nudrat Mahmood",
-   "institution": "Wilfrid Laurier University",
+   "institution": "York University",
    "fit": {
     "a1": 0.538,
     "a2": 0.901,
     "a3": 0.49
    },
    "fit_best": 0.901,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1182,7 +1468,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1209,6 +1495,58 @@
    ]
   },
   {
+   "id": "A5033837862",
+   "name": "Giacomo Vella",
+   "institution": "Politecnico di Milano",
+   "fit": {
+    "a1": 0.872,
+    "a2": 0.56,
+    "a3": 0.465
+   },
+   "fit_best": 0.872,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 8,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3216733698",
+     "title": "Blockchain Platform Ecosystem: An Empirical Analysis on the Italian Banking Sector",
+     "year": 2021,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7140955486",
+     "title": "Enhancing Modularity in Business Ecosystems Through Blockchain Tokens: A Multiple Case Study",
+     "year": 2025,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7148215032",
+     "title": "Decentralized Innovation Platforms: Insights from the Ethereum Case",
+     "year": 2025,
+     "sim": 0.753
+    }
+   ]
+  },
+  {
    "id": "A5009842399",
    "name": "Marvin Hanisch",
    "institution": "University of Groningen",
@@ -1218,6 +1556,7 @@
     "a3": 0.744
    },
    "fit_best": 0.866,
+   "whole_rank": 10,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1230,10 +1569,10 @@
     "recent_papers": 18,
     "last_author_share": 0.38,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 3,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -1262,13 +1601,14 @@
   {
    "id": "A5017006415",
    "name": "Curtis M. Goldsby",
-   "institution": "IBM (United States)",
+   "institution": "Erasmus University Rotterdam",
    "fit": {
     "a1": 0.866,
     "a2": 0.496,
     "a3": 0.734
    },
    "fit_best": 0.866,
+   "whole_rank": 10,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1281,10 +1621,10 @@
     "recent_papers": 5,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Enterprise Strategy Practice Leader & Senior Managing Consultant",
     "note": null
    },
-   "circle": 3,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -1313,11 +1653,12 @@
   {
    "id": "A5043859418",
    "name": "Faranak Hosseinpouli Mamaghani",
-   "institution": "Iowa State University",
+   "institution": "Tarbiat Modares University",
    "fit": {
     "a1": 0.844
    },
    "fit_best": 0.844,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1331,7 +1672,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 15,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -1367,6 +1708,7 @@
     "a3": 0.543
    },
    "fit_best": 0.843,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3",
@@ -1382,7 +1724,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2010, then none until 2016; career counted from 2016"
    },
-   "circle": 10,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -1409,6 +1751,92 @@
    ]
   },
   {
+   "id": "A5014560103",
+   "name": "Saša Malešević",
+   "institution": "ZHAW Zurich University of Applied Sciences",
+   "fit": {
+    "a1": 0.828
+   },
+   "fit_best": 0.828,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 14,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3193918354",
+     "title": "Ecosystem Readiness: Blockchain Adoption is Driven Externally",
+     "year": 2021,
+     "sim": 0.837
+    }
+   ]
+  },
+  {
+   "id": "A5073822839",
+   "name": "Luca Gastaldi",
+   "institution": "Politecnico di Milano",
+   "fit": {
+    "a1": 0.826,
+    "a2": 0.714,
+    "a3": 0.509
+   },
+   "fit_best": 0.826,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 34,
+    "last_author_share": 0.22,
+    "supervises": 4,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400995830",
+     "title": "Blockchain Evolution and Its Impact on Business Models: A Comprehensive Review",
+     "year": 2024,
+     "sim": 0.846
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4411126535",
+     "title": "Orchestrating innovation ecosystems and digital technologies for dynamic capabilities development: the case of EdTech industry",
+     "year": 2025,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7152935257",
+     "title": "Unlocking Value in Platform Ecosystems: The Interplay of Design and Governance in Digital Wallets",
+     "year": 2025,
+     "sim": 0.763
+    }
+   ]
+  },
+  {
    "id": "A5057530796",
    "name": "Mauro Santaniello",
    "institution": "University of Salerno",
@@ -1416,6 +1844,7 @@
     "a3": 0.807
    },
    "fit_best": 0.807,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1429,7 +1858,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 23,
+   "circle": 27,
    "conflict": null,
    "evidence": [
     {
@@ -1448,10 +1877,10 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4372172125",
-     "title": "Sovranità digitale e diritti fondamentali: un modello europeo di Internet governance",
-     "year": 2022,
-     "sim": 0.815
+     "work_id": "W4391808931",
+     "title": "Regional digital governance",
+     "year": 2024,
+     "sim": 0.804
     }
    ]
   },
@@ -1465,6 +1894,7 @@
     "a3": 0.522
    },
    "fit_best": 0.806,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3",
@@ -1480,7 +1910,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1507,6 +1937,56 @@
    ]
   },
   {
+   "id": "A5028621482",
+   "name": "Liudmila Zavolokina",
+   "institution": "University of Zurich",
+   "fit": {
+    "a1": 0.806,
+    "a3": 0.593
+   },
+   "fit_best": 0.806,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 27,
+    "last_author_share": 0.44,
+    "supervises": 7,
+    "orcid_title": "Tenure-track assistant professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4390669183",
+     "title": "Preface to the special issue on “Enterprise and organizational applications of distributed ledger technologies”",
+     "year": 2024,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4407075595",
+     "title": "Introduction to the Minitrack on Design, Implementation, and Management of Digital Government Policies and Strategies",
+     "year": 2024,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4206044732",
+     "title": "Introduction to the Minitrack on Enterprise Blockchains",
+     "year": 2022,
+     "sim": 0.812
+    }
+   ]
+  },
+  {
    "id": "A5062691608",
    "name": "Stephan Aier",
    "institution": "University of St.Gallen",
@@ -1516,6 +1996,7 @@
     "a3": 0.557
    },
    "fit_best": 0.804,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3",
@@ -1531,7 +2012,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1970, then none until 2002; career counted from 2002"
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1558,49 +2039,74 @@
    ]
   },
   {
-   "id": "A5100749973",
-   "name": "Weifeng Chen",
-   "institution": "University of Nottingham Ningbo China",
+   "id": "A5138569390",
+   "name": "Monika Schnitzer",
+   "institution": null,
    "fit": {
-    "a1": 0.794
+    "a2": 0.469,
+    "a3": 0.799
    },
-   "fit_best": 0.794,
+   "fit_best": 0.799,
+   "whole_rank": null,
    "aspects_covered": [
-    "a1"
+    "a3",
+    "a2"
    ],
-   "band": "senior",
+   "band": "early",
    "seniority": {
-    "first_year": 2000,
-    "career_years": 25,
-    "recent_papers": 10,
-    "last_author_share": 0.32,
-    "supervises": 3,
+    "first_year": 2023,
+    "career_years": 2,
+    "recent_papers": 1,
+    "last_author_share": 1.0,
+    "supervises": 0,
     "orcid_title": null,
-    "note": null
+    "note": "possible merged profile: 2 paper(s) in 2013-2014, then none until 2023; career counted from 2023"
    },
-   "circle": 5,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a1",
-     "work_id": "W4206494048",
-     "title": "A transaction cost perspective on blockchain governance in global value chains",
-     "year": 2022,
-     "sim": 0.867
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4206091741",
-     "title": "Blockchain in Environmental Compliance and Enforcement",
-     "year": 2022,
-     "sim": 0.799
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4390056682",
-     "title": "Exploring blockchain implementation challenges in the context of healthcare supply chain (HCSC)",
+     "aspect": "a3",
+     "work_id": "W7212105524",
+     "title": "Equitable interoperability: the “supertool” of digital platform governance",
      "year": 2023,
-     "sim": 0.775
+     "sim": 0.83
+    }
+   ]
+  },
+  {
+   "id": "A5151005336",
+   "name": "Gregory S Crawford",
+   "institution": null,
+   "fit": {
+    "a2": 0.469,
+    "a3": 0.799
+   },
+   "fit_best": 0.799,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a3",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 2,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W7212105524",
+     "title": "Equitable interoperability: the “supertool” of digital platform governance",
+     "year": 2023,
+     "sim": 0.83
     }
    ]
   },
@@ -1613,6 +2119,7 @@
     "a3": 0.787
    },
    "fit_best": 0.787,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2"
@@ -1627,7 +2134,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1662,6 +2169,7 @@
     "a3": 0.787
    },
    "fit_best": 0.787,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2"
@@ -1676,7 +2184,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1711,6 +2219,7 @@
     "a2": 0.787
    },
    "fit_best": 0.787,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1"
@@ -1722,10 +2231,10 @@
     "recent_papers": 4,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Postdoctoral Researcher",
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -1754,12 +2263,13 @@
   {
    "id": "A5082582090",
    "name": "Jacques Crémer",
-   "institution": "Centre National de la Recherche Scientifique",
+   "institution": "Toulouse School of Economics",
    "fit": {
     "a2": 0.467,
     "a3": 0.787
    },
    "fit_best": 0.787,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2"
@@ -1771,10 +2281,10 @@
     "recent_papers": 10,
     "last_author_share": 0.09,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 11,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1801,49 +2311,195 @@
    ]
   },
   {
-   "id": "A5083516237",
-   "name": "Ashraf Jaradat",
-   "institution": "Gulf University for Science & Technology",
+   "id": "A5086024968",
+   "name": "Amelia Fletcher",
+   "institution": "University of East Anglia",
    "fit": {
-    "a1": 0.775
+    "a2": 0.484,
+    "a3": 0.787
    },
-   "fit_best": 0.775,
+   "fit_best": 0.787,
+   "whole_rank": null,
    "aspects_covered": [
-    "a1"
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 12,
+    "last_author_share": 0.06,
+    "supervises": 0,
+    "orcid_title": "Professor of Competition Policy",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3204547749",
+     "title": "Equitable Interoperability: The 'Super Tool' of Digital Platform Governance",
+     "year": 2021,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3169031937",
+     "title": "Competition and innovation in digital markets",
+     "year": 2021,
+     "sim": 0.753
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7212105524",
+     "title": "Equitable interoperability: the “supertool” of digital platform governance",
+     "year": 2023,
+     "sim": 0.83
+    }
+   ]
+  },
+  {
+   "id": "A5112627567",
+   "name": "Fiona Scott Morton",
+   "institution": "National Bureau of Economic Research",
+   "fit": {
+    "a2": 0.467,
+    "a3": 0.787
+   },
+   "fit_best": 0.787,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 31,
+    "recent_papers": 14,
+    "last_author_share": 0.3,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3204547749",
+     "title": "Equitable Interoperability: The 'Super Tool' of Digital Platform Governance",
+     "year": 2021,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7212105524",
+     "title": "Equitable interoperability: the “supertool” of digital platform governance",
+     "year": 2023,
+     "sim": 0.747
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3202695561",
+     "title": "International Coherence in Digital Platform Regulation: An Economic Perspective on the US and EU Proposals",
+     "year": 2021,
+     "sim": 0.801
+    }
+   ]
+  },
+  {
+   "id": "A5130676682",
+   "name": "Ettore Zauli",
+   "institution": "Politecnico di Milano",
+   "fit": {
+    "a1": 0.786,
+    "a2": 0.592
+   },
+   "fit_best": 0.786,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 1,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Researcher",
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7224729045",
+     "title": "The impact of tokens on ecosystems’ modularity: a multiple case study",
+     "year": 2024,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7140955486",
+     "title": "Enhancing Modularity in Business Ecosystems Through Blockchain Tokens: A Multiple Case Study",
+     "year": 2025,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5055415810",
+   "name": "Florian Spychiger",
+   "institution": "University of Zurich",
+   "fit": {
+    "a1": 0.758,
+    "a3": 0.595
+   },
+   "fit_best": 0.758,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1",
+    "a3"
    ],
    "band": "early",
    "seniority": {
     "first_year": 2018,
     "career_years": 7,
-    "recent_papers": 4,
-    "last_author_share": 0.33,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 2009, then none until 2018; career counted from 2018"
+    "recent_papers": 14,
+    "last_author_share": 0.26,
+    "supervises": 2,
+    "orcid_title": "Research Associate",
+    "note": null
    },
-   "circle": 6,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W3119925017",
-     "title": "A Comparative Study: Blockchain Technology Utilization Benefits, Challenges and Functionalities",
+     "work_id": "W3193918354",
+     "title": "Ecosystem Readiness: Blockchain Adoption is Driven Externally",
      "year": 2021,
-     "sim": 0.831
+     "sim": 0.837
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7124447224",
+     "title": "Decentralized autonomous organizations – governance, technology, and legal perspectives : proceedings of the 2nd European DAO Workshop (DAWO), Zürich, Switzerland, 2025",
+     "year": 2025,
+     "sim": 0.807
     },
     {
      "aspect": "a1",
-     "work_id": "W3208744042",
-     "title": "Blockchain Technology: A Fundamental Overview",
+     "work_id": "W3120765442",
+     "title": "Unveiling the Importance and Evolution of Design Components Through the “Tree of Blockchain”",
      "year": 2021,
-     "sim": 0.831
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3209266923",
-     "title": "Blockchain Technology Enables Healthcare Data Management and Accessibility",
-     "year": 2021,
-     "sim": 0.796
+     "sim": 0.803
     }
    ]
   },
@@ -1856,6 +2512,7 @@
     "a2": 0.755
    },
    "fit_best": 0.755,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1"
@@ -1870,7 +2527,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -1906,6 +2563,7 @@
     "a3": 0.509
    },
    "fit_best": 0.746,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1921,7 +2579,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 16,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -1957,6 +2615,7 @@
     "a3": 0.608
    },
    "fit_best": 0.744,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3",
@@ -1972,7 +2631,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -2008,6 +2667,7 @@
     "a3": 0.624
    },
    "fit_best": 0.74,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3",
@@ -2018,12 +2678,12 @@
     "first_year": 1997,
     "career_years": 28,
     "recent_papers": 26,
-    "last_author_share": 0.28,
+    "last_author_share": 0.27,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Chaired Professor of Digital Economy",
     "note": null
    },
-   "circle": 16,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -2050,6 +2710,56 @@
    ]
   },
   {
+   "id": "A5074306497",
+   "name": "Michael Lustenberger",
+   "institution": "ZHAW Zurich University of Applied Sciences",
+   "fit": {
+    "a1": 0.729,
+    "a3": 0.634
+   },
+   "fit_best": 0.729,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 11,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2007, then none until 2016; career counted from 2016"
+   },
+   "circle": 14,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3193918354",
+     "title": "Ecosystem Readiness: Blockchain Adoption is Driven Externally",
+     "year": 2021,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7124447224",
+     "title": "Decentralized autonomous organizations – governance, technology, and legal perspectives : proceedings of the 2nd European DAO Workshop (DAWO), Zürich, Switzerland, 2025",
+     "year": 2025,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406899998",
+     "title": "Blockchain in supply chains: an unfulfilled promise",
+     "year": 2025,
+     "sim": 0.8
+    }
+   ]
+  },
+  {
    "id": "A5049831156",
    "name": "Ola Henfridsson",
    "institution": "University of Miami",
@@ -2059,6 +2769,7 @@
     "a3": 0.678
    },
    "fit_best": 0.718,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -2069,12 +2780,12 @@
     "first_year": 1993,
     "career_years": 32,
     "recent_papers": 20,
-    "last_author_share": 0.28,
+    "last_author_share": 0.27,
     "supervises": 3,
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -2110,6 +2821,7 @@
     "a3": 0.61
    },
    "fit_best": 0.717,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3",
@@ -2119,13 +2831,13 @@
    "seniority": {
     "first_year": 1978,
     "career_years": 47,
-    "recent_papers": 30,
-    "last_author_share": 0.77,
-    "supervises": 11,
-    "orcid_title": null,
+    "recent_papers": 106,
+    "last_author_share": 0.87,
+    "supervises": 54,
+    "orcid_title": "Univ.-Prof. for Information Systems",
     "note": null
    },
-   "circle": 10,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -2161,6 +2873,7 @@
     "a3": 0.64
    },
    "fit_best": 0.709,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -2170,13 +2883,13 @@
    "seniority": {
     "first_year": 2016,
     "career_years": 9,
-    "recent_papers": 30,
-    "last_author_share": 0.03,
-    "supervises": 1,
-    "orcid_title": null,
+    "recent_papers": 41,
+    "last_author_share": 0.05,
+    "supervises": 2,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 10,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -2203,6 +2916,108 @@
    ]
   },
   {
+   "id": "A5073903997",
+   "name": "A.G.L. Romme",
+   "institution": "Eindhoven University of Technology",
+   "fit": {
+    "a1": 0.668,
+    "a2": 0.504
+   },
+   "fit_best": 0.668,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1987,
+    "career_years": 38,
+    "recent_papers": 24,
+    "last_author_share": 0.45,
+    "supervises": 6,
+    "orcid_title": "Professor of Entrepreneurship & Innovation",
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4286209398",
+     "title": "The Dynamics of Governing Enterprise Blockchain Ecosystems",
+     "year": 2022,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4400440572",
+     "title": "How Do Organizations Turn Jointly-Developed Tacit Knowledge into Explicit Solutions?",
+     "year": 2024,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404555575",
+     "title": "Creating and Testing a Guideline for Governing Blockchain Ecosystems: A Study Informed by Design Science",
+     "year": 2024,
+     "sim": 0.796
+    }
+   ]
+  },
+  {
+   "id": "A5058203456",
+   "name": "Jaime Bonnín Roca",
+   "institution": "Eindhoven University of Technology",
+   "fit": {
+    "a1": 0.66,
+    "a2": 0.449,
+    "a3": 0.433
+   },
+   "fit_best": 0.66,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 11,
+    "last_author_share": 0.19,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4286209398",
+     "title": "The Dynamics of Governing Enterprise Blockchain Ecosystems",
+     "year": 2022,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7125567975",
+     "title": "A cyclical governance model of open innovation in experimental spaces",
+     "year": 2025,
+     "sim": 0.75
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4404555575",
+     "title": "Creating and Testing a Guideline for Governing Blockchain Ecosystems: A Study Informed by Design Science",
+     "year": 2024,
+     "sim": 0.72
+    }
+   ]
+  },
+  {
    "id": "A5038013541",
    "name": "G. W. Zheng",
    "institution": "Zhejiang University",
@@ -2212,6 +3027,7 @@
     "a3": 0.654
    },
    "fit_best": 0.654,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2",
@@ -2227,7 +3043,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 2 paper(s) in 1990-1996, then none until 2003; career counted from 2003; no papers 2023-2025"
    },
-   "circle": 17,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -2240,210 +3056,6 @@
    ]
   },
   {
-   "id": "A5009045849",
-   "name": "Jonatan Pinkse",
-   "institution": "King's College London",
-   "fit": {
-    "a1": 0.499,
-    "a2": 0.64,
-    "a3": 0.649
-   },
-   "fit_best": 0.649,
-   "aspects_covered": [
-    "a3",
-    "a2",
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2003,
-    "career_years": 22,
-    "recent_papers": 30,
-    "last_author_share": 0.46,
-    "supervises": 5,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 2,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4393872076",
-     "title": "Hybrid governance of digital platforms: Exploring complementarities and tensions in the governance of peer relationships",
-     "year": 2024,
-     "sim": 0.836
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W7128937898",
-     "title": "Where does ‘market with community’ go? Evolutionary pathways and enabling conditions for platform governance",
-     "year": 2025,
-     "sim": 0.797
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4400441321",
-     "title": "Managing Platform Legitimacy During Change: Material-Rhetorical Practices in Digital Spaces",
-     "year": 2024,
-     "sim": 0.747
-    }
-   ]
-  },
-  {
-   "id": "A5038759186",
-   "name": "Andrew McMeekin",
-   "institution": "University of Manchester",
-   "fit": {
-    "a1": 0.482,
-    "a2": 0.526,
-    "a3": 0.599
-   },
-   "fit_best": 0.599,
-   "aspects_covered": [
-    "a3",
-    "a2",
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1994,
-    "career_years": 31,
-    "recent_papers": 7,
-    "last_author_share": 0.56,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 2,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4393872076",
-     "title": "Hybrid governance of digital platforms: Exploring complementarities and tensions in the governance of peer relationships",
-     "year": 2024,
-     "sim": 0.836
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4413202214",
-     "title": "From platform capitalism to strategic place-based platformisation?",
-     "year": 2025,
-     "sim": 0.742
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4400441321",
-     "title": "Managing Platform Legitimacy During Change: Material-Rhetorical Practices in Digital Spaces",
-     "year": 2024,
-     "sim": 0.747
-    }
-   ]
-  },
-  {
-   "id": "A5018920341",
-   "name": "Hosea Ofe",
-   "institution": "Halmstad University",
-   "fit": {
-    "a1": 0.464,
-    "a2": 0.581,
-    "a3": 0.59
-   },
-   "fit_best": 0.59,
-   "aspects_covered": [
-    "a3",
-    "a2",
-    "a1"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2011,
-    "career_years": 14,
-    "recent_papers": 7,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 18,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4289867651",
-     "title": "The emergence of digital ecosystem governance: An investigation of responses to disrupted resource control in the Swedish public transport sector",
-     "year": 2022,
-     "sim": 0.784
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4310491423",
-     "title": "The openness of data platforms: a research agenda",
-     "year": 2022,
-     "sim": 0.757
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4288684434",
-     "title": "It is not (only) about privacy: How multi-party computation redefines control, trust, and risk in data sharing",
-     "year": 2022,
-     "sim": 0.748
-    }
-   ]
-  },
-  {
-   "id": "A5017394048",
-   "name": "Robert S. C. Winter",
-   "institution": "University College London",
-   "fit": {
-    "a1": 0.483,
-    "a2": 0.571,
-    "a3": 0.444
-   },
-   "fit_best": 0.571,
-   "aspects_covered": [
-    "a2",
-    "a1",
-    "a3"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1975,
-    "career_years": 50,
-    "recent_papers": 5,
-    "last_author_share": 0.3,
-    "supervises": 3,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 4,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a2",
-     "work_id": "W4293999905",
-     "title": "Acquisition of Complementors as a Strategy for Evolving Digital Platform Ecosystems",
-     "year": 2021,
-     "sim": 0.818
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4411173939",
-     "title": "Exploring Data Mesh Adoption in Large Organizations",
-     "year": 2025,
-     "sim": 0.756
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4411770585",
-     "title": "Exploring Data Mesh Adoption in Large Organizations",
-     "year": 2025,
-     "sim": 0.744
-    }
-   ]
-  },
-  {
    "id": "A5040525992",
    "name": "Stefan Werrlich",
    "institution": "BMW Group (Germany)",
@@ -2451,6 +3063,7 @@
     "a4": 0.555
    },
    "fit_best": 0.555,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2464,7 +3077,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 19,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -2484,6 +3097,7 @@
     "a4": 0.493
    },
    "fit_best": 0.493,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2494,10 +3108,10 @@
     "recent_papers": 10,
     "last_author_share": 0.33,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 13,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -2509,17 +3123,17 @@
     },
     {
      "aspect": "a4",
-     "work_id": "W4220774921",
-     "title": "Introduction to the Minitrack on Interactive Visual Analytics and Visualization for Decision Making",
-     "year": 2022,
-     "sim": 0.754
-    },
-    {
-     "aspect": "a4",
      "work_id": "W4407074698",
      "title": "Introduction to the Minitrack on Decision Intelligence and Visual Analytics",
      "year": 2024,
      "sim": 0.751
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4281490671",
+     "title": "Seeking Patterns of Visual Pattern Discovery for Knowledge Building",
+     "year": 2022,
+     "sim": 0.748
     }
    ]
   },
@@ -2531,6 +3145,7 @@
     "a4": 0.471
    },
    "fit_best": 0.471,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2539,12 +3154,12 @@
     "first_year": 1985,
     "career_years": 40,
     "recent_papers": 22,
-    "last_author_share": 0.0,
+    "last_author_share": 0.12,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor Educational Research",
     "note": null
    },
-   "circle": 25,
+   "circle": 31,
    "conflict": null,
    "evidence": [
     {
@@ -2578,6 +3193,7 @@
     "a4": 0.449
    },
    "fit_best": 0.449,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2586,12 +3202,12 @@
     "first_year": 1994,
     "career_years": 31,
     "recent_papers": 27,
-    "last_author_share": 0.68,
+    "last_author_share": 0.73,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Director",
     "note": "possible merged profile: 2 paper(s) in 1987, then none until 1994; career counted from 1994"
    },
-   "circle": 26,
+   "circle": 32,
    "conflict": null,
    "evidence": [
     {
@@ -2620,11 +3236,12 @@
   {
    "id": "A5022699013",
    "name": "Gennady Andrienko",
-   "institution": "University of London",
+   "institution": "City, University of London",
    "fit": {
     "a4": 0.437
    },
    "fit_best": 0.437,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2633,12 +3250,12 @@
     "first_year": 1993,
     "career_years": 32,
     "recent_papers": 23,
-    "last_author_share": 0.27,
+    "last_author_share": 0.25,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 13,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -2667,11 +3284,12 @@
   {
    "id": "A5057538550",
    "name": "Natalia V. Andrienko",
-   "institution": "University of London",
+   "institution": "City, University of London",
    "fit": {
     "a4": 0.437
    },
    "fit_best": 0.437,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2680,12 +3298,12 @@
     "first_year": 1993,
     "career_years": 32,
     "recent_papers": 24,
-    "last_author_share": 0.1,
+    "last_author_share": 0.09,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 13,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -2714,11 +3332,12 @@
   {
    "id": "A5039717418",
    "name": "Joscha Eirich",
-   "institution": "Airbus (Germany)",
+   "institution": "University of Bamberg",
    "fit": {
     "a4": 0.403
    },
    "fit_best": 0.403,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2732,7 +3351,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 19,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -2764,5 +3383,22 @@
   "A5059794943": null,
   "A5091252919": null
  },
- "n_close": 73
+ "n_close": 94,
+ "truth_funnel": {
+  "A5025750683": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5059794943": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5091252919": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

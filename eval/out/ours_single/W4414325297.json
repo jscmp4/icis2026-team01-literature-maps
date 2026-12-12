@@ -1,0 +1,1327 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:40Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 49,
+  "papers_read": 323,
+  "people_scored": 25,
+  "cost_usd": 0.0,
+  "seconds": 0.1,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 146,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.04,
+   "embedding_only": 0.02,
+   "search_works_embed": 0.07,
+   "score": 0.04,
+   "entities": 0.02,
+   "seniority": 0.0,
+   "network": 0.0,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.14,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Live stream selling has surged as an innovative form of e-commerce, supporting high social interactivity and fast-paced sales for large-scale audiences. However, live streamers must manage complex, concurrent tasks— such as presenting products, engaging with viewers, and employing various sales tactics to facilitate consumer purchases, while dealing with uncertainty in foreseeing viewers’ reactions and time pressure for selling products. This study examines the role of real-time sales data in influencing streamers’ impromptu decision-making and sales outcomes in live stream selling. On the one hand, real-time sales data might exacerbate the already complex decision-making, overwhelming and distracting streamers. On the other hand, it may help streamers improvise their tactics and utilize time more efficiently and effectively to improve sales performance. In partnership with a leading global live stream selling platform, we analyzed data from a randomized field experiment to unravel whether, how, and under which conditions the provision of real-time sales data affects live stream sales performance. The streamers in the experiment were randomly assigned to either the treatment group, which had access to real-time sales data for presale products, or the control group, which had no such access. Our results reveal that product sales of presale products in the treatment group increased by approximately 40.21% compared to those in the control group. Further, the observed main",
+   "papers_found": 49,
+   "n_close": 24,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 49 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 24 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5046622698",
+   "A5102665487",
+   "A5101892477",
+   "A5089603342",
+   "A5101505173",
+   "A5076815046",
+   "A5014363446",
+   "A5111018056",
+   "A5043934268",
+   "A5069202559"
+  ]
+ },
+ "top_overall": [
+  "A5046622698",
+  "A5089603342",
+  "A5014363446",
+  "A5111018056",
+  "A5058377213",
+  "A5101892477",
+  "A5043934268",
+  "A5047414506",
+  "A5069202559",
+  "A5101505173",
+  "A5076815046",
+  "A5055978204",
+  "A5102665487",
+  "A5011742943",
+  "A5025807637",
+  "A5001540349",
+  "A5048735594",
+  "A5100701501",
+  "A5076259390",
+  "A5101876508"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5046622698"
+   ],
+   "covers": {
+    "a1": "A5046622698"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5046622698",
+    "A5102665487",
+    "A5101892477"
+   ],
+   "covers": {
+    "a1": "A5046622698"
+   },
+   "missing": [],
+   "early_pick": "A5102665487"
+  },
+  "collaborator": {
+   "members": [
+    "A5046622698"
+   ],
+   "covers": {
+    "a1": "A5046622698"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5025807637",
+    "A5048735594",
+    "A5076259390",
+    "A5103222284"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5011742943",
+    "A5047414506",
+    "A5055978204",
+    "A5058377213"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5076815046",
+    "A5101505173",
+    "A5101892477"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5014363446",
+    "A5089603342",
+    "A5111018056"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5001540349",
+    "A5043934268",
+    "A5069202559"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5030450451",
+    "A5100701501",
+    "A5101876508"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5047744572",
+    "A5102665487"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5046622698"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5044716309"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5001540349",
+   "A5043934268",
+   1
+  ],
+  [
+   "A5001540349",
+   "A5069202559",
+   1
+  ],
+  [
+   "A5011742943",
+   "A5047414506",
+   2
+  ],
+  [
+   "A5011742943",
+   "A5055978204",
+   3
+  ],
+  [
+   "A5011742943",
+   "A5058377213",
+   3
+  ],
+  [
+   "A5014363446",
+   "A5089603342",
+   5
+  ],
+  [
+   "A5014363446",
+   "A5111018056",
+   3
+  ],
+  [
+   "A5025807637",
+   "A5048735594",
+   4
+  ],
+  [
+   "A5025807637",
+   "A5076259390",
+   1
+  ],
+  [
+   "A5025807637",
+   "A5103222284",
+   1
+  ],
+  [
+   "A5030450451",
+   "A5100701501",
+   6
+  ],
+  [
+   "A5030450451",
+   "A5101876508",
+   2
+  ],
+  [
+   "A5043934268",
+   "A5069202559",
+   2
+  ],
+  [
+   "A5047414506",
+   "A5055978204",
+   3
+  ],
+  [
+   "A5047414506",
+   "A5058377213",
+   3
+  ],
+  [
+   "A5047744572",
+   "A5102665487",
+   1
+  ],
+  [
+   "A5048735594",
+   "A5076259390",
+   2
+  ],
+  [
+   "A5048735594",
+   "A5103222284",
+   1
+  ],
+  [
+   "A5055978204",
+   "A5058377213",
+   4
+  ],
+  [
+   "A5076259390",
+   "A5103222284",
+   1
+  ],
+  [
+   "A5076815046",
+   "A5101505173",
+   1
+  ],
+  [
+   "A5076815046",
+   "A5101892477",
+   2
+  ],
+  [
+   "A5089603342",
+   "A5111018056",
+   2
+  ],
+  [
+   "A5100701501",
+   "A5101876508",
+   1
+  ],
+  [
+   "A5101505173",
+   "A5101892477",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5046622698",
+   "name": "Xin Tian",
+   "institution": "Chinese Academy of Sciences",
+   "fit": {
+    "a1": 0.846
+   },
+   "fit_best": 0.846,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 25,
+    "last_author_share": 0.32,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": "possible merged profile: 2 paper(s) in 2001-2002, then none until 2009; career counted from 2009"
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391920961",
+     "title": "When Persuasion Is Too Persuasive: An Empirical Analysis of Product Returns in Livestream e-Commerce",
+     "year": 2024,
+     "sim": 0.873
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3202051944",
+     "title": "The Effect of Online Channel Addition on Store Performance: Empirical Evidence from Chinese Chain Retailers",
+     "year": 2021,
+     "sim": 0.816
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4398206672",
+     "title": "Impact of Text and Image Information on Community Group Buying Performance: Empirical Evidence from Convenience Chain Stores",
+     "year": 2024,
+     "sim": 0.802
+    }
+   ]
+  },
+  {
+   "id": "A5102665487",
+   "name": "Yi Cai Xiang",
+   "institution": "Jiujiang University",
+   "fit": {
+    "a1": 0.801
+   },
+   "fit_best": 0.801,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 0,
+    "recent_papers": 1,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4396934687",
+     "title": "How social and media cues induce live streaming impulse buying? SOR model perspective",
+     "year": 2024,
+     "sim": 0.83
+    }
+   ]
+  },
+  {
+   "id": "A5101892477",
+   "name": "Hailiang Chen",
+   "institution": "University of Hong Kong",
+   "fit": {
+    "a1": 0.799
+   },
+   "fit_best": 0.799,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 17,
+    "last_author_share": 0.11,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1999, then none until 2009; career counted from 2009"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4367396485",
+     "title": "Understanding the role of live streamers in live-streaming e-commerce",
+     "year": 2023,
+     "sim": 0.846
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4220861052",
+     "title": "The causal effect of subscription video streaming on DVD sales: Evidence from a natural experiment",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285181791",
+     "title": "Just the Right Emotion: Exploring the Effects of Verbal and Facial Emotions in Live Streaming E-commerce",
+     "year": 2022,
+     "sim": 0.813
+    }
+   ]
+  },
+  {
+   "id": "A5089603342",
+   "name": "Zhi‐Ping Fan",
+   "institution": "Northeastern University",
+   "fit": {
+    "a1": 0.791
+   },
+   "fit_best": 0.791,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 36,
+    "last_author_share": 0.27,
+    "supervises": 8,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4377693200",
+     "title": "Open the live streaming sales channel or not? Analysis of strategic decision for a manufacturer",
+     "year": 2023,
+     "sim": 0.844
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385463015",
+     "title": "Live streaming sales: Streamer type choice and limited sales strategy for a manufacturer",
+     "year": 2023,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389365334",
+     "title": "Two-period pricing of an e-tailer: Is using a top influencer to promote new products a bane or a boon?",
+     "year": 2023,
+     "sim": 0.763
+    }
+   ]
+  },
+  {
+   "id": "A5101505173",
+   "name": "Yongbo Xiao",
+   "institution": "Tsinghua University",
+   "fit": {
+    "a1": 0.788
+   },
+   "fit_best": 0.788,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 9,
+    "last_author_share": 0.31,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4367396485",
+     "title": "Understanding the role of live streamers in live-streaming e-commerce",
+     "year": 2023,
+     "sim": 0.846
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401278768",
+     "title": "Commit on Effort or Sales? Value of Commitment in Live-streaming E-commerce",
+     "year": 2024,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283395622",
+     "title": "Effects of online reviews and competition on quality and pricing strategies",
+     "year": 2022,
+     "sim": 0.784
+    }
+   ]
+  },
+  {
+   "id": "A5076815046",
+   "name": "Yifan Dou",
+   "institution": "Fudan University",
+   "fit": {
+    "a1": 0.769
+   },
+   "fit_best": 0.769,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 9,
+    "last_author_share": 0.38,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4367396485",
+     "title": "Understanding the role of live streamers in live-streaming e-commerce",
+     "year": 2023,
+     "sim": 0.846
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285181791",
+     "title": "Just the Right Emotion: Exploring the Effects of Verbal and Facial Emotions in Live Streaming E-commerce",
+     "year": 2022,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385431794",
+     "title": "The Little Bid More, the Merrier? Quantifying the Effects of Filler-Item Recommendations in Contingent Free Shipping",
+     "year": 2023,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5014363446",
+   "name": "Zhong Du",
+   "institution": "Northeastern University",
+   "fit": {
+    "a1": 0.745
+   },
+   "fit_best": 0.745,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Lecturer",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4377693200",
+     "title": "Open the live streaming sales channel or not? Analysis of strategic decision for a manufacturer",
+     "year": 2023,
+     "sim": 0.844
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385463015",
+     "title": "Live streaming sales: Streamer type choice and limited sales strategy for a manufacturer",
+     "year": 2023,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313530145",
+     "title": "O2O dual-channel sales: Choices of pricing policy and delivery mode for a restaurant",
+     "year": 2023,
+     "sim": 0.706
+    }
+   ]
+  },
+  {
+   "id": "A5111018056",
+   "name": "Fenghao Sun",
+   "institution": "Northeastern University",
+   "fit": {
+    "a1": 0.745
+   },
+   "fit_best": 0.745,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 3,
+    "last_author_share": 0.67,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4377693200",
+     "title": "Open the live streaming sales channel or not? Analysis of strategic decision for a manufacturer",
+     "year": 2023,
+     "sim": 0.844
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385463015",
+     "title": "Live streaming sales: Streamer type choice and limited sales strategy for a manufacturer",
+     "year": 2023,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313530145",
+     "title": "O2O dual-channel sales: Choices of pricing policy and delivery mode for a restaurant",
+     "year": 2023,
+     "sim": 0.706
+    }
+   ]
+  },
+  {
+   "id": "A5043934268",
+   "name": "Ran Pan",
+   "institution": "University of Science and Technology of China",
+   "fit": {
+    "a1": 0.726
+   },
+   "fit_best": 0.726,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4283691103",
+     "title": "Fly with the wings of live‐stream selling—Channel strategies with/without switching demand",
+     "year": 2022,
+     "sim": 0.874
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401174982",
+     "title": "Better Is Better? Signaling Paradoxes in Performance-Based Advertising",
+     "year": 2024,
+     "sim": 0.707
+    }
+   ]
+  },
+  {
+   "id": "A5069202559",
+   "name": "Juan Feng",
+   "institution": "Tsinghua University",
+   "fit": {
+    "a1": 0.724
+   },
+   "fit_best": 0.724,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 9,
+    "last_author_share": 0.58,
+    "supervises": 3,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4283691103",
+     "title": "Fly with the wings of live‐stream selling—Channel strategies with/without switching demand",
+     "year": 2022,
+     "sim": 0.874
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388600766",
+     "title": "Impact of online information on the pricing and profits of firms with different levels of brand reputation",
+     "year": 2023,
+     "sim": 0.75
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W2392595142",
+     "title": "Does Money Talk? The Impact of Monetary Incentives on User-Generated Content Contributions",
+     "year": 2021,
+     "sim": 0.744
+    }
+   ]
+  },
+  {
+   "id": "A5100701501",
+   "name": "Sirui Li",
+   "institution": "Université Libre de Bruxelles",
+   "fit": {
+    "a1": 0.712
+   },
+   "fit_best": 0.712,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 6,
+    "last_author_share": 0.12,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2011, then none until 2020; career counted from 2020"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4306963290",
+     "title": "Impact of streamers’ characteristics on sales performance of search and experience products: Evidence from Douyin",
+     "year": 2022,
+     "sim": 0.847
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396547377",
+     "title": "Men resist men: streamer-consumer gender match for advertising the functional benefits of heterogeneously priced utilitarian products",
+     "year": 2024,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403510321",
+     "title": "Digital retailing practices for triggering physical retailers’ bounce-back and bounce-forward performance against a great shock: evidence from the COVID-19 pandemic",
+     "year": 2024,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5025807637",
+   "name": "Muhammad Waqas Sadiq",
+   "institution": "Liaoning University",
+   "fit": {
+    "a1": 0.674
+   },
+   "fit_best": 0.674,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 4,
+    "last_author_share": 0.14,
+    "supervises": 0,
+    "orcid_title": "Lecturer",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4376875628",
+     "title": "Exploring Factors Affecting Consumer’s Impulse Buying Behavior in Live-Streaming Shopping: An Interactive Research Based Upon SOR Model",
+     "year": 2023,
+     "sim": 0.861
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3017427209",
+     "title": "Engagement Marketing: the Innovative Perspective to Enhance the Viewer’s Loyalty in Social Media and Blogging E-Commerce Websites",
+     "year": 2020,
+     "sim": 0.744
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389392735",
+     "title": "ChatGPT-powered chatbot as a green evangelist: an innovative path toward sustainable consumerism in E-commerce",
+     "year": 2023,
+     "sim": 0.724
+    }
+   ]
+  },
+  {
+   "id": "A5058377213",
+   "name": "Xiangbin Yan",
+   "institution": "Guangdong University of Foreign Studies",
+   "fit": {
+    "a1": 0.638
+   },
+   "fit_best": 0.638,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 22,
+    "last_author_share": 0.47,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4394783358",
+     "title": "Understanding impulse buying in short video live E-commerce: The perspective of consumer vulnerability and product type",
+     "year": 2024,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405898817",
+     "title": "When peripheral route meets central route: An elaboration likelihood model of sales performance in live commerce",
+     "year": 2024,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4379385206",
+     "title": "Geographical relevance-based multi-period optimization for e-commerce supply chain resilience strategies under disruption risks",
+     "year": 2023,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5047414506",
+   "name": "Xinlin Yao",
+   "institution": "Nankai University",
+   "fit": {
+    "a1": 0.637
+   },
+   "fit_best": 0.637,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 11,
+    "last_author_share": 0.24,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4405898817",
+     "title": "When peripheral route meets central route: An elaboration likelihood model of sales performance in live commerce",
+     "year": 2024,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391589710",
+     "title": "Get inspired and pay for the goods: An investigation of customer inspiration and purchase intention in livestream shopping",
+     "year": 2024,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4296045262",
+     "title": "Exploring Players’ in-Game Purchase Intention in Freemium Open-World Games: The Role of Cognitive Absorption and Motivational Affordances",
+     "year": 2022,
+     "sim": 0.781
+    }
+   ]
+  },
+  {
+   "id": "A5048735594",
+   "name": "Chunhui Huo",
+   "institution": "Liaoning University",
+   "fit": {
+    "a1": 0.634
+   },
+   "fit_best": 0.634,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 38,
+    "last_author_share": 0.29,
+    "supervises": 1,
+    "orcid_title": "Vice President",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4376875628",
+     "title": "Exploring Factors Affecting Consumer’s Impulse Buying Behavior in Live-Streaming Shopping: An Interactive Research Based Upon SOR Model",
+     "year": 2023,
+     "sim": 0.861
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389392735",
+     "title": "ChatGPT-powered chatbot as a green evangelist: an innovative path toward sustainable consumerism in E-commerce",
+     "year": 2023,
+     "sim": 0.724
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400614934",
+     "title": "Cultivating green creativity through training and development in hospitality organizations",
+     "year": 2024,
+     "sim": 0.705
+    }
+   ]
+  },
+  {
+   "id": "A5101876508",
+   "name": "Jichang Dong",
+   "institution": "University of Chinese Academy of Sciences",
+   "fit": {
+    "a1": 0.628
+   },
+   "fit_best": 0.628,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 16,
+    "last_author_share": 0.22,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1987, then none until 2009; career counted from 2009"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4306963290",
+     "title": "Impact of streamers’ characteristics on sales performance of search and experience products: Evidence from Douyin",
+     "year": 2022,
+     "sim": 0.847
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3016984469",
+     "title": "Exploring the Linear and Nonlinear Causality Between Internet Big Data and Stock Markets",
+     "year": 2020,
+     "sim": 0.733
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388158823",
+     "title": "Peer Effects in Financial Investment of Board-interlocked Firms: An Information Sharing Perspective",
+     "year": 2023,
+     "sim": 0.717
+    }
+   ]
+  },
+  {
+   "id": "A5001540349",
+   "name": "Zhenling Zhao",
+   "institution": "University of Science and Technology of China",
+   "fit": {
+    "a1": 0.605
+   },
+   "fit_best": 0.605,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 4,
+    "last_author_share": 1.0,
+    "supervises": 2,
+    "orcid_title": "Assistant Professor",
+    "note": "possible merged profile: 1 paper(s) in 2004, then none until 2014; career counted from 2014"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4283691103",
+     "title": "Fly with the wings of live‐stream selling—Channel strategies with/without switching demand",
+     "year": 2022,
+     "sim": 0.874
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401718337",
+     "title": "Beyond Risk: A Measure of Distribution Uncertainty",
+     "year": 2024,
+     "sim": 0.701
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3195728813",
+     "title": "National cultural distance and cross-border M&A",
+     "year": 2021,
+     "sim": 0.669
+    }
+   ]
+  },
+  {
+   "id": "A5055978204",
+   "name": "Xixi Li",
+   "institution": "University of Science and Technology Beijing",
+   "fit": {
+    "a1": 0.595
+   },
+   "fit_best": 0.595,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4405898817",
+     "title": "When peripheral route meets central route: An elaboration likelihood model of sales performance in live commerce",
+     "year": 2024,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4317370882",
+     "title": "The influences of expressive and instrumental social ties in social commerce: integrating dyadic views from buyers and sellers",
+     "year": 2023,
+     "sim": 0.766
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405617161",
+     "title": "How do influencers’ impression management tactics affect purchase intention in live commerce? – Trust transfer and gender differences",
+     "year": 2024,
+     "sim": 0.764
+    }
+   ]
+  },
+  {
+   "id": "A5011742943",
+   "name": "Ruihao Li",
+   "institution": "University of Science and Technology Beijing",
+   "fit": {
+    "a1": 0.579
+   },
+   "fit_best": 0.579,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 26,
+    "last_author_share": 0.08,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4405898817",
+     "title": "When peripheral route meets central route: An elaboration likelihood model of sales performance in live commerce",
+     "year": 2024,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401021955",
+     "title": "How to enhance consumers’ purchase intention in live commerce? An affordance perspective and the moderating role of age",
+     "year": 2024,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4375934280",
+     "title": "A Tripartite View on Performance Matrices of Live Commerce",
+     "year": 2023,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5076259390",
+   "name": "Xiaorui Wang",
+   "institution": "Liaoning University",
+   "fit": {
+    "a1": 0.513
+   },
+   "fit_best": 0.513,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 4,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4376875628",
+     "title": "Exploring Factors Affecting Consumer’s Impulse Buying Behavior in Live-Streaming Shopping: An Interactive Research Based Upon SOR Model",
+     "year": 2023,
+     "sim": 0.861
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386140675",
+     "title": "Progress in network orchestration research and future prospects: a bibliometric analysis",
+     "year": 2023,
+     "sim": 0.687
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3207149528",
+     "title": "Melons: Generating Melody With Long-Term Structure Using Transformers And Structure Graph",
+     "year": 2022,
+     "sim": 0.609
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5065505449": null,
+  "A5077348887": null,
+  "A5101415625": null,
+  "A5060452953": null
+ },
+ "n_close": 24,
+ "truth_funnel": {
+  "A5065505449": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5077348887": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5101415625": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5060452953": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

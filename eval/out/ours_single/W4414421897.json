@@ -1,0 +1,1318 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:30Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 534,
+  "people_scored": 26,
+  "cost_usd": 0.0,
+  "seconds": 0.3,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 165,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.04,
+   "embedding_only": 0.01,
+   "search_works_embed": 0.26,
+   "score": 0.05,
+   "entities": 0.01,
+   "seniority": 0.0,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.34,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "This study explores how gig workers in the food delivery sector cope with algorithmic management threats. Algorithmic management involves using learning algorithms to manage and control workers in online labour platforms. Although it offers opportunities for platforms, algorithmic management may present threats for workers including anxiety, burnout, and isolation. While focusing on resistance in the context of algoactivism, limited attention has been paid to how workers perceive algorithmic management threats and the emotion-focused and problem-focused coping behaviours they employ to cope with them. Using Q-methodology, the research identified four types of workers displaying unique coping strategies: the Empowered Collectivist fosters resilience through collective meaning-making and emotional support; the Savvy Opportunist leverages technical literacy; the Isolated Denier struggles with opacity and isolation; and the Anxious Conspiracist is marked by over-adapting and conspiracy theorizing. Building on this typology, the study proposes a dynamic coping model in which proactive coping strategies can support a virtuous cycle of positive reappraisal, increased agency, and resilience. In contrast, reactive coping strategies may contribute to a vicious cycle of negative reappraisal, emotional exhaustion, and disengagement. The study refines coping theory in technology mediated work, contributing to a nuanced understanding of algoactivism and redefining worker agency under",
+   "papers_found": 50,
+   "n_close": 24,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 24 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5032060919",
+   "A5086059698",
+   "A5048712438",
+   "A5057709356",
+   "A5064948649",
+   "A5082598024",
+   "A5039141735",
+   "A5052106123",
+   "A5091729958",
+   "A5026102884"
+  ]
+ },
+ "top_overall": [
+  "A5032060919",
+  "A5057709356",
+  "A5048712438",
+  "A5052106123",
+  "A5021652566",
+  "A5082598024",
+  "A5086059698",
+  "A5026102884",
+  "A5091729958",
+  "A5123417053",
+  "A5003031088",
+  "A5110374241",
+  "A5092561026",
+  "A5064948649",
+  "A5039141735",
+  "A5036420502",
+  "A5040233487",
+  "A5051697832",
+  "A5053977111",
+  "A5034579323"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5032060919"
+   ],
+   "covers": {
+    "a1": "A5032060919"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5032060919",
+    "A5086059698",
+    "A5048712438"
+   ],
+   "covers": {
+    "a1": "A5032060919"
+   },
+   "missing": [],
+   "early_pick": "A5086059698"
+  },
+  "collaborator": {
+   "members": [
+    "A5032060919"
+   ],
+   "covers": {
+    "a1": "A5032060919"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5021652566",
+    "A5048712438",
+    "A5092561026",
+    "A5123417053"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5026102884",
+    "A5032060919",
+    "A5036420502"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5003031088",
+    "A5091729958",
+    "A5110374241"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5006646109",
+    "A5040233487",
+    "A5051697832"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5052106123",
+    "A5057709356"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5039141735",
+    "A5064948649"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5012993458",
+    "A5072583503"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5086059698"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5082598024"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5053977111"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5043151574"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5034579323"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5003031088",
+   "A5091729958",
+   1
+  ],
+  [
+   "A5003031088",
+   "A5110374241",
+   3
+  ],
+  [
+   "A5006646109",
+   "A5040233487",
+   2
+  ],
+  [
+   "A5006646109",
+   "A5051697832",
+   3
+  ],
+  [
+   "A5012993458",
+   "A5072583503",
+   1
+  ],
+  [
+   "A5021652566",
+   "A5048712438",
+   5
+  ],
+  [
+   "A5021652566",
+   "A5092561026",
+   2
+  ],
+  [
+   "A5021652566",
+   "A5123417053",
+   2
+  ],
+  [
+   "A5026102884",
+   "A5032060919",
+   12
+  ],
+  [
+   "A5026102884",
+   "A5036420502",
+   12
+  ],
+  [
+   "A5032060919",
+   "A5036420502",
+   12
+  ],
+  [
+   "A5032060919",
+   "A5039141735",
+   2
+  ],
+  [
+   "A5032060919",
+   "A5064948649",
+   7
+  ],
+  [
+   "A5039141735",
+   "A5064948649",
+   9
+  ],
+  [
+   "A5040233487",
+   "A5051697832",
+   6
+  ],
+  [
+   "A5052106123",
+   "A5057709356",
+   7
+  ],
+  [
+   "A5091729958",
+   "A5110374241",
+   1
+  ],
+  [
+   "A5092561026",
+   "A5123417053",
+   2
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5032060919",
+   "name": "Eliane Léontine Bucher",
+   "institution": "BI Norwegian Business School",
+   "fit": {
+    "a1": 0.897
+   },
+   "fit_best": 0.897,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 12,
+    "last_author_share": 0.05,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404326384",
+     "title": "Algorithmic Paranoia: Gig Workers' Affective Experience of Abusive Algorithmic Management",
+     "year": 2024,
+     "sim": 0.864
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3108545268",
+     "title": "Pacifying the algorithm – Anticipatory compliance in the face of algorithmic management in the gig economy",
+     "year": 2020,
+     "sim": 0.858
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3214644299",
+     "title": "Professionals, purpose-seekers, and passers-through: How microworkers reconcile alienation and platform commitment through identity work",
+     "year": 2021,
+     "sim": 0.824
+    }
+   ]
+  },
+  {
+   "id": "A5086059698",
+   "name": "Sophia Galière",
+   "institution": "Centre National de la Recherche Scientifique",
+   "fit": {
+    "a1": 0.863
+   },
+   "fit_best": 0.863,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 17,
+    "last_author_share": 0.45,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3113060706",
+     "title": "When food‐delivery platform workers consent to algorithmic management: a Foucauldian perspective",
+     "year": 2020,
+     "sim": 0.865
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404166841",
+     "title": "Resistance to economic exploitation or religious oppression? A sociomaterial analysis of the agency of Muslim food-delivery workers facing algorithmic management",
+     "year": 2024,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4210672692",
+     "title": "The role of organizational settings in social learning: An ethnographic focus on food-delivery platform work",
+     "year": 2022,
+     "sim": 0.823
+    }
+   ]
+  },
+  {
+   "id": "A5048712438",
+   "name": "Martin J. Wiener",
+   "institution": "Technische Universität Dresden",
+   "fit": {
+    "a1": 0.848
+   },
+   "fit_best": 0.848,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1971,
+    "career_years": 53,
+    "recent_papers": 17,
+    "last_author_share": 0.47,
+    "supervises": 5,
+    "orcid_title": "Academic Staff, Full Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4281623989",
+     "title": "Examining the Impact of Algorithmic Control on Uber Drivers’ Technostress",
+     "year": 2022,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391903528",
+     "title": "Measuring Workers’ Perceptions of Algorithmic Control: Item Development and Content Validity Assessment",
+     "year": 2023,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3164019293",
+     "title": "Algorithms in the Driver's Seat: Explaining Workers' Reactions to Algorithmic Control",
+     "year": 2021,
+     "sim": 0.819
+    }
+   ]
+  },
+  {
+   "id": "A5057709356",
+   "name": "Lindsey D. Cameron",
+   "institution": "University of Pennsylvania",
+   "fit": {
+    "a1": 0.846
+   },
+   "fit_best": 0.846,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 13,
+    "last_author_share": 0.11,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3187040063",
+     "title": "(Relative) Freedom in Algorithms: How Digital Platforms Repurpose Workplace Consent",
+     "year": 2021,
+     "sim": 0.854
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3185063756",
+     "title": "(Not) Seeing Like an Algorithm: Managerial Control and Worker Resistance in the Platform Economy",
+     "year": 2021,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3105974745",
+     "title": "The Rise of Algorithmic Work: Implications for Organizational Control and Worker Autonomy",
+     "year": 2020,
+     "sim": 0.823
+    }
+   ]
+  },
+  {
+   "id": "A5064948649",
+   "name": "Christian Fieseler",
+   "institution": "BI Norwegian Business School",
+   "fit": {
+    "a1": 0.843
+   },
+   "fit_best": 0.843,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 17,
+    "last_author_share": 0.55,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404326384",
+     "title": "Algorithmic Paranoia: Gig Workers' Affective Experience of Abusive Algorithmic Management",
+     "year": 2024,
+     "sim": 0.864
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3214644299",
+     "title": "Professionals, purpose-seekers, and passers-through: How microworkers reconcile alienation and platform commitment through identity work",
+     "year": 2021,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3136026861",
+     "title": "From crafting what you do to building resilience for career commitment in the gig economy",
+     "year": 2021,
+     "sim": 0.807
+    }
+   ]
+  },
+  {
+   "id": "A5082598024",
+   "name": "James Duggan",
+   "institution": "University College Cork",
+   "fit": {
+    "a1": 0.822
+   },
+   "fit_best": 0.822,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 34,
+    "recent_papers": 9,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Senior Lecturer in Human Resource Management",
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400440001",
+     "title": "Tensions in Algorithmic HRM: Examining the Reactions of App-Workers",
+     "year": 2024,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4366774081",
+     "title": "Algorithmic HRM control in the gig economy: The app‐worker perspective",
+     "year": 2023,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3174388525",
+     "title": "Technology, algorithms, and digital platform organisations",
+     "year": 2021,
+     "sim": 0.809
+    }
+   ]
+  },
+  {
+   "id": "A5039141735",
+   "name": "Ana Alačovska",
+   "institution": "Copenhagen Business School",
+   "fit": {
+    "a1": 0.782
+   },
+   "fit_best": 0.782,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 16,
+    "last_author_share": 0.17,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404326384",
+     "title": "Algorithmic Paranoia: Gig Workers' Affective Experience of Abusive Algorithmic Management",
+     "year": 2024,
+     "sim": 0.864
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4292448901",
+     "title": "A Relational Work Perspective on the Gig Economy: Doing Creative Work on Digital Labour Platforms",
+     "year": 2022,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4327592999",
+     "title": "A Pharmacological Perspective on Technology-Induced Organised Immaturity: The Care-giving Role of the Arts",
+     "year": 2023,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5052106123",
+   "name": "Hatim A. Rahman",
+   "institution": "Northwestern University",
+   "fit": {
+    "a1": 0.771
+   },
+   "fit_best": 0.771,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 24,
+    "last_author_share": 0.5,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3185063756",
+     "title": "(Not) Seeing Like an Algorithm: Managerial Control and Worker Resistance in the Platform Economy",
+     "year": 2021,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404262109",
+     "title": "Fighting the Algorithm",
+     "year": 2024,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4200123288",
+     "title": "Expanding the Locus of Resistance: Understanding the Co-constitution of Control and Resistance in the Gig Economy",
+     "year": 2021,
+     "sim": 0.805
+    }
+   ]
+  },
+  {
+   "id": "A5091729958",
+   "name": "Hailin Qu",
+   "institution": "Oklahoma State University",
+   "fit": {
+    "a1": 0.77
+   },
+   "fit_best": 0.77,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1992,
+    "career_years": 32,
+    "recent_papers": 12,
+    "last_author_share": 0.57,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4313397423",
+     "title": "The effect of algorithmic management and workers’ coping behavior: An exploratory qualitative research of Chinese food-delivery platform",
+     "year": 2022,
+     "sim": 0.885
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285013494",
+     "title": "Exploring the Moderating Role of Employee Entitlement: Insight into the Social Support Paradox",
+     "year": 2022,
+     "sim": 0.761
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4367680817",
+     "title": "Exploring the antecedents and consequences of hospitality employees’ organization-based self-esteem",
+     "year": 2023,
+     "sim": 0.758
+    }
+   ]
+  },
+  {
+   "id": "A5026102884",
+   "name": "Peter Kalum Schou",
+   "institution": "BI Norwegian Business School",
+   "fit": {
+    "a1": 0.766
+   },
+   "fit_best": 0.766,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 16,
+    "last_author_share": 0.2,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2004, then none until 2013; career counted from 2013"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3108545268",
+     "title": "Pacifying the algorithm – Anticipatory compliance in the face of algorithmic management in the gig economy",
+     "year": 2020,
+     "sim": 0.858
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3165655398",
+     "title": "Controlled by the algorithm, coached by the crowd – how HRM activities take shape on digital work platforms in the gig economy",
+     "year": 2021,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4310995092",
+     "title": "Divided we fall: The breakdown of gig worker solidarity in online communities",
+     "year": 2022,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5021652566",
+   "name": "Ulrich Remus",
+   "institution": "Universität Innsbruck",
+   "fit": {
+    "a1": 0.738
+   },
+   "fit_best": 0.738,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 11,
+    "last_author_share": 0.68,
+    "supervises": 6,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3164019293",
+     "title": "Algorithms in the Driver's Seat: Explaining Workers' Reactions to Algorithmic Control",
+     "year": 2021,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7125091335",
+     "title": "Proceedings of the 32nd European Conference on Information Systems (ECIS2024) / Avital, M. ; Karahanna, E. ; Themistocleous, M. ; et al. / Towards a multi-level model of resistance - a computational trace-data approach",
+     "year": 2024,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3209987253",
+     "title": "Obscure Oversight: Opacity Drives Sensemaking and Resistance Behavior in Algorithmic Management",
+     "year": 2021,
+     "sim": 0.809
+    }
+   ]
+  },
+  {
+   "id": "A5053977111",
+   "name": "Heiner Heiland",
+   "institution": "University of Göttingen",
+   "fit": {
+    "a1": 0.702
+   },
+   "fit_best": 0.702,
+   "whole_rank": 22,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 18,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388933521",
+     "title": "The social construction of algorithms: A reassessment of algorithmic management in food delivery gig work",
+     "year": 2023,
+     "sim": 0.847
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3167714685",
+     "title": "Neither timeless, nor placeless: Control of food delivery gig work via place-based working time regimes",
+     "year": 2021,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4309526456",
+     "title": "New Forms of Agency or Atomization?",
+     "year": 2022,
+     "sim": 0.763
+    }
+   ]
+  },
+  {
+   "id": "A5003031088",
+   "name": "Jie Wang",
+   "institution": "The University of Queensland",
+   "fit": {
+    "a1": 0.689
+   },
+   "fit_best": 0.689,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 8,
+    "last_author_share": 0.47,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4313397423",
+     "title": "The effect of algorithmic management and workers’ coping behavior: An exploratory qualitative research of Chinese food-delivery platform",
+     "year": 2022,
+     "sim": 0.885
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3132245635",
+     "title": "When does breach not lead to violation? A dual perspective of psychological contract in hotels in times of crisis",
+     "year": 2021,
+     "sim": 0.727
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3182310682",
+     "title": "Building business resilience to external shocks: Conceptualising the role of social networks to small tourism & hospitality businesses",
+     "year": 2021,
+     "sim": 0.707
+    }
+   ]
+  },
+  {
+   "id": "A5110374241",
+   "name": "Xiaoyi Wu",
+   "institution": "Xiamen University",
+   "fit": {
+    "a1": 0.688
+   },
+   "fit_best": 0.688,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 7,
+    "last_author_share": 0.11,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4313397423",
+     "title": "The effect of algorithmic management and workers’ coping behavior: An exploratory qualitative research of Chinese food-delivery platform",
+     "year": 2022,
+     "sim": 0.885
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3132245635",
+     "title": "When does breach not lead to violation? A dual perspective of psychological contract in hotels in times of crisis",
+     "year": 2021,
+     "sim": 0.727
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406226545",
+     "title": "SUSTAINABLE MANAGEMENT OF RURAL SOCIAL WORKERS INFLUENCED BY TRAINING QUALITY, RESOURCE AVAILABILITY AND PROFESSIONAL DEVELOPMENT OPPORTUNITIES: MODERATOR ROLE OF COMMUNITY SUPPORT",
+     "year": 2024,
+     "sim": 0.706
+    }
+   ]
+  },
+  {
+   "id": "A5123417053",
+   "name": "Matthias Weber",
+   "institution": "Universität Innsbruck",
+   "fit": {
+    "a1": 0.664
+   },
+   "fit_best": 0.664,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 0,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7125091335",
+     "title": "Proceedings of the 32nd European Conference on Information Systems (ECIS2024) / Avital, M. ; Karahanna, E. ; Themistocleous, M. ; et al. / Towards a multi-level model of resistance - a computational trace-data approach",
+     "year": 2024,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7125087800",
+     "title": "Proceedings of the 32nd European Conference on Information Systems (ECIS2024) / Avital, M. ; Karahanna, E. ; Themistocleous, M. / Towards a measurement instrument for assessing resistance to algorithmic control: conceptualization and content validity",
+     "year": 2024,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5040233487",
+   "name": "Tiziano Bonini",
+   "institution": "University of Siena",
+   "fit": {
+    "a1": 0.652
+   },
+   "fit_best": 0.652,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 22,
+    "last_author_share": 0.24,
+    "supervises": 2,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4206985972",
+     "title": "The emergence of algorithmic solidarity: unveiling mutual aid practices and resistance among Chinese delivery workers",
+     "year": 2022,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391578807",
+     "title": "Algorithms of Resistance: The Everyday Fight against Platform Power",
+     "year": 2024,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4317936568",
+     "title": "Cooperative affordances: How instant messaging apps afford learning, resistance and solidarity among food delivery workers",
+     "year": 2023,
+     "sim": 0.775
+    }
+   ]
+  },
+  {
+   "id": "A5051697832",
+   "name": "Emiliano Treré",
+   "institution": "Cardiff University",
+   "fit": {
+    "a1": 0.652
+   },
+   "fit_best": 0.652,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 28,
+    "last_author_share": 0.6,
+    "supervises": 2,
+    "orcid_title": "Investigador Distinguido ATRAE",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4206985972",
+     "title": "The emergence of algorithmic solidarity: unveiling mutual aid practices and resistance among Chinese delivery workers",
+     "year": 2022,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391578807",
+     "title": "Algorithms of Resistance: The Everyday Fight against Platform Power",
+     "year": 2024,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4317936568",
+     "title": "Cooperative affordances: How instant messaging apps afford learning, resistance and solidarity among food delivery workers",
+     "year": 2023,
+     "sim": 0.775
+    }
+   ]
+  },
+  {
+   "id": "A5092561026",
+   "name": "Alexander Willem de Jong",
+   "institution": "Universität Innsbruck",
+   "fit": {
+    "a1": 0.565
+   },
+   "fit_best": 0.565,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 3,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7125091335",
+     "title": "Proceedings of the 32nd European Conference on Information Systems (ECIS2024) / Avital, M. ; Karahanna, E. ; Themistocleous, M. ; et al. / Towards a multi-level model of resistance - a computational trace-data approach",
+     "year": 2024,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7125087800",
+     "title": "Proceedings of the 32nd European Conference on Information Systems (ECIS2024) / Avital, M. ; Karahanna, E. ; Themistocleous, M. / Towards a measurement instrument for assessing resistance to algorithmic control: conceptualization and content validity",
+     "year": 2024,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385348737",
+     "title": "Understanding decentralized autonomous organizations from the inside",
+     "year": 2023,
+     "sim": 0.672
+    }
+   ]
+  },
+  {
+   "id": "A5034579323",
+   "name": "Hui Huang",
+   "institution": "King's College London",
+   "fit": {
+    "a1": 0.563
+   },
+   "fit_best": 0.563,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 4,
+    "last_author_share": 0.4,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4319834279",
+     "title": "“The Food Delivered is More Valuable Than My Life”: Understanding the Platform Precarity of Online Food-Delivery Work in China",
+     "year": 2023,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4205261245",
+     "title": "Algorithmic management in food‐delivery platform economy in China",
+     "year": 2022,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3166900997",
+     "title": "Riders on the Storm: Amplified Platform Precarity and the Impact of COVID-19 on Online Food-delivery Drivers in China",
+     "year": 2021,
+     "sim": 0.669
+    }
+   ]
+  },
+  {
+   "id": "A5036420502",
+   "name": "Matthias Waldkirch",
+   "institution": "EBS University of Business and Law",
+   "fit": {
+    "a1": 0.518
+   },
+   "fit_best": 0.518,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 13,
+    "last_author_share": 0.35,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3165655398",
+     "title": "Controlled by the algorithm, coached by the crowd – how HRM activities take shape on digital work platforms in the gig economy",
+     "year": 2021,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385213504",
+     "title": "(Un-)Willing and Able? Trajectories of Reluctant Leadership in the Swiss Armed Forces",
+     "year": 2023,
+     "sim": 0.726
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3013000261",
+     "title": "Illuminating the space between: investigating interpersonal relationships in family firms through qualitative inquiry",
+     "year": 2020,
+     "sim": 0.724
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5006088455": null,
+  "A5021652566": 5,
+  "A5021345712": null
+ },
+ "n_close": 24,
+ "truth_funnel": {
+  "A5006088455": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5021652566": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5021345712": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

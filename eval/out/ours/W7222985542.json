@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:19:54Z",
+ "created": "2026-12-12T19:51:49Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 1919,
-  "people_scored": 120,
-  "cost_usd": 0.0115,
-  "seconds": 92.1,
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 2426,
+  "people_scored": 155,
+  "cost_usd": 0.0,
+  "seconds": 0.8,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 70,
-  "cache_hits": 4,
-  "openalex_budget_left_usd": 0.5879,
-  "papers_embedded_now": 1666,
-  "llm_calls": 7,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 1094,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 9.68,
-   "search": 7.98,
-   "embed_part": 67.31,
-   "works_and_embed": 69.53,
-   "score": 0.03,
-   "entities": 1.2,
-   "seniority": 3.59,
-   "network": 0.12,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 0.12,
+   "embedding_only": 0.44,
+   "search_works_embed": 0.69,
+   "score": 0.02,
+   "entities": 0.06,
+   "seniority": 0.02,
+   "network": 0.04,
+   "why_wait": 0.0
   },
   "before_year": 2026,
-  "eval_seconds": 92.28,
-  "pipeline_sha1": "cfbfe1cc66"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.84,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,59 +75,59 @@
    "label": "Crowdfunding Success",
    "query": "This study examines the determinants of project success on reward-based crowdfunding platforms such as Kickstarter, including funding goals, backer participation, and disparities in outcomes across creator groups.",
    "papers_found": 50,
-   "n_close": 21,
+   "n_close": 39,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 21 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 39 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Platform Promotion Policy",
    "query": "We study how digital platforms govern visibility through curation and promotion policies, such as featuring or recommending selected projects, and how these platform governance decisions shape participant outcomes and platform performance.",
    "papers_found": 50,
-   "n_close": 16,
+   "n_close": 21,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 16 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 21 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Algorithmic Fairness",
    "query": "This paper examines fairness in machine learning–based decision making, measuring group and individual fairness of algorithmic selections and the trade-offs between fairness and performance objectives.",
    "papers_found": 50,
-   "n_close": 52,
+   "n_close": 57,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 52 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 57 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "Machine Learning Problem Framing",
    "query": "We investigate how the formulation of a prediction problem, including choice of target variable and labels such as historical human decisions versus outcomes, shapes the behavior and consequences of machine learning models trained on the same data.",
    "papers_found": 50,
-   "n_close": 59,
+   "n_close": 64,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 59 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 64 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Counterfactual Policy Evaluation",
    "query": "This study develops methods for offline evaluation of counterfactual decision policies using observational data, comparing alternative selection rules on outcome and performance measures.",
    "papers_found": 50,
-   "n_close": 50,
+   "n_close": 51,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 50 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 51 close (fit >= 0.4)"
   }
  ],
  "top": {
   "a1": [
    "A5054321297",
    "A5057696511",
+   "A5046381636",
+   "A5024204335",
    "A5059672710",
    "A5023597435",
    "A5082290474",
-   "A5052242185",
-   "A5024605744",
-   "A5081209698",
-   "A5004239745",
-   "A5101942392"
+   "A5029462628",
+   "A5054337425",
+   "A5093305243"
   ],
   "a2": [
    "A5053192762",
@@ -126,11 +135,11 @@
    "A5062691608",
    "A5059862266",
    "A5014474964",
+   "A5027368787",
    "A5020491437",
    "A5027460637",
    "A5057696511",
-   "A5059249051",
-   "A5020069785"
+   "A5059249051"
   ],
   "a3": [
    "A5036601212",
@@ -170,70 +179,76 @@
   ]
  },
  "top_overall": [
-  "A5039620960",
+  "A5024204335",
+  "A5070471120",
+  "A5057696511",
+  "A5027368787",
   "A5023332197",
+  "A5029462628",
+  "A5039620960",
   "A5051693305",
   "A5081855980",
-  "A5047380888",
-  "A5036601212",
-  "A5015450677",
-  "A5070043019",
-  "A5011035709",
   "A5075133788",
+  "A5052244163",
+  "A5074825066",
+  "A5047380888",
   "A5057845767",
   "A5003520806",
-  "A5046602284",
   "A5071670501",
-  "A5031869151",
-  "A5074825066",
-  "A5001401596",
   "A5015451961",
-  "A5017851680",
-  "A5101991694"
+  "A5015450677",
+  "A5011035709",
+  "A5046602284"
  ],
  "teams": {
   "supervisor": {
    "members": [
+    "A5024204335",
     "A5039620960",
-    "A5057696511"
+    "A5047380888",
+    "A5053192762"
    ],
    "covers": {
-    "a1": "A5057696511",
-    "a2": "A5057696511",
+    "a1": "A5024204335",
+    "a2": "A5053192762",
     "a3": "A5039620960",
-    "a4": "A5039620960",
+    "a4": "A5047380888",
     "a5": "A5039620960"
    },
    "missing": []
   },
   "reviewer": {
    "members": [
-    "A5039620960",
-    "A5057696511",
-    "A5023332197",
-    "A5070043019"
+    "A5024204335",
+    "A5036601212",
+    "A5047380888",
+    "A5101991694",
+    "A5053192762"
    ],
    "covers": {
-    "a1": "A5057696511",
-    "a2": "A5057696511",
-    "a3": "A5070043019",
-    "a4": "A5023332197",
-    "a5": "A5039620960"
+    "a1": "A5024204335",
+    "a2": "A5053192762",
+    "a3": "A5036601212",
+    "a4": "A5047380888",
+    "a5": "A5101991694"
    },
    "missing": [],
-   "early_pick": "A5070043019"
+   "early_pick": "A5101991694"
   },
   "collaborator": {
    "members": [
-    "A5039620960",
-    "A5057696511"
+    "A5024204335",
+    "A5036601212",
+    "A5047380888",
+    "A5101991694",
+    "A5053192762"
    ],
    "covers": {
-    "a1": "A5057696511",
-    "a2": "A5057696511",
-    "a3": "A5039620960",
-    "a4": "A5039620960",
-    "a5": "A5039620960"
+    "a1": "A5024204335",
+    "a2": "A5053192762",
+    "a3": "A5036601212",
+    "a4": "A5047380888",
+    "a5": "A5101991694"
    },
    "missing": []
   }
@@ -249,16 +264,19 @@
     "A5017851680",
     "A5032612674",
     "A5038046589",
+    "A5043139004",
     "A5047380888",
     "A5056368325",
+    "A5057243118",
     "A5071670501",
     "A5075133788",
+    "A5075956753",
     "A5076757561",
     "A5077079119",
     "A5081855980",
     "A5089888658"
    ],
-   "label": null
+   "label": "Machine Learning Problem Framing"
   },
   {
    "id": 2,
@@ -273,24 +291,37 @@
     "A5057845767",
     "A5074825066"
    ],
-   "label": null
+   "label": "Machine Learning Problem Framing"
   },
   {
    "id": 3,
    "members": [
-    "A5009598002",
-    "A5019843700",
-    "A5024434748",
-    "A5035213985",
-    "A5040465124",
-    "A5044448837",
-    "A5165983095",
-    "A5165983096"
+    "A5010260222",
+    "A5023755737",
+    "A5029462628",
+    "A5046381636",
+    "A5048225168",
+    "A5066965261",
+    "A5075964389",
+    "A5101942392"
    ],
-   "label": null
+   "label": "Crowdfunding Success"
   },
   {
    "id": 4,
+   "members": [
+    "A5009598002",
+    "A5019843700",
+    "A5035213985",
+    "A5039527953",
+    "A5052541789",
+    "A5062163239",
+    "A5086820426"
+   ],
+   "label": "Algorithmic Fairness"
+  },
+  {
+   "id": 5,
    "members": [
     "A5011035709",
     "A5015450677",
@@ -299,10 +330,10 @@
     "A5055056458",
     "A5078247861"
    ],
-   "label": "Intesa Sanpaolo (Italy)"
+   "label": "Algorithmic Fairness"
   },
   {
-   "id": 5,
+   "id": 6,
    "members": [
     "A5002843568",
     "A5029730907",
@@ -310,238 +341,276 @@
     "A5080244833",
     "A5111528669"
    ],
-   "label": null
+   "label": "Algorithmic Fairness"
   },
   {
-   "id": 6,
+   "id": 7,
+   "members": [
+    "A5023597435",
+    "A5027368787",
+    "A5057696511",
+    "A5070471120",
+    "A5082290474"
+   ],
+   "label": "Crowdfunding Success"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5004239745",
+    "A5008688627",
+    "A5010300673",
+    "A5057319034",
+    "A5070768111"
+   ],
+   "label": "Crowdfunding Success"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5024434748",
+    "A5040465124",
+    "A5044448837",
+    "A5165983095",
+    "A5165983096"
+   ],
+   "label": "Counterfactual Policy Evaluation"
+  },
+  {
+   "id": 10,
    "members": [
     "A5022347528",
     "A5036601212",
     "A5051693305",
     "A5070043019"
    ],
-   "label": "University of Zurich"
+   "label": "Algorithmic Fairness"
   },
   {
-   "id": 7,
+   "id": 11,
    "members": [
     "A5003882025",
     "A5010554523",
     "A5048176035",
     "A5069198621"
    ],
-   "label": null
+   "label": "Algorithmic Fairness"
   },
   {
-   "id": 8,
+   "id": 12,
+   "members": [
+    "A5024204335",
+    "A5052244163",
+    "A5054337425",
+    "A5093305243"
+   ],
+   "label": "Crowdfunding Success"
+  },
+  {
+   "id": 13,
    "members": [
     "A5032916918",
     "A5052242185",
     "A5059672710",
     "A5081209698"
    ],
-   "label": "Chulalongkorn University"
+   "label": "Crowdfunding Success"
   },
   {
-   "id": 9,
+   "id": 14,
    "members": [
     "A5003992026",
     "A5004386505",
     "A5053192762",
     "A5062691608"
    ],
-   "label": "University of St.Gallen"
+   "label": "Platform Promotion Policy"
   },
   {
-   "id": 10,
-   "members": [
-    "A5023755737",
-    "A5048225168",
-    "A5066965261",
-    "A5101942392"
-   ],
-   "label": null
-  },
-  {
-   "id": 11,
+   "id": 15,
    "members": [
     "A5032192522",
     "A5035683251",
     "A5039054394",
     "A5040614306"
    ],
-   "label": "University of Liechtenstein"
+   "label": "Crowdfunding Success"
   },
   {
-   "id": 12,
-   "members": [
-    "A5023597435",
-    "A5057696511",
-    "A5082290474"
-   ],
-   "label": "Copenhagen Business School"
-  },
-  {
-   "id": 13,
+   "id": 16,
    "members": [
     "A5039620960",
     "A5073863021",
     "A5101956300"
    ],
-   "label": null
+   "label": "Counterfactual Policy Evaluation"
   },
   {
-   "id": 14,
+   "id": 17,
    "members": [
     "A5007439145",
     "A5016796406",
     "A5062212983"
    ],
-   "label": null
+   "label": "Counterfactual Policy Evaluation"
   },
   {
-   "id": 15,
+   "id": 18,
    "members": [
     "A5020069785",
     "A5044527289",
     "A5069809553"
    ],
-   "label": "Institut d'Etudes Politiques de Paris"
-  },
-  {
-   "id": 16,
-   "members": [
-    "A5043139004",
-    "A5075956753"
-   ],
-   "label": "Tel Aviv University"
-  },
-  {
-   "id": 17,
-   "members": [
-    "A5014687727",
-    "A5101991694"
-   ],
-   "label": "Cornell University"
-  },
-  {
-   "id": 18,
-   "members": [
-    "A5000172328",
-    "A5055037967"
-   ],
-   "label": null
+   "label": "Platform Promotion Policy"
   },
   {
    "id": 19,
    "members": [
-    "A5014474964",
-    "A5059862266"
+    "A5014687727",
+    "A5101991694"
    ],
-   "label": null
+   "label": "Counterfactual Policy Evaluation"
   },
   {
    "id": 20,
    "members": [
-    "A5011370470",
-    "A5058539967"
+    "A5000172328",
+    "A5055037967"
    ],
-   "label": null
+   "label": "Counterfactual Policy Evaluation"
   },
   {
    "id": 21,
    "members": [
-    "A5015454513",
-    "A5080052336"
+    "A5014474964",
+    "A5059862266"
    ],
-   "label": null
+   "label": "Platform Promotion Policy"
   },
   {
    "id": 22,
    "members": [
-    "A5008688627",
-    "A5070768111"
+    "A5011370470",
+    "A5058539967"
    ],
-   "label": "University of Minnesota"
+   "label": "Machine Learning Problem Framing"
   },
   {
    "id": 23,
    "members": [
-    "A5020491437",
-    "A5027460637"
+    "A5023265280",
+    "A5102018521"
    ],
-   "label": null
+   "label": "Crowdfunding Success"
   },
   {
    "id": 24,
    "members": [
-    "A5032482329",
-    "A5072495084"
+    "A5015454513",
+    "A5080052336"
    ],
-   "label": null
+   "label": "Counterfactual Policy Evaluation"
   },
   {
    "id": 25,
    "members": [
-    "A5054321297"
+    "A5020491437",
+    "A5027460637"
    ],
-   "label": null
+   "label": "Platform Promotion Policy"
   },
   {
    "id": 26,
    "members": [
-    "A5037008263"
+    "A5015949165",
+    "A5025279322"
    ],
-   "label": null
+   "label": "Crowdfunding Success"
   },
   {
    "id": 27,
    "members": [
-    "A5024605744"
+    "A5032482329",
+    "A5072495084"
    ],
-   "label": null
+   "label": "Machine Learning Problem Framing"
   },
   {
    "id": 28,
    "members": [
-    "A5004239745"
+    "A5054321297"
    ],
-   "label": null
+   "label": "Crowdfunding Success"
   },
   {
    "id": 29,
    "members": [
-    "A5059249051"
+    "A5037008263"
    ],
-   "label": null
+   "label": "Counterfactual Policy Evaluation"
   },
   {
    "id": 30,
    "members": [
-    "A5053355398"
+    "A5072528272"
    ],
-   "label": null
+   "label": "Crowdfunding Success"
   },
   {
    "id": 31,
    "members": [
-    "A5015323665"
+    "A5024605744"
    ],
-   "label": null
+   "label": "Crowdfunding Success"
   },
   {
    "id": 32,
    "members": [
-    "A5071876735"
+    "A5059249051"
    ],
-   "label": null
+   "label": "Platform Promotion Policy"
   },
   {
    "id": 33,
    "members": [
+    "A5090065971"
+   ],
+   "label": "Crowdfunding Success"
+  },
+  {
+   "id": 34,
+   "members": [
+    "A5053355398"
+   ],
+   "label": "Crowdfunding Success"
+  },
+  {
+   "id": 35,
+   "members": [
+    "A5015323665"
+   ],
+   "label": "Machine Learning Problem Framing"
+  },
+  {
+   "id": 36,
+   "members": [
+    "A5071876735"
+   ],
+   "label": "Counterfactual Policy Evaluation"
+  },
+  {
+   "id": 37,
+   "members": [
     "A5014389194"
    ],
-   "label": null
+   "label": "Platform Promotion Policy"
+  },
+  {
+   "id": 38,
+   "members": [
+    "A5084501146"
+   ],
+   "label": "Crowdfunding Success"
   }
  ],
  "coauthor_edges": [
@@ -564,6 +633,11 @@
    "A5001070941",
    "A5029730907",
    5
+  ],
+  [
+   "A5001070941",
+   "A5052541789",
+   1
   ],
   [
    "A5001070941",
@@ -746,6 +820,16 @@
    13
   ],
   [
+   "A5004239745",
+   "A5010300673",
+   1
+  ],
+  [
+   "A5004239745",
+   "A5057319034",
+   1
+  ],
+  [
    "A5004386505",
    "A5032192522",
    1
@@ -827,6 +911,11 @@
   ],
   [
    "A5008688627",
+   "A5057319034",
+   1
+  ],
+  [
+   "A5008688627",
    "A5070768111",
    5
   ],
@@ -838,6 +927,56 @@
   [
    "A5009598002",
    "A5035213985",
+   1
+  ],
+  [
+   "A5009598002",
+   "A5039527953",
+   1
+  ],
+  [
+   "A5009598002",
+   "A5052541789",
+   1
+  ],
+  [
+   "A5009598002",
+   "A5062163239",
+   2
+  ],
+  [
+   "A5009598002",
+   "A5086820426",
+   1
+  ],
+  [
+   "A5010260222",
+   "A5023755737",
+   1
+  ],
+  [
+   "A5010260222",
+   "A5029462628",
+   3
+  ],
+  [
+   "A5010260222",
+   "A5046381636",
+   1
+  ],
+  [
+   "A5010260222",
+   "A5075964389",
+   3
+  ],
+  [
+   "A5010260222",
+   "A5101942392",
+   2
+  ],
+  [
+   "A5010300673",
+   "A5057319034",
    1
   ],
   [
@@ -951,6 +1090,11 @@
    4
   ],
   [
+   "A5015949165",
+   "A5025279322",
+   1
+  ],
+  [
    "A5016796406",
    "A5062212983",
    27
@@ -1006,6 +1150,26 @@
    1
   ],
   [
+   "A5019843700",
+   "A5039527953",
+   1
+  ],
+  [
+   "A5019843700",
+   "A5052541789",
+   1
+  ],
+  [
+   "A5019843700",
+   "A5062163239",
+   1
+  ],
+  [
+   "A5019843700",
+   "A5086820426",
+   1
+  ],
+  [
    "A5020069785",
    "A5044527289",
    3
@@ -1056,6 +1220,11 @@
    1
   ],
   [
+   "A5023265280",
+   "A5102018521",
+   5
+  ],
+  [
    "A5023332197",
    "A5041268061",
    3
@@ -1064,6 +1233,11 @@
    "A5023597435",
    "A5057696511",
    2
+  ],
+  [
+   "A5023597435",
+   "A5070471120",
+   7
   ],
   [
    "A5023597435",
@@ -1082,8 +1256,28 @@
   ],
   [
    "A5023755737",
+   "A5075964389",
+   1
+  ],
+  [
+   "A5023755737",
    "A5101942392",
    2
+  ],
+  [
+   "A5024204335",
+   "A5052244163",
+   2
+  ],
+  [
+   "A5024204335",
+   "A5054337425",
+   3
+  ],
+  [
+   "A5024204335",
+   "A5093305243",
+   3
   ],
   [
    "A5024434748",
@@ -1106,6 +1300,16 @@
    1
   ],
   [
+   "A5027368787",
+   "A5057696511",
+   2
+  ],
+  [
+   "A5027368787",
+   "A5070471120",
+   2
+  ],
+  [
    "A5029332467",
    "A5041268061",
    1
@@ -1124,6 +1328,16 @@
    "A5029332467",
    "A5074825066",
    3
+  ],
+  [
+   "A5029462628",
+   "A5046381636",
+   1
+  ],
+  [
+   "A5029462628",
+   "A5075964389",
+   9
   ],
   [
    "A5029730907",
@@ -1206,6 +1420,26 @@
    1
   ],
   [
+   "A5035213985",
+   "A5039527953",
+   1
+  ],
+  [
+   "A5035213985",
+   "A5052541789",
+   1
+  ],
+  [
+   "A5035213985",
+   "A5062163239",
+   1
+  ],
+  [
+   "A5035213985",
+   "A5086820426",
+   1
+  ],
+  [
    "A5035683251",
    "A5039054394",
    1
@@ -1266,6 +1500,21 @@
    1
   ],
   [
+   "A5039527953",
+   "A5052541789",
+   1
+  ],
+  [
+   "A5039527953",
+   "A5062163239",
+   2
+  ],
+  [
+   "A5039527953",
+   "A5086820426",
+   2
+  ],
+  [
    "A5039620960",
    "A5073863021",
    8
@@ -1319,6 +1568,11 @@
    "A5044527289",
    "A5069809553",
    4
+  ],
+  [
+   "A5046381636",
+   "A5075964389",
+   1
   ],
   [
    "A5046602284",
@@ -1391,9 +1645,39 @@
    2
   ],
   [
+   "A5052244163",
+   "A5054337425",
+   2
+  ],
+  [
+   "A5052244163",
+   "A5093305243",
+   2
+  ],
+  [
+   "A5052541789",
+   "A5062163239",
+   1
+  ],
+  [
+   "A5052541789",
+   "A5074825066",
+   2
+  ],
+  [
+   "A5052541789",
+   "A5086820426",
+   1
+  ],
+  [
    "A5053192762",
    "A5062691608",
    4
+  ],
+  [
+   "A5054337425",
+   "A5093305243",
+   3
   ],
   [
    "A5055056458",
@@ -1426,6 +1710,21 @@
    1
   ],
   [
+   "A5057243118",
+   "A5075956753",
+   1
+  ],
+  [
+   "A5057243118",
+   "A5077079119",
+   3
+  ],
+  [
+   "A5057319034",
+   "A5070768111",
+   1
+  ],
+  [
    "A5057438082",
    "A5057845767",
    3
@@ -1447,6 +1746,11 @@
   ],
   [
    "A5057696511",
+   "A5070471120",
+   2
+  ],
+  [
+   "A5057696511",
    "A5082290474",
    2
   ],
@@ -1459,6 +1763,11 @@
    "A5059672710",
    "A5081209698",
    2
+  ],
+  [
+   "A5062163239",
+   "A5086820426",
+   1
   ],
   [
    "A5066965261",
@@ -1511,6 +1820,11 @@
    1
   ],
   [
+   "A5075964389",
+   "A5101942392",
+   4
+  ],
+  [
    "A5076757561",
    "A5077079119",
    2
@@ -1553,6 +1867,7 @@
     "a5": 0.423
    },
    "fit_best": 1.0,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -1565,10 +1880,10 @@
     "recent_papers": 10,
     "last_author_share": 0.77,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 6,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -1604,6 +1919,7 @@
     "a5": 0.435
    },
    "fit_best": 1.0,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -1619,7 +1935,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -1648,13 +1964,14 @@
   {
    "id": "A5051693305",
    "name": "Michele Loi",
-   "institution": "University of Milan",
+   "institution": "Politecnico di Milano",
    "fit": {
     "a3": 0.978,
     "a4": 0.54,
     "a5": 0.52
    },
    "fit_best": 0.978,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -1665,12 +1982,12 @@
     "first_year": 2009,
     "career_years": 16,
     "recent_papers": 20,
-    "last_author_share": 0.48,
+    "last_author_share": 0.44,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -1704,6 +2021,7 @@
     "a3": 0.963
    },
    "fit_best": 0.963,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1717,7 +2035,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 16,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1746,12 +2064,13 @@
   {
    "id": "A5010554523",
    "name": "Mike Horia Teodorescu",
-   "institution": "University of Washington",
+   "institution": "Boston College",
    "fit": {
     "a3": 0.962,
     "a4": 0.554
    },
    "fit_best": 0.962,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4"
@@ -1763,10 +2082,10 @@
     "recent_papers": 18,
     "last_author_share": 0.23,
     "supervises": 2,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
    },
-   "circle": 7,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1801,6 +2120,7 @@
     "a4": 0.603
    },
    "fit_best": 0.956,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4"
@@ -1815,7 +2135,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 7,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1842,6 +2162,7 @@
     "a1": 0.952
    },
    "fit_best": 0.952,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1852,10 +2173,10 @@
     "recent_papers": 2,
     "last_author_share": 0.33,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Postdoctoral Researcher",
     "note": null
    },
-   "circle": 25,
+   "circle": 28,
    "conflict": null,
    "evidence": [
     {
@@ -1889,6 +2210,7 @@
     "a3": 0.913
    },
    "fit_best": 0.913,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1902,7 +2224,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -1938,6 +2260,7 @@
     "a5": 0.446
    },
    "fit_best": 0.911,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -1953,7 +2276,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1988,6 +2311,7 @@
     "a4": 0.41
    },
    "fit_best": 0.902,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4"
@@ -1997,12 +2321,12 @@
     "first_year": 2004,
     "career_years": 21,
     "recent_papers": 18,
-    "last_author_share": 0.6,
-    "supervises": 4,
+    "last_author_share": 0.57,
+    "supervises": 6,
     "orcid_title": null,
     "note": null
    },
-   "circle": 16,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -2038,6 +2362,7 @@
     "a5": 0.42
    },
    "fit_best": 0.887,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -2089,6 +2414,7 @@
     "a5": 0.426
    },
    "fit_best": 0.887,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -2140,6 +2466,7 @@
     "a5": 0.446
    },
    "fit_best": 0.883,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -2152,10 +2479,10 @@
     "recent_papers": 13,
     "last_author_share": 0.43,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Data Scientist",
     "note": null
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -2184,13 +2511,14 @@
   {
    "id": "A5046602284",
    "name": "Riccardo Crupi",
-   "institution": "University of Udine",
+   "institution": "Intesa Sanpaolo (Italy)",
    "fit": {
     "a3": 0.87,
     "a4": 0.553,
     "a5": 0.446
    },
    "fit_best": 0.87,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -2203,61 +2531,10 @@
     "recent_papers": 25,
     "last_author_share": 0.12,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Data Scientist",
     "note": null
    },
-   "circle": 4,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4220760463",
-     "title": "A clarification of the nuances in the fairness metrics landscape",
-     "year": 2022,
-     "sim": 0.868
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4385764427",
-     "title": "Bias On Demand: Investigating Bias with a Synthetic Data Generator",
-     "year": 2023,
-     "sim": 0.787
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4295886905",
-     "title": "Investigating Bias with a Synthetic Data Generator: Empirical Evidence and Philosophical Interpretation",
-     "year": 2023,
-     "sim": 0.744
-    }
-   ]
-  },
-  {
-   "id": "A5031869151",
-   "name": "Andrea Cosentini",
-   "institution": "Intesa Sanpaolo (Italy)",
-   "fit": {
-    "a3": 0.869,
-    "a4": 0.553,
-    "a5": 0.414
-   },
-   "fit_best": 0.869,
-   "aspects_covered": [
-    "a3",
-    "a4",
-    "a5"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2021,
-    "career_years": 4,
-    "recent_papers": 12,
-    "last_author_share": 0.53,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -2286,12 +2563,13 @@
   {
    "id": "A5057696511",
    "name": "Michael Wessel",
-   "institution": "SRI International",
+   "institution": "Copenhagen Business School",
    "fit": {
     "a1": 0.866,
     "a2": 0.517
    },
    "fit_best": 0.866,
+   "whole_rank": 2,
    "aspects_covered": [
     "a1",
     "a2"
@@ -2306,7 +2584,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -2342,6 +2620,7 @@
     "a5": 0.728
    },
    "fit_best": 0.861,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5",
@@ -2351,13 +2630,13 @@
    "seniority": {
     "first_year": 2007,
     "career_years": 18,
-    "recent_papers": 30,
-    "last_author_share": 1.0,
-    "supervises": 11,
+    "recent_papers": 32,
+    "last_author_share": 0.88,
+    "supervises": 13,
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -2384,15 +2663,102 @@
    ]
   },
   {
+   "id": "A5046381636",
+   "name": "Yan-qing Du",
+   "institution": "Xi'an University of Finance and Economics",
+   "fit": {
+    "a1": 0.86
+   },
+   "fit_best": 0.86,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2005-2011, then none until 2021; career counted from 2021; no papers 2023-2025"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3169903795",
+     "title": "Predicting crowdfunding project success based on backers' language preferences",
+     "year": 2021,
+     "sim": 0.845
+    }
+   ]
+  },
+  {
+   "id": "A5024204335",
+   "name": "Ramy Elitzur",
+   "institution": "University of Toronto",
+   "fit": {
+    "a1": 0.857,
+    "a3": 0.41,
+    "a4": 0.407
+   },
+   "fit_best": 0.857,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1988,
+    "career_years": 37,
+    "recent_papers": 10,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4308784239",
+     "title": "Reviewing recent crowdfunding research: Collective findings from the Journal of Business Venturing Insights",
+     "year": 2022,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4315621665",
+     "title": "Machine learning for optimal test admission in the presence of resource constraints",
+     "year": 2023,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4399882600",
+     "title": "The power of machine learning methods to predict crowdfunding success: Accounting for complex relationships efficiently",
+     "year": 2024,
+     "sim": 0.738
+    }
+   ]
+  },
+  {
    "id": "A5023332197",
    "name": "Zhichao Jiang",
-   "institution": "Harbin Engineering University",
+   "institution": "Sun Yat-sen University",
    "fit": {
     "a3": 0.848,
     "a4": 0.639,
     "a5": 0.6
    },
    "fit_best": 0.848,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -2405,7 +2771,7 @@
     "recent_papers": 17,
     "last_author_share": 0.23,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": "possible merged profile: 1 paper(s) in 2000, then none until 2011; career counted from 2011"
    },
    "circle": 2,
@@ -2442,6 +2808,7 @@
     "a1": 0.843
    },
    "fit_best": 0.843,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -2455,7 +2822,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -2484,6 +2851,7 @@
     "a5": 0.834
    },
    "fit_best": 0.834,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a3",
@@ -2494,12 +2862,12 @@
     "first_year": 2018,
     "career_years": 7,
     "recent_papers": 21,
-    "last_author_share": 0.37,
+    "last_author_share": 0.36,
     "supervises": 2,
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -2533,6 +2901,7 @@
     "a1": 0.83
    },
    "fit_best": 0.83,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -2541,12 +2910,12 @@
     "first_year": 2012,
     "career_years": 13,
     "recent_papers": 18,
-    "last_author_share": 0.34,
+    "last_author_share": 0.33,
     "supervises": 5,
-    "orcid_title": null,
+    "orcid_title": "Professor of Collective Intelligence and Online Emotion",
     "note": null
    },
-   "circle": 12,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -2582,6 +2951,7 @@
     "a5": 0.463
    },
    "fit_best": 0.819,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -2619,6 +2989,7 @@
     "a5": 0.426
    },
    "fit_best": 0.804,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -2670,6 +3041,7 @@
     "a5": 0.466
    },
    "fit_best": 0.791,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -2682,7 +3054,7 @@
     "recent_papers": 14,
     "last_author_share": 0.36,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Prof.",
     "note": null
    },
    "circle": 1,
@@ -2721,6 +3093,7 @@
     "a5": 0.443
    },
    "fit_best": 0.784,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -2733,7 +3106,7 @@
     "recent_papers": 12,
     "last_author_share": 0.4,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Senior Lecturer",
     "note": null
    },
    "circle": 1,
@@ -2765,11 +3138,12 @@
   {
    "id": "A5037008263",
    "name": "Houssam Zenati",
-   "institution": "Institut national de recherche en sciences et technologies du numérique",
+   "institution": "Gatsby Computational Neuroscience Unit",
    "fit": {
     "a5": 0.759
    },
    "fit_best": 0.759,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2783,7 +3157,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 26,
+   "circle": 29,
    "conflict": null,
    "evidence": [
     {
@@ -2819,6 +3193,7 @@
     "a5": 0.483
    },
    "fit_best": 0.75,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -2828,9 +3203,9 @@
    "seniority": {
     "first_year": 1989,
     "career_years": 36,
-    "recent_papers": 30,
-    "last_author_share": 0.5,
-    "supervises": 8,
+    "recent_papers": 42,
+    "last_author_share": 0.67,
+    "supervises": 11,
     "orcid_title": null,
     "note": null
    },
@@ -2863,12 +3238,13 @@
   {
    "id": "A5000172328",
    "name": "Shengpu Tang",
-   "institution": "Emory University",
+   "institution": "University of Michigan",
    "fit": {
     "a4": 0.445,
     "a5": 0.743
    },
    "fit_best": 0.743,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4"
@@ -2880,10 +3256,10 @@
     "recent_papers": 14,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 18,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -2902,10 +3278,10 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W7133251250",
-     "title": "Counterfactual-Augmented Importance Sampling for Semi-Offline Policy Evaluation",
+     "work_id": "W4384613895",
+     "title": "Leveraging Factored Action Spaces for Off-Policy Evaluation",
      "year": 2023,
-     "sim": 0.818
+     "sim": 0.808
     }
    ]
   },
@@ -2917,6 +3293,7 @@
     "a1": 0.743
    },
    "fit_best": 0.743,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -2927,10 +3304,10 @@
     "recent_papers": 10,
     "last_author_share": 0.36,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Endowed Chair of Digitalization, Professor of Information Systems",
     "note": null
    },
-   "circle": 12,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -2957,6 +3334,104 @@
    ]
   },
   {
+   "id": "A5029462628",
+   "name": "Qianzhou Du",
+   "institution": "University of Science and Technology of China",
+   "fit": {
+    "a1": 0.741,
+    "a2": 0.422
+   },
+   "fit_best": 0.741,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 14,
+    "last_author_share": 0.11,
+    "supervises": 1,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3169903795",
+     "title": "Predicting crowdfunding project success based on backers' language preferences",
+     "year": 2021,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4405146064",
+     "title": "Nonlinear moderating effects of individual social engagement in freemium strategies on digital content platforms",
+     "year": 2024,
+     "sim": 0.746
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4395084417",
+     "title": "New model of utility analysis and performance prediction in crowdfunding: A perspective of behavior-related decision",
+     "year": 2024,
+     "sim": 0.807
+    }
+   ]
+  },
+  {
+   "id": "A5054337425",
+   "name": "David A. Soberman",
+   "institution": "INSEAD",
+   "fit": {
+    "a1": 0.735
+   },
+   "fit_best": 0.735,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 28,
+    "recent_papers": 9,
+    "last_author_share": 0.54,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388845331",
+     "title": "Crowdfunding and too much choice: A recipe for disappointment",
+     "year": 2023,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390149175",
+     "title": "Machine Learning Methods and the Analysis of Threshold and Goldilocks Effects in Reward-Based Crowdfunding",
+     "year": 2023,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399882600",
+     "title": "The power of machine learning methods to predict crowdfunding success: Accounting for complex relationships efficiently",
+     "year": 2024,
+     "sim": 0.759
+    }
+   ]
+  },
+  {
    "id": "A5074825066",
    "name": "Solon Barocas",
    "institution": "Microsoft (United States)",
@@ -2966,6 +3441,7 @@
     "a5": 0.479
    },
    "fit_best": 0.735,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -2976,8 +3452,8 @@
     "first_year": 2009,
     "career_years": 16,
     "recent_papers": 29,
-    "last_author_share": 0.17,
-    "supervises": 2,
+    "last_author_share": 0.2,
+    "supervises": 3,
     "orcid_title": null,
     "note": null
    },
@@ -2993,10 +3469,10 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4380319022",
-     "title": "Against Predictive Optimization: On the Legitimacy of Decision-Making Algorithms that Optimize Predictive Accuracy",
-     "year": 2023,
-     "sim": 0.782
+     "work_id": "W4393161133",
+     "title": "Arbitrariness and Social Prediction: The Confounding Role of Variance in Fair Classification",
+     "year": 2024,
+     "sim": 0.78
     },
     {
      "aspect": "a5",
@@ -3008,13 +3484,62 @@
    ]
   },
   {
+   "id": "A5093305243",
+   "name": "Peri Muttath",
+   "institution": "Israel Innovation Authority",
+   "fit": {
+    "a1": 0.735
+   },
+   "fit_best": 0.735,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 2,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388845331",
+     "title": "Crowdfunding and too much choice: A recipe for disappointment",
+     "year": 2023,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390149175",
+     "title": "Machine Learning Methods and the Analysis of Threshold and Goldilocks Effects in Reward-Based Crowdfunding",
+     "year": 2023,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399882600",
+     "title": "The power of machine learning methods to predict crowdfunding success: Accounting for complex relationships efficiently",
+     "year": 2024,
+     "sim": 0.759
+    }
+   ]
+  },
+  {
    "id": "A5101956300",
    "name": "Junzhe Zhang",
-   "institution": "Nanyang Technological University",
+   "institution": "Columbia University",
    "fit": {
     "a5": 0.733
    },
    "fit_best": 0.733,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3028,7 +3553,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -3055,53 +3580,6 @@
    ]
   },
   {
-   "id": "A5052242185",
-   "name": "Roongkiat Ratanabanchuen",
-   "institution": "Chulalongkorn University",
-   "fit": {
-    "a1": 0.732
-   },
-   "fit_best": 0.732,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2013,
-    "career_years": 12,
-    "recent_papers": 4,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 8,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4401334861",
-     "title": "Innovative Reward-Based Crowdfunding Decision Model",
-     "year": 2024,
-     "sim": 0.854
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3127035598",
-     "title": "Success Factors in Project Fundraising Under Reward-Based Crowdfunding Platform",
-     "year": 2021,
-     "sim": 0.819
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3194502507",
-     "title": "Factors Influencing Tech-Focused Government Agency in Funding Tech Start-ups: The Evidence from Thailand",
-     "year": 2021,
-     "sim": 0.701
-    }
-   ]
-  },
-  {
    "id": "A5077079119",
    "name": "Thomas L. Griffiths",
    "institution": "Princeton University",
@@ -3111,6 +3589,7 @@
     "a5": 0.408
    },
    "fit_best": 0.727,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -3120,9 +3599,9 @@
    "seniority": {
     "first_year": 2000,
     "career_years": 25,
-    "recent_papers": 30,
-    "last_author_share": 0.6,
-    "supervises": 4,
+    "recent_papers": 187,
+    "last_author_share": 0.51,
+    "supervises": 18,
     "orcid_title": null,
     "note": null
    },
@@ -3160,6 +3639,7 @@
     "a2": 0.718
    },
    "fit_best": 0.718,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -3173,7 +3653,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 9,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -3207,6 +3687,7 @@
     "a2": 0.714
    },
    "fit_best": 0.714,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -3220,7 +3701,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -3255,6 +3736,7 @@
     "a2": 0.708
    },
    "fit_best": 0.708,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1"
@@ -3269,7 +3751,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1970, then none until 2002; career counted from 2002"
    },
-   "circle": 9,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -3298,13 +3780,14 @@
   {
    "id": "A5015451961",
    "name": "Kosuke Imai",
-   "institution": "Tufts University",
+   "institution": "Harvard University",
    "fit": {
     "a3": 0.504,
     "a4": 0.594,
     "a5": 0.704
    },
    "fit_best": 0.704,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4",
@@ -3314,10 +3797,10 @@
    "seniority": {
     "first_year": 2000,
     "career_years": 25,
-    "recent_papers": 30,
-    "last_author_share": 0.37,
-    "supervises": 4,
-    "orcid_title": null,
+    "recent_papers": 69,
+    "last_author_share": 0.48,
+    "supervises": 8,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 2,
@@ -3349,11 +3832,12 @@
   {
    "id": "A5059862266",
    "name": "Pawel Popiel",
-   "institution": "Washington State University",
+   "institution": "University of Pennsylvania",
    "fit": {
     "a2": 0.7
    },
    "fit_best": 0.7,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -3367,7 +3851,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 19,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -3403,6 +3887,7 @@
     "a5": 0.45
    },
    "fit_best": 0.691,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -3418,7 +3903,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 20,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -3454,6 +3939,7 @@
     "a5": 0.438
    },
    "fit_best": 0.686,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -3463,13 +3949,13 @@
    "seniority": {
     "first_year": 1985,
     "career_years": 40,
-    "recent_papers": 30,
+    "recent_papers": 34,
     "last_author_share": 0.06,
     "supervises": 0,
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1800, then none until 1985; career counted from 1985"
    },
-   "circle": 20,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -3504,6 +3990,7 @@
     "a5": 0.675
    },
    "fit_best": 0.675,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a3"
@@ -3512,13 +3999,13 @@
    "seniority": {
     "first_year": 1995,
     "career_years": 30,
-    "recent_papers": 30,
+    "recent_papers": 32,
     "last_author_share": 0.77,
-    "supervises": 8,
+    "supervises": 11,
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -3545,62 +4032,16 @@
    ]
   },
   {
-   "id": "A5024605744",
-   "name": "Subhash Karmakar",
-   "institution": "National Institute of Technology Durgapur",
-   "fit": {
-    "a1": 0.674
-   },
-   "fit_best": 0.674,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2017,
-    "career_years": 8,
-    "recent_papers": 4,
-    "last_author_share": 0.33,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 27,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4407802957",
-     "title": "Reward based Crowdfunding success-A new perspective",
-     "year": 2025,
-     "sim": 0.877
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4415324294",
-     "title": "Measuring the Success of Reward-Based Crowdfunding Campaigns: A New Approach",
-     "year": 2025,
-     "sim": 0.834
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4387738341",
-     "title": "Systemic Risk in Indian Financial Institutions: A Probabilistic Approach",
-     "year": 2023,
-     "sim": 0.548
-    }
-   ]
-  },
-  {
    "id": "A5057845767",
    "name": "Amanda Coston",
-   "institution": "University of California, Berkeley",
+   "institution": "Carnegie Mellon University",
    "fit": {
     "a3": 0.672,
     "a4": 0.593,
     "a5": 0.609
    },
    "fit_best": 0.672,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5",
@@ -3643,98 +4084,45 @@
    ]
   },
   {
-   "id": "A5081209698",
-   "name": "Sipat Triukose",
-   "institution": "Chulalongkorn University",
+   "id": "A5052244163",
+   "name": "Noam Katz",
+   "institution": "Ben-Gurion University of the Negev",
    "fit": {
-    "a1": 0.668
+    "a1": 0.665,
+    "a4": 0.418
    },
-   "fit_best": 0.668,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2006,
-    "career_years": 19,
-    "recent_papers": 1,
-    "last_author_share": 0.6,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 8,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4401334861",
-     "title": "Innovative Reward-Based Crowdfunding Decision Model",
-     "year": 2024,
-     "sim": 0.854
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3127035598",
-     "title": "Success Factors in Project Fundraising Under Reward-Based Crowdfunding Platform",
-     "year": 2021,
-     "sim": 0.819
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3204190703",
-     "title": "Development of Evaluation Tool for Traditional Retail Businesses via Mobile Web Application",
-     "year": 2021,
-     "sim": 0.622
-    }
-   ]
-  },
-  {
-   "id": "A5004239745",
-   "name": "Arvind Malhotra",
-   "institution": "University of North Carolina at Chapel Hill",
-   "fit": {
-    "a1": 0.654,
-    "a2": 0.401
-   },
-   "fit_best": 0.654,
+   "fit_best": 0.665,
+   "whole_rank": 3,
    "aspects_covered": [
     "a1",
-    "a2"
+    "a4"
    ],
-   "band": "senior",
+   "band": "early",
    "seniority": {
-    "first_year": 1997,
-    "career_years": 28,
-    "recent_papers": 11,
-    "last_author_share": 0.42,
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 28,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W4396809572",
-     "title": "Knowledge sharing between project creators and backers in rewards-based crowdfunding",
-     "year": 2024,
-     "sim": 0.824
+     "work_id": "W4390149175",
+     "title": "Machine Learning Methods and the Analysis of Threshold and Goldilocks Effects in Reward-Based Crowdfunding",
+     "year": 2023,
+     "sim": 0.818
     },
     {
-     "aspect": "a2",
-     "work_id": "W4392022481",
-     "title": "Open Innovation Theories",
+     "aspect": "a4",
+     "work_id": "W4399882600",
+     "title": "The power of machine learning methods to predict crowdfunding success: Accounting for complex relationships efficiently",
      "year": 2024,
-     "sim": 0.741
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3184409009",
-     "title": "Crowdsourcing for Innovative Knowledge: Effects of Knowledge Integration and Social Network Position",
-     "year": 2021,
-     "sim": 0.77
+     "sim": 0.738
     }
    ]
   },
@@ -3746,6 +4134,7 @@
     "a5": 0.652
    },
    "fit_best": 0.652,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3759,7 +4148,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 2 paper(s) in 2010-2012, then none until 2018; career counted from 2018"
    },
-   "circle": 21,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -3771,28 +4160,29 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4416683128",
-     "title": "Computation of policy counterfactuals in sequence space",
-     "year": 2025,
-     "sim": 0.788
-    },
-    {
-     "aspect": "a5",
      "work_id": "W3186381838",
      "title": "Impulse-Based Computation of Policy Counterfactuals",
      "year": 2021,
      "sim": 0.788
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4281608303",
+     "title": "Substitutability between Balance Sheet Reductions and Policy Rate Hikes: Some Illustrations and a Discussion",
+     "year": 2022,
+     "sim": 0.669
     }
    ]
   },
   {
    "id": "A5080052336",
    "name": "Fabian Winkler",
-   "institution": "Purdue University West Lafayette",
+   "institution": "Federal Reserve Board of Governors",
    "fit": {
     "a5": 0.652
    },
    "fit_best": 0.652,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3806,7 +4196,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2007, then none until 2015; career counted from 2015"
    },
-   "circle": 21,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -3818,17 +4208,17 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4416683128",
-     "title": "Computation of policy counterfactuals in sequence space",
-     "year": 2025,
-     "sim": 0.788
-    },
-    {
-     "aspect": "a5",
      "work_id": "W3186381838",
      "title": "Impulse-Based Computation of Policy Counterfactuals",
      "year": 2021,
      "sim": 0.788
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4383674813",
+     "title": "A Comprehensive Empirical Evaluation of Biases in Expectation Formation",
+     "year": 2023,
+     "sim": 0.724
     }
    ]
   },
@@ -3841,6 +4231,7 @@
     "a5": 0.642
    },
    "fit_best": 0.642,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4"
@@ -3849,13 +4240,13 @@
    "seniority": {
     "first_year": 2006,
     "career_years": 19,
-    "recent_papers": 30,
-    "last_author_share": 0.36,
-    "supervises": 1,
+    "recent_papers": 59,
+    "last_author_share": 0.34,
+    "supervises": 2,
     "orcid_title": null,
     "note": null
    },
-   "circle": 14,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -3889,6 +4280,7 @@
     "a2": 0.639
    },
    "fit_best": 0.639,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -3899,10 +4291,10 @@
     "recent_papers": 12,
     "last_author_share": 0.38,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 19,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -3929,49 +4321,52 @@
    ]
   },
   {
-   "id": "A5101942392",
-   "name": "Wenqi Shen",
-   "institution": "Shanghai Jiao Tong University",
+   "id": "A5027368787",
+   "name": "Carmelo Cennamo",
+   "institution": "Copenhagen Business School",
    "fit": {
-    "a1": 0.621
+    "a1": 0.551,
+    "a2": 0.62
    },
-   "fit_best": 0.621,
+   "fit_best": 0.62,
+   "whole_rank": 9,
    "aspects_covered": [
+    "a2",
     "a1"
    ],
    "band": "senior",
    "seniority": {
-    "first_year": 2005,
-    "career_years": 20,
-    "recent_papers": 16,
-    "last_author_share": 0.0,
-    "supervises": 0,
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 24,
+    "last_author_share": 0.18,
+    "supervises": 3,
     "orcid_title": null,
     "note": null
    },
-   "circle": 10,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a1",
-     "work_id": "W3121122144",
-     "title": "Love cannot buy you money: Resource exchange on reward‐based crowdfunding platforms",
-     "year": 2021,
-     "sim": 0.804
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4404523269",
-     "title": "Penalty or Reward? The Effect of Social Disincentives on Online Users’ Contributions",
-     "year": 2024,
-     "sim": 0.771
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4407208701",
-     "title": "Fundraiser Magic: The Impact of Personalized Solicitation on Online Donation Campaigns",
+     "aspect": "a2",
+     "work_id": "W7208684415",
+     "title": "Governance and Coopetition in Platform Ecosystems: Swings of a Pendulum",
      "year": 2025,
-     "sim": 0.761
+     "sim": 0.787
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385212592",
+     "title": "How Platform Governance Affects Entrepreneurs’ Capacity to Attract Funding",
+     "year": 2023,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4286622401",
+     "title": "Gaining Influence within Ecosystems and Platforms",
+     "year": 2022,
+     "sim": 0.784
     }
    ]
   },
@@ -3984,6 +4379,7 @@
     "a2": 0.567
    },
    "fit_best": 0.567,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1"
@@ -3995,10 +4391,10 @@
     "recent_papers": 12,
     "last_author_share": 0.75,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 23,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -4027,12 +4423,13 @@
   {
    "id": "A5027460637",
    "name": "Imke Reimers",
-   "institution": "Centre for European Economic Research",
+   "institution": "Cornell University",
    "fit": {
     "a1": 0.458,
     "a2": 0.524
    },
    "fit_best": 0.524,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1"
@@ -4044,10 +4441,10 @@
     "recent_papers": 6,
     "last_author_share": 0.2,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 23,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -4076,11 +4473,12 @@
   {
    "id": "A5059249051",
    "name": "Michael L. Siciliano",
-   "institution": "University of California San Diego",
+   "institution": "Tulane University",
    "fit": {
     "a2": 0.511
    },
    "fit_best": 0.511,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -4091,10 +4489,10 @@
     "recent_papers": 1,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Researcher",
     "note": null
    },
-   "circle": 29,
+   "circle": 32,
    "conflict": null,
    "evidence": [
     {
@@ -4121,49 +4519,54 @@
    ]
   },
   {
-   "id": "A5020069785",
-   "name": "Shaden Shabayek",
-   "institution": "Pôle d’Expertise de la Régulation Numérique",
+   "id": "A5070471120",
+   "name": "Ioanna Constantiou",
+   "institution": "Copenhagen Business School",
    "fit": {
-    "a2": 0.474
+    "a1": 0.412,
+    "a2": 0.483,
+    "a4": 0.417
    },
-   "fit_best": 0.474,
+   "fit_best": 0.483,
+   "whole_rank": 9,
    "aspects_covered": [
-    "a2"
+    "a2",
+    "a4",
+    "a1"
    ],
-   "band": "early",
+   "band": "senior",
    "seniority": {
-    "first_year": 2021,
-    "career_years": 4,
-    "recent_papers": 2,
-    "last_author_share": 0.5,
-    "supervises": 0,
-    "orcid_title": null,
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 21,
+    "last_author_share": 0.3,
+    "supervises": 4,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 15,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a2",
-     "work_id": "W4286474237",
-     "title": "Digital Platforms’ Governance: missing data & information to monitor, audit & investigate platforms’ misinformation interventions",
-     "year": 2022,
-     "sim": 0.808
+     "work_id": "W4376274121",
+     "title": "Digital competition and user engagement: how do the user engagement strategies of social media platforms contribute to value creation?",
+     "year": 2023,
+     "sim": 0.757
     },
     {
-     "aspect": "a2",
-     "work_id": "W4280506856",
-     "title": "Monitoring misinformation related interventions by Facebook, Twitter and YouTube: methods and illustration",
-     "year": 2022,
-     "sim": 0.691
+     "aspect": "a4",
+     "work_id": "W4391904284",
+     "title": "Machine Learning in Transaction Monitoring: The Prospect of xAI",
+     "year": 2023,
+     "sim": 0.758
     },
     {
-     "aspect": "a2",
-     "work_id": "W3207202695",
-     "title": "Behavior, opinion formation and cultural identity in social networks",
-     "year": 2021,
-     "sim": 0.687
+     "aspect": "a1",
+     "work_id": "W4313039197",
+     "title": "How Does the Content of Crowdfunding Campaign Pictures Impact Donations for Cancer Treatment",
+     "year": 2022,
+     "sim": 0.732
     }
    ]
   }
@@ -4172,5 +4575,17 @@
   "A5007286511": null,
   "A5102808849": null
  },
- "n_close": 106
+ "n_close": 130,
+ "truth_funnel": {
+  "A5007286511": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5102808849": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

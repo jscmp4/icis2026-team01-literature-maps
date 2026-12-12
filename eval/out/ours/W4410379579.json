@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:08:12Z",
+ "created": "2026-12-12T19:51:29Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 1785,
-  "people_scored": 120,
-  "cost_usd": 0.0093,
-  "seconds": 169.3,
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 2109,
+  "people_scored": 156,
+  "cost_usd": 0.0,
+  "seconds": 0.6,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 48,
-  "cache_hits": 0,
-  "openalex_budget_left_usd": 0.8635,
-  "papers_embedded_now": 1784,
-  "llm_calls": 1,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 583,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 7.58,
-   "search": 7.12,
-   "embed_part": 144.82,
-   "works_and_embed": 146.32,
-   "score": 0.01,
-   "entities": 0.64,
-   "seniority": 1.76,
-   "network": 5.83,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 0.36,
+   "embedding_only": 0.23,
+   "search_works_embed": 0.48,
+   "score": 0.02,
+   "entities": 0.03,
+   "seniority": 0.01,
+   "network": 0.03,
+   "why_wait": 0.0
   },
   "before_year": 2025,
-  "eval_seconds": 169.36,
-  "pipeline_sha1": "60b0564a98"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.57,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,9 +75,9 @@
    "label": "Agile Transformation",
    "query": "Large established organisations increasingly undertake agile transformations to achieve organisational agility, restructuring governance, teams and decision-making to respond quickly to competitive and changing environments.",
    "papers_found": 50,
-   "n_close": 17,
+   "n_close": 31,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 17 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 31 close (fit >= 0.4)"
   },
   {
    "id": "a2",
@@ -77,7 +86,7 @@
    "papers_found": 50,
    "n_close": 11,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 11 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 11 close (fit >= 0.4)"
   },
   {
    "id": "a3",
@@ -86,7 +95,7 @@
    "papers_found": 50,
    "n_close": 0,
    "thin": true,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 0 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 0 close (fit >= 0.4)"
   },
   {
    "id": "a4",
@@ -95,7 +104,7 @@
    "papers_found": 50,
    "n_close": 0,
    "thin": true,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 0 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 0 close (fit >= 0.4)"
   },
   {
    "id": "a5",
@@ -104,7 +113,7 @@
    "papers_found": 50,
    "n_close": 12,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 12 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 12 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -112,13 +121,13 @@
    "A5015723303",
    "A5018320806",
    "A5049341740",
+   "A5040802310",
+   "A5049101817",
    "A5040645945",
    "A5002133490",
-   "A5071434028",
-   "A5074979535",
-   "A5087146660",
-   "A5051292012",
-   "A5076436430"
+   "A5026286189",
+   "A5036432266",
+   "A5071434028"
   ],
   "a2": [
    "A5007402927",
@@ -148,37 +157,38 @@
   ]
  },
  "top_overall": [
+  "A5040802310",
+  "A5049101817",
+  "A5036432266",
+  "A5076158323",
+  "A5093446869",
+  "A5044554550",
+  "A5026286189",
+  "A5035278099",
   "A5008950629",
+  "A5042567999",
+  "A5073932308",
+  "A5036354946",
+  "A5089937336",
+  "A5065102652",
   "A5021803059",
   "A5091670616",
   "A5101516916",
-  "A5036907394",
   "A5015723303",
-  "A5018320806",
-  "A5040115226",
   "A5007402927",
-  "A5112602882",
-  "A5049341740",
-  "A5040645945",
-  "A5057479350",
-  "A5002133490",
-  "A5071434028",
-  "A5074979535",
-  "A5000249120",
-  "A5054507202",
-  "A5087146660",
-  "A5051292012"
+  "A5018320806"
  ],
  "teams": {
   "supervisor": {
    "members": [
-    "A5008950629",
+    "A5040802310",
+    "A5021803059",
     "A5007402927"
    ],
    "covers": {
-    "a1": "A5008950629",
+    "a1": "A5040802310",
     "a2": "A5007402927",
-    "a5": "A5008950629"
+    "a5": "A5021803059"
    },
    "missing": [
     "a3",
@@ -187,9 +197,9 @@
   },
   "reviewer": {
    "members": [
-    "A5008950629",
-    "A5007402927",
+    "A5040802310",
     "A5021803059",
+    "A5007402927",
     "A5015723303"
    ],
    "covers": {
@@ -205,13 +215,14 @@
   },
   "collaborator": {
    "members": [
-    "A5008950629",
+    "A5040802310",
+    "A5021803059",
     "A5007402927"
    ],
    "covers": {
-    "a1": "A5008950629",
+    "a1": "A5040802310",
     "a2": "A5007402927",
-    "a5": "A5008950629"
+    "a5": "A5021803059"
    },
    "missing": [
     "a3",
@@ -223,149 +234,199 @@
   {
    "id": 1,
    "members": [
+    "A5035278099",
+    "A5036432266",
+    "A5040802310",
+    "A5049101817",
+    "A5073932308"
+   ],
+   "label": "Agile Transformation"
+  },
+  {
+   "id": 2,
+   "members": [
     "A5002133490",
     "A5043842266",
     "A5071434028",
     "A5074979535",
     "A5087146660"
    ],
-   "label": null
+   "label": "Agile Transformation"
   },
   {
-   "id": 2,
+   "id": 3,
    "members": [
     "A5021803059",
     "A5036907394",
     "A5091670616",
     "A5101516916"
    ],
-   "label": "EIM - European Institute of Management"
+   "label": "Comparative Case Studies"
   },
   {
-   "id": 3,
+   "id": 4,
    "members": [
     "A5015723303",
     "A5018320806",
     "A5049341740",
     "A5077195203"
    ],
-   "label": "Universität Innsbruck"
+   "label": "Agile Transformation"
   },
   {
-   "id": 4,
+   "id": 5,
+   "members": [
+    "A5040645945",
+    "A5043683970",
+    "A5076436430"
+   ],
+   "label": "Agile Transformation"
+  },
+  {
+   "id": 6,
    "members": [
     "A5050156104",
     "A5082798123",
     "A5109984866"
    ],
-   "label": "Open University of the Netherlands"
+   "label": "IT Project Selection"
   },
   {
-   "id": 5,
+   "id": 7,
    "members": [
     "A5064531344",
     "A5069633229",
     "A5104976999"
    ],
-   "label": "Iscte – Instituto Universitário de Lisboa"
+   "label": "Agile Transformation"
   },
   {
-   "id": 6,
+   "id": 8,
    "members": [
     "A5006988411",
     "A5052579465",
     "A5077583908"
    ],
-   "label": "Mohammed V University"
-  },
-  {
-   "id": 7,
-   "members": [
-    "A5008950629",
-    "A5040115226"
-   ],
-   "label": null
-  },
-  {
-   "id": 8,
-   "members": [
-    "A5004475477",
-    "A5007402927"
-   ],
-   "label": "University of Johannesburg"
+   "label": "IT Project Selection"
   },
   {
    "id": 9,
    "members": [
-    "A5057479350",
-    "A5112602882"
+    "A5008950629",
+    "A5040115226"
    ],
-   "label": null
+   "label": "Comparative Case Studies"
   },
   {
    "id": 10,
    "members": [
-    "A5040645945",
-    "A5076436430"
+    "A5004475477",
+    "A5007402927"
    ],
-   "label": null
+   "label": "IT Project Selection"
   },
   {
    "id": 11,
    "members": [
-    "A5054507202",
-    "A5063273719"
+    "A5057479350",
+    "A5112602882"
    ],
-   "label": "Leibniz University Hannover"
+   "label": "Comparative Case Studies"
   },
   {
    "id": 12,
    "members": [
-    "A5000249120"
+    "A5026286189",
+    "A5076158323"
    ],
-   "label": null
+   "label": "Agile Transformation"
   },
   {
    "id": 13,
    "members": [
-    "A5051292012"
+    "A5042567999",
+    "A5065102652"
    ],
-   "label": null
+   "label": "Agile Transformation"
   },
   {
    "id": 14,
    "members": [
-    "A5116069825"
+    "A5054507202",
+    "A5063273719"
    ],
-   "label": null
+   "label": "IT Project Selection"
   },
   {
    "id": 15,
    "members": [
-    "A5021674325"
+    "A5036354946",
+    "A5089937336"
    ],
-   "label": null
+   "label": "Agile Transformation"
   },
   {
    "id": 16,
    "members": [
-    "A5002106580"
+    "A5000249120"
    ],
-   "label": null
+   "label": "IT Project Selection"
   },
   {
    "id": 17,
    "members": [
-    "A5031606872"
+    "A5051292012"
    ],
-   "label": null
+   "label": "Agile Transformation"
   },
   {
    "id": 18,
    "members": [
+    "A5044554550"
+   ],
+   "label": "Agile Transformation"
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5116069825"
+   ],
+   "label": "Agile Transformation"
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5093446869"
+   ],
+   "label": "Agile Transformation"
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5021674325"
+   ],
+   "label": "Comparative Case Studies"
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5002106580"
+   ],
+   "label": "Comparative Case Studies"
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5031606872"
+   ],
+   "label": "IT Project Selection"
+  },
+  {
+   "id": 24,
+   "members": [
     "A5039234995"
    ],
-   "label": null
+   "label": "Comparative Case Studies"
   }
  ],
  "coauthor_edges": [
@@ -455,6 +516,51 @@
    29
   ],
   [
+   "A5026286189",
+   "A5076158323",
+   1
+  ],
+  [
+   "A5035278099",
+   "A5036432266",
+   2
+  ],
+  [
+   "A5035278099",
+   "A5040802310",
+   1
+  ],
+  [
+   "A5035278099",
+   "A5049101817",
+   1
+  ],
+  [
+   "A5035278099",
+   "A5073932308",
+   1
+  ],
+  [
+   "A5036354946",
+   "A5089937336",
+   1
+  ],
+  [
+   "A5036432266",
+   "A5040802310",
+   1
+  ],
+  [
+   "A5036432266",
+   "A5049101817",
+   1
+  ],
+  [
+   "A5036432266",
+   "A5073932308",
+   6
+  ],
+  [
    "A5036907394",
    "A5091670616",
    12
@@ -470,6 +576,31 @@
    10
   ],
   [
+   "A5040802310",
+   "A5049101817",
+   4
+  ],
+  [
+   "A5040802310",
+   "A5073932308",
+   1
+  ],
+  [
+   "A5042567999",
+   "A5065102652",
+   1
+  ],
+  [
+   "A5043683970",
+   "A5071434028",
+   1
+  ],
+  [
+   "A5043683970",
+   "A5076436430",
+   1
+  ],
+  [
    "A5043842266",
    "A5071434028",
    2
@@ -483,6 +614,11 @@
    "A5043842266",
    "A5087146660",
    2
+  ],
+  [
+   "A5049101817",
+   "A5073932308",
+   1
   ],
   [
    "A5049341740",
@@ -565,6 +701,7 @@
     "a5": 0.762
    },
    "fit_best": 0.762,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -572,13 +709,13 @@
    "seniority": {
     "first_year": 2001,
     "career_years": 23,
-    "recent_papers": 30,
-    "last_author_share": 0.03,
-    "supervises": 1,
+    "recent_papers": 35,
+    "last_author_share": 0.2,
+    "supervises": 4,
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1995, then none until 2001; career counted from 2001"
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -607,11 +744,12 @@
   {
    "id": "A5091670616",
    "name": "Nicholas Harkiolakis",
-   "institution": "Northcentral University",
+   "institution": "New England College",
    "fit": {
     "a5": 0.762
    },
    "fit_best": 0.762,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -625,7 +763,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -659,6 +797,7 @@
     "a5": 0.762
    },
    "fit_best": 0.762,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -667,12 +806,12 @@
     "first_year": 2012,
     "career_years": 12,
     "recent_papers": 23,
-    "last_author_share": 0.35,
-    "supervises": 6,
-    "orcid_title": null,
+    "last_author_share": 0.32,
+    "supervises": 10,
+    "orcid_title": "Professor",
     "note": "possible merged profile: 1 paper(s) in 2006, then none until 2012; career counted from 2012"
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -706,6 +845,7 @@
     "a5": 0.74
    },
    "fit_best": 0.74,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -714,12 +854,12 @@
     "first_year": 2004,
     "career_years": 20,
     "recent_papers": 25,
-    "last_author_share": 0.37,
-    "supervises": 1,
-    "orcid_title": null,
+    "last_author_share": 0.32,
+    "supervises": 2,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -753,6 +893,7 @@
     "a1": 0.694
    },
    "fit_best": 0.694,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -766,7 +907,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -793,6 +934,7 @@
     "a1": 0.658
    },
    "fit_best": 0.658,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -806,7 +948,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -835,12 +977,13 @@
   {
    "id": "A5008950629",
    "name": "Anja Danner‐Schröder",
-   "institution": "University of Kaiserslautern",
+   "institution": "Rheinland-Pfälzische Technische Universität Kaiserslautern-Landau",
    "fit": {
     "a1": 0.405,
     "a5": 0.65
    },
    "fit_best": 0.65,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -855,7 +998,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -889,6 +1032,7 @@
     "a5": 0.65
    },
    "fit_best": 0.65,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -896,13 +1040,13 @@
    "seniority": {
     "first_year": 2004,
     "career_years": 20,
-    "recent_papers": 30,
-    "last_author_share": 0.9,
-    "supervises": 2,
-    "orcid_title": null,
+    "recent_papers": 41,
+    "last_author_share": 0.69,
+    "supervises": 4,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -936,6 +1080,7 @@
     "a2": 0.644
    },
    "fit_best": 0.644,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -946,10 +1091,10 @@
     "recent_papers": 0,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Senior Lecturer",
     "note": "no papers 2022-2024"
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -969,6 +1114,7 @@
     "a5": 0.61
    },
    "fit_best": 0.61,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -977,12 +1123,12 @@
     "first_year": 1994,
     "career_years": 30,
     "recent_papers": 26,
-    "last_author_share": 0.93,
+    "last_author_share": 0.9,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Lead Social Scientist",
     "note": null
    },
-   "circle": 9,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1016,6 +1162,7 @@
     "a1": 0.606
    },
    "fit_best": 0.606,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1029,7 +1176,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -1056,13 +1203,110 @@
    ]
   },
   {
+   "id": "A5040802310",
+   "name": "Tim Dreesen",
+   "institution": "University of Cologne",
+   "fit": {
+    "a1": 0.601
+   },
+   "fit_best": 0.601,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Research Assistant",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3147228407",
+     "title": "A Three-Pronged View on Organizational Agility",
+     "year": 2021,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3004611713",
+     "title": "In for a Penny, in for a Pound? A Lifecycle Model for Agile Teams",
+     "year": 2020,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3004658517",
+     "title": "The Impact of Modes, Styles, and Congruence of Control on Agile Teams: Insights from a Multiple Case Study",
+     "year": 2020,
+     "sim": 0.747
+    }
+   ]
+  },
+  {
+   "id": "A5049101817",
+   "name": "Phil Hennel",
+   "institution": "University of Cologne",
+   "fit": {
+    "a1": 0.601
+   },
+   "fit_best": 0.601,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 4,
+    "last_author_share": 0.1,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3147228407",
+     "title": "A Three-Pronged View on Organizational Agility",
+     "year": 2021,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3004611713",
+     "title": "In for a Penny, in for a Pound? A Lifecycle Model for Agile Teams",
+     "year": 2020,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3004658517",
+     "title": "The Impact of Modes, Styles, and Congruence of Control on Agile Teams: Insights from a Multiple Case Study",
+     "year": 2020,
+     "sim": 0.747
+    }
+   ]
+  },
+  {
    "id": "A5040645945",
    "name": "Marius Mikalsen",
-   "institution": "Norwegian University of Science and Technology",
+   "institution": "SINTEF",
    "fit": {
     "a1": 0.578
    },
    "fit_best": 0.578,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1073,10 +1317,10 @@
     "recent_papers": 12,
     "last_author_share": 0.26,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 10,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1110,6 +1354,7 @@
     "a5": 0.578
    },
    "fit_best": 0.578,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1123,7 +1368,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1157,6 +1402,7 @@
     "a1": 0.566
    },
    "fit_best": 0.566,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1170,7 +1416,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -1197,13 +1443,110 @@
    ]
   },
   {
+   "id": "A5026286189",
+   "name": "Christoph Johann Stettina",
+   "institution": "Leiden University",
+   "fit": {
+    "a1": 0.563
+   },
+   "fit_best": 0.563,
+   "whole_rank": 21,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 7,
+    "last_author_share": 0.36,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3169244308",
+     "title": "The Impact of Agile Transformations on Organizational Performance: A Survey of Teams, Programs and Portfolios",
+     "year": 2021,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4293213185",
+     "title": "A Case for Data-Driven Agile Transformations: Can Longitudinal Backlog Data Help Guide Organizational Improvement Journeys?",
+     "year": 2022,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3180798401",
+     "title": "Reconciling agile frameworks with IT sourcing through an IT sourcing dimensions map and structured decision-making",
+     "year": 2021,
+     "sim": 0.727
+    }
+   ]
+  },
+  {
+   "id": "A5036432266",
+   "name": "Janek Richter",
+   "institution": "University of Cologne",
+   "fit": {
+    "a1": 0.563
+   },
+   "fit_best": 0.563,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 3,
+    "last_author_share": 0.3,
+    "supervises": 2,
+    "orcid_title": "Assistant Professor",
+    "note": "possible merged profile: 1 paper(s) in 1999, then none until 2013; career counted from 2013"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3147228407",
+     "title": "A Three-Pronged View on Organizational Agility",
+     "year": 2021,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3025199446",
+     "title": "Implementing Large-Scale Agile - an Analysis of Challenges and Success Factors",
+     "year": 2020,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4307441043",
+     "title": "A meta-analysis on the effects of IT capability toward agility and performance: New directions for information systems research",
+     "year": 2022,
+     "sim": 0.716
+    }
+   ]
+  },
+  {
    "id": "A5071434028",
    "name": "Peggy Gregory",
-   "institution": "University of Glasgow",
+   "institution": "University of Lancashire",
    "fit": {
     "a1": 0.562
    },
    "fit_best": 0.562,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1214,57 +1557,10 @@
     "recent_papers": 11,
     "last_author_share": 0.12,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Senior Lecturer",
     "note": null
    },
-   "circle": 1,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4226215923",
-     "title": "Tensions in Organizations Transforming to Agility",
-     "year": 2022,
-     "sim": 0.795
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4382142199",
-     "title": "Sustaining Agility: Organizational Change, Factors and Theoretical Lenses",
-     "year": 2023,
-     "sim": 0.765
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4226112544",
-     "title": "Roles of Middle Managers in Agile Project Governance",
-     "year": 2022,
-     "sim": 0.716
-    }
-   ]
-  },
-  {
-   "id": "A5074979535",
-   "name": "Helen Sharp",
-   "institution": "University of Liverpool",
-   "fit": {
-    "a1": 0.562
-   },
-   "fit_best": 0.562,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1988,
-    "career_years": 36,
-    "recent_papers": 21,
-    "last_author_share": 0.24,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -1298,6 +1594,7 @@
     "a2": 0.561
    },
    "fit_best": 0.561,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1305,13 +1602,13 @@
    "seniority": {
     "first_year": 1999,
     "career_years": 25,
-    "recent_papers": 30,
-    "last_author_share": 0.5,
-    "supervises": 0,
+    "recent_papers": 56,
+    "last_author_share": 0.73,
+    "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -1338,6 +1635,40 @@
    ]
   },
   {
+   "id": "A5042567999",
+   "name": "Elizaveta Kislova",
+   "institution": null,
+   "fit": {
+    "a1": 0.558
+   },
+   "fit_best": 0.558,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3164407644",
+     "title": "Company efficiency improvement using agile methodologies for managing IT projects",
+     "year": 2020,
+     "sim": 0.769
+    }
+   ]
+  },
+  {
    "id": "A5054507202",
    "name": "Christin Karrenbauer",
    "institution": "Leibniz University Hannover",
@@ -1345,6 +1676,7 @@
     "a2": 0.548
    },
    "fit_best": 0.548,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1358,7 +1690,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -1385,100 +1717,6 @@
    ]
   },
   {
-   "id": "A5087146660",
-   "name": "Leonor Barroca",
-   "institution": "The Open University",
-   "fit": {
-    "a1": 0.546
-   },
-   "fit_best": 0.546,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1992,
-    "career_years": 32,
-    "recent_papers": 6,
-    "last_author_share": 0.4,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 1,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4226215923",
-     "title": "Tensions in Organizations Transforming to Agility",
-     "year": 2022,
-     "sim": 0.795
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4382142199",
-     "title": "Sustaining Agility: Organizational Change, Factors and Theoretical Lenses",
-     "year": 2023,
-     "sim": 0.765
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3216292351",
-     "title": "An onboarding model for integrating newcomers into agile project teams",
-     "year": 2021,
-     "sim": 0.696
-    }
-   ]
-  },
-  {
-   "id": "A5051292012",
-   "name": "Dirk Otto Beerbaum",
-   "institution": "Frankfurt School of Finance & Management",
-   "fit": {
-    "a1": 0.542
-   },
-   "fit_best": 0.542,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2013,
-    "career_years": 11,
-    "recent_papers": 23,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 13,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4394564217",
-     "title": "Agile Srategy in Non-Holacracy Organisations-the Future Strategic Model?",
-     "year": 2024,
-     "sim": 0.777
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4362500348",
-     "title": "Agile Strategy – Achieving Sustainable Advantage",
-     "year": 2023,
-     "sim": 0.76
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3160944283",
-     "title": "Transforming to Agile Audit: a Case Study Research",
-     "year": 2021,
-     "sim": 0.745
-    }
-   ]
-  },
-  {
    "id": "A5082798123",
    "name": "Ruud Wissenburg",
    "institution": "Open University of the Netherlands",
@@ -1486,6 +1724,7 @@
     "a2": 0.542
    },
    "fit_best": 0.542,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1499,7 +1738,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2015, then none until 2022; career counted from 2022"
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -1526,49 +1765,43 @@
    ]
   },
   {
-   "id": "A5076436430",
-   "name": "Nils Brede Moe",
-   "institution": "SINTEF",
+   "id": "A5035278099",
+   "name": "Janina Weingarth",
+   "institution": "University of Cologne",
    "fit": {
-    "a1": 0.541
+    "a1": 0.538
    },
-   "fit_best": 0.541,
+   "fit_best": 0.538,
+   "whole_rank": 13,
    "aspects_covered": [
     "a1"
    ],
-   "band": "senior",
+   "band": "early",
    "seniority": {
-    "first_year": 1999,
-    "career_years": 25,
-    "recent_papers": 30,
-    "last_author_share": 0.3,
-    "supervises": 1,
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 0,
+    "last_author_share": 0.5,
+    "supervises": 0,
     "orcid_title": null,
-    "note": null
+    "note": "no papers 2022-2024"
    },
-   "circle": 10,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W4386251738",
-     "title": "Responding to change over time: A longitudinal case study on changes in coordination mechanisms in large-scale agile",
-     "year": 2023,
-     "sim": 0.793
+     "work_id": "W3147228407",
+     "title": "A Three-Pronged View on Organizational Agility",
+     "year": 2021,
+     "sim": 0.8
     },
     {
      "aspect": "a1",
-     "work_id": "W4220948412",
-     "title": "A Taxonomy of Inter-Team Coordination Mechanisms in Large-Scale Agile",
-     "year": 2022,
-     "sim": 0.743
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4399152550",
-     "title": "Coordination in Agile Product Areas: A Case Study from a Large FinTech Organization",
-     "year": 2024,
-     "sim": 0.729
+     "work_id": "W3026277006",
+     "title": "EXPLORING ALIGNMENT PRACTICES IN DIGITAL TRANSFORMATION: A DYNAMIC CAPABILITIES PERSPECTIVE",
+     "year": 2020,
+     "sim": 0.706
     }
    ]
   },
@@ -1580,6 +1813,7 @@
     "a2": 0.516
    },
    "fit_best": 0.516,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1593,7 +1827,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -1627,6 +1861,7 @@
     "a2": 0.489
    },
    "fit_best": 0.489,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1640,7 +1875,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -1667,6 +1902,150 @@
    ]
   },
   {
+   "id": "A5044554550",
+   "name": "Hongyi Mao",
+   "institution": "Guizhou University of Finance and Economics",
+   "fit": {
+    "a1": 0.477
+   },
+   "fit_best": 0.477,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 10,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4381053282",
+     "title": "Balancing structural IT capabilities for organizational agility in digital transformation: a resource orchestration view",
+     "year": 2023,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4306963121",
+     "title": "Understanding the relationship between IT capabilities and operational agility: a multi-method approach",
+     "year": 2022,
+     "sim": 0.726
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W2749324922",
+     "title": "Information technology competency and organizational agility: roles of absorptive capacity and information intensity",
+     "year": 2020,
+     "sim": 0.719
+    }
+   ]
+  },
+  {
+   "id": "A5073932308",
+   "name": "Karl Werder",
+   "institution": "University of Cologne",
+   "fit": {
+    "a1": 0.461
+   },
+   "fit_best": 0.461,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 10,
+    "last_author_share": 0.32,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1975, then none until 2013; career counted from 2013"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3147228407",
+     "title": "A Three-Pronged View on Organizational Agility",
+     "year": 2021,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4307441043",
+     "title": "A meta-analysis on the effects of IT capability toward agility and performance: New directions for information systems research",
+     "year": 2022,
+     "sim": 0.716
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3188745285",
+     "title": "Establishing And Maintaining Legitimacy For Digital Platform Innovations",
+     "year": 2021,
+     "sim": 0.653
+    }
+   ]
+  },
+  {
+   "id": "A5065102652",
+   "name": "Olga Rostova",
+   "institution": "Peter the Great St. Petersburg Polytechnic University",
+   "fit": {
+    "a1": 0.427
+   },
+   "fit_best": 0.427,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 8,
+    "last_author_share": 0.08,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3164407644",
+     "title": "Company efficiency improvement using agile methodologies for managing IT projects",
+     "year": 2020,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380788791",
+     "title": "Key Trends in the Digital Transformation of Business and Their Impact on the Business Processes",
+     "year": 2023,
+     "sim": 0.715
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7160015608",
+     "title": "USE OF AGILE MANAGEMENT TOOLS IN PROJECTS OF INFORMATION SECURITY SYSTEMS IMPLEMENTATION",
+     "year": 2021,
+     "sim": 0.687
+    }
+   ]
+  },
+  {
    "id": "A5006988411",
    "name": "Mohammed Abdou Janati Idrissi",
    "institution": "Mohammed V University",
@@ -1674,6 +2053,7 @@
     "a2": 0.421
    },
    "fit_best": 0.421,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1687,7 +2067,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1999, then none until 2010; career counted from 2010"
    },
-   "circle": 6,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1721,6 +2101,7 @@
     "a2": 0.421
    },
    "fit_best": 0.421,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1734,7 +2115,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1768,6 +2149,7 @@
     "a2": 0.421
    },
    "fit_best": 0.421,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1775,13 +2157,13 @@
    "seniority": {
     "first_year": 1993,
     "career_years": 31,
-    "recent_papers": 30,
-    "last_author_share": 0.62,
-    "supervises": 10,
-    "orcid_title": null,
+    "recent_papers": 50,
+    "last_author_share": 0.71,
+    "supervises": 18,
+    "orcid_title": "Prof. Dr./Chair",
     "note": null
    },
-   "circle": 11,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -1815,6 +2197,7 @@
     "a2": 0.421
    },
    "fit_best": 0.421,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1825,10 +2208,10 @@
     "recent_papers": 17,
     "last_author_share": 0.96,
     "supervises": 7,
-    "orcid_title": null,
+    "orcid_title": "Enseignant Chercheur",
     "note": "possible merged profile: 1 paper(s) in 2005, then none until 2013; career counted from 2013"
    },
-   "circle": 6,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1855,6 +2238,95 @@
    ]
   },
   {
+   "id": "A5076158323",
+   "name": "F. Amiri",
+   "institution": "Utrecht University",
+   "fit": {
+    "a1": 0.419
+   },
+   "fit_best": 0.419,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3112553286",
+     "title": "Defining IT Sourcing Strategies in Large-Scale Agile Organisations: A Configuration-based Approach",
+     "year": 2020,
+     "sim": 0.739
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3180798401",
+     "title": "Reconciling agile frameworks with IT sourcing through an IT sourcing dimensions map and structured decision-making",
+     "year": 2021,
+     "sim": 0.727
+    }
+   ]
+  },
+  {
+   "id": "A5093446869",
+   "name": "Geovane Soares Galvão",
+   "institution": "Universidade Nove de Julho",
+   "fit": {
+    "a1": 0.417
+   },
+   "fit_best": 0.417,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 4,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7120584179",
+     "title": "Proposal for a model based on digital transformation project management elements and practices to support business agility",
+     "year": 2023,
+     "sim": 0.741
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392762062",
+     "title": "Proposal for A Model Based on Elements and Digital Transformation Project Management Practices to Support Business Agility",
+     "year": 2024,
+     "sim": 0.739
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4395051339",
+     "title": "Elementos e práticas de gerenciamento de projetos de transformação digital para suportar o Business Agility uma revisão sistemática da literatura",
+     "year": 2024,
+     "sim": 0.711
+    }
+   ]
+  },
+  {
    "id": "A5021674325",
    "name": "Adil Cherkaoui",
    "institution": "University of Hassan II Casablanca",
@@ -1862,6 +2334,7 @@
     "a5": 0.414
    },
    "fit_best": 0.414,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1872,10 +2345,10 @@
     "recent_papers": 13,
     "last_author_share": 0.23,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "HDR professor",
     "note": null
    },
-   "circle": 15,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -1904,11 +2377,12 @@
   {
    "id": "A5002106580",
    "name": "Angelo Cavallo",
-   "institution": "ETH Zurich",
+   "institution": "Fondazione Politecnico di Milano",
    "fit": {
     "a5": 0.411
    },
    "fit_best": 0.411,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1917,12 +2391,12 @@
     "first_year": 2013,
     "career_years": 11,
     "recent_papers": 20,
-    "last_author_share": 0.17,
+    "last_author_share": 0.14,
     "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 16,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -1947,6 +2421,74 @@
      "sim": 0.731
     }
    ]
+  },
+  {
+   "id": "A5036354946",
+   "name": "Ivan Kovynyov",
+   "institution": "Imperial College London",
+   "fit": {
+    "a1": 0.406
+   },
+   "fit_best": 0.406,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3031114160",
+     "title": "Design of transformation initiatives implementing organisational agility: an empirical study",
+     "year": 2021,
+     "sim": 0.731
+    }
+   ]
+  },
+  {
+   "id": "A5089937336",
+   "name": "Axel Buerck",
+   "institution": null,
+   "fit": {
+    "a1": 0.406
+   },
+   "fit_best": 0.406,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3031114160",
+     "title": "Design of transformation initiatives implementing organisational agility: an empirical study",
+     "year": 2021,
+     "sim": 0.731
+    }
+   ]
   }
  ],
  "truth_ranks": {
@@ -1955,5 +2497,27 @@
   "A5062173109": null,
   "A5060260973": null
  },
- "n_close": 39
+ "n_close": 53,
+ "truth_funnel": {
+  "A5117548485": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5101677654": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5062173109": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5060260973": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

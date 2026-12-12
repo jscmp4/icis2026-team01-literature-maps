@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:33:49Z",
+ "created": "2026-12-12T19:52:14Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 1603,
-  "people_scored": 120,
-  "cost_usd": 0.0098,
-  "seconds": 50.7,
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 1928,
+  "people_scored": 140,
+  "cost_usd": 0.0,
+  "seconds": 0.8,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 53,
-  "cache_hits": 6,
-  "openalex_budget_left_usd": 0.2814,
-  "papers_embedded_now": 1176,
-  "llm_calls": 14,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 737,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 8.17,
-   "search": 5.75,
-   "embed_part": 31.98,
-   "works_and_embed": 32.96,
-   "score": 0.02,
-   "entities": 0.81,
-   "seniority": 2.9,
-   "network": 0.08,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 0.62,
+   "embedding_only": 0.54,
+   "search_works_embed": 0.71,
+   "score": 0.03,
+   "entities": 0.04,
+   "seniority": 0.02,
+   "network": 0.03,
+   "why_wait": 0.0
   },
   "before_year": 2026,
-  "eval_seconds": 50.84,
-  "pipeline_sha1": "cc39976a95"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.82,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,27 +75,27 @@
    "label": "Online Labor Platforms",
    "query": "We study online freelance labor marketplaces, examining how employers screen and hire remote workers through bidding and how platform design features shape matching outcomes in digital labor markets.",
    "papers_found": 50,
-   "n_close": 15,
+   "n_close": 26,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 15 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 26 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Signaling Theory",
    "query": "We examine costly signaling under asymmetric information, analyzing when voluntary signals such as guarantees or commitments credibly convey quality and when receivers interpret them as indicators of weakness or adverse selection.",
    "papers_found": 50,
-   "n_close": 41,
+   "n_close": 42,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 41 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 42 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Reputation Systems",
    "query": "We analyze online reputation and feedback systems, studying how ratings and accumulated reputation affect seller or worker behavior, buyer trust, and post-transaction performance evaluations.",
    "papers_found": 50,
-   "n_close": 29,
+   "n_close": 36,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 29 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 36 close (fit >= 0.4)"
   },
   {
    "id": "a4",
@@ -95,16 +104,16 @@
    "papers_found": 50,
    "n_close": 0,
    "thin": true,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 0 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 0 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Platform Market Design",
    "query": "We investigate the design of marketplace features and policies on digital platforms, evaluating how new tools are adopted and how unintended responses by other participants can undermine their intended effects.",
    "papers_found": 50,
-   "n_close": 46,
+   "n_close": 60,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 46 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 60 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -114,11 +123,11 @@
    "A5055546140",
    "A5118708390",
    "A5091717744",
-   "A5034040008",
-   "A5046176049",
-   "A5066522911",
-   "A5095934969",
-   "A5095934970"
+   "A5039924119",
+   "A5058448921",
+   "A5065371368",
+   "A5066252869",
+   "A5089586616"
   ],
   "a2": [
    "A5060563595",
@@ -142,7 +151,7 @@
    "A5032379397",
    "A5037146201",
    "A5082411878",
-   "A5060904065"
+   "A5129127076"
   ],
   "a4": [],
   "a5": [
@@ -153,44 +162,45 @@
    "A5102386614",
    "A5082411878",
    "A5079497219",
+   "A5058448921",
    "A5057930484",
-   "A5066967089",
-   "A5118708390"
+   "A5066967089"
   ]
  },
  "top_overall": [
+  "A5058448921",
   "A5118708390",
-  "A5057930484",
-  "A5042566717",
-  "A5082411878",
-  "A5003791181",
-  "A5034744418",
+  "A5076228032",
   "A5149891004",
-  "A5079497219",
-  "A5011234448",
-  "A5069202559",
-  "A5072380083",
-  "A5112276923",
+  "A5129127076",
+  "A5073770532",
+  "A5065371368",
+  "A5066252869",
+  "A5089586616",
+  "A5039803741",
+  "A5057930484",
+  "A5082411878",
   "A5032379397",
-  "A5071937045",
-  "A5050705966",
-  "A5027368787",
   "A5067296823",
-  "A5066967089",
-  "A5037146201",
-  "A5010051854"
+  "A5010051854",
+  "A5030621047",
+  "A5055546140",
+  "A5034744418",
+  "A5026417874",
+  "A5079497219"
  ],
  "teams": {
   "supervisor": {
    "members": [
+    "A5058448921",
     "A5057930484",
-    "A5010051854"
+    "A5092424676"
    ],
    "covers": {
-    "a1": "A5010051854",
-    "a2": "A5057930484",
+    "a1": "A5058448921",
+    "a2": "A5092424676",
     "a3": "A5057930484",
-    "a5": "A5057930484"
+    "a5": "A5058448921"
    },
    "missing": [
     "a4"
@@ -198,30 +208,32 @@
   },
   "reviewer": {
    "members": [
-    "A5118708390",
+    "A5058448921",
     "A5057930484",
-    "A5042566717"
+    "A5060563595"
    ],
    "covers": {
-    "a1": "A5118708390",
-    "a2": "A5042566717",
+    "a1": "A5058448921",
+    "a2": "A5060563595",
     "a3": "A5057930484",
-    "a5": "A5057930484"
+    "a5": "A5058448921"
    },
    "missing": [
     "a4"
    ],
-   "early_pick": "A5118708390"
+   "early_pick": "A5060563595"
   },
   "collaborator": {
    "members": [
-    "A5118708390"
+    "A5058448921",
+    "A5057930484",
+    "A5060563595"
    ],
    "covers": {
-    "a1": "A5118708390",
-    "a2": "A5118708390",
-    "a3": "A5118708390",
-    "a5": "A5118708390"
+    "a1": "A5058448921",
+    "a2": "A5060563595",
+    "a3": "A5057930484",
+    "a5": "A5058448921"
    },
    "missing": [
     "a4"
@@ -232,17 +244,43 @@
   {
    "id": 1,
    "members": [
+    "A5004613413",
+    "A5019779747",
+    "A5025100368",
+    "A5034585798",
+    "A5038278034",
+    "A5042104579",
+    "A5064193966",
+    "A5073770532"
+   ],
+   "label": "Signaling Theory"
+  },
+  {
+   "id": 2,
+   "members": [
     "A5003791181",
     "A5032379397",
     "A5037146201",
     "A5042566717",
     "A5060904065",
+    "A5075018846",
     "A5112748025"
    ],
-   "label": "Utrecht University"
+   "label": "Reputation Systems"
   },
   {
-   "id": 2,
+   "id": 3,
+   "members": [
+    "A5050705966",
+    "A5058448921",
+    "A5068065689",
+    "A5071937045",
+    "A5076228032"
+   ],
+   "label": "Platform Market Design"
+  },
+  {
+   "id": 4,
    "members": [
     "A5070314636",
     "A5075964389",
@@ -250,296 +288,311 @@
     "A5100608724",
     "A5101942392"
    ],
-   "label": null
+   "label": "Reputation Systems"
   },
   {
-   "id": 3,
+   "id": 5,
    "members": [
     "A5021009276",
     "A5027368787",
     "A5056615173",
     "A5088697498"
    ],
-   "label": "Bocconi University"
+   "label": "Platform Market Design"
   },
   {
-   "id": 4,
+   "id": 6,
    "members": [
     "A5011877550",
     "A5042184721",
     "A5053542343",
     "A5072522870"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
-   "id": 5,
-   "members": [
-    "A5004613413",
-    "A5019779747",
-    "A5034585798",
-    "A5064193966"
-   ],
-   "label": null
-  },
-  {
-   "id": 6,
+   "id": 7,
    "members": [
     "A5057930484",
     "A5072380083",
     "A5082411878"
    ],
-   "label": null
+   "label": "Reputation Systems"
   },
   {
-   "id": 7,
+   "id": 8,
    "members": [
     "A5009151632",
     "A5060563595",
     "A5091008528"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
-   "id": 8,
+   "id": 9,
    "members": [
     "A5066967089",
     "A5102386614",
     "A5102837647"
    ],
-   "label": "University of Southern California"
+   "label": "Platform Market Design"
   },
   {
-   "id": 9,
+   "id": 10,
    "members": [
     "A5010051854",
     "A5030621047",
     "A5055546140"
    ],
-   "label": "Syracuse University"
+   "label": "Online Labor Platforms"
   },
   {
-   "id": 10,
+   "id": 11,
    "members": [
     "A5027385547",
     "A5032607929",
     "A5079323788"
    ],
-   "label": "EM Normandie Business School"
+   "label": "Platform Market Design"
   },
   {
-   "id": 11,
+   "id": 12,
+   "members": [
+    "A5024904550",
+    "A5026417874",
+    "A5039803741"
+   ],
+   "label": "Platform Market Design"
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5065371368",
+    "A5066252869",
+    "A5089586616"
+   ],
+   "label": "Platform Market Design"
+  },
+  {
+   "id": 14,
    "members": [
     "A5054050235",
     "A5077459840",
     "A5091631371"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
-   "id": 12,
+   "id": 15,
    "members": [
     "A5034040008",
     "A5046176049",
     "A5066522911"
    ],
-   "label": "Queensland University of Technology"
+   "label": "Online Labor Platforms"
   },
   {
-   "id": 13,
+   "id": 16,
    "members": [
     "A5095934969",
     "A5095934970",
     "A5102657791"
    ],
-   "label": "National Research University Higher School of Economics"
+   "label": "Online Labor Platforms"
   },
   {
-   "id": 14,
+   "id": 17,
    "members": [
     "A5010045133",
     "A5012951610",
     "A5050674501"
    ],
-   "label": null
-  },
-  {
-   "id": 15,
-   "members": [
-    "A5072830310",
-    "A5112276923"
-   ],
-   "label": null
-  },
-  {
-   "id": 16,
-   "members": [
-    "A5069822649",
-    "A5092424676"
-   ],
-   "label": null
-  },
-  {
-   "id": 17,
-   "members": [
-    "A5050705966",
-    "A5071937045"
-   ],
-   "label": null
+   "label": "Platform Market Design"
   },
   {
    "id": 18,
    "members": [
-    "A5011234448",
-    "A5034744418"
+    "A5072830310",
+    "A5112276923"
    ],
-   "label": null
+   "label": "Reputation Systems"
   },
   {
    "id": 19,
    "members": [
-    "A5067296823",
-    "A5149891004"
+    "A5069822649",
+    "A5092424676"
    ],
-   "label": "University of St.Gallen"
+   "label": "Signaling Theory"
   },
   {
    "id": 20,
    "members": [
-    "A5028927844",
-    "A5056607701"
+    "A5011234448",
+    "A5034744418"
    ],
-   "label": null
+   "label": "Reputation Systems"
   },
   {
    "id": 21,
    "members": [
-    "A5045089374",
-    "A5100437420"
+    "A5067296823",
+    "A5149891004"
    ],
-   "label": null
+   "label": "Reputation Systems"
   },
   {
    "id": 22,
    "members": [
-    "A5048107075",
-    "A5081088440"
+    "A5028927844",
+    "A5056607701"
    ],
-   "label": null
+   "label": "Platform Market Design"
   },
   {
    "id": 23,
    "members": [
-    "A5038487678",
-    "A5060288484"
+    "A5006033429",
+    "A5089626873"
    ],
-   "label": null
+   "label": "Reputation Systems"
   },
   {
    "id": 24,
    "members": [
-    "A5069202559",
-    "A5111561549"
+    "A5045089374",
+    "A5100437420"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
    "id": 25,
    "members": [
-    "A5016626361"
+    "A5048107075",
+    "A5081088440"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
    "id": 26,
    "members": [
-    "A5087540965"
+    "A5038487678",
+    "A5060288484"
    ],
-   "label": null
+   "label": "Platform Market Design"
   },
   {
    "id": 27,
    "members": [
-    "A5118708390"
+    "A5069202559",
+    "A5111561549"
    ],
-   "label": null
+   "label": "Online Labor Platforms"
   },
   {
    "id": 28,
    "members": [
-    "A5025313131"
+    "A5016626361"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
    "id": 29,
    "members": [
-    "A5091717744"
+    "A5129127076"
    ],
-   "label": null
+   "label": "Reputation Systems"
   },
   {
    "id": 30,
    "members": [
-    "A5006033429"
+    "A5087540965"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
    "id": 31,
    "members": [
-    "A5032393005"
+    "A5118708390"
    ],
-   "label": null
+   "label": "Online Labor Platforms"
   },
   {
    "id": 32,
    "members": [
-    "A5042177635"
+    "A5025313131"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
    "id": 33,
    "members": [
-    "A5003380008"
+    "A5091717744"
    ],
-   "label": null
+   "label": "Online Labor Platforms"
   },
   {
    "id": 34,
    "members": [
-    "A5021684156"
+    "A5039924119"
    ],
-   "label": null
+   "label": "Online Labor Platforms"
   },
   {
    "id": 35,
    "members": [
-    "A5055571729"
+    "A5032393005"
    ],
-   "label": null
+   "label": "Platform Market Design"
   },
   {
    "id": 36,
    "members": [
-    "A5054686259"
+    "A5042177635"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
    "id": 37,
    "members": [
-    "A5012396268"
+    "A5003380008"
    ],
-   "label": null
+   "label": "Signaling Theory"
   },
   {
    "id": 38,
    "members": [
+    "A5021684156"
+   ],
+   "label": "Signaling Theory"
+  },
+  {
+   "id": 39,
+   "members": [
+    "A5055571729"
+   ],
+   "label": "Platform Market Design"
+  },
+  {
+   "id": 40,
+   "members": [
+    "A5054686259"
+   ],
+   "label": "Reputation Systems"
+  },
+  {
+   "id": 41,
+   "members": [
+    "A5012396268"
+   ],
+   "label": "Platform Market Design"
+  },
+  {
+   "id": 42,
+   "members": [
     "A5041202312"
    ],
-   "label": null
+   "label": "Reputation Systems"
   }
  ],
  "coauthor_edges": [
@@ -554,6 +607,11 @@
    6
   ],
   [
+   "A5003791181",
+   "A5075018846",
+   1
+  ],
+  [
    "A5004613413",
    "A5019779747",
    1
@@ -566,6 +624,11 @@
   [
    "A5004613413",
    "A5064193966",
+   1
+  ],
+  [
+   "A5006033429",
+   "A5089626873",
    1
   ],
   [
@@ -634,6 +697,36 @@
    1
   ],
   [
+   "A5024904550",
+   "A5026417874",
+   5
+  ],
+  [
+   "A5024904550",
+   "A5039803741",
+   1
+  ],
+  [
+   "A5025100368",
+   "A5038278034",
+   1
+  ],
+  [
+   "A5025100368",
+   "A5042104579",
+   4
+  ],
+  [
+   "A5025100368",
+   "A5073770532",
+   1
+  ],
+  [
+   "A5026417874",
+   "A5039803741",
+   1
+  ],
+  [
    "A5027368787",
    "A5056615173",
    1
@@ -669,6 +762,11 @@
    1
   ],
   [
+   "A5032379397",
+   "A5075018846",
+   1
+  ],
+  [
    "A5032607929",
    "A5079323788",
    6
@@ -682,6 +780,11 @@
    "A5034040008",
    "A5066522911",
    10
+  ],
+  [
+   "A5034585798",
+   "A5042104579",
+   1
   ],
   [
    "A5034585798",
@@ -699,9 +802,29 @@
    15
   ],
   [
+   "A5037146201",
+   "A5075018846",
+   1
+  ],
+  [
+   "A5038278034",
+   "A5042104579",
+   3
+  ],
+  [
+   "A5038278034",
+   "A5073770532",
+   3
+  ],
+  [
    "A5038487678",
    "A5060288484",
    3
+  ],
+  [
+   "A5042104579",
+   "A5073770532",
+   1
   ],
   [
    "A5042184721",
@@ -769,6 +892,21 @@
    1
   ],
   [
+   "A5058448921",
+   "A5068065689",
+   6
+  ],
+  [
+   "A5058448921",
+   "A5071937045",
+   1
+  ],
+  [
+   "A5058448921",
+   "A5076228032",
+   8
+  ],
+  [
    "A5060563595",
    "A5091008528",
    22
@@ -777,6 +915,21 @@
    "A5060904065",
    "A5112748025",
    3
+  ],
+  [
+   "A5065371368",
+   "A5066252869",
+   7
+  ],
+  [
+   "A5065371368",
+   "A5089586616",
+   12
+  ],
+  [
+   "A5066252869",
+   "A5089586616",
+   7
   ],
   [
    "A5066967089",
@@ -901,6 +1054,7 @@
     "a5": 0.59
    },
    "fit_best": 0.837,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5",
@@ -916,7 +1070,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 6,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -936,6 +1090,7 @@
     "a3": 0.826
    },
    "fit_best": 0.826,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -949,7 +1104,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -978,13 +1133,14 @@
   {
    "id": "A5042566717",
    "name": "Wojtek Przepiorka",
-   "institution": "University of Bern",
+   "institution": "Utrecht University",
    "fit": {
     "a2": 0.481,
     "a3": 0.811,
     "a5": 0.452
    },
    "fit_best": 0.811,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2",
@@ -995,12 +1151,12 @@
     "first_year": 2005,
     "career_years": 20,
     "recent_papers": 24,
-    "last_author_share": 0.3,
+    "last_author_share": 0.29,
     "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -1035,6 +1191,7 @@
     "a3": 0.79
    },
    "fit_best": 0.79,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2"
@@ -1049,7 +1206,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 15,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -1069,6 +1226,7 @@
     "a2": 0.77
    },
    "fit_best": 0.77,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1082,7 +1240,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2012, then none until 2019; career counted from 2019"
    },
-   "circle": 7,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1094,28 +1252,29 @@
     },
     {
      "aspect": "a2",
-     "work_id": "W4389044009",
-     "title": "Incomplete Information, Signaling, and Competition",
-     "year": 2023,
-     "sim": 0.842
-    },
-    {
-     "aspect": "a2",
      "work_id": "W3118371044",
      "title": "Regulating Imperfectly Competitive Markets",
      "year": 2021,
      "sim": 0.746
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3119690851",
+     "title": "Simultaneous Quantity Competition",
+     "year": 2021,
+     "sim": 0.708
     }
    ]
   },
   {
    "id": "A5092424676",
    "name": "Doron Ravid",
-   "institution": "University of Michigan",
+   "institution": "University of Chicago",
    "fit": {
     "a2": 0.748
    },
    "fit_best": 0.748,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1126,10 +1285,10 @@
     "recent_papers": 6,
     "last_author_share": 0.42,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 16,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -1158,11 +1317,12 @@
   {
    "id": "A5016626361",
    "name": "Emir Kamenica",
-   "institution": "National Bureau of Economic Research",
+   "institution": "University of Chicago",
    "fit": {
     "a2": 0.736
    },
    "fit_best": 0.736,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1176,7 +1336,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 25,
+   "circle": 28,
    "conflict": null,
    "evidence": [
     {
@@ -1205,12 +1365,13 @@
   {
    "id": "A5072380083",
    "name": "David Holtz",
-   "institution": "OpenAI (United States)",
+   "institution": "Massachusetts Institute of Technology",
    "fit": {
     "a3": 0.731,
     "a5": 0.516
    },
    "fit_best": 0.731,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5"
@@ -1222,10 +1383,10 @@
     "recent_papers": 9,
     "last_author_share": 0.44,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": "possible merged profile: 2 paper(s) in 1980, then none until 2011; career counted from 2011"
    },
-   "circle": 6,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -1260,6 +1421,7 @@
     "a5": 0.728
    },
    "fit_best": 0.728,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a2"
@@ -1269,12 +1431,12 @@
     "first_year": 2004,
     "career_years": 21,
     "recent_papers": 24,
-    "last_author_share": 0.27,
+    "last_author_share": 0.18,
     "supervises": 3,
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1310,6 +1472,7 @@
     "a5": 0.506
    },
    "fit_best": 0.722,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5",
@@ -1322,10 +1485,10 @@
     "recent_papers": 5,
     "last_author_share": 0.3,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Researcher",
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -1360,6 +1523,7 @@
     "a5": 0.708
    },
    "fit_best": 0.708,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a2"
@@ -1374,7 +1538,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1409,6 +1573,7 @@
     "a5": 0.488
    },
    "fit_best": 0.707,
+   "whole_rank": 6,
    "aspects_covered": [
     "a3",
     "a5"
@@ -1418,12 +1583,12 @@
     "first_year": 2011,
     "career_years": 14,
     "recent_papers": 23,
-    "last_author_share": 0.55,
-    "supervises": 8,
-    "orcid_title": null,
+    "last_author_share": 0.53,
+    "supervises": 10,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -1457,6 +1622,7 @@
     "a5": 0.696
    },
    "fit_best": 0.696,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1470,7 +1636,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1504,6 +1670,7 @@
     "a2": 0.682
    },
    "fit_best": 0.682,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1514,10 +1681,10 @@
     "recent_papers": 3,
     "last_author_share": 0.5,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Senior Lecturer",
     "note": null
    },
-   "circle": 16,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -1552,6 +1719,7 @@
     "a5": 0.68
    },
    "fit_best": 0.68,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a2"
@@ -1566,7 +1734,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1585,10 +1753,10 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4320011289",
-     "title": "'Sherlocking' and Platform Information Policy",
-     "year": 2023,
-     "sim": 0.76
+     "work_id": "W3200786515",
+     "title": "아세안 주요국의 경쟁법 비교분석: 디지털플랫폼 시장 M&A를 중심으로(Competition Policy and Law in the ASEAN Countries: Focusing on Digital Platform M&A)",
+     "year": 2021,
+     "sim": 0.728
     }
    ]
   },
@@ -1601,6 +1769,7 @@
     "a3": 0.675
    },
    "fit_best": 0.675,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2"
@@ -1610,12 +1779,12 @@
     "first_year": 2004,
     "career_years": 21,
     "recent_papers": 30,
-    "last_author_share": 0.1,
+    "last_author_share": 0.15,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Associate professor",
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -1651,6 +1820,7 @@
     "a5": 0.623
    },
    "fit_best": 0.664,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5",
@@ -1661,12 +1831,12 @@
     "first_year": 2011,
     "career_years": 14,
     "recent_papers": 22,
-    "last_author_share": 0.14,
+    "last_author_share": 0.12,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 6,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -1693,6 +1863,58 @@
    ]
   },
   {
+   "id": "A5129127076",
+   "name": "Felix Diefenhardt",
+   "institution": "Vienna University of Economics and Business",
+   "fit": {
+    "a1": 0.441,
+    "a3": 0.656,
+    "a5": 0.418
+   },
+   "fit_best": 0.656,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a3",
+    "a1",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 13,
+    "last_author_share": 0.1,
+    "supervises": 1,
+    "orcid_title": "University Assistant (Prae-Doc)",
+    "note": null
+   },
+   "circle": 29,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W7135488659",
+     "title": "Profile work:Conceptualizing reputation building and gaming on online labor platforms",
+     "year": 2024,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7135974431",
+     "title": "Entrepreneurs of the Profile: Reputation and Profile Labor on Freelance Labor Platforms",
+     "year": 2022,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4285548386",
+     "title": "Entrepreneurs of the Profile: The Labor of Reputation on Upwork",
+     "year": 2022,
+     "sim": 0.703
+    }
+   ]
+  },
+  {
    "id": "A5009151632",
    "name": "Pak-Sing Choi",
    "institution": "National Central University",
@@ -1700,6 +1922,7 @@
     "a2": 0.655
    },
    "fit_best": 0.655,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1708,12 +1931,12 @@
     "first_year": 2012,
     "career_years": 13,
     "recent_papers": 25,
-    "last_author_share": 0.0,
+    "last_author_share": 0.02,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 7,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1747,6 +1970,7 @@
     "a2": 0.655
    },
    "fit_best": 0.655,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1754,13 +1978,13 @@
    "seniority": {
     "first_year": 2008,
     "career_years": 17,
-    "recent_papers": 30,
-    "last_author_share": 0.9,
+    "recent_papers": 47,
+    "last_author_share": 0.95,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 7,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1787,55 +2011,6 @@
    ]
   },
   {
-   "id": "A5060904065",
-   "name": "Vincent Buskens",
-   "institution": "Utrecht University",
-   "fit": {
-    "a2": 0.449,
-    "a3": 0.647
-   },
-   "fit_best": 0.647,
-   "aspects_covered": [
-    "a3",
-    "a2"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1993,
-    "career_years": 32,
-    "recent_papers": 30,
-    "last_author_share": 0.3,
-    "supervises": 4,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 1,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4391884360",
-     "title": "Building a reputation for trustworthiness: Experimental evidence on the role of the feedback rate",
-     "year": 2024,
-     "sim": 0.843
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4391058413",
-     "title": "Signals of belonging: emergence of signalling norms as facilitators of trust and parochial cooperation",
-     "year": 2024,
-     "sim": 0.759
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W7112050152",
-     "title": "How Networks Facilitate Trust: A Synthesis on Control Effects",
-     "year": 2025,
-     "sim": 0.765
-    }
-   ]
-  },
-  {
    "id": "A5087540965",
    "name": "Alexandre Volle",
    "institution": "Centre National de la Recherche Scientifique",
@@ -1843,6 +2018,7 @@
     "a2": 0.646
    },
    "fit_best": 0.646,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1853,10 +2029,10 @@
     "recent_papers": 6,
     "last_author_share": 0.44,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 26,
+   "circle": 30,
    "conflict": null,
    "evidence": [
     {
@@ -1890,6 +2066,7 @@
     "a5": 0.64
    },
    "fit_best": 0.64,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1903,7 +2080,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 8,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -1925,6 +2102,7 @@
     "a5": 0.51
    },
    "fit_best": 0.633,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5",
@@ -1937,10 +2115,10 @@
     "recent_papers": 1,
     "last_author_share": 0.17,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Senior Data Scientist",
     "note": null
    },
-   "circle": 18,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -1976,6 +2154,7 @@
     "a5": 0.529
    },
    "fit_best": 0.626,
+   "whole_rank": 9,
    "aspects_covered": [
     "a3",
     "a5",
@@ -1991,7 +2170,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 19,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -2003,10 +2182,10 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W7224704834",
-     "title": "Designing Reputation Mechanisms for Online Labor Platforms: An Empirical Study",
-     "year": 2022,
-     "sim": 0.774
+     "work_id": "W7208583696",
+     "title": "The Multi-level Effects of Intrapreneurship Programs on Digital Transformation – Insights from a Multiple Case Study",
+     "year": 2023,
+     "sim": 0.729
     },
     {
      "aspect": "a1",
@@ -2026,6 +2205,7 @@
     "a5": 0.476
    },
    "fit_best": 0.621,
+   "whole_rank": 22,
    "aspects_covered": [
     "a1",
     "a5"
@@ -2037,10 +2217,10 @@
     "recent_papers": 15,
     "last_author_share": 0.6,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 9,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2075,6 +2255,7 @@
     "a5": 0.476
    },
    "fit_best": 0.621,
+   "whole_rank": 22,
    "aspects_covered": [
     "a1",
     "a5"
@@ -2089,7 +2270,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2124,6 +2305,7 @@
     "a5": 0.476
    },
    "fit_best": 0.621,
+   "whole_rank": 22,
    "aspects_covered": [
     "a1",
     "a5"
@@ -2135,10 +2317,10 @@
     "recent_papers": 7,
     "last_author_share": 0.17,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 9,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2173,6 +2355,7 @@
     "a5": 0.529
    },
    "fit_best": 0.614,
+   "whole_rank": 9,
    "aspects_covered": [
     "a3",
     "a5"
@@ -2187,7 +2370,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 19,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -2199,10 +2382,10 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W7224704834",
-     "title": "Designing Reputation Mechanisms for Online Labor Platforms: An Empirical Study",
-     "year": 2022,
-     "sim": 0.774
+     "work_id": "W3128758402",
+     "title": "From Suppliers to Complementors: Motivational Factors for Joining Industrial Internet of Things Platform Ecosystems",
+     "year": 2021,
+     "sim": 0.729
     },
     {
      "aspect": "a3",
@@ -2221,6 +2404,7 @@
     "a2": 0.613
    },
    "fit_best": 0.613,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2228,13 +2412,13 @@
    "seniority": {
     "first_year": 1998,
     "career_years": 27,
-    "recent_papers": 30,
-    "last_author_share": 0.47,
-    "supervises": 3,
+    "recent_papers": 35,
+    "last_author_share": 0.44,
+    "supervises": 7,
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2270,6 +2454,7 @@
     "a5": 0.61
    },
    "fit_best": 0.61,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a3",
@@ -2279,13 +2464,13 @@
    "seniority": {
     "first_year": 2010,
     "career_years": 15,
-    "recent_papers": 30,
-    "last_author_share": 0.63,
-    "supervises": 5,
-    "orcid_title": null,
+    "recent_papers": 46,
+    "last_author_share": 0.5,
+    "supervises": 11,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 2,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -2312,6 +2497,58 @@
    ]
   },
   {
+   "id": "A5058448921",
+   "name": "Vili Lehdonvirta",
+   "institution": "University of Oxford",
+   "fit": {
+    "a1": 0.543,
+    "a3": 0.463,
+    "a5": 0.594
+   },
+   "fit_best": 0.594,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a5",
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 16,
+    "last_author_share": 0.56,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4307826958",
+     "title": "Platforms Disrupting Reputation: Precarity and Recognition Struggles in the Remote Gig Economy",
+     "year": 2022,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386481698",
+     "title": "Labour market digitalization and social class: evidence of mobility and reproduction from a European survey of online platform workers",
+     "year": 2023,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4385224634",
+     "title": "Resolving Disputes in Mediated Gig Work: Evidence from Online & Offline Labor Market Intermediaries",
+     "year": 2023,
+     "sim": 0.731
+    }
+   ]
+  },
+  {
    "id": "A5118708390",
    "name": "Sarah Trumble",
    "institution": "Washburn University",
@@ -2322,6 +2559,7 @@
     "a5": 0.583
    },
    "fit_best": 0.588,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -2335,10 +2573,10 @@
     "recent_papers": 17,
     "last_author_share": null,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "PAC Liason",
     "note": "possible merged profile: 2 paper(s) in 2013-2016, then none until 2025; career counted from 2025"
    },
-   "circle": 27,
+   "circle": 31,
    "conflict": null,
    "evidence": [
     {
@@ -2372,6 +2610,7 @@
     "a2": 0.585
    },
    "fit_best": 0.585,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2385,7 +2624,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 28,
+   "circle": 32,
    "conflict": null,
    "evidence": [
     {
@@ -2420,6 +2659,7 @@
     "a5": 0.583
    },
    "fit_best": 0.583,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a3"
@@ -2434,7 +2674,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2469,6 +2709,7 @@
     "a5": 0.467
    },
    "fit_best": 0.571,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5"
@@ -2480,10 +2721,10 @@
     "recent_papers": 7,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Academic, Assistant Professor",
     "note": null
    },
-   "circle": 29,
+   "circle": 33,
    "conflict": null,
    "evidence": [
     {
@@ -2502,10 +2743,10 @@
     },
     {
      "aspect": "a1",
-     "work_id": "W4365151781",
-     "title": "INEQUALITY AND DISCRIMINATION IN THE ONLINE LABOR MARKET: A SCOPING REVIEW",
-     "year": 2023,
-     "sim": 0.772
+     "work_id": "W4416007125",
+     "title": "From Microtasks to Macro-Impact: How Digital Labor Platforms Influence the Organization of Work",
+     "year": 2025,
+     "sim": 0.719
     }
    ]
   },
@@ -2517,6 +2758,7 @@
     "a2": 0.559
    },
    "fit_best": 0.559,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2527,10 +2769,10 @@
     "recent_papers": 8,
     "last_author_share": 0.33,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Pro.",
     "note": null
    },
-   "circle": 21,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -2557,221 +2799,276 @@
    ]
   },
   {
-   "id": "A5011234448",
-   "name": "R. Mark Isaac",
-   "institution": "Florida State University",
+   "id": "A5076228032",
+   "name": "Alex J. Wood",
+   "institution": "University of Bristol",
    "fit": {
-    "a2": 0.486,
-    "a3": 0.552,
-    "a5": 0.438
+    "a1": 0.516,
+    "a3": 0.415,
+    "a5": 0.558
    },
-   "fit_best": 0.552,
+   "fit_best": 0.558,
+   "whole_rank": 11,
    "aspects_covered": [
-    "a3",
-    "a2",
-    "a5"
+    "a5",
+    "a1",
+    "a3"
    ],
-   "band": "senior",
+   "band": "mid",
    "seniority": {
-    "first_year": 1978,
-    "career_years": 47,
-    "recent_papers": 1,
-    "last_author_share": 0.12,
-    "supervises": 1,
-    "orcid_title": null,
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 9,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 18,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a3",
-     "work_id": "W3198903913",
-     "title": "Reputation and market structure in experimental platforms",
-     "year": 2022,
-     "sim": 0.843
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W3004544548",
-     "title": "The Robustness of Lemons in Experimental Markets",
-     "year": 2022,
-     "sim": 0.764
-    },
-    {
      "aspect": "a5",
-     "work_id": "W4389914810",
-     "title": "Limiting the leader: Fairness concerns and opportunism in team production",
-     "year": 2023,
-     "sim": 0.675
+     "work_id": "W4307826958",
+     "title": "Platforms Disrupting Reputation: Precarity and Recognition Struggles in the Remote Gig Economy",
+     "year": 2022,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3199898038",
+     "title": "Antagonism beyond employment: how the ‘subordinated agency’ of labour platforms generates conflict in the remote gig economy",
+     "year": 2021,
+     "sim": 0.766
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3200462231",
+     "title": "Dynamics of contention in the gig economy: Rage against the platform, customer or state?",
+     "year": 2021,
+     "sim": 0.71
     }
    ]
   },
   {
-   "id": "A5034040008",
-   "name": "Paula K. McDonald",
-   "institution": "Queensland University of Technology",
+   "id": "A5039924119",
+   "name": "Valeria Pulignano",
+   "institution": "KU Leuven",
    "fit": {
-    "a1": 0.502,
-    "a5": 0.486
+    "a1": 0.547
    },
-   "fit_best": 0.502,
+   "fit_best": 0.547,
+   "whole_rank": 7,
    "aspects_covered": [
-    "a1",
-    "a5"
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 28,
+    "recent_papers": 48,
+    "last_author_share": 0.27,
+    "supervises": 6,
+    "orcid_title": "Full Professor",
+    "note": null
+   },
+   "circle": 34,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401375740",
+     "title": "Variations of Freelancers’ “Effort-Bargain” Experiences in Platform Work: The Role of Skills",
+     "year": 2024,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4408260167",
+     "title": "Challenging boundaries: exploring pricing strategies, and unpaid labour time to explain earning disparities in online labour markets",
+     "year": 2025,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4408101037",
+     "title": "Freelancing, platform work and precarious careers",
+     "year": 2025,
+     "sim": 0.728
+    }
+   ]
+  },
+  {
+   "id": "A5026417874",
+   "name": "Juliet B. Schor",
+   "institution": "Boston College",
+   "fit": {
+    "a1": 0.44,
+    "a5": 0.546
+   },
+   "fit_best": 0.546,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a5",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1985,
+    "career_years": 40,
+    "recent_papers": 17,
+    "last_author_share": 0.46,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3193525276",
+     "title": "Between mutuality, autonomy and domination: rethinking digital platforms as contested relational structures",
+     "year": 2021,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387184419",
+     "title": "Consent and Contestation: How Platform Workers Reckon with the Risks of Gig Labor",
+     "year": 2023,
+     "sim": 0.744
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4406063037",
+     "title": "Informal matching groups: A distinct platform economy form",
+     "year": 2025,
+     "sim": 0.766
+    }
+   ]
+  },
+  {
+   "id": "A5065371368",
+   "name": "Fabiola Bertolotti",
+   "institution": "University of Modena and Reggio Emilia",
+   "fit": {
+    "a1": 0.53,
+    "a5": 0.543
+   },
+   "fit_best": 0.543,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a5",
+    "a1"
    ],
    "band": "senior",
    "seniority": {
     "first_year": 2000,
     "career_years": 25,
-    "recent_papers": 20,
-    "last_author_share": 0.1,
-    "supervises": 0,
-    "orcid_title": null,
+    "recent_papers": 8,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": "Full Professor",
     "note": null
    },
-   "circle": 12,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
+     "aspect": "a5",
+     "work_id": "W4286620598",
+     "title": "Digitally Enabling or Constraining: Unfolding the Paradox of Platform-Mediated Work",
+     "year": 2022,
+     "sim": 0.773
+    },
+    {
      "aspect": "a1",
-     "work_id": "W3120163769",
-     "title": "Recruitment in the gig economy: attraction and selection on digital platforms",
-     "year": 2021,
-     "sim": 0.77
+     "work_id": "W4295955479",
+     "title": "Algorithms and their Affordances: How Crowdworkers Manage Algorithmic Scores in Online Labour Markets",
+     "year": 2022,
+     "sim": 0.761
     },
     {
      "aspect": "a5",
-     "work_id": "W4322733074",
-     "title": "Recruitment in the gig economy: attraction and selection on digital platforms",
-     "year": 2023,
+     "work_id": "W4401252334",
+     "title": "Algorithmic Embeddedness and the ‘Gig’ Characteristics Model: Examining the Interplay between Technology and Work Design in Crowdwork",
+     "year": 2024,
      "sim": 0.765
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3213381756",
-     "title": "The Growing “Gig Economy”: Implications for the Health and Safety of Digital Platform Workers",
-     "year": 2021,
-     "sim": 0.719
     }
    ]
   },
   {
-   "id": "A5046176049",
-   "name": "Robyn Mayes",
-   "institution": "Queensland University of Technology",
+   "id": "A5066252869",
+   "name": "Francesca Bellesia",
+   "institution": "University of Modena and Reggio Emilia",
    "fit": {
-    "a1": 0.502,
-    "a5": 0.469
+    "a1": 0.53,
+    "a5": 0.543
    },
-   "fit_best": 0.502,
+   "fit_best": 0.543,
+   "whole_rank": 12,
    "aspects_covered": [
-    "a1",
-    "a5"
+    "a5",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Research Fellow",
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4286620598",
+     "title": "Digitally Enabling or Constraining: Unfolding the Paradox of Platform-Mediated Work",
+     "year": 2022,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4295955479",
+     "title": "Algorithms and their Affordances: How Crowdworkers Manage Algorithmic Scores in Online Labour Markets",
+     "year": 2022,
+     "sim": 0.761
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4401252334",
+     "title": "Algorithmic Embeddedness and the ‘Gig’ Characteristics Model: Examining the Interplay between Technology and Work Design in Crowdwork",
+     "year": 2024,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5089586616",
+   "name": "Elisa Mattarelli",
+   "institution": "San Jose State University",
+   "fit": {
+    "a1": 0.53,
+    "a5": 0.543
+   },
+   "fit_best": 0.543,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a5",
+    "a1"
    ],
    "band": "senior",
    "seniority": {
     "first_year": 2003,
     "career_years": 22,
-    "recent_papers": 15,
-    "last_author_share": 0.46,
+    "recent_papers": 13,
+    "last_author_share": 0.14,
     "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 12,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W3120163769",
-     "title": "Recruitment in the gig economy: attraction and selection on digital platforms",
-     "year": 2021,
-     "sim": 0.77
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4322733074",
-     "title": "Recruitment in the gig economy: attraction and selection on digital platforms",
-     "year": 2023,
-     "sim": 0.765
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3213381756",
-     "title": "The Growing “Gig Economy”: Implications for the Health and Safety of Digital Platform Workers",
-     "year": 2021,
-     "sim": 0.719
-    }
-   ]
-  },
-  {
-   "id": "A5066522911",
-   "name": "Penny Williams",
-   "institution": "Queensland University of Technology",
-   "fit": {
-    "a1": 0.502,
-    "a5": 0.486
-   },
-   "fit_best": 0.502,
-   "aspects_covered": [
-    "a1",
-    "a5"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2016,
-    "career_years": 9,
-    "recent_papers": 17,
-    "last_author_share": 0.2,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 12,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W3120163769",
-     "title": "Recruitment in the gig economy: attraction and selection on digital platforms",
-     "year": 2021,
-     "sim": 0.77
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4322733074",
-     "title": "Recruitment in the gig economy: attraction and selection on digital platforms",
-     "year": 2023,
-     "sim": 0.765
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3213381756",
-     "title": "The Growing “Gig Economy”: Implications for the Health and Safety of Digital Platform Workers",
-     "year": 2021,
-     "sim": 0.719
-    }
-   ]
-  },
-  {
-   "id": "A5095934969",
-   "name": "М.С. Сандомирская",
-   "institution": "National Research University Higher School of Economics",
-   "fit": {
-    "a1": 0.501
-   },
-   "fit_best": 0.501,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2023,
-    "career_years": 2,
-    "recent_papers": 2,
-    "last_author_share": 0.0,
-    "supervises": 0,
     "orcid_title": null,
     "note": null
    },
@@ -2779,109 +3076,120 @@
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a1",
-     "work_id": "W4396234347",
-     "title": "Platforms, online labor markets, and crowdsourcing. Part 1. Traditional online labor market",
-     "year": 2023,
-     "sim": 0.783
+     "aspect": "a5",
+     "work_id": "W4286620598",
+     "title": "Digitally Enabling or Constraining: Unfolding the Paradox of Platform-Mediated Work",
+     "year": 2022,
+     "sim": 0.773
     },
     {
      "aspect": "a1",
-     "work_id": "W4396525225",
-     "title": "Platforms, online labor markets, and crowdsourcing. Part 2. Crowdsourcing",
-     "year": 2023,
-     "sim": 0.708
+     "work_id": "W4295955479",
+     "title": "Algorithms and their Affordances: How Crowdworkers Manage Algorithmic Scores in Online Labour Markets",
+     "year": 2022,
+     "sim": 0.761
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4401252334",
+     "title": "Algorithmic Embeddedness and the ‘Gig’ Characteristics Model: Examining the Interplay between Technology and Work Design in Crowdwork",
+     "year": 2024,
+     "sim": 0.765
     }
    ]
   },
   {
-   "id": "A5095934970",
-   "name": "А.И. Хажгериева",
-   "institution": "National Research University Higher School of Economics",
+   "id": "A5073770532",
+   "name": "Anindya Ghose",
+   "institution": "New York University",
    "fit": {
-    "a1": 0.501
+    "a2": 0.523,
+    "a3": 0.4,
+    "a5": 0.48
    },
-   "fit_best": 0.501,
+   "fit_best": 0.523,
+   "whole_rank": 17,
    "aspects_covered": [
-    "a1"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2023,
-    "career_years": 2,
-    "recent_papers": 2,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 13,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4396234347",
-     "title": "Platforms, online labor markets, and crowdsourcing. Part 1. Traditional online labor market",
-     "year": 2023,
-     "sim": 0.783
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4396525225",
-     "title": "Platforms, online labor markets, and crowdsourcing. Part 2. Crowdsourcing",
-     "year": 2023,
-     "sim": 0.708
-    }
-   ]
-  },
-  {
-   "id": "A5069202559",
-   "name": "Juan Feng",
-   "institution": "Shaoxing University",
-   "fit": {
-    "a1": 0.46,
-    "a3": 0.5,
-    "a5": 0.46
-   },
-   "fit_best": 0.5,
-   "aspects_covered": [
-    "a3",
-    "a1",
-    "a5"
+    "a2",
+    "a5",
+    "a3"
    ],
    "band": "senior",
    "seniority": {
     "first_year": 2002,
     "career_years": 23,
-    "recent_papers": 14,
-    "last_author_share": 0.48,
-    "supervises": 2,
+    "recent_papers": 18,
+    "last_author_share": 0.41,
+    "supervises": 4,
     "orcid_title": null,
     "note": null
    },
-   "circle": 24,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a3",
-     "work_id": "W4388600766",
-     "title": "Impact of online information on the pricing and profits of firms with different levels of brand reputation",
-     "year": 2023,
-     "sim": 0.788
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3189660491",
-     "title": "An Empirical Study of Project Scheme s in Online Labor Platforms",
-     "year": 2021,
-     "sim": 0.773
+     "aspect": "a2",
+     "work_id": "W4405017467",
+     "title": "Gambling on Gains: Reversed Loss Aversion in Opaque Product Markets",
+     "year": 2024,
+     "sim": 0.779
     },
     {
      "aspect": "a5",
-     "work_id": "W3127381171",
-     "title": "The Emergence of a Sharing Market: Pricing, Supply, and Consumption",
+     "work_id": "W4404041260",
+     "title": "The Interplay between Public Policy and Discrimination on Online Platform: Unintended Racial Consequences of Airbnb Regulation",
+     "year": 2024,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3130527742",
+     "title": "Heterogeneous Demand Effects of Recommendation Strategies in a Mobile Application: Evidence From Econometric Models And Machine-Learning Instruments",
      "year": 2022,
-     "sim": 0.744
+     "sim": 0.734
+    }
+   ]
+  },
+  {
+   "id": "A5039803741",
+   "name": "Christopher Tirrell",
+   "institution": "Northeastern University",
+   "fit": {
+    "a1": 0.518,
+    "a5": 0.495
+   },
+   "fit_best": 0.518,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 2,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2007-2008, then none until 2023; career counted from 2023"
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388761151",
+     "title": "Labor control and the experience of work in the platform economy",
+     "year": 2023,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4387184419",
+     "title": "Consent and Contestation: How Platform Workers Reckon with the Risks of Gig Labor",
+     "year": 2023,
+     "sim": 0.753
     }
    ]
   }
@@ -2891,5 +3199,22 @@
   "A5101427125": null,
   "A5047870167": null
  },
- "n_close": 84
+ "n_close": 101,
+ "truth_funnel": {
+  "A5033548100": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5101427125": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5047870167": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

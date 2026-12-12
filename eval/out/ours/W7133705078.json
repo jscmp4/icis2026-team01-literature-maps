@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:06:25Z",
+ "created": "2026-12-12T19:51:28Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 20,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 6,
-  "papers_read": 1793,
-  "people_scored": 120,
-  "cost_usd": 0.0108,
-  "seconds": 78.8,
+  "searches": 7,
+  "whole_text_papers": 50,
+  "papers_read": 1966,
+  "people_scored": 133,
+  "cost_usd": 0.0,
+  "seconds": 0.7,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 54,
-  "cache_hits": 0,
-  "openalex_budget_left_usd": 0.877,
-  "papers_embedded_now": 1788,
-  "llm_calls": 1,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 779,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 6.83,
-   "search": 8.37,
-   "embed_part": 52.91,
-   "works_and_embed": 53.92,
-   "score": 0.01,
-   "entities": 1.03,
-   "seniority": 2.43,
-   "network": 6.22,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 0.52,
+   "embedding_only": 0.43,
+   "search_works_embed": 0.6,
+   "score": 0.02,
+   "entities": 0.05,
+   "seniority": 0.02,
+   "network": 0.03,
+   "why_wait": 0.0
   },
   "before_year": 2026,
-  "eval_seconds": 78.96,
-  "pipeline_sha1": "60b0564a98"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.72,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,54 +75,54 @@
    "label": "Website Complexity",
    "query": "Website visual complexity, including component complexity and coordinative complexity, shapes how users perceive online interfaces and how efficiently they search for information on web pages.",
    "papers_found": 50,
-   "n_close": 28,
+   "n_close": 36,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 28 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 36 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Holistic Analytic Cognition",
    "query": "Culturally grounded holistic versus analytic cognitive styles differ in attention to context versus focal objects, shaping how East Asian and Western individuals perceive and process visual information.",
    "papers_found": 50,
-   "n_close": 24,
+   "n_close": 27,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 24 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 27 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Online Information Search",
    "query": "Users' performance in locating target information on websites, measured by search time and accuracy, depends on interface layout and individual differences in information processing.",
    "papers_found": 50,
-   "n_close": 28,
+   "n_close": 31,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 28 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 31 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "User Satisfaction",
    "query": "Website user satisfaction is shaped by perceived complexity and design features, with perceived complexity mediating how interface characteristics influence evaluations of online experiences.",
    "papers_found": 50,
-   "n_close": 16,
+   "n_close": 20,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 16 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 20 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Bicultural Priming",
    "query": "Cultural frame switching among bicultural individuals can be experimentally activated through cultural priming, allowing causal tests of how culture-specific mindsets influence cognition and judgment.",
    "papers_found": 50,
-   "n_close": 39,
+   "n_close": 45,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 39 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 45 close (fit >= 0.4)"
   },
   {
    "id": "a6",
    "label": "Website Localization",
    "query": "Cultural adaptation of websites for international audiences examines how localized design and acculturation strategies improve user engagement across countries.",
    "papers_found": 50,
-   "n_close": 27,
+   "n_close": 37,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 27 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 37 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -123,11 +132,11 @@
    "A5069100278",
    "A5020641983",
    "A5039218810",
+   "A5063499566",
    "A5044984813",
    "A5060340237",
    "A5062474935",
-   "A5021870283",
-   "A5100434478"
+   "A5021870283"
   ],
   "a2": [
    "A5001401819",
@@ -142,6 +151,7 @@
    "A5066147914"
   ],
   "a3": [
+   "A5063499566",
    "A5018349462",
    "A5053348602",
    "A5084915697",
@@ -149,9 +159,8 @@
    "A5044984813",
    "A5060340237",
    "A5062474935",
-   "A5040623171",
-   "A5100353313",
-   "A5020641983"
+   "A5020072191",
+   "A5040623171"
   ],
   "a4": [
    "A5018349462",
@@ -159,11 +168,11 @@
    "A5060340237",
    "A5062474935",
    "A5021870283",
+   "A5063499566",
    "A5080209646",
    "A5020641983",
    "A5060934024",
-   "A5091355202",
-   "A5081881960"
+   "A5020072191"
   ],
   "a5": [
    "A5005247050",
@@ -187,76 +196,78 @@
    "A5060934024",
    "A5092836595",
    "A5109628714",
-   "A5028935423"
+   "A5018349462"
   ]
  },
  "top_overall": [
+  "A5063499566",
+  "A5020072191",
   "A5018349462",
   "A5044984813",
   "A5060340237",
   "A5062474935",
-  "A5088760121",
-  "A5084941142",
-  "A5020641983",
-  "A5060934024",
-  "A5069163332",
-  "A5034815848",
-  "A5081881960",
+  "A5076544613",
+  "A5004389826",
   "A5100434478",
-  "A5076555410",
+  "A5040914364",
+  "A5076852435",
+  "A5029563909",
+  "A5088760121",
+  "A5021870283",
   "A5001401819",
   "A5049067322",
   "A5064997133",
-  "A5080209646",
-  "A5062245217",
-  "A5066147914",
-  "A5051593452"
+  "A5020641983",
+  "A5060934024",
+  "A5091355202"
  ],
  "teams": {
   "supervisor": {
    "members": [
-    "A5044984813",
-    "A5001401819"
+    "A5063499566",
+    "A5066147914",
+    "A5076555410"
    ],
    "covers": {
-    "a1": "A5044984813",
-    "a2": "A5001401819",
-    "a3": "A5044984813",
-    "a4": "A5044984813",
-    "a5": "A5001401819",
-    "a6": "A5044984813"
+    "a1": "A5063499566",
+    "a2": "A5066147914",
+    "a3": "A5063499566",
+    "a4": "A5063499566",
+    "a5": "A5066147914",
+    "a6": "A5076555410"
    },
    "missing": []
   },
   "reviewer": {
    "members": [
-    "A5018349462",
-    "A5001401819",
-    "A5044984813"
+    "A5063499566",
+    "A5062245217",
+    "A5076555410"
    ],
    "covers": {
-    "a1": "A5018349462",
-    "a2": "A5001401819",
-    "a3": "A5018349462",
-    "a4": "A5018349462",
-    "a5": "A5001401819",
-    "a6": "A5018349462"
+    "a1": "A5063499566",
+    "a2": "A5062245217",
+    "a3": "A5063499566",
+    "a4": "A5063499566",
+    "a5": "A5062245217",
+    "a6": "A5076555410"
    },
    "missing": [],
-   "early_pick": "A5018349462"
+   "early_pick": "A5062245217"
   },
   "collaborator": {
    "members": [
-    "A5018349462",
-    "A5001401819"
+    "A5063499566",
+    "A5062245217",
+    "A5076555410"
    ],
    "covers": {
-    "a1": "A5018349462",
-    "a2": "A5001401819",
-    "a3": "A5018349462",
-    "a4": "A5018349462",
-    "a5": "A5001401819",
-    "a6": "A5018349462"
+    "a1": "A5063499566",
+    "a2": "A5062245217",
+    "a3": "A5063499566",
+    "a4": "A5063499566",
+    "a5": "A5062245217",
+    "a6": "A5076555410"
    },
    "missing": []
   }
@@ -266,7 +277,6 @@
    "id": 1,
    "members": [
     "A5001401819",
-    "A5005972266",
     "A5012992478",
     "A5049067322",
     "A5049847350",
@@ -274,7 +284,7 @@
     "A5064997133",
     "A5084956545"
    ],
-   "label": "Masaryk University"
+   "label": "Holistic Analytic Cognition"
   },
   {
    "id": 2,
@@ -285,338 +295,358 @@
     "A5092836595",
     "A5109628714"
    ],
-   "label": null
+   "label": "Website Localization"
   },
   {
    "id": 3,
+   "members": [
+    "A5046051310",
+    "A5062245217",
+    "A5066147914",
+    "A5089636460",
+    "A5100402500"
+   ],
+   "label": "Bicultural Priming"
+  },
+  {
+   "id": 4,
    "members": [
     "A5002319566",
     "A5005247050",
     "A5016650795",
     "A5055307248"
    ],
-   "label": "University College London"
+   "label": "Bicultural Priming"
   },
   {
-   "id": 4,
+   "id": 5,
    "members": [
     "A5018349462",
     "A5044984813",
     "A5060340237",
     "A5062474935"
    ],
-   "label": null
+   "label": "User Satisfaction"
   },
   {
-   "id": 5,
+   "id": 6,
    "members": [
     "A5020641983",
     "A5088760121",
     "A5100434478",
     "A5113885674"
    ],
-   "label": null
+   "label": "Website Complexity"
   },
   {
-   "id": 6,
+   "id": 7,
    "members": [
     "A5010986657",
     "A5034815848",
     "A5048763356",
     "A5064021075"
    ],
-   "label": "Huazhong University of Science and Technology"
+   "label": "Website Localization"
   },
   {
-   "id": 7,
+   "id": 8,
+   "members": [
+    "A5019208311",
+    "A5029317631",
+    "A5066021973",
+    "A5091038720"
+   ],
+   "label": "Website Localization"
+  },
+  {
+   "id": 9,
    "members": [
     "A5036903858",
     "A5053348602",
     "A5100353313",
     "A5100442553"
    ],
-   "label": null
+   "label": "Online Information Search"
   },
   {
-   "id": 8,
+   "id": 10,
+   "members": [
+    "A5029563909",
+    "A5048216582",
+    "A5076544613",
+    "A5076852435"
+   ],
+   "label": "Bicultural Priming"
+  },
+  {
+   "id": 11,
    "members": [
     "A5002256875",
     "A5013293797",
     "A5077132742",
     "A5101505076"
    ],
-   "label": null
+   "label": "Website Complexity"
   },
   {
-   "id": 9,
-   "members": [
-    "A5046051310",
-    "A5062245217",
-    "A5066147914"
-   ],
-   "label": null
-  },
-  {
-   "id": 10,
+   "id": 12,
    "members": [
     "A5039669366",
     "A5060344777",
     "A5069100278"
    ],
-   "label": "University of Minnesota"
+   "label": "Website Complexity"
   },
   {
-   "id": 11,
+   "id": 13,
+   "members": [
+    "A5004389826",
+    "A5031767289",
+    "A5040914364"
+   ],
+   "label": "Website Localization"
+  },
+  {
+   "id": 14,
    "members": [
     "A5018418587",
     "A5058498192",
     "A5102965994"
    ],
-   "label": "Université du Québec en Outaouais"
+   "label": "Holistic Analytic Cognition"
   },
   {
-   "id": 12,
+   "id": 15,
    "members": [
     "A5001799689",
     "A5031856973",
     "A5083212722"
    ],
-   "label": "UNSW Sydney"
-  },
-  {
-   "id": 13,
-   "members": [
-    "A5076555410",
-    "A5084941142"
-   ],
-   "label": null
-  },
-  {
-   "id": 14,
-   "members": [
-    "A5051979951",
-    "A5112111920"
-   ],
-   "label": null
-  },
-  {
-   "id": 15,
-   "members": [
-    "A5021870283",
-    "A5091355202"
-   ],
-   "label": "University of Amsterdam"
+   "label": "Bicultural Priming"
   },
   {
    "id": 16,
    "members": [
-    "A5003663232",
-    "A5032885794"
+    "A5076555410",
+    "A5084941142"
    ],
-   "label": null
+   "label": "Website Localization"
   },
   {
    "id": 17,
    "members": [
-    "A5068315581",
-    "A5090422468"
+    "A5051979951",
+    "A5112111920"
    ],
-   "label": null
+   "label": "Website Localization"
   },
   {
    "id": 18,
    "members": [
-    "A5017258394",
-    "A5049391519"
+    "A5021870283",
+    "A5091355202"
    ],
-   "label": null
+   "label": "User Satisfaction"
   },
   {
    "id": 19,
    "members": [
-    "A5077247739",
-    "A5082984424"
+    "A5003663232",
+    "A5032885794"
    ],
-   "label": null
+   "label": "Holistic Analytic Cognition"
   },
   {
    "id": 20,
    "members": [
-    "A5010080716",
-    "A5021219790"
+    "A5020072191",
+    "A5063499566"
    ],
-   "label": null
+   "label": "Online Information Search"
   },
   {
    "id": 21,
    "members": [
-    "A5039798676",
-    "A5076180091"
+    "A5068315581",
+    "A5090422468"
    ],
-   "label": null
+   "label": "Bicultural Priming"
   },
   {
    "id": 22,
    "members": [
-    "A5017867321",
-    "A5072434959"
+    "A5017258394",
+    "A5049391519"
    ],
-   "label": null
+   "label": "Bicultural Priming"
   },
   {
    "id": 23,
    "members": [
-    "A5157097103"
+    "A5077247739",
+    "A5082984424"
    ],
-   "label": null
+   "label": "Bicultural Priming"
   },
   {
    "id": 24,
    "members": [
-    "A5051593452"
+    "A5010080716",
+    "A5021219790"
    ],
-   "label": null
+   "label": "Holistic Analytic Cognition"
   },
   {
    "id": 25,
    "members": [
-    "A5080209646"
+    "A5039798676",
+    "A5076180091"
    ],
-   "label": null
+   "label": "Website Complexity"
   },
   {
    "id": 26,
    "members": [
-    "A5060934024"
+    "A5017867321",
+    "A5072434959"
    ],
-   "label": null
+   "label": "Online Information Search"
   },
   {
    "id": 27,
    "members": [
-    "A5028935423"
+    "A5157097103"
    ],
-   "label": null
+   "label": "Website Localization"
   },
   {
    "id": 28,
    "members": [
-    "A5078729414"
+    "A5051593452"
    ],
-   "label": null
+   "label": "Website Localization"
   },
   {
    "id": 29,
    "members": [
-    "A5069163332"
+    "A5080209646"
    ],
-   "label": null
+   "label": "Website Complexity"
   },
   {
    "id": 30,
    "members": [
-    "A5039218810"
+    "A5060934024"
    ],
-   "label": null
+   "label": "Website Localization"
   },
   {
    "id": 31,
    "members": [
-    "A5080101577"
+    "A5078729414"
    ],
-   "label": null
+   "label": "Bicultural Priming"
   },
   {
    "id": 32,
    "members": [
-    "A5056221002"
+    "A5069163332"
    ],
-   "label": null
+   "label": "Holistic Analytic Cognition"
   },
   {
    "id": 33,
    "members": [
-    "A5008786454"
+    "A5039218810"
    ],
-   "label": null
+   "label": "Website Complexity"
   },
   {
    "id": 34,
    "members": [
-    "A5084915697"
+    "A5080101577"
    ],
-   "label": null
+   "label": "Bicultural Priming"
   },
   {
    "id": 35,
    "members": [
-    "A5073599401"
+    "A5056221002"
    ],
-   "label": null
+   "label": "Bicultural Priming"
   },
   {
    "id": 36,
    "members": [
-    "A5052870228"
+    "A5008786454"
    ],
-   "label": null
+   "label": "Bicultural Priming"
   },
   {
    "id": 37,
    "members": [
-    "A5040623171"
+    "A5084915697"
    ],
-   "label": null
+   "label": "Online Information Search"
   },
   {
    "id": 38,
    "members": [
-    "A5091317877"
+    "A5073599401"
    ],
-   "label": null
+   "label": "Website Localization"
   },
   {
    "id": 39,
    "members": [
-    "A5081881960"
+    "A5052870228"
    ],
-   "label": null
+   "label": "Website Complexity"
   },
   {
    "id": 40,
    "members": [
-    "A5007376992"
+    "A5040623171"
    ],
-   "label": null
+   "label": "Online Information Search"
   },
   {
    "id": 41,
    "members": [
-    "A5114078220"
+    "A5091317877"
    ],
-   "label": null
+   "label": "Website Localization"
   },
   {
    "id": 42,
    "members": [
-    "A5101655247"
+    "A5081881960"
    ],
-   "label": null
+   "label": "Online Information Search"
   },
   {
    "id": 43,
    "members": [
+    "A5114078220"
+   ],
+   "label": "User Satisfaction"
+  },
+  {
+   "id": 44,
+   "members": [
+    "A5101655247"
+   ],
+   "label": "Online Information Search"
+  },
+  {
+   "id": 45,
+   "members": [
     "A5003587051"
    ],
-   "label": null
+   "label": "Website Localization"
   }
  ],
  "coauthor_edges": [
-  [
-   "A5001401819",
-   "A5005972266",
-   1
-  ],
   [
    "A5001401819",
    "A5012992478",
@@ -693,6 +723,16 @@
    2
   ],
   [
+   "A5004389826",
+   "A5031767289",
+   1
+  ],
+  [
+   "A5004389826",
+   "A5040914364",
+   3
+  ],
+  [
    "A5005247050",
    "A5016650795",
    3
@@ -701,36 +741,6 @@
    "A5005247050",
    "A5055307248",
    3
-  ],
-  [
-   "A5005972266",
-   "A5012992478",
-   1
-  ],
-  [
-   "A5005972266",
-   "A5049067322",
-   1
-  ],
-  [
-   "A5005972266",
-   "A5049847350",
-   1
-  ],
-  [
-   "A5005972266",
-   "A5052372895",
-   1
-  ],
-  [
-   "A5005972266",
-   "A5064997133",
-   1
-  ],
-  [
-   "A5005972266",
-   "A5084956545",
-   1
   ],
   [
    "A5010080716",
@@ -828,6 +838,26 @@
    18
   ],
   [
+   "A5019208311",
+   "A5029317631",
+   19
+  ],
+  [
+   "A5019208311",
+   "A5066021973",
+   6
+  ],
+  [
+   "A5019208311",
+   "A5091038720",
+   19
+  ],
+  [
+   "A5020072191",
+   "A5063499566",
+   9
+  ],
+  [
    "A5020641983",
    "A5088760121",
    7
@@ -841,6 +871,36 @@
    "A5021870283",
    "A5091355202",
    2
+  ],
+  [
+   "A5029317631",
+   "A5066021973",
+   9
+  ],
+  [
+   "A5029317631",
+   "A5091038720",
+   31
+  ],
+  [
+   "A5029563909",
+   "A5048216582",
+   1
+  ],
+  [
+   "A5029563909",
+   "A5076544613",
+   1
+  ],
+  [
+   "A5029563909",
+   "A5076852435",
+   4
+  ],
+  [
+   "A5031767289",
+   "A5040914364",
+   1
   ],
   [
    "A5031856973",
@@ -928,6 +988,26 @@
    1
   ],
   [
+   "A5046051310",
+   "A5089636460",
+   1
+  ],
+  [
+   "A5046051310",
+   "A5100402500",
+   1
+  ],
+  [
+   "A5048216582",
+   "A5076544613",
+   1
+  ],
+  [
+   "A5048216582",
+   "A5076852435",
+   3
+  ],
+  [
    "A5048763356",
    "A5064021075",
    1
@@ -1013,14 +1093,44 @@
    1
   ],
   [
+   "A5062245217",
+   "A5089636460",
+   1
+  ],
+  [
+   "A5062245217",
+   "A5100402500",
+   1
+  ],
+  [
    "A5064997133",
    "A5084956545",
    15
   ],
   [
+   "A5066021973",
+   "A5091038720",
+   13
+  ],
+  [
+   "A5066147914",
+   "A5089636460",
+   1
+  ],
+  [
+   "A5066147914",
+   "A5100402500",
+   1
+  ],
+  [
    "A5068315581",
    "A5090422468",
    4
+  ],
+  [
+   "A5076544613",
+   "A5076852435",
+   1
   ],
   [
    "A5076555410",
@@ -1063,6 +1173,11 @@
    1
   ],
   [
+   "A5089636460",
+   "A5100402500",
+   1
+  ],
+  [
    "A5092836595",
    "A5109628714",
    1
@@ -1083,12 +1198,13 @@
   {
    "id": "A5076555410",
    "name": "Will Noonan",
-   "institution": "Université Bourgogne Europe",
+   "institution": "Université de Bourgogne",
    "fit": {
     "a3": 0.5,
     "a6": 0.894
    },
    "fit_best": 0.894,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a3"
@@ -1103,7 +1219,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -1139,6 +1255,7 @@
     "a6": 0.894
    },
    "fit_best": 0.894,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a3",
@@ -1148,13 +1265,13 @@
    "seniority": {
     "first_year": 2005,
     "career_years": 20,
-    "recent_papers": 30,
-    "last_author_share": 0.17,
+    "recent_papers": 51,
+    "last_author_share": 0.21,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Full professor",
     "note": null
    },
-   "circle": 13,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -1188,6 +1305,7 @@
     "a6": 0.873
    },
    "fit_best": 0.873,
+   "whole_rank": null,
    "aspects_covered": [
     "a6"
    ],
@@ -1201,7 +1319,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 23,
+   "circle": 27,
    "conflict": null,
    "evidence": [
     {
@@ -1222,6 +1340,7 @@
     "a6": 0.861
    },
    "fit_best": 0.861,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a3"
@@ -1236,7 +1355,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 24,
+   "circle": 28,
    "conflict": null,
    "evidence": [
     {
@@ -1257,6 +1376,7 @@
     "a5": 0.525
    },
    "fit_best": 0.85,
+   "whole_rank": 3,
    "aspects_covered": [
     "a2",
     "a5"
@@ -1266,10 +1386,10 @@
     "first_year": 2009,
     "career_years": 16,
     "recent_papers": 22,
-    "last_author_share": 0.43,
+    "last_author_share": 0.38,
     "supervises": 2,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Assistant professor",
+    "note": "ORCID title 'Assistant professor' does not fit a senior band; the profile may merge two people"
    },
    "circle": 1,
    "conflict": null,
@@ -1306,6 +1426,7 @@
     "a5": 0.525
    },
    "fit_best": 0.85,
+   "whole_rank": 3,
    "aspects_covered": [
     "a2",
     "a5"
@@ -1317,7 +1438,7 @@
     "recent_papers": 16,
     "last_author_share": 0.08,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "researcher III",
     "note": null
    },
    "circle": 1,
@@ -1355,6 +1476,7 @@
     "a5": 0.525
    },
    "fit_best": 0.85,
+   "whole_rank": 3,
    "aspects_covered": [
     "a2",
     "a5"
@@ -1403,6 +1525,7 @@
     "a6": 0.823
    },
    "fit_best": 0.823,
+   "whole_rank": null,
    "aspects_covered": [
     "a6"
    ],
@@ -1416,7 +1539,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 14,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -1451,6 +1574,7 @@
     "a4": 0.55
    },
    "fit_best": 0.802,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -1465,7 +1589,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2014, then none until 2021; career counted from 2021; no papers 2023-2025"
    },
-   "circle": 25,
+   "circle": 29,
    "conflict": null,
    "evidence": [
     {
@@ -1492,6 +1616,7 @@
     "a6": 0.789
    },
    "fit_best": 0.789,
+   "whole_rank": null,
    "aspects_covered": [
     "a6"
    ],
@@ -1505,7 +1630,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 14,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -1534,11 +1659,12 @@
   {
    "id": "A5005247050",
    "name": "Madiha Shaikh",
-   "institution": "Barking, Havering And Redbridge University Hospitals NHS Trust",
+   "institution": "University College London",
    "fit": {
     "a5": 0.778
    },
    "fit_best": 0.778,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1552,7 +1678,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -1586,6 +1712,7 @@
     "a5": 0.778
    },
    "fit_best": 0.778,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1599,7 +1726,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -1633,6 +1760,7 @@
     "a5": 0.778
    },
    "fit_best": 0.778,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1646,7 +1774,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -1683,6 +1811,7 @@
     "a6": 0.703
    },
    "fit_best": 0.752,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a6",
@@ -1699,7 +1828,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1721,6 +1850,7 @@
     "a6": 0.729
    },
    "fit_best": 0.729,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a4",
@@ -1733,10 +1863,10 @@
     "recent_papers": 28,
     "last_author_share": 0.27,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Adjunct Faculty",
     "note": "possible merged profile: 1 paper(s) in 1985, then none until 1995; career counted from 1995"
    },
-   "circle": 26,
+   "circle": 30,
    "conflict": null,
    "evidence": [
     {
@@ -1770,6 +1900,7 @@
     "a6": 0.716
    },
    "fit_best": 0.716,
+   "whole_rank": null,
    "aspects_covered": [
     "a6"
    ],
@@ -1803,6 +1934,7 @@
     "a6": 0.716
    },
    "fit_best": 0.716,
+   "whole_rank": null,
    "aspects_covered": [
     "a6"
    ],
@@ -1837,6 +1969,7 @@
     "a5": 0.708
    },
    "fit_best": 0.708,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a2"
@@ -1851,7 +1984,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 9,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1872,6 +2005,7 @@
     "a5": 0.708
    },
    "fit_best": 0.708,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a2"
@@ -1886,7 +2020,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 9,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1899,53 +2033,6 @@
    ]
   },
   {
-   "id": "A5028935423",
-   "name": "Laleh Nourian",
-   "institution": "Rochester Institute of Technology",
-   "fit": {
-    "a6": 0.705
-   },
-   "fit_best": 0.705,
-   "aspects_covered": [
-    "a6"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2021,
-    "career_years": 4,
-    "recent_papers": 7,
-    "last_author_share": 0.11,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 27,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a6",
-     "work_id": "W4409749519",
-     "title": "Investigating the Intersection of Cultural Design Preferences and Web Accessibility Guidelines with Designers from the Global South",
-     "year": 2025,
-     "sim": 0.823
-    },
-    {
-     "aspect": "a6",
-     "work_id": "W4417324050",
-     "title": "Cultural Crossroads in Design: Insights From Non-Western Immigrant Designers Working in Design Teams in the U.S.",
-     "year": 2025,
-     "sim": 0.794
-    },
-    {
-     "aspect": "a6",
-     "work_id": "W4307136853",
-     "title": "Improving Web and Mobile Accessibility Resources for Iranian Designers",
-     "year": 2022,
-     "sim": 0.782
-    }
-   ]
-  },
-  {
    "id": "A5078729414",
    "name": "Daphna Oyserman",
    "institution": "University of Southern California",
@@ -1954,6 +2041,7 @@
     "a5": 0.69
    },
    "fit_best": 0.69,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a2"
@@ -1965,10 +2053,10 @@
     "recent_papers": 17,
     "last_author_share": 0.43,
     "supervises": 5,
-    "orcid_title": null,
+    "orcid_title": "Dean's Professor of Psychology",
     "note": null
    },
-   "circle": 28,
+   "circle": 31,
    "conflict": null,
    "evidence": [
     {
@@ -1997,12 +2085,13 @@
   {
    "id": "A5052372895",
    "name": "Alžběta Šašinková",
-   "institution": "University of Graz",
+   "institution": "Masaryk University",
    "fit": {
     "a2": 0.687,
     "a5": 0.483
    },
    "fit_best": 0.687,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a5"
@@ -2014,7 +2103,7 @@
     "recent_papers": 17,
     "last_author_share": 0.17,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "post-doc researcher",
     "note": null
    },
    "circle": 1,
@@ -2052,6 +2141,7 @@
     "a4": 0.445
    },
    "fit_best": 0.681,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -2066,7 +2156,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 10,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -2088,6 +2178,7 @@
     "a6": 0.445
    },
    "fit_best": 0.68,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a5",
@@ -2103,7 +2194,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 29,
+   "circle": 32,
    "conflict": null,
    "evidence": [
     {
@@ -2132,13 +2223,14 @@
   {
    "id": "A5020641983",
    "name": "Yaqin Cao",
-   "institution": "Chinese Academy of Sciences",
+   "institution": "Anhui Polytechnic University",
    "fit": {
     "a1": 0.675,
     "a3": 0.532,
     "a4": 0.542
    },
    "fit_best": 0.675,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4",
@@ -2154,7 +2246,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2191,6 +2283,7 @@
     "a6": 0.653
    },
    "fit_best": 0.672,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a6",
@@ -2204,10 +2297,10 @@
     "recent_papers": 10,
     "last_author_share": 0.52,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Full professor",
     "note": null
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -2244,6 +2337,7 @@
     "a6": 0.653
    },
    "fit_best": 0.672,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a6",
@@ -2260,7 +2354,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -2297,6 +2391,7 @@
     "a6": 0.653
    },
    "fit_best": 0.672,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a6",
@@ -2310,10 +2405,10 @@
     "recent_papers": 10,
     "last_author_share": 0.46,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professeur",
     "note": null
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -2348,6 +2443,7 @@
     "a5": 0.501
    },
    "fit_best": 0.67,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a5"
@@ -2397,6 +2493,7 @@
     "a5": 0.483
    },
    "fit_best": 0.666,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a5"
@@ -2406,7 +2503,7 @@
     "first_year": 2005,
     "career_years": 20,
     "recent_papers": 24,
-    "last_author_share": 0.3,
+    "last_author_share": 0.29,
     "supervises": 3,
     "orcid_title": null,
     "note": null
@@ -2438,6 +2535,58 @@
    ]
   },
   {
+   "id": "A5004389826",
+   "name": "Nik Thompson",
+   "institution": "Curtin University",
+   "fit": {
+    "a3": 0.451,
+    "a4": 0.454,
+    "a6": 0.65
+   },
+   "fit_best": 0.65,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a6",
+    "a4",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 7,
+    "last_author_share": 0.36,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a6",
+     "work_id": "W3181906702",
+     "title": "The Influence of User Culture on Website Usability",
+     "year": 2021,
+     "sim": 0.871
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4322008049",
+     "title": "Virtual Reality at a Prehistoric Museum: Exploring the Influence of System Quality and Personality on User Intentions",
+     "year": 2023,
+     "sim": 0.725
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4412508772",
+     "title": "A call for Point-Counterpoint papers: Navigating the Tensions in Digital Work",
+     "year": 2025,
+     "sim": 0.7
+    }
+   ]
+  },
+  {
    "id": "A5021870283",
    "name": "Lisanne Talen",
    "institution": "University of Amsterdam",
@@ -2446,6 +2595,7 @@
     "a4": 0.646
    },
    "fit_best": 0.646,
+   "whole_rank": 1,
    "aspects_covered": [
     "a4",
     "a1"
@@ -2460,7 +2610,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 15,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -2469,13 +2619,6 @@
      "title": "Complex Website Tasks Increase the Expression Anger Measured with FaceReader Online",
      "year": 2021,
      "sim": 0.791
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4394310561",
-     "title": "Complex Website Tasks Increase the Expression Anger Measured with FaceReader Online",
-     "year": 2021,
-     "sim": 0.768
     }
    ]
   },
@@ -2488,6 +2631,7 @@
     "a5": 0.618
    },
    "fit_best": 0.641,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a5"
@@ -2499,10 +2643,10 @@
     "recent_papers": 11,
     "last_author_share": 0.29,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": "possible merged profile: 1 paper(s) in 2001, then none until 2007; career counted from 2007"
    },
-   "circle": 16,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -2531,11 +2675,12 @@
   {
    "id": "A5039218810",
    "name": "Zekun Sun",
-   "institution": "University of Exeter",
+   "institution": "Johns Hopkins University",
    "fit": {
     "a1": 0.641
    },
    "fit_best": 0.641,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -2549,7 +2694,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 30,
+   "circle": 33,
    "conflict": null,
    "evidence": [
     {
@@ -2584,6 +2729,7 @@
     "a5": 0.631
    },
    "fit_best": 0.631,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a2"
@@ -2595,10 +2741,10 @@
     "recent_papers": 12,
     "last_author_share": 0.12,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "VIP, Associate Professor",
     "note": null
    },
-   "circle": 9,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -2625,53 +2771,56 @@
    ]
   },
   {
-   "id": "A5034815848",
-   "name": "Chih-Hung Peng",
-   "institution": "National Taiwan University",
+   "id": "A5063499566",
+   "name": "Alexander V. Yakunin",
+   "institution": "St Petersburg University",
    "fit": {
-    "a3": 0.411,
-    "a4": 0.451,
-    "a6": 0.613
+    "a1": 0.607,
+    "a3": 0.611,
+    "a4": 0.625,
+    "a6": 0.569
    },
-   "fit_best": 0.613,
+   "fit_best": 0.625,
+   "whole_rank": 7,
    "aspects_covered": [
-    "a6",
     "a4",
-    "a3"
+    "a3",
+    "a1",
+    "a6"
    ],
-   "band": "senior",
+   "band": "mid",
    "seniority": {
-    "first_year": 2008,
-    "career_years": 17,
-    "recent_papers": 5,
-    "last_author_share": 0.2,
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
     "supervises": 0,
     "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 2002, then none until 2008; career counted from 2008"
+    "note": null
    },
-   "circle": 6,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a6",
-     "work_id": "W4396851447",
-     "title": "Website Localization Strategies to Promote Global E-Commerce: The Moderating Role of Individualism and Collectivism",
-     "year": 2024,
+     "aspect": "a4",
+     "work_id": "W3199390370",
+     "title": "Website Aesthetics and Functional User States as Factors of Web Usability",
+     "year": 2021,
      "sim": 0.801
     },
     {
-     "aspect": "a4",
-     "work_id": "W3166830033",
-     "title": "Using the Anchoring Effect and the Cultural Dimensions Theory to Study Customers’ Online Rating Behaviors",
-     "year": 2021,
-     "sim": 0.761
+     "aspect": "a3",
+     "work_id": "W4285235172",
+     "title": "Cumulative Distortions in Usability Testing: Combined Impact of Web Design, Experiment Conditions, and Type of Task and Upon User States During Internet Use",
+     "year": 2022,
+     "sim": 0.799
     },
     {
-     "aspect": "a3",
-     "work_id": "W4403968769",
-     "title": "Effects of visual-preview and information-sidedness features on website persuasiveness",
-     "year": 2024,
-     "sim": 0.718
+     "aspect": "a1",
+     "work_id": "W4409727029",
+     "title": "Contextual Fidelity Factors in Usability Testing and Their Combined Impact Upon Efficiency of Human-Interface Interaction",
+     "year": 2025,
+     "sim": 0.786
     }
    ]
   },
@@ -2683,6 +2832,7 @@
     "a5": 0.611
    },
    "fit_best": 0.611,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2693,10 +2843,10 @@
     "recent_papers": 9,
     "last_author_share": 0.27,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 31,
+   "circle": 34,
    "conflict": null,
    "evidence": [
     {
@@ -2730,6 +2880,7 @@
     "a5": 0.608
    },
    "fit_best": 0.608,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2740,10 +2891,10 @@
     "recent_papers": 9,
     "last_author_share": 0.5,
     "supervises": 7,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": "possible merged profile: 6 paper(s) in 1989-1993, then none until 2002; career counted from 2002"
    },
-   "circle": 17,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -2778,6 +2929,7 @@
     "a3": 0.574
    },
    "fit_best": 0.574,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -2789,10 +2941,10 @@
     "recent_papers": 15,
     "last_author_share": 0.23,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Researcher",
     "note": null
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2821,12 +2973,13 @@
   {
    "id": "A5084915697",
    "name": "Claudia Hauff",
-   "institution": "Spotify (Sweden)",
+   "institution": "Delft University of Technology",
    "fit": {
     "a1": 0.47,
     "a3": 0.563
    },
    "fit_best": 0.563,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -2836,12 +2989,12 @@
     "first_year": 2005,
     "career_years": 20,
     "recent_papers": 24,
-    "last_author_share": 0.4,
-    "supervises": 3,
+    "last_author_share": 0.52,
+    "supervises": 4,
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1970, then none until 2005; career counted from 2005"
    },
-   "circle": 34,
+   "circle": 37,
    "conflict": null,
    "evidence": [
     {
@@ -2875,6 +3028,7 @@
     "a3": 0.553
    },
    "fit_best": 0.553,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2885,10 +3039,10 @@
     "recent_papers": 7,
     "last_author_share": 0.28,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Lecturer / Assist. Professor",
     "note": null
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2907,23 +3061,24 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4206050413",
-     "title": "Search Interface Design and Evaluation",
-     "year": 2021,
-     "sim": 0.757
+     "work_id": "W4414276995",
+     "title": "Exploring User Turning Perception and Comfort of the Segment Addition Redirected Walking Technique",
+     "year": 2025,
+     "sim": 0.633
     }
    ]
   },
   {
    "id": "A5100434478",
    "name": "Jiahao Chen",
-   "institution": "Chongqing Normal University",
+   "institution": "Northeastern University",
    "fit": {
     "a1": 0.54,
     "a3": 0.403,
     "a4": 0.454
    },
    "fit_best": 0.54,
+   "whole_rank": 22,
    "aspects_covered": [
     "a1",
     "a4",
@@ -2939,7 +3094,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2966,14 +3121,121 @@
    ]
   },
   {
+   "id": "A5020072191",
+   "name": "Svetlana S. Bodrunova",
+   "institution": "St Petersburg University",
+   "fit": {
+    "a1": 0.536,
+    "a3": 0.538,
+    "a4": 0.517,
+    "a6": 0.447
+   },
+   "fit_best": 0.538,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a3",
+    "a1",
+    "a4",
+    "a6"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 31,
+    "last_author_share": 0.4,
+    "supervises": 3,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4409727029",
+     "title": "Contextual Fidelity Factors in Usability Testing and Their Combined Impact Upon Efficiency of Human-Interface Interaction",
+     "year": 2025,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7125531318",
+     "title": "Traditional vs. neural-network-based methods in UX/UI design of corporate web portals: Comparing user efficiency",
+     "year": 2025,
+     "sim": 0.742
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4415342135",
+     "title": "User Dysfunctionality and Its Conditions in Online Completion of Typical Tasks",
+     "year": 2025,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5076852435",
+   "name": "Katharina Reinecke",
+   "institution": "University of Washington",
+   "fit": {
+    "a1": 0.429,
+    "a5": 0.492,
+    "a6": 0.538
+   },
+   "fit_best": 0.538,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a6",
+    "a5",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 23,
+    "last_author_share": 0.4,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a6",
+     "work_id": "W4411120467",
+     "title": "NormAd: A Framework for Measuring the Cultural Adaptability of Large Language Models",
+     "year": 2025,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4417168966",
+     "title": "Culturally-attuned AI: Implicit learning of altruistic cultural values through inverse reinforcement learning",
+     "year": 2025,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4366762618",
+     "title": "Understanding and Improving Drilled-Down Information Extraction from Online Data Visualizations for Screen-Reader Users",
+     "year": 2023,
+     "sim": 0.742
+    }
+   ]
+  },
+  {
    "id": "A5040623171",
    "name": "Bogeum Choi",
-   "institution": "University of Illinois Urbana-Champaign",
+   "institution": "University of North Carolina at Chapel Hill",
    "fit": {
     "a1": 0.469,
     "a3": 0.533
    },
    "fit_best": 0.533,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -2988,7 +3250,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 37,
+   "circle": 40,
    "conflict": null,
    "evidence": [
     {
@@ -3015,102 +3277,106 @@
    ]
   },
   {
-   "id": "A5100353313",
-   "name": "Chang Liu",
-   "institution": "Peking University",
+   "id": "A5040914364",
+   "name": "Tanya Jane McGill",
+   "institution": "Murdoch University",
    "fit": {
-    "a1": 0.445,
-    "a3": 0.533
+    "a3": 0.437,
+    "a4": 0.424,
+    "a6": 0.525
    },
-   "fit_best": 0.533,
+   "fit_best": 0.525,
+   "whole_rank": 18,
    "aspects_covered": [
+    "a6",
     "a3",
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2009,
-    "career_years": 16,
-    "recent_papers": 8,
-    "last_author_share": 0.31,
-    "supervises": 3,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 7,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4403419513",
-     "title": "Examinations of search interactions, experiences and communication in collaborative search",
-     "year": 2024,
-     "sim": 0.777
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4388955848",
-     "title": "Examination of Information Problem Decomposition Strategies: A New Perspective for Understanding Users' Information Problems in Search as Learning",
-     "year": 2023,
-     "sim": 0.747
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4206050413",
-     "title": "Search Interface Design and Evaluation",
-     "year": 2021,
-     "sim": 0.757
-    }
-   ]
-  },
-  {
-   "id": "A5081881960",
-   "name": "Maxim Bakaev",
-   "institution": "Novosibirsk State Technical University",
-   "fit": {
-    "a1": 0.484,
-    "a3": 0.485,
-    "a4": 0.471
-   },
-   "fit_best": 0.485,
-   "aspects_covered": [
-    "a3",
-    "a1",
     "a4"
    ],
    "band": "senior",
    "seniority": {
-    "first_year": 2006,
-    "career_years": 19,
-    "recent_papers": 30,
-    "last_author_share": 0.53,
-    "supervises": 10,
-    "orcid_title": null,
+    "first_year": 1984,
+    "career_years": 41,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Emerita Professor",
     "note": null
    },
-   "circle": 39,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a3",
-     "work_id": "W4403000673",
-     "title": "Does UI Labeling Data Quality Matter for Predicting Website Aesthetics",
-     "year": 2024,
-     "sim": 0.772
+     "aspect": "a6",
+     "work_id": "W3181906702",
+     "title": "The Influence of User Culture on Website Usability",
+     "year": 2021,
+     "sim": 0.871
     },
     {
-     "aspect": "a1",
-     "work_id": "W4319753190",
-     "title": "A Reasonable Effectiveness of Features in Modeling Visual Perception of User Interfaces",
-     "year": 2023,
-     "sim": 0.74
+     "aspect": "a3",
+     "work_id": "W3180193406",
+     "title": "Exploring potential gender differences in information security and privacy",
+     "year": 2021,
+     "sim": 0.692
     },
     {
      "aspect": "a4",
-     "work_id": "W4380837888",
-     "title": "A Taxonomy of User Behavior Model (UBM) Tools for UI Design and User Research",
+     "work_id": "W4322763677",
+     "title": "Time distortion in student YouTube use: The effects of use motivation, personality, and pattern of use on study efficiency",
      "year": 2023,
-     "sim": 0.741
+     "sim": 0.701
+    }
+   ]
+  },
+  {
+   "id": "A5029563909",
+   "name": "Tal August",
+   "institution": "University of Illinois Urbana-Champaign",
+   "fit": {
+    "a2": 0.448,
+    "a5": 0.462,
+    "a6": 0.511
+   },
+   "fit_best": 0.511,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a6",
+    "a5",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 17,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a6",
+     "work_id": "W3163756194",
+     "title": "Do Cross-Cultural Differences in Visual Attention Patterns Affect Search Efficiency on Websites?",
+     "year": 2021,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4412889872",
+     "title": "Research Borderlands: Analysing Writing Across Research Cultures",
+     "year": 2025,
+     "sim": 0.711
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4412889768",
+     "title": "Tree-of-Debate: Multi-Persona Debate Trees Elicit Critical Thinking for Scientific Comparative Analysis",
+     "year": 2025,
+     "sim": 0.625
     }
    ]
   },
@@ -3123,6 +3389,7 @@
     "a4": 0.482
    },
    "fit_best": 0.482,
+   "whole_rank": 1,
    "aspects_covered": [
     "a4",
     "a1"
@@ -3134,10 +3401,10 @@
     "recent_papers": 2,
     "last_author_share": 0.5,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Lecturer",
     "note": null
    },
-   "circle": 15,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -3149,17 +3416,71 @@
     },
     {
      "aspect": "a1",
-     "work_id": "W4394310561",
-     "title": "Complex Website Tasks Increase the Expression Anger Measured with FaceReader Online",
-     "year": 2021,
-     "sim": 0.768
-    },
-    {
-     "aspect": "a4",
      "work_id": "W7117974091",
      "title": "Creating a Biomedical Dataset: Conceiving a Purpose Statement, Developing an Experimental Protocol, and Addressing Data Management",
      "year": 2025,
-     "sim": 0.587
+     "sim": 0.605
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4376114357",
+     "title": "Promoting Healthy Aging Using a Robot Support System and Emotion Recognition",
+     "year": 2023,
+     "sim": 0.579
+    }
+   ]
+  },
+  {
+   "id": "A5076544613",
+   "name": "Amanda Baughan",
+   "institution": "University of Washington",
+   "fit": {
+    "a1": 0.437,
+    "a2": 0.468,
+    "a5": 0.479,
+    "a6": 0.477
+   },
+   "fit_best": 0.479,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a5",
+    "a6",
+    "a2",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 7,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3163756194",
+     "title": "Do Cross-Cultural Differences in Visual Attention Patterns Affect Search Efficiency on Websites?",
+     "year": 2021,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4413573596",
+     "title": "It’s not just bad behavior – why social media design makes it hard to have constructive disagreements online",
+     "year": 2021,
+     "sim": 0.722
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4399667879",
+     "title": "Investigating Attention and Normative Dissociation in Children's Social Video Games",
+     "year": 2024,
+     "sim": 0.652
     }
    ]
   },
@@ -3174,6 +3495,7 @@
     "a5": 0.446
    },
    "fit_best": 0.472,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -3184,13 +3506,13 @@
    "seniority": {
     "first_year": 1969,
     "career_years": 56,
-    "recent_papers": 30,
-    "last_author_share": 0.24,
-    "supervises": 1,
+    "recent_papers": 35,
+    "last_author_share": 0.31,
+    "supervises": 3,
     "orcid_title": null,
     "note": "possible merged profile: 4 paper(s) in 1825-1897, then none until 1969; career counted from 1969"
    },
-   "circle": 5,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -3223,5 +3545,27 @@
   "A5075557058": null,
   "A5088573125": null
  },
- "n_close": 90
+ "n_close": 102,
+ "truth_funnel": {
+  "A5100326634": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5033201088": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5075557058": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5088573125": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

@@ -6,8 +6,9 @@
   close      scaled fit >= the close cut-off on at least one aspect (in the RunResult)
   top10      in top_overall[:10]
 
-Uses only cached responses (OpenAlex(offline=True)): the aspect searches were cached when the
-pipeline ran, so this costs nothing. A cache miss leaves that author's early stages unknown.
+Runs made by the harness since pipeline 2026-12-12.6 carry `truth_funnel`, read from the
+pipeline's own record of the run (pool includes the whole-text search authors); for older runs the
+pool is rebuilt from cached responses (OpenAlex(offline=True)), costing nothing.
 """
 from __future__ import annotations
 
@@ -17,6 +18,12 @@ STAGES = ("retrieved", "pool", "close", "top10")
 
 
 def funnel(oa_offline: OpenAlex, paper: dict, run: dict) -> dict | None:
+    ranks = run.get("truth_ranks") or {}
+    top10 = set((run.get("top_overall") or [])[:10])
+    if run.get("truth_funnel"):                     # recorded from the pipeline's own run (exact)
+        return {a: {"retrieved": st["retrieved"], "pool": st["pool"],
+                    "close": bool(ranks.get(a)) or a in top10, "top10": a in top10}
+                for a, st in run["truth_funnel"].items()}
     try:
         from app.backend.pipeline import _rank_authors  # noqa: WPS433 (pipeline's own rule)
     except Exception:

@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:34:38Z",
+ "created": "2026-12-12T19:52:13Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 4,
-  "papers_read": 1419,
-  "people_scored": 100,
-  "cost_usd": 0.0076,
-  "seconds": 82.7,
+  "searches": 5,
+  "whole_text_papers": 50,
+  "papers_read": 1731,
+  "people_scored": 122,
+  "cost_usd": 0.0,
+  "seconds": 0.7,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 40,
-  "cache_hits": 2,
-  "openalex_budget_left_usd": 0.2687,
-  "papers_embedded_now": 1222,
-  "llm_calls": 13,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 697,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 6.49,
-   "search": 4.42,
-   "embed_part": 68.45,
-   "works_and_embed": 69.14,
-   "score": 0.04,
-   "entities": 0.87,
-   "seniority": 1.69,
-   "network": 0.09,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 0.48,
+   "embedding_only": 0.37,
+   "search_works_embed": 0.56,
+   "score": 0.02,
+   "entities": 0.04,
+   "seniority": 0.02,
+   "network": 0.02,
+   "why_wait": 0.0
   },
   "before_year": 2026,
-  "eval_seconds": 82.9,
-  "pipeline_sha1": "cc39976a95"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.67,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,74 +75,74 @@
    "label": "Recommender Systems",
    "query": "We examine how item-based collaborative filtering recommender systems shape consumer search and purchase behavior, including substitution between recommended and non-recommended products in online retail.",
    "papers_found": 50,
-   "n_close": 40,
+   "n_close": 58,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 100 of their authors scored on their own 2021-2025 papers; 40 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 58 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Customer Loyalty",
    "query": "We study the drivers of customer loyalty and retention, including repeat visits, defection, and how shopping experience shapes long-run customer value.",
    "papers_found": 50,
-   "n_close": 11,
+   "n_close": 12,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 100 of their authors scored on their own 2021-2025 papers; 11 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 12 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Field Experiments",
    "query": "We conduct randomized field experiments in collaboration with online retailers to identify the causal effects of website features on consumer behavior and sales.",
    "papers_found": 50,
-   "n_close": 69,
+   "n_close": 88,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 100 of their authors scored on their own 2021-2025 papers; 69 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 88 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "Online Retail Sales",
    "query": "We analyze the short-run and long-run sales dynamics of online retailers, measuring how changes in store design affect total revenue and product-level demand.",
    "papers_found": 50,
-   "n_close": 24,
+   "n_close": 33,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 100 of their authors scored on their own 2021-2025 papers; 24 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 33 close (fit >= 0.4)"
   }
  ],
  "top": {
   "a1": [
+   "A5069607972",
+   "A5079311115",
    "A5084405003",
+   "A5056123613",
    "A5100606535",
    "A5041251316",
    "A5021039761",
+   "A5028893199",
    "A5057204515",
-   "A5033781856",
-   "A5084545067",
-   "A5074505899",
-   "A5012687475",
-   "A5101720397"
+   "A5037145586"
   ],
   "a2": [
    "A5014964764",
    "A5050720967",
+   "A5091878028",
    "A5058590491",
    "A5025749143",
    "A5079923577",
    "A5085820559",
    "A5036465219",
    "A5126136902",
-   "A5057088283",
-   "A5027135622"
+   "A5057088283"
   ],
   "a3": [
+   "A5079311115",
+   "A5069607972",
    "A5046622698",
    "A5009924116",
    "A5011057478",
+   "A5080121059",
    "A5021039761",
    "A5032615368",
    "A5084405003",
-   "A5018834080",
-   "A5065572995",
-   "A5037070870",
-   "A5060638146"
+   "A5018834080"
   ],
   "a4": [
    "A5065572995",
@@ -143,32 +152,32 @@
    "A5084405003",
    "A5033891210",
    "A5060638146",
+   "A5079311115",
    "A5011353681",
-   "A5047397362",
-   "A5006037233"
+   "A5047397362"
   ]
  },
  "top_overall": [
+  "A5079311115",
   "A5084405003",
+  "A5069607972",
+  "A5018834080",
+  "A5006037233",
+  "A5037752810",
+  "A5101961141",
+  "A5101720397",
+  "A5063234371",
+  "A5056608424",
   "A5014964764",
+  "A5021039761",
+  "A5056123613",
+  "A5028893199",
+  "A5100606535",
   "A5046622698",
+  "A5057204515",
   "A5011057478",
   "A5065572995",
-  "A5037070870",
-  "A5018834080",
-  "A5009924116",
-  "A5101720397",
-  "A5060638146",
-  "A5006037233",
-  "A5033891210",
-  "A5068712650",
-  "A5011353681",
-  "A5047397362",
-  "A5084900205",
-  "A5021039761",
-  "A5083473826",
-  "A5027135622",
-  "A5085809887"
+  "A5037070870"
  ],
  "teams": {
   "supervisor": {
@@ -186,29 +195,29 @@
   },
   "reviewer": {
    "members": [
-    "A5084405003",
+    "A5079311115",
     "A5014964764",
-    "A5046622698"
+    "A5084405003"
    ],
    "covers": {
-    "a1": "A5084405003",
+    "a1": "A5079311115",
     "a2": "A5014964764",
-    "a3": "A5046622698",
-    "a4": "A5046622698"
+    "a3": "A5079311115",
+    "a4": "A5084405003"
    },
    "missing": [],
-   "early_pick": "A5014964764"
+   "early_pick": "A5079311115"
   },
   "collaborator": {
    "members": [
-    "A5084405003",
+    "A5079311115",
     "A5014964764"
    ],
    "covers": {
-    "a1": "A5084405003",
+    "a1": "A5079311115",
     "a2": "A5014964764",
-    "a3": "A5084405003",
-    "a4": "A5084405003"
+    "a3": "A5079311115",
+    "a4": "A5079311115"
    },
    "missing": []
   }
@@ -217,6 +226,19 @@
   {
    "id": 1,
    "members": [
+    "A5004388109",
+    "A5037752810",
+    "A5060638146",
+    "A5065568454",
+    "A5072651226",
+    "A5085809887",
+    "A5102725439"
+   ],
+   "label": "Field Experiments"
+  },
+  {
+   "id": 2,
+   "members": [
     "A5006037233",
     "A5012687475",
     "A5018834080",
@@ -224,10 +246,10 @@
     "A5084405003",
     "A5101720397"
    ],
-   "label": null
+   "label": "Recommender Systems"
   },
   {
-   "id": 2,
+   "id": 3,
    "members": [
     "A5021039761",
     "A5032615368",
@@ -235,10 +257,21 @@
     "A5057204515",
     "A5100606535"
    ],
-   "label": null
+   "label": "Recommender Systems"
   },
   {
-   "id": 3,
+   "id": 4,
+   "members": [
+    "A5056608424",
+    "A5063234371",
+    "A5101961141",
+    "A5102403590",
+    "A5109810619"
+   ],
+   "label": "Recommender Systems"
+  },
+  {
+   "id": 5,
    "members": [
     "A5036789442",
     "A5040192808",
@@ -246,257 +279,277 @@
     "A5066675534",
     "A5103966754"
    ],
-   "label": null
+   "label": "Recommender Systems"
   },
   {
-   "id": 4,
+   "id": 6,
    "members": [
     "A5009924116",
     "A5021107087",
     "A5082431945",
     "A5083473826"
    ],
-   "label": null
+   "label": "Field Experiments"
   },
   {
-   "id": 5,
+   "id": 7,
    "members": [
-    "A5060638146",
-    "A5065568454",
-    "A5072651226",
-    "A5085809887"
+    "A5040976319",
+    "A5068941526",
+    "A5167114716",
+    "A5167203792"
    ],
-   "label": null
+   "label": "Recommender Systems"
   },
   {
-   "id": 6,
+   "id": 8,
    "members": [
     "A5007090144",
     "A5024909945",
     "A5026852147",
     "A5053397417"
    ],
-   "label": "University of Cologne"
+   "label": "Field Experiments"
   },
   {
-   "id": 7,
+   "id": 9,
    "members": [
     "A5025749143",
     "A5027135622",
     "A5036465219",
     "A5079923577"
    ],
-   "label": "Universidad de Zaragoza"
+   "label": "Field Experiments"
   },
   {
-   "id": 8,
+   "id": 10,
    "members": [
     "A5014964764",
     "A5058590491",
     "A5088339527",
     "A5126136902"
    ],
-   "label": "Old Dominion University"
+   "label": "Customer Loyalty"
   },
   {
-   "id": 9,
+   "id": 11,
+   "members": [
+    "A5046622698",
+    "A5064114701",
+    "A5080121059"
+   ],
+   "label": "Field Experiments"
+  },
+  {
+   "id": 12,
    "members": [
     "A5011057478",
     "A5037070870",
     "A5065572995"
    ],
-   "label": "The University of Texas at Dallas"
+   "label": "Field Experiments"
   },
   {
-   "id": 10,
+   "id": 13,
    "members": [
     "A5011353681",
     "A5033891210",
     "A5047397362"
    ],
-   "label": "Stockholm University"
+   "label": "Field Experiments"
   },
   {
-   "id": 11,
+   "id": 14,
    "members": [
     "A5019759956",
     "A5051197475",
     "A5075910943"
    ],
-   "label": "University of British Columbia"
+   "label": "Field Experiments"
   },
   {
-   "id": 12,
+   "id": 15,
+   "members": [
+    "A5022810061",
+    "A5057088283",
+    "A5091878028"
+   ],
+   "label": "Field Experiments"
+  },
+  {
+   "id": 16,
    "members": [
     "A5034699102",
     "A5044815693",
     "A5059859447"
    ],
-   "label": "Saudi Electronic University"
-  },
-  {
-   "id": 13,
-   "members": [
-    "A5033781856",
-    "A5041251316"
-   ],
-   "label": null
-  },
-  {
-   "id": 14,
-   "members": [
-    "A5068712650",
-    "A5084900205"
-   ],
-   "label": null
-  },
-  {
-   "id": 15,
-   "members": [
-    "A5057739909",
-    "A5108873196"
-   ],
-   "label": "Universitas Widya Mataram Yogyakarta"
-  },
-  {
-   "id": 16,
-   "members": [
-    "A5004189944",
-    "A5061206322"
-   ],
-   "label": null
+   "label": "Field Experiments"
   },
   {
    "id": 17,
    "members": [
-    "A5091285853",
-    "A5100646614"
+    "A5069607972",
+    "A5079311115"
    ],
-   "label": null
+   "label": "Recommender Systems"
   },
   {
    "id": 18,
    "members": [
-    "A5022810061",
-    "A5057088283"
+    "A5037145586",
+    "A5056123613"
    ],
-   "label": null
+   "label": "Recommender Systems"
   },
   {
    "id": 19,
    "members": [
-    "A5039395606",
-    "A5100459275"
+    "A5033781856",
+    "A5041251316"
    ],
-   "label": null
+   "label": "Recommender Systems"
   },
   {
    "id": 20,
    "members": [
-    "A5013603758",
-    "A5072631950"
+    "A5007785644",
+    "A5084216614"
    ],
-   "label": null
+   "label": "Recommender Systems"
   },
   {
    "id": 21,
    "members": [
-    "A5088317188",
-    "A5093408577"
+    "A5068712650",
+    "A5084900205"
    ],
-   "label": null
+   "label": "Field Experiments"
   },
   {
    "id": 22,
    "members": [
-    "A5021027220",
-    "A5025026600"
+    "A5057739909",
+    "A5108873196"
    ],
-   "label": null
+   "label": "Field Experiments"
   },
   {
    "id": 23,
    "members": [
-    "A5046622698"
+    "A5004189944",
+    "A5061206322"
    ],
-   "label": null
+   "label": "Field Experiments"
   },
   {
    "id": 24,
    "members": [
-    "A5084545067"
+    "A5091285853",
+    "A5100646614"
    ],
-   "label": null
+   "label": "Field Experiments"
   },
   {
    "id": 25,
    "members": [
-    "A5074505899"
+    "A5039395606",
+    "A5100459275"
    ],
-   "label": null
+   "label": "Field Experiments"
   },
   {
    "id": 26,
    "members": [
-    "A5057802135"
+    "A5013603758",
+    "A5072631950"
    ],
-   "label": null
+   "label": "Field Experiments"
   },
   {
    "id": 27,
    "members": [
-    "A5089211655"
+    "A5088317188",
+    "A5093408577"
    ],
-   "label": null
+   "label": "Field Experiments"
   },
   {
    "id": 28,
    "members": [
-    "A5050720967"
+    "A5021027220",
+    "A5025026600"
    ],
-   "label": null
+   "label": "Field Experiments"
   },
   {
    "id": 29,
    "members": [
-    "A5007785644"
+    "A5028893199"
    ],
-   "label": null
+   "label": "Recommender Systems"
   },
   {
    "id": 30,
    "members": [
-    "A5085820559"
+    "A5084545067"
    ],
-   "label": null
+   "label": "Recommender Systems"
   },
   {
    "id": 31,
    "members": [
-    "A5000752833"
+    "A5074505899"
    ],
-   "label": null
+   "label": "Recommender Systems"
   },
   {
    "id": 32,
    "members": [
-    "A5101090065"
+    "A5057802135"
    ],
-   "label": null
+   "label": "Field Experiments"
   },
   {
    "id": 33,
    "members": [
-    "A5040976319"
+    "A5089211655"
    ],
-   "label": null
+   "label": "Field Experiments"
   },
   {
    "id": 34,
    "members": [
+    "A5050720967"
+   ],
+   "label": "Customer Loyalty"
+  },
+  {
+   "id": 35,
+   "members": [
+    "A5085820559"
+   ],
+   "label": "Customer Loyalty"
+  },
+  {
+   "id": 36,
+   "members": [
+    "A5000752833"
+   ],
+   "label": "Field Experiments"
+  },
+  {
+   "id": 37,
+   "members": [
+    "A5101090065"
+   ],
+   "label": "Online Retail Sales"
+  },
+  {
+   "id": 38,
+   "members": [
     "A5065382242"
    ],
-   "label": null
+   "label": "Field Experiments"
   }
  ],
  "coauthor_edges": [
@@ -504,6 +557,16 @@
    "A5004189944",
    "A5061206322",
    1
+  ],
+  [
+   "A5004388109",
+   "A5037752810",
+   10
+  ],
+  [
+   "A5004388109",
+   "A5102725439",
+   2
   ],
   [
    "A5006037233",
@@ -544,6 +607,11 @@
    "A5007090144",
    "A5053397417",
    3
+  ],
+  [
+   "A5007785644",
+   "A5084216614",
+   1
   ],
   [
    "A5009924116",
@@ -686,6 +754,11 @@
    1
   ],
   [
+   "A5022810061",
+   "A5091878028",
+   1
+  ],
+  [
    "A5024909945",
    "A5026852147",
    2
@@ -781,6 +854,16 @@
    2
   ],
   [
+   "A5037145586",
+   "A5056123613",
+   4
+  ],
+  [
+   "A5037752810",
+   "A5102725439",
+   2
+  ],
+  [
    "A5039395606",
    "A5100459275",
    2
@@ -801,6 +884,21 @@
    3
   ],
   [
+   "A5040976319",
+   "A5068941526",
+   4
+  ],
+  [
+   "A5040976319",
+   "A5167114716",
+   1
+  ],
+  [
+   "A5040976319",
+   "A5167203792",
+   1
+  ],
+  [
    "A5041344406",
    "A5066675534",
    11
@@ -816,8 +914,43 @@
    3
   ],
   [
+   "A5046622698",
+   "A5064114701",
+   1
+  ],
+  [
+   "A5046622698",
+   "A5080121059",
+   1
+  ],
+  [
    "A5051197475",
    "A5075910943",
+   1
+  ],
+  [
+   "A5056608424",
+   "A5063234371",
+   5
+  ],
+  [
+   "A5056608424",
+   "A5101961141",
+   13
+  ],
+  [
+   "A5056608424",
+   "A5102403590",
+   1
+  ],
+  [
+   "A5056608424",
+   "A5109810619",
+   29
+  ],
+  [
+   "A5057088283",
+   "A5091878028",
    1
   ],
   [
@@ -856,6 +989,26 @@
    1
   ],
   [
+   "A5063234371",
+   "A5101961141",
+   2
+  ],
+  [
+   "A5063234371",
+   "A5102403590",
+   1
+  ],
+  [
+   "A5063234371",
+   "A5109810619",
+   15
+  ],
+  [
+   "A5064114701",
+   "A5080121059",
+   2
+  ],
+  [
    "A5064866746",
    "A5084405003",
    1
@@ -876,6 +1029,11 @@
    2
   ],
   [
+   "A5065568454",
+   "A5102725439",
+   1
+  ],
+  [
    "A5066675534",
    "A5103966754",
    2
@@ -884,6 +1042,21 @@
    "A5068712650",
    "A5084900205",
    6
+  ],
+  [
+   "A5068941526",
+   "A5167114716",
+   1
+  ],
+  [
+   "A5068941526",
+   "A5167203792",
+   1
+  ],
+  [
+   "A5069607972",
+   "A5079311115",
+   4
   ],
   [
    "A5072651226",
@@ -914,10 +1087,134 @@
    "A5091285853",
    "A5100646614",
    2
+  ],
+  [
+   "A5101961141",
+   "A5102403590",
+   1
+  ],
+  [
+   "A5101961141",
+   "A5109810619",
+   16
+  ],
+  [
+   "A5102403590",
+   "A5109810619",
+   1
+  ],
+  [
+   "A5167114716",
+   "A5167203792",
+   1
   ]
  ],
  "paths": {},
  "people": [
+  {
+   "id": "A5069607972",
+   "name": "Duarte Gonçalves",
+   "institution": "University College London",
+   "fit": {
+    "a1": 0.934,
+    "a3": 0.745,
+    "a4": 0.402
+   },
+   "fit_best": 0.934,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 10,
+    "last_author_share": 0.2,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4383533361",
+     "title": "The Economics of Recommender Systems: Evidence from a Field Experiment on MovieLens",
+     "year": 2023,
+     "sim": 0.872
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4231014040",
+     "title": "The Value of Recommender Systems",
+     "year": 2021,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4399116423",
+     "title": "Statistical Mechanism Design: Robust Pricing, Estimation, and Inference",
+     "year": 2024,
+     "sim": 0.727
+    }
+   ]
+  },
+  {
+   "id": "A5079311115",
+   "name": "Guy Aridor",
+   "institution": "Northwestern University",
+   "fit": {
+    "a1": 0.934,
+    "a3": 0.817,
+    "a4": 0.537
+   },
+   "fit_best": 0.934,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 18,
+    "last_author_share": 0.05,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4383533361",
+     "title": "The Economics of Recommender Systems: Evidence from a Field Experiment on MovieLens",
+     "year": 2023,
+     "sim": 0.872
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4206744378",
+     "title": "Measuring Competition in the Attention Economy: Evidence from Social Media",
+     "year": 2021,
+     "sim": 0.842
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4412510625",
+     "title": "Measuring Substitution Patterns in the Attention Economy: An Experimental Approach",
+     "year": 2025,
+     "sim": 0.763
+    }
+   ]
+  },
   {
    "id": "A5084405003",
    "name": "Dennis Zhang",
@@ -928,6 +1225,7 @@
     "a4": 0.564
    },
    "fit_best": 0.929,
+   "whole_rank": 16,
    "aspects_covered": [
     "a1",
     "a3",
@@ -938,12 +1236,12 @@
     "first_year": 2015,
     "career_years": 10,
     "recent_papers": 19,
-    "last_author_share": 0.4,
+    "last_author_share": 0.39,
     "supervises": 2,
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -970,6 +1268,56 @@
    ]
   },
   {
+   "id": "A5056123613",
+   "name": "Gediminas Adomavičius",
+   "institution": "University of Minnesota",
+   "fit": {
+    "a1": 0.842,
+    "a3": 0.621
+   },
+   "fit_best": 0.842,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 28,
+    "recent_papers": 14,
+    "last_author_share": 0.23,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3118374343",
+     "title": "Effects of Personalized and Aggregate Top-N Recommendation Lists on User Preference Ratings",
+     "year": 2021,
+     "sim": 0.847
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4386206677",
+     "title": "Design and Evaluation of New Product Category Recommendations: Evidence from a Randomized Field Experiment",
+     "year": 2023,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4376617251",
+     "title": "Consumer Acquisition for Recommender Systems: A Theoretical Framework and Empirical Evaluations",
+     "year": 2023,
+     "sim": 0.838
+    }
+   ]
+  },
+  {
    "id": "A5100606535",
    "name": "Anuj Kumar",
    "institution": "University of Florida",
@@ -978,6 +1326,7 @@
     "a3": 0.589
    },
    "fit_best": 0.826,
+   "whole_rank": 2,
    "aspects_covered": [
     "a1",
     "a3"
@@ -992,7 +1341,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1026,6 +1375,7 @@
     "a1": 0.807
    },
    "fit_best": 0.807,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1039,7 +1389,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -1068,12 +1418,13 @@
   {
    "id": "A5021039761",
    "name": "Xitong Li",
-   "institution": "Shenzhen MSU-BIT University",
+   "institution": "HEC Paris",
    "fit": {
     "a1": 0.801,
     "a3": 0.67
    },
    "fit_best": 0.801,
+   "whole_rank": 1,
    "aspects_covered": [
     "a1",
     "a3"
@@ -1085,10 +1436,10 @@
     "recent_papers": 21,
     "last_author_share": 0.52,
     "supervises": 4,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1115,6 +1466,56 @@
    ]
   },
   {
+   "id": "A5028893199",
+   "name": "Xunhua Guo",
+   "institution": "Tsinghua University",
+   "fit": {
+    "a1": 0.8,
+    "a3": 0.616
+   },
+   "fit_best": 0.8,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 14,
+    "last_author_share": 0.15,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 29,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4292596048",
+     "title": "First Things First? Order Effects in Online Product Recommender Systems",
+     "year": 2023,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3210637943",
+     "title": "Effectiveness of AI Assistance in Live Streaming: A Randomized Field Experiment",
+     "year": 2021,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4294267285",
+     "title": "Assimilation and Contrast: The Two-sided Anchoring Effects of Recommender Systems",
+     "year": 2022,
+     "sim": 0.827
+    }
+   ]
+  },
+  {
    "id": "A5057204515",
    "name": "Xiang Wan",
    "institution": "Santa Clara University",
@@ -1123,6 +1524,7 @@
     "a3": 0.589
    },
    "fit_best": 0.79,
+   "whole_rank": 2,
    "aspects_covered": [
     "a1",
     "a3"
@@ -1134,10 +1536,10 @@
     "recent_papers": 6,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1164,49 +1566,104 @@
    ]
   },
   {
-   "id": "A5033781856",
-   "name": "Mahreen Nasir",
-   "institution": "Algoma University",
+   "id": "A5037145586",
+   "name": "Jesse C. Bockstedt",
+   "institution": "Emory University",
    "fit": {
-    "a1": 0.756
+    "a1": 0.769,
+    "a3": 0.539
    },
-   "fit_best": 0.756,
+   "fit_best": 0.769,
+   "whole_rank": 5,
    "aspects_covered": [
-    "a1"
+    "a1",
+    "a3"
    ],
-   "band": "mid",
+   "band": "senior",
    "seniority": {
-    "first_year": 2016,
-    "career_years": 9,
-    "recent_papers": 15,
-    "last_author_share": 0.1,
-    "supervises": 2,
-    "orcid_title": null,
+    "first_year": 2005,
+    "career_years": 20,
+    "recent_papers": 6,
+    "last_author_share": 0.3,
+    "supervises": 1,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 13,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W4386791067",
-     "title": "A Survey and Taxonomy of Sequential Recommender Systems for E-commerce Product Recommendation",
-     "year": 2023,
-     "sim": 0.836
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3198016176",
-     "title": "Improving e-commerce product recommendation using semantic context and sequential historical purchases",
+     "work_id": "W3118374343",
+     "title": "Effects of Personalized and Aggregate Top-N Recommendation Lists on User Preference Ratings",
      "year": 2021,
-     "sim": 0.814
+     "sim": 0.847
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3206968672",
+     "title": "Real-Effort Incentives in Online Labor Markets: Punishments and Rewards for Individuals and Groups",
+     "year": 2024,
+     "sim": 0.763
     },
     {
      "aspect": "a1",
-     "work_id": "W4286817176",
-     "title": "Semantic enhanced Markov model for sequential E-commerce product recommendation",
+     "work_id": "W4366957321",
+     "title": "Persistence of Recommender-Induced Biases in Consumer Preference Ratings",
+     "year": 2023,
+     "sim": 0.829
+    }
+   ]
+  },
+  {
+   "id": "A5037752810",
+   "name": "Ramazan Esmeli",
+   "institution": "Van Yüzüncü Yıl Üniversitesi",
+   "fit": {
+    "a1": 0.768,
+    "a3": 0.61,
+    "a4": 0.453
+   },
+   "fit_best": 0.768,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 10,
+    "last_author_share": 0.21,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2012, then none until 2018; career counted from 2018"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388468516",
+     "title": "Bias in Recommender Systems: Item Price Perspective",
+     "year": 2023,
+     "sim": 0.838
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4224482815",
+     "title": "An analyses of the effect of using contextual and loyalty features on early purchase prediction of shoppers in e-commerce domain",
      "year": 2022,
-     "sim": 0.783
+     "sim": 0.805
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4407426777",
+     "title": "An Analysis of Consumer Purchase Behavior Following Cart Addition in E-Commerce Utilizing Explainable Artificial Intelligence",
+     "year": 2025,
+     "sim": 0.744
     }
    ]
   },
@@ -1220,6 +1677,7 @@
     "a4": 0.597
    },
    "fit_best": 0.742,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -1232,10 +1690,10 @@
     "recent_papers": 21,
     "last_author_share": 0.33,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": "possible merged profile: 2 paper(s) in 2001-2002, then none until 2009; career counted from 2009"
    },
-   "circle": 23,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1262,113 +1720,16 @@
    ]
   },
   {
-   "id": "A5084545067",
-   "name": "SunAh Kim",
-   "institution": "UNSW Sydney",
-   "fit": {
-    "a1": 0.736,
-    "a3": 0.529
-   },
-   "fit_best": 0.736,
-   "aspects_covered": [
-    "a1",
-    "a3"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2017,
-    "career_years": 8,
-    "recent_papers": 3,
-    "last_author_share": 0.5,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 2009, then none until 2017; career counted from 2017"
-   },
-   "circle": 24,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4319866752",
-     "title": "Prices and Reviews as Information Cues in E-Commerce Recommender Systems",
-     "year": 2023,
-     "sim": 0.835
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4408395497",
-     "title": "Too Many or Too Few? Information Cues in Recommender Systems and Consequences for Search and Purchase Behavior",
-     "year": 2025,
-     "sim": 0.775
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4319984382",
-     "title": "The competing roles of variety seeking in new brand adoption",
-     "year": 2023,
-     "sim": 0.762
-    }
-   ]
-  },
-  {
-   "id": "A5074505899",
-   "name": "Mengqi Liao",
-   "institution": "University of Georgia",
-   "fit": {
-    "a1": 0.729,
-    "a3": 0.477
-   },
-   "fit_best": 0.729,
-   "aspects_covered": [
-    "a1",
-    "a3"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2019,
-    "career_years": 6,
-    "recent_papers": 15,
-    "last_author_share": 0.05,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 25,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W3135005606",
-     "title": "When E-Commerce Personalization Systems Show and Tell: Investigating the Relative Persuasive Appeal of Content-Based versus Collaborative Filtering",
-     "year": 2021,
-     "sim": 0.838
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4389195198",
-     "title": "Less vigilant in the mobile era? A comparison of information processing on mobile phones and personal computers",
-     "year": 2023,
-     "sim": 0.721
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4368365237",
-     "title": "Understanding the Effects of Personalized Recommender Systems on Political News Perceptions: A Comparison of Content-Based, Collaborative, and Editorial Choice-Based News Recommender System",
-     "year": 2023,
-     "sim": 0.789
-    }
-   ]
-  },
-  {
    "id": "A5009924116",
    "name": "Xueming Luo",
-   "institution": "Hunan University of Technology",
+   "institution": "Temple University",
    "fit": {
     "a1": 0.52,
     "a3": 0.716,
     "a4": 0.487
    },
    "fit_best": 0.716,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1",
@@ -1384,7 +1745,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -1411,6 +1772,162 @@
    ]
   },
   {
+   "id": "A5056608424",
+   "name": "Qinglong Li",
+   "institution": "Hansung University",
+   "fit": {
+    "a1": 0.705,
+    "a3": 0.537,
+    "a4": 0.421
+   },
+   "fit_best": 0.705,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 36,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": "possible merged profile: 4 paper(s) in 2004-2012, then none until 2018; career counted from 2018"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4409818362",
+     "title": "ITS-Rec: A Sequential Recommendation Model Using Item Textual Information",
+     "year": 2025,
+     "sim": 0.812
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4394616426",
+     "title": "Empirical Comparison of the Effects of Online and Offline Recommendation Duration on Purchasing Decisions: Case of Korea Food E-commerce Company",
+     "year": 2024,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4380320092",
+     "title": "Impact of information consistency in online reviews on consumer behavior in the e-commerce industry: a text mining approach",
+     "year": 2023,
+     "sim": 0.702
+    }
+   ]
+  },
+  {
+   "id": "A5063234371",
+   "name": "Ilyoung Choi",
+   "institution": "Kyung Hee University",
+   "fit": {
+    "a1": 0.705,
+    "a3": 0.575,
+    "a4": 0.433
+   },
+   "fit_best": 0.705,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 10,
+    "last_author_share": 0.05,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4394616426",
+     "title": "Empirical Comparison of the Effects of Online and Offline Recommendation Duration on Purchasing Decisions: Case of Korea Food E-commerce Company",
+     "year": 2024,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4309737127",
+     "title": "An Empirical Investigation of Personalized Recommendation and Reward Effect on Customer Behavior: A Stimulus–Organism–Response (SOR) Model Perspective",
+     "year": 2022,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3170713688",
+     "title": "Customer Satisfaction of Recommender System: Examining Accuracy and Diversity in Several Types of Recommendation Approaches",
+     "year": 2021,
+     "sim": 0.664
+    }
+   ]
+  },
+  {
+   "id": "A5101961141",
+   "name": "Xinzhe Li",
+   "institution": "Kyung Hee University",
+   "fit": {
+    "a1": 0.705,
+    "a3": 0.58,
+    "a4": 0.46
+   },
+   "fit_best": 0.705,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 22,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4394616426",
+     "title": "Empirical Comparison of the Effects of Online and Offline Recommendation Duration on Purchasing Decisions: Case of Korea Food E-commerce Company",
+     "year": 2024,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4309737127",
+     "title": "An Empirical Investigation of Personalized Recommendation and Reward Effect on Customer Behavior: A Stimulus–Organism–Response (SOR) Model Perspective",
+     "year": 2022,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4294804872",
+     "title": "Impact on recommendation performance of online review helpfulness and consistency",
+     "year": 2022,
+     "sim": 0.698
+    }
+   ]
+  },
+  {
    "id": "A5011057478",
    "name": "Brian T. Ratchford",
    "institution": "The University of Texas at Dallas",
@@ -1420,6 +1937,7 @@
     "a4": 0.638
    },
    "fit_best": 0.698,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -1435,7 +1953,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1462,51 +1980,54 @@
    ]
   },
   {
-   "id": "A5012687475",
-   "name": "Binqiang Zhao",
-   "institution": "01.AI (China)",
+   "id": "A5080121059",
+   "name": "Eric W.T. Ngai",
+   "institution": "Hong Kong Polytechnic University",
    "fit": {
-    "a1": 0.69,
-    "a3": 0.432
+    "a1": 0.645,
+    "a3": 0.679,
+    "a4": 0.459
    },
-   "fit_best": 0.69,
+   "fit_best": 0.679,
+   "whole_rank": null,
    "aspects_covered": [
+    "a3",
     "a1",
-    "a3"
+    "a4"
    ],
-   "band": "early",
+   "band": "senior",
    "seniority": {
-    "first_year": 2018,
-    "career_years": 7,
-    "recent_papers": 3,
-    "last_author_share": 0.32,
-    "supervises": 3,
+    "first_year": 1991,
+    "career_years": 34,
+    "recent_papers": 51,
+    "last_author_share": 0.54,
+    "supervises": 7,
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a1",
-     "work_id": "W4403889913",
-     "title": "The Choice Overload Effect in Online Recommender Systems",
-     "year": 2024,
-     "sim": 0.857
-    },
-    {
      "aspect": "a3",
-     "work_id": "W3117800719",
-     "title": "Relation-aware Meta-learning for E-commerce Market Segment Demand Prediction with Limited Records",
-     "year": 2021,
-     "sim": 0.69
+     "work_id": "W4391649668",
+     "title": "From comparison to purchasing: Effects of online behavior toward associated co-visited products on consumer purchase",
+     "year": 2024,
+     "sim": 0.829
     },
     {
      "aspect": "a1",
-     "work_id": "W4306317750",
-     "title": "UDM: A Unified Deep Matching Framework in Recommender Systems",
-     "year": 2022,
-     "sim": 0.774
+     "work_id": "W4394566866",
+     "title": "Ranking hotel products by integrating online ratings from multiple platforms",
+     "year": 2024,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4403636084",
+     "title": "Evaluating the Impact of Complaints on Firms’ Idiosyncratic Risk: The Roles of Valance and Channel",
+     "year": 2024,
+     "sim": 0.713
     }
    ]
   },
@@ -1519,6 +2040,7 @@
     "a3": 0.669
    },
    "fit_best": 0.669,
+   "whole_rank": 9,
    "aspects_covered": [
     "a3",
     "a1"
@@ -1533,7 +2055,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1995, then none until 2004; career counted from 2004"
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1569,6 +2091,7 @@
     "a4": 0.475
    },
    "fit_best": 0.661,
+   "whole_rank": 16,
    "aspects_covered": [
     "a3",
     "a1",
@@ -1584,7 +2107,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -1620,6 +2143,7 @@
     "a4": 0.65
    },
    "fit_best": 0.65,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -1635,7 +2159,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1671,6 +2195,7 @@
     "a4": 0.613
    },
    "fit_best": 0.635,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -1686,7 +2211,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 9,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1722,6 +2247,7 @@
     "a4": 0.498
    },
    "fit_best": 0.634,
+   "whole_rank": 16,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1737,7 +2263,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -1773,6 +2299,7 @@
     "a4": 0.541
    },
    "fit_best": 0.628,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -1788,7 +2315,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1824,6 +2351,7 @@
     "a4": 0.499
    },
    "fit_best": 0.607,
+   "whole_rank": 16,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1836,10 +2364,10 @@
     "recent_papers": 7,
     "last_author_share": 0.1,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -1875,6 +2403,7 @@
     "a4": 0.56
    },
    "fit_best": 0.605,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -1887,10 +2416,10 @@
     "recent_papers": 4,
     "last_author_share": 0.25,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 10,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -1917,261 +2446,6 @@
    ]
   },
   {
-   "id": "A5068712650",
-   "name": "Rosy Boardman",
-   "institution": "University of Manchester",
-   "fit": {
-    "a1": 0.482,
-    "a3": 0.592,
-    "a4": 0.499
-   },
-   "fit_best": 0.592,
-   "aspects_covered": [
-    "a3",
-    "a4",
-    "a1"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2014,
-    "career_years": 11,
-    "recent_papers": 22,
-    "last_author_share": 0.13,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 14,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W3209589405",
-     "title": "Attention and behaviour on fashion retail websites: an eye-tracking study",
-     "year": 2021,
-     "sim": 0.79
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4368351135",
-     "title": "Exploring how different ages of consumers shop on women's fashion retail websites",
-     "year": 2023,
-     "sim": 0.749
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4317914548",
-     "title": "Optimising the Effect of Influencer Marketing: Exploring Consumers’ Interaction with Different Influencer Types on Instagram",
-     "year": 2023,
-     "sim": 0.746
-    }
-   ]
-  },
-  {
-   "id": "A5083473826",
-   "name": "Takeshi Moriguchi",
-   "institution": "Waseda University",
-   "fit": {
-    "a1": 0.441,
-    "a3": 0.576,
-    "a4": 0.441
-   },
-   "fit_best": 0.576,
-   "aspects_covered": [
-    "a3",
-    "a1",
-    "a4"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1994,
-    "career_years": 31,
-    "recent_papers": 5,
-    "last_author_share": 0.67,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 4,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W3209382737",
-     "title": "Immediate and Continued Effects of App Real-Time Targeting along Customer Shopping Journey: A Field Experiment",
-     "year": 2021,
-     "sim": 0.781
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3173226748",
-     "title": "The Effect of Multidimensional Values of Luxury Brands on Consumers’ Purchase Intentions: Verification of the Effects of the Visibility of Products and Identifying Important Dimensions of Values",
-     "year": 2021,
-     "sim": 0.741
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4410552128",
-     "title": "From Stopping to Shopping: A Field Experiment on Free Return and Free Shipping Retargeting Policies in Online Retail Operations",
-     "year": 2025,
-     "sim": 0.746
-    }
-   ]
-  },
-  {
-   "id": "A5084900205",
-   "name": "Helen McCormick",
-   "institution": "Manchester Metropolitan University",
-   "fit": {
-    "a1": 0.447,
-    "a3": 0.574,
-    "a4": 0.475
-   },
-   "fit_best": 0.574,
-   "aspects_covered": [
-    "a3",
-    "a4",
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2008,
-    "career_years": 17,
-    "recent_papers": 7,
-    "last_author_share": 0.33,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 14,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W3209589405",
-     "title": "Attention and behaviour on fashion retail websites: an eye-tracking study",
-     "year": 2021,
-     "sim": 0.79
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4368351135",
-     "title": "Exploring how different ages of consumers shop on women's fashion retail websites",
-     "year": 2023,
-     "sim": 0.749
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4224100119",
-     "title": "Exploring attention on a retailer’s homepage: an eye-tracking & qualitative research study",
-     "year": 2022,
-     "sim": 0.703
-    }
-   ]
-  },
-  {
-   "id": "A5027135622",
-   "name": "Evert de Haan",
-   "institution": "University of Groningen",
-   "fit": {
-    "a2": 0.412,
-    "a3": 0.567,
-    "a4": 0.467
-   },
-   "fit_best": 0.567,
-   "aspects_covered": [
-    "a3",
-    "a4",
-    "a2"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2011,
-    "career_years": 14,
-    "recent_papers": 8,
-    "last_author_share": 0.2,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 7,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W7117137214",
-     "title": "Location still matters: How geographic proximity between customers shapes repeat purchase behavior in online food delivery services",
-     "year": 2025,
-     "sim": 0.79
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4389038626",
-     "title": "The combined effect of regulators’ and retailers’ actions to stimulate consumer participation in retail energy markets",
-     "year": 2023,
-     "sim": 0.748
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4302425203",
-     "title": "Winning your customers’ minds and hearts: Disentangling the effects of lock-in and affective customer experience on retention",
-     "year": 2022,
-     "sim": 0.748
-    }
-   ]
-  },
-  {
-   "id": "A5085809887",
-   "name": "Laura Grazzini",
-   "institution": "University of Florence",
-   "fit": {
-    "a1": 0.437,
-    "a3": 0.564,
-    "a4": 0.441
-   },
-   "fit_best": 0.564,
-   "aspects_covered": [
-    "a3",
-    "a4",
-    "a1"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2012,
-    "career_years": 13,
-    "recent_papers": 10,
-    "last_author_share": 0.14,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 5,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4403659894",
-     "title": "A comprehensive examination of digital retailing: A text-mining review and research agenda",
-     "year": 2024,
-     "sim": 0.785
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4379646853",
-     "title": "Guest editorial: Favoring fieldwork makes marketing more meaningful",
-     "year": 2023,
-     "sim": 0.702
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4387188320",
-     "title": "Social Exclusion: A Bibliometric Analysis and Future Research Directions in Advertising",
-     "year": 2023,
-     "sim": 0.699
-    }
-   ]
-  },
-  {
    "id": "A5014964764",
    "name": "Saeed Zal",
    "institution": "Old Dominion University",
@@ -2182,6 +2456,7 @@
     "a4": 0.478
    },
    "fit_best": 0.559,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3",
@@ -2198,7 +2473,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2218,6 +2493,7 @@
     "a2": 0.551
    },
    "fit_best": 0.551,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2231,7 +2507,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 28,
+   "circle": 34,
    "conflict": null,
    "evidence": [
     {
@@ -2253,6 +2529,7 @@
     "a4": 0.528
    },
    "fit_best": 0.544,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -2265,10 +2542,10 @@
     "recent_papers": 9,
     "last_author_share": 0.1,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 10,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -2304,6 +2581,7 @@
     "a4": 0.523
    },
    "fit_best": 0.523,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -2319,7 +2597,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 10,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -2346,6 +2624,42 @@
    ]
   },
   {
+   "id": "A5091878028",
+   "name": "Nadia Rashid",
+   "institution": "Central University of Kashmir",
+   "fit": {
+    "a2": 0.515,
+    "a3": 0.499
+   },
+   "fit_best": 0.515,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Research Scholar",
+    "note": "no papers 2023-2025"
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3217029247",
+     "title": "Impact of Service Encounter Elements on Experiential Value and Customer Loyalty: An Empirical Investigation in the Coffee Shop Context",
+     "year": 2021,
+     "sim": 0.759
+    }
+   ]
+  },
+  {
    "id": "A5057088283",
    "name": "Fayaz Ahmad Nika",
    "institution": "Central University of Kashmir",
@@ -2354,6 +2668,7 @@
     "a3": 0.511
    },
    "fit_best": 0.511,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2"
@@ -2368,7 +2683,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2007, then none until 2013; career counted from 2013"
    },
-   "circle": 18,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -2404,6 +2719,7 @@
     "a3": 0.492
    },
    "fit_best": 0.502,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3",
@@ -2419,7 +2735,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2002, then none until 2009; career counted from 2009"
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2448,12 +2764,13 @@
   {
    "id": "A5025749143",
    "name": "Lily Xuehui Gao",
-   "institution": "Stockholm School of Economics",
+   "institution": "Universidad de Zaragoza",
    "fit": {
     "a2": 0.496,
     "a3": 0.461
    },
    "fit_best": 0.496,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3"
@@ -2468,7 +2785,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2007, then none until 2017; career counted from 2017"
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2503,6 +2820,7 @@
     "a3": 0.461
    },
    "fit_best": 0.496,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3"
@@ -2517,7 +2835,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2552,6 +2870,7 @@
     "a3": 0.415
    },
    "fit_best": 0.491,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3"
@@ -2566,7 +2885,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 2 paper(s) in 2012, then none until 2022; career counted from 2022"
    },
-   "circle": 30,
+   "circle": 35,
    "conflict": null,
    "evidence": [
     {
@@ -2601,6 +2920,7 @@
     "a3": 0.487
    },
    "fit_best": 0.487,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2"
@@ -2612,10 +2932,10 @@
     "recent_papers": 3,
     "last_author_share": 0.92,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Researcher (Academic)",
     "note": null
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2649,6 +2969,7 @@
     "a2": 0.443
    },
    "fit_best": 0.443,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2662,7 +2983,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2688,5 +3009,27 @@
   "A5101746946": null,
   "A5073842707": null
  },
- "n_close": 80
+ "n_close": 100,
+ "truth_funnel": {
+  "A5043477090": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5100416079": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5101746946": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5073842707": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

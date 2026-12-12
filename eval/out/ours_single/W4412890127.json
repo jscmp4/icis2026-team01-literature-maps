@@ -1,0 +1,1373 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:37Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 376,
+  "people_scored": 25,
+  "cost_usd": 0.0,
+  "seconds": 0.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 238,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.03,
+   "embedding_only": 0.02,
+   "search_works_embed": 0.09,
+   "score": 0.05,
+   "entities": 0.02,
+   "seniority": 0.01,
+   "network": 0.0,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.17,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Digital transformation (DT) is in the limelight of organisations and society. However, it is challenging to steer a DT endeavour, which is also difficult to assess because of its complex nature. Instead of focusing solely on the typical end result of DT, we propose using a DT landscape approach. This approach considers the dynamic equilibrium of five dimensions—DT objectives, technology implementation, DT key matrices, DT complexity, and DT overall maturity—in a synergistic and iterative way, allowing organisations to effectively navigate the DT journey. Considering changes in one dimension create ripple effects on the others, steering a long journey of transformation requires iterative use of the DT landscape. Via a showcase, we demonstrate that overseeing the landscape and assessing the organisation's position in the DT trajectory helps management determine whether the organisation is ready to take the next steps. These five dimensions in conjunction assist top leadership steering the DT journey in their organisations. Key findings, implications, and conclusions are provided according to this perspective of DT landscape.",
+   "papers_found": 50,
+   "n_close": 24,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 24 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5024377549",
+   "A5046350093",
+   "A5102014249",
+   "A5028300642",
+   "A5049235169",
+   "A5008709888",
+   "A5018081785",
+   "A5037829936",
+   "A5031519773",
+   "A5084497251"
+  ]
+ },
+ "top_overall": [
+  "A5024377549",
+  "A5046350093",
+  "A5102014249",
+  "A5049235169",
+  "A5008709888",
+  "A5037829936",
+  "A5019959228",
+  "A5006419639",
+  "A5028300642",
+  "A5004805969",
+  "A5127283252",
+  "A5035946926",
+  "A5053131720",
+  "A5018081785",
+  "A5047360486",
+  "A5108766634",
+  "A5031519773",
+  "A5084497251",
+  "A5082812353",
+  "A5023002566"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5024377549"
+   ],
+   "covers": {
+    "a1": "A5024377549"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5024377549",
+    "A5046350093",
+    "A5102014249",
+    "A5049235169"
+   ],
+   "covers": {
+    "a1": "A5024377549"
+   },
+   "missing": [],
+   "early_pick": "A5049235169"
+  },
+  "collaborator": {
+   "members": [
+    "A5024377549"
+   ],
+   "covers": {
+    "a1": "A5024377549"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5037829936",
+    "A5046350093",
+    "A5047360486",
+    "A5082812353",
+    "A5102014249"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5004805969",
+    "A5035946926",
+    "A5053131720",
+    "A5108766634",
+    "A5127283252"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5006419639",
+    "A5008709888",
+    "A5024377549",
+    "A5049235169"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5018081785",
+    "A5028300642",
+    "A5031519773",
+    "A5084497251"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5005875107",
+    "A5014721733",
+    "A5024905888"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5019959228"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5023002566"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5104191117"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5004805969",
+   "A5035946926",
+   10
+  ],
+  [
+   "A5004805969",
+   "A5053131720",
+   10
+  ],
+  [
+   "A5004805969",
+   "A5108766634",
+   6
+  ],
+  [
+   "A5004805969",
+   "A5127283252",
+   4
+  ],
+  [
+   "A5005875107",
+   "A5014721733",
+   1
+  ],
+  [
+   "A5005875107",
+   "A5024905888",
+   1
+  ],
+  [
+   "A5006419639",
+   "A5008709888",
+   1
+  ],
+  [
+   "A5006419639",
+   "A5024377549",
+   2
+  ],
+  [
+   "A5006419639",
+   "A5049235169",
+   1
+  ],
+  [
+   "A5008709888",
+   "A5024377549",
+   2
+  ],
+  [
+   "A5008709888",
+   "A5049235169",
+   1
+  ],
+  [
+   "A5014721733",
+   "A5024905888",
+   3
+  ],
+  [
+   "A5018081785",
+   "A5028300642",
+   1
+  ],
+  [
+   "A5018081785",
+   "A5031519773",
+   2
+  ],
+  [
+   "A5018081785",
+   "A5084497251",
+   4
+  ],
+  [
+   "A5024377549",
+   "A5049235169",
+   1
+  ],
+  [
+   "A5028300642",
+   "A5031519773",
+   1
+  ],
+  [
+   "A5028300642",
+   "A5084497251",
+   1
+  ],
+  [
+   "A5031519773",
+   "A5084497251",
+   7
+  ],
+  [
+   "A5035946926",
+   "A5053131720",
+   11
+  ],
+  [
+   "A5035946926",
+   "A5108766634",
+   4
+  ],
+  [
+   "A5035946926",
+   "A5127283252",
+   3
+  ],
+  [
+   "A5037829936",
+   "A5046350093",
+   3
+  ],
+  [
+   "A5037829936",
+   "A5047360486",
+   3
+  ],
+  [
+   "A5037829936",
+   "A5082812353",
+   3
+  ],
+  [
+   "A5037829936",
+   "A5102014249",
+   3
+  ],
+  [
+   "A5046350093",
+   "A5047360486",
+   3
+  ],
+  [
+   "A5046350093",
+   "A5082812353",
+   2
+  ],
+  [
+   "A5046350093",
+   "A5102014249",
+   3
+  ],
+  [
+   "A5047360486",
+   "A5082812353",
+   3
+  ],
+  [
+   "A5047360486",
+   "A5102014249",
+   3
+  ],
+  [
+   "A5053131720",
+   "A5108766634",
+   4
+  ],
+  [
+   "A5053131720",
+   "A5127283252",
+   3
+  ],
+  [
+   "A5082812353",
+   "A5102014249",
+   2
+  ],
+  [
+   "A5108766634",
+   "A5127283252",
+   2
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5024377549",
+   "name": "André Hanelt",
+   "institution": "University of Kassel",
+   "fit": {
+    "a1": 0.961
+   },
+   "fit_best": 0.961,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 6,
+    "last_author_share": 0.21,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3088283486",
+     "title": "A Systematic Review of the Literature on Digital Transformation: Insights and Implications for Strategy and Organizational Change",
+     "year": 2020,
+     "sim": 0.907
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3136894037",
+     "title": "Exploring Strategic Orientations in the Age of Digital Transformation: A Longitudinal Analysis of Digital Business Model Patterns",
+     "year": 2021,
+     "sim": 0.838
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3215954181",
+     "title": "Top management team characteristics and digital innovation: Exploring digital knowledge and TMT interfaces",
+     "year": 2021,
+     "sim": 0.828
+    }
+   ]
+  },
+  {
+   "id": "A5046350093",
+   "name": "Argyro Almpanopoulou",
+   "institution": "Lappeenranta-Lahti University of Technology",
+   "fit": {
+    "a1": 0.922
+   },
+   "fit_best": 0.922,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Post-doctoral researcher",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4220921529",
+     "title": "Digital transformation, for better or worse: a critical multi‐level research agenda",
+     "year": 2022,
+     "sim": 0.871
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412316246",
+     "title": "The Good, the Bad, the Ugly and the Beautiful of Digital Transformation: A critical cross-level research agenda",
+     "year": 2020,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412324442",
+     "title": "The Good, the Bad, the Ugly, and the Beautiful of Digital Transformation: A Critical Multi-Level Research Agenda",
+     "year": 2021,
+     "sim": 0.848
+    }
+   ]
+  },
+  {
+   "id": "A5102014249",
+   "name": "Justyna Dąbrowska",
+   "institution": "RMIT University",
+   "fit": {
+    "a1": 0.922
+   },
+   "fit_best": 0.922,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 5,
+    "last_author_share": 0.11,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2004, then none until 2013; career counted from 2013"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4220921529",
+     "title": "Digital transformation, for better or worse: a critical multi‐level research agenda",
+     "year": 2022,
+     "sim": 0.871
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412316246",
+     "title": "The Good, the Bad, the Ugly and the Beautiful of Digital Transformation: A critical cross-level research agenda",
+     "year": 2020,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412324442",
+     "title": "The Good, the Bad, the Ugly, and the Beautiful of Digital Transformation: A Critical Multi-Level Research Agenda",
+     "year": 2021,
+     "sim": 0.848
+    }
+   ]
+  },
+  {
+   "id": "A5028300642",
+   "name": "Vinicius Minatogawa",
+   "institution": "Pontificia Universidad Católica de Valparaíso",
+   "fit": {
+    "a1": 0.906
+   },
+   "fit_best": 0.906,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 17,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": "Profesor Auxiliar",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386626848",
+     "title": "Exploring digital transformation capability via a blended perspective of dynamic capabilities and digital maturity: a pattern matching approach",
+     "year": 2023,
+     "sim": 0.875
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4295769177",
+     "title": "Transforming Innovation Management: Implications of Digitalization for the Organization and Management of Innovation in Leading Brazilian Incumbents",
+     "year": 2022,
+     "sim": 0.846
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4295768992",
+     "title": "Enabling Digital Transformation through Organizational Design : The Emergence of the “Business Model Innovation Function”",
+     "year": 2022,
+     "sim": 0.826
+    }
+   ]
+  },
+  {
+   "id": "A5049235169",
+   "name": "Claudia Marante",
+   "institution": "Universidade Católica Portuguesa",
+   "fit": {
+    "a1": 0.887
+   },
+   "fit_best": 0.887,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 1,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3088283486",
+     "title": "A Systematic Review of the Literature on Digital Transformation: Insights and Implications for Strategy and Organizational Change",
+     "year": 2020,
+     "sim": 0.907
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400441252",
+     "title": "The Emergence of Data-Driven Business Models in the European Energy Industry",
+     "year": 2024,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5008709888",
+   "name": "René Bohnsack",
+   "institution": "Universidade Católica Portuguesa",
+   "fit": {
+    "a1": 0.879
+   },
+   "fit_best": 0.879,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 7,
+    "last_author_share": 0.56,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3088283486",
+     "title": "A Systematic Review of the Literature on Digital Transformation: Insights and Implications for Strategy and Organizational Change",
+     "year": 2020,
+     "sim": 0.907
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380153298",
+     "title": "The Organizational Dynamics of Business Models for Sustainability: Discursive and Cognitive Pathways for Change",
+     "year": 2023,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3188254951",
+     "title": "Re-examining path dependence in the digital age: The evolution of connected car business models",
+     "year": 2021,
+     "sim": 0.775
+    }
+   ]
+  },
+  {
+   "id": "A5018081785",
+   "name": "Antonio Ghezzi",
+   "institution": "Politecnico di Milano",
+   "fit": {
+    "a1": 0.871
+   },
+   "fit_best": 0.871,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 44,
+    "last_author_share": 0.21,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386626848",
+     "title": "Exploring digital transformation capability via a blended perspective of dynamic capabilities and digital maturity: a pattern matching approach",
+     "year": 2023,
+     "sim": 0.875
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400995645",
+     "title": "Unpacking the Digital Transformation in an Incumbent Context: The Role of Digital Skills",
+     "year": 2024,
+     "sim": 0.826
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4361851307",
+     "title": "When technologies become Industry 4.0 platforms: Defining the role of digital technologies through a boundary-spanning perspective",
+     "year": 2023,
+     "sim": 0.812
+    }
+   ]
+  },
+  {
+   "id": "A5037829936",
+   "name": "Agnieszka Radziwon",
+   "institution": "Aarhus University",
+   "fit": {
+    "a1": 0.862
+   },
+   "fit_best": 0.862,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 17,
+    "last_author_share": 0.38,
+    "supervises": 3,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4220921529",
+     "title": "Digital transformation, for better or worse: a critical multi‐level research agenda",
+     "year": 2022,
+     "sim": 0.871
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412324442",
+     "title": "The Good, the Bad, the Ugly, and the Beautiful of Digital Transformation: A Critical Multi-Level Research Agenda",
+     "year": 2021,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412329984",
+     "title": "Responsible Digital Transformation for Society",
+     "year": 2021,
+     "sim": 0.778
+    }
+   ]
+  },
+  {
+   "id": "A5031519773",
+   "name": "Bernardo Henrique Leso",
+   "institution": "Universidade Federal do Rio Grande do Sul",
+   "fit": {
+    "a1": 0.84
+   },
+   "fit_best": 0.84,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386626848",
+     "title": "Exploring digital transformation capability via a blended perspective of dynamic capabilities and digital maturity: a pattern matching approach",
+     "year": 2023,
+     "sim": 0.875
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4295605218",
+     "title": "The contribution of organizational culture, structure, and leadership factors in the digital transformation of SMEs: a mixed-methods approach",
+     "year": 2022,
+     "sim": 0.831
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3099091263",
+     "title": "TRANSFORMAÇÃO DIGITAL NO MERCADO DE LOCAÇÃO DE IMÓVEIS",
+     "year": 2020,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5084497251",
+   "name": "Marcelo Nogueira Cortimiglia",
+   "institution": "Universidade Federal do Rio Grande do Sul",
+   "fit": {
+    "a1": 0.84
+   },
+   "fit_best": 0.84,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 9,
+    "last_author_share": 0.5,
+    "supervises": 6,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386626848",
+     "title": "Exploring digital transformation capability via a blended perspective of dynamic capabilities and digital maturity: a pattern matching approach",
+     "year": 2023,
+     "sim": 0.875
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4295605218",
+     "title": "The contribution of organizational culture, structure, and leadership factors in the digital transformation of SMEs: a mixed-methods approach",
+     "year": 2022,
+     "sim": 0.831
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3099091263",
+     "title": "TRANSFORMAÇÃO DIGITAL NO MERCADO DE LOCAÇÃO DE IMÓVEIS",
+     "year": 2020,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5004805969",
+   "name": "Gerhard Gudergan",
+   "institution": "FIR e. V. an der RWTH Aachen",
+   "fit": {
+    "a1": 0.829
+   },
+   "fit_best": 0.829,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 14,
+    "last_author_share": 0.38,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4224281612",
+     "title": "Measuring the Human Dimensions of Digital Leadership for Successful Digital Transformation",
+     "year": 2022,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7153951151",
+     "title": "Business-Transformation",
+     "year": 2020,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389316118",
+     "title": "Assessing Digital Leadership: Towards Developing a Scale to Measure the Human Dimensions of Digital Leaders",
+     "year": 2023,
+     "sim": 0.831
+    }
+   ]
+  },
+  {
+   "id": "A5127283252",
+   "name": "Gerrit Hoeborn",
+   "institution": "FIR e. V. an der RWTH Aachen",
+   "fit": {
+    "a1": 0.823
+   },
+   "fit_best": 0.823,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 35,
+    "last_author_share": 0.28,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4224281612",
+     "title": "Measuring the Human Dimensions of Digital Leadership for Successful Digital Transformation",
+     "year": 2022,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389316118",
+     "title": "Assessing Digital Leadership: Towards Developing a Scale to Measure the Human Dimensions of Digital Leaders",
+     "year": 2023,
+     "sim": 0.831
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389192203",
+     "title": "Digitale und nachhaltige Organisationen/Systematic literature review on modes of organizational ambidexterity – Digital and sustainable organizations",
+     "year": 2023,
+     "sim": 0.83
+    }
+   ]
+  },
+  {
+   "id": "A5035946926",
+   "name": "Haroon R. Abbu",
+   "institution": "North Carolina State University",
+   "fit": {
+    "a1": 0.821
+   },
+   "fit_best": 0.821,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 10,
+    "last_author_share": 0.13,
+    "supervises": 1,
+    "orcid_title": "Professor of Practice",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4224281612",
+     "title": "Measuring the Human Dimensions of Digital Leadership for Successful Digital Transformation",
+     "year": 2022,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389316118",
+     "title": "Assessing Digital Leadership: Towards Developing a Scale to Measure the Human Dimensions of Digital Leaders",
+     "year": 2023,
+     "sim": 0.831
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3090815296",
+     "title": "DIGITAL LEADERSHIP - Character and Competency Differentiates Digitally Mature Organizations",
+     "year": 2020,
+     "sim": 0.827
+    }
+   ]
+  },
+  {
+   "id": "A5053131720",
+   "name": "Paul Mugge",
+   "institution": "North Carolina State University",
+   "fit": {
+    "a1": 0.821
+   },
+   "fit_best": 0.821,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 8,
+    "last_author_share": 0.09,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2001-2006, then none until 2012; career counted from 2012"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4224281612",
+     "title": "Measuring the Human Dimensions of Digital Leadership for Successful Digital Transformation",
+     "year": 2022,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389316118",
+     "title": "Assessing Digital Leadership: Towards Developing a Scale to Measure the Human Dimensions of Digital Leaders",
+     "year": 2023,
+     "sim": 0.831
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3090815296",
+     "title": "DIGITAL LEADERSHIP - Character and Competency Differentiates Digitally Mature Organizations",
+     "year": 2020,
+     "sim": 0.827
+    }
+   ]
+  },
+  {
+   "id": "A5108766634",
+   "name": "Alexander Kwiatkowski",
+   "institution": "FIR e. V. an der RWTH Aachen",
+   "fit": {
+    "a1": 0.81
+   },
+   "fit_best": 0.81,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 1,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4224281612",
+     "title": "Measuring the Human Dimensions of Digital Leadership for Successful Digital Transformation",
+     "year": 2022,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3090815296",
+     "title": "DIGITAL LEADERSHIP - Character and Competency Differentiates Digitally Mature Organizations",
+     "year": 2020,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3210093703",
+     "title": "Digital Leadership - Which leadership dimensions contribute to digital transformation success?",
+     "year": 2021,
+     "sim": 0.819
+    }
+   ]
+  },
+  {
+   "id": "A5006419639",
+   "name": "David Marz",
+   "institution": "University of Göttingen",
+   "fit": {
+    "a1": 0.792
+   },
+   "fit_best": 0.792,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3088283486",
+     "title": "A Systematic Review of the Literature on Digital Transformation: Insights and Implications for Strategy and Organizational Change",
+     "year": 2020,
+     "sim": 0.907
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3144730031",
+     "title": "Handling the Efficiency–Personalization Trade-Off in Service Robotics: A Machine-Learning Approach",
+     "year": 2021,
+     "sim": 0.696
+    }
+   ]
+  },
+  {
+   "id": "A5019959228",
+   "name": "Thomas Heß",
+   "institution": "Ludwig-Maximilians-Universität München",
+   "fit": {
+    "a1": 0.77
+   },
+   "fit_best": 0.77,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 29,
+    "recent_papers": 66,
+    "last_author_share": 0.54,
+    "supervises": 19,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4378212227",
+     "title": "Transform or be transformed: the importance of research on managing and sustaining digital transformations",
+     "year": 2023,
+     "sim": 0.846
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388079730",
+     "title": "Problematizing Assumptions on Digital Transformation Research in the Information Systems Field",
+     "year": 2023,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407074541",
+     "title": "All Bark and No Bite? Toward an Understanding of Chief Digital Officers’ Power in Organizations",
+     "year": 2024,
+     "sim": 0.797
+    }
+   ]
+  },
+  {
+   "id": "A5023002566",
+   "name": "Gülçin Büyüközkan",
+   "institution": "Galatasaray University",
+   "fit": {
+    "a1": 0.615
+   },
+   "fit_best": 0.615,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 27,
+    "recent_papers": 39,
+    "last_author_share": 0.26,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4366771657",
+     "title": "Digital Transformation Journey Guidance: A Holistic Digital Maturity Model Based on a Systematic Literature Review",
+     "year": 2023,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4379212539",
+     "title": "Digital transformation in education: A systematic review of education 4.0",
+     "year": 2023,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385883282",
+     "title": "Sustainable Future Technology Evaluation with Digital Transformation Perspective in Air Cargo Industry Using IF ANP Method",
+     "year": 2023,
+     "sim": 0.736
+    }
+   ]
+  },
+  {
+   "id": "A5047360486",
+   "name": "Paavo Ritala",
+   "institution": "Lappeenranta-Lahti University of Technology",
+   "fit": {
+    "a1": 0.569
+   },
+   "fit_best": 0.569,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 49,
+    "last_author_share": 0.53,
+    "supervises": 7,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4402244005",
+     "title": "Capability Development for Within-Organization Distinctiveness in Sub-Brand Products: A Case Study in the Media Industry",
+     "year": 2024,
+     "sim": 0.776
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4362456080",
+     "title": "The Future of Competitive Strategy: Unleashing the Power of Data and Digital Ecosystems. By MohanSubramaniam, The MIT Press, 2022, ISBN 9780262046992, hardcover, pp. 312.",
+     "year": 2023,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4378189725",
+     "title": "Grand challenges and platform ecosystems: Scaling solutions for wicked ecological and societal problems",
+     "year": 2023,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5082812353",
+   "name": "Alexander Michael Brem",
+   "institution": "University of Stuttgart",
+   "fit": {
+    "a1": 0.529
+   },
+   "fit_best": 0.529,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 81,
+    "last_author_share": 0.62,
+    "supervises": 21,
+    "orcid_title": "Professor/ Director",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391214296",
+     "title": "Sustainability and Industry 4.0: The role of social, environmental and technological factors in the development of digital manufacturing",
+     "year": 2024,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402668903",
+     "title": "Business models for the sharing economy: charting the multidisciplinary research field",
+     "year": 2024,
+     "sim": 0.752
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412209427",
+     "title": "A Predictive Tool for the Emergence of Technology-Centered Innovation Ecosystems",
+     "year": 2024,
+     "sim": 0.751
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5048516435": null,
+  "A5124824632": null,
+  "A5102721794": null
+ },
+ "n_close": 24,
+ "truth_funnel": {
+  "A5048516435": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5124824632": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5102721794": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

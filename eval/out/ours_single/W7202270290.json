@@ -1,0 +1,1336 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:48Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 427,
+  "people_scored": 26,
+  "cost_usd": 0.0,
+  "seconds": 0.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 218,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.04,
+   "embedding_only": 0.03,
+   "search_works_embed": 0.12,
+   "score": 0.07,
+   "entities": 0.01,
+   "seniority": 0.0,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2026,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.21,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Anthropomorphism—the attribution of human-like characteristics to non-human entities—has been widely studied for its influence on user interaction and technology acceptance. However, much of the existing research focuses on functional design elements or surface-level outcomes, resulting in a fragmented understanding of how anthropomorphism shapes psychological and behavioral outcomes. As a result, a comprehensive integration and cohesive understanding of its strategic role in technology development, integration, and use remains limited. This assessing review synthesizes Information Systems (IS) research on anthropomorphism to clarify its implications for technology design and adoption. We categorize types of anthropomorphic design stimuli, examine the cognitive mechanisms that trigger anthropomorphic perception, and analyze user responses across a spectrum of perceptual and behavioral outcomes. We also identify key variables that moderate the effectiveness of anthropomorphic design, offering insights into how organizations can strategically leverage or mitigate its effects. Building on these insights, we propose a conceptual framework and research agenda to guide IS scholars and industry leaders in optimizing anthropomorphism for enhanced technology adoption.",
+   "papers_found": 50,
+   "n_close": 25,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 25 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5026614070",
+   "A5034400590",
+   "A5013318451",
+   "A5112671289",
+   "A5030524188",
+   "A5016059868",
+   "A5100621781",
+   "A5062196000",
+   "A5027074770",
+   "A5031527193"
+  ]
+ },
+ "top_overall": [
+  "A5100621781",
+  "A5027074770",
+  "A5112671289",
+  "A5016059868",
+  "A5026614070",
+  "A5027518779",
+  "A5034400590",
+  "A5038811829",
+  "A5062196000",
+  "A5013318451",
+  "A5064994570",
+  "A5030524188",
+  "A5033157450",
+  "A5068527505",
+  "A5039252960",
+  "A5091080873",
+  "A5031527193",
+  "A5090173328",
+  "A5028782458",
+  "A5004915588"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5100621781"
+   ],
+   "covers": {
+    "a1": "A5100621781"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5100621781",
+    "A5026614070",
+    "A5034400590",
+    "A5016059868"
+   ],
+   "covers": {
+    "a1": "A5026614070"
+   },
+   "missing": [],
+   "early_pick": "A5016059868"
+  },
+  "collaborator": {
+   "members": [
+    "A5100621781"
+   ],
+   "covers": {
+    "a1": "A5100621781"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5026614070",
+    "A5027518779",
+    "A5090173328",
+    "A5091080873",
+    "A5092080010"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5004915588",
+    "A5013318451",
+    "A5030524188",
+    "A5031527193"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5028782458",
+    "A5048428128",
+    "A5053809725",
+    "A5058389311"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5001423150",
+    "A5016059868",
+    "A5062196000"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5038811829",
+    "A5039252960",
+    "A5064994570"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5034400590",
+    "A5068527505"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5027074770",
+    "A5100621781"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5112671289"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5033157450"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5001423150",
+   "A5062196000",
+   1
+  ],
+  [
+   "A5004915588",
+   "A5013318451",
+   4
+  ],
+  [
+   "A5004915588",
+   "A5030524188",
+   4
+  ],
+  [
+   "A5004915588",
+   "A5031527193",
+   4
+  ],
+  [
+   "A5013318451",
+   "A5030524188",
+   6
+  ],
+  [
+   "A5013318451",
+   "A5031527193",
+   5
+  ],
+  [
+   "A5016059868",
+   "A5062196000",
+   3
+  ],
+  [
+   "A5026614070",
+   "A5027518779",
+   11
+  ],
+  [
+   "A5026614070",
+   "A5091080873",
+   6
+  ],
+  [
+   "A5027074770",
+   "A5100621781",
+   5
+  ],
+  [
+   "A5027518779",
+   "A5090173328",
+   1
+  ],
+  [
+   "A5027518779",
+   "A5091080873",
+   18
+  ],
+  [
+   "A5027518779",
+   "A5092080010",
+   1
+  ],
+  [
+   "A5028782458",
+   "A5048428128",
+   5
+  ],
+  [
+   "A5028782458",
+   "A5053809725",
+   9
+  ],
+  [
+   "A5028782458",
+   "A5058389311",
+   16
+  ],
+  [
+   "A5030524188",
+   "A5031527193",
+   6
+  ],
+  [
+   "A5034400590",
+   "A5068527505",
+   8
+  ],
+  [
+   "A5038811829",
+   "A5039252960",
+   2
+  ],
+  [
+   "A5038811829",
+   "A5064994570",
+   1
+  ],
+  [
+   "A5039252960",
+   "A5064994570",
+   1
+  ],
+  [
+   "A5048428128",
+   "A5053809725",
+   7
+  ],
+  [
+   "A5048428128",
+   "A5058389311",
+   6
+  ],
+  [
+   "A5053809725",
+   "A5058389311",
+   12
+  ],
+  [
+   "A5090173328",
+   "A5092080010",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5026614070",
+   "name": "Dietrich Manzey",
+   "institution": "Technische Universität Berlin",
+   "fit": {
+    "a1": 0.971
+   },
+   "fit_best": 0.971,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1978,
+    "career_years": 47,
+    "recent_papers": 9,
+    "last_author_share": 0.54,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3197139780",
+     "title": "A meta-analysis on the effectiveness of anthropomorphism in human-robot interaction",
+     "year": 2021,
+     "sim": 0.891
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4207085646",
+     "title": "Why Context Matters: The Influence of Application Domain on Preferred Degree of Anthropomorphism and Gender Attribution in Human–Robot Interaction",
+     "year": 2022,
+     "sim": 0.87
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388238057",
+     "title": "The dynamics of human–robot trust attitude and behavior — Exploring the effects of anthropomorphism and type of failure",
+     "year": 2023,
+     "sim": 0.832
+    }
+   ]
+  },
+  {
+   "id": "A5034400590",
+   "name": "Lara Christoforakos",
+   "institution": "Ludwig-Maximilians-Universität München",
+   "fit": {
+    "a1": 0.956
+   },
+   "fit_best": 0.956,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 5,
+    "last_author_share": 0.08,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4310999128",
+     "title": "Fulfilling social needs through anthropomorphic technology? A reflection on existing research and empirical insights of an interview study",
+     "year": 2022,
+     "sim": 0.892
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3153597794",
+     "title": "Can Robots Earn Our Trust the Same Way Humans Do? A Systematic Exploration of Competence, Warmth, and Anthropomorphism as Determinants of Trust Development in HRI",
+     "year": 2021,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4213417090",
+     "title": "Technology as a Social Companion? An Exploration of Individual and Product-Related Factors of Anthropomorphism",
+     "year": 2022,
+     "sim": 0.837
+    }
+   ]
+  },
+  {
+   "id": "A5013318451",
+   "name": "Theodore Jensen",
+   "institution": "University of Connecticut",
+   "fit": {
+    "a1": 0.919
+   },
+   "fit_best": 0.919,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 6,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3177316831",
+     "title": "Trust and Anthropomorphism in Tandem: The Interrelated Nature of Automated Agent Appearance and Reliability in Trustworthiness Perceptions",
+     "year": 2021,
+     "sim": 0.898
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3184033044",
+     "title": "Disentangling Trust and Anthropomorphism Toward the Design of Human-Centered AI Systems",
+     "year": 2021,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313023749",
+     "title": "I’m Only Human: The Effects of Trust Dampening by Anthropomorphic Agents",
+     "year": 2022,
+     "sim": 0.802
+    }
+   ]
+  },
+  {
+   "id": "A5112671289",
+   "name": "Siti Farhana Zakaria",
+   "institution": "Universiti Teknologi MARA",
+   "fit": {
+    "a1": 0.884
+   },
+   "fit_best": 0.884,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 13,
+    "last_author_share": 0.4,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4408042529",
+     "title": "A Review of the Effects of Anthropomorphic Design on Consumer Emotions",
+     "year": 2025,
+     "sim": 0.883
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411340070",
+     "title": "Can anthropomorphic design in beverage packaging enhance impulse buying intention? Amazing visual and verbal cues!",
+     "year": 2025,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7128473116",
+     "title": "Igniting Positive Emotions in Youth Living Alone through Anthropomorphic Design in Soft Drink Packaging",
+     "year": 2025,
+     "sim": 0.791
+    }
+   ]
+  },
+  {
+   "id": "A5030524188",
+   "name": "Mohammad Maifi Hasan Khan",
+   "institution": "University of Connecticut",
+   "fit": {
+    "a1": 0.859
+   },
+   "fit_best": 0.859,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 6,
+    "last_author_share": 0.42,
+    "supervises": 1,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3177316831",
+     "title": "Trust and Anthropomorphism in Tandem: The Interrelated Nature of Automated Agent Appearance and Reliability in Trustworthiness Perceptions",
+     "year": 2021,
+     "sim": 0.898
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313023749",
+     "title": "I’m Only Human: The Effects of Trust Dampening by Anthropomorphic Agents",
+     "year": 2022,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4366548575",
+     "title": "The Nuanced Nature of Trust and Privacy Control Adoption in the Context of Google",
+     "year": 2023,
+     "sim": 0.775
+    }
+   ]
+  },
+  {
+   "id": "A5016059868",
+   "name": "Samia Cornelius Bhatti",
+   "institution": "University of Michigan",
+   "fit": {
+    "a1": 0.849
+   },
+   "fit_best": 0.849,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3128673620",
+     "title": "Acceptance of Anthropomorphic Technology: A Literature Review",
+     "year": 2021,
+     "sim": 0.908
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4323637130",
+     "title": "What Does It Mean to Anthropomorphize Robots? Food For Thought for HRI Research",
+     "year": 2023,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392633388",
+     "title": "Autonomy Acceptance Model (AAM): The Role of Autonomy and Risk in Security Robot Acceptance",
+     "year": 2024,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5100621781",
+   "name": "Mengjun Li",
+   "institution": "City University of Hong Kong",
+   "fit": {
+    "a1": 0.844
+   },
+   "fit_best": 0.844,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 7,
+    "last_author_share": 0.6,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4297983522",
+     "title": "Anthropomorphism in AI-enabled technology: A literature review",
+     "year": 2022,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412892295",
+     "title": "Choosing Technology Based on the Memory of Experiences: An Empirical Study of Generative AI Adoption",
+     "year": 2025,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3125650202",
+     "title": "Machinelike or Humanlike? A Literature Review of Anthropomorphism in AI-Enabled Technology",
+     "year": 2021,
+     "sim": 0.826
+    }
+   ]
+  },
+  {
+   "id": "A5062196000",
+   "name": "Dorothy E. Leidner",
+   "institution": "University of Virginia",
+   "fit": {
+    "a1": 0.836
+   },
+   "fit_best": 0.836,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1993,
+    "career_years": 32,
+    "recent_papers": 20,
+    "last_author_share": 0.3,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3128673620",
+     "title": "Acceptance of Anthropomorphic Technology: A Literature Review",
+     "year": 2021,
+     "sim": 0.908
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4316126921",
+     "title": "Feedback types and users’ behavior in online innovation contests: Evidence of two underlying mechanisms",
+     "year": 2023,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3129895227",
+     "title": "Examining interdependence between product users and employees in online user communities: The role of employee-generated content",
+     "year": 2021,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
+   "id": "A5027074770",
+   "name": "Ayoung Suh",
+   "institution": "Sungkyunkwan University",
+   "fit": {
+    "a1": 0.835
+   },
+   "fit_best": 0.835,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 9,
+    "last_author_share": 0.64,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4297983522",
+     "title": "Anthropomorphism in AI-enabled technology: A literature review",
+     "year": 2022,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3125650202",
+     "title": "Machinelike or Humanlike? A Literature Review of Anthropomorphism in AI-Enabled Technology",
+     "year": 2021,
+     "sim": 0.826
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4377990651",
+     "title": "The physical body as a computing interface: Theoretical conceptualization of embodied affordances and empirical validation",
+     "year": 2023,
+     "sim": 0.818
+    }
+   ]
+  },
+  {
+   "id": "A5031527193",
+   "name": "Md Fahim",
+   "institution": "University of Connecticut",
+   "fit": {
+    "a1": 0.817
+   },
+   "fit_best": 0.817,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 13,
+    "last_author_share": 0.06,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3177316831",
+     "title": "Trust and Anthropomorphism in Tandem: The Interrelated Nature of Automated Agent Appearance and Reliability in Trustworthiness Perceptions",
+     "year": 2021,
+     "sim": 0.898
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4366548575",
+     "title": "The Nuanced Nature of Trust and Privacy Control Adoption in the Context of Google",
+     "year": 2023,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3176760375",
+     "title": "Do Integral Emotions Affect Trust? The Mediating Effect of Emotions on Trust in the Context of Human-Agent Interaction",
+     "year": 2021,
+     "sim": 0.763
+    }
+   ]
+  },
+  {
+   "id": "A5038811829",
+   "name": "Anna-Maria Seeger",
+   "institution": "University of Mannheim",
+   "fit": {
+    "a1": 0.811
+   },
+   "fit_best": 0.811,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3199226438",
+     "title": "Anthropomorphic conversational agents and user trust : three essays on the design and effect of anthropomorphism in human-computer interactions",
+     "year": 2021,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3092887305",
+     "title": "Texting with Humanlike Conversational Agents: Designing for Anthropomorphism",
+     "year": 2021,
+     "sim": 0.84
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3174469738",
+     "title": "Chatbots often Fail! Can Anthropomorphic Design Mitigate Trust Loss in Conversational Agents for Customer Service?",
+     "year": 2021,
+     "sim": 0.763
+    }
+   ]
+  },
+  {
+   "id": "A5027518779",
+   "name": "Eileen Roesler",
+   "institution": "George Mason University",
+   "fit": {
+    "a1": 0.776
+   },
+   "fit_best": 0.776,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 42,
+    "last_author_share": 0.36,
+    "supervises": 7,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4392633722",
+     "title": "Imagination vs. Reality: Investigating the Acceptance and Preferred Anthropomorphism in Service HRI",
+     "year": 2024,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392657909",
+     "title": "Designing Social Educational Robots: How User Participation Shapes Acceptance",
+     "year": 2024,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391932685",
+     "title": "Exploring the Role of Sociability, Ownership, and Affinity for Technology in Shaping Acceptance and Intention to Use Personal Assistance Robots.",
+     "year": 2024,
+     "sim": 0.816
+    }
+   ]
+  },
+  {
+   "id": "A5004915588",
+   "name": "Yusuf Albayram",
+   "institution": "Central Connecticut State University",
+   "fit": {
+    "a1": 0.773
+   },
+   "fit_best": 0.773,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 3,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3177316831",
+     "title": "Trust and Anthropomorphism in Tandem: The Interrelated Nature of Automated Agent Appearance and Reliability in Trustworthiness Perceptions",
+     "year": 2021,
+     "sim": 0.898
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3176760375",
+     "title": "Do Integral Emotions Affect Trust? The Mediating Effect of Emotions on Trust in the Context of Human-Agent Interaction",
+     "year": 2021,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3180888906",
+     "title": "The Mediating Effect of Emotions on Trust in the Context of Automated System Usage",
+     "year": 2021,
+     "sim": 0.726
+    }
+   ]
+  },
+  {
+   "id": "A5068527505",
+   "name": "Sarah Diefenbach",
+   "institution": "Ludwig-Maximilians-Universität München",
+   "fit": {
+    "a1": 0.771
+   },
+   "fit_best": 0.771,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 23,
+    "last_author_share": 0.65,
+    "supervises": 8,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4213417090",
+     "title": "Technology as a Social Companion? An Exploration of Individual and Product-Related Factors of Anthropomorphism",
+     "year": 2022,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4410996802",
+     "title": "Towards a Comprehensive View on Technology Transparency: A Cross-Technology Investigation of Psychological and Design Factors Around Users’ Transparency Need and Perception",
+     "year": 2025,
+     "sim": 0.812
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4366582519",
+     "title": "Matching Mind and Method: Augmented Decision-Making with Digital Companions based on Regulatory Mode Theory",
+     "year": 2023,
+     "sim": 0.802
+    }
+   ]
+  },
+  {
+   "id": "A5028782458",
+   "name": "Baptiste Jacquet",
+   "institution": "Laboratoire Cognitions Humaine et Artificielle",
+   "fit": {
+    "a1": 0.748
+   },
+   "fit_best": 0.748,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 16,
+    "last_author_share": 0.18,
+    "supervises": 2,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4392811628",
+     "title": "Does Cognitive Load Affect Explicit Anthropomorphism?",
+     "year": 2024,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385420667",
+     "title": "We Do Not Anthropomorphize a Robot Based Only on Its Cover: Context Matters too!",
+     "year": 2023,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4408902662",
+     "title": "Human and Artificial Rationalities. Advances in Cognition, Computation, and Consciousness: Third International Conference, HAR 2024, Paris, France, September 17–20, 2024, Proceedings",
+     "year": 2025,
+     "sim": 0.769
+    }
+   ]
+  },
+  {
+   "id": "A5090173328",
+   "name": "Jacobe Klein",
+   "institution": "Freie Universität Berlin",
+   "fit": {
+    "a1": 0.741
+   },
+   "fit_best": 0.741,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4379229922",
+     "title": "Feeling with a robot—the role of anthropomorphism by design and the tendency to anthropomorphize in human-robot interaction",
+     "year": 2023,
+     "sim": 0.815
+    }
+   ]
+  },
+  {
+   "id": "A5064994570",
+   "name": "Jella Pfeiffer",
+   "institution": "Justus-Liebig-Universität Gießen",
+   "fit": {
+    "a1": 0.72
+   },
+   "fit_best": 0.72,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 20,
+    "recent_papers": 17,
+    "last_author_share": 0.33,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3092887305",
+     "title": "Texting with Humanlike Conversational Agents: Designing for Anthropomorphism",
+     "year": 2021,
+     "sim": 0.84
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283762163",
+     "title": "When Self-Humanization Leads to Algorithm Aversion: What Users Want from Decision Support Systems on Prosocial Microlending Platforms",
+     "year": 2022,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405157292",
+     "title": "Interference Timing of GenAI Sales Agents in Virtual Reality",
+     "year": 2024,
+     "sim": 0.777
+    }
+   ]
+  },
+  {
+   "id": "A5091080873",
+   "name": "Linda Onnasch",
+   "institution": "Technische Universität Berlin",
+   "fit": {
+    "a1": 0.703
+   },
+   "fit_best": 0.703,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 41,
+    "last_author_share": 0.56,
+    "supervises": 6,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4291637812",
+     "title": "Embodiment Matters in Social HRI Research: Effectiveness of Anthropomorphism on Subjective and Objective Outcomes",
+     "year": 2023,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7112284583",
+     "title": "The Role of Embodiment for Affectiveness in HRI",
+     "year": 2024,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392661709",
+     "title": "Beyond the Default: The Effects of Adaptable Robot Speed in Industrial Human-Robot Interaction",
+     "year": 2024,
+     "sim": 0.789
+    }
+   ]
+  },
+  {
+   "id": "A5033157450",
+   "name": "Pei‐Luen Patrick Rau",
+   "institution": "Tsinghua University",
+   "fit": {
+    "a1": 0.609
+   },
+   "fit_best": 0.609,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 27,
+    "recent_papers": 87,
+    "last_author_share": 0.69,
+    "supervises": 28,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1980, then none until 1998; career counted from 1998"
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4411013275",
+     "title": "Strategic Analysis of Human–AI Interaction: Quantitative and Qualitative Insights for Multi-Modal AI Product Development in Global Markets in China and Germany",
+     "year": 2025,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4414330174",
+     "title": "Driving Emotional Well-Being: Exploring Public Acceptance and Design Guidelines for Emotional Engagement Robotaxis (EERs)",
+     "year": 2025,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4414428369",
+     "title": "Perception vs reality: a multi-level framework for analyzing user perceptions of LLM-based chatbots",
+     "year": 2025,
+     "sim": 0.766
+    }
+   ]
+  },
+  {
+   "id": "A5039252960",
+   "name": "Armin Heinzl",
+   "institution": "University of Mannheim",
+   "fit": {
+    "a1": 0.566
+   },
+   "fit_best": 0.566,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1992,
+    "career_years": 33,
+    "recent_papers": 28,
+    "last_author_share": 0.54,
+    "supervises": 10,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388037717",
+     "title": "The Impact of Video Meeting Systems on Psychological User States: a State-of-the-Art Review",
+     "year": 2023,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4320715408",
+     "title": "How deadline orientation and architectural modularity influence software quality and job satisfaction",
+     "year": 2023,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400803056",
+     "title": "An Integrative Perspective on Algorithm Aversion and Appreciation in Decision-Making",
+     "year": 2024,
+     "sim": 0.76
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5016059868": 4,
+  "A5062196000": 9,
+  "A5084955075": null,
+  "A5054774293": null
+ },
+ "n_close": 25,
+ "truth_funnel": {
+  "A5016059868": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5062196000": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5084955075": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5054774293": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

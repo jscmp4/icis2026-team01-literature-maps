@@ -1,0 +1,1345 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:55Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 414,
+  "people_scored": 25,
+  "cost_usd": 0.0,
+  "seconds": 0.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 271,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.07,
+   "embedding_only": 0.03,
+   "search_works_embed": 0.13,
+   "score": 0.06,
+   "entities": 0.02,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2026,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.23,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Severe turbulence, as evidenced during major crises over the past 15 years, challenges the effectiveness of taken-for-granted strategic stances such as entrepreneurial or digital postures, which are likely to be developed during typical business cycles. Our longitudinal study investigates how firms can protect, or fail to protect, sales growth under the atypical conditions of severe turbulence, depending on their adoption of entrepreneurial and digital postures and their trajectories from pre-turbulence growth. Our findings reveal a paradox: firms with high levels of pre-turbulence growth experience weaker post-turbulence growth when pursuing either a digital posture or an entrepreneurial posture or some combination of both. Instead, firms are most successful in increasing growth when they paradoxically minimise their postures, adopting a “no-posture” stance. Conversely, a no-posture stance proves particularly disadvantageous for firms with low pre-turbulence sales growth leaving these firms in the least favourable position once turbulence subsides. We unpack key mechanisms that explain the paradox.",
+   "papers_found": 50,
+   "n_close": 24,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 24 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5102948257",
+   "A5041873171",
+   "A5062525921",
+   "A5073665622",
+   "A5027034546",
+   "A5055158022",
+   "A5031694037",
+   "A5069664159",
+   "A5071811688",
+   "A5067283403"
+  ]
+ },
+ "top_overall": [
+  "A5041873171",
+  "A5062525921",
+  "A5027034546",
+  "A5025622743",
+  "A5071811688",
+  "A5017566406",
+  "A5102948257",
+  "A5078117070",
+  "A5045249710",
+  "A5055158022",
+  "A5079330825",
+  "A5067283403",
+  "A5073665622",
+  "A5031694037",
+  "A5069664159",
+  "A5092533155",
+  "A5066536982",
+  "A5071889456",
+  "A5031474720",
+  "A5059559347"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5041873171"
+   ],
+   "covers": {
+    "a1": "A5041873171"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5041873171",
+    "A5102948257",
+    "A5062525921",
+    "A5031694037"
+   ],
+   "covers": {
+    "a1": "A5102948257"
+   },
+   "missing": [],
+   "early_pick": "A5031694037"
+  },
+  "collaborator": {
+   "members": [
+    "A5041873171"
+   ],
+   "covers": {
+    "a1": "A5041873171"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5027034546",
+    "A5041873171",
+    "A5062525921",
+    "A5071811688",
+    "A5078117070",
+    "A5079330825"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5031474720",
+    "A5031694037",
+    "A5039572187",
+    "A5069664159"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5017566406",
+    "A5025622743",
+    "A5045249710"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5027591477",
+    "A5059559347",
+    "A5081657050"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5029261761",
+    "A5073665622"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5066536982",
+    "A5071889456"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5102948257"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5055158022"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5067283403"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5092533155"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5017566406",
+   "A5025622743",
+   25
+  ],
+  [
+   "A5017566406",
+   "A5045249710",
+   18
+  ],
+  [
+   "A5017566406",
+   "A5078117070",
+   1
+  ],
+  [
+   "A5025622743",
+   "A5045249710",
+   19
+  ],
+  [
+   "A5025622743",
+   "A5078117070",
+   1
+  ],
+  [
+   "A5027034546",
+   "A5041873171",
+   5
+  ],
+  [
+   "A5027034546",
+   "A5062525921",
+   3
+  ],
+  [
+   "A5027034546",
+   "A5071811688",
+   5
+  ],
+  [
+   "A5027034546",
+   "A5078117070",
+   5
+  ],
+  [
+   "A5027034546",
+   "A5079330825",
+   3
+  ],
+  [
+   "A5027591477",
+   "A5059559347",
+   2
+  ],
+  [
+   "A5027591477",
+   "A5081657050",
+   1
+  ],
+  [
+   "A5029261761",
+   "A5073665622",
+   3
+  ],
+  [
+   "A5031474720",
+   "A5031694037",
+   5
+  ],
+  [
+   "A5031474720",
+   "A5039572187",
+   5
+  ],
+  [
+   "A5031474720",
+   "A5069664159",
+   3
+  ],
+  [
+   "A5031694037",
+   "A5039572187",
+   5
+  ],
+  [
+   "A5031694037",
+   "A5069664159",
+   7
+  ],
+  [
+   "A5039572187",
+   "A5069664159",
+   3
+  ],
+  [
+   "A5041873171",
+   "A5062525921",
+   8
+  ],
+  [
+   "A5041873171",
+   "A5071811688",
+   12
+  ],
+  [
+   "A5041873171",
+   "A5078117070",
+   60
+  ],
+  [
+   "A5041873171",
+   "A5079330825",
+   3
+  ],
+  [
+   "A5059559347",
+   "A5081657050",
+   1
+  ],
+  [
+   "A5062525921",
+   "A5071811688",
+   3
+  ],
+  [
+   "A5062525921",
+   "A5078117070",
+   3
+  ],
+  [
+   "A5062525921",
+   "A5079330825",
+   3
+  ],
+  [
+   "A5066536982",
+   "A5071889456",
+   2
+  ],
+  [
+   "A5071811688",
+   "A5078117070",
+   12
+  ],
+  [
+   "A5071811688",
+   "A5079330825",
+   3
+  ],
+  [
+   "A5078117070",
+   "A5079330825",
+   3
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5102948257",
+   "name": "Marco Iginio Bonelli",
+   "institution": "Ca' Foscari University of Venice",
+   "fit": {
+    "a1": 0.759
+   },
+   "fit_best": 0.759,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 22,
+    "last_author_share": 0.38,
+    "supervises": 0,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4413034383",
+     "title": "Strategic Posture and Financial Performance in a Turbulent Environment: A Contemporary Validation of Ansoff's Strategic Success Hypothesis",
+     "year": 2025,
+     "sim": 0.854
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7115746509",
+     "title": "Does Ansoff’s Strategic Posture Anticipate Stock Returns? Evidence From NVIDIA and Intel (2015–2023)",
+     "year": 2025,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3158236864",
+     "title": "Ansoff’s Strategic Posture Analysis of Small Businesses in Henan Province, China, Post COVID-19",
+     "year": 2021,
+     "sim": 0.761
+    }
+   ]
+  },
+  {
+   "id": "A5041873171",
+   "name": "Maksim Belitski",
+   "institution": "Loyola University New Orleans",
+   "fit": {
+    "a1": 0.742
+   },
+   "fit_best": 0.742,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 67,
+    "last_author_share": 0.23,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391487051",
+     "title": "Natural selection or strategic adaptation? Entrepreneurial digital technologies and survival of the species",
+     "year": 2024,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4417180503",
+     "title": "Signals, not sex: Gender-neutral access to equity, debt, and grants in disruptive digital sectors under turbulence",
+     "year": 2025,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411832317",
+     "title": "Resilience and Digitally-Advanced Entrepreneurship",
+     "year": 2025,
+     "sim": 0.807
+    }
+   ]
+  },
+  {
+   "id": "A5062525921",
+   "name": "William John Wales",
+   "institution": "University at Albany, State University of New York",
+   "fit": {
+    "a1": 0.721
+   },
+   "fit_best": 0.721,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 14,
+    "last_author_share": 0.48,
+    "supervises": 3,
+    "orcid_title": "Standish Chair and Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4295095034",
+     "title": "Speed and Scaling: An Investigation of Accelerated Firm Growth",
+     "year": 2022,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W2898674337",
+     "title": "Stemming the downturn: How ambidexterity and public policy influence firm performance stability during economic crises",
+     "year": 2021,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411832317",
+     "title": "Resilience and Digitally-Advanced Entrepreneurship",
+     "year": 2025,
+     "sim": 0.807
+    }
+   ]
+  },
+  {
+   "id": "A5073665622",
+   "name": "Sanna Joensuu‐Salo",
+   "institution": "Seinäjoki University of Applied Sciences",
+   "fit": {
+    "a1": 0.709
+   },
+   "fit_best": 0.709,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 16,
+    "last_author_share": 0.23,
+    "supervises": 2,
+    "orcid_title": "Principal Lecturer (Entrepreneurship Research)",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4375864086",
+     "title": "The Impact of Digital Capability on Firm Performance and Growth in Incumbent SMEs",
+     "year": 2023,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3207256312",
+     "title": "Digitalization and strategic flexibility – a recipe for business growth",
+     "year": 2021,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4281989562",
+     "title": "Entrepreneurial Orientation, Firm Growth and Performance in SMEs: Testing the Scale of EO in SME Context",
+     "year": 2022,
+     "sim": 0.787
+    }
+   ]
+  },
+  {
+   "id": "A5027034546",
+   "name": "Matthias Menter",
+   "institution": "Friedrich Schiller University Jena",
+   "fit": {
+    "a1": 0.693
+   },
+   "fit_best": 0.693,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 34,
+    "last_author_share": 0.36,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4411832317",
+     "title": "Resilience and Digitally-Advanced Entrepreneurship",
+     "year": 2025,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7105899514",
+     "title": "Resource dynamics in entrepreneurial ecosystems: how digitalization reshapes inter- and intra-ecosystem knowledge flows",
+     "year": 2025,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386041321",
+     "title": "Disentangling the complex longitudinal relationships between business model innovation and firm performance",
+     "year": 2023,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
+   "id": "A5055158022",
+   "name": "Sascha Kraus",
+   "institution": "Free University of Bozen-Bolzano",
+   "fit": {
+    "a1": 0.69
+   },
+   "fit_best": 0.69,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 132,
+    "last_author_share": 0.47,
+    "supervises": 40,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4406061729",
+     "title": "Wielding a double-edged sword: Unravelling the development of dynamic capabilities through growth hacking",
+     "year": 2025,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406628665",
+     "title": "Entrepreneurship through acquisition in the digital age: exploring website ownership patterns and motivations for selling",
+     "year": 2025,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411574102",
+     "title": "WE HAVE ALWAYS DONE IT THAT WAY — BARRIERS AND ENABLERS FOR THE TWIN TRANSFORMATION OF SMEs",
+     "year": 2025,
+     "sim": 0.78
+    }
+   ]
+  },
+  {
+   "id": "A5031694037",
+   "name": "Yi Yun Xie",
+   "institution": "Southwest Minzu University",
+   "fit": {
+    "a1": 0.688
+   },
+   "fit_best": 0.688,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 14,
+    "last_author_share": 0.38,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4414529479",
+     "title": "Ambidextrous Market Orientation and Digital Business Model Innovation",
+     "year": 2025,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4281713438",
+     "title": "Exploring how entrepreneurial orientation improve firm resilience in digital era: findings from sequential mediation and FsQCA",
+     "year": 2022,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4362582409",
+     "title": "Trade policy uncertainty and corporate innovation: evidence from resource dependence perspective",
+     "year": 2023,
+     "sim": 0.792
+    }
+   ]
+  },
+  {
+   "id": "A5069664159",
+   "name": "Jianmin Song",
+   "institution": "Chongqing University of Technology",
+   "fit": {
+    "a1": 0.681
+   },
+   "fit_best": 0.681,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 8,
+    "last_author_share": 0.29,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4297852782",
+     "title": "The choice and acquisition of external knowledge in startups: matching improvisation to strategic flexibility",
+     "year": 2022,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4281713438",
+     "title": "Exploring how entrepreneurial orientation improve firm resilience in digital era: findings from sequential mediation and FsQCA",
+     "year": 2022,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4415644382",
+     "title": "The value of cognitive bias: exploring the role of overconfidence and illusion of control in driving business model innovation",
+     "year": 2025,
+     "sim": 0.784
+    }
+   ]
+  },
+  {
+   "id": "A5071811688",
+   "name": "Rosa Caiazza",
+   "institution": "Parthenope University of Naples",
+   "fit": {
+    "a1": 0.677
+   },
+   "fit_best": 0.677,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 13,
+    "last_author_share": 0.42,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4411832317",
+     "title": "Resilience and Digitally-Advanced Entrepreneurship",
+     "year": 2025,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4294251180",
+     "title": "Developments in Entrepreneurial Finance and Technology",
+     "year": 2022,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4294251342",
+     "title": "Introduction to entrepreneurial finance and technology",
+     "year": 2022,
+     "sim": 0.792
+    }
+   ]
+  },
+  {
+   "id": "A5067283403",
+   "name": "David M. Gomulya",
+   "institution": "Singapore Management University",
+   "fit": {
+    "a1": 0.668
+   },
+   "fit_best": 0.668,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 10,
+    "last_author_share": 0.4,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2001, then none until 2011; career counted from 2011"
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400441381",
+     "title": "Growth Challenge, Platform, and Optimal Growth Rate",
+     "year": 2024,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3172346155",
+     "title": "Mitigating industry contagion effects from financial reporting fraud: A competitive dynamics perspective of non-errant rival firms exploiting product-market opportunities",
+     "year": 2021,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416675426",
+     "title": "Trading with the enemy: A coopetitive perspective of resource exchange at arm's length",
+     "year": 2025,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5025622743",
+   "name": "Rafał Kusa",
+   "institution": "AGH University of Krakow",
+   "fit": {
+    "a1": 0.66
+   },
+   "fit_best": 0.66,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 24,
+    "last_author_share": 0.19,
+    "supervises": 2,
+    "orcid_title": "Faculty of Management",
+    "note": "possible merged profile: 5 paper(s) in 2003-2009, then none until 2015; career counted from 2015"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4205895938",
+     "title": "How to sustain company growth in times of crisis: The mitigating role of entrepreneurial management",
+     "year": 2022,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412938081",
+     "title": "Entrepreneurial orientation and firm performance in tourism and hospitality firms: A configurational approach across different market conditions",
+     "year": 2025,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4410497349",
+     "title": "Building resilience in hotels: Unveiling the nexus of entrepreneurial orientation, firm performance and fear of crisis",
+     "year": 2025,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5078117070",
+   "name": "David Bruce Audretsch",
+   "institution": "Indiana University Bloomington",
+   "fit": {
+    "a1": 0.66
+   },
+   "fit_best": 0.66,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1983,
+    "career_years": 42,
+    "recent_papers": 132,
+    "last_author_share": 0.34,
+    "supervises": 10,
+    "orcid_title": "Distinguished Professor and Ameritech Chair of Economic Development",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4411832317",
+     "title": "Resilience and Digitally-Advanced Entrepreneurship",
+     "year": 2025,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4408054031",
+     "title": "Entrepreneurship in the context of permanent crisis: the role of community support",
+     "year": 2025,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4408320871",
+     "title": "Orchestration in Mature Entrepreneurial Ecosystems Towards a Circular Economy: A Dynamic Capabilities Approach",
+     "year": 2025,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5017566406",
+   "name": "Marcin Suder",
+   "institution": "AGH University of Krakow",
+   "fit": {
+    "a1": 0.653
+   },
+   "fit_best": 0.653,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 31,
+    "last_author_share": 0.2,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4412938081",
+     "title": "Entrepreneurial orientation and firm performance in tourism and hospitality firms: A configurational approach across different market conditions",
+     "year": 2025,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407254829",
+     "title": "Which Dimensions of Entrepreneurial Orientation Drive Firm Performance in Hostile Environments? Lessons From the Pandemic Crisis",
+     "year": 2024,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388694128",
+     "title": "Impact of entrepreneurial orientation on performance and moderating role of crisis perception: multi-method examination",
+     "year": 2023,
+     "sim": 0.791
+    }
+   ]
+  },
+  {
+   "id": "A5045249710",
+   "name": "Joanna Duda",
+   "institution": "AGH University of Krakow",
+   "fit": {
+    "a1": 0.651
+   },
+   "fit_best": 0.651,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 17,
+    "last_author_share": 0.35,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4205895938",
+     "title": "How to sustain company growth in times of crisis: The mitigating role of entrepreneurial management",
+     "year": 2022,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4307051922",
+     "title": "Entrepreneurial behaviors that shape performance in small family and non-family hotels during times of crisis",
+     "year": 2022,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407002508",
+     "title": "Mediating or moderating? Innovative approach to the role of flexibility in the relationship between entrepreneurial orientation and firm growth under different market conditions",
+     "year": 2025,
+     "sim": 0.787
+    }
+   ]
+  },
+  {
+   "id": "A5031474720",
+   "name": "Qinghua Xia",
+   "institution": "Wuhan University",
+   "fit": {
+    "a1": 0.648
+   },
+   "fit_best": 0.648,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 7,
+    "last_author_share": 0.25,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4281713438",
+     "title": "Exploring how entrepreneurial orientation improve firm resilience in digital era: findings from sequential mediation and FsQCA",
+     "year": 2022,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4362582409",
+     "title": "Trade policy uncertainty and corporate innovation: evidence from resource dependence perspective",
+     "year": 2023,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4408412040",
+     "title": "A research on the asymmetric impact of CEO power on open innovation",
+     "year": 2025,
+     "sim": 0.79
+    }
+   ]
+  },
+  {
+   "id": "A5079330825",
+   "name": "Mark David Drapeau",
+   "institution": "New York University",
+   "fit": {
+    "a1": 0.637
+   },
+   "fit_best": 0.637,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 26,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4411832317",
+     "title": "Resilience and Digitally-Advanced Entrepreneurship",
+     "year": 2025,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411832510",
+     "title": "Introduction: Resilience and digitally-advanced entrepreneurship",
+     "year": 2025,
+     "sim": 0.779
+    }
+   ]
+  },
+  {
+   "id": "A5092533155",
+   "name": "Lars Arvei Moen",
+   "institution": "Norwegian School of Economics",
+   "fit": {
+    "a1": 0.631
+   },
+   "fit_best": 0.631,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 2,
+    "recent_papers": 2,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2010, then none until 2023; career counted from 2023"
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385214354",
+     "title": "Diversify or Doubling Down: Choosing a Digital Growth Strategy",
+     "year": 2023,
+     "sim": 0.795
+    }
+   ]
+  },
+  {
+   "id": "A5059559347",
+   "name": "Nia Kurniati Bachtiar",
+   "institution": "Universitas Muhammadiyah Magelang",
+   "fit": {
+    "a1": 0.604
+   },
+   "fit_best": 0.604,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 14,
+    "last_author_share": 0.35,
+    "supervises": 5,
+    "orcid_title": "Lecturer",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4320488738",
+     "title": "Resilience as Bottom-Line Strategy Towards Business Sustainability: a Review",
+     "year": 2023,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4213061358",
+     "title": "THE BEHAVIOURAL DIMENSION OF SME’S OWNER ON AFFECTING THE FINANCIAL DECISIONS",
+     "year": 2022,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3203415245",
+     "title": "Digitalisation is (not) strategy for Micro Business Stability: TAM Extended Model",
+     "year": 2021,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
+   "id": "A5066536982",
+   "name": "José‐Miguel Gaspar",
+   "institution": "École Supérieure des Sciences Économiques et Commerciales",
+   "fit": {
+    "a1": 0.587
+   },
+   "fit_best": 0.587,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Professeur",
+    "note": "possible merged profile: 1 paper(s) in 1995, then none until 2004; career counted from 2004"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4402532612",
+     "title": "Digitalization and the performance of non-technological firms: Evidence from the COVID-19 and natural disaster shocks",
+     "year": 2024,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4226057369",
+     "title": "Size and Resilience of the Digital Economy",
+     "year": 2022,
+     "sim": 0.726
+    }
+   ]
+  },
+  {
+   "id": "A5071889456",
+   "name": "Sumingyue Wang",
+   "institution": "Shanghai University of Finance and Economics",
+   "fit": {
+    "a1": 0.531
+   },
+   "fit_best": 0.531,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4402532612",
+     "title": "Digitalization and the performance of non-technological firms: Evidence from the COVID-19 and natural disaster shocks",
+     "year": 2024,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4226057369",
+     "title": "Size and Resilience of the Digital Economy",
+     "year": 2022,
+     "sim": 0.726
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388037643",
+     "title": "Debt maturity structure and the quality of risk disclosures",
+     "year": 2023,
+     "sim": 0.707
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5023850919": null,
+  "A5079111748": null
+ },
+ "n_close": 24,
+ "truth_funnel": {
+  "A5023850919": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5079111748": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

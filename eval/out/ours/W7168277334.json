@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:24:29Z",
+ "created": "2026-12-12T19:51:57Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 20,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 6,
-  "papers_read": 1753,
-  "people_scored": 120,
-  "cost_usd": 0.0119,
-  "seconds": 64.7,
+  "searches": 7,
+  "whole_text_papers": 50,
+  "papers_read": 1806,
+  "people_scored": 123,
+  "cost_usd": 0.0,
+  "seconds": 0.7,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 65,
-  "cache_hits": 1,
-  "openalex_budget_left_usd": 0.467,
-  "papers_embedded_now": 1546,
-  "llm_calls": 9,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 664,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 11.18,
-   "search": 8.92,
-   "embed_part": 38.22,
-   "works_and_embed": 39.57,
-   "score": 0.03,
-   "entities": 0.83,
-   "seniority": 4.13,
-   "network": 0.07,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 0.48,
+   "embedding_only": 0.45,
+   "search_works_embed": 0.57,
+   "score": 0.02,
+   "entities": 0.03,
+   "seniority": 0.02,
+   "network": 0.02,
+   "why_wait": 0.0
   },
   "before_year": 2026,
-  "eval_seconds": 64.81,
-  "pipeline_sha1": "3d4cc54d78"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.66,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,18 +75,18 @@
    "label": "Platform Governance",
    "query": "Platform owners with substantial market power set ecosystem rules, such as commission fees and anti-steering provisions, that shape value capture and constrain complementors. We examine how platform governance rules are designed, contested, and changed over time.",
    "papers_found": 50,
-   "n_close": 68,
+   "n_close": 72,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 68 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 72 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Complementor Strategy",
    "query": "Complementors in platform ecosystems face power asymmetries with platform owners. We study how app developers respond to unfavorable platform terms and how large complementors leverage their position to influence ecosystem rules.",
    "papers_found": 50,
-   "n_close": 64,
+   "n_close": 67,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 64 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 67 close (fit >= 0.4)"
   },
   {
    "id": "a3",
@@ -86,7 +95,7 @@
    "papers_found": 50,
    "n_close": 0,
    "thin": true,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 0 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 0 close (fit >= 0.4)"
   },
   {
    "id": "a4",
@@ -95,16 +104,16 @@
    "papers_found": 50,
    "n_close": 0,
    "thin": true,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 0 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 0 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Digital Platform Regulation",
    "query": "Antitrust and regulatory interventions in digital markets address gatekeeper power of app stores. We analyze how policy and litigation shape platform conduct and the conditions for fair competition among app developers.",
    "papers_found": 50,
-   "n_close": 57,
+   "n_close": 59,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 57 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 59 close (fit >= 0.4)"
   },
   {
    "id": "a6",
@@ -113,7 +122,7 @@
    "papers_found": 50,
    "n_close": 3,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 3 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 3 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -162,37 +171,38 @@
   ]
  },
  "top_overall": [
-  "A5034801924",
+  "A5054755887",
+  "A5015408997",
   "A5040116158",
   "A5067238947",
-  "A5071937045",
-  "A5149972281",
-  "A5054755887",
   "A5059313887",
-  "A5030014333",
-  "A5077958375",
-  "A5015408997",
-  "A5057813535",
-  "A5002990219",
-  "A5020737209",
   "A5057530637",
+  "A5077958375",
+  "A5034116139",
+  "A5002990219",
+  "A5101598951",
   "A5010564871",
-  "A5048877954",
-  "A5072361264",
-  "A5030046393",
   "A5055342328",
-  "A5059862266"
+  "A5066574870",
+  "A5048877954",
+  "A5058010478",
+  "A5046109857",
+  "A5034801924",
+  "A5015511003",
+  "A5054941904",
+  "A5100353454"
  ],
  "teams": {
   "supervisor": {
    "members": [
-    "A5034801924",
+    "A5054755887",
+    "A5071937045",
     "A5076814225"
    ],
    "covers": {
-    "a1": "A5034801924",
-    "a2": "A5034801924",
-    "a5": "A5034801924",
+    "a1": "A5054755887",
+    "a2": "A5054755887",
+    "a5": "A5071937045",
     "a6": "A5076814225"
    },
    "missing": [
@@ -202,15 +212,15 @@
   },
   "reviewer": {
    "members": [
-    "A5034801924",
+    "A5054755887",
+    "A5071937045",
     "A5076814225",
-    "A5040116158",
     "A5149972281"
    ],
    "covers": {
-    "a1": "A5040116158",
+    "a1": "A5149972281",
     "a2": "A5149972281",
-    "a5": "A5034801924",
+    "a5": "A5071937045",
     "a6": "A5076814225"
    },
    "missing": [
@@ -221,13 +231,14 @@
   },
   "collaborator": {
    "members": [
-    "A5034801924",
+    "A5054755887",
+    "A5071937045",
     "A5076814225"
    ],
    "covers": {
-    "a1": "A5034801924",
-    "a2": "A5034801924",
-    "a5": "A5034801924",
+    "a1": "A5054755887",
+    "a2": "A5054755887",
+    "a5": "A5071937045",
     "a6": "A5076814225"
    },
    "missing": [
@@ -240,62 +251,65 @@
   {
    "id": 1,
    "members": [
-    "A5002990219",
     "A5005383594",
+    "A5010564871",
     "A5020737209",
     "A5023670710",
     "A5030014333",
+    "A5034116139",
     "A5034801924",
-    "A5054755887",
-    "A5057530637",
     "A5057813535",
+    "A5058010478",
     "A5059313887",
     "A5071937045",
-    "A5078302301"
+    "A5077958375",
+    "A5078302301",
+    "A5100334639",
+    "A5101598951"
    ],
-   "label": null
+   "label": "Complementor Strategy"
   },
   {
    "id": 2,
    "members": [
-    "A5004176528",
-    "A5030046393",
-    "A5032393005",
-    "A5042865218",
-    "A5049048677",
-    "A5072361264"
+    "A5002990219",
+    "A5009489720",
+    "A5042204824",
+    "A5054755887",
+    "A5057530637",
+    "A5066574870"
    ],
-   "label": null
+   "label": "Complementor Strategy"
   },
   {
    "id": 3,
    "members": [
     "A5015408997",
     "A5020194502",
+    "A5041482677",
     "A5046109857",
     "A5048877954"
    ],
-   "label": "University of Bern"
+   "label": "Complementor Strategy"
   },
   {
    "id": 4,
-   "members": [
-    "A5010564871",
-    "A5058010478",
-    "A5077958375",
-    "A5100334639"
-   ],
-   "label": null
-  },
-  {
-   "id": 5,
    "members": [
     "A5015152101",
     "A5044270621",
     "A5110064297",
     "A5112960397"
    ],
-   "label": null
+   "label": "Platform Governance"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5030046393",
+    "A5049048677",
+    "A5072361264"
+   ],
+   "label": "Digital Platform Regulation"
   },
   {
    "id": 6,
@@ -304,7 +318,7 @@
     "A5054941904",
     "A5100353454"
    ],
-   "label": "Tilburg University"
+   "label": "Complementor Strategy"
   },
   {
    "id": 7,
@@ -313,7 +327,7 @@
     "A5014136509",
     "A5046574356"
    ],
-   "label": "Yale University"
+   "label": "Digital Platform Regulation"
   },
   {
    "id": 8,
@@ -322,7 +336,7 @@
     "A5100345417",
     "A5101694294"
    ],
-   "label": null
+   "label": "Platform Governance"
   },
   {
    "id": 9,
@@ -331,7 +345,7 @@
     "A5007592085",
     "A5026713109"
    ],
-   "label": null
+   "label": "Digital Platform Regulation"
   },
   {
    "id": 10,
@@ -340,7 +354,7 @@
     "A5019086648",
     "A5072290859"
    ],
-   "label": null
+   "label": "Platform Governance"
   },
   {
    "id": 11,
@@ -348,7 +362,7 @@
     "A5103111704",
     "A5149972281"
    ],
-   "label": "University of St.Gallen"
+   "label": "Complementor Strategy"
   },
   {
    "id": 12,
@@ -356,7 +370,7 @@
     "A5040116158",
     "A5067238947"
    ],
-   "label": null
+   "label": "Platform Governance"
   },
   {
    "id": 13,
@@ -364,7 +378,7 @@
     "A5038245028",
     "A5085201926"
    ],
-   "label": null
+   "label": "Digital Platform Regulation"
   },
   {
    "id": 14,
@@ -372,147 +386,165 @@
     "A5052415199",
     "A5053285587"
    ],
-   "label": null
+   "label": "Digital Platform Regulation"
   },
   {
    "id": 15,
    "members": [
-    "A5069522319",
-    "A5088339309"
+    "A5046646633",
+    "A5056629087"
    ],
-   "label": null
+   "label": "Platform Governance"
   },
   {
    "id": 16,
    "members": [
-    "A5046646633",
-    "A5056629087"
+    "A5011857931",
+    "A5076814225"
    ],
-   "label": null
+   "label": "Complementor Strategy"
   },
   {
    "id": 17,
    "members": [
-    "A5011857931",
-    "A5076814225"
+    "A5006053551",
+    "A5074830740"
    ],
-   "label": null
+   "label": "Complementor Strategy"
   },
   {
    "id": 18,
    "members": [
-    "A5006053551",
-    "A5074830740"
+    "A5035479203"
    ],
-   "label": null
+   "label": "Platform Governance"
   },
   {
    "id": 19,
    "members": [
-    "A5035479203"
+    "A5055342328"
    ],
-   "label": null
+   "label": "Complementor Strategy"
   },
   {
    "id": 20,
    "members": [
-    "A5055342328"
+    "A5059862266"
    ],
-   "label": null
+   "label": "Platform Governance"
   },
   {
    "id": 21,
    "members": [
-    "A5059862266"
+    "A5021877065"
    ],
-   "label": null
+   "label": "Digital Platform Regulation"
   },
   {
    "id": 22,
    "members": [
-    "A5021877065"
+    "A5008671733"
    ],
-   "label": null
+   "label": "Digital Platform Regulation"
   },
   {
    "id": 23,
    "members": [
-    "A5008671733"
+    "A5004176528"
    ],
-   "label": null
+   "label": "Platform Governance"
   },
   {
    "id": 24,
    "members": [
     "A5024718210"
    ],
-   "label": null
+   "label": "Platform Governance"
   },
   {
    "id": 25,
    "members": [
-    "A5027542699"
+    "A5032393005"
    ],
-   "label": null
+   "label": "Digital Platform Regulation"
   },
   {
    "id": 26,
    "members": [
-    "A5103988401"
+    "A5027542699"
    ],
-   "label": null
+   "label": "Complementor Strategy"
   },
   {
    "id": 27,
    "members": [
-    "A5018951614"
+    "A5103988401"
    ],
-   "label": null
+   "label": "Complementor Strategy"
   },
   {
    "id": 28,
    "members": [
-    "A5024005463"
+    "A5018951614"
    ],
-   "label": null
+   "label": "Platform Governance"
   },
   {
    "id": 29,
    "members": [
-    "A5061028262"
+    "A5024005463"
    ],
-   "label": null
+   "label": "Complementor Strategy"
   },
   {
    "id": 30,
    "members": [
-    "A5055236691"
+    "A5061028262"
    ],
-   "label": null
+   "label": "Platform Governance"
   },
   {
    "id": 31,
    "members": [
-    "A5059145688"
+    "A5088843958"
    ],
-   "label": null
+   "label": "Platform Governance"
   },
   {
    "id": 32,
    "members": [
-    "A5078746535"
+    "A5055236691"
    ],
-   "label": null
+   "label": "Platform Governance"
   },
   {
    "id": 33,
    "members": [
+    "A5059145688"
+   ],
+   "label": "Platform Governance"
+  },
+  {
+   "id": 34,
+   "members": [
+    "A5078746535"
+   ],
+   "label": "Platform Governance"
+  },
+  {
+   "id": 35,
+   "members": [
     "A5073999996"
    ],
-   "label": null
+   "label": "Historical Process Research"
   }
  ],
  "coauthor_edges": [
+  [
+   "A5002990219",
+   "A5009489720",
+   1
+  ],
   [
    "A5002990219",
    "A5054755887",
@@ -524,6 +556,11 @@
    4
   ],
   [
+   "A5002990219",
+   "A5066574870",
+   1
+  ],
+  [
    "A5003960549",
    "A5007592085",
    7
@@ -532,11 +569,6 @@
    "A5003960549",
    "A5026713109",
    6
-  ],
-  [
-   "A5004176528",
-   "A5042865218",
-   3
   ],
   [
    "A5005383594",
@@ -581,6 +613,21 @@
   [
    "A5009232748",
    "A5072290859",
+   1
+  ],
+  [
+   "A5009489720",
+   "A5054755887",
+   1
+  ],
+  [
+   "A5009489720",
+   "A5057530637",
+   1
+  ],
+  [
+   "A5009489720",
+   "A5066574870",
    1
   ],
   [
@@ -640,6 +687,11 @@
   ],
   [
    "A5015408997",
+   "A5041482677",
+   2
+  ],
+  [
+   "A5015408997",
    "A5046109857",
    3
   ],
@@ -684,14 +736,14 @@
    1
   ],
   [
+   "A5023670710",
+   "A5101598951",
+   1
+  ],
+  [
    "A5030014333",
    "A5034801924",
    6
-  ],
-  [
-   "A5030046393",
-   "A5042865218",
-   1
   ],
   [
    "A5030046393",
@@ -699,8 +751,8 @@
    2
   ],
   [
-   "A5032393005",
-   "A5042865218",
+   "A5034116139",
+   "A5101598951",
    1
   ],
   [
@@ -729,6 +781,11 @@
    1
   ],
   [
+   "A5034801924",
+   "A5101598951",
+   1
+  ],
+  [
    "A5038245028",
    "A5085201926",
    6
@@ -737,6 +794,21 @@
    "A5040116158",
    "A5067238947",
    4
+  ],
+  [
+   "A5041482677",
+   "A5048877954",
+   1
+  ],
+  [
+   "A5042204824",
+   "A5054755887",
+   1
+  ],
+  [
+   "A5042204824",
+   "A5066574870",
+   1
   ],
   [
    "A5044270621",
@@ -779,6 +851,11 @@
    1
   ],
   [
+   "A5054755887",
+   "A5066574870",
+   4
+  ],
+  [
    "A5054941904",
    "A5100353454",
    3
@@ -786,6 +863,11 @@
   [
    "A5057530637",
    "A5059313887",
+   1
+  ],
+  [
+   "A5057530637",
+   "A5066574870",
    1
   ],
   [
@@ -809,11 +891,6 @@
    1
   ],
   [
-   "A5069522319",
-   "A5088339309",
-   3
-  ],
-  [
    "A5077958375",
    "A5078302301",
    1
@@ -824,8 +901,23 @@
    11
   ],
   [
+   "A5077958375",
+   "A5101598951",
+   1
+  ],
+  [
    "A5078302301",
    "A5100334639",
+   1
+  ],
+  [
+   "A5078302301",
+   "A5101598951",
+   1
+  ],
+  [
+   "A5100334639",
+   "A5101598951",
    1
   ],
   [
@@ -856,6 +948,7 @@
     "a5": 0.452
    },
    "fit_best": 1.0,
+   "whole_rank": 2,
    "aspects_covered": [
     "a2",
     "a1",
@@ -868,7 +961,7 @@
     "recent_papers": 4,
     "last_author_share": 0.14,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
    "circle": 3,
@@ -907,6 +1000,7 @@
     "a5": 0.642
    },
    "fit_best": 0.982,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -958,6 +1052,7 @@
     "a5": 0.443
    },
    "fit_best": 0.977,
+   "whole_rank": 20,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1009,6 +1104,7 @@
     "a5": 0.639
    },
    "fit_best": 0.968,
+   "whole_rank": 5,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1021,7 +1117,7 @@
     "recent_papers": 14,
     "last_author_share": 0.41,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Academic, Associate Professor",
     "note": null
    },
    "circle": 1,
@@ -1060,6 +1156,7 @@
     "a5": 0.6
    },
    "fit_best": 0.965,
+   "whole_rank": 3,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1075,7 +1172,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -1111,6 +1208,7 @@
     "a5": 0.423
    },
    "fit_best": 0.939,
+   "whole_rank": 20,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1162,6 +1260,7 @@
     "a5": 0.827
    },
    "fit_best": 0.931,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1172,9 +1271,9 @@
     "first_year": 1997,
     "career_years": 28,
     "recent_papers": 26,
-    "last_author_share": 0.28,
+    "last_author_share": 0.27,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Chaired Professor of Digital Economy",
     "note": null
    },
    "circle": 1,
@@ -1213,6 +1312,7 @@
     "a5": 0.928
    },
    "fit_best": 0.928,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a2",
@@ -1264,6 +1364,7 @@
     "a5": 0.596
    },
    "fit_best": 0.914,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1315,6 +1416,7 @@
     "a5": 0.545
    },
    "fit_best": 0.906,
+   "whole_rank": 14,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1330,7 +1432,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1366,6 +1468,7 @@
     "a5": 0.605
    },
    "fit_best": 0.905,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1408,6 +1511,110 @@
    ]
   },
   {
+   "id": "A5034116139",
+   "name": "Hye Young Kang",
+   "institution": "Ewha Womans University",
+   "fit": {
+    "a1": 0.745,
+    "a2": 0.905,
+    "a5": 0.601
+   },
+   "fit_best": 0.905,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1991,
+    "career_years": 34,
+    "recent_papers": 5,
+    "last_author_share": 0.17,
+    "supervises": 0,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4393231626",
+     "title": "How optimal distinctiveness shapes platform complementors' adoption of boundary resources",
+     "year": 2024,
+     "sim": 0.869
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4281666293",
+     "title": "Platform Owner Entry Into Complementor Spaces Under Different Governance Modes",
+     "year": 2022,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4416003217",
+     "title": "Uncovering App Diversity in Managing Consumer Experience: Implications for Platform Entrepreneurs",
+     "year": 2025,
+     "sim": 0.789
+    }
+   ]
+  },
+  {
+   "id": "A5066574870",
+   "name": "Cameron D. Miller",
+   "institution": "Syracuse University",
+   "fit": {
+    "a1": 0.735,
+    "a2": 0.899,
+    "a5": 0.601
+   },
+   "fit_best": 0.899,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 7,
+    "last_author_share": 0.18,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4316371193",
+     "title": "Growing platforms within platforms: How platforms manage the adoption of complementor products in the presence of network effects?",
+     "year": 2023,
+     "sim": 0.876
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3183254655",
+     "title": "Platforms and Ecosystems: Building and Sustaining Competitive Advantages",
+     "year": 2021,
+     "sim": 0.832
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4391881445",
+     "title": "Product digitization and differentiation strategy change: Evidence from the book publishing industry",
+     "year": 2024,
+     "sim": 0.758
+    }
+   ]
+  },
+  {
    "id": "A5035479203",
    "name": "Tat‐How Teh",
    "institution": "Nanyang Technological University",
@@ -1417,6 +1624,7 @@
     "a5": 0.683
    },
    "fit_best": 0.876,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1429,10 +1637,10 @@
     "recent_papers": 4,
     "last_author_share": 0.38,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 19,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -1468,6 +1676,7 @@
     "a5": 0.802
    },
    "fit_best": 0.87,
+   "whole_rank": 25,
    "aspects_covered": [
     "a1",
     "a2",
@@ -1480,8 +1689,8 @@
     "recent_papers": 2,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
    },
    "circle": 12,
    "conflict": null,
@@ -1519,6 +1728,7 @@
     "a5": 0.802
    },
    "fit_best": 0.87,
+   "whole_rank": 25,
    "aspects_covered": [
     "a1",
     "a2",
@@ -1563,13 +1773,14 @@
   {
    "id": "A5002990219",
    "name": "Ahmadreza Mostajabi",
-   "institution": "Singapore Management University",
+   "institution": "London Business School",
    "fit": {
     "a1": 0.695,
     "a2": 0.867,
     "a5": 0.674
    },
    "fit_best": 0.867,
+   "whole_rank": 4,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1582,10 +1793,10 @@
     "recent_papers": 5,
     "last_author_share": 0.5,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor of Strategy and Entrepreneurship",
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -1614,13 +1825,14 @@
   {
    "id": "A5057530637",
    "name": "Aldona Kapacinskaite",
-   "institution": "INSEAD",
+   "institution": "Bocconi University",
    "fit": {
     "a1": 0.695,
     "a2": 0.867,
     "a5": 0.651
    },
    "fit_best": 0.867,
+   "whole_rank": 1,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1633,10 +1845,10 @@
     "recent_papers": 9,
     "last_author_share": 0.2,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -1663,6 +1875,58 @@
    ]
   },
   {
+   "id": "A5101598951",
+   "name": "Fernando F. Suárez",
+   "institution": "Northeastern University",
+   "fit": {
+    "a1": 0.831,
+    "a2": 0.862,
+    "a5": 0.573
+   },
+   "fit_best": 0.862,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1988,
+    "career_years": 37,
+    "recent_papers": 10,
+    "last_author_share": 0.42,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4281666293",
+     "title": "Platform Owner Entry Into Complementor Spaces Under Different Governance Modes",
+     "year": 2022,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416001801",
+     "title": "Platform Ecosystem Lifecycles",
+     "year": 2025,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4385213841",
+     "title": "Flying in Flocks? How Platform Entry Influences Firm Strategies in Traditional Industries?",
+     "year": 2023,
+     "sim": 0.79
+    }
+   ]
+  },
+  {
    "id": "A5057813535",
    "name": "Patrick Rey",
    "institution": "Toulouse School of Economics",
@@ -1672,6 +1936,7 @@
     "a5": 0.853
    },
    "fit_best": 0.853,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a2",
@@ -1684,7 +1949,7 @@
     "recent_papers": 8,
     "last_author_share": 0.5,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor of economics",
     "note": null
    },
    "circle": 1,
@@ -1714,6 +1979,56 @@
    ]
   },
   {
+   "id": "A5041482677",
+   "name": "Thomas Kude",
+   "institution": "University of Bamberg",
+   "fit": {
+    "a1": 0.678,
+    "a2": 0.851
+   },
+   "fit_best": 0.851,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 3,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2002, then none until 2008; career counted from 2008"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4400011026",
+     "title": "Responding to platform owner moves: A 14‐year qualitative study of four enterprise software complementors",
+     "year": 2024,
+     "sim": 0.897
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4376275143",
+     "title": "Platform governance as a social movement",
+     "year": 2023,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4320715408",
+     "title": "How deadline orientation and architectural modularity influence software quality and job satisfaction",
+     "year": 2023,
+     "sim": 0.789
+    }
+   ]
+  },
+  {
    "id": "A5023670710",
    "name": "Richard Tee",
    "institution": "University of Surrey",
@@ -1723,6 +2038,7 @@
     "a5": 0.429
    },
    "fit_best": 0.841,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2",
@@ -1735,7 +2051,7 @@
     "recent_papers": 1,
     "last_author_share": 0.75,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Senior Clinical Lecturer",
     "note": null
    },
    "circle": 1,
@@ -1774,6 +2090,7 @@
     "a5": 0.501
    },
    "fit_best": 0.84,
+   "whole_rank": 10,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1789,7 +2106,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 20,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -1825,6 +2142,7 @@
     "a5": 0.58
    },
    "fit_best": 0.831,
+   "whole_rank": 14,
    "aspects_covered": [
     "a1",
     "a2",
@@ -1840,7 +2158,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1985, then none until 2003; career counted from 2003"
    },
-   "circle": 4,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1867,66 +2185,16 @@
    ]
   },
   {
-   "id": "A5030046393",
-   "name": "Martin Peitz",
-   "institution": "University of Mannheim",
-   "fit": {
-    "a1": 0.831,
-    "a2": 0.587,
-    "a5": 0.707
-   },
-   "fit_best": 0.831,
-   "aspects_covered": [
-    "a1",
-    "a5",
-    "a2"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1995,
-    "career_years": 30,
-    "recent_papers": 19,
-    "last_author_share": 0.75,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 1989, then none until 1995; career counted from 1995"
-   },
-   "circle": 2,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4408506156",
-     "title": "Governance and Regulation of Platforms",
-     "year": 2025,
-     "sim": 0.857
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4394824177",
-     "title": "Denial of interoperability and future first-party entry",
-     "year": 2024,
-     "sim": 0.81
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4412955684",
-     "title": "Asymmetric Platform Oligopoly",
-     "year": 2025,
-     "sim": 0.78
-    }
-   ]
-  },
-  {
    "id": "A5072361264",
    "name": "Oscar Borgogno",
-   "institution": "George Washington University",
+   "institution": "Bank of Italy",
    "fit": {
     "a1": 0.789,
     "a2": 0.551,
     "a5": 0.828
    },
    "fit_best": 0.828,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -1939,10 +2207,10 @@
     "recent_papers": 12,
     "last_author_share": 0.12,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "PhD Student",
     "note": null
    },
-   "circle": 2,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1961,10 +2229,10 @@
     },
     {
      "aspect": "a2",
-     "work_id": "W7249801645",
-     "title": "Data governance and the regulation of the platform economy",
-     "year": 2021,
-     "sim": 0.762
+     "work_id": "W4381301021",
+     "title": "Making Decentralized Autonomous Organizations (DAOs) Fit for Legal Life: Mind the Gap",
+     "year": 2023,
+     "sim": 0.718
     }
    ]
   },
@@ -1978,6 +2246,7 @@
     "a5": 0.823
    },
    "fit_best": 0.823,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -2029,6 +2298,7 @@
     "a5": 0.818
    },
    "fit_best": 0.818,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -2080,6 +2350,7 @@
     "a5": 0.79
    },
    "fit_best": 0.79,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -2092,7 +2363,7 @@
     "recent_papers": 6,
     "last_author_share": 0.14,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor of AI, Technology and the Law",
     "note": null
    },
    "circle": 14,
@@ -2122,53 +2393,54 @@
    ]
   },
   {
-   "id": "A5059862266",
-   "name": "Pawel Popiel",
-   "institution": "Washington State University",
+   "id": "A5058010478",
+   "name": "Jingtao Yi",
+   "institution": "Renmin University of China",
    "fit": {
-    "a1": 0.783,
-    "a2": 0.592,
-    "a5": 0.73
+    "a1": 0.774,
+    "a2": 0.738,
+    "a5": 0.484
    },
-   "fit_best": 0.783,
+   "fit_best": 0.774,
+   "whole_rank": 14,
    "aspects_covered": [
     "a1",
-    "a5",
-    "a2"
+    "a2",
+    "a5"
    ],
-   "band": "mid",
+   "band": "senior",
    "seniority": {
-    "first_year": 2015,
-    "career_years": 10,
-    "recent_papers": 10,
-    "last_author_share": 0.11,
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 13,
+    "last_author_share": 0.15,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 21,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W3200534237",
-     "title": "EMERGENT GOVERNANCE: COMPETITION POLICY AS PLATFORM REGULATION",
+     "work_id": "W3114481013",
+     "title": "Platform Governance Design in Platform Ecosystems: Implications for Complementors’ Multihoming Decision",
      "year": 2021,
-     "sim": 0.829
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4312091789",
-     "title": "The Push to Regulate Digital Markets and Services",
-     "year": 2022,
-     "sim": 0.82
+     "sim": 0.867
     },
     {
      "aspect": "a2",
-     "work_id": "W4411180899",
-     "title": "Platforms, Power, and Friction",
+     "work_id": "W4416001416",
+     "title": "Home-Country Platform Ecosystem Spillover Into International Markets",
      "year": 2025,
-     "sim": 0.783
+     "sim": 0.761
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4401253296",
+     "title": "Network effects, word of mouth, and entry performance: A study of digital freemium products",
+     "year": 2024,
+     "sim": 0.75
     }
    ]
   },
@@ -2182,6 +2454,7 @@
     "a5": 0.769
    },
    "fit_best": 0.769,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -2192,12 +2465,12 @@
     "first_year": 2002,
     "career_years": 23,
     "recent_papers": 22,
-    "last_author_share": 0.75,
+    "last_author_share": 0.77,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 22,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -2224,6 +2497,162 @@
    ]
   },
   {
+   "id": "A5015511003",
+   "name": "Xavier Martín",
+   "institution": "Tilburg University",
+   "fit": {
+    "a1": 0.643,
+    "a2": 0.763,
+    "a5": 0.467
+   },
+   "fit_best": 0.763,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1982,
+    "career_years": 43,
+    "recent_papers": 14,
+    "last_author_share": 0.57,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 1972-1975, then none until 1982; career counted from 1982"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4416007252",
+     "title": "Genre Dynamics and Strategic Entry into Submarkets: Unveiling the Motives for Platform Owner Entry",
+     "year": 2025,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385211621",
+     "title": "First-Party Complement Provision: Effects of Genre Development and Complementor Multihoming",
+     "year": 2023,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4410235038",
+     "title": "Board effectiveness and internalization benefits: Theory and evidence from value creation in cross‐border acquisitions",
+     "year": 2025,
+     "sim": 0.725
+    }
+   ]
+  },
+  {
+   "id": "A5054941904",
+   "name": "Niels Noorderhaven",
+   "institution": "Tilburg University",
+   "fit": {
+    "a1": 0.628,
+    "a2": 0.763,
+    "a5": 0.448
+   },
+   "fit_best": 0.763,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 35,
+    "recent_papers": 21,
+    "last_author_share": 0.13,
+    "supervises": 2,
+    "orcid_title": "Emeritus Professor",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4416007252",
+     "title": "Genre Dynamics and Strategic Entry into Submarkets: Unveiling the Motives for Platform Owner Entry",
+     "year": 2025,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385211621",
+     "title": "First-Party Complement Provision: Effects of Genre Development and Complementor Multihoming",
+     "year": 2023,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4400441358",
+     "title": "“Strings of Tensions Waiting to be Struck”—Towards a Paradox Perspective on Post-Merger Integration",
+     "year": 2024,
+     "sim": 0.701
+    }
+   ]
+  },
+  {
+   "id": "A5100353454",
+   "name": "Xiaowei Zhang",
+   "institution": "Tilburg University",
+   "fit": {
+    "a1": 0.628,
+    "a2": 0.763,
+    "a5": 0.448
+   },
+   "fit_best": 0.763,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 6,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4416007252",
+     "title": "Genre Dynamics and Strategic Entry into Submarkets: Unveiling the Motives for Platform Owner Entry",
+     "year": 2025,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385211621",
+     "title": "First-Party Complement Provision: Effects of Genre Development and Complementor Multihoming",
+     "year": 2023,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4400440918",
+     "title": "How Complementors Respond to First-Party Complement Provision: The Moderating Role of Multihoming",
+     "year": 2024,
+     "sim": 0.7
+    }
+   ]
+  },
+  {
    "id": "A5076814225",
    "name": "Christof Brandtner",
    "institution": "École de management de Lyon",
@@ -2233,6 +2662,7 @@
     "a6": 0.431
    },
    "fit_best": 0.483,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a6",
@@ -2245,10 +2675,10 @@
     "recent_papers": 19,
     "last_author_share": 0.24,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 17,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -2277,12 +2707,13 @@
   {
    "id": "A5011857931",
    "name": "Bhargav Srinivasa Desikan",
-   "institution": "University of Oxford",
+   "institution": "École Polytechnique Fédérale de Lausanne",
    "fit": {
     "a2": 0.472,
     "a6": 0.404
    },
    "fit_best": 0.472,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a6"
@@ -2294,10 +2725,10 @@
     "recent_papers": 9,
     "last_author_share": 0.42,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "AI and Technology Lead",
     "note": null
    },
-   "circle": 17,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -2326,11 +2757,12 @@
   {
    "id": "A5073999996",
    "name": "Hannele M J Seeck",
-   "institution": "Lappeenranta-Lahti University of Technology",
+   "institution": "London School of Economics and Political Science",
    "fit": {
     "a6": 0.407
    },
    "fit_best": 0.407,
+   "whole_rank": null,
    "aspects_covered": [
     "a6"
    ],
@@ -2341,10 +2773,10 @@
     "recent_papers": 14,
     "last_author_share": 0.3,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professor (tenured)",
     "note": null
    },
-   "circle": 33,
+   "circle": 35,
    "conflict": null,
    "evidence": [
     {
@@ -2372,10 +2804,32 @@
   }
  ],
  "truth_ranks": {
-  "A5015408997": 10,
-  "A5041482677": null,
+  "A5015408997": 2,
+  "A5041482677": 28,
   "A5067893660": null,
   "A5064620160": null
  },
- "n_close": 76
+ "n_close": 80,
+ "truth_funnel": {
+  "A5015408997": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5041482677": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5067893660": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5064620160": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

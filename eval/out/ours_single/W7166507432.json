@@ -1,0 +1,1303 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:52:07Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 320,
+  "people_scored": 26,
+  "cost_usd": 0.0,
+  "seconds": 0.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 126,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.04,
+   "embedding_only": 0.02,
+   "search_works_embed": 0.09,
+   "score": 0.09,
+   "entities": 0.01,
+   "seniority": 0.0,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2026,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.2,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Marketing brand alliances are consumer-facing collaborations in which brands are jointly presented through shared offerings or campaigns. Despite their widespread use, the systematic discovery and evaluation of such opportunities remains challenging because managers must screen vast combinatoric candidates to identify the few truly promising alliance opportunities. This study proposes brand alliance network exploitation (BANE), a sociotechnical framework that leverages information networks derived from digital user traces for market-wide, ex ante alliance opportunity discovery with execution guidance. BANE integrates off-line brand attributes, online consumer comention signals, and network embeddings to predict alliance opportunities; validates predictions through consumer and brand manager surveys; qualifies positive, nonmaterialized opportunities through the BANE matrix; and generates marketing mix execution guidance. Temporal holdout testing demonstrates that BANE predicts future alliances from preannouncement signals, and stakeholder surveys show that BANE-identified opportunities are perceived as significantly more promising than controls. For brand managers, BANE offers a scalable, data-driven alternative to survey-based alliance search for partner selection, portfolio-level collaboration strategy, and campaign execution. For investors, agencies, and consultancies, BANE provides systematic and timely signals of emerging alliances and evolving brand connections across",
+   "papers_found": 50,
+   "n_close": 22,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 22 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5001482484",
+   "A5017673034",
+   "A5020750294",
+   "A5017788815",
+   "A5009139162",
+   "A5062039389",
+   "A5026887274",
+   "A5017502012",
+   "A5045675682",
+   "A5073788645"
+  ]
+ },
+ "top_overall": [
+  "A5017673034",
+  "A5020750294",
+  "A5017788815",
+  "A5001482484",
+  "A5026887274",
+  "A5085925092",
+  "A5009139162",
+  "A5080996343",
+  "A5068672240",
+  "A5062039389",
+  "A5051390969",
+  "A5084220553",
+  "A5084077919",
+  "A5014223717",
+  "A5017502012",
+  "A5045675682",
+  "A5073788645",
+  "A5103186297",
+  "A5016233537",
+  "A5109486190"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5017788815"
+   ],
+   "covers": {
+    "a1": "A5017788815"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5017673034",
+    "A5001482484",
+    "A5020750294"
+   ],
+   "covers": {
+    "a1": "A5001482484"
+   },
+   "missing": [],
+   "early_pick": "A5017673034"
+  },
+  "collaborator": {
+   "members": [
+    "A5017673034"
+   ],
+   "covers": {
+    "a1": "A5017673034"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5016233537",
+    "A5058068779",
+    "A5062039389",
+    "A5075328544",
+    "A5109486190"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5017502012",
+    "A5045675682",
+    "A5073788645",
+    "A5103186297"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5001482484",
+    "A5026887274",
+    "A5068672240"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5017673034",
+    "A5017788815",
+    "A5020750294"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5009139162",
+    "A5084077919",
+    "A5084220553"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5014223717",
+    "A5080996343"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5085925092"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5051390969"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5001482484",
+   "A5026887274",
+   1
+  ],
+  [
+   "A5001482484",
+   "A5068672240",
+   1
+  ],
+  [
+   "A5009139162",
+   "A5084077919",
+   1
+  ],
+  [
+   "A5009139162",
+   "A5084220553",
+   1
+  ],
+  [
+   "A5014223717",
+   "A5080996343",
+   4
+  ],
+  [
+   "A5016233537",
+   "A5058068779",
+   1
+  ],
+  [
+   "A5016233537",
+   "A5062039389",
+   1
+  ],
+  [
+   "A5016233537",
+   "A5075328544",
+   1
+  ],
+  [
+   "A5016233537",
+   "A5109486190",
+   1
+  ],
+  [
+   "A5017502012",
+   "A5045675682",
+   4
+  ],
+  [
+   "A5017502012",
+   "A5073788645",
+   5
+  ],
+  [
+   "A5017502012",
+   "A5103186297",
+   2
+  ],
+  [
+   "A5017673034",
+   "A5017788815",
+   2
+  ],
+  [
+   "A5017673034",
+   "A5020750294",
+   5
+  ],
+  [
+   "A5017788815",
+   "A5020750294",
+   2
+  ],
+  [
+   "A5026887274",
+   "A5068672240",
+   11
+  ],
+  [
+   "A5045675682",
+   "A5073788645",
+   10
+  ],
+  [
+   "A5045675682",
+   "A5103186297",
+   2
+  ],
+  [
+   "A5058068779",
+   "A5062039389",
+   1
+  ],
+  [
+   "A5058068779",
+   "A5075328544",
+   1
+  ],
+  [
+   "A5058068779",
+   "A5109486190",
+   1
+  ],
+  [
+   "A5062039389",
+   "A5075328544",
+   1
+  ],
+  [
+   "A5062039389",
+   "A5109486190",
+   1
+  ],
+  [
+   "A5073788645",
+   "A5103186297",
+   3
+  ],
+  [
+   "A5075328544",
+   "A5109486190",
+   2
+  ],
+  [
+   "A5084077919",
+   "A5084220553",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5001482484",
+   "name": "Cinzia Pinello",
+   "institution": "University of Palermo",
+   "fit": {
+    "a1": 0.75
+   },
+   "fit_best": 0.75,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4205717794",
+     "title": "Co-branding research: where we are and where we could go from here",
+     "year": 2022,
+     "sim": 0.817
+    }
+   ]
+  },
+  {
+   "id": "A5017673034",
+   "name": "Pankhuri Malhotra",
+   "institution": "Northwestern University",
+   "fit": {
+    "a1": 0.737
+   },
+   "fit_best": 0.737,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 6,
+    "last_author_share": 0.38,
+    "supervises": 1,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4220734928",
+     "title": "Modeling Co-Engagement Patterns in Brand Information Networks",
+     "year": 2022,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4296143002",
+     "title": "Understanding Co-Engagement Patterns in Brand Information Networks",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4213049498",
+     "title": "Leveraging Cofollowership Patterns on Social Media to Identify Brand Alliance Opportunities",
+     "year": 2022,
+     "sim": 0.803
+    }
+   ]
+  },
+  {
+   "id": "A5020750294",
+   "name": "Keran Zhao",
+   "institution": "Pennsylvania State University",
+   "fit": {
+    "a1": 0.729
+   },
+   "fit_best": 0.729,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 12,
+    "last_author_share": 0.22,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4220734928",
+     "title": "Modeling Co-Engagement Patterns in Brand Information Networks",
+     "year": 2022,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4296143002",
+     "title": "Understanding Co-Engagement Patterns in Brand Information Networks",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402469192",
+     "title": "Tokenizing Brand Marketing in the Fashion Industry: The Signaling Effects of Branded Non-Fungible Tokens on Consumer Engagement in Social Media",
+     "year": 2024,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
+   "id": "A5017788815",
+   "name": "Yaxin Cui",
+   "institution": "Northwestern University",
+   "fit": {
+    "a1": 0.723
+   },
+   "fit_best": 0.723,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 11,
+    "last_author_share": 0.05,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4220734928",
+     "title": "Modeling Co-Engagement Patterns in Brand Information Networks",
+     "year": 2022,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4296143002",
+     "title": "Understanding Co-Engagement Patterns in Brand Information Networks",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4206412605",
+     "title": "A Weighted Statistical Network Modeling Approach to Product Competition Analysis",
+     "year": 2022,
+     "sim": 0.786
+    }
+   ]
+  },
+  {
+   "id": "A5009139162",
+   "name": "Rowan Menezes",
+   "institution": "University of Pittsburgh",
+   "fit": {
+    "a1": 0.656
+   },
+   "fit_best": 0.656,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4280617033",
+     "title": "The Language of Brands in Social Media: Using Topic Modeling on Social Media Conversations to Drive Brand Strategy",
+     "year": 2022,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
+   "id": "A5062039389",
+   "name": "Tobias K. Hinze",
+   "institution": "University of Cologne",
+   "fit": {
+    "a1": 0.654
+   },
+   "fit_best": 0.654,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385197629",
+     "title": "Avengers, assemble! A network-based contingency analysis of spillover effects in multi-brand alliances",
+     "year": 2023,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
+   "id": "A5026887274",
+   "name": "Pasquale Massimo Picone",
+   "institution": "University of Palermo",
+   "fit": {
+    "a1": 0.651
+   },
+   "fit_best": 0.651,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 15,
+    "last_author_share": 0.33,
+    "supervises": 3,
+    "orcid_title": "full professor of Management",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4205717794",
+     "title": "Co-branding research: where we are and where we could go from here",
+     "year": 2022,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4410471887",
+     "title": "20 Detecting Coopetition Within the “Grab-and-Go” Strategy in International Alliances",
+     "year": 2025,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3182076690",
+     "title": "Managing coopetition in diversified firms: Insights from a qualitative case study",
+     "year": 2021,
+     "sim": 0.738
+    }
+   ]
+  },
+  {
+   "id": "A5017502012",
+   "name": "Ghasem Zaefarian",
+   "institution": "University of Leeds",
+   "fit": {
+    "a1": 0.646
+   },
+   "fit_best": 0.646,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 9,
+    "last_author_share": 0.25,
+    "supervises": 2,
+    "orcid_title": "Associate professor of marketing",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4306953493",
+     "title": "Editorial: Social network analysis in marketing: A step-by-step guide for researchers",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4415594006",
+     "title": "Editorial: The 7th Industrial Marketing Management Summit: Advancing Frontiers in B2B Marketing Research",
+     "year": 2025,
+     "sim": 0.776
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390481769",
+     "title": "How do strategic alliance formations create shareholder value? An application of the event study methodology in the B2B context",
+     "year": 2024,
+     "sim": 0.759
+    }
+   ]
+  },
+  {
+   "id": "A5045675682",
+   "name": "Viacheslav Iurkov",
+   "institution": "Grenoble Ecole de Management",
+   "fit": {
+    "a1": 0.635
+   },
+   "fit_best": 0.635,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 10,
+    "last_author_share": 0.33,
+    "supervises": 2,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4306953493",
+     "title": "Editorial: Social network analysis in marketing: A step-by-step guide for researchers",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386633878",
+     "title": "The role of network community characteristics for firms' rapid business scaling",
+     "year": 2023,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390481769",
+     "title": "How do strategic alliance formations create shareholder value? An application of the event study methodology in the B2B context",
+     "year": 2024,
+     "sim": 0.759
+    }
+   ]
+  },
+  {
+   "id": "A5073788645",
+   "name": "Mariia Koval",
+   "institution": "Grenoble Ecole de Management",
+   "fit": {
+    "a1": 0.635
+   },
+   "fit_best": 0.635,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 9,
+    "last_author_share": 0.09,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4306953493",
+     "title": "Editorial: Social network analysis in marketing: A step-by-step guide for researchers",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386633878",
+     "title": "The role of network community characteristics for firms' rapid business scaling",
+     "year": 2023,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390481769",
+     "title": "How do strategic alliance formations create shareholder value? An application of the event study methodology in the B2B context",
+     "year": 2024,
+     "sim": 0.759
+    }
+   ]
+  },
+  {
+   "id": "A5080996343",
+   "name": "P.K. Kannan",
+   "institution": "University of Maryland, College Park",
+   "fit": {
+    "a1": 0.635
+   },
+   "fit_best": 0.635,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1991,
+    "career_years": 34,
+    "recent_papers": 15,
+    "last_author_share": 0.48,
+    "supervises": 1,
+    "orcid_title": "Dean's Chair in Marketing Science",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3181180619",
+     "title": "Identifying Market Structure: A Deep Network Representation Learning of Social Engagement",
+     "year": 2021,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401777910",
+     "title": "Unlocking Deeper Insights into Customer Engagement Through AI-Powered Analysis of Social Media Data",
+     "year": 2023,
+     "sim": 0.776
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406801835",
+     "title": "Influencer marketing unlocked: Understanding the value chains driving the creator economy",
+     "year": 2025,
+     "sim": 0.762
+    }
+   ]
+  },
+  {
+   "id": "A5103186297",
+   "name": "Shekhar Misra",
+   "institution": "Grenoble Ecole de Management",
+   "fit": {
+    "a1": 0.595
+   },
+   "fit_best": 0.595,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1985,
+    "career_years": 40,
+    "recent_papers": 6,
+    "last_author_share": 0.12,
+    "supervises": 1,
+    "orcid_title": "Lecturer",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4306953493",
+     "title": "Editorial: Social network analysis in marketing: A step-by-step guide for researchers",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388823705",
+     "title": "Impact of ESG distinctiveness in alliances on shareholder value",
+     "year": 2023,
+     "sim": 0.75
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4382698591",
+     "title": "Marketers on board: The influence of marketing-experienced board members (MEBMs) on firm innovativeness inputs and the moderating roles of CEO job characteristics",
+     "year": 2023,
+     "sim": 0.734
+    }
+   ]
+  },
+  {
+   "id": "A5084220553",
+   "name": "Vanitha Swaminathan",
+   "institution": "University of Pittsburgh",
+   "fit": {
+    "a1": 0.585
+   },
+   "fit_best": 0.585,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 29,
+    "recent_papers": 16,
+    "last_author_share": 0.55,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4280617033",
+     "title": "The Language of Brands in Social Media: Using Topic Modeling on Social Media Conversations to Drive Brand Strategy",
+     "year": 2022,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4415325180",
+     "title": "Hyper-Digital Marketing: Six Pillars of Strategic Brand Marketing in an AI-Powered World",
+     "year": 2025,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4303986431",
+     "title": "JM: Promoting Catalysis in Marketing Scholarship",
+     "year": 2022,
+     "sim": 0.756
+    }
+   ]
+  },
+  {
+   "id": "A5084077919",
+   "name": "Shawndra Hill",
+   "institution": "Columbia University",
+   "fit": {
+    "a1": 0.564
+   },
+   "fit_best": 0.564,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 6,
+    "last_author_share": 0.55,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4280617033",
+     "title": "The Language of Brands in Social Media: Using Topic Modeling on Social Media Conversations to Drive Brand Strategy",
+     "year": 2022,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3120469180",
+     "title": "Frontiers: Moment Marketing: Measuring Dynamics in Cross-Channel Ad Effectiveness",
+     "year": 2021,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3134299352",
+     "title": "Content-Based Model of Web Search Behavior: An Application to TV Show Search",
+     "year": 2021,
+     "sim": 0.723
+    }
+   ]
+  },
+  {
+   "id": "A5085925092",
+   "name": "Ceyda Paydas Turan",
+   "institution": "Toronto Metropolitan University",
+   "fit": {
+    "a1": 0.543
+   },
+   "fit_best": 0.543,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 3,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4281866094",
+     "title": "Deal or deny: The effectiveness of crisis response strategies on brand equity of the focal brand in co-branding",
+     "year": 2022,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3140072650",
+     "title": "Success drivers of co‐branding: A meta‐analysis",
+     "year": 2021,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3183368391",
+     "title": "What's inside matters: The impact of ingredient branding on consumers' purchasing behaviours in services",
+     "year": 2021,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5068672240",
+   "name": "Arabella Mocciaro Li Destri",
+   "institution": "University of Palermo",
+   "fit": {
+    "a1": 0.534
+   },
+   "fit_best": 0.534,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 9,
+    "last_author_share": 0.4,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4205717794",
+     "title": "Co-branding research: where we are and where we could go from here",
+     "year": 2022,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400608049",
+     "title": "Leveraging intersections in management",
+     "year": 2024,
+     "sim": 0.717
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4417443462",
+     "title": "Hubristic Entrepreneurial Leadership: Targets, Interpretation and Reaction to Performance",
+     "year": 2025,
+     "sim": 0.698
+    }
+   ]
+  },
+  {
+   "id": "A5016233537",
+   "name": "Ann-Kristin Kupfer",
+   "institution": "Karlsruhe Institute of Technology",
+   "fit": {
+    "a1": 0.514
+   },
+   "fit_best": 0.514,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385197629",
+     "title": "Avengers, assemble! A network-based contingency analysis of spillover effects in multi-brand alliances",
+     "year": 2023,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4409376898",
+     "title": "The contagious nature of pre‐release consumer buzz: How observing other consumers' anticipation for a new product influences adoption",
+     "year": 2025,
+     "sim": 0.729
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7201871369",
+     "title": "There is business like show business! What marketing scholars and managers can learn from 40 years of entertainment science research",
+     "year": 2024,
+     "sim": 0.714
+    }
+   ]
+  },
+  {
+   "id": "A5109486190",
+   "name": "Franziska Völckner",
+   "institution": "University of Cologne",
+   "fit": {
+    "a1": 0.503
+   },
+   "fit_best": 0.503,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 8,
+    "last_author_share": 0.27,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385197629",
+     "title": "Avengers, assemble! A network-based contingency analysis of spillover effects in multi-brand alliances",
+     "year": 2023,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4323364985",
+     "title": "A Meta-Analysis of Brand Extension Success: The Effects of Parent Brand Equity and Extension Fit",
+     "year": 2023,
+     "sim": 0.736
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4382245910",
+     "title": "Applying option thinking to value experiential marketing content",
+     "year": 2023,
+     "sim": 0.692
+    }
+   ]
+  },
+  {
+   "id": "A5014223717",
+   "name": "Kunpeng Zhang",
+   "institution": "University of Maryland, College Park",
+   "fit": {
+    "a1": 0.494
+   },
+   "fit_best": 0.494,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 63,
+    "last_author_share": 0.26,
+    "supervises": 9,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4413682941",
+     "title": "Help Me Screen: Analyzing and Predicting the Success of Start-ups in Dynamic Venture Capital Networks",
+     "year": 2025,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4410226412",
+     "title": "Disentangling Inter- and Intra-Cascades Dynamics for Information Diffusion Prediction",
+     "year": 2025,
+     "sim": 0.734
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403820383",
+     "title": "Retailer Differentiation in Social Media: An Investigation of Firm-Generated Content on Twitter",
+     "year": 2025,
+     "sim": 0.724
+    }
+   ]
+  },
+  {
+   "id": "A5051390969",
+   "name": "Renana Peres",
+   "institution": "Hebrew University of Jerusalem",
+   "fit": {
+    "a1": 0.45
+   },
+   "fit_best": 0.45,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 10,
+    "last_author_share": 0.44,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1994, then none until 2001; career counted from 2001"
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4362722657",
+     "title": "On ChatGPT and beyond: How generative artificial intelligence may affect research, teaching, and practice",
+     "year": 2023,
+     "sim": 0.748
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4415217226",
+     "title": "Special section: Frontiers of Mediated Markets: Algorithms, Aesthetics, and Actors",
+     "year": 2025,
+     "sim": 0.737
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411177685",
+     "title": "Blockchain meets marketing: from concept to impactful research",
+     "year": 2025,
+     "sim": 0.736
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5017673034": 1,
+  "A5070134619": null,
+  "A5020750294": 2,
+  "A5017788815": 3
+ },
+ "n_close": 22,
+ "truth_funnel": {
+  "A5017673034": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5070134619": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5020750294": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5017788815": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  }
+ }
+}

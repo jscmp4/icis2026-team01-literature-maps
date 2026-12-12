@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:13:19Z",
+ "created": "2026-12-12T19:51:37Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 20,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 6,
-  "papers_read": 1635,
-  "people_scored": 120,
-  "cost_usd": 0.0117,
-  "seconds": 145.6,
+  "searches": 7,
+  "whole_text_papers": 50,
+  "papers_read": 2051,
+  "people_scored": 149,
+  "cost_usd": 0.0,
+  "seconds": 0.8,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 68,
-  "cache_hits": 0,
-  "openalex_budget_left_usd": 0.7537,
-  "papers_embedded_now": 1616,
-  "llm_calls": 3,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 1260,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 11.27,
-   "search": 12.95,
-   "embed_part": 115.92,
-   "works_and_embed": 117.12,
-   "score": 0.02,
-   "entities": 1.08,
-   "seniority": 3.1,
-   "network": 0.08,
-   "why": 0.01
+   "aspects": 0.0,
+   "search_done_at": 0.4,
+   "embedding_only": 0.35,
+   "search_works_embed": 0.49,
+   "score": 0.03,
+   "entities": 0.11,
+   "seniority": 0.18,
+   "network": 0.03,
+   "why_wait": 0.0
   },
   "before_year": 2025,
-  "eval_seconds": 145.72,
-  "pipeline_sha1": "60b0564a98"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.85,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,68 +75,68 @@
    "label": "Digital Transformation Strategy",
    "query": "Digital transformation reshapes organisational strategy, structures, and value creation, posing challenges for setting objectives and steering long-term change. We examine how organisations define and pursue digital transformation goals.",
    "papers_found": 50,
-   "n_close": 95,
+   "n_close": 123,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 95 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 123 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Technology Implementation",
    "query": "Implementing new digital technologies in organisations requires aligning information systems with business processes and managing adoption. We study the drivers and outcomes of enterprise technology implementation.",
    "papers_found": 50,
-   "n_close": 67,
+   "n_close": 93,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 67 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 93 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Performance Measurement",
    "query": "Assessing organisational change requires key performance indicators and metrics that capture progress and value. We develop measurement frameworks for evaluating transformation outcomes.",
    "papers_found": 50,
-   "n_close": 60,
+   "n_close": 83,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 60 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 83 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "Organisational Complexity",
    "query": "Complex organisational change involves interdependent elements, nonlinear dynamics, and ripple effects across the system. We apply complexity theory to understand how interacting dimensions shape change trajectories.",
    "papers_found": 50,
-   "n_close": 48,
+   "n_close": 60,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 48 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 60 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Digital Maturity Models",
    "query": "Digital maturity models assess an organisation's stage of development and readiness for further digital progress. We design and evaluate maturity assessment instruments for positioning organisations along a transformation trajectory.",
    "papers_found": 50,
-   "n_close": 72,
+   "n_close": 99,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 72 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 99 close (fit >= 0.4)"
   },
   {
    "id": "a6",
    "label": "Leadership Of Change",
    "query": "Top management plays a central role in steering large-scale organisational change through iterative decision-making and oversight. We investigate how senior leaders guide long-term transformation journeys.",
    "papers_found": 50,
-   "n_close": 26,
+   "n_close": 36,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 26 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 36 close (fit >= 0.4)"
   }
  ],
  "top": {
   "a1": [
+   "A5046350093",
+   "A5102014249",
+   "A5024377549",
    "A5068013432",
-   "A5052721067",
-   "A5083645048",
-   "A5024923766",
-   "A5013190710",
-   "A5044161924",
-   "A5053150445",
-   "A5060266108",
-   "A5108364436",
-   "A5004928721"
+   "A5037829936",
+   "A5028300642",
+   "A5008709888",
+   "A5049235169",
+   "A5004805969",
+   "A5052721067"
   ],
   "a2": [
    "A5010258634",
@@ -137,9 +146,9 @@
    "A5037962292",
    "A5068013432",
    "A5086109560",
+   "A5018081785",
    "A5060897112",
-   "A5044676811",
-   "A5003870752"
+   "A5044676811"
   ],
   "a3": [
    "A5009059306",
@@ -151,7 +160,7 @@
    "A5053150445",
    "A5060266108",
    "A5108364436",
-   "A5136160484"
+   "A5072508688"
   ],
   "a4": [
    "A5076283619",
@@ -172,89 +181,96 @@
    "A5024923766",
    "A5054635273",
    "A5040337487",
+   "A5018081785",
    "A5019762800",
    "A5007867924",
-   "A5071457915",
-   "A5114047278"
+   "A5071457915"
   ],
   "a6": [
    "A5016503406",
    "A5029690574",
    "A5155649378",
+   "A5004805969",
    "A5044265644",
+   "A5024377549",
    "A5044161924",
    "A5053150445",
    "A5060266108",
-   "A5108364436",
-   "A5004928721",
-   "A5038339356"
+   "A5108364436"
   ]
  },
  "top_overall": [
-  "A5027052124",
+  "A5024377549",
+  "A5008709888",
+  "A5004805969",
+  "A5005875107",
+  "A5102014249",
+  "A5018081785",
+  "A5046350093",
+  "A5028300642",
   "A5044161924",
+  "A5037829936",
+  "A5035946926",
   "A5053150445",
   "A5060266108",
+  "A5053131720",
+  "A5049235169",
+  "A5019959228",
+  "A5027052124",
   "A5108364436",
   "A5060897112",
-  "A5001423150",
-  "A5081692234",
-  "A5100677583",
-  "A5083645048",
-  "A5052721067",
-  "A5136160484",
-  "A5004928721",
-  "A5024923766",
-  "A5091228525",
-  "A5085837820",
-  "A5152271116",
-  "A5066725212",
-  "A5044676811",
-  "A5084829091"
+  "A5108766634"
  ],
  "teams": {
   "supervisor": {
    "members": [
-    "A5053150445"
+    "A5024377549",
+    "A5018081785",
+    "A5027705438",
+    "A5009059306"
    ],
    "covers": {
-    "a1": "A5053150445",
-    "a2": "A5053150445",
-    "a3": "A5053150445",
-    "a4": "A5053150445",
-    "a5": "A5053150445",
-    "a6": "A5053150445"
+    "a1": "A5024377549",
+    "a2": "A5018081785",
+    "a3": "A5009059306",
+    "a4": "A5027705438",
+    "a5": "A5018081785",
+    "a6": "A5024377549"
    },
    "missing": []
   },
   "reviewer": {
    "members": [
-    "A5027052124",
-    "A5044161924",
-    "A5053150445"
+    "A5024377549",
+    "A5018081785",
+    "A5076283619",
+    "A5009059306"
    ],
    "covers": {
-    "a1": "A5044161924",
-    "a2": "A5027052124",
-    "a3": "A5044161924",
-    "a4": "A5044161924",
-    "a5": "A5027052124",
-    "a6": "A5044161924"
+    "a1": "A5024377549",
+    "a2": "A5018081785",
+    "a3": "A5009059306",
+    "a4": "A5076283619",
+    "a5": "A5018081785",
+    "a6": "A5024377549"
    },
    "missing": [],
-   "early_pick": "A5027052124"
+   "early_pick": "A5076283619"
   },
   "collaborator": {
    "members": [
-    "A5027052124"
+    "A5024377549",
+    "A5018081785",
+    "A5076283619",
+    "A5009059306"
    ],
    "covers": {
-    "a1": "A5027052124",
-    "a2": "A5027052124",
-    "a3": "A5027052124",
-    "a4": "A5027052124",
-    "a5": "A5027052124",
-    "a6": "A5027052124"
+    "a1": "A5024377549",
+    "a2": "A5018081785",
+    "a3": "A5009059306",
+    "a4": "A5076283619",
+    "a5": "A5018081785",
+    "a6": "A5024377549"
    },
    "missing": []
   }
@@ -262,6 +278,21 @@
  "circles": [
   {
    "id": 1,
+   "members": [
+    "A5012883952",
+    "A5024923766",
+    "A5037829936",
+    "A5046350093",
+    "A5047360486",
+    "A5059934493",
+    "A5082812353",
+    "A5084829091",
+    "A5102014249"
+   ],
+   "label": "Digital Transformation Strategy"
+  },
+  {
+   "id": 2,
    "members": [
     "A5008241546",
     "A5009750520",
@@ -271,10 +302,10 @@
     "A5053125164",
     "A5081692234"
    ],
-   "label": null
+   "label": "Digital Transformation Strategy"
   },
   {
-   "id": 2,
+   "id": 3,
    "members": [
     "A5009059306",
     "A5020971972",
@@ -283,385 +314,434 @@
     "A5091228525",
     "A5129326197"
    ],
-   "label": null
+   "label": "Performance Measurement"
   },
   {
-   "id": 3,
+   "id": 4,
    "members": [
     "A5036070725",
     "A5043089408",
     "A5048707771",
     "A5067655880",
-    "A5087327151"
+    "A5087327151",
+    "A5093729046"
    ],
-   "label": "UCLouvain"
-  },
-  {
-   "id": 4,
-   "members": [
-    "A5012883952",
-    "A5024923766",
-    "A5059934493",
-    "A5084829091"
-   ],
-   "label": null
+   "label": "Digital Transformation Strategy"
   },
   {
    "id": 5,
+   "members": [
+    "A5003865294",
+    "A5026412537",
+    "A5054635273",
+    "A5068570971",
+    "A5089944455"
+   ],
+   "label": "Digital Maturity Models"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5004805969",
+    "A5035946926",
+    "A5053131720",
+    "A5108766634",
+    "A5127283252"
+   ],
+   "label": "Digital Transformation Strategy"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5006419639",
+    "A5008709888",
+    "A5024377549",
+    "A5049235169"
+   ],
+   "label": "Digital Transformation Strategy"
+  },
+  {
+   "id": 8,
    "members": [
     "A5045442223",
     "A5060897112",
     "A5068013432",
     "A5086109560"
    ],
-   "label": null
+   "label": "Digital Transformation Strategy"
   },
   {
-   "id": 6,
+   "id": 9,
+   "members": [
+    "A5018081785",
+    "A5028300642",
+    "A5031519773",
+    "A5084497251"
+   ],
+   "label": "Digital Transformation Strategy"
+  },
+  {
+   "id": 10,
    "members": [
     "A5044161924",
     "A5053150445",
     "A5060266108",
     "A5108364436"
    ],
-   "label": null
+   "label": "Digital Transformation Strategy"
   },
   {
-   "id": 7,
+   "id": 11,
    "members": [
     "A5117819322",
     "A5136160484",
     "A5152271116",
     "A5152284936"
    ],
-   "label": null
+   "label": "Performance Measurement"
   },
   {
-   "id": 8,
+   "id": 12,
    "members": [
     "A5017068220",
     "A5032668797",
     "A5054705335"
    ],
-   "label": "ESCP Business School"
+   "label": "Digital Maturity Models"
   },
   {
-   "id": 9,
+   "id": 13,
    "members": [
     "A5040337487",
     "A5044263659",
     "A5108706028"
    ],
-   "label": "National School of Mineral Industry"
+   "label": "Digital Maturity Models"
   },
   {
-   "id": 10,
-   "members": [
-    "A5003865294",
-    "A5026412537",
-    "A5054635273"
-   ],
-   "label": "University of Münster"
-  },
-  {
-   "id": 11,
+   "id": 14,
    "members": [
     "A5019762800",
     "A5027052124",
     "A5059222757"
    ],
-   "label": "Institut Teknologi Sepuluh Nopember"
+   "label": "Digital Maturity Models"
   },
   {
-   "id": 12,
+   "id": 15,
    "members": [
     "A5013190710",
     "A5052721067",
     "A5083645048"
    ],
-   "label": "Lappeenranta-Lahti University of Technology"
+   "label": "Digital Transformation Strategy"
   },
   {
-   "id": 13,
+   "id": 16,
    "members": [
     "A5010258634",
     "A5066725212",
     "A5079647916"
    ],
-   "label": "Université Laval"
+   "label": "Technology Implementation"
   },
   {
-   "id": 14,
+   "id": 17,
+   "members": [
+    "A5005875107",
+    "A5014721733",
+    "A5024905888"
+   ],
+   "label": "Digital Transformation Strategy"
+  },
+  {
+   "id": 18,
    "members": [
     "A5075390124",
     "A5076283619",
     "A5077066879"
    ],
-   "label": "United Nations Industrial Development Organization"
+   "label": "Organisational Complexity"
   },
   {
-   "id": 15,
+   "id": 19,
+   "members": [
+    "A5065797721",
+    "A5072508688",
+    "A5088804116"
+   ],
+   "label": "Digital Transformation Strategy"
+  },
+  {
+   "id": 20,
    "members": [
     "A5004928721",
     "A5028288526",
     "A5044676811"
    ],
-   "label": null
+   "label": "Digital Transformation Strategy"
   },
   {
-   "id": 16,
+   "id": 21,
    "members": [
     "A5037962292",
     "A5063931696",
     "A5067833775"
    ],
-   "label": "Vaal University of Technology"
+   "label": "Technology Implementation"
   },
   {
-   "id": 17,
+   "id": 22,
    "members": [
     "A5003870752",
     "A5017588747",
     "A5055119176"
    ],
-   "label": "University of Houston - Downtown"
+   "label": "Technology Implementation"
   },
   {
-   "id": 18,
+   "id": 23,
    "members": [
     "A5001139138",
     "A5016503406",
     "A5029690574"
    ],
-   "label": "HHL Leipzig Graduate School of Management"
+   "label": "Digital Transformation Strategy"
   },
   {
-   "id": 19,
+   "id": 24,
    "members": [
     "A5001423150",
     "A5001912977",
     "A5102766437"
    ],
-   "label": null
-  },
-  {
-   "id": 20,
-   "members": [
-    "A5007867924",
-    "A5071457915"
-   ],
-   "label": null
-  },
-  {
-   "id": 21,
-   "members": [
-    "A5020274530",
-    "A5114047278"
-   ],
-   "label": null
-  },
-  {
-   "id": 22,
-   "members": [
-    "A5011389242",
-    "A5086252046"
-   ],
-   "label": "Vienna University of Economics and Business"
-  },
-  {
-   "id": 23,
-   "members": [
-    "A5042996754",
-    "A5100677583"
-   ],
-   "label": null
-  },
-  {
-   "id": 24,
-   "members": [
-    "A5016131467",
-    "A5092793039"
-   ],
-   "label": null
+   "label": "Organisational Complexity"
   },
   {
    "id": 25,
    "members": [
-    "A5044063532",
-    "A5074058563"
+    "A5007867924",
+    "A5071457915"
    ],
-   "label": "Technical University of Sofia"
+   "label": "Digital Maturity Models"
   },
   {
    "id": 26,
    "members": [
-    "A5034256615",
-    "A5085837820"
+    "A5020274530",
+    "A5114047278"
    ],
-   "label": null
+   "label": "Digital Maturity Models"
   },
   {
    "id": 27,
    "members": [
-    "A5024185816",
-    "A5024866300"
+    "A5011389242",
+    "A5086252046"
    ],
-   "label": null
+   "label": "Organisational Complexity"
   },
   {
    "id": 28,
    "members": [
-    "A5034319283",
-    "A5051312606"
+    "A5042996754",
+    "A5100677583"
    ],
-   "label": "Universidad Autónoma del Caribe"
+   "label": "Leadership Of Change"
   },
   {
    "id": 29,
    "members": [
-    "A5027705438"
+    "A5016131467",
+    "A5092793039"
    ],
-   "label": null
+   "label": "Organisational Complexity"
   },
   {
    "id": 30,
    "members": [
-    "A5030858587"
+    "A5044063532",
+    "A5074058563"
    ],
-   "label": null
+   "label": "Digital Transformation Strategy"
   },
   {
    "id": 31,
    "members": [
-    "A5093387864"
+    "A5034256615",
+    "A5085837820"
    ],
-   "label": null
+   "label": "Organisational Complexity"
   },
   {
    "id": 32,
    "members": [
-    "A5086180730"
+    "A5024185816",
+    "A5024866300"
    ],
-   "label": null
+   "label": "Organisational Complexity"
   },
   {
    "id": 33,
    "members": [
-    "A5064375453"
+    "A5034319283",
+    "A5051312606"
    ],
-   "label": null
+   "label": "Digital Transformation Strategy"
   },
   {
    "id": 34,
    "members": [
-    "A5114660563"
+    "A5019959228"
    ],
-   "label": null
+   "label": "Digital Transformation Strategy"
   },
   {
    "id": 35,
    "members": [
-    "A5103006550"
+    "A5027705438"
    ],
-   "label": null
+   "label": "Organisational Complexity"
   },
   {
    "id": 36,
    "members": [
-    "A5065797721"
+    "A5030858587"
    ],
-   "label": null
+   "label": "Digital Transformation Strategy"
   },
   {
    "id": 37,
    "members": [
-    "A5034855749"
+    "A5093387864"
    ],
-   "label": null
+   "label": "Digital Transformation Strategy"
   },
   {
    "id": 38,
    "members": [
-    "A5155649378"
+    "A5086180730"
    ],
-   "label": null
+   "label": "Organisational Complexity"
   },
   {
    "id": 39,
    "members": [
-    "A5064929377"
+    "A5064375453"
    ],
-   "label": null
+   "label": "Organisational Complexity"
   },
   {
    "id": 40,
    "members": [
-    "A5044265644"
+    "A5114660563"
    ],
-   "label": null
+   "label": "Performance Measurement"
   },
   {
    "id": 41,
    "members": [
-    "A5023002566"
+    "A5103006550"
    ],
-   "label": null
+   "label": "Organisational Complexity"
   },
   {
    "id": 42,
    "members": [
-    "A5011331494"
+    "A5034855749"
    ],
-   "label": null
+   "label": "Performance Measurement"
   },
   {
    "id": 43,
    "members": [
-    "A5112073513"
+    "A5155649378"
    ],
-   "label": null
+   "label": "Leadership Of Change"
   },
   {
    "id": 44,
    "members": [
-    "A5038339356"
+    "A5064929377"
    ],
-   "label": null
+   "label": "Organisational Complexity"
   },
   {
    "id": 45,
    "members": [
-    "A5012279530"
+    "A5044265644"
    ],
-   "label": null
+   "label": "Leadership Of Change"
   },
   {
    "id": 46,
    "members": [
-    "A5036549047"
+    "A5023002566"
    ],
-   "label": null
+   "label": "Digital Maturity Models"
   },
   {
    "id": 47,
    "members": [
-    "A5029474205"
+    "A5104191117"
    ],
-   "label": null
+   "label": "Digital Transformation Strategy"
   },
   {
    "id": 48,
    "members": [
-    "A5082759562"
+    "A5011331494"
    ],
-   "label": null
+   "label": "Digital Transformation Strategy"
   },
   {
    "id": 49,
    "members": [
+    "A5112073513"
+   ],
+   "label": "Technology Implementation"
+  },
+  {
+   "id": 50,
+   "members": [
+    "A5038339356"
+   ],
+   "label": "Leadership Of Change"
+  },
+  {
+   "id": 51,
+   "members": [
+    "A5012279530"
+   ],
+   "label": "Leadership Of Change"
+  },
+  {
+   "id": 52,
+   "members": [
+    "A5036549047"
+   ],
+   "label": "Digital Transformation Strategy"
+  },
+  {
+   "id": 53,
+   "members": [
+    "A5029474205"
+   ],
+   "label": "Organisational Complexity"
+  },
+  {
+   "id": 54,
+   "members": [
+    "A5082759562"
+   ],
+   "label": "Technology Implementation"
+  },
+  {
+   "id": 55,
+   "members": [
     "A5027995027"
    ],
-   "label": null
+   "label": "Organisational Complexity"
   }
  ],
  "coauthor_edges": [
@@ -701,6 +781,16 @@
    1
   ],
   [
+   "A5003865294",
+   "A5068570971",
+   1
+  ],
+  [
+   "A5003865294",
+   "A5089944455",
+   5
+  ],
+  [
    "A5003870752",
    "A5017588747",
    2
@@ -711,6 +801,26 @@
    1
   ],
   [
+   "A5004805969",
+   "A5035946926",
+   10
+  ],
+  [
+   "A5004805969",
+   "A5053131720",
+   10
+  ],
+  [
+   "A5004805969",
+   "A5108766634",
+   6
+  ],
+  [
+   "A5004805969",
+   "A5127283252",
+   4
+  ],
+  [
    "A5004928721",
    "A5028288526",
    4
@@ -718,6 +828,31 @@
   [
    "A5004928721",
    "A5044676811",
+   1
+  ],
+  [
+   "A5005875107",
+   "A5014721733",
+   1
+  ],
+  [
+   "A5005875107",
+   "A5024905888",
+   1
+  ],
+  [
+   "A5006419639",
+   "A5008709888",
+   1
+  ],
+  [
+   "A5006419639",
+   "A5024377549",
+   2
+  ],
+  [
+   "A5006419639",
+   "A5049235169",
    1
   ],
   [
@@ -754,6 +889,16 @@
    "A5008241546",
    "A5081692234",
    14
+  ],
+  [
+   "A5008709888",
+   "A5024377549",
+   2
+  ],
+  [
+   "A5008709888",
+   "A5049235169",
+   1
   ],
   [
    "A5009059306",
@@ -836,6 +981,11 @@
    10
   ],
   [
+   "A5014721733",
+   "A5024905888",
+   3
+  ],
+  [
    "A5016131467",
    "A5092793039",
    57
@@ -859,6 +1009,21 @@
    "A5017588747",
    "A5055119176",
    1
+  ],
+  [
+   "A5018081785",
+   "A5028300642",
+   1
+  ],
+  [
+   "A5018081785",
+   "A5031519773",
+   2
+  ],
+  [
+   "A5018081785",
+   "A5084497251",
+   4
   ],
   [
    "A5019762800",
@@ -899,6 +1064,11 @@
    "A5024185816",
    "A5024866300",
    3
+  ],
+  [
+   "A5024377549",
+   "A5049235169",
+   1
   ],
   [
    "A5024712423",
@@ -946,6 +1116,16 @@
    1
   ],
   [
+   "A5026412537",
+   "A5068570971",
+   1
+  ],
+  [
+   "A5026412537",
+   "A5089944455",
+   5
+  ],
+  [
    "A5027052124",
    "A5059222757",
    8
@@ -954,6 +1134,21 @@
    "A5028288526",
    "A5044676811",
    1
+  ],
+  [
+   "A5028300642",
+   "A5031519773",
+   1
+  ],
+  [
+   "A5028300642",
+   "A5084497251",
+   1
+  ],
+  [
+   "A5031519773",
+   "A5084497251",
+   7
   ],
   [
    "A5032668797",
@@ -986,6 +1181,21 @@
    14
   ],
   [
+   "A5035946926",
+   "A5053131720",
+   11
+  ],
+  [
+   "A5035946926",
+   "A5108766634",
+   4
+  ],
+  [
+   "A5035946926",
+   "A5127283252",
+   3
+  ],
+  [
    "A5036070725",
    "A5043089408",
    4
@@ -1004,6 +1214,31 @@
    "A5036070725",
    "A5087327151",
    11
+  ],
+  [
+   "A5036070725",
+   "A5093729046",
+   1
+  ],
+  [
+   "A5037829936",
+   "A5046350093",
+   3
+  ],
+  [
+   "A5037829936",
+   "A5047360486",
+   3
+  ],
+  [
+   "A5037829936",
+   "A5082812353",
+   3
+  ],
+  [
+   "A5037829936",
+   "A5102014249",
+   3
   ],
   [
    "A5037962292",
@@ -1051,6 +1286,11 @@
    4
   ],
   [
+   "A5043089408",
+   "A5093729046",
+   1
+  ],
+  [
    "A5044063532",
    "A5074058563",
    5
@@ -1091,6 +1331,36 @@
    15
   ],
   [
+   "A5046350093",
+   "A5047360486",
+   3
+  ],
+  [
+   "A5046350093",
+   "A5082812353",
+   2
+  ],
+  [
+   "A5046350093",
+   "A5102014249",
+   3
+  ],
+  [
+   "A5047360486",
+   "A5060897112",
+   1
+  ],
+  [
+   "A5047360486",
+   "A5082812353",
+   3
+  ],
+  [
+   "A5047360486",
+   "A5102014249",
+   3
+  ],
+  [
    "A5048707771",
    "A5067655880",
    6
@@ -1099,6 +1369,11 @@
    "A5048707771",
    "A5087327151",
    7
+  ],
+  [
+   "A5048707771",
+   "A5093729046",
+   1
   ],
   [
    "A5052721067",
@@ -1111,6 +1386,16 @@
    13
   ],
   [
+   "A5053131720",
+   "A5108766634",
+   4
+  ],
+  [
+   "A5053131720",
+   "A5127283252",
+   3
+  ],
+  [
    "A5053150445",
    "A5060266108",
    28
@@ -1119,6 +1404,21 @@
    "A5053150445",
    "A5108364436",
    18
+  ],
+  [
+   "A5054635273",
+   "A5068570971",
+   1
+  ],
+  [
+   "A5054635273",
+   "A5089944455",
+   1
+  ],
+  [
+   "A5059934493",
+   "A5082812353",
+   1
   ],
   [
    "A5059934493",
@@ -1146,6 +1446,16 @@
    1
   ],
   [
+   "A5065797721",
+   "A5072508688",
+   5
+  ],
+  [
+   "A5065797721",
+   "A5088804116",
+   11
+  ],
+  [
    "A5066725212",
    "A5079647916",
    2
@@ -1156,11 +1466,26 @@
    3
   ],
   [
+   "A5067655880",
+   "A5093729046",
+   1
+  ],
+  [
    "A5068013432",
    "A5086109560",
    2
   ],
   [
+   "A5068570971",
+   "A5089944455",
+   12
+  ],
+  [
+   "A5072508688",
+   "A5088804116",
+   4
+  ],
+  [
    "A5075390124",
    "A5076283619",
    1
@@ -1176,6 +1501,11 @@
    1
   ],
   [
+   "A5082812353",
+   "A5102014249",
+   2
+  ],
+  [
    "A5087272555",
    "A5091228525",
    9
@@ -1186,9 +1516,19 @@
    9
   ],
   [
+   "A5087327151",
+   "A5093729046",
+   1
+  ],
+  [
    "A5091228525",
    "A5129326197",
    9
+  ],
+  [
+   "A5108766634",
+   "A5127283252",
+   2
   ],
   [
    "A5117819322",
@@ -1234,6 +1574,7 @@
     "a5": 0.991
    },
    "fit_best": 0.991,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -1247,10 +1588,10 @@
     "recent_papers": 2,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "AI Advisor",
     "note": null
    },
-   "circle": 8,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1287,6 +1628,7 @@
     "a5": 0.945
    },
    "fit_best": 0.945,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -1298,12 +1640,12 @@
     "first_year": 2010,
     "career_years": 14,
     "recent_papers": 19,
-    "last_author_share": 0.24,
+    "last_author_share": 0.31,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": "possible merged profile: 1 paper(s) in 2002, then none until 2010; career counted from 2010"
    },
-   "circle": 4,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1330,6 +1672,176 @@
    ]
   },
   {
+   "id": "A5046350093",
+   "name": "Argyro Almpanopoulou",
+   "institution": "Lappeenranta-Lahti University of Technology",
+   "fit": {
+    "a1": 0.942,
+    "a2": 0.618,
+    "a3": 0.552,
+    "a4": 0.45,
+    "a5": 0.623
+   },
+   "fit_best": 0.942,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Post-doctoral researcher",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4412316246",
+     "title": "The Good, the Bad, the Ugly and the Beautiful of Digital Transformation: A critical cross-level research agenda",
+     "year": 2020,
+     "sim": 0.868
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4220921529",
+     "title": "Digital transformation, for better or worse: a critical multi‐level research agenda",
+     "year": 2022,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4412324442",
+     "title": "The Good, the Bad, the Ugly, and the Beautiful of Digital Transformation: A Critical Multi-Level Research Agenda",
+     "year": 2021,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5102014249",
+   "name": "Justyna Dąbrowska",
+   "institution": "RMIT University",
+   "fit": {
+    "a1": 0.942,
+    "a2": 0.624,
+    "a3": 0.569,
+    "a4": 0.44,
+    "a5": 0.641
+   },
+   "fit_best": 0.942,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 5,
+    "last_author_share": 0.11,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2004, then none until 2013; career counted from 2013"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4412316246",
+     "title": "The Good, the Bad, the Ugly and the Beautiful of Digital Transformation: A critical cross-level research agenda",
+     "year": 2020,
+     "sim": 0.868
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4220921529",
+     "title": "Digital transformation, for better or worse: a critical multi‐level research agenda",
+     "year": 2022,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4388703778",
+     "title": "DIGITAL INNOVATION: EXPLORING INTEGRATION AND TRANSITION MODES IN SCALING SUCCESS",
+     "year": 2023,
+     "sim": 0.787
+    }
+   ]
+  },
+  {
+   "id": "A5024377549",
+   "name": "André Hanelt",
+   "institution": "University of Kassel",
+   "fit": {
+    "a1": 0.926,
+    "a2": 0.685,
+    "a3": 0.541,
+    "a4": 0.498,
+    "a5": 0.634,
+    "a6": 0.546
+   },
+   "fit_best": 0.926,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a5",
+    "a6",
+    "a3",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 6,
+    "last_author_share": 0.21,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3088283486",
+     "title": "A Systematic Review of the Literature on Digital Transformation: Insights and Implications for Strategy and Organizational Change",
+     "year": 2020,
+     "sim": 0.896
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4225258723",
+     "title": "Digital at the edge – antecedents and performance effects of boundary resource deployment",
+     "year": 2022,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3136894037",
+     "title": "Exploring Strategic Orientations in the Age of Digital Transformation: A Longitudinal Analysis of Digital Business Model Patterns",
+     "year": 2021,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
    "id": "A5044263659",
    "name": "Nissrine Souissi",
    "institution": "National School of Mineral Industry",
@@ -1340,6 +1852,7 @@
     "a5": 0.916
    },
    "fit_best": 0.916,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -1353,10 +1866,10 @@
     "recent_papers": 10,
     "last_author_share": 0.7,
     "supervises": 6,
-    "orcid_title": null,
+    "orcid_title": "Full Professor",
     "note": "possible merged profile: 3 paper(s) in 2003-2006, then none until 2012; career counted from 2012"
    },
-   "circle": 9,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -1385,7 +1898,7 @@
   {
    "id": "A5024923766",
    "name": "Veronica Martinez",
-   "institution": "University of Sussex",
+   "institution": "University of Cambridge",
    "fit": {
     "a1": 0.829,
     "a2": 0.624,
@@ -1393,6 +1906,7 @@
     "a5": 0.905
    },
    "fit_best": 0.905,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -1406,10 +1920,10 @@
     "recent_papers": 15,
     "last_author_share": 0.62,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professor in Digital Operations and Services",
     "note": null
    },
-   "circle": 4,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1445,6 +1959,7 @@
     "a5": 0.892
    },
    "fit_best": 0.892,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -1460,7 +1975,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 10,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1481,6 +1996,7 @@
     "a5": 0.89
    },
    "fit_best": 0.89,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -1492,10 +2008,10 @@
     "recent_papers": 2,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 1993, then none until 2018; career counted from 2018"
+    "orcid_title": "Full Professor",
+    "note": "possible merged profile: 1 paper(s) in 1993, then none until 2018; career counted from 2018; ORCID title 'Full Professor' does not fit an early-career band; check the profile"
    },
-   "circle": 9,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -1524,7 +2040,7 @@
   {
    "id": "A5068013432",
    "name": "Varun Grover",
-   "institution": "Wipro (India)",
+   "institution": "University of Arkansas at Fayetteville",
    "fit": {
     "a1": 0.881,
     "a2": 0.711,
@@ -1532,6 +2048,7 @@
     "a5": 0.563
    },
    "fit_best": 0.881,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2",
@@ -1542,13 +2059,13 @@
    "seniority": {
     "first_year": 1988,
     "career_years": 36,
-    "recent_papers": 30,
-    "last_author_share": 0.42,
-    "supervises": 6,
+    "recent_papers": 36,
+    "last_author_share": 0.43,
+    "supervises": 8,
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1575,6 +2092,174 @@
    ]
   },
   {
+   "id": "A5018081785",
+   "name": "Antonio Ghezzi",
+   "institution": "Politecnico di Milano",
+   "fit": {
+    "a1": 0.781,
+    "a2": 0.699,
+    "a3": 0.476,
+    "a4": 0.529,
+    "a5": 0.87
+   },
+   "fit_best": 0.87,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a5",
+    "a1",
+    "a2",
+    "a4",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 44,
+    "last_author_share": 0.21,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4367155945",
+     "title": "Modelling Digital Maturity for SMEs",
+     "year": 2023,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386626848",
+     "title": "Exploring digital transformation capability via a blended perspective of dynamic capabilities and digital maturity: a pattern matching approach",
+     "year": 2023,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4361851307",
+     "title": "When technologies become Industry 4.0 platforms: Defining the role of digital technologies through a boundary-spanning perspective",
+     "year": 2023,
+     "sim": 0.81
+    }
+   ]
+  },
+  {
+   "id": "A5037829936",
+   "name": "Agnieszka Radziwon",
+   "institution": "Aarhus University",
+   "fit": {
+    "a1": 0.869,
+    "a2": 0.592,
+    "a3": 0.497,
+    "a4": 0.494,
+    "a5": 0.595
+   },
+   "fit_best": 0.869,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 17,
+    "last_author_share": 0.38,
+    "supervises": 3,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4412324442",
+     "title": "The Good, the Bad, the Ugly, and the Beautiful of Digital Transformation: A Critical Multi-Level Research Agenda",
+     "year": 2021,
+     "sim": 0.865
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4220921529",
+     "title": "Digital transformation, for better or worse: a critical multi‐level research agenda",
+     "year": 2022,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4283828059",
+     "title": "Dyadic Relationships for Collaborative Innovation: Lessons from the Danish Wind Industry",
+     "year": 2022,
+     "sim": 0.754
+    }
+   ]
+  },
+  {
+   "id": "A5028300642",
+   "name": "Vinicius Minatogawa",
+   "institution": "Pontificia Universidad Católica de Valparaíso",
+   "fit": {
+    "a1": 0.868,
+    "a2": 0.63,
+    "a3": 0.506,
+    "a4": 0.457,
+    "a5": 0.718
+   },
+   "fit_best": 0.868,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 17,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": "Profesor Auxiliar",
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4295768992",
+     "title": "Enabling Digital Transformation through Organizational Design : The Emergence of the “Business Model Innovation Function”",
+     "year": 2022,
+     "sim": 0.86
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4386626848",
+     "title": "Exploring digital transformation capability via a blended perspective of dynamic capabilities and digital maturity: a pattern matching approach",
+     "year": 2023,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4317743400",
+     "title": "How Transformative Business Model Renewal Leads to Sustained Exploratory Business Model Innovation in Incumbents: Insights from a System Dynamics Analysis of Case Studies",
+     "year": 2023,
+     "sim": 0.771
+    }
+   ]
+  },
+  {
    "id": "A5019762800",
    "name": "Apol Pribadi Subriadi",
    "institution": "Institut Teknologi Sepuluh Nopember",
@@ -1585,6 +2270,7 @@
     "a5": 0.866
    },
    "fit_best": 0.866,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -1595,13 +2281,13 @@
    "seniority": {
     "first_year": 2011,
     "career_years": 13,
-    "recent_papers": 30,
-    "last_author_share": 0.77,
-    "supervises": 15,
+    "recent_papers": 54,
+    "last_author_share": 0.76,
+    "supervises": 33,
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -1628,6 +2314,169 @@
    ]
   },
   {
+   "id": "A5008709888",
+   "name": "René Bohnsack",
+   "institution": "Universidade Católica Portuguesa",
+   "fit": {
+    "a1": 0.86,
+    "a2": 0.594,
+    "a3": 0.573,
+    "a4": 0.563,
+    "a5": 0.589,
+    "a6": 0.441
+   },
+   "fit_best": 0.86,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a5",
+    "a3",
+    "a4",
+    "a6"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 7,
+    "last_author_share": 0.56,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3088283486",
+     "title": "A Systematic Review of the Literature on Digital Transformation: Insights and Implications for Strategy and Organizational Change",
+     "year": 2020,
+     "sim": 0.896
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4380153298",
+     "title": "The Organizational Dynamics of Business Models for Sustainability: Discursive and Cognitive Pathways for Change",
+     "year": 2023,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3188254951",
+     "title": "Re-examining path dependence in the digital age: The evolution of connected car business models",
+     "year": 2021,
+     "sim": 0.737
+    }
+   ]
+  },
+  {
+   "id": "A5049235169",
+   "name": "Claudia Marante",
+   "institution": "Universidade Católica Portuguesa",
+   "fit": {
+    "a1": 0.856,
+    "a2": 0.635,
+    "a3": 0.497,
+    "a4": 0.413,
+    "a5": 0.595
+   },
+   "fit_best": 0.856,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a5",
+    "a3",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 1,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3088283486",
+     "title": "A Systematic Review of the Literature on Digital Transformation: Insights and Implications for Strategy and Organizational Change",
+     "year": 2020,
+     "sim": 0.896
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4400441252",
+     "title": "The Emergence of Data-Driven Business Models in the European Energy Industry",
+     "year": 2024,
+     "sim": 0.753
+    }
+   ]
+  },
+  {
+   "id": "A5004805969",
+   "name": "Gerhard Gudergan",
+   "institution": "FIR e. V. an der RWTH Aachen",
+   "fit": {
+    "a1": 0.855,
+    "a2": 0.575,
+    "a3": 0.673,
+    "a5": 0.674,
+    "a6": 0.561
+   },
+   "fit_best": 0.855,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a3",
+    "a2",
+    "a6"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 14,
+    "last_author_share": 0.38,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7153951151",
+     "title": "Business-Transformation",
+     "year": 2020,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3090815296",
+     "title": "DIGITAL LEADERSHIP - Character and Competency Differentiates Digitally Mature Organizations",
+     "year": 2020,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4285272736",
+     "title": "Framework for Managing Business Transformation",
+     "year": 2022,
+     "sim": 0.822
+    }
+   ]
+  },
+  {
    "id": "A5007867924",
    "name": "Mehmet Kırmızı",
    "institution": "Piri Reis University",
@@ -1638,6 +2487,7 @@
     "a5": 0.844
    },
    "fit_best": 0.844,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -1654,7 +2504,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 20,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -1691,6 +2541,7 @@
     "a5": 0.844
    },
    "fit_best": 0.844,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -1702,12 +2553,12 @@
     "first_year": 2003,
     "career_years": 21,
     "recent_papers": 28,
-    "last_author_share": 0.41,
+    "last_author_share": 0.39,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Prof.Dr.",
     "note": null
    },
-   "circle": 20,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -1734,55 +2585,6 @@
    ]
   },
   {
-   "id": "A5114047278",
-   "name": "Aleksei Poletaikin",
-   "institution": "Kuban State University",
-   "fit": {
-    "a1": 0.508,
-    "a5": 0.843
-   },
-   "fit_best": 0.843,
-   "aspects_covered": [
-    "a5",
-    "a1"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2011,
-    "career_years": 13,
-    "recent_papers": 12,
-    "last_author_share": 0.4,
-    "supervises": 7,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 21,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a5",
-     "work_id": "W4287966717",
-     "title": "Technology for Assessing Digital Maturity of Educational Organization. Рart I",
-     "year": 2021,
-     "sim": 0.848
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4403780751",
-     "title": "The communicative and educational aspect in the constructive transformation of the educational activities of the university",
-     "year": 2024,
-     "sim": 0.781
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W3208059329",
-     "title": "Forming a Indicators System of Digital Maturity an Educational Organization with Attributes of Sufficiency",
-     "year": 2021,
-     "sim": 0.833
-    }
-   ]
-  },
-  {
    "id": "A5052721067",
    "name": "Juhani Ukko",
    "institution": "Lappeenranta-Lahti University of Technology",
@@ -1794,6 +2596,7 @@
     "a5": 0.573
    },
    "fit_best": 0.839,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2",
@@ -1805,68 +2608,13 @@
    "seniority": {
     "first_year": 2007,
     "career_years": 17,
-    "recent_papers": 30,
+    "recent_papers": 38,
     "last_author_share": 0.4,
-    "supervises": 7,
-    "orcid_title": null,
+    "supervises": 8,
+    "orcid_title": "Full Professor",
     "note": null
    },
-   "circle": 12,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4321377390",
-     "title": "Value creation paths of organizations undergoing digital transformation",
-     "year": 2023,
-     "sim": 0.855
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4386980333",
-     "title": "Digital Transformation of Organizational and Management Controls—Review and Recommendations for the Future",
-     "year": 2023,
-     "sim": 0.794
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4386754636",
-     "title": "The role of digital governance in the integration of performance measurement systems uses and Industry 4.0 maturity",
-     "year": 2023,
-     "sim": 0.778
-    }
-   ]
-  },
-  {
-   "id": "A5083645048",
-   "name": "Minna Saunila",
-   "institution": "Lappeenranta-Lahti University of Technology",
-   "fit": {
-    "a1": 0.839,
-    "a2": 0.637,
-    "a3": 0.563,
-    "a4": 0.411,
-    "a5": 0.573
-   },
-   "fit_best": 0.839,
-   "aspects_covered": [
-    "a1",
-    "a2",
-    "a5",
-    "a3",
-    "a4"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2007,
-    "career_years": 17,
-    "recent_papers": 30,
-    "last_author_share": 0.13,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 12,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -1905,6 +2653,7 @@
     "a6": 0.402
    },
    "fit_best": 0.833,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -1917,13 +2666,13 @@
    "seniority": {
     "first_year": 2017,
     "career_years": 7,
-    "recent_papers": 30,
-    "last_author_share": 0.55,
-    "supervises": 10,
+    "recent_papers": 46,
+    "last_author_share": 0.49,
+    "supervises": 16,
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2008, then none until 2017; career counted from 2017"
    },
-   "circle": 11,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -1950,6 +2699,62 @@
    ]
   },
   {
+   "id": "A5019959228",
+   "name": "Thomas Heß",
+   "institution": "Ludwig-Maximilians-Universität München",
+   "fit": {
+    "a1": 0.831,
+    "a2": 0.573,
+    "a3": 0.462,
+    "a5": 0.558,
+    "a6": 0.426
+   },
+   "fit_best": 0.831,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a5",
+    "a3",
+    "a6"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 29,
+    "recent_papers": 66,
+    "last_author_share": 0.54,
+    "supervises": 19,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 34,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4378212227",
+     "title": "Transform or be transformed: the importance of research on managing and sustaining digital transformations",
+     "year": 2023,
+     "sim": 0.867
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4402822038",
+     "title": "Digital Business as a Field for Research and Education",
+     "year": 2024,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4388079730",
+     "title": "Problematizing Assumptions on Digital Transformation Research in the Information Systems Field",
+     "year": 2023,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
    "id": "A5010258634",
    "name": "Rhouma Naceur",
    "institution": "Université Laval",
@@ -1958,6 +2763,7 @@
     "a3": 0.418
    },
    "fit_best": 0.822,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3"
@@ -1972,7 +2778,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -1992,55 +2798,60 @@
    ]
   },
   {
-   "id": "A5013190710",
-   "name": "Mira Holopainen",
-   "institution": "Lappeenranta-Lahti University of Technology",
+   "id": "A5005875107",
+   "name": "Jestine Philip",
+   "institution": "University of New Haven",
    "fit": {
-    "a1": 0.817,
-    "a2": 0.609,
-    "a3": 0.517,
-    "a5": 0.565
+    "a1": 0.816,
+    "a2": 0.595,
+    "a3": 0.501,
+    "a4": 0.428,
+    "a5": 0.547,
+    "a6": 0.507
    },
-   "fit_best": 0.817,
+   "fit_best": 0.816,
+   "whole_rank": 23,
    "aspects_covered": [
     "a1",
     "a2",
     "a5",
-    "a3"
+    "a6",
+    "a3",
+    "a4"
    ],
    "band": "early",
    "seniority": {
     "first_year": 2017,
     "career_years": 7,
-    "recent_papers": 9,
-    "last_author_share": 0.1,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 2010, then none until 2017; career counted from 2017"
+    "recent_papers": 16,
+    "last_author_share": 0.18,
+    "supervises": 1,
+    "orcid_title": "Assistant Professor",
+    "note": null
    },
-   "circle": 12,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W4321377390",
-     "title": "Value creation paths of organizations undergoing digital transformation",
-     "year": 2023,
-     "sim": 0.855
+     "work_id": "W3162785097",
+     "title": "Viewing Digital Transformation through the Lens of Transformational Leadership",
+     "year": 2021,
+     "sim": 0.853
     },
     {
      "aspect": "a2",
-     "work_id": "W4295101671",
-     "title": "Managing the strategic readiness of industrial companies for digital operations",
-     "year": 2022,
-     "sim": 0.789
+     "work_id": "W3208526323",
+     "title": "A perspective on embracing emerging technologies research for organizational behavior",
+     "year": 2021,
+     "sim": 0.791
     },
     {
      "aspect": "a5",
-     "work_id": "W4391935609",
-     "title": "Digital Business Models and Financial Performance: On the Importance of Business Renewal",
-     "year": 2024,
-     "sim": 0.758
+     "work_id": "W3135682054",
+     "title": "Student perceptions of leadership skills necessary for digital transformation",
+     "year": 2021,
+     "sim": 0.769
     }
    ]
   },
@@ -2055,6 +2866,7 @@
     "a5": 0.418
    },
    "fit_best": 0.816,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1",
@@ -2068,10 +2880,10 @@
     "recent_papers": 0,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Evaluation Officer",
     "note": "no papers 2022-2024"
    },
-   "circle": 14,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -2094,6 +2906,7 @@
     "a5": 0.418
    },
    "fit_best": 0.816,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1",
@@ -2110,7 +2923,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 14,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -2135,6 +2948,7 @@
     "a6": 0.519
    },
    "fit_best": 0.803,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -2153,7 +2967,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 6,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2192,6 +3006,7 @@
     "a6": 0.519
    },
    "fit_best": 0.803,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -2207,10 +3022,10 @@
     "recent_papers": 3,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Senior Staff Specialist",
     "note": null
    },
-   "circle": 6,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2249,6 +3064,7 @@
     "a6": 0.519
    },
    "fit_best": 0.803,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -2267,7 +3083,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 2 paper(s) in 1980-1995, then none until 2001; career counted from 2001; no papers 2022-2024"
    },
-   "circle": 6,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2294,6 +3110,172 @@
    ]
   },
   {
+   "id": "A5035946926",
+   "name": "Haroon R. Abbu",
+   "institution": "North Carolina State University",
+   "fit": {
+    "a1": 0.795,
+    "a2": 0.528,
+    "a3": 0.555,
+    "a5": 0.674,
+    "a6": 0.509
+   },
+   "fit_best": 0.795,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a3",
+    "a2",
+    "a6"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 10,
+    "last_author_share": 0.13,
+    "supervises": 1,
+    "orcid_title": "Professor of Practice",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4224281612",
+     "title": "Measuring the Human Dimensions of Digital Leadership for Successful Digital Transformation",
+     "year": 2022,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3090815296",
+     "title": "DIGITAL LEADERSHIP - Character and Competency Differentiates Digitally Mature Organizations",
+     "year": 2020,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4389316118",
+     "title": "Assessing Digital Leadership: Towards Developing a Scale to Measure the Human Dimensions of Digital Leaders",
+     "year": 2023,
+     "sim": 0.769
+    }
+   ]
+  },
+  {
+   "id": "A5053131720",
+   "name": "Paul Mugge",
+   "institution": "North Carolina State University",
+   "fit": {
+    "a1": 0.795,
+    "a2": 0.509,
+    "a3": 0.555,
+    "a5": 0.674,
+    "a6": 0.509
+   },
+   "fit_best": 0.795,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a3",
+    "a2",
+    "a6"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 8,
+    "last_author_share": 0.09,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2001-2006, then none until 2012; career counted from 2012"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4224281612",
+     "title": "Measuring the Human Dimensions of Digital Leadership for Successful Digital Transformation",
+     "year": 2022,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3090815296",
+     "title": "DIGITAL LEADERSHIP - Character and Competency Differentiates Digitally Mature Organizations",
+     "year": 2020,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4389316118",
+     "title": "Assessing Digital Leadership: Towards Developing a Scale to Measure the Human Dimensions of Digital Leaders",
+     "year": 2023,
+     "sim": 0.769
+    }
+   ]
+  },
+  {
+   "id": "A5072508688",
+   "name": "Naiden Naidenov",
+   "institution": "Bulgarian Academy of Sciences",
+   "fit": {
+    "a1": 0.791,
+    "a2": 0.623,
+    "a3": 0.694,
+    "a5": 0.725
+   },
+   "fit_best": 0.791,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a3",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 7,
+    "last_author_share": 0.14,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389954387",
+     "title": "Digital Transformation Assessment Model Based on Indicators for Operational and Organizational Readiness and Business Value",
+     "year": 2023,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4285239493",
+     "title": "Integrated Approach to Assessing the Progress of Digital Transformation by Using Multiple Objective and Subjective Indicators",
+     "year": 2022,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4285505585",
+     "title": "Digital Transformation and the Role of the CIO in Decision Making: A Comparison of Two Modelling Approaches",
+     "year": 2022,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
    "id": "A5027705438",
    "name": "Johannes Strikwerda",
    "institution": "University of Amsterdam",
@@ -2304,6 +3286,7 @@
     "a6": 0.429
    },
    "fit_best": 0.789,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1",
@@ -2320,7 +3303,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 29,
+   "circle": 35,
    "conflict": null,
    "evidence": [
     {
@@ -2359,6 +3342,7 @@
     "a6": 0.513
    },
    "fit_best": 0.781,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -2377,7 +3361,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1953, then none until 1960; career counted from 1960; no papers 2022-2024"
    },
-   "circle": 6,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2404,61 +3388,6 @@
    ]
   },
   {
-   "id": "A5004928721",
-   "name": "José Luis Gascó",
-   "institution": "University of Alicante",
-   "fit": {
-    "a1": 0.779,
-    "a2": 0.636,
-    "a3": 0.487,
-    "a5": 0.555,
-    "a6": 0.508
-   },
-   "fit_best": 0.779,
-   "aspects_covered": [
-    "a1",
-    "a2",
-    "a5",
-    "a6",
-    "a3"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1993,
-    "career_years": 31,
-    "recent_papers": 10,
-    "last_author_share": 0.16,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 1975, then none until 1993; career counted from 1993"
-   },
-   "circle": 15,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4288066374",
-     "title": "Managing digital transformation: The view from the top",
-     "year": 2022,
-     "sim": 0.839
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W3209120761",
-     "title": "Digitalization and corporate transformation: The case of European oil & gas firms",
-     "year": 2021,
-     "sim": 0.797
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4390569902",
-     "title": "Towards organisation 4.0. An empirical study",
-     "year": 2024,
-     "sim": 0.753
-    }
-   ]
-  },
-  {
    "id": "A5060897112",
    "name": "Suprateek Sarker",
    "institution": "University of Virginia",
@@ -2471,6 +3400,7 @@
     "a6": 0.406
    },
    "fit_best": 0.778,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2",
@@ -2484,12 +3414,12 @@
     "first_year": 1995,
     "career_years": 29,
     "recent_papers": 21,
-    "last_author_share": 0.41,
-    "supervises": 1,
+    "last_author_share": 0.42,
+    "supervises": 2,
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -2516,58 +3446,57 @@
    ]
   },
   {
-   "id": "A5081692234",
-   "name": "Alf Westelius",
-   "institution": "Linköping University",
+   "id": "A5108766634",
+   "name": "Alexander Kwiatkowski",
+   "institution": "FIR e. V. an der RWTH Aachen",
    "fit": {
-    "a1": 0.769,
-    "a2": 0.64,
-    "a3": 0.426,
-    "a4": 0.43,
-    "a5": 0.48,
-    "a6": 0.408
+    "a1": 0.777,
+    "a2": 0.493,
+    "a3": 0.521,
+    "a5": 0.66,
+    "a6": 0.5
    },
-   "fit_best": 0.769,
+   "fit_best": 0.777,
+   "whole_rank": 12,
    "aspects_covered": [
     "a1",
-    "a2",
     "a5",
-    "a4",
     "a3",
-    "a6"
+    "a6",
+    "a2"
    ],
-   "band": "senior",
+   "band": "early",
    "seniority": {
-    "first_year": 1996,
-    "career_years": 28,
-    "recent_papers": 14,
-    "last_author_share": 0.43,
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 1,
+    "last_author_share": 0.5,
     "supervises": 0,
     "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 1988, then none until 1996; career counted from 1996"
+    "note": null
    },
-   "circle": 1,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W4385446882",
-     "title": "2. Organisational Goals, Strategies, and Digitisation",
-     "year": 2023,
-     "sim": 0.828
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W3094298770",
-     "title": "Organisations Processes Decisions: Strategies for a Digitised Century",
-     "year": 2020,
-     "sim": 0.813
+     "work_id": "W4224281612",
+     "title": "Measuring the Human Dimensions of Digital Leadership for Successful Digital Transformation",
+     "year": 2022,
+     "sim": 0.834
     },
     {
      "aspect": "a5",
-     "work_id": "W4385446711",
-     "title": "5. Structured Decisions and Decision Processes",
-     "year": 2023,
+     "work_id": "W3090815296",
+     "title": "DIGITAL LEADERSHIP - Character and Competency Differentiates Digitally Mature Organizations",
+     "year": 2020,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3210093703",
+     "title": "Digital Leadership - Which leadership dimensions contribute to digital transformation success?",
+     "year": 2021,
      "sim": 0.743
     }
    ]
@@ -2584,6 +3513,7 @@
     "a6": 0.454
    },
    "fit_best": 0.752,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2",
@@ -2598,10 +3528,10 @@
     "recent_papers": 13,
     "last_author_share": 0.12,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Research Associate",
     "note": null
    },
-   "circle": 15,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -2630,7 +3560,7 @@
   {
    "id": "A5009059306",
    "name": "Andrea C. Martinez‐Lozada",
-   "institution": "Universidad Autónoma de Bucaramanga",
+   "institution": "Universidad de Antioquia",
    "fit": {
     "a1": 0.625,
     "a3": 0.748,
@@ -2638,6 +3568,7 @@
     "a5": 0.493
    },
    "fit_best": 0.748,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1",
@@ -2651,10 +3582,10 @@
     "recent_papers": 11,
     "last_author_share": 0.08,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Dean",
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -2683,7 +3614,7 @@
   {
    "id": "A5020971972",
    "name": "Peerawat Payakkamas",
-   "institution": "Maastricht University",
+   "institution": "Universidad de Antioquia",
    "fit": {
     "a1": 0.625,
     "a3": 0.748,
@@ -2691,6 +3622,7 @@
     "a5": 0.493
    },
    "fit_best": 0.748,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1",
@@ -2707,7 +3639,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -2744,6 +3676,7 @@
     "a5": 0.493
    },
    "fit_best": 0.748,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1",
@@ -2760,7 +3693,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -2798,6 +3731,7 @@
     "a5": 0.499
    },
    "fit_best": 0.748,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1",
@@ -2810,12 +3744,12 @@
     "first_year": 2003,
     "career_years": 21,
     "recent_papers": 25,
-    "last_author_share": 0.57,
+    "last_author_share": 0.47,
     "supervises": 3,
     "orcid_title": null,
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -2844,7 +3778,7 @@
   {
    "id": "A5129326197",
    "name": "Amy Burnett",
-   "institution": "Middlesex University London",
+   "institution": "Universidad de Antioquia",
    "fit": {
     "a1": 0.625,
     "a3": 0.748,
@@ -2852,6 +3786,7 @@
     "a5": 0.493
    },
    "fit_best": 0.748,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1",
@@ -2868,7 +3803,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -2903,6 +3838,7 @@
     "a4": 0.739
    },
    "fit_best": 0.739,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1"
@@ -2917,7 +3853,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 22,
+   "circle": 27,
    "conflict": null,
    "evidence": [
     {
@@ -2954,6 +3890,7 @@
     "a5": 0.425
    },
    "fit_best": 0.726,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -2966,11 +3903,11 @@
     "career_years": 23,
     "recent_papers": 29,
     "last_author_share": 0.37,
-    "supervises": 6,
+    "supervises": 8,
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -3007,6 +3944,7 @@
     "a5": 0.45
    },
    "fit_best": 0.726,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -3023,7 +3961,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -3057,6 +3995,7 @@
     "a4": 0.719
    },
    "fit_best": 0.719,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -3070,7 +4009,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 22,
+   "circle": 27,
    "conflict": null,
    "evidence": [
     {
@@ -3099,7 +4038,7 @@
   {
    "id": "A5066725212",
    "name": "Robert Pellerin",
-   "institution": "Centre interuniversitaire de recherche sur les réseaux d'entreprise, la logistique et le transport",
+   "institution": "Polytechnique Montréal",
    "fit": {
     "a1": 0.56,
     "a2": 0.716,
@@ -3108,6 +4047,7 @@
     "a5": 0.525
    },
    "fit_best": 0.716,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -3119,13 +4059,13 @@
    "seniority": {
     "first_year": 1995,
     "career_years": 29,
-    "recent_papers": 30,
-    "last_author_share": 0.47,
-    "supervises": 8,
-    "orcid_title": null,
+    "recent_papers": 49,
+    "last_author_share": 0.42,
+    "supervises": 14,
+    "orcid_title": "Full Professor",
     "note": null
    },
-   "circle": 13,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -3160,6 +4100,7 @@
     "a2": 0.715
    },
    "fit_best": 0.715,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1"
@@ -3168,13 +4109,13 @@
    "seniority": {
     "first_year": 2012,
     "career_years": 12,
-    "recent_papers": 30,
-    "last_author_share": 0.87,
-    "supervises": 14,
-    "orcid_title": null,
+    "recent_papers": 56,
+    "last_author_share": 0.8,
+    "supervises": 32,
+    "orcid_title": "Professor",
     "note": "possible merged profile: 2 paper(s) in 2004-2005, then none until 2012; career counted from 2012"
    },
-   "circle": 16,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -3211,6 +4152,7 @@
     "a5": 0.454
    },
    "fit_best": 0.704,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -3222,12 +4164,12 @@
     "first_year": 2010,
     "career_years": 14,
     "recent_papers": 15,
-    "last_author_share": 0.33,
+    "last_author_share": 0.38,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Senior Lecturer in Information Systems",
     "note": null
    },
-   "circle": 5,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -3254,168 +4196,6 @@
    ]
   },
   {
-   "id": "A5003870752",
-   "name": "Samhita Shah",
-   "institution": "Amazon (United States)",
-   "fit": {
-    "a1": 0.567,
-    "a2": 0.69,
-    "a3": 0.416,
-    "a4": 0.443,
-    "a5": 0.438
-   },
-   "fit_best": 0.69,
-   "aspects_covered": [
-    "a2",
-    "a1",
-    "a4",
-    "a5",
-    "a3"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2020,
-    "career_years": 4,
-    "recent_papers": 1,
-    "last_author_share": 1.0,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 17,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a2",
-     "work_id": "W4379650350",
-     "title": "Mediating effect of industry dynamics, absorptive capacity and resource commitment in new digital technology adoption and effective implementation processes",
-     "year": 2023,
-     "sim": 0.83
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3004818218",
-     "title": "Diffusion of innovative technology in US oil and gas industry: an empirical study",
-     "year": 2020,
-     "sim": 0.721
-    }
-   ]
-  },
-  {
-   "id": "A5136160484",
-   "name": "Isaac Awulu",
-   "institution": "Arizona State University",
-   "fit": {
-    "a1": 0.521,
-    "a2": 0.446,
-    "a3": 0.679,
-    "a4": 0.455,
-    "a5": 0.44,
-    "a6": 0.459
-   },
-   "fit_best": 0.679,
-   "aspects_covered": [
-    "a3",
-    "a1",
-    "a6",
-    "a4",
-    "a2",
-    "a5"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2018,
-    "career_years": 6,
-    "recent_papers": 9,
-    "last_author_share": 0.46,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 7,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W7214914347",
-     "title": "Measuring Change Program Success: A Review of Multi-Dimensional Evaluation Frameworks in Program Management",
-     "year": 2022,
-     "sim": 0.837
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W7214489488",
-     "title": "Performance Dashboards and Data-Driven Decision-Making in Operations Management: A Conceptual Framework for Leadership Visibility",
-     "year": 2024,
-     "sim": 0.753
-    },
-    {
-     "aspect": "a6",
-     "work_id": "W7214970580",
-     "title": "Standardizing Change Management Mechanisms in Large Organizations: A Review of Advances in Adoption and Sustainment",
-     "year": 2021,
-     "sim": 0.753
-    }
-   ]
-  },
-  {
-   "id": "A5001423150",
-   "name": "Sirkka L. Järvenpää",
-   "institution": "The University of Texas at Austin",
-   "fit": {
-    "a1": 0.677,
-    "a2": 0.576,
-    "a3": 0.486,
-    "a4": 0.534,
-    "a5": 0.461,
-    "a6": 0.435
-   },
-   "fit_best": 0.677,
-   "aspects_covered": [
-    "a1",
-    "a2",
-    "a4",
-    "a3",
-    "a5",
-    "a6"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1984,
-    "career_years": 40,
-    "recent_papers": 27,
-    "last_author_share": 0.25,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 19,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4321600926",
-     "title": "Between scale and impact: member prototype ambiguity in digital transformation",
-     "year": 2023,
-     "sim": 0.82
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W3093303192",
-     "title": "Researching Digital Entrepreneurship: Current Issues and Suggestions for Future Directions",
-     "year": 2021,
-     "sim": 0.779
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4292258329",
-     "title": "Forking From the Future: How an Interorganizational Network Learned Its Way to New Software Business",
-     "year": 2022,
-     "sim": 0.763
-    }
-   ]
-  },
-  {
    "id": "A5086180730",
    "name": "Kevin J. Dooley",
    "institution": "Arizona State University",
@@ -3423,6 +4203,7 @@
     "a4": 0.669
    },
    "fit_best": 0.669,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -3436,7 +4217,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 32,
+   "circle": 38,
    "conflict": null,
    "evidence": [
     {
@@ -3463,63 +4244,6 @@
    ]
   },
   {
-   "id": "A5100677583",
-   "name": "Xiaobo Wu",
-   "institution": "Zhejiang University",
-   "fit": {
-    "a1": 0.66,
-    "a2": 0.619,
-    "a3": 0.408,
-    "a4": 0.443,
-    "a5": 0.521,
-    "a6": 0.44
-   },
-   "fit_best": 0.66,
-   "aspects_covered": [
-    "a1",
-    "a2",
-    "a5",
-    "a4",
-    "a6",
-    "a3"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2002,
-    "career_years": 22,
-    "recent_papers": 30,
-    "last_author_share": 0.32,
-    "supervises": 5,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 23,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4399108635",
-     "title": "How established firms build digital capabilities for business model innovation: An exploratory case study",
-     "year": 2024,
-     "sim": 0.799
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4390431815",
-     "title": "Birds of a Feather Flock Together: Interdependence Among Competitors in Digital Business Model Innovation and Process Innovation",
-     "year": 2023,
-     "sim": 0.797
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4389788964",
-     "title": "Progression Through Secondary Innovation",
-     "year": 2023,
-     "sim": 0.742
-    }
-   ]
-  },
-  {
    "id": "A5064375453",
    "name": "Diane Larsen‐Freeman",
    "institution": "University of Michigan",
@@ -3527,6 +4251,7 @@
     "a4": 0.657
    },
    "fit_best": 0.657,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -3540,7 +4265,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 33,
+   "circle": 39,
    "conflict": null,
    "evidence": [
     {
@@ -3575,6 +4300,7 @@
     "a4": 0.645
    },
    "fit_best": 0.645,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1"
@@ -3583,13 +4309,13 @@
    "seniority": {
     "first_year": 1998,
     "career_years": 26,
-    "recent_papers": 30,
-    "last_author_share": 0.7,
+    "recent_papers": 48,
+    "last_author_share": 0.78,
     "supervises": 0,
     "orcid_title": null,
     "note": "possible merged profile: 8 paper(s) in 1976-1986, then none until 1998; career counted from 1998"
    },
-   "circle": 24,
+   "circle": 29,
    "conflict": null,
    "evidence": [
     {
@@ -3624,6 +4350,7 @@
     "a4": 0.645
    },
    "fit_best": 0.645,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1"
@@ -3632,13 +4359,13 @@
    "seniority": {
     "first_year": 2021,
     "career_years": 3,
-    "recent_papers": 30,
-    "last_author_share": 0.0,
+    "recent_papers": 48,
+    "last_author_share": 0.04,
     "supervises": 0,
     "orcid_title": null,
     "note": "possible merged profile: 4 paper(s) in 1997-2014, then none until 2021; career counted from 2021"
    },
-   "circle": 24,
+   "circle": 29,
    "conflict": null,
    "evidence": [
     {
@@ -3665,63 +4392,6 @@
    ]
   },
   {
-   "id": "A5152271116",
-   "name": "Ifeoma E. Okoli",
-   "institution": "General Electric (United States)",
-   "fit": {
-    "a1": 0.564,
-    "a2": 0.481,
-    "a3": 0.632,
-    "a4": 0.402,
-    "a5": 0.403,
-    "a6": 0.401
-   },
-   "fit_best": 0.632,
-   "aspects_covered": [
-    "a3",
-    "a1",
-    "a2",
-    "a5",
-    "a4",
-    "a6"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2018,
-    "career_years": 6,
-    "recent_papers": 18,
-    "last_author_share": 0.35,
-    "supervises": 4,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 7,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W7214914347",
-     "title": "Measuring Change Program Success: A Review of Multi-Dimensional Evaluation Frameworks in Program Management",
-     "year": 2022,
-     "sim": 0.837
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W7233917411",
-     "title": "A Conceptual Framework for Transforming Management Accounting Practices into Strategic Financial Leadership in Digitally Enabled Organizations",
-     "year": 2021,
-     "sim": 0.801
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W7241951236",
-     "title": "Advances and Opportunities in Generative Artificial Intelligence for Enterprise Product Marketing, Customer Engagement, and Cloud-Based Business Applications",
-     "year": 2024,
-     "sim": 0.712
-    }
-   ]
-  },
-  {
    "id": "A5103006550",
    "name": "Julien Clément",
    "institution": "Stanford University",
@@ -3730,6 +4400,7 @@
     "a4": 0.631
    },
    "fit_best": 0.631,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1"
@@ -3741,10 +4412,10 @@
     "recent_papers": 4,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 35,
+   "circle": 41,
    "conflict": null,
    "evidence": [
     {
@@ -3780,6 +4451,7 @@
     "a6": 0.616
    },
    "fit_best": 0.616,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a1",
@@ -3795,7 +4467,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 18,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -3831,6 +4503,7 @@
     "a6": 0.602
    },
    "fit_best": 0.602,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a1",
@@ -3846,7 +4519,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 18,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -3881,6 +4554,7 @@
     "a6": 0.578
    },
    "fit_best": 0.578,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a1"
@@ -3895,7 +4569,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 38,
+   "circle": 43,
    "conflict": null,
    "evidence": [
     {
@@ -3904,63 +4578,6 @@
      "title": "TRANSFORMATIONAL LEADERSHIP IN ORGANIZATIONAL TRANSFORMATION",
      "year": 2022,
      "sim": 0.775
-    }
-   ]
-  },
-  {
-   "id": "A5085837820",
-   "name": "Andrew H. Van de Ven",
-   "institution": "University of Minnesota",
-   "fit": {
-    "a1": 0.552,
-    "a2": 0.472,
-    "a3": 0.501,
-    "a4": 0.566,
-    "a5": 0.411,
-    "a6": 0.404
-   },
-   "fit_best": 0.566,
-   "aspects_covered": [
-    "a4",
-    "a1",
-    "a3",
-    "a2",
-    "a5",
-    "a6"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1971,
-    "career_years": 53,
-    "recent_papers": 2,
-    "last_author_share": 0.5,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 26,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a4",
-     "work_id": "W3167989436",
-     "title": "Theories of Organizational Change as Assemblages",
-     "year": 2021,
-     "sim": 0.788
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4254269947",
-     "title": "Introduction: Central issues in the study of organizational change and innovation",
-     "year": 2021,
-     "sim": 0.78
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4249028453",
-     "title": "The Oxford Handbook of Organizational Change and Innovation",
-     "year": 2021,
-     "sim": 0.738
     }
    ]
   },
@@ -3974,6 +4591,7 @@
     "a6": 0.557
    },
    "fit_best": 0.557,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a3",
@@ -3989,7 +4607,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 40,
+   "circle": 45,
    "conflict": null,
    "evidence": [
     {
@@ -3998,62 +4616,6 @@
      "title": "A Hermeneutic Phenomenological Study: Experiences of Senior Executives’ Decision Making on Transformational Initiatives in a Fortune 100 Company",
      "year": 2021,
      "sim": 0.781
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4205206709",
-     "title": "A hermeneutic phenomenological study: experiences of senior executives decision making on transformational initiatives in a Fortune 100 company",
-     "year": 2021,
-     "sim": 0.736
-    }
-   ]
-  },
-  {
-   "id": "A5038339356",
-   "name": "Ei Shu",
-   "institution": "North China University of Technology",
-   "fit": {
-    "a1": 0.455,
-    "a6": 0.499
-   },
-   "fit_best": 0.499,
-   "aspects_covered": [
-    "a6",
-    "a1"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2012,
-    "career_years": 12,
-    "recent_papers": 3,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 44,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a6",
-     "work_id": "W4313146081",
-     "title": "Fluent in change: enabling strategic change in an established firm",
-     "year": 2022,
-     "sim": 0.822
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3184481714",
-     "title": "Complementary Assets and Managerial Cognition in Surviving Technological Change",
-     "year": 2021,
-     "sim": 0.758
-    },
-    {
-     "aspect": "a6",
-     "work_id": "W3045786669",
-     "title": "Framing Contests and Emerging Institutional Landscape for Automotive Emission Control",
-     "year": 2020,
-     "sim": 0.642
     }
    ]
   }
@@ -4063,5 +4625,22 @@
   "A5124824632": null,
   "A5102721794": null
  },
- "n_close": 109
+ "n_close": 137,
+ "truth_funnel": {
+  "A5048516435": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5124824632": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5102721794": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

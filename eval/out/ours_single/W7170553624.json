@@ -1,0 +1,1406 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:52:11Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 466,
+  "people_scored": 25,
+  "cost_usd": 0.0,
+  "seconds": 0.3,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 190,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.04,
+   "embedding_only": 0.02,
+   "search_works_embed": 0.13,
+   "score": 0.08,
+   "entities": 0.08,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2026,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.31,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "This study advances research on energy informatics by theorizing how digital systems can support fairness-aware participation in sustainability initiatives. While prior work has primarily emphasized eco-efficiency and eco-effectiveness, the sustainability goal of eco-equity—fairness in resource use within and across generations—remains under-specified at the level of individual consumers. Drawing on equity theory and eco-equity, we examine how consumers evaluate whether they are “doing their fair share” in a demand-side management (DSM) sustainability initiative in an interpretive case study in Australia. Our findings reveal that consumers assess sustainability participation across multiple referent relationships (self, other consumers, utilities, the environment, and future generations), and that environmental concerns reframe perceived inequities in these relationships. We theorize eco-equity calculus as a novel concept that explains how sustainability-conscious consumers integrate multilateral fairness evaluations. Utilizing the concept, we elucidate how energy informatics can facilitate transparency by providing credible, comparative information, and functionality to empower consumers to redress perceived eco-inequity. The study contributes to energy informatics by identifying consumers’ information needs under which fairness-aware participation can be sustained; to equity theory by extending it to multilateral and “voiceless” referent relationships; and to",
+   "papers_found": 50,
+   "n_close": 24,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 24 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5045582261",
+   "A5027992791",
+   "A5045347921",
+   "A5074008488",
+   "A5071023390",
+   "A5019760823",
+   "A5037820564",
+   "A5067551172",
+   "A5063671773",
+   "A5070379069"
+  ]
+ },
+ "top_overall": [
+  "A5027992791",
+  "A5037820564",
+  "A5045347921",
+  "A5074008488",
+  "A5051320860",
+  "A5094035456",
+  "A5071023390",
+  "A5045582261",
+  "A5045391216",
+  "A5040239324",
+  "A5018472151",
+  "A5070379069",
+  "A5028128054",
+  "A5019760823",
+  "A5003026964",
+  "A5077333492",
+  "A5067551172",
+  "A5063671773",
+  "A5049376408",
+  "A5101919672"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5027992791"
+   ],
+   "covers": {
+    "a1": "A5027992791"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5027992791",
+    "A5045582261",
+    "A5045347921",
+    "A5037820564"
+   ],
+   "covers": {
+    "a1": "A5045582261"
+   },
+   "missing": [],
+   "early_pick": "A5037820564"
+  },
+  "collaborator": {
+   "members": [
+    "A5027992791"
+   ],
+   "covers": {
+    "a1": "A5027992791"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5008251243",
+    "A5014865154",
+    "A5045582261",
+    "A5060904065",
+    "A5063671773",
+    "A5067551172",
+    "A5101919672"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5045347921",
+    "A5070379069",
+    "A5071023390",
+    "A5074008488"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5003026964",
+    "A5040239324",
+    "A5045391216",
+    "A5077333492"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5027992791",
+    "A5028128054",
+    "A5049376408"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5018472151",
+    "A5051320860",
+    "A5094035456"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5019760823",
+    "A5037820564"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5010476088"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5003026964",
+   "A5040239324",
+   4
+  ],
+  [
+   "A5003026964",
+   "A5045391216",
+   4
+  ],
+  [
+   "A5003026964",
+   "A5077333492",
+   4
+  ],
+  [
+   "A5008251243",
+   "A5014865154",
+   1
+  ],
+  [
+   "A5008251243",
+   "A5045582261",
+   12
+  ],
+  [
+   "A5008251243",
+   "A5060904065",
+   1
+  ],
+  [
+   "A5008251243",
+   "A5063671773",
+   1
+  ],
+  [
+   "A5008251243",
+   "A5067551172",
+   1
+  ],
+  [
+   "A5008251243",
+   "A5101919672",
+   1
+  ],
+  [
+   "A5014865154",
+   "A5045582261",
+   1
+  ],
+  [
+   "A5014865154",
+   "A5060904065",
+   1
+  ],
+  [
+   "A5014865154",
+   "A5063671773",
+   1
+  ],
+  [
+   "A5014865154",
+   "A5067551172",
+   14
+  ],
+  [
+   "A5014865154",
+   "A5101919672",
+   1
+  ],
+  [
+   "A5018472151",
+   "A5051320860",
+   12
+  ],
+  [
+   "A5018472151",
+   "A5094035456",
+   4
+  ],
+  [
+   "A5019760823",
+   "A5037820564",
+   1
+  ],
+  [
+   "A5027992791",
+   "A5028128054",
+   13
+  ],
+  [
+   "A5027992791",
+   "A5049376408",
+   12
+  ],
+  [
+   "A5028128054",
+   "A5049376408",
+   25
+  ],
+  [
+   "A5040239324",
+   "A5045391216",
+   4
+  ],
+  [
+   "A5040239324",
+   "A5077333492",
+   5
+  ],
+  [
+   "A5045347921",
+   "A5070379069",
+   5
+  ],
+  [
+   "A5045347921",
+   "A5071023390",
+   4
+  ],
+  [
+   "A5045347921",
+   "A5074008488",
+   6
+  ],
+  [
+   "A5045391216",
+   "A5077333492",
+   4
+  ],
+  [
+   "A5045582261",
+   "A5060904065",
+   1
+  ],
+  [
+   "A5045582261",
+   "A5063671773",
+   1
+  ],
+  [
+   "A5045582261",
+   "A5067551172",
+   1
+  ],
+  [
+   "A5045582261",
+   "A5101919672",
+   1
+  ],
+  [
+   "A5051320860",
+   "A5094035456",
+   4
+  ],
+  [
+   "A5060904065",
+   "A5063671773",
+   1
+  ],
+  [
+   "A5060904065",
+   "A5067551172",
+   1
+  ],
+  [
+   "A5060904065",
+   "A5101919672",
+   4
+  ],
+  [
+   "A5063671773",
+   "A5067551172",
+   1
+  ],
+  [
+   "A5063671773",
+   "A5101919672",
+   1
+  ],
+  [
+   "A5067551172",
+   "A5101919672",
+   1
+  ],
+  [
+   "A5070379069",
+   "A5071023390",
+   2
+  ],
+  [
+   "A5070379069",
+   "A5074008488",
+   2
+  ],
+  [
+   "A5071023390",
+   "A5074008488",
+   4
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5045582261",
+   "name": "Andreas Spahn",
+   "institution": "Eindhoven University of Technology",
+   "fit": {
+    "a1": 0.824
+   },
+   "fit_best": 0.824,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 15,
+    "last_author_share": 0.28,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385692741",
+     "title": "A fairway to fairness: Toward a richer conceptualization of fairness perceptions for just energy transitions",
+     "year": 2023,
+     "sim": 0.87
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385736021",
+     "title": "Structuring values and normative frameworks using Schwartz's value theory to map the three tenets of energy justice",
+     "year": 2023,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385424273",
+     "title": "Towards a Pragmatic and Pluralist Framework for Energy Justice",
+     "year": 2023,
+     "sim": 0.801
+    }
+   ]
+  },
+  {
+   "id": "A5027992791",
+   "name": "Annika Wolff",
+   "institution": "Lappeenranta-Lahti University of Technology",
+   "fit": {
+    "a1": 0.809
+   },
+   "fit_best": 0.809,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 33,
+    "last_author_share": 0.35,
+    "supervises": 5,
+    "orcid_title": "Assistant professor (tenure track)",
+    "note": "ORCID title 'Assistant professor (tenure track)' does not fit a senior band; the profile may merge two people"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385481488",
+     "title": "Exploring the energy informatics and energy citizenship domains: a systematic literature review",
+     "year": 2023,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313909478",
+     "title": "Understanding the role of digitalization and social media on energy citizenship",
+     "year": 2023,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396766880",
+     "title": "Effects of trust and perceived benefits on consumer adoption of smart grid technologies: a mediation analysis",
+     "year": 2024,
+     "sim": 0.805
+    }
+   ]
+  },
+  {
+   "id": "A5045347921",
+   "name": "Stephen McCarthy",
+   "institution": "University College Cork",
+   "fit": {
+    "a1": 0.808
+   },
+   "fit_best": 0.808,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 26,
+    "recent_papers": 26,
+    "last_author_share": 0.1,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 1980-1989, then none until 1999; career counted from 1999"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388447895",
+     "title": "Sustainable Energy Behaviors through Green Information Systems: An Exploratory Study",
+     "year": 2023,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400427036",
+     "title": "Digital Sustainability for Energy-Efficient Behaviours: A User Representation and Touchpoint Model",
+     "year": 2024,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4395117235",
+     "title": "Promoting active citizen engagement in sustainable energy transitions: a co-creation approach",
+     "year": 2024,
+     "sim": 0.796
+    }
+   ]
+  },
+  {
+   "id": "A5074008488",
+   "name": "Titiana Petra Ertiö",
+   "institution": "University of Turku",
+   "fit": {
+    "a1": 0.808
+   },
+   "fit_best": 0.808,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 9,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388447895",
+     "title": "Sustainable Energy Behaviors through Green Information Systems: An Exploratory Study",
+     "year": 2023,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400427036",
+     "title": "Digital Sustainability for Energy-Efficient Behaviours: A User Representation and Touchpoint Model",
+     "year": 2024,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4395117235",
+     "title": "Promoting active citizen engagement in sustainable energy transitions: a co-creation approach",
+     "year": 2024,
+     "sim": 0.796
+    }
+   ]
+  },
+  {
+   "id": "A5071023390",
+   "name": "Nina Kahma",
+   "institution": "University of Helsinki",
+   "fit": {
+    "a1": 0.764
+   },
+   "fit_best": 0.764,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 20,
+    "recent_papers": 3,
+    "last_author_share": 0.67,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388447895",
+     "title": "Sustainable Energy Behaviors through Green Information Systems: An Exploratory Study",
+     "year": 2023,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400427036",
+     "title": "Digital Sustainability for Energy-Efficient Behaviours: A User Representation and Touchpoint Model",
+     "year": 2024,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4226524985",
+     "title": "Open e-learning platforms and the design–reality gap: an affordance theory perspective",
+     "year": 2021,
+     "sim": 0.742
+    }
+   ]
+  },
+  {
+   "id": "A5019760823",
+   "name": "Neil Simcock",
+   "institution": "Liverpool John Moores University",
+   "fit": {
+    "a1": 0.763
+   },
+   "fit_best": 0.763,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 15,
+    "last_author_share": 0.38,
+    "supervises": 2,
+    "orcid_title": "Lecturer",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3129404069",
+     "title": "Demand response and energy justice: A critical overview of ethical risks and opportunities within digital, decentralised, and decarbonised futures",
+     "year": 2021,
+     "sim": 0.849
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4226042233",
+     "title": "Energy Justice in the Era of Green Transitions",
+     "year": 2022,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411382234",
+     "title": "Reframing how we talk about ‘energy poverty’",
+     "year": 2025,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5037820564",
+   "name": "Philippa Calver",
+   "institution": "Anglia Ruskin University",
+   "fit": {
+    "a1": 0.756
+   },
+   "fit_best": 0.756,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Lecturer in Sustainability",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3129404069",
+     "title": "Demand response and energy justice: A critical overview of ethical risks and opportunities within digital, decentralised, and decarbonised futures",
+     "year": 2021,
+     "sim": 0.849
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3210988173",
+     "title": "Low carbon system innovation through an energy justice lens: Exploring domestic heat pump adoption with direct load control in the United Kingdom",
+     "year": 2021,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402937572",
+     "title": "Facilitate the Development of Energy Literacy Amongst Citizens to Support Their Meaningful Participation in the Energy Transition",
+     "year": 2024,
+     "sim": 0.771
+    }
+   ]
+  },
+  {
+   "id": "A5067551172",
+   "name": "Michèlle Bal",
+   "institution": "Utrecht University",
+   "fit": {
+    "a1": 0.732
+   },
+   "fit_best": 0.732,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 19,
+    "last_author_share": 0.22,
+    "supervises": 2,
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385692741",
+     "title": "A fairway to fairness: Toward a richer conceptualization of fairness perceptions for just energy transitions",
+     "year": 2023,
+     "sim": 0.87
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413473434",
+     "title": "Transdisciplinary complexity science: deepening system understanding for sustainability",
+     "year": 2025,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3161956426",
+     "title": "Including Social Housing Residents in the Energy Transition: A Mixed-Method Case Study on Residents' Beliefs, Attitudes, and Motivation Toward Sustainable Energy Use in a Zero-Energy Building Renovation in the Netherlands",
+     "year": 2021,
+     "sim": 0.753
+    }
+   ]
+  },
+  {
+   "id": "A5063671773",
+   "name": "Nicole M. A. Huijts",
+   "institution": "University of Twente",
+   "fit": {
+    "a1": 0.731
+   },
+   "fit_best": 0.731,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 7,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385692741",
+     "title": "A fairway to fairness: Toward a richer conceptualization of fairness perceptions for just energy transitions",
+     "year": 2023,
+     "sim": 0.87
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4225006979",
+     "title": "Unequal means more unfair means more negative emotions? Ethical concerns and emotions about an unequal distribution of negative outcomes of a local energy project",
+     "year": 2022,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392245633",
+     "title": "Nudging purchase intention towards more secure domestic IoT: The effect of label features and psychological mechanisms",
+     "year": 2024,
+     "sim": 0.72
+    }
+   ]
+  },
+  {
+   "id": "A5070379069",
+   "name": "Ciara Fitzgerald",
+   "institution": "University College Cork",
+   "fit": {
+    "a1": 0.728
+   },
+   "fit_best": 0.728,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 10,
+    "last_author_share": 0.43,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388447895",
+     "title": "Sustainable Energy Behaviors through Green Information Systems: An Exploratory Study",
+     "year": 2023,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400427036",
+     "title": "Digital Sustainability for Energy-Efficient Behaviours: A User Representation and Touchpoint Model",
+     "year": 2024,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3192954696",
+     "title": "Shared and fragmented understandings in interorganizational IT project teams: An interpretive case study",
+     "year": 2021,
+     "sim": 0.696
+    }
+   ]
+  },
+  {
+   "id": "A5101919672",
+   "name": "Philipp T. Schneider",
+   "institution": "Utrecht University",
+   "fit": {
+    "a1": 0.683
+   },
+   "fit_best": 0.683,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 2,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "PhD",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385692741",
+     "title": "A fairway to fairness: Toward a richer conceptualization of fairness perceptions for just energy transitions",
+     "year": 2023,
+     "sim": 0.87
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396664998",
+     "title": "Social Influence and the Energy Transition: Leveraging social networks and norms",
+     "year": 2024,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389089041",
+     "title": "The Diffusion of Binary Versus Continuous Behavior on Social Networks",
+     "year": 2023,
+     "sim": 0.715
+    }
+   ]
+  },
+  {
+   "id": "A5045391216",
+   "name": "Lisa M. Diamond",
+   "institution": "AIT Austrian Institute of Technology GmbH",
+   "fit": {
+    "a1": 0.67
+   },
+   "fit_best": 0.67,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 6,
+    "last_author_share": 0.14,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4322770657",
+     "title": "Encouraging Trust in Demand-Side Management via Interaction Design: An Automation Level Based Trust Framework",
+     "year": 2023,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4408003036",
+     "title": "The role of gender, age, and income in demand-side management acceptance: A literature review",
+     "year": 2025,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4378217552",
+     "title": "Influencing residential electricity consumption with tailored messages: long-term usage patterns and effects on user experience",
+     "year": 2023,
+     "sim": 0.778
+    }
+   ]
+  },
+  {
+   "id": "A5028128054",
+   "name": "Salla Annala",
+   "institution": "Lappeenranta-Lahti University of Technology",
+   "fit": {
+    "a1": 0.669
+   },
+   "fit_best": 0.669,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 23,
+    "last_author_share": 0.11,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4396766880",
+     "title": "Effects of trust and perceived benefits on consumer adoption of smart grid technologies: a mediation analysis",
+     "year": 2024,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407627713",
+     "title": "Consumer enrollment in residential demand response: Implications across diverse societies",
+     "year": 2024,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412082611",
+     "title": "Residential Demand Response Enrollment Scenarios: A Geospatial Case Study of Finland",
+     "year": 2025,
+     "sim": 0.786
+    }
+   ]
+  },
+  {
+   "id": "A5040239324",
+   "name": "Selin Yılmaz",
+   "institution": "University of Lausanne",
+   "fit": {
+    "a1": 0.656
+   },
+   "fit_best": 0.656,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 24,
+    "last_author_share": 0.23,
+    "supervises": 2,
+    "orcid_title": "Assistat professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400278896",
+     "title": "Communication strategies and consumer acceptance of utility-controlled heat pumps and electric vehicles",
+     "year": 2024,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407021326",
+     "title": "Load-shifting for cost, carbon, and grid benefits: A model-driven adaptive survey with German and Swiss households",
+     "year": 2025,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4408003036",
+     "title": "The role of gender, age, and income in demand-side management acceptance: A literature review",
+     "year": 2025,
+     "sim": 0.782
+    }
+   ]
+  },
+  {
+   "id": "A5051320860",
+   "name": "Martijn Warnier",
+   "institution": "Delft University of Technology",
+   "fit": {
+    "a1": 0.632
+   },
+   "fit_best": 0.632,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 20,
+    "last_author_share": 0.23,
+    "supervises": 3,
+    "orcid_title": "Full Professor of Complex Systems Design",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4392310065",
+     "title": "Energy Justice Metrics for the Energy Transition",
+     "year": 2024,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401212688",
+     "title": "Energy Justice Metrics for Smart Grid Interventions",
+     "year": 2024,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3146320928",
+     "title": "Introducing participatory fairness in emergency communication can support self-organization for survival",
+     "year": 2021,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5094035456",
+   "name": "Vasiliki Dourali",
+   "institution": "Delft University of Technology",
+   "fit": {
+    "a1": 0.632
+   },
+   "fit_best": 0.632,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 1,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4392310065",
+     "title": "Energy Justice Metrics for the Energy Transition",
+     "year": 2024,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401212688",
+     "title": "Energy Justice Metrics for Smart Grid Interventions",
+     "year": 2024,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411682282",
+     "title": "Power Grids: Redesigning for Sustainability",
+     "year": 2025,
+     "sim": 0.709
+    }
+   ]
+  },
+  {
+   "id": "A5003026964",
+   "name": "Ida Marie Henriksen",
+   "institution": "Norwegian University of Science and Technology",
+   "fit": {
+    "a1": 0.568
+   },
+   "fit_best": 0.568,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 8,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4408003036",
+     "title": "The role of gender, age, and income in demand-side management acceptance: A literature review",
+     "year": 2025,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4200037119",
+     "title": "Social License to Automate: Emerging Approaches to Demand Side Management",
+     "year": 2021,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3184979769",
+     "title": "Social license to automate: A critical review of emerging approaches to electricity demand management",
+     "year": 2021,
+     "sim": 0.761
+    }
+   ]
+  },
+  {
+   "id": "A5077333492",
+   "name": "Declan Kuch",
+   "institution": "Western Sydney University",
+   "fit": {
+    "a1": 0.568
+   },
+   "fit_best": 0.568,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 5,
+    "last_author_share": 0.23,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4408003036",
+     "title": "The role of gender, age, and income in demand-side management acceptance: A literature review",
+     "year": 2025,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4200037119",
+     "title": "Social License to Automate: Emerging Approaches to Demand Side Management",
+     "year": 2021,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3184979769",
+     "title": "Social license to automate: A critical review of emerging approaches to electricity demand management",
+     "year": 2021,
+     "sim": 0.761
+    }
+   ]
+  },
+  {
+   "id": "A5049376408",
+   "name": "Samuli Honkapuro",
+   "institution": "Lappeenranta-Lahti University of Technology",
+   "fit": {
+    "a1": 0.562
+   },
+   "fit_best": 0.562,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 68,
+    "last_author_share": 0.45,
+    "supervises": 10,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4412082611",
+     "title": "Residential Demand Response Enrollment Scenarios: A Geospatial Case Study of Finland",
+     "year": 2025,
+     "sim": 0.786
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407722882",
+     "title": "Aggregator decision analysis in residential demand response under uncertain consumer behavior",
+     "year": 2025,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391669481",
+     "title": "House and socio-demographic features vs. electricity consumption time series in main heating mode classification",
+     "year": 2024,
+     "sim": 0.74
+    }
+   ]
+  },
+  {
+   "id": "A5018472151",
+   "name": "Frances M.T. Brazier",
+   "institution": "Delft University of Technology",
+   "fit": {
+    "a1": 0.466
+   },
+   "fit_best": 0.466,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1987,
+    "career_years": 38,
+    "recent_papers": 43,
+    "last_author_share": 0.63,
+    "supervises": 11,
+    "orcid_title": "full professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4392310065",
+     "title": "Energy Justice Metrics for the Energy Transition",
+     "year": 2024,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411682282",
+     "title": "Power Grids: Redesigning for Sustainability",
+     "year": 2025,
+     "sim": 0.709
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391302897",
+     "title": "Analysing the Role of the Propulsive System in the Global Civil Aviation Energy Optimisation Framework",
+     "year": 2024,
+     "sim": 0.696
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5084341551": null,
+  "A5037800531": null,
+  "A5074867048": null
+ },
+ "n_close": 24,
+ "truth_funnel": {
+  "A5084341551": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5037800531": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5074867048": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

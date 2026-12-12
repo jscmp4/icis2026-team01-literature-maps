@@ -1,0 +1,1489 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:52:00Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 389,
+  "people_scored": 32,
+  "cost_usd": 0.0,
+  "seconds": 0.5,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 152,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.19,
+   "embedding_only": 0.13,
+   "search_works_embed": 0.35,
+   "score": 0.08,
+   "entities": 0.03,
+   "seniority": 0.01,
+   "network": 0.02,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.5,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "The current literature on discourse theory in IS offers powerful lenses for describing and explaining how organizations manage their encounters with new digital technologies. These contributions have mostly conveyed an actor-centric view of discourse as dominated by communication. Less attention has been paid to the systemic role of discourse, the understanding of program shifts, and the emergence of new programs in large-scale digital infrastructures. To investigate this issue, we ask: How does discourse influence the emergence of new programs in large-scale digital infrastructures? And how can policymakers and managers make sense of the public and professional discourse around large e-health infrastructures? Our in-depth case study investigated 18 years of the development of a regional e-health infrastructure in Norway. Drawing on Foucault (2002), we identified three important program shifts, each reflecting the interaction between digitalization trends promoted through macrodiscourses, and infrastructure conditions through microdiscourses. We found that program shifts happen when macro- and microdiscourses converge, leading to the emergence of discursive formations. We identified three processes through which this happens: connection, matching, and merging. In describing our second contribution, we discuss how policymakers and managers can use this framework to make sensible decisions.",
+   "papers_found": 50,
+   "n_close": 20,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 20 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5013791553",
+   "A5075135526",
+   "A5008593714",
+   "A5083288170",
+   "A5048090738",
+   "A5031907773",
+   "A5034526971",
+   "A5042405805",
+   "A5046268202",
+   "A5090121749"
+  ]
+ },
+ "top_overall": [
+  "A5008593714",
+  "A5048090738",
+  "A5031907773",
+  "A5034526971",
+  "A5042405805",
+  "A5046268202",
+  "A5090121749",
+  "A5013791553",
+  "A5013730266",
+  "A5075135526",
+  "A5102904072",
+  "A5083288170",
+  "A5051691657",
+  "A5078871043",
+  "A5003302166",
+  "A5089130218",
+  "A5090908915",
+  "A5067717932",
+  "A5004913938",
+  "A5072509132"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5008593714"
+   ],
+   "covers": {
+    "a1": "A5008593714"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5008593714",
+    "A5013791553",
+    "A5075135526",
+    "A5083288170"
+   ],
+   "covers": {
+    "a1": "A5013791553"
+   },
+   "missing": [],
+   "early_pick": "A5083288170"
+  },
+  "collaborator": {
+   "members": [
+    "A5008593714"
+   ],
+   "covers": {
+    "a1": "A5008593714"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5031907773",
+    "A5034526971",
+    "A5042405805",
+    "A5046268202",
+    "A5048090738",
+    "A5051691657",
+    "A5072509132",
+    "A5090121749",
+    "A5102904072"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5013791553",
+    "A5075135526",
+    "A5083288170"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5003302166",
+    "A5078871043",
+    "A5089130218"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5004913938",
+    "A5067717932",
+    "A5090908915"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5008593714",
+    "A5013730266"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5003302166",
+   "A5008593714",
+   1
+  ],
+  [
+   "A5003302166",
+   "A5078871043",
+   2
+  ],
+  [
+   "A5003302166",
+   "A5089130218",
+   2
+  ],
+  [
+   "A5004913938",
+   "A5067717932",
+   2
+  ],
+  [
+   "A5004913938",
+   "A5090908915",
+   2
+  ],
+  [
+   "A5008593714",
+   "A5013730266",
+   38
+  ],
+  [
+   "A5008593714",
+   "A5013791553",
+   1
+  ],
+  [
+   "A5008593714",
+   "A5031907773",
+   8
+  ],
+  [
+   "A5008593714",
+   "A5034526971",
+   8
+  ],
+  [
+   "A5008593714",
+   "A5042405805",
+   8
+  ],
+  [
+   "A5008593714",
+   "A5046268202",
+   13
+  ],
+  [
+   "A5008593714",
+   "A5048090738",
+   12
+  ],
+  [
+   "A5008593714",
+   "A5051691657",
+   8
+  ],
+  [
+   "A5008593714",
+   "A5072509132",
+   1
+  ],
+  [
+   "A5008593714",
+   "A5090121749",
+   8
+  ],
+  [
+   "A5008593714",
+   "A5102904072",
+   6
+  ],
+  [
+   "A5013730266",
+   "A5031907773",
+   8
+  ],
+  [
+   "A5013730266",
+   "A5034526971",
+   8
+  ],
+  [
+   "A5013730266",
+   "A5042405805",
+   8
+  ],
+  [
+   "A5013730266",
+   "A5046268202",
+   13
+  ],
+  [
+   "A5013730266",
+   "A5048090738",
+   14
+  ],
+  [
+   "A5013730266",
+   "A5051691657",
+   8
+  ],
+  [
+   "A5013730266",
+   "A5072509132",
+   1
+  ],
+  [
+   "A5013730266",
+   "A5090121749",
+   8
+  ],
+  [
+   "A5013730266",
+   "A5102904072",
+   6
+  ],
+  [
+   "A5013791553",
+   "A5075135526",
+   3
+  ],
+  [
+   "A5013791553",
+   "A5083288170",
+   4
+  ],
+  [
+   "A5031907773",
+   "A5034526971",
+   8
+  ],
+  [
+   "A5031907773",
+   "A5042405805",
+   8
+  ],
+  [
+   "A5031907773",
+   "A5046268202",
+   8
+  ],
+  [
+   "A5031907773",
+   "A5048090738",
+   8
+  ],
+  [
+   "A5031907773",
+   "A5051691657",
+   8
+  ],
+  [
+   "A5031907773",
+   "A5072509132",
+   1
+  ],
+  [
+   "A5031907773",
+   "A5090121749",
+   8
+  ],
+  [
+   "A5031907773",
+   "A5102904072",
+   6
+  ],
+  [
+   "A5034526971",
+   "A5042405805",
+   8
+  ],
+  [
+   "A5034526971",
+   "A5046268202",
+   8
+  ],
+  [
+   "A5034526971",
+   "A5048090738",
+   8
+  ],
+  [
+   "A5034526971",
+   "A5051691657",
+   8
+  ],
+  [
+   "A5034526971",
+   "A5072509132",
+   1
+  ],
+  [
+   "A5034526971",
+   "A5090121749",
+   8
+  ],
+  [
+   "A5034526971",
+   "A5102904072",
+   6
+  ],
+  [
+   "A5042405805",
+   "A5046268202",
+   8
+  ],
+  [
+   "A5042405805",
+   "A5048090738",
+   8
+  ],
+  [
+   "A5042405805",
+   "A5051691657",
+   8
+  ],
+  [
+   "A5042405805",
+   "A5072509132",
+   1
+  ],
+  [
+   "A5042405805",
+   "A5090121749",
+   8
+  ],
+  [
+   "A5042405805",
+   "A5102904072",
+   6
+  ],
+  [
+   "A5046268202",
+   "A5048090738",
+   8
+  ],
+  [
+   "A5046268202",
+   "A5051691657",
+   8
+  ],
+  [
+   "A5046268202",
+   "A5072509132",
+   1
+  ],
+  [
+   "A5046268202",
+   "A5090121749",
+   8
+  ],
+  [
+   "A5046268202",
+   "A5102904072",
+   6
+  ],
+  [
+   "A5048090738",
+   "A5051691657",
+   8
+  ],
+  [
+   "A5048090738",
+   "A5072509132",
+   1
+  ],
+  [
+   "A5048090738",
+   "A5090121749",
+   8
+  ],
+  [
+   "A5048090738",
+   "A5102904072",
+   6
+  ],
+  [
+   "A5051691657",
+   "A5072509132",
+   1
+  ],
+  [
+   "A5051691657",
+   "A5090121749",
+   8
+  ],
+  [
+   "A5051691657",
+   "A5102904072",
+   6
+  ],
+  [
+   "A5067717932",
+   "A5090908915",
+   7
+  ],
+  [
+   "A5072509132",
+   "A5090121749",
+   1
+  ],
+  [
+   "A5078871043",
+   "A5089130218",
+   2
+  ],
+  [
+   "A5090121749",
+   "A5102904072",
+   6
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5013791553",
+   "name": "Bendik Bygstad",
+   "institution": "University of Oslo",
+   "fit": {
+    "a1": 0.779
+   },
+   "fit_best": 0.779,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 18,
+    "last_author_share": 0.5,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3216877917",
+     "title": "The Institutional Logic of Digitalism",
+     "year": 2021,
+     "sim": 0.826
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3168464192",
+     "title": "The Institutional Logic of Digitalism: Exploring The Aftermath of Large-Scale Technology In Healthcare Organisations",
+     "year": 2021,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3092518658",
+     "title": "PATTERNS OF INTERACTION: MAKING SENSE OF DIGITALIZATION IN INCUMBENT FIRMS",
+     "year": 2020,
+     "sim": 0.821
+    }
+   ]
+  },
+  {
+   "id": "A5075135526",
+   "name": "Lars Erik Kjekshus",
+   "institution": "University of Oslo",
+   "fit": {
+    "a1": 0.77
+   },
+   "fit_best": 0.77,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 29,
+    "recent_papers": 7,
+    "last_author_share": 0.14,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3216877917",
+     "title": "The Institutional Logic of Digitalism",
+     "year": 2021,
+     "sim": 0.826
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3168464192",
+     "title": "The Institutional Logic of Digitalism: Exploring The Aftermath of Large-Scale Technology In Healthcare Organisations",
+     "year": 2021,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402126074",
+     "title": "Competing institutional logics in healthcare organizations: theorising digitalism",
+     "year": 2024,
+     "sim": 0.81
+    }
+   ]
+  },
+  {
+   "id": "A5008593714",
+   "name": "Robin Williams",
+   "institution": "University of Edinburgh",
+   "fit": {
+    "a1": 0.706
+   },
+   "fit_best": 0.706,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1978,
+    "career_years": 46,
+    "recent_papers": 44,
+    "last_author_share": 0.46,
+    "supervises": 5,
+    "orcid_title": "Director",
+    "note": "possible merged profile: 1 paper(s) in 1952, then none until 1978; career counted from 1978"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4403011324",
+     "title": "Governance by information infrastructures: Origins and evolution of the concept",
+     "year": 2024,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283463961",
+     "title": "Socio-Organizational Dimensions: The Key to Advancing the Shared Care Record Agenda in Health and Social Care",
+     "year": 2023,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392131273",
+     "title": "Concerted adoption as an emerging strategy for digital transformation of healthcare—lessons from Australia, Canada, and England",
+     "year": 2024,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5083288170",
+   "name": "Karen S. Osmundsen",
+   "institution": "Norwegian School of Economics",
+   "fit": {
+    "a1": 0.705
+   },
+   "fit_best": 0.705,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 5,
+    "last_author_share": 0.33,
+    "supervises": 0,
+    "orcid_title": "Associate Professor Information Systems",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3092518658",
+     "title": "PATTERNS OF INTERACTION: MAKING SENSE OF DIGITALIZATION IN INCUMBENT FIRMS",
+     "year": 2020,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3206294157",
+     "title": "Making sense of continuous development of digital infrastructures",
+     "year": 2021,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3215971489",
+     "title": "Digital Platform Ecosystem Governance: Preliminary Findings and Research Agenda",
+     "year": 2021,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5048090738",
+   "name": "Hajar Mozaffar",
+   "institution": "University of Edinburgh",
+   "fit": {
+    "a1": 0.704
+   },
+   "fit_best": 0.704,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Senior Lecturer in Innovation",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3186667911",
+     "title": "Interorganizational Knowledge Sharing to Establish Digital Health Learning Ecosystems: Qualitative Evaluation of a National Digital Health Transformation Program in England",
+     "year": 2021,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283463961",
+     "title": "Socio-Organizational Dimensions: The Key to Advancing the Shared Care Record Agenda in Health and Social Care",
+     "year": 2023,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3032700773",
+     "title": "Theoretical and methodological considerations in evaluating large-scale health information technology change programmes",
+     "year": 2020,
+     "sim": 0.801
+    }
+   ]
+  },
+  {
+   "id": "A5031907773",
+   "name": "Wendy Lane",
+   "institution": "National Health Service",
+   "fit": {
+    "a1": 0.692
+   },
+   "fit_best": 0.692,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Consultancy Services Director",
+    "note": "no papers 2022-2024; ORCID title 'Consultancy Services Director' does not fit an early-career band; check the profile"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3186667911",
+     "title": "Interorganizational Knowledge Sharing to Establish Digital Health Learning Ecosystems: Qualitative Evaluation of a National Digital Health Transformation Program in England",
+     "year": 2021,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3032700773",
+     "title": "Theoretical and methodological considerations in evaluating large-scale health information technology change programmes",
+     "year": 2020,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3133867884",
+     "title": "Using Blueprints to promote interorganizational knowledge transfer in digital health initiatives—a qualitative exploration of a national change program in English hospitals",
+     "year": 2021,
+     "sim": 0.791
+    }
+   ]
+  },
+  {
+   "id": "A5034526971",
+   "name": "Marta Krasuska",
+   "institution": "University of Edinburgh",
+   "fit": {
+    "a1": 0.692
+   },
+   "fit_best": 0.692,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Research Fellow",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3186667911",
+     "title": "Interorganizational Knowledge Sharing to Establish Digital Health Learning Ecosystems: Qualitative Evaluation of a National Digital Health Transformation Program in England",
+     "year": 2021,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3032700773",
+     "title": "Theoretical and methodological considerations in evaluating large-scale health information technology change programmes",
+     "year": 2020,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3133867884",
+     "title": "Using Blueprints to promote interorganizational knowledge transfer in digital health initiatives—a qualitative exploration of a national change program in English hospitals",
+     "year": 2021,
+     "sim": 0.791
+    }
+   ]
+  },
+  {
+   "id": "A5042405805",
+   "name": "Sally Eason",
+   "institution": "National Health Service",
+   "fit": {
+    "a1": 0.692
+   },
+   "fit_best": 0.692,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Partner",
+    "note": "possible merged profile: 1 paper(s) in 2008, then none until 2019; career counted from 2019"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3186667911",
+     "title": "Interorganizational Knowledge Sharing to Establish Digital Health Learning Ecosystems: Qualitative Evaluation of a National Digital Health Transformation Program in England",
+     "year": 2021,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3032700773",
+     "title": "Theoretical and methodological considerations in evaluating large-scale health information technology change programmes",
+     "year": 2020,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3133867884",
+     "title": "Using Blueprints to promote interorganizational knowledge transfer in digital health initiatives—a qualitative exploration of a national change program in English hospitals",
+     "year": 2021,
+     "sim": 0.791
+    }
+   ]
+  },
+  {
+   "id": "A5046268202",
+   "name": "Susan Hinder",
+   "institution": "University of Edinburgh",
+   "fit": {
+    "a1": 0.692
+   },
+   "fit_best": 0.692,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 27,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Research Fellow",
+    "note": "possible merged profile: 5 paper(s) in 1985-1990, then none until 1997; career counted from 1997; ORCID title 'Research Fellow' does not fit a senior band; the profile may merge two people"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3186667911",
+     "title": "Interorganizational Knowledge Sharing to Establish Digital Health Learning Ecosystems: Qualitative Evaluation of a National Digital Health Transformation Program in England",
+     "year": 2021,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3032700773",
+     "title": "Theoretical and methodological considerations in evaluating large-scale health information technology change programmes",
+     "year": 2020,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3133867884",
+     "title": "Using Blueprints to promote interorganizational knowledge transfer in digital health initiatives—a qualitative exploration of a national change program in English hospitals",
+     "year": 2021,
+     "sim": 0.791
+    }
+   ]
+  },
+  {
+   "id": "A5090121749",
+   "name": "Kathy Mason",
+   "institution": "National Health Service",
+   "fit": {
+    "a1": 0.692
+   },
+   "fit_best": 0.692,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3186667911",
+     "title": "Interorganizational Knowledge Sharing to Establish Digital Health Learning Ecosystems: Qualitative Evaluation of a National Digital Health Transformation Program in England",
+     "year": 2021,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3032700773",
+     "title": "Theoretical and methodological considerations in evaluating large-scale health information technology change programmes",
+     "year": 2020,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3133867884",
+     "title": "Using Blueprints to promote interorganizational knowledge transfer in digital health initiatives—a qualitative exploration of a national change program in English hospitals",
+     "year": 2021,
+     "sim": 0.791
+    }
+   ]
+  },
+  {
+   "id": "A5102904072",
+   "name": "Hung The Nguyen",
+   "institution": "University of Edinburgh",
+   "fit": {
+    "a1": 0.692
+   },
+   "fit_best": 0.692,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 4,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3186667911",
+     "title": "Interorganizational Knowledge Sharing to Establish Digital Health Learning Ecosystems: Qualitative Evaluation of a National Digital Health Transformation Program in England",
+     "year": 2021,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3032700773",
+     "title": "Theoretical and methodological considerations in evaluating large-scale health information technology change programmes",
+     "year": 2020,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3133867884",
+     "title": "Using Blueprints to promote interorganizational knowledge transfer in digital health initiatives—a qualitative exploration of a national change program in English hospitals",
+     "year": 2021,
+     "sim": 0.791
+    }
+   ]
+  },
+  {
+   "id": "A5078871043",
+   "name": "Margunn Aanestad",
+   "institution": "University of Oslo",
+   "fit": {
+    "a1": 0.655
+   },
+   "fit_best": 0.655,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 26,
+    "recent_papers": 8,
+    "last_author_share": 0.4,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7239258955",
+     "title": "Governing Innovation in E-Health Platform Ecosystems – Key Concepts and Future Directions",
+     "year": 2020,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3024136136",
+     "title": "Infrastructural Tuning in Public-Private Partnerships",
+     "year": 2020,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4323321570",
+     "title": "Data governance spaces: The case of a national digital service for personal health data",
+     "year": 2023,
+     "sim": 0.792
+    }
+   ]
+  },
+  {
+   "id": "A5013730266",
+   "name": "Kathrin M. Cresswell",
+   "institution": "University of Edinburgh",
+   "fit": {
+    "a1": 0.65
+   },
+   "fit_best": 0.65,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 35,
+    "last_author_share": 0.15,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4283463961",
+     "title": "Socio-Organizational Dimensions: The Key to Advancing the Shared Care Record Agenda in Health and Social Care",
+     "year": 2023,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392131273",
+     "title": "Concerted adoption as an emerging strategy for digital transformation of healthcare—lessons from Australia, Canada, and England",
+     "year": 2024,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405381551",
+     "title": "Implementing integrated care infrastructure: A longitudinal study on the interplay of policies, interorganizational arrangements and interoperability in NHS England",
+     "year": 2024,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5003302166",
+   "name": "Miria Grisot",
+   "institution": "University of Oslo",
+   "fit": {
+    "a1": 0.649
+   },
+   "fit_best": 0.649,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 10,
+    "last_author_share": 0.53,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3024136136",
+     "title": "Infrastructural Tuning in Public-Private Partnerships",
+     "year": 2020,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388700765",
+     "title": "Discourses of Digitalisation and the Positioning of Workers in Primary Care: A Norwegian Case Study",
+     "year": 2023,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3040490176",
+     "title": "Data Curation as Governance Practice",
+     "year": 2020,
+     "sim": 0.761
+    }
+   ]
+  },
+  {
+   "id": "A5090908915",
+   "name": "Bethan Morgan",
+   "institution": "University College London",
+   "fit": {
+    "a1": 0.616
+   },
+   "fit_best": 0.616,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 4,
+    "last_author_share": 0.57,
+    "supervises": 0,
+    "orcid_title": "Course Tutor, Inclusive Leadership",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4366158175",
+     "title": "Megaprojects as niches of sociotechnical transitions: The case of digitalization in UK construction",
+     "year": 2023,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4311657402",
+     "title": "Organising for Digital Transformation: Ecosystems, Platforms, and Future States",
+     "year": 2022,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3215499955",
+     "title": "Digital Technologies in Built Environment Projects: Review and Future Directions",
+     "year": 2022,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5067717932",
+   "name": "Eleni Papadonikolaki",
+   "institution": "Delft University of Technology",
+   "fit": {
+    "a1": 0.602
+   },
+   "fit_best": 0.602,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 40,
+    "last_author_share": 0.41,
+    "supervises": 5,
+    "orcid_title": "Associate Professor and Head of Section",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4366158175",
+     "title": "Megaprojects as niches of sociotechnical transitions: The case of digitalization in UK construction",
+     "year": 2023,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3215499955",
+     "title": "Digital Technologies in Built Environment Projects: Review and Future Directions",
+     "year": 2022,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386167419",
+     "title": "Captain and conscript or companions in operational reconfiguration? The case of an infrastructure owner with projects and asset management units",
+     "year": 2023,
+     "sim": 0.742
+    }
+   ]
+  },
+  {
+   "id": "A5004913938",
+   "name": "George Papachristos",
+   "institution": "Eindhoven University of Technology",
+   "fit": {
+    "a1": 0.546
+   },
+   "fit_best": 0.546,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 15,
+    "last_author_share": 0.35,
+    "supervises": 1,
+    "orcid_title": "System Dynamics Researcher",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4366158175",
+     "title": "Megaprojects as niches of sociotechnical transitions: The case of digitalization in UK construction",
+     "year": 2023,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390828960",
+     "title": "How Can We Design Policy Better? Frameworks and Approaches for Sustainability Transitions",
+     "year": 2024,
+     "sim": 0.729
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403994772",
+     "title": "The dynamics of change towards sustainability in developing countries: Evidence from Ghana's Waste-to-Energy transition",
+     "year": 2024,
+     "sim": 0.715
+    }
+   ]
+  },
+  {
+   "id": "A5089130218",
+   "name": "Kristin Brænden",
+   "institution": "University of Oslo",
+   "fit": {
+    "a1": 0.52
+   },
+   "fit_best": 0.52,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3024136136",
+     "title": "Infrastructural Tuning in Public-Private Partnerships",
+     "year": 2020,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239185504",
+     "title": "Infrastruktur og tjenester for FAIR forskningsdata – Status og forslag til videre arbeid : Sluttrapport fra utredningsgruppen 15.3.2022",
+     "year": 2022,
+     "sim": 0.629
+    }
+   ]
+  },
+  {
+   "id": "A5051691657",
+   "name": "Henry W.W. Potts",
+   "institution": "University College London",
+   "fit": {
+    "a1": 0.473
+   },
+   "fit_best": 0.473,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1993,
+    "career_years": 31,
+    "recent_papers": 34,
+    "last_author_share": 0.1,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391302560",
+     "title": "Practical Challenges for Commercial Enterprises in the Ethics Review Process for Digital Health Research: Document Analysis and Interview Study",
+     "year": 2024,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4378229520",
+     "title": "The role of accelerator programmes in supporting the adoption of digital health technologies: A qualitative study of the perspectives of small- and medium-sized enterprises",
+     "year": 2023,
+     "sim": 0.751
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4378907323",
+     "title": "The Complexity of Transferring Remote Monitoring and Virtual Care Technology Between Countries: Lessons From an International Workshop",
+     "year": 2023,
+     "sim": 0.731
+    }
+   ]
+  },
+  {
+   "id": "A5072509132",
+   "name": "Hung TheNguyen",
+   "institution": "University of Edinburgh",
+   "fit": {
+    "a1": 0.411
+   },
+   "fit_best": 0.411,
+   "whole_rank": 22,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4200087560",
+     "title": "Driving digital health transformation in hospitals: a formative qualitative evaluation of the English Global Digital Exemplar programme",
+     "year": 2021,
+     "sim": 0.733
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5086955127": null,
+  "A5013791553": 8,
+  "A5004526260": null
+ },
+ "n_close": 20,
+ "truth_funnel": {
+  "A5086955127": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5013791553": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5004526260": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

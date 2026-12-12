@@ -1,0 +1,1307 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:27Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 353,
+  "people_scored": 25,
+  "cost_usd": 0.0,
+  "seconds": 0.1,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 191,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.05,
+   "embedding_only": 0.02,
+   "search_works_embed": 0.06,
+   "score": 0.03,
+   "entities": 0.02,
+   "seniority": 0.0,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.13,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "In this study, we develop insights on three key aspects related to omni-channel assortment: product popularity, demand fulfillment level, and channel primacy. Regarding product popularity, we probe whether conventional wisdom of selling popular products through the physical channel and niche products through the online channel is always optimal. Our results show that this suggestion may be sub-optimal when the price in the online channel is greater or customers are heterogeneous in their preference for channel. For demand fulfillment level, we examine whether popular products should always have greater demand fulfillment level. We find that the fulfillment level depends on the cost structure of the channel through which the product is sold and not on demand volume. Finally, we develop insights on when it is optimal to sell most or all of the products through one of the channels and explore how this is affected by changes in model parameters.",
+   "papers_found": 50,
+   "n_close": 23,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 23 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5032695564",
+   "A5100657564",
+   "A5045190825",
+   "A5042937738",
+   "A5101566405",
+   "A5000547233",
+   "A5035169240",
+   "A5081789692",
+   "A5075707845",
+   "A5090632699"
+  ]
+ },
+ "top_overall": [
+  "A5032695564",
+  "A5045190825",
+  "A5100657564",
+  "A5081789692",
+  "A5075707845",
+  "A5090632699",
+  "A5042937738",
+  "A5087225739",
+  "A5101566405",
+  "A5000547233",
+  "A5084501146",
+  "A5035169240",
+  "A5069030197",
+  "A5066836227",
+  "A5053555621",
+  "A5024448261",
+  "A5065572995",
+  "A5000582724",
+  "A5083754456",
+  "A5011057478"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5032695564"
+   ],
+   "covers": {
+    "a1": "A5032695564"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5032695564",
+    "A5100657564",
+    "A5045190825",
+    "A5081789692"
+   ],
+   "covers": {
+    "a1": "A5032695564"
+   },
+   "missing": [],
+   "early_pick": "A5081789692"
+  },
+  "collaborator": {
+   "members": [
+    "A5032695564"
+   ],
+   "covers": {
+    "a1": "A5032695564"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5000547233",
+    "A5032695564",
+    "A5035169240",
+    "A5045190825",
+    "A5069030197"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5042937738",
+    "A5084501146",
+    "A5100657564",
+    "A5101566405"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5075707845",
+    "A5081789692",
+    "A5090632699"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5024448261",
+    "A5053555621",
+    "A5066836227"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5011057478",
+    "A5037070870",
+    "A5065572995"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5000582724",
+    "A5101794728"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5087225739"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5083754456"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5101766360"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5000547233",
+   "A5032695564",
+   1
+  ],
+  [
+   "A5000547233",
+   "A5035169240",
+   1
+  ],
+  [
+   "A5000582724",
+   "A5101794728",
+   2
+  ],
+  [
+   "A5011057478",
+   "A5037070870",
+   3
+  ],
+  [
+   "A5011057478",
+   "A5065572995",
+   2
+  ],
+  [
+   "A5024448261",
+   "A5053555621",
+   2
+  ],
+  [
+   "A5024448261",
+   "A5066836227",
+   2
+  ],
+  [
+   "A5032695564",
+   "A5035169240",
+   1
+  ],
+  [
+   "A5032695564",
+   "A5045190825",
+   3
+  ],
+  [
+   "A5032695564",
+   "A5069030197",
+   1
+  ],
+  [
+   "A5037070870",
+   "A5065572995",
+   2
+  ],
+  [
+   "A5042937738",
+   "A5084501146",
+   1
+  ],
+  [
+   "A5042937738",
+   "A5100657564",
+   2
+  ],
+  [
+   "A5042937738",
+   "A5101566405",
+   7
+  ],
+  [
+   "A5045190825",
+   "A5069030197",
+   1
+  ],
+  [
+   "A5053555621",
+   "A5066836227",
+   2
+  ],
+  [
+   "A5075707845",
+   "A5081789692",
+   6
+  ],
+  [
+   "A5075707845",
+   "A5090632699",
+   8
+  ],
+  [
+   "A5081789692",
+   "A5090632699",
+   6
+  ],
+  [
+   "A5084501146",
+   "A5100657564",
+   3
+  ],
+  [
+   "A5084501146",
+   "A5101566405",
+   1
+  ],
+  [
+   "A5100657564",
+   "A5101566405",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5032695564",
+   "name": "Fei Gao",
+   "institution": "Indiana University Bloomington",
+   "fit": {
+    "a1": 0.869
+   },
+   "fit_best": 0.869,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 7,
+    "last_author_share": 0.12,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4380355816",
+     "title": "Channel Changes Choice: An Empirical Study About Omnichannel Demand Sensitivity to Fulfillment Lead Time",
+     "year": 2023,
+     "sim": 0.879
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3135921809",
+     "title": "The Effect of Multichannel and Omnichannel Retailing on Physical Stores",
+     "year": 2021,
+     "sim": 0.871
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4225598821",
+     "title": "Friend or Foe? Competing Against Unsustainable Knockoffs with Advertising and Open-Source Strategies",
+     "year": 2022,
+     "sim": 0.733
+    }
+   ]
+  },
+  {
+   "id": "A5100657564",
+   "name": "Yi Yang",
+   "institution": "Zhejiang University",
+   "fit": {
+    "a1": 0.805
+   },
+   "fit_best": 0.805,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 20,
+    "last_author_share": 0.19,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3139155801",
+     "title": "Demand Pooling in Omnichannel Operations",
+     "year": 2021,
+     "sim": 0.868
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401686213",
+     "title": "Monetizing Showrooming",
+     "year": 2024,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4281561512",
+     "title": "Consumer search with anticipated regret",
+     "year": 2022,
+     "sim": 0.778
+    }
+   ]
+  },
+  {
+   "id": "A5045190825",
+   "name": "Shiliang Cui",
+   "institution": "Georgetown University",
+   "fit": {
+    "a1": 0.798
+   },
+   "fit_best": 0.798,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 22,
+    "last_author_share": 0.3,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3135921809",
+     "title": "The Effect of Multichannel and Omnichannel Retailing on Physical Stores",
+     "year": 2021,
+     "sim": 0.871
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380046730",
+     "title": "The role of product and market information in an online marketplace",
+     "year": 2023,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3186975035",
+     "title": "Faster shipping or lower prices? Gender difference in online shipping",
+     "year": 2021,
+     "sim": 0.753
+    }
+   ]
+  },
+  {
+   "id": "A5042937738",
+   "name": "Weili Xue",
+   "institution": "Southeast University",
+   "fit": {
+    "a1": 0.788
+   },
+   "fit_best": 0.788,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 16,
+    "last_author_share": 0.44,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3139155801",
+     "title": "Demand Pooling in Omnichannel Operations",
+     "year": 2021,
+     "sim": 0.868
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401702610",
+     "title": "Joint Assortment and Price Optimization With Multiple Purchases",
+     "year": 2024,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401843975",
+     "title": "Competing buyers’ investment and ordering strategies under supply disruption",
+     "year": 2024,
+     "sim": 0.784
+    }
+   ]
+  },
+  {
+   "id": "A5101566405",
+   "name": "Xiaolin Xu",
+   "institution": "Nanjing University",
+   "fit": {
+    "a1": 0.778
+   },
+   "fit_best": 0.778,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 6,
+    "last_author_share": 0.21,
+    "supervises": 0,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3139155801",
+     "title": "Demand Pooling in Omnichannel Operations",
+     "year": 2021,
+     "sim": 0.868
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401702610",
+     "title": "Joint Assortment and Price Optimization With Multiple Purchases",
+     "year": 2024,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3014904148",
+     "title": "Optimal Purchasing Policy for Fresh Products from Multiple Supply Sources with Considerations of Random Delivery Times, Risk, and Information",
+     "year": 2020,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5000547233",
+   "name": "Tom Fangyun Tan",
+   "institution": "Southern Methodist University",
+   "fit": {
+    "a1": 0.754
+   },
+   "fit_best": 0.754,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 3,
+    "last_author_share": 0.6,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4380355816",
+     "title": "Channel Changes Choice: An Empirical Study About Omnichannel Demand Sensitivity to Fulfillment Lead Time",
+     "year": 2023,
+     "sim": 0.879
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4301256422",
+     "title": "Allocation of Inventory Risk and Sales Effort in Direct Selling: Theoretical Predictions and Empirical Evidence",
+     "year": 2022,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4220921599",
+     "title": "M-Commerce, Sales Concentration, and Inventory Management",
+     "year": 2022,
+     "sim": 0.744
+    }
+   ]
+  },
+  {
+   "id": "A5035169240",
+   "name": "Stanley Frederick W. T. Lim",
+   "institution": "Michigan State University",
+   "fit": {
+    "a1": 0.751
+   },
+   "fit_best": 0.751,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 7,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4380355816",
+     "title": "Channel Changes Choice: An Empirical Study About Omnichannel Demand Sensitivity to Fulfillment Lead Time",
+     "year": 2023,
+     "sim": 0.879
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3032924154",
+     "title": "Shopping Activity at Warehouse Club Stores and Its Competitive and Network Density Implications",
+     "year": 2021,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400455232",
+     "title": "Estimating Stockout Costs and Optimal Stockout Rates: A Case on the Management of Ugly Produce Inventory",
+     "year": 2024,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
+   "id": "A5081789692",
+   "name": "Minh Tam Tran",
+   "institution": "Institut National des Sciences Appliquées de Lyon",
+   "fit": {
+    "a1": 0.737
+   },
+   "fit_best": 0.737,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7167446307",
+     "title": "Optimal pricing for a stochastic omnichannel attraction demand model with target cycle service levels",
+     "year": 2022,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7151985991",
+     "title": "Innovative multichannel models for pricing and inventory decisions considering service level",
+     "year": 2024,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7167451217",
+     "title": "Integrated Inventory and Pricing Decisions for an Omnichannel Retailing model under Cycle Service Level.",
+     "year": 2021,
+     "sim": 0.808
+    }
+   ]
+  },
+  {
+   "id": "A5075707845",
+   "name": "Yacine Rekik",
+   "institution": "École de management de Lyon",
+   "fit": {
+    "a1": 0.731
+   },
+   "fit_best": 0.731,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 13,
+    "last_author_share": 0.4,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7167446307",
+     "title": "Optimal pricing for a stochastic omnichannel attraction demand model with target cycle service levels",
+     "year": 2022,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7167451217",
+     "title": "Integrated Inventory and Pricing Decisions for an Omnichannel Retailing model under Cycle Service Level.",
+     "year": 2021,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3196383770",
+     "title": "Pricing Decisions for an Omnichannel Retailing Under Service Level Considerations",
+     "year": 2021,
+     "sim": 0.801
+    }
+   ]
+  },
+  {
+   "id": "A5090632699",
+   "name": "Khaled Hadj-Hamou",
+   "institution": "Lyon 1 Université",
+   "fit": {
+    "a1": 0.731
+   },
+   "fit_best": 0.731,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 8,
+    "last_author_share": 0.89,
+    "supervises": 4,
+    "orcid_title": "Full Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7167446307",
+     "title": "Optimal pricing for a stochastic omnichannel attraction demand model with target cycle service levels",
+     "year": 2022,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7167451217",
+     "title": "Integrated Inventory and Pricing Decisions for an Omnichannel Retailing model under Cycle Service Level.",
+     "year": 2021,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3196383770",
+     "title": "Pricing Decisions for an Omnichannel Retailing Under Service Level Considerations",
+     "year": 2021,
+     "sim": 0.801
+    }
+   ]
+  },
+  {
+   "id": "A5087225739",
+   "name": "Qi Xu",
+   "institution": "Donghua University",
+   "fit": {
+    "a1": 0.683
+   },
+   "fit_best": 0.683,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 21,
+    "last_author_share": 0.47,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388637057",
+     "title": "Pricing and outsourcing strategies in different online sales models within a co‐opetitive supply chain",
+     "year": 2023,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4213237177",
+     "title": "Pricing and matching for on-demand platform considering customer queuing and order cancellation",
+     "year": 2022,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3007494222",
+     "title": "Joint Decision on Pricing and Ordering for Omnichannel BOPS Retailers: Considering Online Returns",
+     "year": 2020,
+     "sim": 0.782
+    }
+   ]
+  },
+  {
+   "id": "A5066836227",
+   "name": "Joline Ann Villaranda Uichanco",
+   "institution": "University of Michigan",
+   "fit": {
+    "a1": 0.675
+   },
+   "fit_best": 0.675,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 7,
+    "last_author_share": 0.82,
+    "supervises": 7,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3121634375",
+     "title": "Joint inventory and fulfillment decisions for omnichannel retail networks",
+     "year": 2020,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3190942623",
+     "title": "Joint Product Framing (Display, Ranking, Pricing) and Order Fulfillment Under the Multinomial Logit Model for E-Commerce Retailers",
+     "year": 2021,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388903876",
+     "title": "Multiproduct Dynamic Pricing with Limited Inventories Under a Cascade Click Model",
+     "year": 2023,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5084501146",
+   "name": "Ming Hu",
+   "institution": "University of Toronto",
+   "fit": {
+    "a1": 0.631
+   },
+   "fit_best": 0.631,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 34,
+    "last_author_share": 0.21,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 1987-1995, then none until 2009; career counted from 2009"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404320026",
+     "title": "Default or Dare: The Default Effect on Consumer Choice, Assortment, Pricing, and Estimation",
+     "year": 2024,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4287393552",
+     "title": "Model-Free Assortment Pricing with Transaction Data",
+     "year": 2023,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389993197",
+     "title": "Subscription vs. Spot Pricing in On-Demand Economy",
+     "year": 2023,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
+   "id": "A5053555621",
+   "name": "Aravind Govindarajan",
+   "institution": "Target (United States)",
+   "fit": {
+    "a1": 0.629
+   },
+   "fit_best": 0.629,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3121634375",
+     "title": "Joint inventory and fulfillment decisions for omnichannel retail networks",
+     "year": 2020,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W2910083007",
+     "title": "Distribution-Free Inventory Risk Pooling in a Multilocation Newsvendor",
+     "year": 2020,
+     "sim": 0.747
+    }
+   ]
+  },
+  {
+   "id": "A5024448261",
+   "name": "Amitabh Sinha",
+   "institution": "Amazon (United States)",
+   "fit": {
+    "a1": 0.623
+   },
+   "fit_best": 0.623,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 0,
+    "last_author_share": 0.5,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1990, then none until 2000; career counted from 2000; no papers 2022-2024"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3121634375",
+     "title": "Joint inventory and fulfillment decisions for omnichannel retail networks",
+     "year": 2020,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W2784262165",
+     "title": "Data-Driven Promotion Planning for Paid Mobile Applications",
+     "year": 2020,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W2910083007",
+     "title": "Distribution-Free Inventory Risk Pooling in a Multilocation Newsvendor",
+     "year": 2020,
+     "sim": 0.747
+    }
+   ]
+  },
+  {
+   "id": "A5000582724",
+   "name": "Lu Yang",
+   "institution": "Tongji University",
+   "fit": {
+    "a1": 0.608
+   },
+   "fit_best": 0.608,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4353050218",
+     "title": "Returns operations in omnichannel retailing with buy-online-and-return-to-store",
+     "year": 2023,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4293386226",
+     "title": "Omnichannel retail operations with mixed fulfillment strategies",
+     "year": 2022,
+     "sim": 0.774
+    }
+   ]
+  },
+  {
+   "id": "A5065572995",
+   "name": "Alejandro Zentner",
+   "institution": "The University of Texas at Dallas",
+   "fit": {
+    "a1": 0.592
+   },
+   "fit_best": 0.592,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 17,
+    "last_author_share": 0.64,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4285601298",
+     "title": "Multichannel customer purchase behavior and long tail effects in the fashion goods market",
+     "year": 2022,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4381849244",
+     "title": "The challenges of using ranks to estimate sales",
+     "year": 2023,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4212812394",
+     "title": "Online and offline retailing: What we know and directions for future research",
+     "year": 2022,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5069030197",
+   "name": "Vishal V. Agrawal",
+   "institution": "Georgetown University",
+   "fit": {
+    "a1": 0.582
+   },
+   "fit_best": 0.582,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Henry J. Blommer Endowed Chair in Sustainable Business, Professor of Operations Management",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3135921809",
+     "title": "The Effect of Multichannel and Omnichannel Retailing on Physical Stores",
+     "year": 2021,
+     "sim": 0.871
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3128691117",
+     "title": "Leasing, Modularity, and the Circular Economy",
+     "year": 2021,
+     "sim": 0.73
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4213102926",
+     "title": "Non-ownership Business Models for Solar Energy",
+     "year": 2022,
+     "sim": 0.604
+    }
+   ]
+  },
+  {
+   "id": "A5011057478",
+   "name": "Brian T. Ratchford",
+   "institution": "The University of Texas at Dallas",
+   "fit": {
+    "a1": 0.568
+   },
+   "fit_best": 0.568,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1974,
+    "career_years": 50,
+    "recent_papers": 5,
+    "last_author_share": 0.33,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4285601298",
+     "title": "Multichannel customer purchase behavior and long tail effects in the fashion goods market",
+     "year": 2022,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W2237515157",
+     "title": "Consumer Choice and Multi-Store Shopping: an Empirical Investigation",
+     "year": 2020,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4212812394",
+     "title": "Online and offline retailing: What we know and directions for future research",
+     "year": 2022,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5083754456",
+   "name": "Shib Sankar Sana",
+   "institution": "University of Calcutta",
+   "fit": {
+    "a1": 0.48
+   },
+   "fit_best": 0.48,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 47,
+    "last_author_share": 0.85,
+    "supervises": 32,
+    "orcid_title": "Principal",
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401283022",
+     "title": "Pricing policies for a competitive dual-channel supply chain with green investment and sales effort under revenue-sharing contract",
+     "year": 2024,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404164339",
+     "title": "Implementation of Game Elements in Online Business related to Fashion",
+     "year": 2024,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394751647",
+     "title": "Optimal pricing and production lot size policy for sustainable production inventory model for defective items with advertisement and Bertrand’s price-dependent demand",
+     "year": 2024,
+     "sim": 0.737
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5085300031": null,
+  "A5020635939": null
+ },
+ "n_close": 23,
+ "truth_funnel": {
+  "A5085300031": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5020635939": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

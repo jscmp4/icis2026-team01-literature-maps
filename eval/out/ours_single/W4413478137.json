@@ -1,0 +1,1431 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:43Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 517,
+  "people_scored": 27,
+  "cost_usd": 0.0,
+  "seconds": 0.4,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 253,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.22,
+   "embedding_only": 0.16,
+   "search_works_embed": 0.26,
+   "score": 0.1,
+   "entities": 0.03,
+   "seniority": 0.01,
+   "network": 0.02,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.43,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Although government agencies and fact-checking organizations issue correction messages to mitigate misinformation dissemination on social media, their efforts have been largely ineffective. Drawing on Information Manipulation Theory (IMT) and information extracted from over 84 million tweets, we examine the impact of correction messages and explore how different information updates affect their effectiveness. Our empirical approach differentiates between subpopulations of correction messages. The results support the existence of two distinct types: correction messages that significantly mitigate the spread of fake news—a 1 percent increase in “effective” messages decreases the spread of fake news by 0.89 percent; and those that amplify the misinformation—a 1 percent increase in “ineffective” messages increases the spread of fake news by 1.37 percent. Despite the higher count of “effective” correction messages, they are less potent than their “ineffective” counterparts. Our study extends the tenets of IMT to correction messages to identify effective platform interventions and highlight the efficacy of information updates in reducing the spread of fake news. Furthermore, it offers significant insights to social media platforms and fact-checking organizations on designing and deploying effective corrections.",
+   "papers_found": 50,
+   "n_close": 27,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 27 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5035757377",
+   "A5046145779",
+   "A5069469880",
+   "A5047121097",
+   "A5022408597",
+   "A5056499434",
+   "A5023825367",
+   "A5014358775",
+   "A5101722286",
+   "A5054913386"
+  ]
+ },
+ "top_overall": [
+  "A5022408597",
+  "A5047121097",
+  "A5056499434",
+  "A5014358775",
+  "A5035757377",
+  "A5046145779",
+  "A5069469880",
+  "A5023825367",
+  "A5043657584",
+  "A5101722286",
+  "A5100553254",
+  "A5071167925",
+  "A5004078345",
+  "A5080916245",
+  "A5085938112",
+  "A5054913386",
+  "A5056142478",
+  "A5023308823",
+  "A5020533147",
+  "A5039926801"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5022408597"
+   ],
+   "covers": {
+    "a1": "A5022408597"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5022408597",
+    "A5035757377",
+    "A5046145779",
+    "A5069469880"
+   ],
+   "covers": {
+    "a1": "A5035757377"
+   },
+   "missing": [],
+   "early_pick": "A5069469880"
+  },
+  "collaborator": {
+   "members": [
+    "A5022408597"
+   ],
+   "covers": {
+    "a1": "A5022408597"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5020533147",
+    "A5030020822",
+    "A5054913386",
+    "A5056499434"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5010782062",
+    "A5014358775",
+    "A5043657584",
+    "A5085938112"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5019708304",
+    "A5023308823",
+    "A5079727931",
+    "A5100405086"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5035757377",
+    "A5046145779",
+    "A5069469880"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5004078345",
+    "A5022408597",
+    "A5047121097"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5039926801",
+    "A5042389760",
+    "A5056142478"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5080916245",
+    "A5101722286"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5008205192",
+    "A5100553254"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5023825367"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5071167925"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5004078345",
+   "A5022408597",
+   11
+  ],
+  [
+   "A5004078345",
+   "A5047121097",
+   7
+  ],
+  [
+   "A5008205192",
+   "A5100553254",
+   8
+  ],
+  [
+   "A5010782062",
+   "A5014358775",
+   3
+  ],
+  [
+   "A5010782062",
+   "A5043657584",
+   11
+  ],
+  [
+   "A5014358775",
+   "A5043657584",
+   9
+  ],
+  [
+   "A5014358775",
+   "A5085938112",
+   2
+  ],
+  [
+   "A5019708304",
+   "A5023308823",
+   9
+  ],
+  [
+   "A5019708304",
+   "A5079727931",
+   7
+  ],
+  [
+   "A5019708304",
+   "A5100405086",
+   9
+  ],
+  [
+   "A5020533147",
+   "A5022408597",
+   1
+  ],
+  [
+   "A5020533147",
+   "A5030020822",
+   1
+  ],
+  [
+   "A5020533147",
+   "A5043657584",
+   3
+  ],
+  [
+   "A5020533147",
+   "A5054913386",
+   10
+  ],
+  [
+   "A5020533147",
+   "A5056499434",
+   63
+  ],
+  [
+   "A5020533147",
+   "A5085938112",
+   3
+  ],
+  [
+   "A5022408597",
+   "A5030020822",
+   1
+  ],
+  [
+   "A5022408597",
+   "A5043657584",
+   6
+  ],
+  [
+   "A5022408597",
+   "A5047121097",
+   27
+  ],
+  [
+   "A5022408597",
+   "A5085938112",
+   7
+  ],
+  [
+   "A5023308823",
+   "A5079727931",
+   7
+  ],
+  [
+   "A5023308823",
+   "A5100405086",
+   11
+  ],
+  [
+   "A5030020822",
+   "A5043657584",
+   1
+  ],
+  [
+   "A5030020822",
+   "A5054913386",
+   1
+  ],
+  [
+   "A5030020822",
+   "A5056499434",
+   2
+  ],
+  [
+   "A5030020822",
+   "A5085938112",
+   1
+  ],
+  [
+   "A5035757377",
+   "A5046145779",
+   3
+  ],
+  [
+   "A5035757377",
+   "A5069469880",
+   3
+  ],
+  [
+   "A5039926801",
+   "A5042389760",
+   2
+  ],
+  [
+   "A5039926801",
+   "A5056142478",
+   9
+  ],
+  [
+   "A5042389760",
+   "A5056142478",
+   2
+  ],
+  [
+   "A5043657584",
+   "A5054913386",
+   2
+  ],
+  [
+   "A5043657584",
+   "A5056499434",
+   2
+  ],
+  [
+   "A5043657584",
+   "A5085938112",
+   17
+  ],
+  [
+   "A5046145779",
+   "A5069469880",
+   3
+  ],
+  [
+   "A5047121097",
+   "A5080916245",
+   1
+  ],
+  [
+   "A5047121097",
+   "A5085938112",
+   1
+  ],
+  [
+   "A5054913386",
+   "A5056499434",
+   23
+  ],
+  [
+   "A5054913386",
+   "A5085938112",
+   2
+  ],
+  [
+   "A5056499434",
+   "A5085938112",
+   2
+  ],
+  [
+   "A5079727931",
+   "A5100405086",
+   7
+  ],
+  [
+   "A5080916245",
+   "A5101722286",
+   17
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5035757377",
+   "name": "Bin Wang",
+   "institution": "The University of Texas Rio Grande Valley",
+   "fit": {
+    "a1": 1.0
+   },
+   "fit_best": 1.0,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 20,
+    "last_author_share": 0.15,
+    "supervises": 2,
+    "orcid_title": "Robert C. Vackar Professor of Business and Professor of Information Systems",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4206413744",
+     "title": "Dynamic Effects of Falsehoods and Corrections on Social Media: A Theoretical Modeling and Empirical Evidence",
+     "year": 2021,
+     "sim": 0.923
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3126333507",
+     "title": "Effects of Sentiments on the Morphing of Falsehoods and Correction Messages on Social Media",
+     "year": 2021,
+     "sim": 0.84
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388661544",
+     "title": "Effective reporting system to encourage users’ reporting behavior in social media platforms: an empirical study based on structural empowerment theory",
+     "year": 2023,
+     "sim": 0.727
+    }
+   ]
+  },
+  {
+   "id": "A5046145779",
+   "name": "Diego Escobari",
+   "institution": "The University of Texas Rio Grande Valley",
+   "fit": {
+    "a1": 1.0
+   },
+   "fit_best": 1.0,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 7,
+    "last_author_share": 0.3,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4206413744",
+     "title": "Dynamic Effects of Falsehoods and Corrections on Social Media: A Theoretical Modeling and Empirical Evidence",
+     "year": 2021,
+     "sim": 0.923
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3126333507",
+     "title": "Effects of Sentiments on the Morphing of Falsehoods and Correction Messages on Social Media",
+     "year": 2021,
+     "sim": 0.84
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387424021",
+     "title": "Late-Arriving Votes and Electoral Fraud: A Natural Experiment and Regression Discontinuity Evidence from Bolivia",
+     "year": 2023,
+     "sim": 0.718
+    }
+   ]
+  },
+  {
+   "id": "A5069469880",
+   "name": "Kelvin King-Kizito",
+   "institution": "Syracuse University",
+   "fit": {
+    "a1": 1.0
+   },
+   "fit_best": 1.0,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Academic",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4206413744",
+     "title": "Dynamic Effects of Falsehoods and Corrections on Social Media: A Theoretical Modeling and Empirical Evidence",
+     "year": 2021,
+     "sim": 0.923
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3126333507",
+     "title": "Effects of Sentiments on the Morphing of Falsehoods and Correction Messages on Social Media",
+     "year": 2021,
+     "sim": 0.84
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3046768861",
+     "title": "The Gray Side of Fake News: A Multiclass Approach to Detecting Fake News, Real News and Everything Else in Between",
+     "year": 2020,
+     "sim": 0.816
+    }
+   ]
+  },
+  {
+   "id": "A5047121097",
+   "name": "Leticia Bode",
+   "institution": "Georgetown University",
+   "fit": {
+    "a1": 0.9
+   },
+   "fit_best": 0.9,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 13,
+    "last_author_share": 0.23,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3029515893",
+     "title": "Testing the Effectiveness of Correction Placement and Type on Instagram",
+     "year": 2020,
+     "sim": 0.864
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3003338497",
+     "title": "Creating News Literacy Messages to Enhance Expert Corrections of Misinformation on Twitter",
+     "year": 2020,
+     "sim": 0.847
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3134328369",
+     "title": "Assessing the relative merits of news literacy and corrections in responding to misinformation on Twitter",
+     "year": 2021,
+     "sim": 0.845
+    }
+   ]
+  },
+  {
+   "id": "A5022408597",
+   "name": "Emily K. Vraga",
+   "institution": "University of Minnesota",
+   "fit": {
+    "a1": 0.877
+   },
+   "fit_best": 0.877,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 24,
+    "last_author_share": 0.31,
+    "supervises": 0,
+    "orcid_title": "Faculty, Professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4405129384",
+     "title": "Misinformation Identification and Correction",
+     "year": 2024,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3134328369",
+     "title": "Assessing the relative merits of news literacy and corrections in responding to misinformation on Twitter",
+     "year": 2021,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4293225030",
+     "title": "Correcting What’s True: Testing Competing Claims About Health Misinformation on Social Media",
+     "year": 2022,
+     "sim": 0.842
+    }
+   ]
+  },
+  {
+   "id": "A5056499434",
+   "name": "David Gertler Rand",
+   "institution": "Massachusetts Institute of Technology",
+   "fit": {
+    "a1": 0.877
+   },
+   "fit_best": 0.877,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 91,
+    "last_author_share": 0.67,
+    "supervises": 11,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4392939916",
+     "title": "Low-quality news posts receive higher engagement but not more impressions on Twitter",
+     "year": 2024,
+     "sim": 0.854
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399927513",
+     "title": "Combating misinformation: A megastudy of nine interventions designed to reduce the sharing of and belief in false and misleading headlines",
+     "year": 2024,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391636380",
+     "title": "Reducing misinformation sharing at scale using digital accuracy prompt ads",
+     "year": 2024,
+     "sim": 0.836
+    }
+   ]
+  },
+  {
+   "id": "A5023825367",
+   "name": "Michael Hameleers",
+   "institution": "University of Amsterdam",
+   "fit": {
+    "a1": 0.858
+   },
+   "fit_best": 0.858,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 63,
+    "last_author_share": 0.23,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4394820869",
+     "title": "Why Do Social Media Users Accept, Doubt or Resist Corrective Information? A Qualitative Analysis of Comments in Response to Corrective Information on Social Media",
+     "year": 2024,
+     "sim": 0.858
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401585291",
+     "title": "How persuasive are political cheapfakes disseminated via social media? The effects of out-of-context visual disinformation on message credibility and issue agreement",
+     "year": 2024,
+     "sim": 0.84
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399123658",
+     "title": "Look at what the real facts and experts say! The use of expert references and objectivity claims in disinformation: A qualitative exploration and typology",
+     "year": 2024,
+     "sim": 0.817
+    }
+   ]
+  },
+  {
+   "id": "A5014358775",
+   "name": "Lucy H. Butler",
+   "institution": "The University of Western Australia",
+   "fit": {
+    "a1": 0.857
+   },
+   "fit_best": 0.857,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Postdoctoral Research Fellow",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4311758705",
+     "title": "Social endorsement influences the continued belief in corrected misinformation.",
+     "year": 2023,
+     "sim": 0.86
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388226385",
+     "title": "Others (dis‐)endorse this so it must (not) be true: High relative endorsement increases perceived misinformation veracity but not correction effectiveness",
+     "year": 2023,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380238030",
+     "title": "Misinformation in Open and Closed Online Platforms: Impacts and Countermeasures",
+     "year": 2023,
+     "sim": 0.804
+    }
+   ]
+  },
+  {
+   "id": "A5101722286",
+   "name": "Thomas Wood",
+   "institution": "The Ohio State University",
+   "fit": {
+    "a1": 0.851
+   },
+   "fit_best": 0.851,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 12,
+    "last_author_share": 0.71,
+    "supervises": 0,
+    "orcid_title": "Associate Professor",
+    "note": "possible merged profile: 1 paper(s) in 1950, then none until 2007; career counted from 2007"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4398260439",
+     "title": "Replication Data for: Political Misinformation and Factual Corrections on the Facebook News Feed: Experimental Evidence",
+     "year": 2021,
+     "sim": 0.849
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403954297",
+     "title": "Shoves, nudges and combating misinformation: evidence on a new approach",
+     "year": 2024,
+     "sim": 0.842
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3197517448",
+     "title": "The global effectiveness of fact-checking: Evidence from simultaneous experiments in Argentina, Nigeria, South Africa, and the United Kingdom",
+     "year": 2021,
+     "sim": 0.83
+    }
+   ]
+  },
+  {
+   "id": "A5054913386",
+   "name": "Adam J. Berinsky",
+   "institution": "Massachusetts Institute of Technology",
+   "fit": {
+    "a1": 0.847
+   },
+   "fit_best": 0.847,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 28,
+    "last_author_share": 0.08,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399927513",
+     "title": "Combating misinformation: A megastudy of nine interventions designed to reduce the sharing of and belief in false and misleading headlines",
+     "year": 2024,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391636380",
+     "title": "Reducing misinformation sharing at scale using digital accuracy prompt ads",
+     "year": 2024,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3123744018",
+     "title": "Exploring Lightweight Interventions at Posting Time to Reduce the Sharing of Misinformation on Social Media",
+     "year": 2021,
+     "sim": 0.829
+    }
+   ]
+  },
+  {
+   "id": "A5071167925",
+   "name": "Yasan Ding",
+   "institution": "Northwestern Polytechnical University",
+   "fit": {
+    "a1": 0.846
+   },
+   "fit_best": 0.846,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 26,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3161653952",
+     "title": "Mechanism of corrections to false information in online social network",
+     "year": 2021,
+     "sim": 0.868
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4223573167",
+     "title": "Investigation of the determinants for misinformation correction effectiveness on social media during COVID-19 pandemic",
+     "year": 2022,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402328938",
+     "title": "EvolveDetector: Towards an evolving fake news detector for emerging events with continual knowledge accumulation and transfer",
+     "year": 2024,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5020533147",
+   "name": "Gordon Pennycook",
+   "institution": "University of Regina",
+   "fit": {
+    "a1": 0.836
+   },
+   "fit_best": 0.836,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 60,
+    "last_author_share": 0.26,
+    "supervises": 1,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399927513",
+     "title": "Combating misinformation: A megastudy of nine interventions designed to reduce the sharing of and belief in false and misleading headlines",
+     "year": 2024,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391636380",
+     "title": "Reducing misinformation sharing at scale using digital accuracy prompt ads",
+     "year": 2024,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402270474",
+     "title": "Investigating the role of source and source trust in prebunks and debunks of misinformation in online experiments across four EU countries",
+     "year": 2024,
+     "sim": 0.814
+    }
+   ]
+  },
+  {
+   "id": "A5056142478",
+   "name": "Srijan Kumar",
+   "institution": "Georgia Institute of Technology",
+   "fit": {
+    "a1": 0.823
+   },
+   "fit_best": 0.823,
+   "whole_rank": 22,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 46,
+    "last_author_share": 0.63,
+    "supervises": 9,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4367046455",
+     "title": "Characterizing and Predicting Social Correction on Twitter",
+     "year": 2023,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402441570",
+     "title": "A Survey on the Role of Crowds in Combating Online Misinformation: Annotators, Evaluators, and Creators",
+     "year": 2024,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385019180",
+     "title": "Findings of Factify 2: Multimodal Fake News Detection",
+     "year": 2023,
+     "sim": 0.81
+    }
+   ]
+  },
+  {
+   "id": "A5080916245",
+   "name": "Ethan V. Porter",
+   "institution": "George Washington University",
+   "fit": {
+    "a1": 0.822
+   },
+   "fit_best": 0.822,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 25,
+    "last_author_share": 0.36,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4403954297",
+     "title": "Shoves, nudges and combating misinformation: evidence on a new approach",
+     "year": 2024,
+     "sim": 0.842
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3197517448",
+     "title": "The global effectiveness of fact-checking: Evidence from simultaneous experiments in Argentina, Nigeria, South Africa, and the United Kingdom",
+     "year": 2021,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402900251",
+     "title": "Socio-Ecological Responses to Misinformation on Social Media: A Framework for Multilayered Action",
+     "year": 2024,
+     "sim": 0.829
+    }
+   ]
+  },
+  {
+   "id": "A5100553254",
+   "name": "Wenting Yu",
+   "institution": "City University of Hong Kong",
+   "fit": {
+    "a1": 0.816
+   },
+   "fit_best": 0.816,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 26,
+    "last_author_share": 0.32,
+    "supervises": 2,
+    "orcid_title": "Reserach Assistant Professor",
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3132187510",
+     "title": "The Effects of Message Order and Debiasing Information in Misinformation Correction",
+     "year": 2021,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4293113224",
+     "title": "Toward an integrated framework for misinformation and correction sharing: A systematic review across domains",
+     "year": 2022,
+     "sim": 0.839
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4224262213",
+     "title": "Alternative sources use and misinformation exposure and susceptibility: The curvilinear moderation effects of socioeconomic status",
+     "year": 2022,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5039926801",
+   "name": "Bing He",
+   "institution": "Georgia Institute of Technology",
+   "fit": {
+    "a1": 0.807
+   },
+   "fit_best": 0.807,
+   "whole_rank": 22,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4367046455",
+     "title": "Characterizing and Predicting Social Correction on Twitter",
+     "year": 2023,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402441570",
+     "title": "A Survey on the Role of Crowds in Combating Online Misinformation: Annotators, Evaluators, and Creators",
+     "year": 2024,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394880004",
+     "title": "Corrective or Backfire: Characterizing and Predicting User Response to Social Correction",
+     "year": 2024,
+     "sim": 0.79
+    }
+   ]
+  },
+  {
+   "id": "A5043657584",
+   "name": "Ullrich K. H. Ecker",
+   "institution": "The University of Western Australia",
+   "fit": {
+    "a1": 0.805
+   },
+   "fit_best": 0.805,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 50,
+    "last_author_share": 0.46,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4311758705",
+     "title": "Social endorsement influences the continued belief in corrected misinformation.",
+     "year": 2023,
+     "sim": 0.86
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380238030",
+     "title": "Misinformation in Open and Closed Online Platforms: Impacts and Countermeasures",
+     "year": 2023,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396870527",
+     "title": "Toolbox of individual-level interventions against online misinformation",
+     "year": 2024,
+     "sim": 0.8
+    }
+   ]
+  },
+  {
+   "id": "A5023308823",
+   "name": "Aiping Xiong",
+   "institution": "Pennsylvania State University",
+   "fit": {
+    "a1": 0.779
+   },
+   "fit_best": 0.779,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 29,
+    "last_author_share": 0.31,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389520140",
+     "title": "Is Explanation the Cure? Misinformation Mitigation in the Short Term and Long Term",
+     "year": 2023,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399205705",
+     "title": "Does It Matter Who Said It? Exploring the Impact of Deepfake-Enabled Profiles on User Perception towards Disinformation",
+     "year": 2024,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399205118",
+     "title": "Reliability Matters: Exploring the Effect of AI Explanations on Misinformation Detection with a Warning",
+     "year": 2024,
+     "sim": 0.813
+    }
+   ]
+  },
+  {
+   "id": "A5004078345",
+   "name": "Melissa Tully",
+   "institution": "University of Iowa",
+   "fit": {
+    "a1": 0.767
+   },
+   "fit_best": 0.767,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 22,
+    "last_author_share": 0.38,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3134328369",
+     "title": "Assessing the relative merits of news literacy and corrections in responding to misinformation on Twitter",
+     "year": 2021,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4284887669",
+     "title": "Social media, misinformation, and age inequality in online political engagement",
+     "year": 2022,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3130394411",
+     "title": "News literacy and misinformation",
+     "year": 2021,
+     "sim": 0.796
+    }
+   ]
+  },
+  {
+   "id": "A5085938112",
+   "name": "John Cook",
+   "institution": "The University of Melbourne",
+   "fit": {
+    "a1": 0.701
+   },
+   "fit_best": 0.701,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 31,
+    "last_author_share": 0.36,
+    "supervises": 1,
+    "orcid_title": "Senior Research Fellow",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7155154473",
+     "title": "Inoculation Against Misinformation on Closed Messaging Platforms: “Join This Group” Increases Resilience to WhatsApp Misinformation in the UK, Brazil, and Australia",
+     "year": 2024,
+     "sim": 0.812
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396870527",
+     "title": "Toolbox of individual-level interventions against online misinformation",
+     "year": 2024,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416500339",
+     "title": "Review: Disinformation as an obstructionist strategy in climate change mitigation: a review of the scientific literature for a systemic understanding of the phenomenon (Round1/Review2)",
+     "year": 2024,
+     "sim": 0.797
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5069469880": 7,
+  "A5046145779": 6
+ },
+ "n_close": 27,
+ "truth_funnel": {
+  "A5069469880": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5046145779": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  }
+ }
+}

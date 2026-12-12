@@ -1,0 +1,1358 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:42Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 49,
+  "papers_read": 432,
+  "people_scored": 25,
+  "cost_usd": 0.0,
+  "seconds": 0.5,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 236,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.1,
+   "embedding_only": 0.13,
+   "search_works_embed": 0.31,
+   "score": 0.09,
+   "entities": 0.05,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.46,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Organizations increasingly use machine learning to turn text, images, and other unstructured data into variables that inform decisions and research. But, because machine learning predictions are never perfect, the resulting data can contain errors that quietly distort statistical analyses, sometimes leading to incorrect conclusions about what truly drives important outcomes. This study introduces a robust optimization approach that helps analysts and decision makers draw more reliable insights when working with machine learning–generated data. The method is designed to strengthen the signal of real effects, reducing the influence of noisy or imperfect predictions, resulting in more trustworthy hypothesis tests and fewer missed or misleading findings. The approach also includes a simple correction step that uses a small amount of high-quality labeled data—such as a subset of manually reviewed cases—to further improve accuracy. Across simulations and a real-world example using Amazon reviews, the method consistently delivers more dependable results than common alternatives. For professionals who rely on machine learning in areas such as marketing, operations, public policy, or risk management, this framework offers a practical, transparent way to ensure that conclusions remain sound even when data sources are imperfect.",
+   "papers_found": 49,
+   "n_close": 23,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 49 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 23 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5058102069",
+   "A5063345981",
+   "A5074825066",
+   "A5002575847",
+   "A5020868614",
+   "A5068098596",
+   "A5011749347",
+   "A5032482329",
+   "A5015326615",
+   "A5045046961"
+  ]
+ },
+ "top_overall": [
+  "A5058102069",
+  "A5063345981",
+  "A5074825066",
+  "A5068098596",
+  "A5011749347",
+  "A5020868614",
+  "A5002575847",
+  "A5032482329",
+  "A5015326615",
+  "A5024132044",
+  "A5045046961",
+  "A5019661690",
+  "A5086609821",
+  "A5034148005",
+  "A5083375749",
+  "A5022723546",
+  "A5049812527",
+  "A5057464580",
+  "A5063350327",
+  "A5064659680"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5058102069"
+   ],
+   "covers": {
+    "a1": "A5058102069"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5058102069",
+    "A5063345981",
+    "A5074825066"
+   ],
+   "covers": {
+    "a1": "A5058102069"
+   },
+   "missing": [],
+   "early_pick": "A5063345981"
+  },
+  "collaborator": {
+   "members": [
+    "A5058102069"
+   ],
+   "covers": {
+    "a1": "A5058102069"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5019661690",
+    "A5022723546",
+    "A5032482329",
+    "A5045046961",
+    "A5049812527"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5002575847",
+    "A5058102069",
+    "A5063345981",
+    "A5074825066"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5015326615",
+    "A5020868614",
+    "A5024132044",
+    "A5083375749"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5034148005",
+    "A5057464580",
+    "A5063350327",
+    "A5064659680"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5064823702",
+    "A5086237136",
+    "A5088515052"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5011749347",
+    "A5068098596"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5086609821"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5002575847",
+   "A5058102069",
+   5
+  ],
+  [
+   "A5002575847",
+   "A5063345981",
+   2
+  ],
+  [
+   "A5002575847",
+   "A5074825066",
+   5
+  ],
+  [
+   "A5011749347",
+   "A5068098596",
+   17
+  ],
+  [
+   "A5015326615",
+   "A5020868614",
+   5
+  ],
+  [
+   "A5015326615",
+   "A5024132044",
+   1
+  ],
+  [
+   "A5015326615",
+   "A5083375749",
+   1
+  ],
+  [
+   "A5019661690",
+   "A5022723546",
+   3
+  ],
+  [
+   "A5019661690",
+   "A5032482329",
+   3
+  ],
+  [
+   "A5019661690",
+   "A5045046961",
+   19
+  ],
+  [
+   "A5019661690",
+   "A5049812527",
+   16
+  ],
+  [
+   "A5020868614",
+   "A5024132044",
+   1
+  ],
+  [
+   "A5020868614",
+   "A5083375749",
+   1
+  ],
+  [
+   "A5022723546",
+   "A5032482329",
+   2
+  ],
+  [
+   "A5022723546",
+   "A5045046961",
+   3
+  ],
+  [
+   "A5022723546",
+   "A5049812527",
+   4
+  ],
+  [
+   "A5024132044",
+   "A5083375749",
+   19
+  ],
+  [
+   "A5032482329",
+   "A5045046961",
+   3
+  ],
+  [
+   "A5032482329",
+   "A5049812527",
+   6
+  ],
+  [
+   "A5034148005",
+   "A5057464580",
+   3
+  ],
+  [
+   "A5034148005",
+   "A5063350327",
+   7
+  ],
+  [
+   "A5034148005",
+   "A5064659680",
+   7
+  ],
+  [
+   "A5045046961",
+   "A5049812527",
+   20
+  ],
+  [
+   "A5057464580",
+   "A5063350327",
+   7
+  ],
+  [
+   "A5057464580",
+   "A5064659680",
+   6
+  ],
+  [
+   "A5058102069",
+   "A5063345981",
+   21
+  ],
+  [
+   "A5058102069",
+   "A5074825066",
+   3
+  ],
+  [
+   "A5063345981",
+   "A5074825066",
+   2
+  ],
+  [
+   "A5063350327",
+   "A5064659680",
+   13
+  ],
+  [
+   "A5064823702",
+   "A5086237136",
+   9
+  ],
+  [
+   "A5064823702",
+   "A5088515052",
+   17
+  ],
+  [
+   "A5086237136",
+   "A5088515052",
+   18
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5058102069",
+   "name": "Arvind Narayanan",
+   "institution": "Princeton University",
+   "fit": {
+    "a1": 0.865
+   },
+   "fit_best": 0.865,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 29,
+    "last_author_share": 0.44,
+    "supervises": 5,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389676498",
+     "title": "Against Predictive Optimization: On the Legitimacy of Decision-making Algorithms That Optimize Predictive Accuracy",
+     "year": 2024,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385576721",
+     "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+     "year": 2023,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396541948",
+     "title": "REFORMS: Consensus-based Recommendations for Machine-learning-based Science",
+     "year": 2024,
+     "sim": 0.81
+    }
+   ]
+  },
+  {
+   "id": "A5063345981",
+   "name": "Sayash Kapoor",
+   "institution": "Princeton University",
+   "fit": {
+    "a1": 0.865
+   },
+   "fit_best": 0.865,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 25,
+    "last_author_share": 0.23,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389676498",
+     "title": "Against Predictive Optimization: On the Legitimacy of Decision-making Algorithms That Optimize Predictive Accuracy",
+     "year": 2024,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385576721",
+     "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+     "year": 2023,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396541948",
+     "title": "REFORMS: Consensus-based Recommendations for Machine-learning-based Science",
+     "year": 2024,
+     "sim": 0.81
+    }
+   ]
+  },
+  {
+   "id": "A5074825066",
+   "name": "Solon Barocas",
+   "institution": "Microsoft (United States)",
+   "fit": {
+    "a1": 0.865
+   },
+   "fit_best": 0.865,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 22,
+    "last_author_share": 0.13,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389676498",
+     "title": "Against Predictive Optimization: On the Legitimacy of Decision-making Algorithms That Optimize Predictive Accuracy",
+     "year": 2024,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4280576890",
+     "title": "REAL ML: Recognizing, Exploring, and Articulating Limitations of Machine Learning Research",
+     "year": 2022,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393161133",
+     "title": "Arbitrariness and Social Prediction: The Confounding Role of Variance in Fair Classification",
+     "year": 2024,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5002575847",
+   "name": "Angelina Wang",
+   "institution": "Princeton University",
+   "fit": {
+    "a1": 0.832
+   },
+   "fit_best": 0.832,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 14,
+    "last_author_share": 0.05,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389676498",
+     "title": "Against Predictive Optimization: On the Legitimacy of Decision-making Algorithms That Optimize Predictive Accuracy",
+     "year": 2024,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3130912008",
+     "title": "A Technical and Normative Investigation of Social Bias Amplification",
+     "year": 2021,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390871840",
+     "title": "Overwriting Pretrained Bias with Finetuning Data",
+     "year": 2023,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5020868614",
+   "name": "Jeffrey T. Leek",
+   "institution": "Fred Hutch Cancer Center",
+   "fit": {
+    "a1": 0.746
+   },
+   "fit_best": 0.746,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 14,
+    "last_author_share": 0.38,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3098026267",
+     "title": "Methods for correcting inference based on outcomes predicted by machine learning",
+     "year": 2020,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391012786",
+     "title": "Do We Really Even Need Data?",
+     "year": 2024,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399026282",
+     "title": "Some models are useful, but for how long?: A decision theoretic approach to choosing when to refit large-scale prediction models",
+     "year": 2024,
+     "sim": 0.793
+    }
+   ]
+  },
+  {
+   "id": "A5068098596",
+   "name": "Michael Hagmann",
+   "institution": "Heidelberg University",
+   "fit": {
+    "a1": 0.681
+   },
+   "fit_best": 0.681,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1993,
+    "career_years": 31,
+    "recent_papers": 16,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4320165432",
+     "title": "Towards Inferential Reproducibility of Machine Learning Research",
+     "year": 2023,
+     "sim": 0.816
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388481972",
+     "title": "Validity problems in clinical machine learning by indirect data labeling using consensus definitions",
+     "year": 2023,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3176147671",
+     "title": "False perfection in machine prediction: Detecting and assessing circularity problems in machine learning",
+     "year": 2021,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5011749347",
+   "name": "Stefan Riezler",
+   "institution": "Heidelberg University",
+   "fit": {
+    "a1": 0.663
+   },
+   "fit_best": 0.663,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 29,
+    "recent_papers": 26,
+    "last_author_share": 0.54,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4320165432",
+     "title": "Towards Inferential Reproducibility of Machine Learning Research",
+     "year": 2023,
+     "sim": 0.816
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388481972",
+     "title": "Validity problems in clinical machine learning by indirect data labeling using consensus definitions",
+     "year": 2023,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399474035",
+     "title": "Validity, Reliability, and Significance: Empirical Methods for NLP and Data Science",
+     "year": 2024,
+     "sim": 0.75
+    }
+   ]
+  },
+  {
+   "id": "A5032482329",
+   "name": "Tijana Zrnic",
+   "institution": "Stanford University",
+   "fit": {
+    "a1": 0.633
+   },
+   "fit_best": 0.633,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 13,
+    "last_author_share": 0.35,
+    "supervises": 1,
+    "orcid_title": "Postdoctoral Fellow",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3130512562",
+     "title": "Outside the Echo Chamber: Optimizing the Performative Risk",
+     "year": 2021,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393413213",
+     "title": "Prediction-Powered Inference: Data Sets",
+     "year": 2023,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3034367601",
+     "title": "Performative Prediction",
+     "year": 2020,
+     "sim": 0.775
+    }
+   ]
+  },
+  {
+   "id": "A5015326615",
+   "name": "Tyler H. McCormick",
+   "institution": "University of Washington",
+   "fit": {
+    "a1": 0.608
+   },
+   "fit_best": 0.608,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 30,
+    "last_author_share": 0.43,
+    "supervises": 5,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391012786",
+     "title": "Do We Really Even Need Data?",
+     "year": 2024,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399026282",
+     "title": "Some models are useful, but for how long?: A decision theoretic approach to choosing when to refit large-scale prediction models",
+     "year": 2024,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393359016",
+     "title": "Non-robustness of Diffusion Estimates on Networks with Measurement Error",
+     "year": 2024,
+     "sim": 0.709
+    }
+   ]
+  },
+  {
+   "id": "A5045046961",
+   "name": "Stephen Bates",
+   "institution": "Massachusetts Institute of Technology",
+   "fit": {
+    "a1": 0.603
+   },
+   "fit_best": 0.603,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 31,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4281257214",
+     "title": "Achieving Risk Control in Online Learning Settings",
+     "year": 2023,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393413213",
+     "title": "Prediction-Powered Inference: Data Sets",
+     "year": 2023,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3129027643",
+     "title": "Private Prediction Sets",
+     "year": 2022,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5019661690",
+   "name": "Anastasios N. Angelopoulos",
+   "institution": "University of California, Berkeley",
+   "fit": {
+    "a1": 0.599
+   },
+   "fit_best": 0.599,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 27,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "CEO",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3118640283",
+     "title": "Distribution-free, Risk-controlling Prediction Sets",
+     "year": 2021,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393413213",
+     "title": "Prediction-Powered Inference: Data Sets",
+     "year": 2023,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3129027643",
+     "title": "Private Prediction Sets",
+     "year": 2022,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5086609821",
+   "name": "Heng Wah Ho",
+   "institution": "GlobalFoundries (United States)",
+   "fit": {
+    "a1": 0.581
+   },
+   "fit_best": 0.581,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 2,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399396065",
+     "title": "An Implementation of a Machine Learning Methodology for Improving Test Data Quality",
+     "year": 2024,
+     "sim": 0.838
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399395987",
+     "title": "ASMC: Improving Measurement Data Quality with Machine Learning",
+     "year": 2024,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3089201897",
+     "title": "Deep Neural Network (DNN) Optimized Design of 2.45 GHz CMOS Rectifier With 73.6% Peak Efficiency for RF Energy Harvesting",
+     "year": 2020,
+     "sim": 0.594
+    }
+   ]
+  },
+  {
+   "id": "A5022723546",
+   "name": "Clara Fannjiang",
+   "institution": "Genentech",
+   "fit": {
+    "a1": 0.547
+   },
+   "fit_best": 0.547,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 8,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4393413213",
+     "title": "Prediction-Powered Inference: Data Sets",
+     "year": 2023,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389334201",
+     "title": "Is Novelty Predictable?",
+     "year": 2023,
+     "sim": 0.761
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388520288",
+     "title": "Prediction-powered inference",
+     "year": 2023,
+     "sim": 0.741
+    }
+   ]
+  },
+  {
+   "id": "A5024132044",
+   "name": "Jiacheng Miao",
+   "institution": "University of Wisconsin–Madison",
+   "fit": {
+    "a1": 0.546
+   },
+   "fit_best": 0.546,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 16,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389072681",
+     "title": "Assumption-Lean and Data-Adaptive Post-Prediction Inference",
+     "year": 2023,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4415795973",
+     "title": "Task-Agnostic Machine-Learning-Assisted Inference",
+     "year": 2024,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402992718",
+     "title": "Valid inference for machine learning-assisted genome-wide association studies",
+     "year": 2024,
+     "sim": 0.741
+    }
+   ]
+  },
+  {
+   "id": "A5049812527",
+   "name": "Michael I. Jordan",
+   "institution": "University of California, Berkeley",
+   "fit": {
+    "a1": 0.543
+   },
+   "fit_best": 0.543,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1981,
+    "career_years": 43,
+    "recent_papers": 144,
+    "last_author_share": 0.55,
+    "supervises": 19,
+    "orcid_title": "Senior Researcher",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386557251",
+     "title": "Delegating Data Collection in Decentralized Machine Learning",
+     "year": 2024,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393114652",
+     "title": "DAVED: Data Acquisition via Experimental Design for Data Markets",
+     "year": 2024,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400023078",
+     "title": "Defection-Free Collaboration between Competitors in a Learning System",
+     "year": 2024,
+     "sim": 0.762
+    }
+   ]
+  },
+  {
+   "id": "A5034148005",
+   "name": "Marie Le Guilly",
+   "institution": "Université de Lyon",
+   "fit": {
+    "a1": 0.506
+   },
+   "fit_best": 0.506,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7149608377",
+     "title": "Guided data selection for predictive models",
+     "year": 2020,
+     "sim": 0.776
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3185107419",
+     "title": "ADESIT: visualize the limits of your data in a machine learning process",
+     "year": 2021,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3128796605",
+     "title": "Attempt to Better Trust Classification Models: Application to the Ageing of Refrigerated Transport Vehicles",
+     "year": 2021,
+     "sim": 0.707
+    }
+   ]
+  },
+  {
+   "id": "A5083375749",
+   "name": "Qiongshi Lu",
+   "institution": "University of Wisconsin–Madison",
+   "fit": {
+    "a1": 0.471
+   },
+   "fit_best": 0.471,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 60,
+    "last_author_share": 0.37,
+    "supervises": 5,
+    "orcid_title": "Associate Professor",
+    "note": "possible merged profile: 3 paper(s) in 2004-2007, then none until 2013; career counted from 2013"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4415795973",
+     "title": "Task-Agnostic Machine-Learning-Assisted Inference",
+     "year": 2024,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402992718",
+     "title": "Valid inference for machine learning-assisted genome-wide association studies",
+     "year": 2024,
+     "sim": 0.741
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403203838",
+     "title": "Optimizing and benchmarking polygenic risk scores with GWAS summary statistics",
+     "year": 2024,
+     "sim": 0.726
+    }
+   ]
+  },
+  {
+   "id": "A5057464580",
+   "name": "Pierre Faure–Giovagnoli",
+   "institution": "Lyon 1 Université",
+   "fit": {
+    "a1": 0.419
+   },
+   "fit_best": 0.419,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 7,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3185107419",
+     "title": "ADESIT: visualize the limits of your data in a machine learning process",
+     "year": 2021,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7152086161",
+     "title": "Domain knowledge and functions in data science, application to hydroelectricity production",
+     "year": 2023,
+     "sim": 0.724
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390787957",
+     "title": "Fastg3 - A Python library for computing the g3 indicator efficiently",
+     "year": 2022,
+     "sim": 0.699
+    }
+   ]
+  },
+  {
+   "id": "A5063350327",
+   "name": "Vasile-Marian Scuturici",
+   "institution": "Lyon 1 Université",
+   "fit": {
+    "a1": 0.417
+   },
+   "fit_best": 0.417,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 11,
+    "last_author_share": 0.72,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3185107419",
+     "title": "ADESIT: visualize the limits of your data in a machine learning process",
+     "year": 2021,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391940388",
+     "title": "An End-to-End Machine Learning Framework for District Heating Networks Simulation",
+     "year": 2023,
+     "sim": 0.721
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3128796605",
+     "title": "Attempt to Better Trust Classification Models: Application to the Ageing of Refrigerated Transport Vehicles",
+     "year": 2021,
+     "sim": 0.707
+    }
+   ]
+  },
+  {
+   "id": "A5064659680",
+   "name": "Jean-Marc Petit",
+   "institution": "Lyon 1 Université",
+   "fit": {
+    "a1": 0.406
+   },
+   "fit_best": 0.406,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 30,
+    "recent_papers": 8,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Full Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3185107419",
+     "title": "ADESIT: visualize the limits of your data in a machine learning process",
+     "year": 2021,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3128796605",
+     "title": "Attempt to Better Trust Classification Models: Application to the Ageing of Refrigerated Transport Vehicles",
+     "year": 2021,
+     "sim": 0.707
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3086465290",
+     "title": "Evaluating Classification Feasibility Using Functional Dependencies",
+     "year": 2020,
+     "sim": 0.699
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5062746868": null,
+  "A5008726578": null
+ },
+ "n_close": 23,
+ "truth_funnel": {
+  "A5062746868": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5008726578": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

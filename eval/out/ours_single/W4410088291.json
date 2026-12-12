@@ -1,0 +1,1511 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:47Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 376,
+  "people_scored": 28,
+  "cost_usd": 0.0,
+  "seconds": 0.3,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 238,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.03,
+   "embedding_only": 0.01,
+   "search_works_embed": 0.14,
+   "score": 0.07,
+   "entities": 0.03,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.26,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Online games are garnering large numbers of gamers, stimulating strong competition among game developers, who continue to explore new ways to increase the amount of time players spend on such games. Online games require players to concentrate on game content, seek knowledge and learn how to complete in-game tasks. However, past research has not examined how knowledge seeking intensity, which likely strengthens knowledge schemas and helps foster game loyalty and use, motivates online gameplay. To address this research gap, we draw on schema theory to construct a research model and test it using both survey and system-captured data from 385 players. We found that knowledge seeking intensity has a stronger effect than does in-game flow on enhancing players’ knowledge schemas and learning satisfaction, thus facilitating their goal progress and further strengthening their game loyalty and actual game use. We modelled and examined the mechanism underlying the influence of knowledge seeking intensity and in-game flow on knowledge schemas. Specifically, we suggest that game developers should establish actionable strategies by urging players to seek more in-game knowledge that ensures players’ further engagement.",
+   "papers_found": 50,
+   "n_close": 27,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 27 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5039270053",
+   "A5046160671",
+   "A5085840539",
+   "A5000282376",
+   "A5063119767",
+   "A5073216478",
+   "A5010003957",
+   "A5088697332",
+   "A5035033051",
+   "A5017021889"
+  ]
+ },
+ "top_overall": [
+  "A5039270053",
+  "A5046160671",
+  "A5085840539",
+  "A5000282376",
+  "A5063119767",
+  "A5053417152",
+  "A5035033051",
+  "A5032676950",
+  "A5021648469",
+  "A5017021889",
+  "A5085404252",
+  "A5073216478",
+  "A5027783854",
+  "A5010003957",
+  "A5088697332",
+  "A5036688005",
+  "A5007395945",
+  "A5104182118",
+  "A5075212496",
+  "A5085648074"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5039270053"
+   ],
+   "covers": {
+    "a1": "A5039270053"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5039270053",
+    "A5046160671",
+    "A5085840539",
+    "A5000282376"
+   ],
+   "covers": {
+    "a1": "A5039270053"
+   },
+   "missing": [],
+   "early_pick": "A5000282376"
+  },
+  "collaborator": {
+   "members": [
+    "A5039270053"
+   ],
+   "covers": {
+    "a1": "A5039270053"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5000282376",
+    "A5021648469",
+    "A5023422053",
+    "A5029480399",
+    "A5032676950",
+    "A5039270053",
+    "A5046160671",
+    "A5053417152",
+    "A5054979363",
+    "A5073216478",
+    "A5085840539"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5010003957",
+    "A5017021889",
+    "A5035033051",
+    "A5050767910",
+    "A5063119767",
+    "A5075212496",
+    "A5085404252",
+    "A5085648074",
+    "A5088697332"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5007395945",
+    "A5027637673",
+    "A5104182118"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5027783854",
+    "A5036688005"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5046213293",
+    "A5060122532"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5000282376",
+   "A5023422053",
+   1
+  ],
+  [
+   "A5000282376",
+   "A5032676950",
+   12
+  ],
+  [
+   "A5000282376",
+   "A5039270053",
+   8
+  ],
+  [
+   "A5000282376",
+   "A5046160671",
+   7
+  ],
+  [
+   "A5000282376",
+   "A5053417152",
+   3
+  ],
+  [
+   "A5000282376",
+   "A5054979363",
+   2
+  ],
+  [
+   "A5000282376",
+   "A5085840539",
+   15
+  ],
+  [
+   "A5007395945",
+   "A5027637673",
+   2
+  ],
+  [
+   "A5007395945",
+   "A5104182118",
+   2
+  ],
+  [
+   "A5010003957",
+   "A5035033051",
+   1
+  ],
+  [
+   "A5010003957",
+   "A5050767910",
+   2
+  ],
+  [
+   "A5010003957",
+   "A5063119767",
+   14
+  ],
+  [
+   "A5010003957",
+   "A5075212496",
+   4
+  ],
+  [
+   "A5010003957",
+   "A5085648074",
+   3
+  ],
+  [
+   "A5010003957",
+   "A5088697332",
+   12
+  ],
+  [
+   "A5017021889",
+   "A5035033051",
+   5
+  ],
+  [
+   "A5017021889",
+   "A5063119767",
+   8
+  ],
+  [
+   "A5017021889",
+   "A5075212496",
+   3
+  ],
+  [
+   "A5017021889",
+   "A5085404252",
+   2
+  ],
+  [
+   "A5017021889",
+   "A5088697332",
+   1
+  ],
+  [
+   "A5021648469",
+   "A5032676950",
+   1
+  ],
+  [
+   "A5021648469",
+   "A5039270053",
+   4
+  ],
+  [
+   "A5021648469",
+   "A5046160671",
+   3
+  ],
+  [
+   "A5021648469",
+   "A5085840539",
+   4
+  ],
+  [
+   "A5023422053",
+   "A5032676950",
+   1
+  ],
+  [
+   "A5023422053",
+   "A5039270053",
+   1
+  ],
+  [
+   "A5023422053",
+   "A5046160671",
+   1
+  ],
+  [
+   "A5023422053",
+   "A5085840539",
+   1
+  ],
+  [
+   "A5027637673",
+   "A5104182118",
+   15
+  ],
+  [
+   "A5027783854",
+   "A5036688005",
+   2
+  ],
+  [
+   "A5029480399",
+   "A5039270053",
+   1
+  ],
+  [
+   "A5029480399",
+   "A5046160671",
+   1
+  ],
+  [
+   "A5029480399",
+   "A5073216478",
+   1
+  ],
+  [
+   "A5029480399",
+   "A5085840539",
+   1
+  ],
+  [
+   "A5032676950",
+   "A5039270053",
+   17
+  ],
+  [
+   "A5032676950",
+   "A5046160671",
+   18
+  ],
+  [
+   "A5032676950",
+   "A5053417152",
+   7
+  ],
+  [
+   "A5032676950",
+   "A5054979363",
+   3
+  ],
+  [
+   "A5032676950",
+   "A5085840539",
+   32
+  ],
+  [
+   "A5035033051",
+   "A5063119767",
+   7
+  ],
+  [
+   "A5035033051",
+   "A5085404252",
+   3
+  ],
+  [
+   "A5035033051",
+   "A5088697332",
+   2
+  ],
+  [
+   "A5039270053",
+   "A5046160671",
+   20
+  ],
+  [
+   "A5039270053",
+   "A5053417152",
+   4
+  ],
+  [
+   "A5039270053",
+   "A5073216478",
+   7
+  ],
+  [
+   "A5039270053",
+   "A5085840539",
+   40
+  ],
+  [
+   "A5046160671",
+   "A5053417152",
+   1
+  ],
+  [
+   "A5046160671",
+   "A5073216478",
+   5
+  ],
+  [
+   "A5046160671",
+   "A5085840539",
+   29
+  ],
+  [
+   "A5046213293",
+   "A5060122532",
+   1
+  ],
+  [
+   "A5050767910",
+   "A5063119767",
+   4
+  ],
+  [
+   "A5050767910",
+   "A5075212496",
+   4
+  ],
+  [
+   "A5050767910",
+   "A5085648074",
+   8
+  ],
+  [
+   "A5050767910",
+   "A5088697332",
+   2
+  ],
+  [
+   "A5053417152",
+   "A5054979363",
+   1
+  ],
+  [
+   "A5053417152",
+   "A5085840539",
+   7
+  ],
+  [
+   "A5054979363",
+   "A5085840539",
+   3
+  ],
+  [
+   "A5063119767",
+   "A5075212496",
+   11
+  ],
+  [
+   "A5063119767",
+   "A5085404252",
+   4
+  ],
+  [
+   "A5063119767",
+   "A5085648074",
+   7
+  ],
+  [
+   "A5063119767",
+   "A5088697332",
+   27
+  ],
+  [
+   "A5073216478",
+   "A5085840539",
+   8
+  ],
+  [
+   "A5075212496",
+   "A5085648074",
+   7
+  ],
+  [
+   "A5075212496",
+   "A5088697332",
+   5
+  ],
+  [
+   "A5085404252",
+   "A5088697332",
+   1
+  ],
+  [
+   "A5085648074",
+   "A5088697332",
+   5
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5039270053",
+   "name": "Tzu‐Ling Huang",
+   "institution": "National Central University",
+   "fit": {
+    "a1": 0.944
+   },
+   "fit_best": 0.944,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 27,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 5 paper(s) in 1996-2008, then none until 2015; career counted from 2015"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407074539",
+     "title": "Learn to Play: From Knowledge to Repeated Gameplay",
+     "year": 2024,
+     "sim": 0.87
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4318776915",
+     "title": "Cooperate to play: How in-game cooperation knowledge impacts online gamer loyalty",
+     "year": 2023,
+     "sim": 0.865
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4289688314",
+     "title": "From skill growth expectancy to online game commitment",
+     "year": 2022,
+     "sim": 0.857
+    }
+   ]
+  },
+  {
+   "id": "A5046160671",
+   "name": "Gen‐Yih Liao",
+   "institution": "Chang Gung University",
+   "fit": {
+    "a1": 0.944
+   },
+   "fit_best": 0.944,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 22,
+    "last_author_share": 0.09,
+    "supervises": 0,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407074539",
+     "title": "Learn to Play: From Knowledge to Repeated Gameplay",
+     "year": 2024,
+     "sim": 0.87
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4318776915",
+     "title": "Cooperate to play: How in-game cooperation knowledge impacts online gamer loyalty",
+     "year": 2023,
+     "sim": 0.865
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4289688314",
+     "title": "From skill growth expectancy to online game commitment",
+     "year": 2022,
+     "sim": 0.857
+    }
+   ]
+  },
+  {
+   "id": "A5085840539",
+   "name": "Ching‐I Teng",
+   "institution": "Ming Chi University of Technology",
+   "fit": {
+    "a1": 0.935
+   },
+   "fit_best": 0.935,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 38,
+    "last_author_share": 0.84,
+    "supervises": 3,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407074539",
+     "title": "Learn to Play: From Knowledge to Repeated Gameplay",
+     "year": 2024,
+     "sim": 0.87
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4318776915",
+     "title": "Cooperate to play: How in-game cooperation knowledge impacts online gamer loyalty",
+     "year": 2023,
+     "sim": 0.865
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4225125804",
+     "title": "How strategic, offensive, and defensive engagement impact gamers’ need satisfaction, loyalty, and game usage",
+     "year": 2022,
+     "sim": 0.847
+    }
+   ]
+  },
+  {
+   "id": "A5000282376",
+   "name": "Thi Tuan Linh Pham",
+   "institution": "Thai Nguyen University",
+   "fit": {
+    "a1": 0.843
+   },
+   "fit_best": 0.843,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 15,
+    "last_author_share": 0.14,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2004, then none until 2018; career counted from 2018"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4318776915",
+     "title": "Cooperate to play: How in-game cooperation knowledge impacts online gamer loyalty",
+     "year": 2023,
+     "sim": 0.865
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3005853639",
+     "title": "How online gamers’ participation fosters their team commitment: Perspective of social identity theory",
+     "year": 2020,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3135245036",
+     "title": "Impact of workplace frustration on online gamer loyalty",
+     "year": 2021,
+     "sim": 0.813
+    }
+   ]
+  },
+  {
+   "id": "A5063119767",
+   "name": "Kristian Juha Mikael Kiili",
+   "institution": "Tampere University",
+   "fit": {
+    "a1": 0.786
+   },
+   "fit_best": 0.786,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 34,
+    "last_author_share": 0.24,
+    "supervises": 1,
+    "orcid_title": "Professor of game-based learning",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386569389",
+     "title": "Game elements enhance engagement and mitigate attrition in online learning tasks",
+     "year": 2023,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404593377",
+     "title": "Game elements improve affect and motivation in a learning task",
+     "year": 2024,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389002600",
+     "title": "Demystifying the Relations of Motivation and Emotions in Game-Based Learning: Insights from Co-Occurrence Network Analysis",
+     "year": 2023,
+     "sim": 0.817
+    }
+   ]
+  },
+  {
+   "id": "A5073216478",
+   "name": "Alan R. Dennis",
+   "institution": "Indiana University Bloomington",
+   "fit": {
+    "a1": 0.774
+   },
+   "fit_best": 0.774,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1985,
+    "career_years": 39,
+    "recent_papers": 40,
+    "last_author_share": 0.49,
+    "supervises": 9,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407074539",
+     "title": "Learn to Play: From Knowledge to Repeated Gameplay",
+     "year": 2024,
+     "sim": 0.87
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386388383",
+     "title": "External articulation and internal stabilization: Using identification stages to enhance online gamer loyalty",
+     "year": 2023,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4366277403",
+     "title": "The Influence of Media Capabilities on Knowledge Contribution in Online Communities",
+     "year": 2023,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5010003957",
+   "name": "Antero Lindstedt",
+   "institution": "Tampere University",
+   "fit": {
+    "a1": 0.773
+   },
+   "fit_best": 0.773,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 8,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386569389",
+     "title": "Game elements enhance engagement and mitigate attrition in online learning tasks",
+     "year": 2023,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404593377",
+     "title": "Game elements improve affect and motivation in a learning task",
+     "year": 2024,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389083386",
+     "title": "Are Game Elements Fueling Learners’ Motivation via Positive Affect?",
+     "year": 2023,
+     "sim": 0.801
+    }
+   ]
+  },
+  {
+   "id": "A5088697332",
+   "name": "Manuel Ninaus",
+   "institution": "University of Graz",
+   "fit": {
+    "a1": 0.773
+   },
+   "fit_best": 0.773,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 41,
+    "last_author_share": 0.35,
+    "supervises": 2,
+    "orcid_title": "Tenure Track Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386569389",
+     "title": "Game elements enhance engagement and mitigate attrition in online learning tasks",
+     "year": 2023,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404593377",
+     "title": "Game elements improve affect and motivation in a learning task",
+     "year": 2024,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389083386",
+     "title": "Are Game Elements Fueling Learners’ Motivation via Positive Affect?",
+     "year": 2023,
+     "sim": 0.801
+    }
+   ]
+  },
+  {
+   "id": "A5035033051",
+   "name": "Elizabeth B. Cloude",
+   "institution": "Tampere University",
+   "fit": {
+    "a1": 0.705
+   },
+   "fit_best": 0.705,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 24,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Postdoctoral Research Fellow",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389002600",
+     "title": "Demystifying the Relations of Motivation and Emotions in Game-Based Learning: Insights from Co-Occurrence Network Analysis",
+     "year": 2023,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313065224",
+     "title": "Affective Dynamics and Cognition During Game-Based Learning",
+     "year": 2022,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404424815",
+     "title": "The Intra- and Inter-Personal Effects of Emotions on Collaborative Problem-Solving Efficiency between Competitive and Non-Competitive Teams in a Multiplayer Digital Game",
+     "year": 2024,
+     "sim": 0.796
+    }
+   ]
+  },
+  {
+   "id": "A5017021889",
+   "name": "Muhterem Dindar",
+   "institution": "Tampere University",
+   "fit": {
+    "a1": 0.7
+   },
+   "fit_best": 0.7,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 20,
+    "last_author_share": 0.17,
+    "supervises": 0,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389002600",
+     "title": "Demystifying the Relations of Motivation and Emotions in Game-Based Learning: Insights from Co-Occurrence Network Analysis",
+     "year": 2023,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404424815",
+     "title": "The Intra- and Inter-Personal Effects of Emotions on Collaborative Problem-Solving Efficiency between Competitive and Non-Competitive Teams in a Multiplayer Digital Game",
+     "year": 2024,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4312728271",
+     "title": "Motivation and Emotions in a Health Literacy Game: Insights from Co-occurrence Network Analysis",
+     "year": 2022,
+     "sim": 0.789
+    }
+   ]
+  },
+  {
+   "id": "A5085404252",
+   "name": "Juho Siuko",
+   "institution": "Tampere University",
+   "fit": {
+    "a1": 0.675
+   },
+   "fit_best": 0.675,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389002600",
+     "title": "Demystifying the Relations of Motivation and Emotions in Game-Based Learning: Insights from Co-Occurrence Network Analysis",
+     "year": 2023,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4312728271",
+     "title": "Motivation and Emotions in a Health Literacy Game: Insights from Co-occurrence Network Analysis",
+     "year": 2022,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390538432",
+     "title": "Tackling misinformation with games: a systematic literature review",
+     "year": 2024,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5053417152",
+   "name": "Fan‐Chen Tseng",
+   "institution": "Kainan University",
+   "fit": {
+    "a1": 0.662
+   },
+   "fit_best": 0.662,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3006236063",
+     "title": "Impact of gaming habits on motivation to attain gaming goals, perceived price fairness, and online gamer loyalty: Perspective of consistency principle",
+     "year": 2020,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4297777413",
+     "title": "Media Richness and Online Gamer Loyalty--Model",
+     "year": 2022,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3209997697",
+     "title": "For whom does flow not enhance online gamer loyalty?",
+     "year": 2021,
+     "sim": 0.763
+    }
+   ]
+  },
+  {
+   "id": "A5021648469",
+   "name": "Chieh‐Ni Wu",
+   "institution": "Chang Gung University",
+   "fit": {
+    "a1": 0.655
+   },
+   "fit_best": 0.655,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4289688314",
+     "title": "From skill growth expectancy to online game commitment",
+     "year": 2022,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388987640",
+     "title": "Creatability, achievability, and immersibility: New game design elements that increase online game usage",
+     "year": 2023,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3129050300",
+     "title": "How Robots Help Nurses Focus on Professional Task Engagement and Reduce Nurses’ Turnover Intention",
+     "year": 2021,
+     "sim": 0.658
+    }
+   ]
+  },
+  {
+   "id": "A5075212496",
+   "name": "Antti Koskinen",
+   "institution": "Tampere University",
+   "fit": {
+    "a1": 0.635
+   },
+   "fit_best": 0.635,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 12,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4293715552",
+     "title": "Does the emotional design of scaffolds enhance learning and motivational outcomes in game‐based learning?",
+     "year": 2022,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4310712885",
+     "title": "The strength and direction of the difficulty adaptation affect situational interest in game-based learning",
+     "year": 2022,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7132981374",
+     "title": "The role of situational interest in game-based learning",
+     "year": 2022,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5085648074",
+   "name": "Jake A. McMullen",
+   "institution": "University of Turku",
+   "fit": {
+    "a1": 0.635
+   },
+   "fit_best": 0.635,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 25,
+    "last_author_share": 0.24,
+    "supervises": 5,
+    "orcid_title": "Professor of Learning Analytics",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4293715552",
+     "title": "Does the emotional design of scaffolds enhance learning and motivational outcomes in game‐based learning?",
+     "year": 2022,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4310712885",
+     "title": "The strength and direction of the difficulty adaptation affect situational interest in game-based learning",
+     "year": 2022,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7132981374",
+     "title": "The role of situational interest in game-based learning",
+     "year": 2022,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5007395945",
+   "name": "Robert E. Bradbury",
+   "institution": "University of Houston - Clear Lake",
+   "fit": {
+    "a1": 0.61
+   },
+   "fit_best": 0.61,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3016445125",
+     "title": "Fiero and Flow in Online Competitive Gaming: The Gaming Engagement Framework",
+     "year": 2020,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5104182118",
+   "name": "Sharon K. Andrews",
+   "institution": "University of Houston - Clear Lake",
+   "fit": {
+    "a1": 0.6
+   },
+   "fit_best": 0.6,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 8,
+    "last_author_share": 0.06,
+    "supervises": 0,
+    "orcid_title": "Professor and Director of Software Engineering",
+    "note": "ORCID title 'Professor and Director of Software Engineering' does not fit an early-career band; check the profile"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3016445125",
+     "title": "Fiero and Flow in Online Competitive Gaming: The Gaming Engagement Framework",
+     "year": 2020,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4213319885",
+     "title": "Handbook of Research on Pathways and Opportunities Into the Business of Esports",
+     "year": 2021,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3176109632",
+     "title": "Impact of eSports Upon Higher Education From a Faculty Perspective: Transformational Pathways and Opportunities",
+     "year": 2021,
+     "sim": 0.734
+    }
+   ]
+  },
+  {
+   "id": "A5032676950",
+   "name": "T.C.E. Cheng",
+   "institution": "Hong Kong Polytechnic University",
+   "fit": {
+    "a1": 0.589
+   },
+   "fit_best": 0.589,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1983,
+    "career_years": 41,
+    "recent_papers": 215,
+    "last_author_share": 0.45,
+    "supervises": 33,
+    "orcid_title": "Chair Professor of Management",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399697831",
+     "title": "How gaming team participation fosters consumers’ social networks, communication and commitment",
+     "year": 2024,
+     "sim": 0.812
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392592003",
+     "title": "How does escapism foster game experience and game use?",
+     "year": 2024,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399517453",
+     "title": "Building resilience or maintaining robustness: Insights from relational view and information processing perspective",
+     "year": 2024,
+     "sim": 0.704
+    }
+   ]
+  },
+  {
+   "id": "A5027783854",
+   "name": "Vishnu Vandana Vemuri",
+   "institution": "Anurag University",
+   "fit": {
+    "a1": 0.56
+   },
+   "fit_best": 0.56,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 1,
+    "last_author_share": 1.0,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": "ORCID title 'Professor' does not fit an early-career band; check the profile"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3198642512",
+     "title": "Users' In-Game Purchase Intention: The Effects of Flow Experience and Satisfaction",
+     "year": 2021,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5036688005",
+   "name": "Mahendar Goli",
+   "institution": "Anurag University",
+   "fit": {
+    "a1": 0.526
+   },
+   "fit_best": 0.526,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 8,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3198642512",
+     "title": "Users' In-Game Purchase Intention: The Effects of Flow Experience and Satisfaction",
+     "year": 2021,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4320479473",
+     "title": "An Examination of the Emotional Impact of Technology-Driven E-Learning",
+     "year": 2023,
+     "sim": 0.728
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3107980666",
+     "title": "Behavioural Intention to use social networking mobile apps: The case of TikTok",
+     "year": 2020,
+     "sim": 0.724
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5039270053": 1,
+  "A5046160671": 2,
+  "A5037183210": null,
+  "A5073216478": 12,
+  "A5085840539": 3
+ },
+ "n_close": 27,
+ "truth_funnel": {
+  "A5039270053": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5046160671": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5037183210": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5073216478": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5085840539": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  }
+ }
+}

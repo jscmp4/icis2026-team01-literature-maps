@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:13:12Z",
+ "created": "2026-12-12T19:51:36Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 1963,
-  "people_scored": 116,
-  "cost_usd": 0.0097,
-  "seconds": 137.6,
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 2252,
+  "people_scored": 136,
+  "cost_usd": 0.0,
+  "seconds": 1.1,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 53,
-  "cache_hits": 0,
-  "openalex_budget_left_usd": 0.76,
-  "papers_embedded_now": 1950,
-  "llm_calls": 3,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 834,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 10.66,
-   "search": 6.59,
-   "embed_part": 115.37,
-   "works_and_embed": 117.13,
-   "score": 0.04,
-   "entities": 1.2,
-   "seniority": 1.91,
-   "network": 0.1,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 0.79,
+   "embedding_only": 0.73,
+   "search_works_embed": 0.93,
+   "score": 0.02,
+   "entities": 0.05,
+   "seniority": 0.02,
+   "network": 0.05,
+   "why_wait": 0.0
   },
   "before_year": 2025,
-  "eval_seconds": 137.82,
-  "pipeline_sha1": "60b0564a98"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 1.07,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,45 +75,45 @@
    "label": "Online Health Communities",
    "query": "Physician-driven online health communities enable doctors to answer patient questions and offer paid medical consultation services. This research examines how physician participation shapes patient choice and service subscription decisions on online healthcare platforms.",
    "papers_found": 50,
-   "n_close": 38,
+   "n_close": 51,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 116 of their authors scored on their own 2020-2024 papers; 38 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 51 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Persuasive Communication",
    "query": "Drawing on persuasion theory, this research examines how rational and emotional appeals in message framing and source framing, and the congruence between message and source, influence audience attitudes and behavioral decisions.",
    "papers_found": 50,
-   "n_close": 32,
+   "n_close": 34,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 116 of their authors scored on their own 2020-2024 papers; 32 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 34 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Physician Signaling",
    "query": "Physicians signal professional expertise, authoritative reputation, and caring demeanor to patients. This research examines how competence and warmth cues in physician communication affect patient trust and selection of doctors.",
    "papers_found": 50,
-   "n_close": 38,
+   "n_close": 52,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 116 of their authors scored on their own 2020-2024 papers; 38 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 52 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "Text And Image Analytics",
    "query": "This research applies text mining and computer vision to user-generated content, extracting linguistic features and facial expressions such as smiling from profile images to explain consumer behavior on digital platforms.",
    "papers_found": 50,
-   "n_close": 22,
+   "n_close": 23,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 116 of their authors scored on their own 2020-2024 papers; 22 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 23 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Chronic Disease Care",
    "query": "Chronically ill patients require ongoing disease management and continuous interaction with physicians. This research examines how chronic patients seek care and engage with medical services, including online consultation.",
    "papers_found": 50,
-   "n_close": 22,
+   "n_close": 30,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 116 of their authors scored on their own 2020-2024 papers; 22 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 30 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -114,11 +123,11 @@
    "A5053348021",
    "A5075898562",
    "A5058377213",
+   "A5101607515",
    "A5003174453",
    "A5002206693",
    "A5087821002",
-   "A5101635549",
-   "A5011171941"
+   "A5101635549"
   ],
   "a2": [
    "A5060484287",
@@ -141,8 +150,8 @@
    "A5050148272",
    "A5082479519",
    "A5087602298",
-   "A5100318962",
-   "A5087821002"
+   "A5101618147",
+   "A5100318962"
   ],
   "a4": [
    "A5024766500",
@@ -163,44 +172,46 @@
    "A5078367709",
    "A5068385270",
    "A5055483520",
+   "A5101607515",
    "A5053348021",
    "A5058377213",
-   "A5079649555",
-   "A5011171941"
+   "A5078449665"
   ]
  },
  "top_overall": [
+  "A5078449665",
   "A5058377213",
   "A5081253185",
   "A5014309784",
-  "A5101635549",
-  "A5068385270",
+  "A5045134890",
   "A5078367709",
-  "A5053348021",
+  "A5068385270",
+  "A5101607515",
   "A5087821002",
-  "A5075898562",
-  "A5058620480",
   "A5011171941",
   "A5003174453",
-  "A5083860477",
-  "A5002206693",
-  "A5102023161",
-  "A5020333479",
-  "A5073550720",
-  "A5036225592",
-  "A5015406528",
-  "A5101577122"
+  "A5075898562",
+  "A5100753349",
+  "A5101618147",
+  "A5101635549",
+  "A5058620480",
+  "A5100329600",
+  "A5053348021",
+  "A5100430491",
+  "A5036225592"
  ],
  "teams": {
   "supervisor": {
    "members": [
     "A5058377213",
+    "A5053558566",
+    "A5060484287",
     "A5024766500"
    ],
    "covers": {
     "a1": "A5058377213",
-    "a2": "A5058377213",
-    "a3": "A5058377213",
+    "a2": "A5060484287",
+    "a3": "A5053558566",
     "a4": "A5024766500",
     "a5": "A5058377213"
    },
@@ -208,32 +219,36 @@
   },
   "reviewer": {
    "members": [
-    "A5058377213",
-    "A5024766500",
-    "A5081253185",
-    "A5014309784"
-   ],
-   "covers": {
-    "a1": "A5058377213",
-    "a2": "A5081253185",
-    "a3": "A5058377213",
-    "a4": "A5024766500",
-    "a5": "A5058377213"
-   },
-   "missing": [],
-   "early_pick": "A5014309784"
-  },
-  "collaborator": {
-   "members": [
-    "A5058377213",
+    "A5078449665",
+    "A5068385270",
+    "A5053558566",
+    "A5060484287",
     "A5024766500"
    ],
    "covers": {
-    "a1": "A5058377213",
-    "a2": "A5058377213",
-    "a3": "A5058377213",
+    "a1": "A5068385270",
+    "a2": "A5060484287",
+    "a3": "A5053558566",
     "a4": "A5024766500",
-    "a5": "A5058377213"
+    "a5": "A5068385270"
+   },
+   "missing": [],
+   "early_pick": "A5078449665"
+  },
+  "collaborator": {
+   "members": [
+    "A5078449665",
+    "A5068385270",
+    "A5053558566",
+    "A5060484287",
+    "A5024766500"
+   ],
+   "covers": {
+    "a1": "A5068385270",
+    "a2": "A5060484287",
+    "a3": "A5053558566",
+    "a4": "A5024766500",
+    "a5": "A5068385270"
    },
    "missing": []
   }
@@ -248,9 +263,11 @@
     "A5087821002",
     "A5100338863",
     "A5101577122",
-    "A5101607517"
+    "A5101607515",
+    "A5101607517",
+    "A5101618147"
    ],
-   "label": null
+   "label": "Online Health Communities"
   },
   {
    "id": 2,
@@ -263,18 +280,19 @@
     "A5072279262",
     "A5074129204"
    ],
-   "label": null
+   "label": "Persuasive Communication"
   },
   {
    "id": 3,
    "members": [
-    "A5005747983",
-    "A5018696222",
-    "A5031750743",
-    "A5051133058",
-    "A5061585518"
+    "A5002206693",
+    "A5014309784",
+    "A5020545746",
+    "A5053348021",
+    "A5081253185",
+    "A5086116514"
    ],
-   "label": "University of Minnesota"
+   "label": "Online Health Communities"
   },
   {
    "id": 4,
@@ -282,265 +300,289 @@
     "A5058377213",
     "A5068385270",
     "A5073550720",
-    "A5078367709"
+    "A5078367709",
+    "A5100329600"
    ],
-   "label": "University of Science and Technology Beijing"
+   "label": "Online Health Communities"
   },
   {
    "id": 5,
+   "members": [
+    "A5005747983",
+    "A5018696222",
+    "A5031750743",
+    "A5051133058",
+    "A5061585518"
+   ],
+   "label": "Persuasive Communication"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5064814279",
+    "A5100355568",
+    "A5100406275",
+    "A5100452330",
+    "A5100653104"
+   ],
+   "label": "Physician Signaling"
+  },
+  {
+   "id": 7,
    "members": [
     "A5019684138",
     "A5038091584",
     "A5053558566",
     "A5100318962"
    ],
-   "label": null
+   "label": "Physician Signaling"
   },
   {
-   "id": 6,
+   "id": 8,
    "members": [
     "A5009221837",
     "A5019784504",
     "A5050148272",
     "A5057926110"
    ],
-   "label": "Universidade de São Paulo"
+   "label": "Physician Signaling"
   },
   {
-   "id": 7,
+   "id": 9,
    "members": [
     "A5020333479",
     "A5083860477",
     "A5100828595",
     "A5102023161"
    ],
-   "label": "Hefei University of Technology"
+   "label": "Online Health Communities"
   },
   {
-   "id": 8,
+   "id": 10,
    "members": [
     "A5035758618",
     "A5058620480",
     "A5067458908",
     "A5070289026"
    ],
-   "label": "Tongji University"
+   "label": "Online Health Communities"
   },
   {
-   "id": 9,
+   "id": 11,
    "members": [
     "A5011342505",
     "A5044944954",
     "A5069768247",
     "A5086173474"
    ],
-   "label": null
+   "label": "Text And Image Analytics"
   },
   {
-   "id": 10,
+   "id": 12,
    "members": [
     "A5062219056",
     "A5082479519",
     "A5087602298"
    ],
-   "label": null
+   "label": "Physician Signaling"
   },
   {
-   "id": 11,
-   "members": [
-    "A5014309784",
-    "A5081253185",
-    "A5086116514"
-   ],
-   "label": null
-  },
-  {
-   "id": 12,
+   "id": 13,
    "members": [
     "A5000238461",
     "A5007144884",
     "A5076829738"
    ],
-   "label": "Universitat de València"
+   "label": "Persuasive Communication"
   },
   {
-   "id": 13,
+   "id": 14,
    "members": [
     "A5036792000",
     "A5058258184",
     "A5100324269"
    ],
-   "label": null
+   "label": "Text And Image Analytics"
   },
   {
-   "id": 14,
+   "id": 15,
    "members": [
     "A5006592025",
     "A5040630984",
     "A5101407604"
    ],
-   "label": null
-  },
-  {
-   "id": 15,
-   "members": [
-    "A5002206693",
-    "A5053348021"
-   ],
-   "label": null
+   "label": "Text And Image Analytics"
   },
   {
    "id": 16,
    "members": [
-    "A5060484287",
-    "A5091572478"
+    "A5003174453",
+    "A5014682510"
    ],
-   "label": null
+   "label": "Online Health Communities"
   },
   {
    "id": 17,
    "members": [
-    "A5024766500",
-    "A5104476935"
+    "A5060484287",
+    "A5091572478"
    ],
-   "label": null
+   "label": "Persuasive Communication"
   },
   {
    "id": 18,
    "members": [
-    "A5018222090",
-    "A5082668222"
+    "A5024766500",
+    "A5104476935"
    ],
-   "label": null
+   "label": "Text And Image Analytics"
   },
   {
    "id": 19,
    "members": [
-    "A5015406528",
-    "A5036225592"
+    "A5078449665",
+    "A5100430491"
    ],
-   "label": "Aarhus University"
+   "label": "Online Health Communities"
   },
   {
    "id": 20,
    "members": [
-    "A5042091764",
-    "A5101622784"
+    "A5045134890",
+    "A5100753349"
    ],
-   "label": "China University of Geosciences"
+   "label": "Online Health Communities"
   },
   {
    "id": 21,
    "members": [
-    "A5055483520",
-    "A5079649555"
+    "A5051172962",
+    "A5084905212"
    ],
-   "label": null
+   "label": "Online Health Communities"
   },
   {
    "id": 22,
    "members": [
-    "A5003174453"
+    "A5018222090",
+    "A5082668222"
    ],
-   "label": null
+   "label": "Text And Image Analytics"
   },
   {
    "id": 23,
    "members": [
-    "A5101635549"
+    "A5015406528",
+    "A5036225592"
    ],
-   "label": null
+   "label": "Chronic Disease Care"
   },
   {
    "id": 24,
    "members": [
-    "A5070676743"
+    "A5042091764",
+    "A5101622784"
    ],
-   "label": null
+   "label": "Text And Image Analytics"
   },
   {
    "id": 25,
    "members": [
-    "A5065070878"
+    "A5055483520",
+    "A5079649555"
    ],
-   "label": null
+   "label": "Chronic Disease Care"
   },
   {
    "id": 26,
    "members": [
-    "A5015674088"
+    "A5101635549"
    ],
-   "label": null
+   "label": "Online Health Communities"
   },
   {
    "id": 27,
    "members": [
-    "A5089321515"
+    "A5070676743"
    ],
-   "label": null
+   "label": "Persuasive Communication"
   },
   {
    "id": 28,
    "members": [
-    "A5041464380"
+    "A5065070878"
    ],
-   "label": null
+   "label": "Text And Image Analytics"
   },
   {
    "id": 29,
    "members": [
-    "A5100684700"
+    "A5015674088"
    ],
-   "label": null
+   "label": "Online Health Communities"
   },
   {
    "id": 30,
    "members": [
-    "A5059883724"
+    "A5089321515"
    ],
-   "label": null
+   "label": "Physician Signaling"
   },
   {
    "id": 31,
    "members": [
-    "A5064814279"
+    "A5008891083"
    ],
-   "label": null
+   "label": "Online Health Communities"
   },
   {
    "id": 32,
    "members": [
-    "A5044578468"
+    "A5041464380"
    ],
-   "label": null
+   "label": "Persuasive Communication"
   },
   {
    "id": 33,
    "members": [
-    "A5034996015"
+    "A5100684700"
    ],
-   "label": null
+   "label": "Online Health Communities"
   },
   {
    "id": 34,
    "members": [
-    "A5020094323"
+    "A5059883724"
    ],
-   "label": null
+   "label": "Text And Image Analytics"
   },
   {
    "id": 35,
    "members": [
-    "A5100447004"
+    "A5044578468"
    ],
-   "label": null
+   "label": "Chronic Disease Care"
   },
   {
    "id": 36,
    "members": [
+    "A5032187136"
+   ],
+   "label": "Physician Signaling"
+  },
+  {
+   "id": 37,
+   "members": [
+    "A5100447004"
+   ],
+   "label": "Online Health Communities"
+  },
+  {
+   "id": 38,
+   "members": [
     "A5044281892"
    ],
-   "label": null
+   "label": "Persuasive Communication"
   }
  ],
  "coauthor_edges": [
@@ -556,8 +598,18 @@
   ],
   [
    "A5002206693",
+   "A5020545746",
+   3
+  ],
+  [
+   "A5002206693",
    "A5053348021",
    8
+  ],
+  [
+   "A5003174453",
+   "A5014682510",
+   3
   ],
   [
    "A5005747983",
@@ -626,6 +678,11 @@
   ],
   [
    "A5011171941",
+   "A5101607515",
+   2
+  ],
+  [
+   "A5011171941",
    "A5101607517",
    1
   ],
@@ -653,6 +710,11 @@
    "A5011895175",
    "A5101607517",
    1
+  ],
+  [
+   "A5014309784",
+   "A5020545746",
+   7
   ],
   [
    "A5014309784",
@@ -775,6 +837,21 @@
    11
   ],
   [
+   "A5020545746",
+   "A5053348021",
+   7
+  ],
+  [
+   "A5020545746",
+   "A5081253185",
+   8
+  ],
+  [
+   "A5020545746",
+   "A5086116514",
+   1
+  ],
+  [
    "A5024766500",
    "A5104476935",
    3
@@ -850,6 +927,11 @@
    1
   ],
   [
+   "A5045134890",
+   "A5100753349",
+   6
+  ],
+  [
    "A5050148272",
    "A5057926110",
    10
@@ -858,6 +940,11 @@
    "A5051133058",
    "A5061585518",
    5
+  ],
+  [
+   "A5051172962",
+   "A5084905212",
+   13
   ],
   [
    "A5053558566",
@@ -890,6 +977,11 @@
    9
   ],
   [
+   "A5058377213",
+   "A5100329600",
+   2
+  ],
+  [
    "A5058620480",
    "A5067458908",
    1
@@ -910,6 +1002,26 @@
    2
   ],
   [
+   "A5064814279",
+   "A5100355568",
+   1
+  ],
+  [
+   "A5064814279",
+   "A5100406275",
+   2
+  ],
+  [
+   "A5064814279",
+   "A5100452330",
+   3
+  ],
+  [
+   "A5064814279",
+   "A5100653104",
+   8
+  ],
+  [
    "A5067458908",
    "A5070289026",
    2
@@ -923,6 +1035,11 @@
    "A5068385270",
    "A5078367709",
    6
+  ],
+  [
+   "A5068385270",
+   "A5100329600",
+   1
   ],
   [
    "A5069768247",
@@ -943,6 +1060,16 @@
    "A5075898562",
    "A5100338863",
    1
+  ],
+  [
+   "A5078367709",
+   "A5100329600",
+   3
+  ],
+  [
+   "A5078449665",
+   "A5100430491",
+   4
   ],
   [
    "A5081253185",
@@ -971,8 +1098,48 @@
   ],
   [
    "A5087821002",
+   "A5101607515",
+   5
+  ],
+  [
+   "A5087821002",
    "A5101607517",
    4
+  ],
+  [
+   "A5087821002",
+   "A5101618147",
+   1
+  ],
+  [
+   "A5100355568",
+   "A5100406275",
+   1
+  ],
+  [
+   "A5100355568",
+   "A5100452330",
+   1
+  ],
+  [
+   "A5100355568",
+   "A5100653104",
+   1
+  ],
+  [
+   "A5100406275",
+   "A5100452330",
+   1
+  ],
+  [
+   "A5100406275",
+   "A5100653104",
+   2
+  ],
+  [
+   "A5100452330",
+   "A5100653104",
+   2
   ],
   [
    "A5100828595",
@@ -992,6 +1159,7 @@
     "a5": 0.58
    },
    "fit_best": 0.96,
+   "whole_rank": 5,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1036,12 +1204,13 @@
   {
    "id": "A5053558566",
    "name": "Qing Wu",
-   "institution": "Shanghai Jiao Tong University",
+   "institution": "East China Normal University",
    "fit": {
     "a1": 0.438,
     "a3": 0.913
    },
    "fit_best": 0.913,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -1056,7 +1225,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -1091,6 +1260,7 @@
     "a3": 0.904
    },
    "fit_best": 0.904,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -1100,12 +1270,12 @@
     "first_year": 2000,
     "career_years": 24,
     "recent_papers": 18,
-    "last_author_share": 0.55,
-    "supervises": 3,
+    "last_author_share": 0.51,
+    "supervises": 5,
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -1139,6 +1309,7 @@
     "a3": 0.9
    },
    "fit_best": 0.9,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1149,10 +1320,10 @@
     "recent_papers": 7,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "GP",
     "note": null
    },
-   "circle": 6,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1181,13 +1352,14 @@
   {
    "id": "A5078367709",
    "name": "Qin Chen",
-   "institution": "Northwest University",
+   "institution": "University of Science and Technology Beijing",
    "fit": {
     "a1": 0.865,
     "a3": 0.591,
     "a5": 0.602
    },
    "fit_best": 0.865,
+   "whole_rank": 3,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1239,6 +1411,7 @@
     "a5": 0.567
    },
    "fit_best": 0.851,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1249,12 +1422,12 @@
     "first_year": 2005,
     "career_years": 19,
     "recent_papers": 23,
-    "last_author_share": 0.23,
+    "last_author_share": 0.28,
     "supervises": 2,
     "orcid_title": null,
     "note": null
    },
-   "circle": 15,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1283,13 +1456,14 @@
   {
    "id": "A5075898562",
    "name": "Qianqian Ben Liu",
-   "institution": "Beijing Normal University",
+   "institution": "City University of Hong Kong",
    "fit": {
     "a1": 0.844,
     "a3": 0.463,
     "a5": 0.655
    },
    "fit_best": 0.844,
+   "whole_rank": 22,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1334,7 +1508,7 @@
   {
    "id": "A5058377213",
    "name": "Xiangbin Yan",
-   "institution": "Guangdong University of Foreign Studies",
+   "institution": "University of Science and Technology Beijing",
    "fit": {
     "a1": 0.836,
     "a2": 0.421,
@@ -1342,6 +1516,7 @@
     "a5": 0.517
    },
    "fit_best": 0.836,
+   "whole_rank": 3,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1353,7 +1528,7 @@
     "first_year": 2002,
     "career_years": 22,
     "recent_papers": 22,
-    "last_author_share": 0.6,
+    "last_author_share": 0.47,
     "supervises": 4,
     "orcid_title": null,
     "note": null
@@ -1385,6 +1560,58 @@
    ]
   },
   {
+   "id": "A5101607515",
+   "name": "Fanbo Meng",
+   "institution": "Jiangnan University",
+   "fit": {
+    "a1": 0.836,
+    "a3": 0.611,
+    "a5": 0.57
+   },
+   "fit_best": 0.836,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 5,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4308449560",
+     "title": "How does physicians' educational knowledge-sharing influence patients' engagement? An empirical examination in online health communities",
+     "year": 2022,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4376863661",
+     "title": "What Leads to Effective Online Physician-Patient Communication? the Power of Convergence",
+     "year": 2023,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4382722718",
+     "title": "General knowledge-sharing and patient engagement in online health communities: an inverted U-shaped relationship",
+     "year": 2023,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
    "id": "A5003174453",
    "name": "Jianjun Wang",
    "institution": "Dalian University of Technology",
@@ -1394,6 +1621,7 @@
     "a5": 0.405
    },
    "fit_best": 0.828,
+   "whole_rank": 1,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1403,13 +1631,13 @@
    "seniority": {
     "first_year": 1995,
     "career_years": 29,
-    "recent_papers": 30,
-    "last_author_share": 0.44,
-    "supervises": 5,
-    "orcid_title": null,
+    "recent_papers": 48,
+    "last_author_share": 0.4,
+    "supervises": 12,
+    "orcid_title": "Visiting Professor",
     "note": null
    },
-   "circle": 22,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -1438,13 +1666,14 @@
   {
    "id": "A5002206693",
    "name": "Hong Yang Wu",
-   "institution": "Hangzhou Center for Disease Control and Prevention",
+   "institution": "Huazhong University of Science and Technology",
    "fit": {
     "a1": 0.827,
     "a3": 0.483,
     "a5": 0.442
    },
    "fit_best": 0.827,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1455,12 +1684,12 @@
     "first_year": 2004,
     "career_years": 20,
     "recent_papers": 23,
-    "last_author_share": 0.45,
+    "last_author_share": 0.33,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": "possible merged profile: 1 paper(s) in 1996, then none until 2004; career counted from 2004"
    },
-   "circle": 15,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1494,6 +1723,7 @@
     "a3": 0.816
    },
    "fit_best": 0.816,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1502,12 +1732,12 @@
     "first_year": 2009,
     "career_years": 15,
     "recent_papers": 25,
-    "last_author_share": 0.57,
-    "supervises": 8,
+    "last_author_share": 0.55,
+    "supervises": 10,
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1536,11 +1766,12 @@
   {
    "id": "A5060484287",
    "name": "Jiawei Liu",
-   "institution": "Chang'an University",
+   "institution": "University of Florida",
    "fit": {
     "a2": 0.816
    },
    "fit_best": 0.816,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1549,12 +1780,12 @@
     "first_year": 2001,
     "career_years": 23,
     "recent_papers": 22,
-    "last_author_share": 0.14,
+    "last_author_share": 0.11,
     "supervises": 1,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
    },
-   "circle": 16,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -1583,13 +1814,14 @@
   {
    "id": "A5087821002",
    "name": "Xiaofei Zhang",
-   "institution": "Harbin Institute of Technology",
+   "institution": "Nankai University",
    "fit": {
     "a1": 0.815,
     "a3": 0.661,
     "a5": 0.49
    },
    "fit_best": 0.815,
+   "whole_rank": 2,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1600,9 +1832,9 @@
     "first_year": 2003,
     "career_years": 21,
     "recent_papers": 22,
-    "last_author_share": 0.2,
-    "supervises": 3,
-    "orcid_title": null,
+    "last_author_share": 0.23,
+    "supervises": 5,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 1,
@@ -1639,6 +1871,7 @@
     "a2": 0.815
    },
    "fit_best": 0.815,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1652,7 +1885,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 16,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -1689,6 +1922,7 @@
     "a5": 0.412
    },
    "fit_best": 0.813,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1705,7 +1939,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 23,
+   "circle": 26,
    "conflict": null,
    "evidence": [
     {
@@ -1739,6 +1973,7 @@
     "a3": 0.8
    },
    "fit_best": 0.8,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1747,12 +1982,12 @@
     "first_year": 1989,
     "career_years": 35,
     "recent_papers": 29,
-    "last_author_share": 0.4,
-    "supervises": 4,
+    "last_author_share": 0.36,
+    "supervises": 7,
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1980, then none until 1989; career counted from 1989"
    },
-   "circle": 6,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1786,6 +2021,7 @@
     "a3": 0.797
    },
    "fit_best": 0.797,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1796,10 +2032,10 @@
     "recent_papers": 13,
     "last_author_share": 0.18,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Executive Director",
     "note": null
    },
-   "circle": 6,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1835,6 +2071,7 @@
     "a5": 0.49
    },
    "fit_best": 0.776,
+   "whole_rank": 7,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1844,9 +2081,9 @@
    "seniority": {
     "first_year": 2002,
     "career_years": 22,
-    "recent_papers": 30,
-    "last_author_share": 0.2,
-    "supervises": 4,
+    "recent_papers": 32,
+    "last_author_share": 0.21,
+    "supervises": 7,
     "orcid_title": null,
     "note": null
    },
@@ -1884,6 +2121,7 @@
     "a3": 0.774
    },
    "fit_best": 0.774,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1897,7 +2135,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 10,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1918,6 +2156,7 @@
     "a3": 0.771
    },
    "fit_best": 0.771,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -1932,7 +2171,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 10,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1961,11 +2200,12 @@
   {
    "id": "A5070676743",
    "name": "Yan Huang",
-   "institution": "University of North Texas",
+   "institution": "University of Houston",
    "fit": {
     "a2": 0.764
    },
    "fit_best": 0.764,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1976,10 +2216,10 @@
     "recent_papers": 18,
     "last_author_share": 0.34,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 24,
+   "circle": 27,
    "conflict": null,
    "evidence": [
     {
@@ -2006,6 +2246,58 @@
    ]
   },
   {
+   "id": "A5101618147",
+   "name": "Libo Liu",
+   "institution": "The University of Melbourne",
+   "fit": {
+    "a1": 0.747,
+    "a3": 0.755,
+    "a5": 0.404
+   },
+   "fit_best": 0.755,
+   "whole_rank": 21,
+   "aspects_covered": [
+    "a3",
+    "a1",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 7,
+    "last_author_share": 0.43,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3194420736",
+     "title": "Does the Emotional Support Doctors Give Patients Influence Doctors’ Online Reputation?",
+     "year": 2021,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3127848669",
+     "title": "How does Doctors’ Information Sharing Behavior Influence Reputation in Online Health Consultation Platform?",
+     "year": 2021,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4206530511",
+     "title": "Investigating the Influence of Empowerment on Patients’ Satisfaction: How to Empower Patients in Online Health Consultation Platform",
+     "year": 2022,
+     "sim": 0.737
+    }
+   ]
+  },
+  {
    "id": "A5024766500",
    "name": "Hsiu‐Yuan Tsao",
    "institution": "National Chung Hsing University",
@@ -2013,6 +2305,7 @@
     "a4": 0.749
    },
    "fit_best": 0.749,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2026,7 +2319,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -2053,53 +2346,52 @@
    ]
   },
   {
-   "id": "A5073550720",
-   "name": "Tingting Zhang",
-   "institution": "University of Science and Technology Beijing",
+   "id": "A5100430491",
+   "name": "Xiaochen Liu",
+   "institution": "Liaoning University of Technology",
    "fit": {
-    "a1": 0.721,
-    "a3": 0.463,
-    "a5": 0.463
+    "a1": 0.738,
+    "a5": 0.505
    },
-   "fit_best": 0.721,
+   "fit_best": 0.738,
+   "whole_rank": 15,
    "aspects_covered": [
     "a1",
-    "a3",
     "a5"
    ],
-   "band": "early",
+   "band": "mid",
    "seniority": {
-    "first_year": 2020,
-    "career_years": 4,
-    "recent_papers": 2,
-    "last_author_share": 0.2,
-    "supervises": 0,
-    "orcid_title": null,
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 9,
+    "last_author_share": 0.25,
+    "supervises": 2,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 4,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W3037303678",
-     "title": "Converting Visitors of Physicians’ Personal Websites to Customers in Online Health Communities: Longitudinal Study",
-     "year": 2020,
-     "sim": 0.828
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W3176036279",
-     "title": "Unveiling physicians’ personal branding strategies in online healthcare service platforms",
-     "year": 2021,
-     "sim": 0.752
+     "work_id": "W7207827845",
+     "title": "Study on Chinese Patients’ Decision-Making in Online Health Communities",
+     "year": 2023,
+     "sim": 0.822
     },
     {
      "aspect": "a5",
-     "work_id": "W3164882264",
-     "title": "The Effects of Log-in Behaviors and Web Reviews on Patient Consultation in Online Health Communities: Longitudinal Study",
-     "year": 2021,
-     "sim": 0.78
+     "work_id": "W4296396616",
+     "title": "Why should I consult? The impact of social support on patient consultation in online healthcare communities",
+     "year": 2022,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403553238",
+     "title": "More knowledge, more choices? How peer recognition of physicians’ knowledge sharing affect patients’ consultation in online health communities",
+     "year": 2024,
+     "sim": 0.81
     }
    ]
   },
@@ -2114,6 +2406,7 @@
     "a5": 0.48
    },
    "fit_best": 0.718,
+   "whole_rank": 17,
    "aspects_covered": [
     "a1",
     "a3",
@@ -2130,7 +2423,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -2167,6 +2460,7 @@
     "a5": 0.48
    },
    "fit_best": 0.718,
+   "whole_rank": 17,
    "aspects_covered": [
     "a1",
     "a3",
@@ -2183,7 +2477,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -2212,11 +2506,12 @@
   {
    "id": "A5100318962",
    "name": "Yao Wang",
-   "institution": "Central South University",
+   "institution": "Lanzhou City University",
    "fit": {
     "a3": 0.718
    },
    "fit_best": 0.718,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2225,12 +2520,12 @@
     "first_year": 2013,
     "career_years": 11,
     "recent_papers": 27,
-    "last_author_share": 0.07,
+    "last_author_share": 0.06,
     "supervises": 1,
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2003, then none until 2013; career counted from 2013"
    },
-   "circle": 5,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -2257,57 +2552,6 @@
    ]
   },
   {
-   "id": "A5083860477",
-   "name": "Peiyu Zhou",
-   "institution": "Hefei University of Technology",
-   "fit": {
-    "a1": 0.716,
-    "a3": 0.588,
-    "a5": 0.45
-   },
-   "fit_best": 0.716,
-   "aspects_covered": [
-    "a1",
-    "a3",
-    "a5"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2022,
-    "career_years": 2,
-    "recent_papers": 14,
-    "last_author_share": 0.14,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 7,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4404765231",
-     "title": "Physician’s service quality and patient’s review behavior: managing online review to attract more patients",
-     "year": 2024,
-     "sim": 0.818
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4399601185",
-     "title": "Understanding patients’ doctor choice behavior: Elaboration likelihood perspective",
-     "year": 2024,
-     "sim": 0.802
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4405801218",
-     "title": "Perceived value and pressure: drivers or barriers? A study on physicians’ continuous intentions in online health communities",
-     "year": 2024,
-     "sim": 0.722
-    }
-   ]
-  },
-  {
    "id": "A5000238461",
    "name": "Katja Anna Stadlthanner",
    "institution": "Universitat de València",
@@ -2315,6 +2559,7 @@
     "a2": 0.714
    },
    "fit_best": 0.714,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2328,7 +2573,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -2362,6 +2607,7 @@
     "a2": 0.714
    },
    "fit_best": 0.714,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2372,10 +2618,10 @@
     "recent_papers": 14,
     "last_author_share": 0.35,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Profesora Titular de Universidad",
     "note": null
    },
-   "circle": 12,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -2402,6 +2648,58 @@
    ]
   },
   {
+   "id": "A5100753349",
+   "name": "Chaoran Li",
+   "institution": "Shanghai University of Sport",
+   "fit": {
+    "a1": 0.706,
+    "a3": 0.607,
+    "a5": 0.483
+   },
+   "fit_best": 0.706,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 8,
+    "last_author_share": 0.27,
+    "supervises": 1,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4390585257",
+     "title": "The Effect of Characteristics of Patient Communication on Physician Feedback in Online Health Communities: An Observational Cross-Sectional Study",
+     "year": 2024,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4206907025",
+     "title": "Patients' Self-Disclosure Positively Influences the Establishment of Patients' Trust in Physicians: An Empirical Study of Computer-Mediated Communication in an Online Health Community",
+     "year": 2022,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3008885255",
+     "title": "Exploring the Effect of Market Conditions on Price Premiums in the Online Health Community",
+     "year": 2020,
+     "sim": 0.736
+    }
+   ]
+  },
+  {
    "id": "A5104476935",
    "name": "Ruei-Shan Lu",
    "institution": "Takming University of Science and Technology",
@@ -2409,6 +2707,7 @@
     "a4": 0.703
    },
    "fit_best": 0.703,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2419,10 +2718,10 @@
     "recent_papers": 6,
     "last_author_share": 0.33,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 17,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -2449,53 +2748,58 @@
    ]
   },
   {
-   "id": "A5102023161",
-   "name": "Changyong Liang",
-   "institution": "Hefei University of Technology",
+   "id": "A5078449665",
+   "name": "Zhen Xu",
+   "institution": "East China University of Political Science and Law",
    "fit": {
-    "a1": 0.699,
-    "a3": 0.588,
-    "a5": 0.427
+    "a1": 0.701,
+    "a2": 0.422,
+    "a3": 0.418,
+    "a4": 0.451,
+    "a5": 0.505
    },
-   "fit_best": 0.699,
+   "fit_best": 0.701,
+   "whole_rank": 15,
    "aspects_covered": [
     "a1",
-    "a3",
-    "a5"
+    "a5",
+    "a4",
+    "a2",
+    "a3"
    ],
-   "band": "senior",
+   "band": "early",
    "seniority": {
-    "first_year": 2001,
-    "career_years": 23,
-    "recent_papers": 30,
-    "last_author_share": 0.37,
-    "supervises": 4,
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 9,
+    "last_author_share": 0.18,
+    "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W4404765231",
-     "title": "Physician’s service quality and patient’s review behavior: managing online review to attract more patients",
+     "work_id": "W4403553238",
+     "title": "More knowledge, more choices? How peer recognition of physicians’ knowledge sharing affect patients’ consultation in online health communities",
      "year": 2024,
-     "sim": 0.818
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4399601185",
-     "title": "Understanding patients’ doctor choice behavior: Elaboration likelihood perspective",
-     "year": 2024,
-     "sim": 0.802
+     "sim": 0.81
     },
     {
      "aspect": "a5",
-     "work_id": "W4400336517",
-     "title": "The effect of prosocial behavior and its intensity on doctors’ performance in an online health community",
-     "year": 2024,
-     "sim": 0.693
+     "work_id": "W4296396616",
+     "title": "Why should I consult? The impact of social support on patient consultation in online healthcare communities",
+     "year": 2022,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3197693908",
+     "title": "‘I'm like you, and I like what you like’ sustainable food purchase influenced by vloggers: A moderated serial-mediation model",
+     "year": 2021,
+     "sim": 0.749
     }
    ]
   },
@@ -2507,6 +2811,7 @@
     "a4": 0.695
    },
    "fit_best": 0.695,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2520,7 +2825,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 25,
+   "circle": 28,
    "conflict": null,
    "evidence": [
     {
@@ -2554,6 +2859,7 @@
     "a4": 0.688
    },
    "fit_best": 0.688,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2567,7 +2873,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -2586,61 +2892,10 @@
     },
     {
      "aspect": "a4",
-     "work_id": "W4205290846",
-     "title": "Image Analytics in Marketing",
-     "year": 2021,
-     "sim": 0.794
-    }
-   ]
-  },
-  {
-   "id": "A5020333479",
-   "name": "Dongxiao Gu",
-   "institution": "Hefei University of Technology",
-   "fit": {
-    "a1": 0.671,
-    "a3": 0.551,
-    "a5": 0.454
-   },
-   "fit_best": 0.671,
-   "aspects_covered": [
-    "a1",
-    "a3",
-    "a5"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2007,
-    "career_years": 17,
-    "recent_papers": 23,
-    "last_author_share": 0.3,
-    "supervises": 5,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 7,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4399601185",
-     "title": "Understanding patients’ doctor choice behavior: Elaboration likelihood perspective",
-     "year": 2024,
-     "sim": 0.808
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4280519147",
-     "title": "Trust-Based Research: Influencing Factors of Patients’ Medical Choice Behavior in the Online Medical Community",
-     "year": 2022,
-     "sim": 0.735
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4389870160",
-     "title": "Medical practice in gamified online communities: Longitudinal effects of gamification on doctor engagement",
-     "year": 2023,
-     "sim": 0.752
+     "work_id": "W3043724091",
+     "title": "How can machine learning aid behavioral marketing research?",
+     "year": 2020,
+     "sim": 0.759
     }
    ]
   },
@@ -2652,6 +2907,7 @@
     "a2": 0.665
    },
    "fit_best": 0.665,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2665,7 +2921,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -2699,6 +2955,7 @@
     "a2": 0.665
    },
    "fit_best": 0.665,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2712,7 +2969,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -2746,6 +3003,7 @@
     "a4": 0.65
    },
    "fit_best": 0.65,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2759,7 +3017,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 18,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -2793,6 +3051,7 @@
     "a4": 0.643
    },
    "fit_best": 0.643,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2806,7 +3065,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 13,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -2835,6 +3094,7 @@
     "a5": 0.639
    },
    "fit_best": 0.639,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -2845,12 +3105,12 @@
     "first_year": 2006,
     "career_years": 18,
     "recent_papers": 21,
-    "last_author_share": 0.23,
+    "last_author_share": 0.26,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "VIP, Associate Professor",
     "note": null
    },
-   "circle": 19,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -2886,6 +3146,7 @@
     "a5": 0.639
    },
    "fit_best": 0.639,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -2898,10 +3159,10 @@
     "recent_papers": 19,
     "last_author_share": 0.78,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "VIP, Professor",
     "note": null
    },
-   "circle": 19,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -2928,6 +3189,60 @@
    ]
   },
   {
+   "id": "A5045134890",
+   "name": "Jusheng Liu",
+   "institution": "Shanghai University of Political Science and Law",
+   "fit": {
+    "a1": 0.637,
+    "a2": 0.435,
+    "a3": 0.607,
+    "a5": 0.419
+   },
+   "fit_best": 0.637,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a2",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 9,
+    "last_author_share": 0.14,
+    "supervises": 0,
+    "orcid_title": "Lecture",
+    "note": "possible merged profile: 1 paper(s) in 2004, then none until 2020; career counted from 2020"
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4390585257",
+     "title": "The Effect of Characteristics of Patient Communication on Physician Feedback in Online Health Communities: An Observational Cross-Sectional Study",
+     "year": 2024,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4206907025",
+     "title": "Patients' Self-Disclosure Positively Influences the Establishment of Patients' Trust in Physicians: An Empirical Study of Computer-Mediated Communication in an Online Health Community",
+     "year": 2022,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4399140940",
+     "title": "Intervention analysis for fake news diffusion: an evolutionary game theory perspective",
+     "year": 2024,
+     "sim": 0.751
+    }
+   ]
+  },
+  {
    "id": "A5041464380",
    "name": "Vahid Rahmani",
    "institution": "Rowan University",
@@ -2935,6 +3250,7 @@
     "a2": 0.613
    },
    "fit_best": 0.613,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2945,10 +3261,10 @@
     "recent_papers": 3,
     "last_author_share": 0.43,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor of Marketing",
     "note": null
    },
-   "circle": 28,
+   "circle": 32,
    "conflict": null,
    "evidence": [
     {
@@ -2983,6 +3299,7 @@
     "a4": 0.412
    },
    "fit_best": 0.609,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a4"
@@ -3032,6 +3349,7 @@
     "a4": 0.598
    },
    "fit_best": 0.598,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a2"
@@ -3043,10 +3361,10 @@
     "recent_papers": 4,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 18,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -3073,57 +3391,6 @@
    ]
   },
   {
-   "id": "A5101577122",
-   "name": "Jiang Wu",
-   "institution": "Wuhan University",
-   "fit": {
-    "a1": 0.597,
-    "a2": 0.495,
-    "a4": 0.417
-   },
-   "fit_best": 0.597,
-   "aspects_covered": [
-    "a1",
-    "a2",
-    "a4"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2009,
-    "career_years": 15,
-    "recent_papers": 29,
-    "last_author_share": 0.36,
-    "supervises": 3,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 2003, then none until 2009; career counted from 2009"
-   },
-   "circle": 1,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4308157913",
-     "title": "What affects patients’ choice of consultant: an empirical study of online doctor consultation service",
-     "year": 2022,
-     "sim": 0.841
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4375934415",
-     "title": "Video Going Viral: Subjective Emotional Clash vs. Objective Emotional Assertion",
-     "year": 2023,
-     "sim": 0.767
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4398217894",
-     "title": "Understanding the Effects of the Multidimensional Content of Streamers’ Live Speech on Consumer Purchase Behavior in Livestreaming E-commerce: Empirical Evidence from TikTok",
-     "year": 2024,
-     "sim": 0.736
-    }
-   ]
-  },
-  {
    "id": "A5018184313",
    "name": "Duane T. Wegener",
    "institution": "The Ohio State University",
@@ -3132,6 +3399,7 @@
     "a3": 0.409
    },
    "fit_best": 0.591,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3"
@@ -3140,10 +3408,10 @@
    "seniority": {
     "first_year": 1991,
     "career_years": 33,
-    "recent_papers": 30,
-    "last_author_share": 0.47,
-    "supervises": 3,
-    "orcid_title": null,
+    "recent_papers": 31,
+    "last_author_share": 0.43,
+    "supervises": 4,
+    "orcid_title": "College of Arts and Science Distinguished Professor of Psychology.",
     "note": null
    },
    "circle": 2,
@@ -3180,6 +3448,7 @@
     "a4": 0.584
    },
    "fit_best": 0.584,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -3190,10 +3459,10 @@
     "recent_papers": 5,
     "last_author_share": 0.5,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Senior Research Scientist",
     "note": null
    },
-   "circle": 9,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -3228,6 +3497,7 @@
     "a4": 0.582
    },
    "fit_best": 0.582,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a2"
@@ -3237,12 +3507,12 @@
     "first_year": 2002,
     "career_years": 22,
     "recent_papers": 16,
-    "last_author_share": 0.38,
+    "last_author_share": 0.34,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 20,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -3277,6 +3547,7 @@
     "a5": 0.575
    },
    "fit_best": 0.575,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -3291,7 +3562,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 21,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -3326,6 +3597,7 @@
     "a4": 0.566
    },
    "fit_best": 0.566,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a2"
@@ -3340,7 +3612,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 20,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -3370,6 +3642,7 @@
     "a4": 0.427
    },
    "fit_best": 0.561,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -3386,7 +3659,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -3413,53 +3686,54 @@
    ]
   },
   {
-   "id": "A5079649555",
-   "name": "Muhammad Rizwan Junaid",
-   "institution": "Korea University",
+   "id": "A5100329600",
+   "name": "Tingting Christina Zhang",
+   "institution": "University of South Florida",
    "fit": {
-    "a1": 0.477,
-    "a2": 0.469,
-    "a5": 0.501
+    "a1": 0.534,
+    "a2": 0.439,
+    "a3": 0.406
    },
-   "fit_best": 0.501,
+   "fit_best": 0.534,
+   "whole_rank": 20,
    "aspects_covered": [
-    "a5",
     "a1",
-    "a2"
+    "a2",
+    "a3"
    ],
-   "band": "mid",
+   "band": "senior",
    "seniority": {
-    "first_year": 2012,
-    "career_years": 12,
-    "recent_papers": 19,
-    "last_author_share": 0.17,
-    "supervises": 3,
-    "orcid_title": null,
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 66,
+    "last_author_share": 0.39,
+    "supervises": 4,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 21,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a5",
-     "work_id": "W3113899558",
-     "title": "Customer Participation in Health Care Services: A Proposed Framework for Enhancing Chronic Illness Management",
-     "year": 2022,
-     "sim": 0.78
-    },
-    {
      "aspect": "a1",
-     "work_id": "W4393050468",
-     "title": "Conceptualization and validation of customer participation in health care: a study on chronic illnesses management",
-     "year": 2024,
-     "sim": 0.718
+     "work_id": "W4384203672",
+     "title": "Investigating physician churn in online health communities from a social influence perspective",
+     "year": 2023,
+     "sim": 0.835
     },
     {
      "aspect": "a2",
-     "work_id": "W4386527114",
-     "title": "Havocs of social media fake news! Analysing the effect of credibility, trustworthiness, and self-efficacy on consumer’s buying intentions",
-     "year": 2023,
-     "sim": 0.77
+     "work_id": "W4396911920",
+     "title": "When employees become streamers: the mediating power of friendship and self-congruity",
+     "year": 2024,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4403620057",
+     "title": "Boosting Engagement: Effects of Wellness Programs in Hospitality Workplaces",
+     "year": 2024,
+     "sim": 0.676
     }
    ]
   }
@@ -3469,5 +3743,22 @@
   "A5013661130": null,
   "A5073300787": null
  },
- "n_close": 87
+ "n_close": 102,
+ "truth_funnel": {
+  "A5100439115": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5013661130": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5073300787": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

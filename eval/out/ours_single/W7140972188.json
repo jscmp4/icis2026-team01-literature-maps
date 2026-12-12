@@ -1,0 +1,1395 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:38Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 501,
+  "people_scored": 27,
+  "cost_usd": 0.0,
+  "seconds": 0.4,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 197,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.21,
+   "embedding_only": 0.01,
+   "search_works_embed": 0.28,
+   "score": 0.05,
+   "entities": 0.02,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2026,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.36,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "This paper explores the research question “How does digital delivery of services exclude marginalised groups, and what types of digital social exclusion occur?”. The aim of this grounded theory study was to understand the impacts of the rapid digitisation of services on communities with intermittent or poor digital connectivity. We conducted a qualitative study with 24 intermediaries who were helping digitally excluded people to gain access to services in two UK cities (London and Brighton) and one US city (New York). This research shows not only that digital exclusion is persisting, but that new forms of exclusion have emerged in which people are excluded through poverty, through being dependent on intermediaries to access digital services, by a lack of digital skills and through being forced to access poorly designed services. Drawing on these ideas and theories of social exclusion, adverse incorporation and marginalisation, our research findings suggest that digital exclusion is leading to new forms of exclusion that we conceptualise as “digital marginalisation”.",
+   "papers_found": 50,
+   "n_close": 26,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 26 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5099472835",
+   "A5001039139",
+   "A5019199890",
+   "A5023424190",
+   "A5071735189",
+   "A5110586839",
+   "A5033356159",
+   "A5034852484",
+   "A5045714365",
+   "A5073128502"
+  ]
+ },
+ "top_overall": [
+  "A5023424190",
+  "A5071735189",
+  "A5019199890",
+  "A5099472835",
+  "A5048556240",
+  "A5045714365",
+  "A5033356159",
+  "A5034852484",
+  "A5085474664",
+  "A5110586839",
+  "A5073128502",
+  "A5005511750",
+  "A5001039139",
+  "A5021606080",
+  "A5016266760",
+  "A5034245615",
+  "A5087196670",
+  "A5041000330",
+  "A5023598784",
+  "A5089737338"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5023424190"
+   ],
+   "covers": {
+    "a1": "A5023424190"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5023424190",
+    "A5099472835",
+    "A5001039139"
+   ],
+   "covers": {
+    "a1": "A5099472835"
+   },
+   "missing": [],
+   "early_pick": "A5099472835"
+  },
+  "collaborator": {
+   "members": [
+    "A5023424190"
+   ],
+   "covers": {
+    "a1": "A5023424190"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5016266760",
+    "A5021606080",
+    "A5023598784",
+    "A5073128502",
+    "A5087196670",
+    "A5099472835",
+    "A5110586839"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5017560600",
+    "A5047295835",
+    "A5048556240",
+    "A5089737338"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5015392418",
+    "A5017047595",
+    "A5034245615",
+    "A5041000330"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5001039139",
+    "A5041130563",
+    "A5052211345"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5045714365",
+    "A5071735189",
+    "A5085474664"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5005511750",
+    "A5033356159",
+    "A5034852484"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5019199890"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5023424190"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5001039139",
+   "A5041130563",
+   1
+  ],
+  [
+   "A5001039139",
+   "A5052211345",
+   1
+  ],
+  [
+   "A5005511750",
+   "A5033356159",
+   7
+  ],
+  [
+   "A5005511750",
+   "A5034852484",
+   7
+  ],
+  [
+   "A5015392418",
+   "A5017047595",
+   7
+  ],
+  [
+   "A5015392418",
+   "A5034245615",
+   1
+  ],
+  [
+   "A5015392418",
+   "A5041000330",
+   10
+  ],
+  [
+   "A5016266760",
+   "A5021606080",
+   2
+  ],
+  [
+   "A5016266760",
+   "A5023598784",
+   1
+  ],
+  [
+   "A5016266760",
+   "A5073128502",
+   1
+  ],
+  [
+   "A5016266760",
+   "A5087196670",
+   3
+  ],
+  [
+   "A5016266760",
+   "A5099472835",
+   1
+  ],
+  [
+   "A5016266760",
+   "A5110586839",
+   7
+  ],
+  [
+   "A5017047595",
+   "A5034245615",
+   1
+  ],
+  [
+   "A5017047595",
+   "A5041000330",
+   9
+  ],
+  [
+   "A5017560600",
+   "A5047295835",
+   13
+  ],
+  [
+   "A5017560600",
+   "A5048556240",
+   5
+  ],
+  [
+   "A5017560600",
+   "A5089737338",
+   12
+  ],
+  [
+   "A5021606080",
+   "A5023598784",
+   1
+  ],
+  [
+   "A5021606080",
+   "A5073128502",
+   1
+  ],
+  [
+   "A5021606080",
+   "A5087196670",
+   1
+  ],
+  [
+   "A5021606080",
+   "A5099472835",
+   1
+  ],
+  [
+   "A5021606080",
+   "A5110586839",
+   3
+  ],
+  [
+   "A5023598784",
+   "A5073128502",
+   1
+  ],
+  [
+   "A5023598784",
+   "A5087196670",
+   1
+  ],
+  [
+   "A5023598784",
+   "A5099472835",
+   1
+  ],
+  [
+   "A5023598784",
+   "A5110586839",
+   1
+  ],
+  [
+   "A5033356159",
+   "A5034852484",
+   43
+  ],
+  [
+   "A5034245615",
+   "A5041000330",
+   3
+  ],
+  [
+   "A5041130563",
+   "A5052211345",
+   1
+  ],
+  [
+   "A5045714365",
+   "A5071735189",
+   4
+  ],
+  [
+   "A5045714365",
+   "A5085474664",
+   7
+  ],
+  [
+   "A5047295835",
+   "A5048556240",
+   3
+  ],
+  [
+   "A5047295835",
+   "A5089737338",
+   6
+  ],
+  [
+   "A5048556240",
+   "A5089737338",
+   3
+  ],
+  [
+   "A5071735189",
+   "A5085474664",
+   6
+  ],
+  [
+   "A5073128502",
+   "A5087196670",
+   8
+  ],
+  [
+   "A5073128502",
+   "A5099472835",
+   1
+  ],
+  [
+   "A5073128502",
+   "A5110586839",
+   2
+  ],
+  [
+   "A5087196670",
+   "A5099472835",
+   1
+  ],
+  [
+   "A5087196670",
+   "A5110586839",
+   2
+  ],
+  [
+   "A5099472835",
+   "A5110586839",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5099472835",
+   "name": "H. De Luca",
+   "institution": null,
+   "fit": {
+    "a1": 1.0
+   },
+   "fit_best": 1.0,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400002908",
+     "title": "Identifying and understanding digital exclusion: a mixed-methods study",
+     "year": 2024,
+     "sim": 0.882
+    }
+   ]
+  },
+  {
+   "id": "A5001039139",
+   "name": "David P Hastings",
+   "institution": "Northumbria University",
+   "fit": {
+    "a1": 0.97
+   },
+   "fit_best": 0.97,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3196241547",
+     "title": "Understanding the costs and challenges of the digital divide through UK council services",
+     "year": 2021,
+     "sim": 0.873
+    }
+   ]
+  },
+  {
+   "id": "A5019199890",
+   "name": "Magalie Duarte",
+   "institution": "ESC Dijon Bourgogne, École supérieure de commerce de Dijon-Bourgogne",
+   "fit": {
+    "a1": 0.961
+   },
+   "fit_best": 0.961,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 17,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7223190279",
+     "title": "Rethinking Digital Social Exclusion: An Interdisciplinary Approach to Invisible Social Spheres in the Digital Age",
+     "year": 2025,
+     "sim": 0.892
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7166966537",
+     "title": "Rethinking Digital Exclusion in the Digital Era: An Interdisciplinary Approach",
+     "year": 2025,
+     "sim": 0.884
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4409287209",
+     "title": "On the Imperative of Interdisciplinarity in Defining Digital Exclusion?",
+     "year": 2025,
+     "sim": 0.796
+    }
+   ]
+  },
+  {
+   "id": "A5023424190",
+   "name": "Francisco Eduardo Haz Gómez",
+   "institution": "Universidade de Santiago de Compostela",
+   "fit": {
+    "a1": 0.875
+   },
+   "fit_best": 0.875,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 16,
+    "last_author_share": 0.43,
+    "supervises": 0,
+    "orcid_title": "Profesor Ayudante Doctor (Assistant Professor)",
+    "note": "possible merged profile: 2 paper(s) in 2005-2007, then none until 2015; career counted from 2015"
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4409881897",
+     "title": "La exclusión digital en asentamientos informales en España: Un nuevo fenómeno dentro de la exclusión social.",
+     "year": 2025,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396752322",
+     "title": "La exclusión digital como una forma de exclusión social: una revisión crítica del concepto de brecha digital",
+     "year": 2024,
+     "sim": 0.846
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7206271177",
+     "title": "No signal: Analysis of the Digital Exclusion of migrants experiencing residential exclusion in Spain",
+     "year": 2025,
+     "sim": 0.833
+    }
+   ]
+  },
+  {
+   "id": "A5071735189",
+   "name": "Barbara Fersch",
+   "institution": "University of Southern Denmark",
+   "fit": {
+    "a1": 0.85
+   },
+   "fit_best": 0.85,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 14,
+    "last_author_share": 0.11,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407157956",
+     "title": "The rural risk of digital exclusion: A case study of municipal digital health and social care services in Denmark",
+     "year": 2025,
+     "sim": 0.859
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412224666",
+     "title": "The rural risk of digital exclusion:a case study of local digital health and welfare services in Denmark",
+     "year": 2023,
+     "sim": 0.838
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7128345741",
+     "title": "Digital Capital:A Lens for the Study of Digital Exclusion from Health Care Services",
+     "year": 2025,
+     "sim": 0.809
+    }
+   ]
+  },
+  {
+   "id": "A5110586839",
+   "name": "Gemma Wilson",
+   "institution": "Northumbria University",
+   "fit": {
+    "a1": 0.823
+   },
+   "fit_best": 0.823,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 18,
+    "last_author_share": 0.37,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400002908",
+     "title": "Identifying and understanding digital exclusion: a mixed-methods study",
+     "year": 2024,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4293551370",
+     "title": "Digital Exclusion in Later Life: A Narrative Review",
+     "year": 2022,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4377221202",
+     "title": "Learning digital skills online: empowering older adults through one-to-one, online digital training provision",
+     "year": 2023,
+     "sim": 0.754
+    }
+   ]
+  },
+  {
+   "id": "A5033356159",
+   "name": "Massimo Ragnedda",
+   "institution": "University of Sharjah",
+   "fit": {
+    "a1": 0.815
+   },
+   "fit_best": 0.815,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 20,
+    "recent_papers": 35,
+    "last_author_share": 0.46,
+    "supervises": 0,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4413127187",
+     "title": "Digital Divide",
+     "year": 2025,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400168892",
+     "title": "Digital Policy Analysis and Connections Between Digital Poverty and Environmental Poverty in the UK",
+     "year": 2024,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4317356553",
+     "title": "Investigating how the interaction between individual and circumstantial determinants influence the emergence of digital poverty: a post-pandemic survey among families with children in England",
+     "year": 2023,
+     "sim": 0.821
+    }
+   ]
+  },
+  {
+   "id": "A5034852484",
+   "name": "Maria Laura Ruiu",
+   "institution": "American University of Sharjah",
+   "fit": {
+    "a1": 0.815
+   },
+   "fit_best": 0.815,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 29,
+    "last_author_share": 0.22,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4413127187",
+     "title": "Digital Divide",
+     "year": 2025,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400168892",
+     "title": "Digital Policy Analysis and Connections Between Digital Poverty and Environmental Poverty in the UK",
+     "year": 2024,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4317356553",
+     "title": "Investigating how the interaction between individual and circumstantial determinants influence the emergence of digital poverty: a post-pandemic survey among families with children in England",
+     "year": 2023,
+     "sim": 0.821
+    }
+   ]
+  },
+  {
+   "id": "A5045714365",
+   "name": "Annette Aagaard Thuesen",
+   "institution": "University of Southern Denmark",
+   "fit": {
+    "a1": 0.81
+   },
+   "fit_best": 0.81,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 11,
+    "last_author_share": 0.43,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 6 paper(s) in 1960-1990, then none until 2002; career counted from 2002"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407157956",
+     "title": "The rural risk of digital exclusion: A case study of municipal digital health and social care services in Denmark",
+     "year": 2025,
+     "sim": 0.859
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412224666",
+     "title": "The rural risk of digital exclusion:a case study of local digital health and welfare services in Denmark",
+     "year": 2023,
+     "sim": 0.838
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4220686498",
+     "title": "Performing Rurality in Online Community Groups*",
+     "year": 2022,
+     "sim": 0.758
+    }
+   ]
+  },
+  {
+   "id": "A5073128502",
+   "name": "Katie Brittain",
+   "institution": "Newcastle Hospitals - Campus for Ageing and Vitality",
+   "fit": {
+    "a1": 0.807
+   },
+   "fit_best": 0.807,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 27,
+    "recent_papers": 25,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": "Professor of Applied Health Research & Ageing",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400002908",
+     "title": "Identifying and understanding digital exclusion: a mixed-methods study",
+     "year": 2024,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4293551370",
+     "title": "Digital Exclusion in Later Life: A Narrative Review",
+     "year": 2022,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7118095104",
+     "title": "DIALOGUE: Understanding Technology Use in Social Care Delivery",
+     "year": 2025,
+     "sim": 0.734
+    }
+   ]
+  },
+  {
+   "id": "A5048556240",
+   "name": "Ilse Mariën",
+   "institution": "Vrije Universiteit Brussel",
+   "fit": {
+    "a1": 0.795
+   },
+   "fit_best": 0.795,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 13,
+    "last_author_share": 0.32,
+    "supervises": 1,
+    "orcid_title": "Post-Doc Researcher",
+    "note": "ORCID title 'Post-Doc Researcher' does not fit a senior band; the profile may merge two people"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4321438748",
+     "title": "Excluded from essential internet services: Examining associations between digital exclusion, socio-economic resources and internet resources",
+     "year": 2023,
+     "sim": 0.846
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4365151917",
+     "title": "EXAMINING OLDER ADULTS DIGITAL INCLUSION THROUGH THE LENS OF INTERSECTIONALITY AND CONTINUITY THEORY",
+     "year": 2023,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7114941373",
+     "title": "Navigating digital inclusion and wellbeing in South Africa : insights from a new measurement instrument (DESA)",
+     "year": 2025,
+     "sim": 0.801
+    }
+   ]
+  },
+  {
+   "id": "A5085474664",
+   "name": "Egon Noe",
+   "institution": "University of Southern Denmark",
+   "fit": {
+    "a1": 0.787
+   },
+   "fit_best": 0.787,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1993,
+    "career_years": 32,
+    "recent_papers": 14,
+    "last_author_share": 0.47,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407157956",
+     "title": "The rural risk of digital exclusion: A case study of municipal digital health and social care services in Denmark",
+     "year": 2025,
+     "sim": 0.859
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412224666",
+     "title": "The rural risk of digital exclusion:a case study of local digital health and welfare services in Denmark",
+     "year": 2023,
+     "sim": 0.838
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412245611",
+     "title": "Ulighed i sundhed i et landdistriktsperspektiv:En kortlægning af eksisterende forskning og viden om sundhed og social ulighed i landdistrikterne",
+     "year": 2022,
+     "sim": 0.73
+    }
+   ]
+  },
+  {
+   "id": "A5089737338",
+   "name": "Sarah Anrijs",
+   "institution": "Ghent University",
+   "fit": {
+    "a1": 0.772
+   },
+   "fit_best": 0.772,
+   "whole_rank": 22,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4321438748",
+     "title": "Excluded from essential internet services: Examining associations between digital exclusion, socio-economic resources and internet resources",
+     "year": 2023,
+     "sim": 0.846
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3153558516",
+     "title": "A COMPARATIVE SURVEY STUDY ON ICT ACCESS AND USE OF INCOME-POOR AND NON-INCOME-POOR FLEMISH PEOPLE",
+     "year": 2021,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4409456374",
+     "title": "Digital disconnection as a plight or right?",
+     "year": 2025,
+     "sim": 0.795
+    }
+   ]
+  },
+  {
+   "id": "A5034245615",
+   "name": "Ulla Buchert",
+   "institution": "University of Helsinki",
+   "fit": {
+    "a1": 0.758
+   },
+   "fit_best": 0.758,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4283802834",
+     "title": "Is digitalisation of public health and social welfare services reinforcing social exclusion? The case of Russian-speaking older migrants in Finland",
+     "year": 2022,
+     "sim": 0.832
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4383227362",
+     "title": "Persisting inequalities in the digitalized society: migrant women facing coercive dimensions of everyday digitalization",
+     "year": 2023,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404160334",
+     "title": "A Sisyphean task of qualifying for digital citizenship? The precarious learning processes of disadvantaged migrant women in the context of inordinate expectations",
+     "year": 2024,
+     "sim": 0.782
+    }
+   ]
+  },
+  {
+   "id": "A5041000330",
+   "name": "Sirpa Wrede",
+   "institution": "University of Helsinki",
+   "fit": {
+    "a1": 0.746
+   },
+   "fit_best": 0.746,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 25,
+    "recent_papers": 11,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": "possible merged profile: 1 paper(s) in 1994, then none until 2000; career counted from 2000"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4283802834",
+     "title": "Is digitalisation of public health and social welfare services reinforcing social exclusion? The case of Russian-speaking older migrants in Finland",
+     "year": 2022,
+     "sim": 0.832
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4383227362",
+     "title": "Persisting inequalities in the digitalized society: migrant women facing coercive dimensions of everyday digitalization",
+     "year": 2023,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3202802043",
+     "title": "‘Bridging' and ‘fixing' endangered social rights in the digitalising welfare state",
+     "year": 2021,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
+   "id": "A5005511750",
+   "name": "Felice Addeo",
+   "institution": "University of Salerno",
+   "fit": {
+    "a1": 0.669
+   },
+   "fit_best": 0.669,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 34,
+    "last_author_share": 0.33,
+    "supervises": 3,
+    "orcid_title": "Full Professor",
+    "note": "possible merged profile: 1 paper(s) in 1988, then none until 2002; career counted from 2002"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4317356553",
+     "title": "Investigating how the interaction between individual and circumstantial determinants influence the emergence of digital poverty: a post-pandemic survey among families with children in England",
+     "year": 2023,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7248503670",
+     "title": "Focus. Theoretical, Methodological, and Ethical Boundaries of Digital Social Research: Introduction",
+     "year": 2025,
+     "sim": 0.776
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4377097696",
+     "title": "Measuring digital capital in Italy",
+     "year": 2023,
+     "sim": 0.771
+    }
+   ]
+  },
+  {
+   "id": "A5021606080",
+   "name": "Goran Erfani",
+   "institution": "Northumbria University",
+   "fit": {
+    "a1": 0.657
+   },
+   "fit_best": 0.657,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 13,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": "Research Fellow",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400002908",
+     "title": "Identifying and understanding digital exclusion: a mixed-methods study",
+     "year": 2024,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407264297",
+     "title": "Factors influencing digital health competence among healthcare professionals: A cross-sectional study",
+     "year": 2025,
+     "sim": 0.707
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4214908725",
+     "title": "Reconceptualising Sense of Place: Towards a Conceptual Framework for Investigating Individual-Community-Place Interrelationships",
+     "year": 2022,
+     "sim": 0.706
+    }
+   ]
+  },
+  {
+   "id": "A5016266760",
+   "name": "Alison Steven",
+   "institution": "Northumbria University",
+   "fit": {
+    "a1": 0.625
+   },
+   "fit_best": 0.625,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 26,
+    "recent_papers": 22,
+    "last_author_share": 0.45,
+    "supervises": 3,
+    "orcid_title": "Professor of Research in Nursing and Health Professions Education",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400002908",
+     "title": "Identifying and understanding digital exclusion: a mixed-methods study",
+     "year": 2024,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4414732389",
+     "title": "Author response for \"PhD Virtual Connect: Exploring the Development of a Community of Practice in Nursing Doctoral Education\"",
+     "year": 2025,
+     "sim": 0.704
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3209802573",
+     "title": "Mixed methods and wellbeing",
+     "year": 2021,
+     "sim": 0.67
+    }
+   ]
+  },
+  {
+   "id": "A5087196670",
+   "name": "Lesley Young‐Murphy",
+   "institution": "Northumbria University",
+   "fit": {
+    "a1": 0.602
+   },
+   "fit_best": 0.602,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 10,
+    "last_author_share": 0.08,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400002908",
+     "title": "Identifying and understanding digital exclusion: a mixed-methods study",
+     "year": 2024,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4282924782",
+     "title": "HOWFIT EXERCISE PLAN: DIGITAL ANALYTICS FOLLOWING SOCIAL MEDIA CAMPAIGN",
+     "year": 2022,
+     "sim": 0.698
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4205311815",
+     "title": "Residents transitioning between hospital and care homes: protocol for codesigning a systems-level response to safety issues (SafeST study)",
+     "year": 2022,
+     "sim": 0.65
+    }
+   ]
+  },
+  {
+   "id": "A5023598784",
+   "name": "William Charlton",
+   "institution": "Technische Universität Berlin",
+   "fit": {
+    "a1": 0.532
+   },
+   "fit_best": 0.532,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Researcher",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400002908",
+     "title": "Identifying and understanding digital exclusion: a mixed-methods study",
+     "year": 2024,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3162204992",
+     "title": "Open-source web-based visualizer for dynamic-response shared taxi simulations",
+     "year": 2021,
+     "sim": 0.644
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3134800414",
+     "title": "MODUS-COVID Bericht vom 05.02.2021",
+     "year": 2021,
+     "sim": 0.61
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5066010114": null,
+  "A5067559258": null,
+  "A5103096893": null
+ },
+ "n_close": 26,
+ "truth_funnel": {
+  "A5066010114": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5067559258": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5103096893": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

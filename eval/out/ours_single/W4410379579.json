@@ -1,0 +1,1371 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:29Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 266,
+  "people_scored": 28,
+  "cost_usd": 0.0,
+  "seconds": 0.4,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 134,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.04,
+   "embedding_only": 0.01,
+   "search_works_embed": 0.23,
+   "score": 0.04,
+   "entities": 0.07,
+   "seniority": 0.01,
+   "network": 0.0,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.35,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "To remain competitive, many organisations are undertaking agile transformations in pursuit of agility. Information technology (IT) plays a pivotal role in supporting organisational agility; thus, it is essential that organisations select the right IT projects in a timely manner to deliver. In practice, though, organisations have struggled with effective decision‐making in the IT planning process, especially in competitive environments where there is a need for agile decisions. To guide organisations on how they can transform their IT project selection (ITPS) process to become more agile, we examine two large and well‐established Australian organisations and their digital‐only subsidiaries launched as agile organisations in start‐up style. We explain how the parent companies conduct ITPS and contrast this with the digital‐only subsidiaries, highlighting the strengths and challenges each approach presents for agility. We provide an ITPS agility framework that identifies five dimensions that can enable or inhibit agility. These are: ITPS funding approach, number of ITPS decision‐makers, granularity of ITPS work‐packages, frequency of ITPS process and duration of ITPS process. Our findings indicate that the traditional approach that the parent organisations have taken with these ITPS dimensions has inhibited agility, whereas the ITPS dimensions have been configured to enable agility in their digital‐only subsidiaries. We recommend that those responsible for agile transformations",
+   "papers_found": 50,
+   "n_close": 26,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 26 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5044554550",
+   "A5076158323",
+   "A5026286189",
+   "A5040802310",
+   "A5049101817",
+   "A5035278099",
+   "A5036432266",
+   "A5073932308",
+   "A5093446869",
+   "A5042567999"
+  ]
+ },
+ "top_overall": [
+  "A5076158323",
+  "A5044554550",
+  "A5093446869",
+  "A5040802310",
+  "A5049101817",
+  "A5011994101",
+  "A5035278099",
+  "A5029249959",
+  "A5036432266",
+  "A5070661008",
+  "A5073932308",
+  "A5089705719",
+  "A5026286189",
+  "A5033291831",
+  "A5101711828",
+  "A5103131285",
+  "A5037690409",
+  "A5042567999",
+  "A5080893310",
+  "A5065102652"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5044554550"
+   ],
+   "covers": {
+    "a1": "A5044554550"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5076158323",
+    "A5044554550",
+    "A5026286189"
+   ],
+   "covers": {
+    "a1": "A5044554550"
+   },
+   "missing": [],
+   "early_pick": "A5076158323"
+  },
+  "collaborator": {
+   "members": [
+    "A5076158323"
+   ],
+   "covers": {
+    "a1": "A5076158323"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5035278099",
+    "A5036432266",
+    "A5040802310",
+    "A5049101817",
+    "A5073932308"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5042567999",
+    "A5052912808",
+    "A5065102652",
+    "A5086997543",
+    "A5102313222"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5026286189",
+    "A5032382126",
+    "A5037690409",
+    "A5076158323"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5011994101",
+    "A5044554550",
+    "A5103131285"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5033291831",
+    "A5080893310",
+    "A5101711828"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5029249959",
+    "A5070661008",
+    "A5089705719"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5036354946",
+    "A5089937336"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5093446869"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5011994101",
+   "A5044554550",
+   5
+  ],
+  [
+   "A5011994101",
+   "A5103131285",
+   2
+  ],
+  [
+   "A5026286189",
+   "A5032382126",
+   1
+  ],
+  [
+   "A5026286189",
+   "A5037690409",
+   1
+  ],
+  [
+   "A5026286189",
+   "A5076158323",
+   1
+  ],
+  [
+   "A5029249959",
+   "A5070661008",
+   2
+  ],
+  [
+   "A5029249959",
+   "A5089705719",
+   2
+  ],
+  [
+   "A5032382126",
+   "A5037690409",
+   2
+  ],
+  [
+   "A5032382126",
+   "A5076158323",
+   1
+  ],
+  [
+   "A5033291831",
+   "A5080893310",
+   1
+  ],
+  [
+   "A5033291831",
+   "A5101711828",
+   8
+  ],
+  [
+   "A5035278099",
+   "A5036432266",
+   2
+  ],
+  [
+   "A5035278099",
+   "A5040802310",
+   1
+  ],
+  [
+   "A5035278099",
+   "A5049101817",
+   1
+  ],
+  [
+   "A5035278099",
+   "A5073932308",
+   1
+  ],
+  [
+   "A5036354946",
+   "A5089937336",
+   1
+  ],
+  [
+   "A5036432266",
+   "A5040802310",
+   1
+  ],
+  [
+   "A5036432266",
+   "A5049101817",
+   1
+  ],
+  [
+   "A5036432266",
+   "A5073932308",
+   6
+  ],
+  [
+   "A5037690409",
+   "A5076158323",
+   1
+  ],
+  [
+   "A5040802310",
+   "A5049101817",
+   4
+  ],
+  [
+   "A5040802310",
+   "A5073932308",
+   1
+  ],
+  [
+   "A5042567999",
+   "A5052912808",
+   1
+  ],
+  [
+   "A5042567999",
+   "A5065102652",
+   1
+  ],
+  [
+   "A5042567999",
+   "A5086997543",
+   1
+  ],
+  [
+   "A5042567999",
+   "A5102313222",
+   1
+  ],
+  [
+   "A5044554550",
+   "A5103131285",
+   1
+  ],
+  [
+   "A5049101817",
+   "A5073932308",
+   1
+  ],
+  [
+   "A5052912808",
+   "A5065102652",
+   10
+  ],
+  [
+   "A5052912808",
+   "A5086997543",
+   5
+  ],
+  [
+   "A5052912808",
+   "A5102313222",
+   1
+  ],
+  [
+   "A5065102652",
+   "A5086997543",
+   7
+  ],
+  [
+   "A5065102652",
+   "A5102313222",
+   1
+  ],
+  [
+   "A5070661008",
+   "A5089705719",
+   2
+  ],
+  [
+   "A5080893310",
+   "A5101711828",
+   3
+  ],
+  [
+   "A5086997543",
+   "A5102313222",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5044554550",
+   "name": "Hongyi Mao",
+   "institution": "Guizhou University of Finance and Economics",
+   "fit": {
+    "a1": 0.943
+   },
+   "fit_best": 0.943,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 10,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4381053282",
+     "title": "Balancing structural IT capabilities for organizational agility in digital transformation: a resource orchestration view",
+     "year": 2023,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4306963121",
+     "title": "Understanding the relationship between IT capabilities and operational agility: a multi-method approach",
+     "year": 2022,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W2749324922",
+     "title": "Information technology competency and organizational agility: roles of absorptive capacity and information intensity",
+     "year": 2020,
+     "sim": 0.839
+    }
+   ]
+  },
+  {
+   "id": "A5076158323",
+   "name": "F. Amiri",
+   "institution": "Utrecht University",
+   "fit": {
+    "a1": 0.9
+   },
+   "fit_best": 0.9,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3112553286",
+     "title": "Defining IT Sourcing Strategies in Large-Scale Agile Organisations: A Configuration-based Approach",
+     "year": 2020,
+     "sim": 0.864
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3180798401",
+     "title": "Reconciling agile frameworks with IT sourcing through an IT sourcing dimensions map and structured decision-making",
+     "year": 2021,
+     "sim": 0.841
+    }
+   ]
+  },
+  {
+   "id": "A5026286189",
+   "name": "Christoph Johann Stettina",
+   "institution": "Leiden University",
+   "fit": {
+    "a1": 0.821
+   },
+   "fit_best": 0.821,
+   "whole_rank": 21,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 7,
+    "last_author_share": 0.36,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3180798401",
+     "title": "Reconciling agile frameworks with IT sourcing through an IT sourcing dimensions map and structured decision-making",
+     "year": 2021,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3169244308",
+     "title": "The Impact of Agile Transformations on Organizational Performance: A Survey of Teams, Programs and Portfolios",
+     "year": 2021,
+     "sim": 0.832
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4293213185",
+     "title": "A Case for Data-Driven Agile Transformations: Can Longitudinal Backlog Data Help Guide Organizational Improvement Journeys?",
+     "year": 2022,
+     "sim": 0.826
+    }
+   ]
+  },
+  {
+   "id": "A5040802310",
+   "name": "Tim Dreesen",
+   "institution": "University of Cologne",
+   "fit": {
+    "a1": 0.811
+   },
+   "fit_best": 0.811,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Research Assistant",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3147228407",
+     "title": "A Three-Pronged View on Organizational Agility",
+     "year": 2021,
+     "sim": 0.853
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3004611713",
+     "title": "In for a Penny, in for a Pound? A Lifecycle Model for Agile Teams",
+     "year": 2020,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3004658517",
+     "title": "The Impact of Modes, Styles, and Congruence of Control on Agile Teams: Insights from a Multiple Case Study",
+     "year": 2020,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
+   "id": "A5049101817",
+   "name": "Phil Hennel",
+   "institution": "University of Cologne",
+   "fit": {
+    "a1": 0.811
+   },
+   "fit_best": 0.811,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 4,
+    "last_author_share": 0.1,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3147228407",
+     "title": "A Three-Pronged View on Organizational Agility",
+     "year": 2021,
+     "sim": 0.853
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3004611713",
+     "title": "In for a Penny, in for a Pound? A Lifecycle Model for Agile Teams",
+     "year": 2020,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3004658517",
+     "title": "The Impact of Modes, Styles, and Congruence of Control on Agile Teams: Insights from a Multiple Case Study",
+     "year": 2020,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
+   "id": "A5035278099",
+   "name": "Janina Weingarth",
+   "institution": "University of Cologne",
+   "fit": {
+    "a1": 0.798
+   },
+   "fit_best": 0.798,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 0,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3147228407",
+     "title": "A Three-Pronged View on Organizational Agility",
+     "year": 2021,
+     "sim": 0.853
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3026277006",
+     "title": "EXPLORING ALIGNMENT PRACTICES IN DIGITAL TRANSFORMATION: A DYNAMIC CAPABILITIES PERSPECTIVE",
+     "year": 2020,
+     "sim": 0.791
+    }
+   ]
+  },
+  {
+   "id": "A5036432266",
+   "name": "Janek Richter",
+   "institution": "University of Cologne",
+   "fit": {
+    "a1": 0.794
+   },
+   "fit_best": 0.794,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 3,
+    "last_author_share": 0.3,
+    "supervises": 2,
+    "orcid_title": "Assistant Professor",
+    "note": "possible merged profile: 1 paper(s) in 1999, then none until 2013; career counted from 2013"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3147228407",
+     "title": "A Three-Pronged View on Organizational Agility",
+     "year": 2021,
+     "sim": 0.853
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4307441043",
+     "title": "A meta-analysis on the effects of IT capability toward agility and performance: New directions for information systems research",
+     "year": 2022,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3026277006",
+     "title": "EXPLORING ALIGNMENT PRACTICES IN DIGITAL TRANSFORMATION: A DYNAMIC CAPABILITIES PERSPECTIVE",
+     "year": 2020,
+     "sim": 0.791
+    }
+   ]
+  },
+  {
+   "id": "A5073932308",
+   "name": "Karl Werder",
+   "institution": "University of Cologne",
+   "fit": {
+    "a1": 0.783
+   },
+   "fit_best": 0.783,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 10,
+    "last_author_share": 0.32,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1975, then none until 2013; career counted from 2013"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3147228407",
+     "title": "A Three-Pronged View on Organizational Agility",
+     "year": 2021,
+     "sim": 0.853
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4307441043",
+     "title": "A meta-analysis on the effects of IT capability toward agility and performance: New directions for information systems research",
+     "year": 2022,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389214972",
+     "title": "Configuring alliance portfolios for digital innovation",
+     "year": 2023,
+     "sim": 0.777
+    }
+   ]
+  },
+  {
+   "id": "A5093446869",
+   "name": "Geovane Soares Galvão",
+   "institution": "Universidade Nove de Julho",
+   "fit": {
+    "a1": 0.781
+   },
+   "fit_best": 0.781,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 4,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4392762062",
+     "title": "Proposal for A Model Based on Elements and Digital Transformation Project Management Practices to Support Business Agility",
+     "year": 2024,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4395051339",
+     "title": "Elementos e práticas de gerenciamento de projetos de transformação digital para suportar o Business Agility uma revisão sistemática da literatura",
+     "year": 2024,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7120584179",
+     "title": "Proposal for a model based on digital transformation project management elements and practices to support business agility",
+     "year": 2023,
+     "sim": 0.81
+    }
+   ]
+  },
+  {
+   "id": "A5042567999",
+   "name": "Elizaveta Kislova",
+   "institution": null,
+   "fit": {
+    "a1": 0.751
+   },
+   "fit_best": 0.751,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3164407644",
+     "title": "Company efficiency improvement using agile methodologies for managing IT projects",
+     "year": 2020,
+     "sim": 0.818
+    }
+   ]
+  },
+  {
+   "id": "A5011994101",
+   "name": "Yeming Yale Gong",
+   "institution": "École de management de Lyon",
+   "fit": {
+    "a1": 0.74
+   },
+   "fit_best": 0.74,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 63,
+    "last_author_share": 0.28,
+    "supervises": 5,
+    "orcid_title": "Full Professor of Management Science; Institute Head of AIM (Artificial Intelligence and  Management) Institute;Director",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4381053282",
+     "title": "Balancing structural IT capabilities for organizational agility in digital transformation: a resource orchestration view",
+     "year": 2023,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402240481",
+     "title": "How subsidiaries differ in IT-enabled supply chain integration: The role of multinational firms’ cultural and geographical distance",
+     "year": 2024,
+     "sim": 0.766
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4360609034",
+     "title": "Coexistence paradigm of the technological catching up process",
+     "year": 2023,
+     "sim": 0.72
+    }
+   ]
+  },
+  {
+   "id": "A5037690409",
+   "name": "Sietse J. Overbeek",
+   "institution": "Utrecht University",
+   "fit": {
+    "a1": 0.7
+   },
+   "fit_best": 0.7,
+   "whole_rank": 21,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 12,
+    "last_author_share": 0.45,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3180798401",
+     "title": "Reconciling agile frameworks with IT sourcing through an IT sourcing dimensions map and structured decision-making",
+     "year": 2021,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3204202514",
+     "title": "Are you of value to me? A partner selection reference method for software ecosystem orchestrators",
+     "year": 2021,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4206955865",
+     "title": "Continuous Learning with the Sandwich of Happiness and Result Planning",
+     "year": 2021,
+     "sim": 0.742
+    }
+   ]
+  },
+  {
+   "id": "A5065102652",
+   "name": "Olga Rostova",
+   "institution": "Peter the Great St. Petersburg Polytechnic University",
+   "fit": {
+    "a1": 0.66
+   },
+   "fit_best": 0.66,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 8,
+    "last_author_share": 0.08,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3164407644",
+     "title": "Company efficiency improvement using agile methodologies for managing IT projects",
+     "year": 2020,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380788791",
+     "title": "Key Trends in the Digital Transformation of Business and Their Impact on the Business Processes",
+     "year": 2023,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7160015608",
+     "title": "USE OF AGILE MANAGEMENT TOOLS IN PROJECTS OF INFORMATION SECURITY SYSTEMS IMPLEMENTATION",
+     "year": 2021,
+     "sim": 0.771
+    }
+   ]
+  },
+  {
+   "id": "A5033291831",
+   "name": "Zongxiao Xie",
+   "institution": "Nankai University",
+   "fit": {
+    "a1": 0.649
+   },
+   "fit_best": 0.649,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 4,
+    "last_author_share": 0.22,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3128495152",
+     "title": "Impact of IT governance mechanisms on organizational agility and the role of top management support and IT ambidexterity",
+     "year": 2021,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3135401580",
+     "title": "Impact of organizational inertia on organizational agility: the role of IT ambidexterity",
+     "year": 2021,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4307238786",
+     "title": "Factors Influencing Employees’ Information Security Awareness in the Telework Environment",
+     "year": 2022,
+     "sim": 0.726
+    }
+   ]
+  },
+  {
+   "id": "A5101711828",
+   "name": "Jie Zhen",
+   "institution": "Chongqing Technology and Business University",
+   "fit": {
+    "a1": 0.649
+   },
+   "fit_best": 0.649,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 4,
+    "last_author_share": 0.23,
+    "supervises": 1,
+    "orcid_title": "Director of Enterprise Development Research Institute",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3128495152",
+     "title": "Impact of IT governance mechanisms on organizational agility and the role of top management support and IT ambidexterity",
+     "year": 2021,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3135401580",
+     "title": "Impact of organizational inertia on organizational agility: the role of IT ambidexterity",
+     "year": 2021,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4307238786",
+     "title": "Factors Influencing Employees’ Information Security Awareness in the Telework Environment",
+     "year": 2022,
+     "sim": 0.726
+    }
+   ]
+  },
+  {
+   "id": "A5029249959",
+   "name": "William H. DeLone",
+   "institution": "American University",
+   "fit": {
+    "a1": 0.592
+   },
+   "fit_best": 0.592,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1981,
+    "career_years": 43,
+    "recent_papers": 3,
+    "last_author_share": 0.4,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4281488874",
+     "title": "Digital governance mechanisms and principles that enable agile responses in dynamic competitive environments",
+     "year": 2022,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3104691431",
+     "title": "Achieving Trust, Relational Governance and Innovation in Information Technology Outsourcing Through Digital Collaboration",
+     "year": 2020,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7171360913",
+     "title": "Future of Information Systems Success: Opportunities and Challenges",
+     "year": 2022,
+     "sim": 0.758
+    }
+   ]
+  },
+  {
+   "id": "A5070661008",
+   "name": "Daria Arkhipova",
+   "institution": "Ca' Foscari University of Venice",
+   "fit": {
+    "a1": 0.582
+   },
+   "fit_best": 0.582,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 5,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": "Ricercatrice",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4281488874",
+     "title": "Digital governance mechanisms and principles that enable agile responses in dynamic competitive environments",
+     "year": 2022,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3104691431",
+     "title": "Achieving Trust, Relational Governance and Innovation in Information Technology Outsourcing Through Digital Collaboration",
+     "year": 2020,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394880228",
+     "title": "Digital technologies and the evolution of the management accounting profession: a grounded theory literature review",
+     "year": 2024,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5089705719",
+   "name": "Giovanni Vaia",
+   "institution": "Ca' Foscari University of Venice",
+   "fit": {
+    "a1": 0.576
+   },
+   "fit_best": 0.576,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 5,
+    "last_author_share": 0.55,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4281488874",
+     "title": "Digital governance mechanisms and principles that enable agile responses in dynamic competitive environments",
+     "year": 2022,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3104691431",
+     "title": "Achieving Trust, Relational Governance and Innovation in Information Technology Outsourcing Through Digital Collaboration",
+     "year": 2020,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405181288",
+     "title": "Business model innovation in the banking sector: How digital technologies transform innovation drivers in value mechanisms innovations",
+     "year": 2024,
+     "sim": 0.738
+    }
+   ]
+  },
+  {
+   "id": "A5103131285",
+   "name": "Shan Liu",
+   "institution": "Xi'an Jiaotong University",
+   "fit": {
+    "a1": 0.505
+   },
+   "fit_best": 0.505,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 8,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4381053282",
+     "title": "Balancing structural IT capabilities for organizational agility in digital transformation: a resource orchestration view",
+     "year": 2023,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400803486",
+     "title": "Conceptualization and Measurement of Voice-Interaction Usability: The Development of Cooperative Principle Theory for Smart Product Use",
+     "year": 2024,
+     "sim": 0.636
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4220860241",
+     "title": "Retrospection and prospect of embeddedness theory -- knowledge map analysis based on bibliometrics",
+     "year": 2022,
+     "sim": 0.621
+    }
+   ]
+  },
+  {
+   "id": "A5080893310",
+   "name": "Cejun Cao",
+   "institution": "Chongqing Technology and Business University",
+   "fit": {
+    "a1": 0.465
+   },
+   "fit_best": 0.465,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 9,
+    "last_author_share": 0.16,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3135401580",
+     "title": "Impact of organizational inertia on organizational agility: the role of IT ambidexterity",
+     "year": 2021,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3118734113",
+     "title": "Mechanism of User Participation in Co‐creation Community: A Network Evolutionary Game Method",
+     "year": 2021,
+     "sim": 0.696
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405408930",
+     "title": "Blockchain technology adoption mechanism for semiconductor chip supply chains considering information disclosure under cost-sharing contract",
+     "year": 2024,
+     "sim": 0.676
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5117548485": null,
+  "A5101677654": null,
+  "A5062173109": null,
+  "A5060260973": null
+ },
+ "n_close": 26,
+ "truth_funnel": {
+  "A5117548485": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5101677654": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5062173109": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5060260973": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

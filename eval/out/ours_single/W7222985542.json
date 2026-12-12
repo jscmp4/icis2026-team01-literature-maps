@@ -1,0 +1,1299 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:49Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 412,
+  "people_scored": 28,
+  "cost_usd": 0.0,
+  "seconds": 0.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 163,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.03,
+   "embedding_only": 0.0,
+   "search_works_embed": 0.08,
+   "score": 0.07,
+   "entities": 0.03,
+   "seniority": 0.01,
+   "network": 0.0,
+   "why_wait": 0.0
+  },
+  "before_year": 2026,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.2,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Crowdfunding platforms can influence project success through their promotion policy, which determines which projects receive enhanced visibility. Promotion policies can directly influence inclusivity on the platform and potentially address well-documented disparities across creators. This study examines how alternative machine learning (ML) problem framings for promotion policy affect fairness and business performance. Using data from 118,780 Kickstarter projects, we compare three ML framings: a process framing that learns to reproduce historical employee promotion decisions, a success framing that predicts whether projects will meet their funding goals, and a backers framing that predicts whether projects will attract a large number of backers. We evaluate the resulting counterfactual promotion sets using multiple fairness and performance measures. In our context, the success framing produces promotion sets with more favorable fairness outcomes and business performance outcomes than the other framings, possibly because it applies more consistent promotion decisions across similar projects. These findings demonstrate that alternative ML problem framings can produce meaningfully different promotion policies, even when trained on the same underlying data. While the success framing prioritizes practical projects, the backers framing favors projects with higher funding goals. Importantly, carefully designing the ML problem framing for promotion policies can align fairness and",
+   "papers_found": 50,
+   "n_close": 23,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 23 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5046381636",
+   "A5057696511",
+   "A5029462628",
+   "A5052244163",
+   "A5024204335",
+   "A5054337425",
+   "A5093305243",
+   "A5072528272",
+   "A5010260222",
+   "A5027368787"
+  ]
+ },
+ "top_overall": [
+  "A5057696511",
+  "A5024204335",
+  "A5052244163",
+  "A5054337425",
+  "A5093305243",
+  "A5027368787",
+  "A5053056520",
+  "A5103133437",
+  "A5046381636",
+  "A5029462628",
+  "A5025279322",
+  "A5090065971",
+  "A5029236569",
+  "A5084536803",
+  "A5023265280",
+  "A5102018521",
+  "A5072528272",
+  "A5070471120",
+  "A5010260222",
+  "A5015949165"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5057696511"
+   ],
+   "covers": {
+    "a1": "A5057696511"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5057696511",
+    "A5046381636",
+    "A5029462628"
+   ],
+   "covers": {
+    "a1": "A5046381636"
+   },
+   "missing": [],
+   "early_pick": "A5046381636"
+  },
+  "collaborator": {
+   "members": [
+    "A5057696511"
+   ],
+   "covers": {
+    "a1": "A5057696511"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5010260222",
+    "A5029462628",
+    "A5046381636",
+    "A5075964389"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5024204335",
+    "A5052244163",
+    "A5054337425",
+    "A5093305243"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5027368787",
+    "A5057696511",
+    "A5070471120"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5029236569",
+    "A5084536803",
+    "A5090065971"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5015949165",
+    "A5025279322"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5023265280",
+    "A5102018521"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5053056520",
+    "A5103133437"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5013776457",
+    "A5084501146"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5072528272"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5010260222",
+   "A5029462628",
+   3
+  ],
+  [
+   "A5010260222",
+   "A5046381636",
+   1
+  ],
+  [
+   "A5010260222",
+   "A5075964389",
+   3
+  ],
+  [
+   "A5013776457",
+   "A5084501146",
+   3
+  ],
+  [
+   "A5015949165",
+   "A5025279322",
+   1
+  ],
+  [
+   "A5023265280",
+   "A5102018521",
+   5
+  ],
+  [
+   "A5024204335",
+   "A5052244163",
+   2
+  ],
+  [
+   "A5024204335",
+   "A5054337425",
+   3
+  ],
+  [
+   "A5024204335",
+   "A5093305243",
+   3
+  ],
+  [
+   "A5027368787",
+   "A5057696511",
+   2
+  ],
+  [
+   "A5027368787",
+   "A5070471120",
+   2
+  ],
+  [
+   "A5029236569",
+   "A5084536803",
+   2
+  ],
+  [
+   "A5029236569",
+   "A5090065971",
+   2
+  ],
+  [
+   "A5029462628",
+   "A5046381636",
+   1
+  ],
+  [
+   "A5029462628",
+   "A5075964389",
+   9
+  ],
+  [
+   "A5046381636",
+   "A5075964389",
+   1
+  ],
+  [
+   "A5052244163",
+   "A5054337425",
+   2
+  ],
+  [
+   "A5052244163",
+   "A5093305243",
+   2
+  ],
+  [
+   "A5053056520",
+   "A5103133437",
+   8
+  ],
+  [
+   "A5054337425",
+   "A5093305243",
+   3
+  ],
+  [
+   "A5057696511",
+   "A5070471120",
+   2
+  ],
+  [
+   "A5084536803",
+   "A5090065971",
+   3
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5046381636",
+   "name": "Yan-qing Du",
+   "institution": "Xi'an University of Finance and Economics",
+   "fit": {
+    "a1": 0.919
+   },
+   "fit_best": 0.919,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2005-2011, then none until 2021; career counted from 2021; no papers 2023-2025"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3169903795",
+     "title": "Predicting crowdfunding project success based on backers' language preferences",
+     "year": 2021,
+     "sim": 0.86
+    }
+   ]
+  },
+  {
+   "id": "A5057696511",
+   "name": "Michael Wessel",
+   "institution": "Copenhagen Business School",
+   "fit": {
+    "a1": 0.808
+   },
+   "fit_best": 0.808,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 26,
+    "recent_papers": 6,
+    "last_author_share": 0.15,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3127090822",
+     "title": "Creators and Backers in Rewards-Based Crowdfunding: Will Incentive Misalignment Affect Kickstarter’s Sustainability?",
+     "year": 2021,
+     "sim": 0.846
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3213261541",
+     "title": "The \"Love Effect\" in Crowdfunding Markets: How Platform Selective Promotion of Projects Affects Value Creation",
+     "year": 2021,
+     "sim": 0.826
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4280515390",
+     "title": "The role of prototype fidelity in technology crowdfunding",
+     "year": 2022,
+     "sim": 0.808
+    }
+   ]
+  },
+  {
+   "id": "A5029462628",
+   "name": "Qianzhou Du",
+   "institution": "University of Science and Technology of China",
+   "fit": {
+    "a1": 0.775
+   },
+   "fit_best": 0.775,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 14,
+    "last_author_share": 0.11,
+    "supervises": 1,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3169903795",
+     "title": "Predicting crowdfunding project success based on backers' language preferences",
+     "year": 2021,
+     "sim": 0.86
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4395084417",
+     "title": "New model of utility analysis and performance prediction in crowdfunding: A perspective of behavior-related decision",
+     "year": 2024,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4414325455",
+     "title": "Performance of Algorithmic Models and Sensitivity to Crowd Characteristics: Evidence from Cross-Platform Posting",
+     "year": 2025,
+     "sim": 0.781
+    }
+   ]
+  },
+  {
+   "id": "A5052244163",
+   "name": "Noam Katz",
+   "institution": "Ben-Gurion University of the Negev",
+   "fit": {
+    "a1": 0.756
+   },
+   "fit_best": 0.756,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4390149175",
+     "title": "Machine Learning Methods and the Analysis of Threshold and Goldilocks Effects in Reward-Based Crowdfunding",
+     "year": 2023,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399882600",
+     "title": "The power of machine learning methods to predict crowdfunding success: Accounting for complex relationships efficiently",
+     "year": 2024,
+     "sim": 0.811
+    }
+   ]
+  },
+  {
+   "id": "A5024204335",
+   "name": "Ramy Elitzur",
+   "institution": "University of Toronto",
+   "fit": {
+    "a1": 0.742
+   },
+   "fit_best": 0.742,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1988,
+    "career_years": 37,
+    "recent_papers": 10,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4390149175",
+     "title": "Machine Learning Methods and the Analysis of Threshold and Goldilocks Effects in Reward-Based Crowdfunding",
+     "year": 2023,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399882600",
+     "title": "The power of machine learning methods to predict crowdfunding success: Accounting for complex relationships efficiently",
+     "year": 2024,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388845331",
+     "title": "Crowdfunding and too much choice: A recipe for disappointment",
+     "year": 2023,
+     "sim": 0.802
+    }
+   ]
+  },
+  {
+   "id": "A5054337425",
+   "name": "David A. Soberman",
+   "institution": "INSEAD",
+   "fit": {
+    "a1": 0.742
+   },
+   "fit_best": 0.742,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 28,
+    "recent_papers": 9,
+    "last_author_share": 0.54,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4390149175",
+     "title": "Machine Learning Methods and the Analysis of Threshold and Goldilocks Effects in Reward-Based Crowdfunding",
+     "year": 2023,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399882600",
+     "title": "The power of machine learning methods to predict crowdfunding success: Accounting for complex relationships efficiently",
+     "year": 2024,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388845331",
+     "title": "Crowdfunding and too much choice: A recipe for disappointment",
+     "year": 2023,
+     "sim": 0.802
+    }
+   ]
+  },
+  {
+   "id": "A5093305243",
+   "name": "Peri Muttath",
+   "institution": "Israel Innovation Authority",
+   "fit": {
+    "a1": 0.742
+   },
+   "fit_best": 0.742,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 2,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4390149175",
+     "title": "Machine Learning Methods and the Analysis of Threshold and Goldilocks Effects in Reward-Based Crowdfunding",
+     "year": 2023,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399882600",
+     "title": "The power of machine learning methods to predict crowdfunding success: Accounting for complex relationships efficiently",
+     "year": 2024,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388845331",
+     "title": "Crowdfunding and too much choice: A recipe for disappointment",
+     "year": 2023,
+     "sim": 0.802
+    }
+   ]
+  },
+  {
+   "id": "A5072528272",
+   "name": "Jian Ni",
+   "institution": "Virginia Tech",
+   "fit": {
+    "a1": 0.665
+   },
+   "fit_best": 0.665,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 5,
+    "last_author_share": 0.22,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4226090455",
+     "title": "Entrepreneurial Learning and Disincentives in Crowdfunding Markets",
+     "year": 2022,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413774852",
+     "title": "Financing micro-entrepreneurship in online crowdfunding markets: What drives local bias?",
+     "year": 2025,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3082392345",
+     "title": "What Feedback Matters? The Role of Experience in Motivating Crowdsourcing Innovation",
+     "year": 2021,
+     "sim": 0.764
+    }
+   ]
+  },
+  {
+   "id": "A5010260222",
+   "name": "Gang Alan Wang",
+   "institution": "Virginia Tech",
+   "fit": {
+    "a1": 0.655
+   },
+   "fit_best": 0.655,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 20,
+    "last_author_share": 0.22,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3169903795",
+     "title": "Predicting crowdfunding project success based on backers' language preferences",
+     "year": 2021,
+     "sim": 0.86
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387198827",
+     "title": "Competing for Temporary Advantage in a Hypercompetitive Mobile App Market",
+     "year": 2023,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4378619455",
+     "title": "Using supplementary reviews to improve customer requirement identification and product design development",
+     "year": 2023,
+     "sim": 0.71
+    }
+   ]
+  },
+  {
+   "id": "A5027368787",
+   "name": "Carmelo Cennamo",
+   "institution": "Copenhagen Business School",
+   "fit": {
+    "a1": 0.64
+   },
+   "fit_best": 0.64,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 24,
+    "last_author_share": 0.18,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385212592",
+     "title": "How Platform Governance Affects Entrepreneurs’ Capacity to Attract Funding",
+     "year": 2023,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393987326",
+     "title": "Competing for attention on digital platforms: The case of news outlets",
+     "year": 2024,
+     "sim": 0.751
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394788240",
+     "title": "The \"Love Effect\" in Platform Markets: How Selective Promotion of Complements Affects Value Creation",
+     "year": 2024,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5025279322",
+   "name": "Gerard J. Tellis",
+   "institution": "University of Southern California",
+   "fit": {
+    "a1": 0.625
+   },
+   "fit_best": 0.625,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1980,
+    "career_years": 45,
+    "recent_papers": 8,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": "Director of USC Marshall Center for Global Innovation",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399971059",
+     "title": "Cash or Non-Cash? Exploring Ideators’ Incentive Preferences in Crowdsourcing Contests",
+     "year": 2024,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4366487778",
+     "title": "Can AI Help in Ideation? A Theory-Based Model for Idea Screening in Crowdsourcing Contests",
+     "year": 2023,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3134308439",
+     "title": "Machine Learning for Creativity: Using Similarity Networks to Design Better Crowdfunding Projects",
+     "year": 2021,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5023265280",
+   "name": "Hong Huang",
+   "institution": "University of South Florida",
+   "fit": {
+    "a1": 0.612
+   },
+   "fit_best": 0.612,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 10,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4223924503",
+     "title": "Predicting the Entrepreneurial Success of Crowdfunding Campaigns Using Model-Based Machine Learning Methods",
+     "year": 2022,
+     "sim": 0.832
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4382775233",
+     "title": "USING TECHNOLOGY ACCEPTANCE MODEL TO ANALYSE THE SUCCESSFUL CROWDFUNDING LEARNING GAME CAMPAIGNS",
+     "year": 2023,
+     "sim": 0.739
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392590380",
+     "title": "Assessing the Importance of Content Versus Design for Successful Crowdfunding of Health Education Games: Online Survey Study",
+     "year": 2024,
+     "sim": 0.727
+    }
+   ]
+  },
+  {
+   "id": "A5102018521",
+   "name": "Han Yu",
+   "institution": "University of Northern Colorado",
+   "fit": {
+    "a1": 0.612
+   },
+   "fit_best": 0.612,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 20,
+    "recent_papers": 27,
+    "last_author_share": 0.09,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4223924503",
+     "title": "Predicting the Entrepreneurial Success of Crowdfunding Campaigns Using Model-Based Machine Learning Methods",
+     "year": 2022,
+     "sim": 0.832
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4382775233",
+     "title": "USING TECHNOLOGY ACCEPTANCE MODEL TO ANALYSE THE SUCCESSFUL CROWDFUNDING LEARNING GAME CAMPAIGNS",
+     "year": 2023,
+     "sim": 0.739
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392590380",
+     "title": "Assessing the Importance of Content Versus Design for Successful Crowdfunding of Health Education Games: Online Survey Study",
+     "year": 2024,
+     "sim": 0.727
+    }
+   ]
+  },
+  {
+   "id": "A5053056520",
+   "name": "Can Aydın",
+   "institution": "Dokuz Eylül University",
+   "fit": {
+    "a1": 0.59
+   },
+   "fit_best": 0.59,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 13,
+    "last_author_share": 0.23,
+    "supervises": 3,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3207407078",
+     "title": "Do Machine Learning and Business Analytics Approaches Answer the Question of ‘Will Your Kickstarter Project be Successful?",
+     "year": 2021,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389280350",
+     "title": "Feature selection for Turkish Crowdfunding projects with using filtering and wrapping methods",
+     "year": 2023,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4214911255",
+     "title": "Türkiye’de Sosyal ve Dijital Girişimcilik: Veri Kazıma Teknikleriyle Kitle Fonlaması Platformlarının İçerik Analizi",
+     "year": 2022,
+     "sim": 0.722
+    }
+   ]
+  },
+  {
+   "id": "A5103133437",
+   "name": "Murat Kılınç",
+   "institution": "Manisa Celal Bayar University",
+   "fit": {
+    "a1": 0.59
+   },
+   "fit_best": 0.59,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 16,
+    "last_author_share": 0.21,
+    "supervises": 2,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3207407078",
+     "title": "Do Machine Learning and Business Analytics Approaches Answer the Question of ‘Will Your Kickstarter Project be Successful?",
+     "year": 2021,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389280350",
+     "title": "Feature selection for Turkish Crowdfunding projects with using filtering and wrapping methods",
+     "year": 2023,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4214911255",
+     "title": "Türkiye’de Sosyal ve Dijital Girişimcilik: Veri Kazıma Teknikleriyle Kitle Fonlaması Platformlarının İçerik Analizi",
+     "year": 2022,
+     "sim": 0.722
+    }
+   ]
+  },
+  {
+   "id": "A5090065971",
+   "name": "Joyaditya Laik",
+   "institution": "Bucknell University",
+   "fit": {
+    "a1": 0.578
+   },
+   "fit_best": 0.578,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4393341465",
+     "title": "How Do Reputation Concerns Affect the Rule to Promote Campaigns by A Crowdfunding Platform?",
+     "year": 2024,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313564911",
+     "title": "How Does the Rule to Promote Campaigns by a Crowdfunding Platform Affect Target Setting and Sharing of Campaign's Revenues?",
+     "year": 2023,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313356285",
+     "title": "Effect of a Wholesale Price Contract with a 'No-Production' Penalty on the Risk of Delivery Failure in a Crowdfunding Campaign",
+     "year": 2022,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5029236569",
+   "name": "Esther Gal‐Or",
+   "institution": "University of Pittsburgh",
+   "fit": {
+    "a1": 0.551
+   },
+   "fit_best": 0.551,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1980,
+    "career_years": 45,
+    "recent_papers": 8,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4393341465",
+     "title": "How Do Reputation Concerns Affect the Rule to Promote Campaigns by A Crowdfunding Platform?",
+     "year": 2024,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313564911",
+     "title": "How Does the Rule to Promote Campaigns by a Crowdfunding Platform Affect Target Setting and Sharing of Campaign's Revenues?",
+     "year": 2023,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285231657",
+     "title": "Are All Cause Contributions Created Equal? Operational and Competitive Implications of Transactional and Non-Transactional Cause Marketing",
+     "year": 2022,
+     "sim": 0.736
+    }
+   ]
+  },
+  {
+   "id": "A5084536803",
+   "name": "Prakash Mirchandani",
+   "institution": "University of Pittsburgh",
+   "fit": {
+    "a1": 0.544
+   },
+   "fit_best": 0.544,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1979,
+    "career_years": 46,
+    "recent_papers": 5,
+    "last_author_share": 0.45,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4393341465",
+     "title": "How Do Reputation Concerns Affect the Rule to Promote Campaigns by A Crowdfunding Platform?",
+     "year": 2024,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313564911",
+     "title": "How Does the Rule to Promote Campaigns by a Crowdfunding Platform Affect Target Setting and Sharing of Campaign's Revenues?",
+     "year": 2023,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4309625976",
+     "title": "Playing politics or playing right: Impacts of reputation-seeking on short-term disruptions management",
+     "year": 2022,
+     "sim": 0.727
+    }
+   ]
+  },
+  {
+   "id": "A5015949165",
+   "name": "Yanhao “Max” Wei",
+   "institution": "University of Southern California",
+   "fit": {
+    "a1": 0.46
+   },
+   "fit_best": 0.46,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 7,
+    "last_author_share": 0.27,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3134308439",
+     "title": "Machine Learning for Creativity: Using Similarity Networks to Design Better Crowdfunding Projects",
+     "year": 2021,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386089744",
+     "title": "Beauty, Effort, and Earnings: Empirical Evidence from Livestreaming",
+     "year": 2023,
+     "sim": 0.727
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4414537742",
+     "title": "Content Creation Under Reward Income Fluctuations",
+     "year": 2025,
+     "sim": 0.718
+    }
+   ]
+  },
+  {
+   "id": "A5070471120",
+   "name": "Ioanna Constantiou",
+   "institution": "Copenhagen Business School",
+   "fit": {
+    "a1": 0.459
+   },
+   "fit_best": 0.459,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 21,
+    "last_author_share": 0.3,
+    "supervises": 4,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4394788240",
+     "title": "The \"Love Effect\" in Platform Markets: How Selective Promotion of Complements Affects Value Creation",
+     "year": 2024,
+     "sim": 0.748
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4376274121",
+     "title": "Digital competition and user engagement: how do the user engagement strategies of social media platforms contribute to value creation?",
+     "year": 2023,
+     "sim": 0.744
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416006494",
+     "title": "Generative AI’s Impact on Job Crafting and Self-Undermining: Advancing the JD-R Framework",
+     "year": 2025,
+     "sim": 0.737
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5007286511": null,
+  "A5102808849": null
+ },
+ "n_close": 23,
+ "truth_funnel": {
+  "A5007286511": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5102808849": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

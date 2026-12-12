@@ -1,0 +1,1318 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:52:19Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 377,
+  "people_scored": 25,
+  "cost_usd": 0.0,
+  "seconds": 0.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 184,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.04,
+   "embedding_only": 0.02,
+   "search_works_embed": 0.1,
+   "score": 0.06,
+   "entities": 0.02,
+   "seniority": 0.0,
+   "network": 0.0,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.19,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Should organisations force business units to use shared IT resources, or should business units, notwithstanding the potential for duplication and higher costs, be allowed to select their own IT resources? If successful, efforts to expand IT resource relatedness will increase the sharing of IT resources across business units leading to higher business unit agility. Alternatively, forced IT resource sharing could remove IT optionality, thereby impeding business unit operations and agility. To investigate these opposing viewpoints, we consider how systems of complements involving three distinct IT resource classes (IT infrastructure, applications, and data) affect business unit agility. Which IT resources are shared matters as the complementarity effects from sharing various IT resources may be different from the marginal effects of sharing just one type of IT resource. We investigate these arguments using data from 120 organisations. Analysis shows that sharing applications and data enables business unit agility, while sharing IT infrastructure hurts business unit agility. Follow-up qualitative interviews with senior IT executives support and extend these findings. In combination, the results of our quantitative and qualitative studies enhance our understanding of how IT resource relatedness influences business unit agility, contingent on both the level and type of IT resource sharing.",
+   "papers_found": 50,
+   "n_close": 22,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 22 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5009684790",
+   "A5014756779",
+   "A5089265601",
+   "A5060520833",
+   "A5074421171",
+   "A5054072166",
+   "A5033928643",
+   "A5073932308",
+   "A5036432266",
+   "A5011994101"
+  ]
+ },
+ "top_overall": [
+  "A5009684790",
+  "A5014756779",
+  "A5089265601",
+  "A5060520833",
+  "A5074421171",
+  "A5054072166",
+  "A5011994101",
+  "A5073932308",
+  "A5036432266",
+  "A5026214580",
+  "A5033928643",
+  "A5020828420",
+  "A5014732362",
+  "A5056614332",
+  "A5101711828",
+  "A5010621091",
+  "A5033291831",
+  "A5036039402",
+  "A5039455949",
+  "A5080893310"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5009684790"
+   ],
+   "covers": {
+    "a1": "A5009684790"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5009684790",
+    "A5014756779",
+    "A5089265601",
+    "A5026214580"
+   ],
+   "covers": {
+    "a1": "A5009684790"
+   },
+   "missing": [],
+   "early_pick": "A5026214580"
+  },
+  "collaborator": {
+   "members": [
+    "A5009684790"
+   ],
+   "covers": {
+    "a1": "A5009684790"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5009684790",
+    "A5014756779",
+    "A5060520833",
+    "A5089265601"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5025286277",
+    "A5036039402",
+    "A5039455949",
+    "A5060249910"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5033928643",
+    "A5054072166",
+    "A5074421171"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5033291831",
+    "A5080893310",
+    "A5101711828"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5036432266",
+    "A5073932308"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5011994101",
+    "A5026214580"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5010621091",
+    "A5056614332"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5014732362",
+    "A5020828420"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5009684790",
+   "A5014756779",
+   6
+  ],
+  [
+   "A5009684790",
+   "A5060520833",
+   3
+  ],
+  [
+   "A5009684790",
+   "A5089265601",
+   6
+  ],
+  [
+   "A5010621091",
+   "A5056614332",
+   6
+  ],
+  [
+   "A5011994101",
+   "A5026214580",
+   1
+  ],
+  [
+   "A5014732362",
+   "A5020828420",
+   4
+  ],
+  [
+   "A5014756779",
+   "A5060520833",
+   3
+  ],
+  [
+   "A5014756779",
+   "A5089265601",
+   6
+  ],
+  [
+   "A5025286277",
+   "A5036039402",
+   1
+  ],
+  [
+   "A5025286277",
+   "A5039455949",
+   1
+  ],
+  [
+   "A5025286277",
+   "A5060249910",
+   1
+  ],
+  [
+   "A5033291831",
+   "A5080893310",
+   1
+  ],
+  [
+   "A5033291831",
+   "A5101711828",
+   8
+  ],
+  [
+   "A5033928643",
+   "A5054072166",
+   17
+  ],
+  [
+   "A5033928643",
+   "A5074421171",
+   4
+  ],
+  [
+   "A5036039402",
+   "A5039455949",
+   1
+  ],
+  [
+   "A5036039402",
+   "A5060249910",
+   1
+  ],
+  [
+   "A5036432266",
+   "A5073932308",
+   6
+  ],
+  [
+   "A5039455949",
+   "A5060249910",
+   1
+  ],
+  [
+   "A5054072166",
+   "A5074421171",
+   6
+  ],
+  [
+   "A5060520833",
+   "A5089265601",
+   3
+  ],
+  [
+   "A5080893310",
+   "A5101711828",
+   3
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5009684790",
+   "name": "Tim R. Coltman",
+   "institution": "University of Waikato",
+   "fit": {
+    "a1": 0.928
+   },
+   "fit_best": 0.928,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 6,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4312914069",
+     "title": "How Do Shared IT Applications Influence Agility? Theory and Evidence of a Convex Relationship",
+     "year": 2022,
+     "sim": 0.876
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3004589344",
+     "title": "Digital Infrastructure, Business Unit Competitiveness, and Firm Performance Growth: The Moderating Effects of Business Unit IT Autonomy",
+     "year": 2020,
+     "sim": 0.853
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4220652549",
+     "title": "Conditional paths to business unit agility: corporate IT platforms and the moderating role of business unit IT autonomy",
+     "year": 2022,
+     "sim": 0.839
+    }
+   ]
+  },
+  {
+   "id": "A5014756779",
+   "name": "Paul P. Tallon",
+   "institution": "Loyola University Maryland",
+   "fit": {
+    "a1": 0.928
+   },
+   "fit_best": 0.928,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 29,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4312914069",
+     "title": "How Do Shared IT Applications Influence Agility? Theory and Evidence of a Convex Relationship",
+     "year": 2022,
+     "sim": 0.876
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3004589344",
+     "title": "Digital Infrastructure, Business Unit Competitiveness, and Firm Performance Growth: The Moderating Effects of Business Unit IT Autonomy",
+     "year": 2020,
+     "sim": 0.853
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4220652549",
+     "title": "Conditional paths to business unit agility: corporate IT platforms and the moderating role of business unit IT autonomy",
+     "year": 2022,
+     "sim": 0.839
+    }
+   ]
+  },
+  {
+   "id": "A5089265601",
+   "name": "Magno Queiroz",
+   "institution": "Florida Atlantic University",
+   "fit": {
+    "a1": 0.928
+   },
+   "fit_best": 0.928,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4312914069",
+     "title": "How Do Shared IT Applications Influence Agility? Theory and Evidence of a Convex Relationship",
+     "year": 2022,
+     "sim": 0.876
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3004589344",
+     "title": "Digital Infrastructure, Business Unit Competitiveness, and Firm Performance Growth: The Moderating Effects of Business Unit IT Autonomy",
+     "year": 2020,
+     "sim": 0.853
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4220652549",
+     "title": "Conditional paths to business unit agility: corporate IT platforms and the moderating role of business unit IT autonomy",
+     "year": 2022,
+     "sim": 0.839
+    }
+   ]
+  },
+  {
+   "id": "A5060520833",
+   "name": "Rajeev Sharma",
+   "institution": "University of Waikato",
+   "fit": {
+    "a1": 0.843
+   },
+   "fit_best": 0.843,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 16,
+    "last_author_share": 0.56,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 1983-1986, then none until 1996; career counted from 1996"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3004589344",
+     "title": "Digital Infrastructure, Business Unit Competitiveness, and Firm Performance Growth: The Moderating Effects of Business Unit IT Autonomy",
+     "year": 2020,
+     "sim": 0.853
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4220652549",
+     "title": "Conditional paths to business unit agility: corporate IT platforms and the moderating role of business unit IT autonomy",
+     "year": 2022,
+     "sim": 0.839
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3082289394",
+     "title": "Aligning the IT portfolio with business strategy: Evidence for complementarity of corporate and business unit alignment",
+     "year": 2020,
+     "sim": 0.813
+    }
+   ]
+  },
+  {
+   "id": "A5074421171",
+   "name": "Nianxin Wang",
+   "institution": "Jiangsu University of Science and Technology",
+   "fit": {
+    "a1": 0.813
+   },
+   "fit_best": 0.813,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 26,
+    "last_author_share": 0.3,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4213138668",
+     "title": "Juggling Information Technology (IT) Exploration and Exploitation: A Proportional Balance View of IT Ambidexterity",
+     "year": 2022,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4323519857",
+     "title": "Effects of Intellectual and Social Alignment on Organizational Agility: A Configurational Theory Approach",
+     "year": 2023,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4383619160",
+     "title": "Growing user base in the early stage of sharing economy platforms: An integration of competitive repertoire and institutional legitimacy theories",
+     "year": 2023,
+     "sim": 0.781
+    }
+   ]
+  },
+  {
+   "id": "A5054072166",
+   "name": "Huigang Liang",
+   "institution": "University of Memphis",
+   "fit": {
+    "a1": 0.809
+   },
+   "fit_best": 0.809,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 27,
+    "last_author_share": 0.38,
+    "supervises": 7,
+    "orcid_title": "Professor, Chair of Excellence",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4213138668",
+     "title": "Juggling Information Technology (IT) Exploration and Exploitation: A Proportional Balance View of IT Ambidexterity",
+     "year": 2022,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4323519857",
+     "title": "Effects of Intellectual and Social Alignment on Organizational Agility: A Configurational Theory Approach",
+     "year": 2023,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400803171",
+     "title": "How Mergers and Acquisitions Increase Data Breaches: A Complexity Perspective",
+     "year": 2023,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5033928643",
+   "name": "Yajiong Xue",
+   "institution": "East Carolina University",
+   "fit": {
+    "a1": 0.732
+   },
+   "fit_best": 0.732,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 16,
+    "last_author_share": 0.43,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4213138668",
+     "title": "Juggling Information Technology (IT) Exploration and Exploitation: A Proportional Balance View of IT Ambidexterity",
+     "year": 2022,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400803171",
+     "title": "How Mergers and Acquisitions Increase Data Breaches: A Complexity Perspective",
+     "year": 2023,
+     "sim": 0.776
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4214692457",
+     "title": "How Does Knowledge Sharing Improve Global Virtual Team Performance?",
+     "year": 2022,
+     "sim": 0.761
+    }
+   ]
+  },
+  {
+   "id": "A5073932308",
+   "name": "Karl Werder",
+   "institution": "University of Cologne",
+   "fit": {
+    "a1": 0.715
+   },
+   "fit_best": 0.715,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 10,
+    "last_author_share": 0.32,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1975, then none until 2013; career counted from 2013"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3147228407",
+     "title": "A Three-Pronged View on Organizational Agility",
+     "year": 2021,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4307441043",
+     "title": "A meta-analysis on the effects of IT capability toward agility and performance: New directions for information systems research",
+     "year": 2022,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389214972",
+     "title": "Configuring alliance portfolios for digital innovation",
+     "year": 2023,
+     "sim": 0.777
+    }
+   ]
+  },
+  {
+   "id": "A5036432266",
+   "name": "Janek Richter",
+   "institution": "University of Cologne",
+   "fit": {
+    "a1": 0.705
+   },
+   "fit_best": 0.705,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 3,
+    "last_author_share": 0.3,
+    "supervises": 2,
+    "orcid_title": "Assistant Professor",
+    "note": "possible merged profile: 1 paper(s) in 1999, then none until 2013; career counted from 2013"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3147228407",
+     "title": "A Three-Pronged View on Organizational Agility",
+     "year": 2021,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4307441043",
+     "title": "A meta-analysis on the effects of IT capability toward agility and performance: New directions for information systems research",
+     "year": 2022,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3026277006",
+     "title": "EXPLORING ALIGNMENT PRACTICES IN DIGITAL TRANSFORMATION: A DYNAMIC CAPABILITIES PERSPECTIVE",
+     "year": 2020,
+     "sim": 0.764
+    }
+   ]
+  },
+  {
+   "id": "A5011994101",
+   "name": "Yeming Yale Gong",
+   "institution": "École de management de Lyon",
+   "fit": {
+    "a1": 0.696
+   },
+   "fit_best": 0.696,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 63,
+    "last_author_share": 0.28,
+    "supervises": 5,
+    "orcid_title": "Full Professor of Management Science; Institute Head of AIM (Artificial Intelligence and  Management) Institute;Director",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4381053282",
+     "title": "Balancing structural IT capabilities for organizational agility in digital transformation: a resource orchestration view",
+     "year": 2023,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4367042896",
+     "title": "Operations research on the sharing economy: A bibliometric analysis and literature review",
+     "year": 2023,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402240481",
+     "title": "How subsidiaries differ in IT-enabled supply chain integration: The role of multinational firms’ cultural and geographical distance",
+     "year": 2024,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5026214580",
+   "name": "Peiran Gao",
+   "institution": "Huazhong University of Science and Technology",
+   "fit": {
+    "a1": 0.686
+   },
+   "fit_best": 0.686,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2012, then none until 2019; career counted from 2019; no papers 2022-2024"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3016258473",
+     "title": "Effects of technical IT capabilities on organizational agility: The moderating role of IT business spanning capability",
+     "year": 2020,
+     "sim": 0.854
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3081981648",
+     "title": "Effect of authoritarian leadership on user resistance to change: evidence from IS project implementation in China",
+     "year": 2020,
+     "sim": 0.715
+    }
+   ]
+  },
+  {
+   "id": "A5056614332",
+   "name": "Robert Obermaier",
+   "institution": "University of Passau",
+   "fit": {
+    "a1": 0.676
+   },
+   "fit_best": 0.676,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 19,
+    "last_author_share": 0.48,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4286110986",
+     "title": "Lost in translation: IT business value research and resource complementarity—an integrative framework, shortcomings and future research directions",
+     "year": 2022,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4409712559",
+     "title": "IT-Risikoereignisse und deren Auswirkung auf den Marktwert von Unternehmen: Aktueller Stand und Forschungsbedarfe",
+     "year": 2024,
+     "sim": 0.766
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3026785539",
+     "title": "Trapped in the supply Chain: the Digital Servitization of an Industrial supplier - out of the frying Pan into the Fire?",
+     "year": 2020,
+     "sim": 0.753
+    }
+   ]
+  },
+  {
+   "id": "A5010621091",
+   "name": "Stefan Schweikl",
+   "institution": "University of Passau",
+   "fit": {
+    "a1": 0.65
+   },
+   "fit_best": 0.65,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 3,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4286110986",
+     "title": "Lost in translation: IT business value research and resource complementarity—an integrative framework, shortcomings and future research directions",
+     "year": 2022,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3026785539",
+     "title": "Trapped in the supply Chain: the Digital Servitization of an Industrial supplier - out of the frying Pan into the Fire?",
+     "year": 2020,
+     "sim": 0.753
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413761736",
+     "title": "Zur Bedeutung von Solows Paradoxon: Empirische Evidenz und ihre Übertragbarkeit auf Digitalisierungsinvestitionen in einer Industrie 4.0",
+     "year": 2023,
+     "sim": 0.741
+    }
+   ]
+  },
+  {
+   "id": "A5036039402",
+   "name": "Moustafa Elazhary",
+   "institution": "University of Ljubljana",
+   "fit": {
+    "a1": 0.65
+   },
+   "fit_best": 0.65,
+   "whole_rank": 22,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4223547117",
+     "title": "How Information Technology Governance Influences Organizational Agility: The Role of Market Turbulence",
+     "year": 2022,
+     "sim": 0.832
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3033971055",
+     "title": "Dynamic capabilities of big data analytics and its impact on firm performance",
+     "year": 2020,
+     "sim": 0.728
+    }
+   ]
+  },
+  {
+   "id": "A5039455949",
+   "name": "Aleš Popovič",
+   "institution": "NEOMA Business School",
+   "fit": {
+    "a1": 0.613
+   },
+   "fit_best": 0.613,
+   "whole_rank": 22,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 18,
+    "last_author_share": 0.32,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4223547117",
+     "title": "How Information Technology Governance Influences Organizational Agility: The Role of Market Turbulence",
+     "year": 2022,
+     "sim": 0.832
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3200219929",
+     "title": "Absorbed in technology but digitally overloaded: Interplay effects on gig workers’ burnout and creativity",
+     "year": 2021,
+     "sim": 0.736
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3176019953",
+     "title": "Why do organizations leverage social media to create business value? An external factor-centric empirical investigation",
+     "year": 2021,
+     "sim": 0.734
+    }
+   ]
+  },
+  {
+   "id": "A5020828420",
+   "name": "Abdellah El Manouar",
+   "institution": "Mohammed V University",
+   "fit": {
+    "a1": 0.553
+   },
+   "fit_best": 0.553,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 1,
+    "last_author_share": 0.54,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3003552717",
+     "title": "Organizational Agility and the Complementary Enabling Role of IT and Human Resources: Proposition of a New Framework",
+     "year": 2020,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3004138109",
+     "title": "Creating Shared Value Through Information Technologies",
+     "year": 2020,
+     "sim": 0.75
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3211345348",
+     "title": "An integrated human-AI Framework towards organizational agility and sustainable performance",
+     "year": 2021,
+     "sim": 0.739
+    }
+   ]
+  },
+  {
+   "id": "A5101711828",
+   "name": "Jie Zhen",
+   "institution": "Chongqing Technology and Business University",
+   "fit": {
+    "a1": 0.551
+   },
+   "fit_best": 0.551,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 4,
+    "last_author_share": 0.23,
+    "supervises": 1,
+    "orcid_title": "Director of Enterprise Development Research Institute",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3128495152",
+     "title": "Impact of IT governance mechanisms on organizational agility and the role of top management support and IT ambidexterity",
+     "year": 2021,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3135401580",
+     "title": "Impact of organizational inertia on organizational agility: the role of IT ambidexterity",
+     "year": 2021,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3196904344",
+     "title": "The Relationship between Intellectual Property Risk and Stability of Asymmetric Research and Development Alliance",
+     "year": 2021,
+     "sim": 0.719
+    }
+   ]
+  },
+  {
+   "id": "A5033291831",
+   "name": "Zongxiao Xie",
+   "institution": "Nankai University",
+   "fit": {
+    "a1": 0.55
+   },
+   "fit_best": 0.55,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 4,
+    "last_author_share": 0.22,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3128495152",
+     "title": "Impact of IT governance mechanisms on organizational agility and the role of top management support and IT ambidexterity",
+     "year": 2021,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3135401580",
+     "title": "Impact of organizational inertia on organizational agility: the role of IT ambidexterity",
+     "year": 2021,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4280498893",
+     "title": "The Impact of Challenge Information Security Stress on Information Security Policy Compliance: The Mediating Roles of Emotions",
+     "year": 2022,
+     "sim": 0.718
+    }
+   ]
+  },
+  {
+   "id": "A5014732362",
+   "name": "Mohamed Amine Marhraoui",
+   "institution": "Mohammed V University",
+   "fit": {
+    "a1": 0.528
+   },
+   "fit_best": 0.528,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Professor Researcher",
+    "note": "ORCID title 'Professor Researcher' does not fit an early-career band; check the profile"
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3003552717",
+     "title": "Organizational Agility and the Complementary Enabling Role of IT and Human Resources: Proposition of a New Framework",
+     "year": 2020,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3211345348",
+     "title": "An integrated human-AI Framework towards organizational agility and sustainable performance",
+     "year": 2021,
+     "sim": 0.739
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3197260499",
+     "title": "Critical Success Factors for Organizational Agility: Q-Study and the Place of IT",
+     "year": 2021,
+     "sim": 0.724
+    }
+   ]
+  },
+  {
+   "id": "A5080893310",
+   "name": "Cejun Cao",
+   "institution": "Chongqing Technology and Business University",
+   "fit": {
+    "a1": 0.421
+   },
+   "fit_best": 0.421,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 9,
+    "last_author_share": 0.16,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3135401580",
+     "title": "Impact of organizational inertia on organizational agility: the role of IT ambidexterity",
+     "year": 2021,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405408930",
+     "title": "Blockchain technology adoption mechanism for semiconductor chip supply chains considering information disclosure under cost-sharing contract",
+     "year": 2024,
+     "sim": 0.708
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3118734113",
+     "title": "Mechanism of User Participation in Co‐creation Community: A Network Evolutionary Game Method",
+     "year": 2021,
+     "sim": 0.705
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5089265601": 3,
+  "A5014756779": 2,
+  "A5009684790": 1,
+  "A5057951973": null,
+  "A5060520833": 4
+ },
+ "n_close": 22,
+ "truth_funnel": {
+  "A5089265601": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5014756779": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5009684790": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5057951973": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5060520833": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  }
+ }
+}

@@ -1,0 +1,1275 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:52:02Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 373,
+  "people_scored": 25,
+  "cost_usd": 0.0,
+  "seconds": 0.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 125,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.04,
+   "embedding_only": 0.02,
+   "search_works_embed": 0.08,
+   "score": 0.03,
+   "entities": 0.09,
+   "seniority": 0.01,
+   "network": 0.0,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.22,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Blockchain-based cryptocurrencies have generated substantially divergent views, opinions, and interpretations about their fundamental nature, sense, and purpose compared to other IT. This study examines what these varying interpretations are and how they influence business decision-makers’ perceptions and acceptance of Bitcoin, the most prominent cryptocurrency, specifically. Drawing on Bijker’s socio-constructivist concepts of “frames”, and using a case study of Bitcoin acceptance, we make two key contributions. First, we identify seven distinct frames used in the cryptocurrency context: currency, asset, novelty, ideological, socio-cultural, business, and IT tool frames of reference. We theorise how these frames emerge from prior frames, drawing on different reference points, foreground or background facets of Bitcoin, and hence lead to constructions of “Bitcoin-as-X” and acceptance or rejection in both conceptual and practical terms. Second, the paper provides an exemplar of how any digital phenomena with ambivalent or conflicting assessments can be studied in general. We conclude by discussing implications for theory and practice.",
+   "papers_found": 50,
+   "n_close": 21,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 21 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5058347359",
+   "A5045871781",
+   "A5034297885",
+   "A5008160637",
+   "A5068014045",
+   "A5089140283",
+   "A5108130496",
+   "A5034064496",
+   "A5080469869",
+   "A5076156332"
+  ]
+ },
+ "top_overall": [
+  "A5034297885",
+  "A5020854111",
+  "A5100686961",
+  "A5100744818",
+  "A5008160637",
+  "A5058347359",
+  "A5108130496",
+  "A5045871781",
+  "A5068014045",
+  "A5089140283",
+  "A5010060618",
+  "A5015470565",
+  "A5052641853",
+  "A5064751179",
+  "A5018156710",
+  "A5087535608",
+  "A5034064496",
+  "A5080469869",
+  "A5076156332",
+  "A5067714326"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5100744818"
+   ],
+   "covers": {
+    "a1": "A5100744818"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5034297885",
+    "A5058347359",
+    "A5045871781"
+   ],
+   "covers": {
+    "a1": "A5058347359"
+   },
+   "missing": [],
+   "early_pick": "A5034297885"
+  },
+  "collaborator": {
+   "members": [
+    "A5034297885"
+   ],
+   "covers": {
+    "a1": "A5034297885"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5015470565",
+    "A5034297885",
+    "A5052641853",
+    "A5064751179"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5018156710",
+    "A5068014045",
+    "A5087535608",
+    "A5089140283"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5010060618",
+    "A5020854111",
+    "A5100686961",
+    "A5100744818"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5034064496",
+    "A5044997809",
+    "A5080469869"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5045871781",
+    "A5058347359"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5008160637",
+    "A5108130496"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5076156332"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5067714326"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5008160637",
+   "A5108130496",
+   2
+  ],
+  [
+   "A5010060618",
+   "A5020854111",
+   3
+  ],
+  [
+   "A5010060618",
+   "A5100686961",
+   3
+  ],
+  [
+   "A5010060618",
+   "A5100744818",
+   2
+  ],
+  [
+   "A5015470565",
+   "A5034297885",
+   1
+  ],
+  [
+   "A5015470565",
+   "A5052641853",
+   4
+  ],
+  [
+   "A5015470565",
+   "A5064751179",
+   1
+  ],
+  [
+   "A5018156710",
+   "A5068014045",
+   1
+  ],
+  [
+   "A5018156710",
+   "A5087535608",
+   1
+  ],
+  [
+   "A5018156710",
+   "A5089140283",
+   1
+  ],
+  [
+   "A5020854111",
+   "A5100686961",
+   9
+  ],
+  [
+   "A5020854111",
+   "A5100744818",
+   5
+  ],
+  [
+   "A5034064496",
+   "A5044997809",
+   1
+  ],
+  [
+   "A5034064496",
+   "A5080469869",
+   1
+  ],
+  [
+   "A5034297885",
+   "A5052641853",
+   1
+  ],
+  [
+   "A5034297885",
+   "A5064751179",
+   1
+  ],
+  [
+   "A5044997809",
+   "A5080469869",
+   1
+  ],
+  [
+   "A5045871781",
+   "A5058347359",
+   10
+  ],
+  [
+   "A5052641853",
+   "A5064751179",
+   12
+  ],
+  [
+   "A5068014045",
+   "A5087535608",
+   1
+  ],
+  [
+   "A5068014045",
+   "A5089140283",
+   8
+  ],
+  [
+   "A5087535608",
+   "A5089140283",
+   1
+  ],
+  [
+   "A5100686961",
+   "A5100744818",
+   5
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5058347359",
+   "name": "Jens Mattke",
+   "institution": "University of Bamberg",
+   "fit": {
+    "a1": 0.828
+   },
+   "fit_best": 0.828,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 5,
+    "last_author_share": 0.05,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3043669017",
+     "title": "Bitcoin investment: a mixed methods study of investment motivations",
+     "year": 2020,
+     "sim": 0.875
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3099260652",
+     "title": "Security Token Offerings: A Risk as Feelings Theoretic Perspective on Investment",
+     "year": 2020,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4293071612",
+     "title": "E-Commerce in the Age of Blockchain and Digital Advertising",
+     "year": 2022,
+     "sim": 0.781
+    }
+   ]
+  },
+  {
+   "id": "A5045871781",
+   "name": "Lea Reis",
+   "institution": "University of Bamberg",
+   "fit": {
+    "a1": 0.809
+   },
+   "fit_best": 0.809,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 7,
+    "last_author_share": 0.12,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3043669017",
+     "title": "Bitcoin investment: a mixed methods study of investment motivations",
+     "year": 2020,
+     "sim": 0.875
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3099260652",
+     "title": "Security Token Offerings: A Risk as Feelings Theoretic Perspective on Investment",
+     "year": 2020,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3034009509",
+     "title": "Is Cryptocurrency Money? Three Empirical Studies Analyzing Medium of Exchange, Store of Value and Unit of Account",
+     "year": 2020,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5034297885",
+   "name": "Tok Hao Goh",
+   "institution": null,
+   "fit": {
+    "a1": 0.792
+   },
+   "fit_best": 0.792,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3093683350",
+     "title": "Embracing Bitcoin: users’ perceived security and trust",
+     "year": 2020,
+     "sim": 0.828
+    }
+   ]
+  },
+  {
+   "id": "A5008160637",
+   "name": "Sandeep Kumar Panda",
+   "institution": "ICFAI Foundation for Higher Education",
+   "fit": {
+    "a1": 0.779
+   },
+   "fit_best": 0.779,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 45,
+    "last_author_share": 0.45,
+    "supervises": 8,
+    "orcid_title": "Professor and Associate Dean",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4320037297",
+     "title": "Blockchain: A Study of New Business Model",
+     "year": 2023,
+     "sim": 0.839
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4320037305",
+     "title": "Bitcoin: Beginning of the Cryptocurrency Era",
+     "year": 2023,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4320037287",
+     "title": "Recent Advances in Blockchain Technology: Real-World Applications",
+     "year": 2023,
+     "sim": 0.79
+    }
+   ]
+  },
+  {
+   "id": "A5068014045",
+   "name": "Paul J. Ennis",
+   "institution": "University College Dublin",
+   "fit": {
+    "a1": 0.744
+   },
+   "fit_best": 0.744,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 17,
+    "last_author_share": 0.4,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3174916348",
+     "title": "BLOCKOCRACIES AND TOKEN ECONOMIES: THE ETHEREUM IMAGINARY",
+     "year": 2021,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4310203512",
+     "title": "The dynamic imaginaries of the Ethereum project",
+     "year": 2022,
+     "sim": 0.816
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399669830",
+     "title": "Introduction to Web3: The New Cultural Economy",
+     "year": 2024,
+     "sim": 0.789
+    }
+   ]
+  },
+  {
+   "id": "A5089140283",
+   "name": "Donncha Kavanagh",
+   "institution": "University College Dublin",
+   "fit": {
+    "a1": 0.744
+   },
+   "fit_best": 0.744,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 30,
+    "recent_papers": 8,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": "Full Professor of Information & Organisation",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3174916348",
+     "title": "BLOCKOCRACIES AND TOKEN ECONOMIES: THE ETHEREUM IMAGINARY",
+     "year": 2021,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4310203512",
+     "title": "The dynamic imaginaries of the Ethereum project",
+     "year": 2022,
+     "sim": 0.816
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399669830",
+     "title": "Introduction to Web3: The New Cultural Economy",
+     "year": 2024,
+     "sim": 0.789
+    }
+   ]
+  },
+  {
+   "id": "A5108130496",
+   "name": "A. R. Sathya",
+   "institution": "ICFAI Foundation for Higher Education",
+   "fit": {
+    "a1": 0.7
+   },
+   "fit_best": 0.7,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4320037305",
+     "title": "Bitcoin: Beginning of the Cryptocurrency Era",
+     "year": 2023,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4320040737",
+     "title": "Blockchain: The Foundation of Trust in Metaverse",
+     "year": 2023,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3115113661",
+     "title": "Blockchain Technology",
+     "year": 2020,
+     "sim": 0.754
+    }
+   ]
+  },
+  {
+   "id": "A5034064496",
+   "name": "Nazrul‘Aini Abenoh",
+   "institution": "Multimedia University",
+   "fit": {
+    "a1": 0.62
+   },
+   "fit_best": 0.62,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3138871850",
+     "title": "Generations Y and X Perception Towards Bitcoin in Malaysia",
+     "year": 2021,
+     "sim": 0.785
+    }
+   ]
+  },
+  {
+   "id": "A5080469869",
+   "name": "Amjad Gafar",
+   "institution": "Multimedia University",
+   "fit": {
+    "a1": 0.62
+   },
+   "fit_best": 0.62,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3138871850",
+     "title": "Generations Y and X Perception Towards Bitcoin in Malaysia",
+     "year": 2021,
+     "sim": 0.785
+    }
+   ]
+  },
+  {
+   "id": "A5076156332",
+   "name": "Adam S. Hayes",
+   "institution": "Hebrew University of Jerusalem",
+   "fit": {
+    "a1": 0.608
+   },
+   "fit_best": 0.608,
+   "whole_rank": 22,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 9,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Professor of Sociology",
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385459391",
+     "title": "Competing imaginaries: Crypto‐utopianism and the material forces of Bitcoin mining",
+     "year": 2023,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4200592732",
+     "title": "World monies or money-worlds: A new perspective on cryptocurrencies and their moneyness",
+     "year": 2021,
+     "sim": 0.766
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3018850935",
+     "title": "Earmarking Risk: Relational Investing and Portfolio Choice",
+     "year": 2020,
+     "sim": 0.75
+    }
+   ]
+  },
+  {
+   "id": "A5020854111",
+   "name": "Amna Younis",
+   "institution": "University of Science and Technology of China",
+   "fit": {
+    "a1": 0.536
+   },
+   "fit_best": 0.536,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 0,
+    "last_author_share": 0.22,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3048025209",
+     "title": "Investigating the repurchase intention of Bitcoin: empirical evidence from China",
+     "year": 2020,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3138536154",
+     "title": "Investigating the Adoption Factors of Cryptocurrencies—A Case of Bitcoin: Empirical Evidence From China",
+     "year": 2021,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3083492200",
+     "title": "Impact of shared goals on knowledge hiding behavior: the moderating role of trust",
+     "year": 2020,
+     "sim": 0.708
+    }
+   ]
+  },
+  {
+   "id": "A5100686961",
+   "name": "Muhammad Athar Nadeem",
+   "institution": "University of Science and Technology of China",
+   "fit": {
+    "a1": 0.536
+   },
+   "fit_best": 0.536,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 3,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3048025209",
+     "title": "Investigating the repurchase intention of Bitcoin: empirical evidence from China",
+     "year": 2020,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3138536154",
+     "title": "Investigating the Adoption Factors of Cryptocurrencies—A Case of Bitcoin: Empirical Evidence From China",
+     "year": 2021,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3083492200",
+     "title": "Impact of shared goals on knowledge hiding behavior: the moderating role of trust",
+     "year": 2020,
+     "sim": 0.708
+    }
+   ]
+  },
+  {
+   "id": "A5100744818",
+   "name": "Zhiying Liu",
+   "institution": "University of Science and Technology of China",
+   "fit": {
+    "a1": 0.536
+   },
+   "fit_best": 0.536,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 6,
+    "last_author_share": 0.17,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2000, then none until 2006; career counted from 2006"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3048025209",
+     "title": "Investigating the repurchase intention of Bitcoin: empirical evidence from China",
+     "year": 2020,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3138536154",
+     "title": "Investigating the Adoption Factors of Cryptocurrencies—A Case of Bitcoin: Empirical Evidence From China",
+     "year": 2021,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3083492200",
+     "title": "Impact of shared goals on knowledge hiding behavior: the moderating role of trust",
+     "year": 2020,
+     "sim": 0.708
+    }
+   ]
+  },
+  {
+   "id": "A5067714326",
+   "name": "Alessandro Cascavilla",
+   "institution": "Unitelma Sapienza University",
+   "fit": {
+    "a1": 0.512
+   },
+   "fit_best": 0.512,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 12,
+    "last_author_share": 0.11,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4392303270",
+     "title": "Between money and speculative asset: The role of financial literacy on the perception towards Bitcoin in Italy",
+     "year": 2024,
+     "sim": 0.84
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380087846",
+     "title": "Tax morale and social capital: An empirical investigation among European citizens",
+     "year": 2023,
+     "sim": 0.689
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388120224",
+     "title": "Negotiated transfer pricing and uncertain regulation: a simulated trust game approach",
+     "year": 2023,
+     "sim": 0.657
+    }
+   ]
+  },
+  {
+   "id": "A5018156710",
+   "name": "Gianluca Miscione",
+   "institution": "University College Dublin",
+   "fit": {
+    "a1": 0.509
+   },
+   "fit_best": 0.509,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 8,
+    "last_author_share": 0.27,
+    "supervises": 1,
+    "orcid_title": "Researcher",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3034219685",
+     "title": "Decision Problems in Blockchain Governance: Old Wine in New Bottles or Walking in Someone Else’s Shoes?",
+     "year": 2020,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W2990725183",
+     "title": "Authenticating Deeds/Organizing Society",
+     "year": 2020,
+     "sim": 0.748
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3091999670",
+     "title": "Sources of Cryptocurrency Value Systems: The Case of Bitcoin",
+     "year": 2020,
+     "sim": 0.737
+    }
+   ]
+  },
+  {
+   "id": "A5015470565",
+   "name": "Chai‐Aun Ooi",
+   "institution": "Universiti Utara Malaysia",
+   "fit": {
+    "a1": 0.507
+   },
+   "fit_best": 0.507,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 11,
+    "last_author_share": 0.2,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3093683350",
+     "title": "Embracing Bitcoin: users’ perceived security and trust",
+     "year": 2020,
+     "sim": 0.828
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4321381105",
+     "title": "Does Electronic Payment Services Create Value to Bank Performance? Evidence from Southeast Asia",
+     "year": 2022,
+     "sim": 0.698
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283384737",
+     "title": "Corporate Governance Code Revisions, Corporate Social Performance and Firm Value: International Evidence",
+     "year": 2022,
+     "sim": 0.667
+    }
+   ]
+  },
+  {
+   "id": "A5087535608",
+   "name": "Stephen C. Wingreen",
+   "institution": "University of Canterbury",
+   "fit": {
+    "a1": 0.476
+   },
+   "fit_best": 0.476,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 8,
+    "last_author_share": 0.38,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3029128488",
+     "title": "The DAO Controversy: The Case for a New Species of Corporate Governance?",
+     "year": 2020,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385380661",
+     "title": "Towards CRISP‐BC: 3TIC specification framework for Blockchain use‐cases",
+     "year": 2023,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3091999670",
+     "title": "Sources of Cryptocurrency Value Systems: The Case of Bitcoin",
+     "year": 2020,
+     "sim": 0.737
+    }
+   ]
+  },
+  {
+   "id": "A5052641853",
+   "name": "Say Keat Ooi",
+   "institution": "Universiti Sains Malaysia",
+   "fit": {
+    "a1": 0.411
+   },
+   "fit_best": 0.411,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 29,
+    "last_author_share": 0.45,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389951002",
+     "title": "Sustained Interest in E-Wallet Adoption among Malaysian Consumers",
+     "year": 2023,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402707310",
+     "title": "Ready for RIoT? A Pilot Study on Consumers' Patronage Intention Towards Smart Stores",
+     "year": 2023,
+     "sim": 0.703
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4384572063",
+     "title": "USER ACCEPTANCE OF ISLAMIC BANKING IN INDONESIA: THE IMPLEMENTATION OF TECHNOLOGY ACCEPTANCE MODELS",
+     "year": 2023,
+     "sim": 0.699
+    }
+   ]
+  },
+  {
+   "id": "A5010060618",
+   "name": "Abdul Hameed Pitafi",
+   "institution": "Sir Syed University of Engineering and Technology",
+   "fit": {
+    "a1": 0.406
+   },
+   "fit_best": 0.406,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 19,
+    "last_author_share": 0.2,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": "ORCID title 'Professor' does not fit an early-career band; check the profile"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3138536154",
+     "title": "Investigating the Adoption Factors of Cryptocurrencies—A Case of Bitcoin: Empirical Evidence From China",
+     "year": 2021,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3164103228",
+     "title": "Determinants of purchase luxury counterfeit products in social commerce: The mediating role of compulsive internet use",
+     "year": 2021,
+     "sim": 0.705
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386948113",
+     "title": "Investigating visibility affordance, knowledge transfer and employee agility performance. A study of enterprise social media",
+     "year": 2023,
+     "sim": 0.692
+    }
+   ]
+  },
+  {
+   "id": "A5064751179",
+   "name": "Jasmine A.L. Yeap",
+   "institution": "Universiti Sains Malaysia",
+   "fit": {
+    "a1": 0.402
+   },
+   "fit_best": 0.402,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 21,
+    "last_author_share": 0.32,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389951002",
+     "title": "Sustained Interest in E-Wallet Adoption among Malaysian Consumers",
+     "year": 2023,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402707310",
+     "title": "Ready for RIoT? A Pilot Study on Consumers' Patronage Intention Towards Smart Stores",
+     "year": 2023,
+     "sim": 0.703
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4307465464",
+     "title": "Multidimensional Perceived Risk in Palestinian E-government Services Context Conceptual Paper",
+     "year": 2022,
+     "sim": 0.687
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5035618261": null,
+  "A5002480715": null
+ },
+ "n_close": 21,
+ "truth_funnel": {
+  "A5035618261": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5002480715": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

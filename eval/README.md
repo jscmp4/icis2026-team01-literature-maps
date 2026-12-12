@@ -11,6 +11,8 @@ real authors come back. Results: [`results.md`](results.md).
 python -m eval.build_testset          # once; writes eval/testset.json (about $0.006 the first time)
 python -m eval.run_eval               # all methods; first full run is about $0.75 and 2-3 hours (embeddings)
 python -m eval.run_eval --offline     # repeat from the cache and the saved runs: no network, seconds
+python -m eval.coverage               # blind LLM judge for aspect coverage (50 calls; then rerun --offline)
+python -m eval.coverage --offline     # repeat the coverage judge from the cache
 python -m eval.band_check             # band accuracy, once eval/band_truth.csv is filled in
 ```
 
@@ -59,6 +61,40 @@ shared authors) are hidden from every method along with the paper itself.
 | `citation` | Same 200 works as keyword | Author's citations received before the test year |
 
 All methods search the same window: the 5 publication years before the test paper's year.
+
+## Aspect coverage@10 (DP1): defined 12 Dec, after the first recovery results, before its own
+
+Real-author recovery favours whole-text search, because the authors wrote that exact text. Our
+claim is different: **every part of the project has someone close**. This metric tests that claim.
+The definition below was written before any coverage result was computed, and was not changed after.
+
+- **Aspects.** For each test paper, the aspects from the frozen pipeline's LLM split of its abstract
+  (3-6). The same aspects judge every method. A method that does not use aspects can still cover them.
+- **People.** Each method's top 10 (`top_overall[:10]`).
+- **Evidence.** Shown the same way for every person, whatever method proposed them: their works
+  from the search window (the 5 years before the paper's year), hidden works removed, the 12 most
+  recent (ties by work id), each as "year: title".
+- **Judge.** An LLM (the pipeline's model and backend, low effort), **blind**. There is one call per
+  test paper. People from all methods' top 10s and the controls are pooled, deduplicated, shuffled
+  with a fixed seed, and labelled P01, P02, ... The judge sees no names, affiliations, citation
+  counts, fit scores, ranks, or method labels. Rubric: a person is close to an aspect if at least one
+  listed paper is directly about that aspect's specific topic or method; sharing the broad field is
+  not enough. Output: for each person, the aspects they are close to (possibly none). Our own fit
+  score plays no part.
+- **Metric.** Per paper and method, coverage = aspects with at least one close person in the top 10,
+  divided by the number of aspects. Reported: mean coverage (bootstrap 95% CI), share of papers
+  with every aspect covered, mean close people per aspect, and paired differences with our tool.
+- **Controls, reported first.** (1) The real authors with work in the window, against their own
+  paper's aspects: the judge should find them close on most aspects. (2) Placebo: our tool's top 10
+  for a different test paper (the next one in test-set order), against this paper's aspects:
+  coverage should be low. If real authors score no better than the placebo, or the placebo scores
+  high, the metric is not trusted, and `results.md` says so.
+- **Known limits.** The judge is the same LLM family that wrote the aspects; titles only, no
+  abstracts; one judgement per person and paper, not repeated.
+- **Transport note (added 12 Dec before the full judge run, after a one-paper smoke test).** The
+  judge runs on the same model id (`claude-opus-5-5`, low effort) through the local `claude` CLI
+  (`LLM_BACKEND=claude-cli`), not OpenRouter, to avoid per-token charges on a shared account. The
+  rubric, evidence and metric are unchanged.
 
 ## Band accuracy (DP2): proposal
 

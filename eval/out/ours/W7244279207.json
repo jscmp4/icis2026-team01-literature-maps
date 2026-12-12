@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:40:03Z",
+ "created": "2026-12-12T19:52:19Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 20,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 6,
-  "papers_read": 1732,
-  "people_scored": 120,
-  "cost_usd": 0.0112,
-  "seconds": 115.0,
+  "searches": 7,
+  "whole_text_papers": 50,
+  "papers_read": 2081,
+  "people_scored": 146,
+  "cost_usd": 0.0,
+  "seconds": 0.6,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 58,
-  "cache_hits": 1,
-  "openalex_budget_left_usd": 0.1709,
-  "papers_embedded_now": 1547,
-  "llm_calls": 15,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 872,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 12.05,
-   "search": 7.17,
-   "embed_part": 90.29,
-   "works_and_embed": 92.02,
+   "aspects": 0.0,
+   "search_done_at": 0.35,
+   "embedding_only": 0.25,
+   "search_works_embed": 0.46,
    "score": 0.02,
-   "entities": 1.11,
-   "seniority": 2.52,
-   "network": 0.07,
-   "why": 0.0
+   "entities": 0.05,
+   "seniority": 0.02,
+   "network": 0.03,
+   "why_wait": 0.0
   },
   "before_year": 2026,
-  "eval_seconds": 115.07,
-  "pipeline_sha1": "cc39976a95"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.59,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,54 +75,54 @@
    "label": "Digital Innovation",
    "query": "Digital innovation, including digital product, process, and business model innovation, reshapes how firms create and capture value. We conceptualize and measure the types of digital innovation firms pursue beyond patented technologies.",
    "papers_found": 50,
-   "n_close": 48,
+   "n_close": 68,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 48 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 68 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Topic Modeling",
    "query": "Latent Dirichlet Allocation is a probabilistic topic model that represents documents as mixtures of latent topics. We apply topic modeling to large text corpora to construct and validate text-based measures of firm characteristics.",
    "papers_found": 50,
-   "n_close": 22,
+   "n_close": 24,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 22 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 24 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Corporate Disclosure Text",
    "query": "Annual 10-K filings provide rich textual disclosures of firm strategy and activities. We use textual analysis of 10-K reports of S&P 500 firms to derive measures of corporate behavior.",
    "papers_found": 50,
-   "n_close": 23,
+   "n_close": 24,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 23 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 24 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "Innovation Measurement",
    "query": "Patent-based proxies dominate the measurement of firm innovation but miss non-patented innovation. We compare and validate alternative innovation measures against established patent and R&D indicators.",
    "papers_found": 50,
-   "n_close": 47,
+   "n_close": 63,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 47 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 63 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Innovation Performance",
    "query": "Firm innovation activities are associated with financial performance outcomes. We examine the relationship between innovation and firm performance across industries using panel data on listed firms.",
    "papers_found": 50,
-   "n_close": 62,
+   "n_close": 81,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 62 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 81 close (fit >= 0.4)"
   },
   {
    "id": "a6",
    "label": "Institutional Theory",
    "query": "Institutional theory explains how coercive, mimetic, and normative pressures shape organizational practices. We examine how institutional pressures drive firms' adoption of technological and innovation activities.",
    "papers_found": 50,
-   "n_close": 68,
+   "n_close": 85,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 68 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 85 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -121,25 +130,25 @@
    "A5037381172",
    "A5044315503",
    "A5069954474",
+   "A5018485496",
+   "A5089851360",
+   "A5072693183",
+   "A5060808873",
    "A5030054839",
    "A5064203292",
-   "A5017579509",
-   "A5058263274",
-   "A5035216827",
-   "A5022515114",
-   "A5102852355"
+   "A5024029582"
   ],
   "a2": [
    "A5155103052",
    "A5094113415",
+   "A5106461838",
    "A5094113414",
    "A5063502530",
    "A5040368097",
    "A5070736785",
    "A5089391546",
    "A5070236659",
-   "A5008115156",
-   "A5029325643"
+   "A5008115156"
   ],
   "a3": [
    "A5117274009",
@@ -147,35 +156,35 @@
    "A5022597207",
    "A5083547216",
    "A5046472405",
+   "A5050802584",
    "A5002470242",
    "A5029395165",
    "A5093334048",
-   "A5016163878",
-   "A5026786272"
+   "A5016163878"
   ],
   "a4": [
    "A5058263274",
    "A5025950252",
    "A5035840488",
    "A5020030229",
+   "A5108704643",
    "A5027069055",
    "A5037131356",
    "A5037340699",
    "A5075998693",
-   "A5029398557",
-   "A5010315347"
+   "A5029398557"
   ],
   "a5": [
+   "A5108704643",
    "A5063443084",
    "A5054281850",
+   "A5004779687",
    "A5041724791",
+   "A5040869008",
    "A5012303610",
    "A5101430450",
    "A5008089588",
-   "A5101309728",
-   "A5102014449",
-   "A5030136229",
-   "A5027069055"
+   "A5101309728"
   ],
   "a6": [
    "A5067892902",
@@ -192,70 +201,77 @@
  },
  "top_overall": [
   "A5037381172",
+  "A5098957949",
+  "A5055535223",
+  "A5108704643",
   "A5030136229",
+  "A5004779687",
+  "A5089851360",
   "A5012303610",
-  "A5067892902",
+  "A5040869008",
+  "A5018485496",
+  "A5002749150",
+  "A5060808873",
+  "A5068852261",
+  "A5080941462",
+  "A5032424387",
+  "A5048998500",
+  "A5024029582",
   "A5058263274",
-  "A5079806109",
-  "A5054281850",
-  "A5041724791",
   "A5044315503",
-  "A5037131356",
-  "A5037340699",
-  "A5027069055",
-  "A5035840488",
-  "A5025950252",
-  "A5067532648",
-  "A5019298990",
-  "A5046472405",
-  "A5010315347",
-  "A5020030229",
-  "A5087543172"
+  "A5079806109"
  ],
  "teams": {
   "supervisor": {
    "members": [
-    "A5037381172"
+    "A5037381172",
+    "A5108704643",
+    "A5070236659",
+    "A5067892902"
    ],
    "covers": {
     "a1": "A5037381172",
-    "a2": "A5037381172",
-    "a3": "A5037381172",
-    "a4": "A5037381172",
-    "a5": "A5037381172",
-    "a6": "A5037381172"
+    "a2": "A5070236659",
+    "a3": "A5070236659",
+    "a4": "A5108704643",
+    "a5": "A5108704643",
+    "a6": "A5067892902"
    },
    "missing": []
   },
   "reviewer": {
    "members": [
     "A5037381172",
-    "A5030136229",
-    "A5012303610",
-    "A5054281850"
+    "A5108704643",
+    "A5070236659",
+    "A5067892902",
+    "A5098957949"
    ],
    "covers": {
     "a1": "A5037381172",
-    "a2": "A5037381172",
-    "a3": "A5030136229",
-    "a4": "A5012303610",
-    "a5": "A5054281850",
-    "a6": "A5030136229"
+    "a2": "A5070236659",
+    "a3": "A5070236659",
+    "a4": "A5108704643",
+    "a5": "A5108704643",
+    "a6": "A5067892902"
    },
    "missing": [],
-   "early_pick": "A5054281850"
+   "early_pick": "A5098957949"
   },
   "collaborator": {
    "members": [
-    "A5037381172"
+    "A5037381172",
+    "A5108704643",
+    "A5070236659",
+    "A5067892902"
    ],
    "covers": {
     "a1": "A5037381172",
-    "a2": "A5037381172",
-    "a3": "A5037381172",
-    "a4": "A5037381172",
-    "a5": "A5037381172",
-    "a6": "A5037381172"
+    "a2": "A5070236659",
+    "a3": "A5070236659",
+    "a4": "A5108704643",
+    "a5": "A5108704643",
+    "a6": "A5067892902"
    },
    "missing": []
   }
@@ -263,6 +279,24 @@
  "circles": [
   {
    "id": 1,
+   "members": [
+    "A5000707324",
+    "A5010727096",
+    "A5012303610",
+    "A5017579509",
+    "A5030054839",
+    "A5030136229",
+    "A5035216827",
+    "A5041724791",
+    "A5046464686",
+    "A5054281850",
+    "A5067532648",
+    "A5079806109"
+   ],
+   "label": "Institutional Theory"
+  },
+  {
+   "id": 2,
    "members": [
     "A5008770852",
     "A5029398557",
@@ -273,360 +307,389 @@
     "A5054033487",
     "A5069051324"
    ],
-   "label": null
-  },
-  {
-   "id": 2,
-   "members": [
-    "A5000707324",
-    "A5010727096",
-    "A5017579509",
-    "A5030054839",
-    "A5035216827",
-    "A5046464686",
-    "A5079806109"
-   ],
-   "label": null
+   "label": "Institutional Theory"
   },
   {
    "id": 3,
    "members": [
-    "A5012303610",
-    "A5030136229",
-    "A5041724791",
-    "A5054281850",
-    "A5067532648"
+    "A5002749150",
+    "A5032424387",
+    "A5039586492",
+    "A5060808873",
+    "A5089851360"
    ],
-   "label": null
+   "label": "Digital Innovation"
   },
   {
    "id": 4,
+   "members": [
+    "A5024029582",
+    "A5038853916",
+    "A5048998500",
+    "A5072693183",
+    "A5080941462"
+   ],
+   "label": "Digital Innovation"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5063212287",
+    "A5094113414",
+    "A5094113415",
+    "A5106461838"
+   ],
+   "label": "Topic Modeling"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5004779687",
+    "A5040869008",
+    "A5101543277",
+    "A5108704643"
+   ],
+   "label": "Innovation Performance"
+  },
+  {
+   "id": 7,
    "members": [
     "A5020030229",
     "A5025950252",
     "A5035840488",
     "A5058263274"
    ],
-   "label": null
+   "label": "Innovation Measurement"
   },
   {
-   "id": 5,
+   "id": 8,
    "members": [
     "A5008089588",
     "A5101309728",
     "A5101430450",
     "A5102014449"
    ],
-   "label": "COMSATS University Islamabad"
+   "label": "Innovation Performance"
   },
   {
-   "id": 6,
+   "id": 9,
    "members": [
     "A5037381172",
     "A5064203292",
     "A5102852355",
     "A5103004386"
    ],
-   "label": "Marche Polytechnic University"
+   "label": "Digital Innovation"
   },
   {
-   "id": 7,
+   "id": 10,
    "members": [
     "A5006134511",
     "A5017455532",
     "A5046351812",
     "A5091004704"
    ],
-   "label": null
+   "label": "Innovation Performance"
   },
   {
-   "id": 8,
+   "id": 11,
    "members": [
     "A5019298990",
     "A5061479673",
     "A5067456561",
     "A5087881284"
    ],
-   "label": "Kaunas University of Technology"
+   "label": "Digital Innovation"
   },
   {
-   "id": 9,
+   "id": 12,
+   "members": [
+    "A5008700030",
+    "A5026186671",
+    "A5033421816",
+    "A5066191677"
+   ],
+   "label": "Digital Innovation"
+  },
+  {
+   "id": 13,
    "members": [
     "A5011732483",
     "A5013209118",
     "A5034389786",
     "A5035140295"
    ],
-   "label": "D. A. Tsenov Academy of Economics"
+   "label": "Digital Innovation"
   },
   {
-   "id": 10,
+   "id": 14,
    "members": [
     "A5019507516",
     "A5019910470",
     "A5039465758",
     "A5111348361"
    ],
-   "label": "Amazon (United States)"
+   "label": "Topic Modeling"
   },
   {
-   "id": 11,
-   "members": [
-    "A5063212287",
-    "A5094113414",
-    "A5094113415"
-   ],
-   "label": null
-  },
-  {
-   "id": 12,
+   "id": 15,
    "members": [
     "A5063750388",
     "A5067892902",
     "A5087543172"
    ],
-   "label": "Beijing Normal University"
+   "label": "Institutional Theory"
   },
   {
-   "id": 13,
+   "id": 16,
    "members": [
     "A5020653648",
     "A5026254856",
     "A5078292703"
    ],
-   "label": null
+   "label": "Institutional Theory"
   },
   {
-   "id": 14,
+   "id": 17,
    "members": [
     "A5034545985",
     "A5068957462",
     "A5109987947"
    ],
-   "label": null
+   "label": "Institutional Theory"
   },
   {
-   "id": 15,
+   "id": 18,
+   "members": [
+    "A5016163878",
+    "A5016588287",
+    "A5050802584"
+   ],
+   "label": "Corporate Disclosure Text"
+  },
+  {
+   "id": 19,
    "members": [
     "A5002470242",
     "A5008082373",
     "A5046472405"
    ],
-   "label": "Temple University"
+   "label": "Innovation Performance"
   },
   {
-   "id": 16,
+   "id": 20,
    "members": [
     "A5008115156",
     "A5100445659",
     "A5100627256"
    ],
-   "label": null
+   "label": "Topic Modeling"
   },
   {
-   "id": 17,
+   "id": 21,
    "members": [
     "A5029395165",
     "A5083547216",
     "A5093334048"
    ],
-   "label": null
+   "label": "Corporate Disclosure Text"
   },
   {
-   "id": 18,
+   "id": 22,
    "members": [
     "A5003423341",
     "A5020020415",
     "A5029325643"
    ],
-   "label": null
-  },
-  {
-   "id": 19,
-   "members": [
-    "A5070236659",
-    "A5155103052"
-   ],
-   "label": null
-  },
-  {
-   "id": 20,
-   "members": [
-    "A5063502530",
-    "A5070736785"
-   ],
-   "label": null
-  },
-  {
-   "id": 21,
-   "members": [
-    "A5040368097",
-    "A5089391546"
-   ],
-   "label": "Manav Rachna International Institute of Research and Studies"
-  },
-  {
-   "id": 22,
-   "members": [
-    "A5010315347",
-    "A5027069055"
-   ],
-   "label": null
+   "label": "Topic Modeling"
   },
   {
    "id": 23,
    "members": [
-    "A5067834849",
-    "A5073806343"
+    "A5070236659",
+    "A5155103052"
    ],
-   "label": null
+   "label": "Topic Modeling"
   },
   {
    "id": 24,
    "members": [
-    "A5016163878",
-    "A5016588287"
+    "A5063502530",
+    "A5070736785"
    ],
-   "label": null
+   "label": "Topic Modeling"
   },
   {
    "id": 25,
    "members": [
-    "A5022783113",
-    "A5056070740"
+    "A5040368097",
+    "A5089391546"
    ],
-   "label": null
+   "label": "Topic Modeling"
   },
   {
    "id": 26,
    "members": [
-    "A5011701719",
-    "A5103218790"
+    "A5010315347",
+    "A5027069055"
    ],
-   "label": null
+   "label": "Innovation Performance"
   },
   {
    "id": 27,
    "members": [
-    "A5026786272",
-    "A5101499333"
+    "A5018485496",
+    "A5068852261"
    ],
-   "label": null
+   "label": "Digital Innovation"
   },
   {
    "id": 28,
    "members": [
-    "A5086327327",
-    "A5087752111"
+    "A5055535223",
+    "A5098957949"
    ],
-   "label": null
+   "label": "Innovation Performance"
   },
   {
    "id": 29,
    "members": [
-    "A5018884807",
-    "A5065691677"
+    "A5067834849",
+    "A5073806343"
    ],
-   "label": null
+   "label": "Innovation Performance"
   },
   {
    "id": 30,
    "members": [
-    "A5049982141",
-    "A5089414433"
+    "A5022783113",
+    "A5056070740"
    ],
-   "label": null
+   "label": "Innovation Performance"
   },
   {
    "id": 31,
    "members": [
-    "A5117274009"
+    "A5011701719",
+    "A5103218790"
    ],
-   "label": null
+   "label": "Innovation Performance"
   },
   {
    "id": 32,
    "members": [
-    "A5063443084"
+    "A5026786272",
+    "A5101499333"
    ],
-   "label": null
+   "label": "Corporate Disclosure Text"
   },
   {
    "id": 33,
    "members": [
-    "A5014210707"
+    "A5086327327",
+    "A5087752111"
    ],
-   "label": null
+   "label": "Innovation Performance"
   },
   {
    "id": 34,
    "members": [
-    "A5069954474"
+    "A5018884807",
+    "A5065691677"
    ],
-   "label": null
+   "label": "Corporate Disclosure Text"
   },
   {
    "id": 35,
    "members": [
-    "A5009681505"
+    "A5049982141",
+    "A5089414433"
    ],
-   "label": null
+   "label": "Institutional Theory"
   },
   {
    "id": 36,
    "members": [
-    "A5075998693"
+    "A5117274009"
    ],
-   "label": null
+   "label": "Corporate Disclosure Text"
   },
   {
    "id": 37,
    "members": [
-    "A5050505445"
+    "A5063443084"
    ],
-   "label": null
+   "label": "Innovation Performance"
   },
   {
    "id": 38,
    "members": [
-    "A5022515114"
+    "A5014210707"
    ],
-   "label": null
+   "label": "Institutional Theory"
   },
   {
    "id": 39,
    "members": [
-    "A5022597207"
+    "A5069954474"
    ],
-   "label": null
+   "label": "Digital Innovation"
   },
   {
    "id": 40,
    "members": [
-    "A5093445412"
+    "A5009681505"
    ],
-   "label": null
+   "label": "Innovation Performance"
   },
   {
    "id": 41,
    "members": [
-    "A5028781672"
+    "A5075998693"
    ],
-   "label": null
+   "label": "Innovation Measurement"
   },
   {
    "id": 42,
    "members": [
-    "A5011596640"
+    "A5050505445"
    ],
-   "label": null
+   "label": "Innovation Performance"
   },
   {
    "id": 43,
    "members": [
-    "A5074013159"
+    "A5022515114"
    ],
-   "label": null
+   "label": "Digital Innovation"
+  },
+  {
+   "id": 44,
+   "members": [
+    "A5022597207"
+   ],
+   "label": "Corporate Disclosure Text"
+  },
+  {
+   "id": 45,
+   "members": [
+    "A5093445412"
+   ],
+   "label": "Innovation Performance"
+  },
+  {
+   "id": 46,
+   "members": [
+    "A5028781672"
+   ],
+   "label": "Innovation Performance"
+  },
+  {
+   "id": 47,
+   "members": [
+    "A5011596640"
+   ],
+   "label": "Institutional Theory"
   }
  ],
  "coauthor_edges": [
@@ -651,6 +714,26 @@
    2
   ],
   [
+   "A5002749150",
+   "A5032424387",
+   9
+  ],
+  [
+   "A5002749150",
+   "A5039586492",
+   3
+  ],
+  [
+   "A5002749150",
+   "A5060808873",
+   3
+  ],
+  [
+   "A5002749150",
+   "A5089851360",
+   13
+  ],
+  [
    "A5003423341",
    "A5020020415",
    8
@@ -659,6 +742,21 @@
    "A5003423341",
    "A5029325643",
    5
+  ],
+  [
+   "A5004779687",
+   "A5040869008",
+   8
+  ],
+  [
+   "A5004779687",
+   "A5101543277",
+   4
+  ],
+  [
+   "A5004779687",
+   "A5108704643",
+   1
   ],
   [
    "A5006134511",
@@ -699,6 +797,21 @@
    "A5008115156",
    "A5100627256",
    3
+  ],
+  [
+   "A5008700030",
+   "A5026186671",
+   10
+  ],
+  [
+   "A5008700030",
+   "A5033421816",
+   38
+  ],
+  [
+   "A5008700030",
+   "A5066191677",
+   19
   ],
   [
    "A5008770852",
@@ -791,6 +904,16 @@
    1
   ],
   [
+   "A5016163878",
+   "A5050802584",
+   1
+  ],
+  [
+   "A5016588287",
+   "A5050802584",
+   1
+  ],
+  [
    "A5017455532",
    "A5046351812",
    5
@@ -818,6 +941,11 @@
   [
    "A5017579509",
    "A5079806109",
+   1
+  ],
+  [
+   "A5018485496",
+   "A5068852261",
    1
   ],
   [
@@ -901,6 +1029,26 @@
    4
   ],
   [
+   "A5024029582",
+   "A5038853916",
+   2
+  ],
+  [
+   "A5024029582",
+   "A5048998500",
+   5
+  ],
+  [
+   "A5024029582",
+   "A5072693183",
+   2
+  ],
+  [
+   "A5024029582",
+   "A5080941462",
+   19
+  ],
+  [
    "A5025950252",
    "A5035840488",
    6
@@ -909,6 +1057,16 @@
    "A5025950252",
    "A5058263274",
    7
+  ],
+  [
+   "A5026186671",
+   "A5033421816",
+   21
+  ],
+  [
+   "A5026186671",
+   "A5066191677",
+   13
   ],
   [
    "A5026254856",
@@ -971,6 +1129,26 @@
    1
   ],
   [
+   "A5032424387",
+   "A5039586492",
+   1
+  ],
+  [
+   "A5032424387",
+   "A5060808873",
+   1
+  ],
+  [
+   "A5032424387",
+   "A5089851360",
+   3
+  ],
+  [
+   "A5033421816",
+   "A5066191677",
+   55
+  ],
+  [
    "A5034389786",
    "A5035140295",
    1
@@ -1026,14 +1204,49 @@
    1
   ],
   [
+   "A5038853916",
+   "A5048998500",
+   2
+  ],
+  [
+   "A5038853916",
+   "A5072693183",
+   2
+  ],
+  [
+   "A5038853916",
+   "A5080941462",
+   8
+  ],
+  [
    "A5039465758",
    "A5111348361",
    2
   ],
   [
+   "A5039586492",
+   "A5060808873",
+   2
+  ],
+  [
+   "A5039586492",
+   "A5089851360",
+   4
+  ],
+  [
    "A5040368097",
    "A5089391546",
    4
+  ],
+  [
+   "A5040869008",
+   "A5101543277",
+   3
+  ],
+  [
+   "A5040869008",
+   "A5108704643",
+   1
   ],
   [
    "A5041724791",
@@ -1071,6 +1284,16 @@
    1
   ],
   [
+   "A5048998500",
+   "A5072693183",
+   2
+  ],
+  [
+   "A5048998500",
+   "A5080941462",
+   2
+  ],
+  [
    "A5049982141",
    "A5089414433",
    3
@@ -1091,6 +1314,16 @@
    1
   ],
   [
+   "A5055535223",
+   "A5098957949",
+   5
+  ],
+  [
+   "A5060808873",
+   "A5089851360",
+   3
+  ],
+  [
    "A5061479673",
    "A5067456561",
    8
@@ -1108,6 +1341,11 @@
   [
    "A5063212287",
    "A5094113415",
+   1
+  ],
+  [
+   "A5063212287",
+   "A5106461838",
    1
   ],
   [
@@ -1166,6 +1404,11 @@
    1
   ],
   [
+   "A5072693183",
+   "A5080941462",
+   2
+  ],
+  [
    "A5083547216",
    "A5093334048",
    2
@@ -1178,6 +1421,16 @@
   [
    "A5094113414",
    "A5094113415",
+   1
+  ],
+  [
+   "A5094113414",
+   "A5106461838",
+   1
+  ],
+  [
+   "A5094113415",
+   "A5106461838",
    1
   ],
   [
@@ -1201,6 +1454,11 @@
    3
   ],
   [
+   "A5101543277",
+   "A5108704643",
+   1
+  ],
+  [
    "A5102852355",
    "A5103004386",
    2
@@ -1216,6 +1474,7 @@
     "a2": 1.0
    },
    "fit_best": 1.0,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1229,7 +1488,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 19,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -1249,6 +1508,7 @@
     "a2": 0.982
    },
    "fit_best": 0.982,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1262,7 +1522,41 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4392640719",
+     "title": "Exploring Latent Dirichlet Allocation (LDA) in Topic Modeling: Theory, Applications, and Future Directions",
+     "year": 2024,
+     "sim": 0.876
+    }
+   ]
+  },
+  {
+   "id": "A5106461838",
+   "name": "Asogwa C. Doris",
+   "institution": null,
+   "fit": {
+    "a2": 0.982
+   },
+   "fit_best": 0.982,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1282,6 +1576,7 @@
     "a2": 0.926
    },
    "fit_best": 0.926,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1295,7 +1590,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1322,6 +1617,7 @@
     "a3": 0.918
    },
    "fit_best": 0.918,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1335,7 +1631,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 31,
+   "circle": 36,
    "conflict": null,
    "evidence": [
     {
@@ -1344,6 +1640,46 @@
      "title": "Utilizing 10-K Filings to Profile American Corporate Tax Conduct: A Methodological Proposal",
      "year": 2025,
      "sim": 0.859
+    }
+   ]
+  },
+  {
+   "id": "A5108704643",
+   "name": "XU Chu-hong",
+   "institution": "Guangzhou University",
+   "fit": {
+    "a1": 0.665,
+    "a4": 0.722,
+    "a5": 0.88,
+    "a6": 0.457
+   },
+   "fit_best": 0.88,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a5",
+    "a4",
+    "a1",
+    "a6"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4384461041",
+     "title": "Can digital innovation improve firm performance: Evidence from digital patents of Chinese listed firms",
+     "year": 2023,
+     "sim": 0.85
     }
    ]
   },
@@ -1358,6 +1694,7 @@
     "a6": 0.865
    },
    "fit_best": 0.865,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a5",
@@ -1371,10 +1708,10 @@
     "recent_papers": 8,
     "last_author_share": 0.26,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Distinguished Professor",
     "note": "possible merged profile: 1 paper(s) in 2002, then none until 2008; career counted from 2008"
    },
-   "circle": 12,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -1408,6 +1745,7 @@
     "a2": 0.852
    },
    "fit_best": 0.852,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1418,10 +1756,10 @@
     "recent_papers": 11,
     "last_author_share": 0.41,
     "supervises": 5,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 20,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -1457,6 +1795,7 @@
     "a5": 0.836
    },
    "fit_best": 0.836,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4",
@@ -1469,10 +1808,10 @@
     "recent_papers": 2,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 32,
+   "circle": 37,
    "conflict": null,
    "evidence": [
     {
@@ -1499,6 +1838,7 @@
     "a2": 0.828
    },
    "fit_best": 0.828,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1507,12 +1847,12 @@
     "first_year": 2012,
     "career_years": 13,
     "recent_papers": 21,
-    "last_author_share": 0.5,
-    "supervises": 6,
-    "orcid_title": null,
+    "last_author_share": 0.54,
+    "supervises": 7,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 21,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -1549,6 +1889,7 @@
     "a6": 0.642
    },
    "fit_best": 0.828,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a6",
@@ -1565,7 +1906,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1592,6 +1933,60 @@
    ]
   },
   {
+   "id": "A5004779687",
+   "name": "Xiaolong Xue",
+   "institution": "Guangzhou University",
+   "fit": {
+    "a1": 0.651,
+    "a4": 0.642,
+    "a5": 0.827,
+    "a6": 0.5
+   },
+   "fit_best": 0.827,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a5",
+    "a1",
+    "a4",
+    "a6"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 28,
+    "last_author_share": 0.18,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4384461041",
+     "title": "Can digital innovation improve firm performance: Evidence from digital patents of Chinese listed firms",
+     "year": 2023,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4410905828",
+     "title": "Linking Digital Technology Innovation to Corporate Sustainable Growth",
+     "year": 2025,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4385383324",
+     "title": "Does digital innovation cause better ESG performance? an empirical test of a-listed firms in China",
+     "year": 2023,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
    "id": "A5041724791",
    "name": "Thomas Schäper",
    "institution": "Centre for European Economic Research",
@@ -1602,6 +1997,7 @@
     "a6": 0.554
    },
    "fit_best": 0.822,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4",
@@ -1618,7 +2014,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1645,6 +2041,60 @@
    ]
   },
   {
+   "id": "A5040869008",
+   "name": "Qiongyu Huang",
+   "institution": "Guangzhou University",
+   "fit": {
+    "a1": 0.61,
+    "a4": 0.636,
+    "a5": 0.819,
+    "a6": 0.443
+   },
+   "fit_best": 0.819,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a5",
+    "a4",
+    "a1",
+    "a6"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 6,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4384461041",
+     "title": "Can digital innovation improve firm performance: Evidence from digital patents of Chinese listed firms",
+     "year": 2023,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4385383324",
+     "title": "Does digital innovation cause better ESG performance? an empirical test of a-listed firms in China",
+     "year": 2023,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405007962",
+     "title": "Exploring the digitalization paradox: the impact of digital technology convergence on manufacturing firm performance",
+     "year": 2024,
+     "sim": 0.775
+    }
+   ]
+  },
+  {
    "id": "A5012303610",
    "name": "Stephan Nüesch",
    "institution": "University of Fribourg",
@@ -1656,6 +2106,7 @@
     "a6": 0.661
    },
    "fit_best": 0.809,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a6",
@@ -1670,10 +2121,10 @@
     "recent_papers": 12,
     "last_author_share": 0.82,
     "supervises": 5,
-    "orcid_title": null,
+    "orcid_title": "University Professor",
     "note": null
    },
-   "circle": 3,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1707,6 +2158,7 @@
     "a2": 0.809
    },
    "fit_best": 0.809,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1717,10 +2169,10 @@
     "recent_papers": 14,
     "last_author_share": 0.95,
     "supervises": 6,
-    "orcid_title": null,
+    "orcid_title": "Professor and Head",
     "note": null
    },
-   "circle": 20,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -1754,6 +2206,7 @@
     "a2": 0.807
    },
    "fit_best": 0.807,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1764,10 +2217,10 @@
     "recent_papers": 3,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 21,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -1804,6 +2257,7 @@
     "a6": 0.801
    },
    "fit_best": 0.801,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a5",
@@ -1817,10 +2271,10 @@
     "recent_papers": 1,
     "last_author_share": 0.5,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": "possible merged profile: 1 paper(s) in 2006, then none until 2019; career counted from 2019"
    },
-   "circle": 12,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -1857,6 +2311,7 @@
     "a6": 0.578
    },
    "fit_best": 0.797,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1",
@@ -1868,12 +2323,12 @@
     "first_year": 2002,
     "career_years": 23,
     "recent_papers": 23,
-    "last_author_share": 0.29,
+    "last_author_share": 0.3,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Full professor",
     "note": null
    },
-   "circle": 4,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -1909,6 +2364,7 @@
     "a6": 0.456
    },
    "fit_best": 0.795,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4",
@@ -1924,7 +2380,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1961,6 +2417,7 @@
     "a6": 0.569
    },
    "fit_best": 0.793,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a5",
@@ -1977,7 +2434,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -2006,7 +2463,7 @@
   {
    "id": "A5035840488",
    "name": "Ard‐Pieter de Man",
-   "institution": "Netherlands Defence Academy",
+   "institution": "Vrije Universiteit Amsterdam",
    "fit": {
     "a1": 0.501,
     "a4": 0.793,
@@ -2014,6 +2471,7 @@
     "a6": 0.579
    },
    "fit_best": 0.793,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a5",
@@ -2027,10 +2485,10 @@
     "recent_papers": 8,
     "last_author_share": 0.69,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 4,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -2069,6 +2527,7 @@
     "a6": 0.643
    },
    "fit_best": 0.793,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -2081,13 +2540,13 @@
    "seniority": {
     "first_year": 1996,
     "career_years": 29,
-    "recent_papers": 30,
-    "last_author_share": 0.54,
-    "supervises": 8,
-    "orcid_title": null,
+    "recent_papers": 41,
+    "last_author_share": 0.48,
+    "supervises": 9,
+    "orcid_title": "professor",
     "note": null
    },
-   "circle": 6,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2123,6 +2582,7 @@
     "a6": 0.456
    },
    "fit_best": 0.79,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4",
@@ -2135,10 +2595,10 @@
     "recent_papers": 6,
     "last_author_share": 0.14,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Research Associate",
     "note": null
    },
-   "circle": 5,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -2174,6 +2634,7 @@
     "a6": 0.456
    },
    "fit_best": 0.79,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4",
@@ -2189,58 +2650,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a5",
-     "work_id": "W4392179457",
-     "title": "Revealing the potential of FinTech innovation through knowledge assets: a study of firm financial performance",
-     "year": 2024,
-     "sim": 0.851
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4403981818",
-     "title": "Exploring the impact of fintech innovation on dividend payout decisions: the roles of intellectual capital and board characteristics",
-     "year": 2024,
-     "sim": 0.765
-    },
-    {
-     "aspect": "a6",
-     "work_id": "W4409974180",
-     "title": "Unveiling the link between CEO overconfidence and Fintech innovation: the role of firm risk-taking in China",
-     "year": 2025,
-     "sim": 0.748
-    }
-   ]
-  },
-  {
-   "id": "A5102014449",
-   "name": "Rizwan Ali",
-   "institution": "Southwest Jiaotong University",
-   "fit": {
-    "a4": 0.556,
-    "a5": 0.79,
-    "a6": 0.456
-   },
-   "fit_best": 0.79,
-   "aspects_covered": [
-    "a5",
-    "a4",
-    "a6"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2017,
-    "career_years": 8,
-    "recent_papers": 7,
-    "last_author_share": 0.44,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 5,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -2278,6 +2688,7 @@
     "a6": 0.686
    },
    "fit_best": 0.785,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a6",
@@ -2292,10 +2703,10 @@
     "recent_papers": 20,
     "last_author_share": 0.68,
     "supervises": 8,
-    "orcid_title": null,
+    "orcid_title": "Professor and Head of the Institute for Innovation, Strategy, and Organization",
     "note": null
    },
-   "circle": 3,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -2332,6 +2743,7 @@
     "a6": 0.5
    },
    "fit_best": 0.783,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4",
@@ -2343,12 +2755,12 @@
     "first_year": 1990,
     "career_years": 35,
     "recent_papers": 23,
-    "last_author_share": 0.73,
+    "last_author_share": 0.7,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Deputy Head",
     "note": null
    },
-   "circle": 22,
+   "circle": 26,
    "conflict": null,
    "evidence": [
     {
@@ -2382,6 +2794,7 @@
     "a6": 0.782
    },
    "fit_best": 0.782,
+   "whole_rank": null,
    "aspects_covered": [
     "a6"
    ],
@@ -2395,7 +2808,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 33,
+   "circle": 38,
    "conflict": null,
    "evidence": [
     {
@@ -2430,6 +2843,7 @@
     "a3": 0.711
    },
    "fit_best": 0.768,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3"
@@ -2441,10 +2855,10 @@
     "recent_papers": 18,
     "last_author_share": 0.87,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 19,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -2479,6 +2893,7 @@
     "a6": 0.767
    },
    "fit_best": 0.767,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a5"
@@ -2490,10 +2905,10 @@
     "recent_papers": 1,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 13,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -2523,6 +2938,7 @@
     "a6": 0.709
    },
    "fit_best": 0.764,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a6",
@@ -2539,7 +2955,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -2576,6 +2992,7 @@
     "a6": 0.664
    },
    "fit_best": 0.758,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a6",
@@ -2586,13 +3003,13 @@
    "seniority": {
     "first_year": 2005,
     "career_years": 20,
-    "recent_papers": 30,
-    "last_author_share": 0.27,
-    "supervises": 3,
-    "orcid_title": null,
+    "recent_papers": 35,
+    "last_author_share": 0.33,
+    "supervises": 5,
+    "orcid_title": "Full Professor of Open and Collaborative Innovation",
     "note": null
    },
-   "circle": 2,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -2629,6 +3046,7 @@
     "a6": 0.522
    },
    "fit_best": 0.749,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a5",
@@ -2645,7 +3063,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1988, then none until 2019; career counted from 2019"
    },
-   "circle": 4,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -2680,6 +3098,7 @@
     "a6": 0.748
    },
    "fit_best": 0.748,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a5"
@@ -2694,7 +3113,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -2723,12 +3142,13 @@
   {
    "id": "A5020653648",
    "name": "Rahat Munir",
-   "institution": "University of Lahore",
+   "institution": "Macquarie University",
    "fit": {
     "a5": 0.423,
     "a6": 0.746
    },
    "fit_best": 0.746,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a5"
@@ -2740,10 +3160,10 @@
     "recent_papers": 8,
     "last_author_share": 0.57,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Head of Department",
     "note": null
    },
-   "circle": 13,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -2777,6 +3197,7 @@
     "a1": 0.743
    },
    "fit_best": 0.743,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -2787,10 +3208,10 @@
     "recent_papers": 7,
     "last_author_share": 0.29,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 34,
+   "circle": 39,
    "conflict": null,
    "evidence": [
     {
@@ -2817,55 +3238,110 @@
    ]
   },
   {
-   "id": "A5067532648",
-   "name": "Stav Fainshmidt",
-   "institution": "Florida International University",
+   "id": "A5018485496",
+   "name": "Cong Cheng",
+   "institution": "Zhejiang University of Technology",
    "fit": {
-    "a1": 0.493,
-    "a4": 0.546,
-    "a5": 0.735,
-    "a6": 0.621
+    "a1": 0.741,
+    "a4": 0.473,
+    "a5": 0.512,
+    "a6": 0.599
    },
-   "fit_best": 0.735,
+   "fit_best": 0.741,
+   "whole_rank": 4,
    "aspects_covered": [
-    "a5",
+    "a1",
     "a6",
-    "a4",
-    "a1"
+    "a5",
+    "a4"
    ],
    "band": "mid",
    "seniority": {
     "first_year": 2011,
     "career_years": 14,
-    "recent_papers": 21,
-    "last_author_share": 0.37,
-    "supervises": 1,
+    "recent_papers": 18,
+    "last_author_share": 0.05,
+    "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 27,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3203317762",
+     "title": "How companies configure digital innovation attributes for business model innovation? A configurational view",
+     "year": 2021,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4382997033",
+     "title": "How Does Digital Technology Synergize Legacy Technology: A Configurational Perspective on Digital Technology Strategy to High-Tech Firm's Technological Innovation",
+     "year": 2023,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4388757772",
+     "title": "When Does Digital Technology Adoption Enhance Firms’ Sustainable Innovation Performance? A Configurational Analysis in China",
+     "year": 2023,
+     "sim": 0.762
+    }
+   ]
+  },
+  {
+   "id": "A5055535223",
+   "name": "Tomaž Čater",
+   "institution": "University of Ljubljana",
+   "fit": {
+    "a1": 0.654,
+    "a4": 0.548,
+    "a5": 0.736,
+    "a6": 0.643
+   },
+   "fit_best": 0.736,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a5",
+    "a1",
+    "a6",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 11,
+    "last_author_share": 0.44,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 28,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a5",
-     "work_id": "W4360750005",
-     "title": "The S-shaped relationship between open innovation and financial performance: A longitudinal perspective using a novel text-based measure",
+     "work_id": "W4319982304",
+     "title": "Management innovation as an enabler of firm performance in the context of Industry 4.0: a longitudinal multi-source, multi-sector analysis",
      "year": 2023,
-     "sim": 0.859
+     "sim": 0.845
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4410708946",
+     "title": "Digital innovation in management and business: A comprehensive review, multi-level framework, and future research agenda",
+     "year": 2025,
+     "sim": 0.81
     },
     {
      "aspect": "a6",
-     "work_id": "W4414570051",
-     "title": "Ripples in the Pond: Product Portfolio Reconfiguration and Dynamism in the Competitive Environment",
+     "work_id": "W4414880647",
+     "title": "The Fatal Flaw: Unraveling Combinations of Barriers to Corporate Sustainability",
      "year": 2025,
-     "sim": 0.789
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4414434986",
-     "title": "CEO Human Capital and Digital Product Innovation: A Dynamic Managerial Capabilities Perspective",
-     "year": 2025,
-     "sim": 0.718
+     "sim": 0.803
     }
    ]
   },
@@ -2880,6 +3356,7 @@
     "a6": 0.546
    },
    "fit_best": 0.722,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4",
@@ -2896,7 +3373,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -2933,6 +3410,7 @@
     "a6": 0.546
    },
    "fit_best": 0.722,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4",
@@ -2949,7 +3427,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -2976,9 +3454,63 @@
    ]
   },
   {
+   "id": "A5089851360",
+   "name": "Thomas Haskamp",
+   "institution": "University of Münster",
+   "fit": {
+    "a1": 0.72,
+    "a4": 0.54,
+    "a5": 0.585,
+    "a6": 0.601
+   },
+   "fit_best": 0.72,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1",
+    "a6",
+    "a5",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 12,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": "possible merged profile: 1 paper(s) in 2012, then none until 2020; career counted from 2020"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3129140306",
+     "title": "Measuring what Counts: An Exploratory Study about the Key Challenges of Measuring Design Thinking Activities in Digital Innovation Units",
+     "year": 2021,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4385801759",
+     "title": "The new in the old: managing inertia and resulting tensions in digital value creation",
+     "year": 2023,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3155876528",
+     "title": "Performance Measurement in Digital Innovation Units - An Exploratory Study on Barriers and Potential Enablers",
+     "year": 2021,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
    "id": "A5109987947",
    "name": "Yi‐Chun Huang",
-   "institution": "National Central University",
+   "institution": "National Kaohsiung University of Science and Technology",
    "fit": {
     "a1": 0.408,
     "a4": 0.422,
@@ -2986,6 +3518,7 @@
     "a6": 0.716
    },
    "fit_best": 0.716,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a5",
@@ -3002,7 +3535,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 14,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -3029,6 +3562,101 @@
    ]
   },
   {
+   "id": "A5072693183",
+   "name": "Frederike Holdhof",
+   "institution": "Christian-Albrechts-Universität zu Kiel",
+   "fit": {
+    "a1": 0.703
+   },
+   "fit_best": 0.703,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388318344",
+     "title": "Micro-foundations of digital innovation capability – A mixed method approach to develop and validate a multi-dimensional measurement instrument",
+     "year": 2023,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3202707658",
+     "title": "Digital innovation readiness of mid-sized companies – development and application of a multi-dimensional measurement concept",
+     "year": 2021,
+     "sim": 0.786
+    }
+   ]
+  },
+  {
+   "id": "A5060808873",
+   "name": "Selina Mayer",
+   "institution": "Heidelberg University",
+   "fit": {
+    "a1": 0.692,
+    "a4": 0.54,
+    "a5": 0.554,
+    "a6": 0.488
+   },
+   "fit_best": 0.692,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a4",
+    "a6"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 7,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Researcher",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3129140306",
+     "title": "Measuring what Counts: An Exploratory Study about the Key Challenges of Measuring Design Thinking Activities in Digital Innovation Units",
+     "year": 2021,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3155876528",
+     "title": "Performance Measurement in Digital Innovation Units - An Exploratory Study on Barriers and Potential Enablers",
+     "year": 2021,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4400446750",
+     "title": "Managing Innovation Paradoxes Through Design Thinking",
+     "year": 2024,
+     "sim": 0.756
+    }
+   ]
+  },
+  {
    "id": "A5030054839",
    "name": "Raghu B. Garud",
    "institution": "Pennsylvania State University",
@@ -3039,6 +3667,7 @@
     "a6": 0.626
    },
    "fit_best": 0.684,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a6",
@@ -3055,7 +3684,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 2,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -3090,6 +3719,7 @@
     "a6": 0.447
    },
    "fit_best": 0.681,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a6"
@@ -3104,7 +3734,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -3140,6 +3770,7 @@
     "a6": 0.514
    },
    "fit_best": 0.676,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a5",
@@ -3152,10 +3783,10 @@
     "recent_papers": 26,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
    },
-   "circle": 36,
+   "circle": 41,
    "conflict": null,
    "evidence": [
     {
@@ -3182,6 +3813,60 @@
    ]
   },
   {
+   "id": "A5024029582",
+   "name": "Søren Salomo",
+   "institution": "Technische Universität Berlin",
+   "fit": {
+    "a1": 0.672,
+    "a4": 0.528,
+    "a5": 0.497,
+    "a6": 0.441
+   },
+   "fit_best": 0.672,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a5",
+    "a6"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 28,
+    "recent_papers": 8,
+    "last_author_share": 0.21,
+    "supervises": 4,
+    "orcid_title": "professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388318344",
+     "title": "Micro-foundations of digital innovation capability – A mixed method approach to develop and validate a multi-dimensional measurement instrument",
+     "year": 2023,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4310679152",
+     "title": "14. Evaluierung von Innovationsprozessen",
+     "year": 2022,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4396224589",
+     "title": "Validating the rapid validity testing concept across regions",
+     "year": 2024,
+     "sim": 0.764
+    }
+   ]
+  },
+  {
    "id": "A5029398557",
    "name": "Linda Ponta",
    "institution": "University of Genoa",
@@ -3192,6 +3877,7 @@
     "a6": 0.5
    },
    "fit_best": 0.668,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a5",
@@ -3208,7 +3894,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -3235,106 +3921,328 @@
    ]
   },
   {
-   "id": "A5017579509",
-   "name": "Youngjin Yoo",
-   "institution": "Kangwon National University",
+   "id": "A5032424387",
+   "name": "Danielly F. O. de Paula",
+   "institution": "Hasso Plattner Institute",
    "fit": {
-    "a1": 0.664,
-    "a4": 0.436,
+    "a1": 0.661,
+    "a4": 0.512,
+    "a5": 0.485,
     "a6": 0.439
    },
-   "fit_best": 0.664,
+   "fit_best": 0.661,
+   "whole_rank": 5,
    "aspects_covered": [
+    "a1",
+    "a4",
+    "a5",
+    "a6"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 5,
+    "last_author_share": 0.14,
+    "supervises": 1,
+    "orcid_title": "Lecturer",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3129140306",
+     "title": "Measuring what Counts: An Exploratory Study about the Key Challenges of Measuring Design Thinking Activities in Digital Innovation Units",
+     "year": 2021,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3199668541",
+     "title": "The Nexus of Design Thinking and Intrapreneurship: Insights from a large-scale empirical assessment",
+     "year": 2022,
+     "sim": 0.755
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3146790237",
+     "title": "Dynamic capabilities & digital transformation: A quantitative study on how to gain a competitive advantage in the digital age.",
+     "year": 2021,
+     "sim": 0.721
+    }
+   ]
+  },
+  {
+   "id": "A5048998500",
+   "name": "Dietfried Globocnik",
+   "institution": "University of Klagenfurt",
+   "fit": {
+    "a1": 0.661,
+    "a4": 0.465,
+    "a5": 0.576,
+    "a6": 0.479
+   },
+   "fit_best": 0.661,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a6",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Senior Scientist",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388318344",
+     "title": "Micro-foundations of digital innovation capability – A mixed method approach to develop and validate a multi-dimensional measurement instrument",
+     "year": 2023,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4362469213",
+     "title": "SYNERGY OR CONFLICT? THE RELATIONSHIPS AMONG ORGANISATIONAL CULTURE, SUSTAINABILITY-RELATED INNOVATION PERFORMANCE, AND ECONOMIC INNOVATION PERFORMANCE",
+     "year": 2023,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4386706629",
+     "title": "The role of organizational controls to advance sustainability innovation performance",
+     "year": 2023,
+     "sim": 0.741
+    }
+   ]
+  },
+  {
+   "id": "A5002749150",
+   "name": "Falk Uebernickel",
+   "institution": "Hasso Plattner Institute",
+   "fit": {
+    "a1": 0.659,
+    "a4": 0.516,
+    "a5": 0.578,
+    "a6": 0.595
+   },
+   "fit_best": 0.659,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1",
+    "a6",
+    "a5",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 16,
+    "last_author_share": 0.84,
+    "supervises": 10,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3155876528",
+     "title": "Performance Measurement in Digital Innovation Units - An Exploratory Study on Barriers and Potential Enablers",
+     "year": 2021,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4385801759",
+     "title": "The new in the old: managing inertia and resulting tensions in digital value creation",
+     "year": 2023,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3199668541",
+     "title": "The Nexus of Design Thinking and Intrapreneurship: Insights from a large-scale empirical assessment",
+     "year": 2022,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5098957949",
+   "name": "Dejan Uršič",
+   "institution": "University of Ljubljana",
+   "fit": {
+    "a1": 0.654,
+    "a2": 0.457,
+    "a4": 0.501,
+    "a5": 0.575,
+    "a6": 0.503
+   },
+   "fit_best": 0.654,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a6",
+    "a4",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 11,
+    "last_author_share": 0.3,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 28,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4410708946",
+     "title": "Digital innovation in management and business: A comprehensive review, multi-level framework, and future research agenda",
+     "year": 2025,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4409733866",
+     "title": "The nexus of technological innovation, green product/process innovation and environmental strategy: the path towards sustainability-based competitive advantage",
+     "year": 2025,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4399208659",
+     "title": "Exploring the Role of Digital Innovation in Management and Business Literature: A Bibliometric Analysis",
+     "year": 2024,
+     "sim": 0.753
+    }
+   ]
+  },
+  {
+   "id": "A5068852261",
+   "name": "Hongming Xie",
+   "institution": "Guangzhou University",
+   "fit": {
+    "a1": 0.574,
+    "a4": 0.535,
+    "a5": 0.653,
+    "a6": 0.572
+   },
+   "fit_best": 0.653,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a5",
     "a1",
     "a6",
     "a4"
    ],
    "band": "senior",
    "seniority": {
-    "first_year": 1995,
-    "career_years": 30,
-    "recent_papers": 24,
-    "last_author_share": 0.38,
-    "supervises": 3,
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 16,
+    "last_author_share": 0.28,
+    "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 2,
+   "circle": 27,
    "conflict": null,
    "evidence": [
     {
+     "aspect": "a5",
+     "work_id": "W4388430519",
+     "title": "How Firms Can Break Through Resource Dependence to Improve Innovation Performance: A Longitudinal Study",
+     "year": 2023,
+     "sim": 0.825
+    },
+    {
      "aspect": "a1",
-     "work_id": "W4400441933",
-     "title": "Perspectives on Digital Innovation",
-     "year": 2024,
-     "sim": 0.807
+     "work_id": "W4318338015",
+     "title": "ICT industry innovation: Knowledge structure and research agenda",
+     "year": 2023,
+     "sim": 0.783
     },
     {
      "aspect": "a6",
-     "work_id": "W4221094319",
-     "title": "Introduction to the Minitrack on Digital Innovation, Transformation, and Entrepreneurship",
+     "work_id": "W4311604497",
+     "title": "Configurations of Technology Commercialization: Evidence from Chinese Spin-off Enterprises",
      "year": 2022,
-     "sim": 0.741
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4400444652",
-     "title": "Cross-Boundary AI Innovation as Recombinant Search in Heterogeneous Landscapes",
-     "year": 2024,
-     "sim": 0.749
+     "sim": 0.756
     }
    ]
   },
   {
-   "id": "A5010315347",
-   "name": "Nordine Es-Sadki",
-   "institution": "United Nations University – Maastricht Economic and Social Research Institute on Innovation and Technology",
+   "id": "A5080941462",
+   "name": "Carsten Schultz",
+   "institution": "Christian-Albrechts-Universität zu Kiel",
    "fit": {
-    "a1": 0.498,
-    "a4": 0.655,
-    "a5": 0.564,
-    "a6": 0.564
+    "a1": 0.642,
+    "a4": 0.527,
+    "a5": 0.602,
+    "a6": 0.529
    },
-   "fit_best": 0.655,
+   "fit_best": 0.642,
+   "whole_rank": 18,
    "aspects_covered": [
-    "a4",
+    "a1",
     "a5",
     "a6",
-    "a1"
+    "a4"
    ],
-   "band": "mid",
+   "band": "senior",
    "seniority": {
-    "first_year": 2012,
-    "career_years": 13,
-    "recent_papers": 9,
-    "last_author_share": 0.4,
-    "supervises": 0,
-    "orcid_title": null,
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 23,
+    "last_author_share": 0.41,
+    "supervises": 9,
+    "orcid_title": "Professor of Technology Management",
     "note": null
    },
-   "circle": 22,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a4",
-     "work_id": "W4387150336",
-     "title": "Using big data for generating firm-level innovation indicators - a literature review",
+     "aspect": "a1",
+     "work_id": "W4388318344",
+     "title": "Micro-foundations of digital innovation capability – A mixed method approach to develop and validate a multi-dimensional measurement instrument",
      "year": 2023,
-     "sim": 0.81
+     "sim": 0.817
     },
     {
      "aspect": "a5",
-     "work_id": "W4389792762",
-     "title": "The state of play and prospects for measuring innovation in the public sector",
-     "year": 2023,
-     "sim": 0.756
+     "work_id": "W4399295314",
+     "title": "Direct and indirect effects of degree of interdisciplinarity on firms' innovation performance: The moderating role of firms' capabilities",
+     "year": 2024,
+     "sim": 0.825
     },
     {
      "aspect": "a6",
-     "work_id": "W4381489849",
-     "title": "Technology transfer in europe: An economic analysis of formal technology transfer activities of universities, research institutes and firms",
+     "work_id": "W4378909115",
+     "title": "Employee acceptance of disruptive service innovations at the frontline: The role of collective sensemaking processes",
      "year": 2023,
-     "sim": 0.8
+     "sim": 0.775
     }
    ]
   },
@@ -3349,6 +4257,7 @@
     "a6": 0.545
    },
    "fit_best": 0.641,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a3",
@@ -3360,12 +4269,12 @@
     "first_year": 1980,
     "career_years": 45,
     "recent_papers": 10,
-    "last_author_share": 0.07,
+    "last_author_share": 0.06,
     "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 15,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -3392,108 +4301,6 @@
    ]
   },
   {
-   "id": "A5035216827",
-   "name": "Llewellyn D W Thomas",
-   "institution": "The University of Sydney",
-   "fit": {
-    "a1": 0.639,
-    "a4": 0.491,
-    "a5": 0.45,
-    "a6": 0.524
-   },
-   "fit_best": 0.639,
-   "aspects_covered": [
-    "a1",
-    "a6",
-    "a4",
-    "a5"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2013,
-    "career_years": 12,
-    "recent_papers": 20,
-    "last_author_share": 0.38,
-    "supervises": 4,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 2,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4384155980",
-     "title": "Distinguishing digitization and digitalization: A systematic review and conceptual framework",
-     "year": 2023,
-     "sim": 0.812
-    },
-    {
-     "aspect": "a6",
-     "work_id": "W4385197169",
-     "title": "The Limits of Innovation Ecosystem Strategy: A Demand-side View",
-     "year": 2023,
-     "sim": 0.764
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4410427639",
-     "title": "Innovation ecosystems",
-     "year": 2025,
-     "sim": 0.744
-    }
-   ]
-  },
-  {
-   "id": "A5022515114",
-   "name": "Natalya N. Trofimova",
-   "institution": "Saint Petersburg State University of Aerospace and Instrumentation",
-   "fit": {
-    "a1": 0.638,
-    "a6": 0.49
-   },
-   "fit_best": 0.638,
-   "aspects_covered": [
-    "a1",
-    "a6"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2021,
-    "career_years": 4,
-    "recent_papers": 30,
-    "last_author_share": 1.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 2007, then none until 2021; career counted from 2021"
-   },
-   "circle": 38,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4406694235",
-     "title": "DIGITAL INNOVATIONS AND THEIR CONTRIBUTION TO THE DEVELOPMENT OF INNOVATION ECOSYSTEMS",
-     "year": 2025,
-     "sim": 0.818
-    },
-    {
-     "aspect": "a6",
-     "work_id": "W4411456663",
-     "title": "THE ROLE OF ORGANIZATIONAL SUPPORT IN OVERCOMING DIGITAL PRESSURE ON EMPLOYEES",
-     "year": 2025,
-     "sim": 0.762
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4416460045",
-     "title": "DIGITAL TRANSFORMATION OF THE ENTERPRISE STRUCTURE MANAGEMENT SYSTEM",
-     "year": 2025,
-     "sim": 0.763
-    }
-   ]
-  },
-  {
    "id": "A5022597207",
    "name": "Terry Harris",
    "institution": "Durham University",
@@ -3503,6 +4310,7 @@
     "a6": 0.617
    },
    "fit_best": 0.633,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a6",
@@ -3515,10 +4323,10 @@
     "recent_papers": 15,
     "last_author_share": 0.25,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 39,
+   "circle": 44,
    "conflict": null,
    "evidence": [
     {
@@ -3547,11 +4355,12 @@
   {
    "id": "A5008115156",
    "name": "Dakshi Kapugama Geeganage",
-   "institution": "Queensland Government",
+   "institution": "Queensland University of Technology",
    "fit": {
     "a2": 0.632
    },
    "fit_best": 0.632,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -3565,7 +4374,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 16,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -3592,59 +4401,6 @@
    ]
   },
   {
-   "id": "A5102852355",
-   "name": "Andrea Sabatini",
-   "institution": "Marche Polytechnic University",
-   "fit": {
-    "a1": 0.626,
-    "a4": 0.404,
-    "a5": 0.437,
-    "a6": 0.521
-   },
-   "fit_best": 0.626,
-   "aspects_covered": [
-    "a1",
-    "a6",
-    "a5",
-    "a4"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2017,
-    "career_years": 8,
-    "recent_papers": 12,
-    "last_author_share": 0.06,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 6,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4315433485",
-     "title": "Digital technology and business model innovation: A systematic literature review and future research agenda",
-     "year": 2023,
-     "sim": 0.797
-    },
-    {
-     "aspect": "a6",
-     "work_id": "W4321849241",
-     "title": "Customer involvement in technological development of smart products: empirical evidence from a coffee-machine producer",
-     "year": 2023,
-     "sim": 0.77
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4312882887",
-     "title": "Business model innovation and digital technology: The perspective of incumbent Italian small and medium-sized firms",
-     "year": 2022,
-     "sim": 0.739
-    }
-   ]
-  },
-  {
    "id": "A5083547216",
    "name": "Salil K. Sarkar",
    "institution": "The University of Texas at Arlington",
@@ -3652,6 +4408,7 @@
     "a3": 0.625
    },
    "fit_best": 0.625,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3665,7 +4422,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -3684,70 +4441,24 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4388983633",
-     "title": "Inferring Accounting Conservatism from Textual Analysis of 10-K Forms",
-     "year": 2023,
-     "sim": 0.771
-    }
-   ]
-  },
-  {
-   "id": "A5029325643",
-   "name": "D. P. Acharjya",
-   "institution": "Vellore Institute of Technology University",
-   "fit": {
-    "a2": 0.604
-   },
-   "fit_best": 0.604,
-   "aspects_covered": [
-    "a2"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2008,
-    "career_years": 17,
-    "recent_papers": 8,
-    "last_author_share": 0.73,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 18,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a2",
-     "work_id": "W4309424542",
-     "title": "Extracting information and inferences from a large text corpus",
-     "year": 2022,
-     "sim": 0.801
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4207069015",
-     "title": "Topic Modeling Techniques for Text Mining Over a Large-Scale Scientific and Biomedical Text Corpus",
-     "year": 2022,
-     "sim": 0.764
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W3123441884",
-     "title": "Processing Large Text Corpus Using N-Gram Language Modeling and Smoothing",
-     "year": 2021,
-     "sim": 0.757
+     "work_id": "W4412376765",
+     "title": "How CEO stock option compensation shapes analyst coverage",
+     "year": 2025,
+     "sim": 0.715
     }
    ]
   },
   {
    "id": "A5002470242",
    "name": "Xinjie Ma",
-   "institution": "University of Iowa",
+   "institution": "National University of Singapore",
    "fit": {
     "a3": 0.568,
     "a4": 0.52,
     "a5": 0.598
    },
    "fit_best": 0.598,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a3",
@@ -3763,7 +4474,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 2 paper(s) in 2012, then none until 2021; career counted from 2021"
    },
-   "circle": 15,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -3790,57 +4501,52 @@
    ]
   },
   {
-   "id": "A5019298990",
-   "name": "Andrius Grybauskas",
-   "institution": "Kaunas University of Technology",
+   "id": "A5050802584",
+   "name": "Bradley E. Hendricks",
+   "institution": "University of North Carolina at Chapel Hill",
    "fit": {
-    "a1": 0.568,
-    "a2": 0.421,
-    "a4": 0.454,
-    "a5": 0.426,
-    "a6": 0.48
+    "a3": 0.593,
+    "a5": 0.446
    },
-   "fit_best": 0.568,
+   "fit_best": 0.593,
+   "whole_rank": null,
    "aspects_covered": [
-    "a1",
-    "a6",
-    "a4",
-    "a5",
-    "a2"
+    "a3",
+    "a5"
    ],
    "band": "mid",
    "seniority": {
-    "first_year": 2017,
-    "career_years": 8,
-    "recent_papers": 12,
-    "last_author_share": 0.26,
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 6,
+    "last_author_share": 0.23,
     "supervises": 0,
     "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 2011, then none until 2017; career counted from 2017"
+    "note": null
    },
-   "circle": 8,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a1",
-     "work_id": "W3189862204",
-     "title": "Industry 4.0, innovation, and sustainable development: A systematic review and a roadmap to sustainable innovation",
+     "aspect": "a3",
+     "work_id": "W3210529899",
+     "title": "Through the eyes of the founder: CEO characteristics and firms’ regulatory filings",
      "year": 2021,
-     "sim": 0.782
+     "sim": 0.799
     },
     {
-     "aspect": "a6",
-     "work_id": "W4224211949",
-     "title": "Drivers and barriers of Industry 4.0 technology adoption among manufacturing SMEs: a systematic review and transformation roadmap",
+     "aspect": "a5",
+     "work_id": "W4414952994",
+     "title": "The Voluntary Production and Use of Management Accounting Information: Evidence from U.S. Private Firms",
+     "year": 2025,
+     "sim": 0.724
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4292544786",
+     "title": "Real-time revenue and firm disclosure",
      "year": 2022,
-     "sim": 0.775
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4404454394",
-     "title": "The challenge of measuring innovation types: A systematic literature review",
-     "year": 2024,
-     "sim": 0.765
+     "sim": 0.777
     }
    ]
   },
@@ -3852,6 +4558,7 @@
     "a3": 0.563
    },
    "fit_best": 0.563,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3865,7 +4572,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -3877,17 +4584,17 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4388983633",
-     "title": "Inferring Accounting Conservatism from Textual Analysis of 10-K Forms",
-     "year": 2023,
-     "sim": 0.771
-    },
-    {
-     "aspect": "a3",
      "work_id": "W4283801504",
      "title": "Excess cash holdings and firm performance in new and old economy firms",
      "year": 2022,
      "sim": 0.704
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4404630457",
+     "title": "Mutual fund flow-driven trading and the mispricing of cross-listed stocks",
+     "year": 2024,
+     "sim": 0.666
     }
    ]
   },
@@ -3900,6 +4607,7 @@
     "a3": 0.561
    },
    "fit_best": 0.561,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2"
@@ -3911,10 +4619,10 @@
     "recent_papers": 8,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Finance Assistant Professor",
     "note": null
    },
-   "circle": 17,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -3926,17 +4634,17 @@
     },
     {
      "aspect": "a2",
-     "work_id": "W4388983633",
-     "title": "Inferring Accounting Conservatism from Textual Analysis of 10-K Forms",
-     "year": 2023,
-     "sim": 0.757
-    },
-    {
-     "aspect": "a3",
      "work_id": "W4406870954",
      "title": "Social Media Credibility and Financial Market Activity",
      "year": 2025,
-     "sim": 0.701
+     "sim": 0.683
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4411186434",
+     "title": "The Influence of Social Media Bots on Financial Markets",
+     "year": 2025,
+     "sim": 0.664
     }
    ]
   },
@@ -3950,6 +4658,7 @@
     "a5": 0.473
    },
    "fit_best": 0.554,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -3962,10 +4671,10 @@
     "recent_papers": 8,
     "last_author_share": 0.23,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 24,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -3990,58 +4699,23 @@
      "sim": 0.742
     }
    ]
-  },
-  {
-   "id": "A5026786272",
-   "name": "Xiaoxiao Yu",
-   "institution": "Qilu Hospital of Shandong University",
-   "fit": {
-    "a3": 0.546
-   },
-   "fit_best": 0.546,
-   "aspects_covered": [
-    "a3"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2008,
-    "career_years": 17,
-    "recent_papers": 11,
-    "last_author_share": 0.31,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 27,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4389778642",
-     "title": "Textual disclosure complexity and analysts’ weighting of information",
-     "year": 2023,
-     "sim": 0.813
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W3208824959",
-     "title": "A Picture is Worth a Thousand Journal Entries: Accounting Graph Topology for Auditing and Fraud Detection",
-     "year": 2021,
-     "sim": 0.739
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4410881310",
-     "title": "Information Processing in the Option Market Around Earnings and Macroeconomic Announcements",
-     "year": 2025,
-     "sim": 0.69
-    }
-   ]
   }
  ],
  "truth_ranks": {
   "A5075446323": null,
   "A5039615103": null
  },
- "n_close": 109
+ "n_close": 132,
+ "truth_funnel": {
+  "A5075446323": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5039615103": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

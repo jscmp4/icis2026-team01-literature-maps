@@ -1,0 +1,1284 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:56Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 400,
+  "people_scored": 25,
+  "cost_usd": 0.0,
+  "seconds": 0.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 202,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.05,
+   "embedding_only": 0.02,
+   "search_works_embed": 0.09,
+   "score": 0.06,
+   "entities": 0.05,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.22,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Recent technological advancements have enabled immersive platforms to support interactions with human-like artificial agents, which raises novel ethical questions, as users may act under the premise of not facing tangible consequences. The intersection of physical and virtual environments, therefore, requires novel governance mechanisms that can address both the individual behaviours as well as the organizational implications of immersive platforms. In this conceptual paper, we incorporate a value-reflexive perspective to outline the foundations of moral judgments and bring together two schools of thought in ethical decision-making: consequentialism, which focuses on outcomes, and deontology, which emphasizes intentions. Building on these perspectives, we introduce a governance framework for immersive platforms that highlights how organizations can strategically align ethical principles with their broader objectives. Our proposed framework argues that the governance of immersive platforms is an ethical necessity as well as a strategic organizational capability. By considering employee interactions, user experiences, and stakeholder perceptions of fairness, the proposed governance of immersive platforms can inform diversity, equity, and inclusion initiatives and open new avenues for research at the intersection of digital ethics, governance, and strategy.",
+   "papers_found": 50,
+   "n_close": 20,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 20 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5024177158",
+   "A5073659236",
+   "A5072914616",
+   "A5057220026",
+   "A5002525174",
+   "A5033514886",
+   "A5041367674",
+   "A5008567339",
+   "A5013401698",
+   "A5054888597"
+  ]
+ },
+ "top_overall": [
+  "A5024177158",
+  "A5008567339",
+  "A5013401698",
+  "A5072914616",
+  "A5036046476",
+  "A5002525174",
+  "A5057220026",
+  "A5090924794",
+  "A5041367674",
+  "A5033514886",
+  "A5102024868",
+  "A5073659236",
+  "A5100640923",
+  "A5079153162",
+  "A5054888597",
+  "A5099070601",
+  "A5100595687",
+  "A5061160911",
+  "A5023154495",
+  "A5082798001"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5024177158"
+   ],
+   "covers": {
+    "a1": "A5024177158"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5024177158",
+    "A5073659236",
+    "A5072914616",
+    "A5002525174"
+   ],
+   "covers": {
+    "a1": "A5024177158"
+   },
+   "missing": [],
+   "early_pick": "A5002525174"
+  },
+  "collaborator": {
+   "members": [
+    "A5024177158"
+   ],
+   "covers": {
+    "a1": "A5024177158"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5023154495",
+    "A5024177158",
+    "A5073659236",
+    "A5099070601",
+    "A5100595687"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5008567339",
+    "A5013401698",
+    "A5036046476",
+    "A5090924794",
+    "A5102024868"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5002525174",
+    "A5041367674",
+    "A5072914616"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5054888597",
+    "A5057220026",
+    "A5061160911"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5033514886"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5082798001"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5100640923"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5079153162"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5002525174",
+   "A5041367674",
+   6
+  ],
+  [
+   "A5002525174",
+   "A5072914616",
+   9
+  ],
+  [
+   "A5008567339",
+   "A5013401698",
+   5
+  ],
+  [
+   "A5008567339",
+   "A5036046476",
+   19
+  ],
+  [
+   "A5008567339",
+   "A5090924794",
+   2
+  ],
+  [
+   "A5008567339",
+   "A5102024868",
+   1
+  ],
+  [
+   "A5013401698",
+   "A5036046476",
+   2
+  ],
+  [
+   "A5013401698",
+   "A5090924794",
+   2
+  ],
+  [
+   "A5013401698",
+   "A5102024868",
+   1
+  ],
+  [
+   "A5023154495",
+   "A5024177158",
+   1
+  ],
+  [
+   "A5023154495",
+   "A5099070601",
+   1
+  ],
+  [
+   "A5023154495",
+   "A5100595687",
+   1
+  ],
+  [
+   "A5024177158",
+   "A5073659236",
+   12
+  ],
+  [
+   "A5024177158",
+   "A5099070601",
+   1
+  ],
+  [
+   "A5024177158",
+   "A5100595687",
+   1
+  ],
+  [
+   "A5036046476",
+   "A5090924794",
+   2
+  ],
+  [
+   "A5036046476",
+   "A5102024868",
+   1
+  ],
+  [
+   "A5041367674",
+   "A5072914616",
+   6
+  ],
+  [
+   "A5054888597",
+   "A5061160911",
+   2
+  ],
+  [
+   "A5057220026",
+   "A5061160911",
+   1
+  ],
+  [
+   "A5090924794",
+   "A5102024868",
+   1
+  ],
+  [
+   "A5099070601",
+   "A5100595687",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5024177158",
+   "name": "Matteo Zallio",
+   "institution": "University of Cambridge",
+   "fit": {
+    "a1": 0.863
+   },
+   "fit_best": 0.863,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 17,
+    "last_author_share": 0.08,
+    "supervises": 0,
+    "orcid_title": "Senior Research Fellow",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4376853852",
+     "title": "The Ethics of the Metaverse and Digital, Virtual and Immersive Environments: Metavethics",
+     "year": 2023,
+     "sim": 0.881
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4382365589",
+     "title": "Designing the Metaverse: a Scoping Review to Map Current Research Effort on Ethical Implications.",
+     "year": 2023,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4382365477",
+     "title": "Perceptions on Digital, Virtual Environments and the Metaverse. An Exploratory Study with Younger Users",
+     "year": 2023,
+     "sim": 0.805
+    }
+   ]
+  },
+  {
+   "id": "A5073659236",
+   "name": "P. John Clarkson",
+   "institution": "University of Cambridge",
+   "fit": {
+    "a1": 0.843
+   },
+   "fit_best": 0.843,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1987,
+    "career_years": 37,
+    "recent_papers": 63,
+    "last_author_share": 0.75,
+    "supervises": 8,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4376853852",
+     "title": "The Ethics of the Metaverse and Digital, Virtual and Immersive Environments: Metavethics",
+     "year": 2023,
+     "sim": 0.881
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4382365589",
+     "title": "Designing the Metaverse: a Scoping Review to Map Current Research Effort on Ethical Implications.",
+     "year": 2023,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4319221608",
+     "title": "Metavethics: Ethical, integrity and social implications of the metaverse",
+     "year": 2023,
+     "sim": 0.78
+    }
+   ]
+  },
+  {
+   "id": "A5072914616",
+   "name": "Prabu David",
+   "institution": "Rochester Institute of Technology",
+   "fit": {
+    "a1": 0.676
+   },
+   "fit_best": 0.676,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1992,
+    "career_years": 32,
+    "recent_papers": 13,
+    "last_author_share": 0.43,
+    "supervises": 0,
+    "orcid_title": "Provost and Sr. Vice President for Academic Affairs",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401116784",
+     "title": "Leadership and Governance for the Digital Future",
+     "year": 2024,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401116789",
+     "title": "A Multilevel Framework for AI Governance",
+     "year": 2024,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391650356",
+     "title": "Who is responsible? US Public perceptions of AI governance through the lenses of trust and ethics",
+     "year": 2024,
+     "sim": 0.777
+    }
+   ]
+  },
+  {
+   "id": "A5057220026",
+   "name": "Marcello Ienca",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a1": 0.642
+   },
+   "fit_best": 0.642,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 35,
+    "last_author_share": 0.33,
+    "supervises": 6,
+    "orcid_title": "Head of the Intelligent Systems Ethics Group",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4398175786",
+     "title": "Epilogue: Harmonizing the ethical symbiosis of brains and machines",
+     "year": 2024,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392236389",
+     "title": "Why converging technologies need converging international regulation",
+     "year": 2024,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3204512511",
+     "title": "Towards a Governance Framework for Brain Data",
+     "year": 2022,
+     "sim": 0.763
+    }
+   ]
+  },
+  {
+   "id": "A5002525174",
+   "name": "Hyesun Choung",
+   "institution": "Michigan State University",
+   "fit": {
+    "a1": 0.629
+   },
+   "fit_best": 0.629,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 16,
+    "last_author_share": 0.2,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401116789",
+     "title": "A Multilevel Framework for AI Governance",
+     "year": 2024,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391650356",
+     "title": "Who is responsible? US Public perceptions of AI governance through the lenses of trust and ethics",
+     "year": 2024,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4298446686",
+     "title": "Trust and ethics in AI",
+     "year": 2022,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5033514886",
+   "name": "Jana Mišić",
+   "institution": "Rathenau Instituut",
+   "fit": {
+    "a1": 0.615
+   },
+   "fit_best": 0.615,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 5,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": "PhD candidate",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4200516763",
+     "title": "Ethics and governance in the digital age",
+     "year": 2021,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402416468",
+     "title": "Chapter 10 Algorithmic Europe: Narratives of Risks and Benefits of Public–Private Interaction in Public Sector AI",
+     "year": 2024,
+     "sim": 0.75
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7212215193",
+     "title": "OTAIA (Ontology for Trustworthy AI Assessment)",
+     "year": 2022,
+     "sim": 0.686
+    }
+   ]
+  },
+  {
+   "id": "A5041367674",
+   "name": "John S. Seberger",
+   "institution": "Drexel University",
+   "fit": {
+    "a1": 0.607
+   },
+   "fit_best": 0.607,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 14,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401116789",
+     "title": "A Multilevel Framework for AI Governance",
+     "year": 2024,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391650356",
+     "title": "Who is responsible? US Public perceptions of AI governance through the lenses of trust and ethics",
+     "year": 2024,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3007014657",
+     "title": "Humanistic infrastructure studies: hyper-functionality and the experience of the absurd",
+     "year": 2020,
+     "sim": 0.744
+    }
+   ]
+  },
+  {
+   "id": "A5008567339",
+   "name": "Rigmor C. Baraas",
+   "institution": "University of South-Eastern Norway",
+   "fit": {
+    "a1": 0.565
+   },
+   "fit_best": 0.565,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 49,
+    "last_author_share": 0.44,
+    "supervises": 4,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7239010159",
+     "title": "Mapping of the ethical Issues in XR-overview of Ethical Frameworks: A Scoping Review",
+     "year": 2023,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394908901",
+     "title": "A scoping review of the ethics frameworks describing issues related to the use of extended reality",
+     "year": 2024,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239139879",
+     "title": "Mapping of risks and harms of eXtended reality (XR) technologies",
+     "year": 2024,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5013401698",
+   "name": "Rosemarie D. L. C. Bernabe",
+   "institution": "University of Oslo",
+   "fit": {
+    "a1": 0.565
+   },
+   "fit_best": 0.565,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 17,
+    "last_author_share": 0.45,
+    "supervises": 0,
+    "orcid_title": "Professor of Research Ethics and Research Integrity",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7239010159",
+     "title": "Mapping of the ethical Issues in XR-overview of Ethical Frameworks: A Scoping Review",
+     "year": 2023,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394908901",
+     "title": "A scoping review of the ethics frameworks describing issues related to the use of extended reality",
+     "year": 2024,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239139879",
+     "title": "Mapping of risks and harms of eXtended reality (XR) technologies",
+     "year": 2024,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5054888597",
+   "name": "Andrej Zwitter",
+   "institution": "University of Groningen",
+   "fit": {
+    "a1": 0.563
+   },
+   "fit_best": 0.563,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 13,
+    "last_author_share": 0.5,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3085629412",
+     "title": "Cyberspace, Blockchain, Governance: How Technology Implies Normative Power and Regulation",
+     "year": 2020,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403451205",
+     "title": "Ethics of smart cities and smart societies",
+     "year": 2024,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3045732814",
+     "title": "Exploring the governance and implementation of sustainable development initiatives through blockchain technology",
+     "year": 2020,
+     "sim": 0.737
+    }
+   ]
+  },
+  {
+   "id": "A5099070601",
+   "name": "Xiaomin Chang",
+   "institution": null,
+   "fit": {
+    "a1": 0.563
+   },
+   "fit_best": 0.563,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 0,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399479432",
+     "title": "The Ethics of Immersion: A Scoping Review of VR and AR Technologies",
+     "year": 2024,
+     "sim": 0.771
+    }
+   ]
+  },
+  {
+   "id": "A5100595687",
+   "name": "Taihe Huang",
+   "institution": null,
+   "fit": {
+    "a1": 0.563
+   },
+   "fit_best": 0.563,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 0,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399479432",
+     "title": "The Ethics of Immersion: A Scoping Review of VR and AR Technologies",
+     "year": 2024,
+     "sim": 0.771
+    }
+   ]
+  },
+  {
+   "id": "A5102024868",
+   "name": "Jonathan Adams",
+   "institution": "University of Oslo",
+   "fit": {
+    "a1": 0.555
+   },
+   "fit_best": 0.555,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4403733243",
+     "title": "Introducing the ethical-epistemic matrix: a principle-based tool for evaluating artificial intelligence in medicine",
+     "year": 2024,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399217221",
+     "title": "Examining Ethical and Social Implications of Digital Mental Health Technologies Through Expert Interviews and Sociotechnical Systems Theory",
+     "year": 2024,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394908901",
+     "title": "A scoping review of the ethics frameworks describing issues related to the use of extended reality",
+     "year": 2024,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5061160911",
+   "name": "Dirk Helbing",
+   "institution": "ETH Zurich",
+   "fit": {
+    "a1": 0.543
+   },
+   "fit_best": 0.543,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1989,
+    "career_years": 35,
+    "recent_papers": 35,
+    "last_author_share": 0.4,
+    "supervises": 3,
+    "orcid_title": "Professor",
+    "note": "possible merged profile: 1 paper(s) in 1967, then none until 1989; career counted from 1989"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4392236389",
+     "title": "Why converging technologies need converging international regulation",
+     "year": 2024,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403451205",
+     "title": "Ethics of smart cities and smart societies",
+     "year": 2024,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404518327",
+     "title": "LLM Voting: Human Choices and AI Collective Decision-Making",
+     "year": 2024,
+     "sim": 0.713
+    }
+   ]
+  },
+  {
+   "id": "A5082798001",
+   "name": "Beatriz Peña Acuña",
+   "institution": "Universidad de Huelva",
+   "fit": {
+    "a1": 0.534
+   },
+   "fit_best": 0.534,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 30,
+    "last_author_share": 0.26,
+    "supervises": 4,
+    "orcid_title": "Catedrática de Universidad /Full Professor (Tenured)",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400568990",
+     "title": "Ethical approach to the use of immersive technologies. Advance about digitalisation of multilingual programs in the EHEA",
+     "year": 2024,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4226470588",
+     "title": "Modelo de Gerencia empresarial: neohumanismo de sociabilidad avanzada",
+     "year": 2022,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3212101593",
+     "title": "El paradigma educativo universitario competencial y tecnológico: estudio de caso español con respecto al marco legal y agentes",
+     "year": 2022,
+     "sim": 0.712
+    }
+   ]
+  },
+  {
+   "id": "A5036046476",
+   "name": "Ellen Svarverud",
+   "institution": "University of South-Eastern Norway",
+   "fit": {
+    "a1": 0.518
+   },
+   "fit_best": 0.518,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 25,
+    "last_author_share": 0.25,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7239010159",
+     "title": "Mapping of the ethical Issues in XR-overview of Ethical Frameworks: A Scoping Review",
+     "year": 2023,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394908901",
+     "title": "A scoping review of the ethics frameworks describing issues related to the use of extended reality",
+     "year": 2024,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239032893",
+     "title": "Exploring the association between virtual reality technologies, oculomotor function and postural control.",
+     "year": 2024,
+     "sim": 0.699
+    }
+   ]
+  },
+  {
+   "id": "A5100640923",
+   "name": "Lan Xue",
+   "institution": "Tsinghua University",
+   "fit": {
+    "a1": 0.517
+   },
+   "fit_best": 0.517,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 27,
+    "recent_papers": 19,
+    "last_author_share": 0.27,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1989, then none until 1997; career counted from 1997"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4294580822",
+     "title": "Ethical governance of artificial intelligence: An integrated analytical framework",
+     "year": 2022,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3209760672",
+     "title": "The Lancet and Financial Times Commission on governing health futures 2030: growing up in a digital world",
+     "year": 2021,
+     "sim": 0.729
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4220696298",
+     "title": "From Modeling the Interactions among Institutions to Modeling the Evolution of an Ecosystem: A Reflection on the Triple Helix Model and Beyond",
+     "year": 2022,
+     "sim": 0.717
+    }
+   ]
+  },
+  {
+   "id": "A5023154495",
+   "name": "Wei Liu",
+   "institution": "University of Macau",
+   "fit": {
+    "a1": 0.494
+   },
+   "fit_best": 0.494,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 44,
+    "last_author_share": 0.66,
+    "supervises": 12,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399479432",
+     "title": "The Ethics of Immersion: A Scoping Review of VR and AR Technologies",
+     "year": 2024,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405195216",
+     "title": "Donald, tell us how: Futurecasting principles for empowering human-centered design",
+     "year": 2024,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4382365768",
+     "title": "X Thinking in the Experience Economy Era: 23 Personas that Identify Generation Z Interaction Qualities",
+     "year": 2023,
+     "sim": 0.718
+    }
+   ]
+  },
+  {
+   "id": "A5090924794",
+   "name": "Alina Kadlubsky",
+   "institution": "Hochschule Mittweida",
+   "fit": {
+    "a1": 0.487
+   },
+   "fit_best": 0.487,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 4,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": "Research Associate",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7239010159",
+     "title": "Mapping of the ethical Issues in XR-overview of Ethical Frameworks: A Scoping Review",
+     "year": 2023,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394908901",
+     "title": "A scoping review of the ethics frameworks describing issues related to the use of extended reality",
+     "year": 2024,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404102397",
+     "title": "An Open Spatial Computing Platform",
+     "year": 2024,
+     "sim": 0.661
+    }
+   ]
+  },
+  {
+   "id": "A5079153162",
+   "name": "Joseph Migga Kizza",
+   "institution": "University of Tennessee at Chattanooga",
+   "fit": {
+    "a1": 0.408
+   },
+   "fit_best": 0.408,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 34,
+    "recent_papers": 65,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": "Professor-Emeritus",
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4366113924",
+     "title": "Ethical and Social Issues in the Information Age",
+     "year": 2023,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391037230",
+     "title": "Conquering the Last Frontier in the Digital Invasion: The Home Front",
+     "year": 2024,
+     "sim": 0.704
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391037268",
+     "title": "Artificial Intelligence and the Security of Computing Systems",
+     "year": 2024,
+     "sim": 0.657
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5058007145": null,
+  "A5063338404": null
+ },
+ "n_close": 20,
+ "truth_funnel": {
+  "A5058007145": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5063338404": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

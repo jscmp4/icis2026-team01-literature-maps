@@ -1,0 +1,1288 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:59Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 374,
+  "people_scored": 25,
+  "cost_usd": 0.0,
+  "seconds": 0.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 154,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.05,
+   "embedding_only": 0.01,
+   "search_works_embed": 0.1,
+   "score": 0.06,
+   "entities": 0.04,
+   "seniority": 0.0,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2026,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.22,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "The rapid diffusion of online healthcare platforms (OHPs) is transforming healthcare delivery by enabling physicians to contribute to these platforms both reactively (e.g., answering patients’ questions) and proactively (e.g., posting health-related articles). Given physicians’ professional stature, workload, and legal responsibilities, understanding what motivates them to contribute to these platforms is crucial. When explicit economic incentives are limited, herding cues (i.e., perceptions of similar others’ behaviors) and online feedback (e.g., user rewards and reviews) may encourage content contributions on online platforms. Yet whether these mechanisms drive physicians—a distinct professional group—to participate in OHPs remains underexplored. This study theorizes and compares the effects of different herding cues (i.e., gender, affiliation, specialization, and experiential) and feedback types (i.e., online rewards and reviews) on physicians’ contributions in OHPs. Results from data on over 10,000 physicians in a leading OHP over a year show substantial variation in how herding cues and feedback types influence contribution behaviors. Among herding cues, gender cues exert the strongest effect, followed by experiential and specialization cues (for proactive contributions only). Feedback types have opposing effects: online rewards primarily drive reactive contributions, while online reviews more strongly predict proactive contributions. This study advances the literature",
+   "papers_found": 50,
+   "n_close": 22,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 22 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5068385270",
+   "A5011171941",
+   "A5090173699",
+   "A5078367709",
+   "A5087821002",
+   "A5043098912",
+   "A5100567288",
+   "A5058377213",
+   "A5052049535",
+   "A5100362861"
+  ]
+ },
+ "top_overall": [
+  "A5068385270",
+  "A5087821002",
+  "A5090173699",
+  "A5011171941",
+  "A5078367709",
+  "A5043098912",
+  "A5100567288",
+  "A5003174453",
+  "A5100362861",
+  "A5058377213",
+  "A5083401304",
+  "A5101550738",
+  "A5101012902",
+  "A5077286001",
+  "A5052049535",
+  "A5043526862",
+  "A5101635549",
+  "A5029099346",
+  "A5100597332",
+  "A5076865663"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5068385270"
+   ],
+   "covers": {
+    "a1": "A5068385270"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5068385270",
+    "A5011171941",
+    "A5090173699",
+    "A5100597332"
+   ],
+   "covers": {
+    "a1": "A5068385270"
+   },
+   "missing": [],
+   "early_pick": "A5100597332"
+  },
+  "collaborator": {
+   "members": [
+    "A5068385270"
+   ],
+   "covers": {
+    "a1": "A5068385270"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5058377213",
+    "A5068385270",
+    "A5078367709",
+    "A5100362861",
+    "A5100567288"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5011171941",
+    "A5083401304",
+    "A5090173699",
+    "A5101012902"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5043098912",
+    "A5077286001",
+    "A5087821002"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5003174453",
+    "A5052049535",
+    "A5052123112"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5100597332",
+    "A5101550738"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5043526862",
+    "A5101635549"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5010381402",
+    "A5076865663"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5029099346"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5003174453",
+   "A5052049535",
+   2
+  ],
+  [
+   "A5003174453",
+   "A5052123112",
+   2
+  ],
+  [
+   "A5010381402",
+   "A5076865663",
+   2
+  ],
+  [
+   "A5011171941",
+   "A5087821002",
+   3
+  ],
+  [
+   "A5011171941",
+   "A5090173699",
+   4
+  ],
+  [
+   "A5043098912",
+   "A5077286001",
+   2
+  ],
+  [
+   "A5043098912",
+   "A5087821002",
+   5
+  ],
+  [
+   "A5043526862",
+   "A5101635549",
+   3
+  ],
+  [
+   "A5052049535",
+   "A5052123112",
+   1
+  ],
+  [
+   "A5058377213",
+   "A5068385270",
+   10
+  ],
+  [
+   "A5058377213",
+   "A5078367709",
+   8
+  ],
+  [
+   "A5068385270",
+   "A5078367709",
+   7
+  ],
+  [
+   "A5068385270",
+   "A5100362861",
+   2
+  ],
+  [
+   "A5068385270",
+   "A5100567288",
+   3
+  ],
+  [
+   "A5077286001",
+   "A5087821002",
+   1
+  ],
+  [
+   "A5083401304",
+   "A5090173699",
+   2
+  ],
+  [
+   "A5083401304",
+   "A5101012902",
+   2
+  ],
+  [
+   "A5090173699",
+   "A5101012902",
+   2
+  ],
+  [
+   "A5100362861",
+   "A5100567288",
+   2
+  ],
+  [
+   "A5100597332",
+   "A5101550738",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5068385270",
+   "name": "Jiahua Jin",
+   "institution": "University of Science and Technology Beijing",
+   "fit": {
+    "a1": 0.956
+   },
+   "fit_best": 0.956,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 17,
+    "last_author_share": 0.04,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4294970242",
+     "title": "Author response for \"Understanding physicians' motivations for community participation and content contribution in online health communities\"",
+     "year": 2022,
+     "sim": 0.871
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4294926773",
+     "title": "Understanding physicians' motivations for community participation and content contribution in online health communities",
+     "year": 2022,
+     "sim": 0.86
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4384203672",
+     "title": "Investigating physician churn in online health communities from a social influence perspective",
+     "year": 2023,
+     "sim": 0.857
+    }
+   ]
+  },
+  {
+   "id": "A5011171941",
+   "name": "Xitong Guo",
+   "institution": "Harbin Institute of Technology",
+   "fit": {
+    "a1": 0.901
+   },
+   "fit_best": 0.901,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 27,
+    "last_author_share": 0.22,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4408954749",
+     "title": "Building Physicians’ Personal Brand and Boosting Online Return: The Role of Social Media Engagement",
+     "year": 2025,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411984508",
+     "title": "Engaging Physicians with Introductory Incentives: References to Online and Offline Income",
+     "year": 2025,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404839575",
+     "title": "Impact of Reverse Empowerment and Proactive Motivations on Physicians’ Online Knowledge Sharing in Digital Platforms: Survey Study",
+     "year": 2024,
+     "sim": 0.853
+    }
+   ]
+  },
+  {
+   "id": "A5090173699",
+   "name": "Yuanyuan Dang",
+   "institution": "South China University of Technology",
+   "fit": {
+    "a1": 0.899
+   },
+   "fit_best": 0.899,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 12,
+    "last_author_share": 0.33,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4200443818",
+     "title": "Offline Reputation Matters: Physicians’ Online Reputation Bias in Online Health Communities (Preprint)",
+     "year": 2021,
+     "sim": 0.888
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4322012937",
+     "title": "Setting goal difficulty in monetary incentives to physicians: evidence from an online health knowledge-sharing platform",
+     "year": 2023,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411186715",
+     "title": "Extending Signaling Theory in Online Health Communities to Address Medical Information Asymmetry: Systematic Review With Narrative Synthesis",
+     "year": 2025,
+     "sim": 0.808
+    }
+   ]
+  },
+  {
+   "id": "A5078367709",
+   "name": "Qin Chen",
+   "institution": "Northwest University",
+   "fit": {
+    "a1": 0.895
+   },
+   "fit_best": 0.895,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 28,
+    "recent_papers": 23,
+    "last_author_share": 0.18,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4294926773",
+     "title": "Understanding physicians' motivations for community participation and content contribution in online health communities",
+     "year": 2022,
+     "sim": 0.86
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4384203672",
+     "title": "Investigating physician churn in online health communities from a social influence perspective",
+     "year": 2023,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387961964",
+     "title": "Do the certainty tone and seniority of physicians matter in patients' information adoption in online health communities?",
+     "year": 2023,
+     "sim": 0.832
+    }
+   ]
+  },
+  {
+   "id": "A5087821002",
+   "name": "Xiaofei Zhang",
+   "institution": "Harbin Institute of Technology",
+   "fit": {
+    "a1": 0.878
+   },
+   "fit_best": 0.878,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 37,
+    "last_author_share": 0.24,
+    "supervises": 6,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4411984508",
+     "title": "Engaging Physicians with Introductory Incentives: References to Online and Offline Income",
+     "year": 2025,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4377245082",
+     "title": "Achieving popularity to attract more patients via free knowledge sharing in the online health community",
+     "year": 2023,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4410587230",
+     "title": "How to guarantee online service quality of physicians on the health platforms?",
+     "year": 2025,
+     "sim": 0.839
+    }
+   ]
+  },
+  {
+   "id": "A5043098912",
+   "name": "Feng Guo",
+   "institution": "Tianjin University",
+   "fit": {
+    "a1": 0.86
+   },
+   "fit_best": 0.86,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 12,
+    "last_author_share": 0.32,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3132039326",
+     "title": "Not just for the money? An examination of the motives behind physicians’ sharing of paid health information",
+     "year": 2021,
+     "sim": 0.854
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407137813",
+     "title": "Team Makes You Better: Evidence from Online Medical Consultation Platforms",
+     "year": 2025,
+     "sim": 0.838
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4205285494",
+     "title": "What Influences Physicians’ Online Knowledge Sharing? A Stimulus–Response Perspective",
+     "year": 2022,
+     "sim": 0.834
+    }
+   ]
+  },
+  {
+   "id": "A5100567288",
+   "name": "Xiangbin Yan",
+   "institution": "University of Science and Technology Beijing",
+   "fit": {
+    "a1": 0.859
+   },
+   "fit_best": 0.859,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 4,
+    "last_author_share": 0.6,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4294970242",
+     "title": "Author response for \"Understanding physicians' motivations for community participation and content contribution in online health communities\"",
+     "year": 2022,
+     "sim": 0.871
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4409042230",
+     "title": "You are worth my tipping: Why do people voluntarily pay for User-Generated-Content on social media platforms?",
+     "year": 2025,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4295940408",
+     "title": "Advertising and pricing strategies in online video platform",
+     "year": 2022,
+     "sim": 0.667
+    }
+   ]
+  },
+  {
+   "id": "A5058377213",
+   "name": "Xiangbin Yan",
+   "institution": "University of Science and Technology Beijing",
+   "fit": {
+    "a1": 0.827
+   },
+   "fit_best": 0.827,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 30,
+    "last_author_share": 0.61,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4384203672",
+     "title": "Investigating physician churn in online health communities from a social influence perspective",
+     "year": 2023,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387961964",
+     "title": "Do the certainty tone and seniority of physicians matter in patients' information adoption in online health communities?",
+     "year": 2023,
+     "sim": 0.832
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7106540688",
+     "title": "Exploring the relationship between textual reviews and ratings of patients in online healthcare communities: The psychological attribute perspective",
+     "year": 2025,
+     "sim": 0.793
+    }
+   ]
+  },
+  {
+   "id": "A5052049535",
+   "name": "Ye Jiao",
+   "institution": "Dalian University of Technology",
+   "fit": {
+    "a1": 0.82
+   },
+   "fit_best": 0.82,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 0,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": "Visiting Professor",
+    "note": "possible merged profile: 2 paper(s) in 2009, then none until 2017; career counted from 2017; no papers 2023-2025"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4286485213",
+     "title": "Impact of a physician's prosocial behavior on the patient's choice: an empirical investigation in online health community",
+     "year": 2022,
+     "sim": 0.84
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4221012079",
+     "title": "The impact of individual and team professional capital on physicians’ performance in online health-care communities: a cross-level investigation",
+     "year": 2022,
+     "sim": 0.826
+    }
+   ]
+  },
+  {
+   "id": "A5100362861",
+   "name": "Qin Chen",
+   "institution": "Army Medical University",
+   "fit": {
+    "a1": 0.818
+   },
+   "fit_best": 0.818,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 10,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2000-2002, then none until 2011; career counted from 2011"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4294970242",
+     "title": "Author response for \"Understanding physicians' motivations for community participation and content contribution in online health communities\"",
+     "year": 2022,
+     "sim": 0.871
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413356432",
+     "title": "Constructing a medical humanistic competency framework for medical undergraduate students in China: a grounded theory approach",
+     "year": 2025,
+     "sim": 0.687
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416759255",
+     "title": "Acute postoperative pain management after cardiothoracic surgery: a bibliometric analysis and future directions",
+     "year": 2025,
+     "sim": 0.65
+    }
+   ]
+  },
+  {
+   "id": "A5100597332",
+   "name": "Haoyu Ren",
+   "institution": "Beihang University",
+   "fit": {
+    "a1": 0.787
+   },
+   "fit_best": 0.787,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399992647",
+     "title": "The faster or richer the response, the better performance? An empirical analysis of online healthcare platforms from a competitive perspective",
+     "year": 2024,
+     "sim": 0.827
+    }
+   ]
+  },
+  {
+   "id": "A5043526862",
+   "name": "Wanxin Qiao",
+   "institution": "Beijing University of Technology",
+   "fit": {
+    "a1": 0.761
+   },
+   "fit_best": 0.761,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 4,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3166518549",
+     "title": "Join or not: The impact of physicians’ group joining behavior on their online demand and reputation in online health communities",
+     "year": 2021,
+     "sim": 0.858
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406027673",
+     "title": "How to Translate Firm-Generated Content to Sales? Evidence from Online Healthcare Platforms",
+     "year": 2024,
+     "sim": 0.816
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387562810",
+     "title": "When the clock chimes: The impact of on-the-hour effects on user anxiety content generation in social media platforms",
+     "year": 2023,
+     "sim": 0.731
+    }
+   ]
+  },
+  {
+   "id": "A5101635549",
+   "name": "Zhijun Yan",
+   "institution": "Beijing Institute of Technology",
+   "fit": {
+    "a1": 0.758
+   },
+   "fit_best": 0.758,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 19,
+    "last_author_share": 0.29,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3177465322",
+     "title": "Prosocial behaviors and economic performance: Evidence from an online mental healthcare platform",
+     "year": 2022,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406027673",
+     "title": "How to Translate Firm-Generated Content to Sales? Evidence from Online Healthcare Platforms",
+     "year": 2024,
+     "sim": 0.816
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4311640454",
+     "title": "Effect of New Bundled Services on Doctors’ Online Social and Economic Returns: Evidence from an Online Health Community",
+     "year": 2022,
+     "sim": 0.81
+    }
+   ]
+  },
+  {
+   "id": "A5077286001",
+   "name": "Qihui Fan",
+   "institution": "Tianjin University",
+   "fit": {
+    "a1": 0.752
+   },
+   "fit_best": 0.752,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2025,
+    "career_years": 0,
+    "recent_papers": 5,
+    "last_author_share": 0.4,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4412000721",
+     "title": "Physician professional motivation and online knowledge sharing for patient education: a perspective of motivation theory",
+     "year": 2025,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4410587230",
+     "title": "How to guarantee online service quality of physicians on the health platforms?",
+     "year": 2025,
+     "sim": 0.839
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4408316067",
+     "title": "AI orientation, global value chain collaboration, and the international performance of entrepreneurial firms: a technology affordance theory perspective",
+     "year": 2025,
+     "sim": 0.719
+    }
+   ]
+  },
+  {
+   "id": "A5083401304",
+   "name": "Yuxin Sun",
+   "institution": "Guangzhou Medical University",
+   "fit": {
+    "a1": 0.746
+   },
+   "fit_best": 0.746,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 2,
+    "last_author_share": 0.6,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4200443818",
+     "title": "Offline Reputation Matters: Physicians’ Online Reputation Bias in Online Health Communities (Preprint)",
+     "year": 2021,
+     "sim": 0.888
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4415872445",
+     "title": "Construction of doctors’ reputation systems in online health services: The combination of online and offline mechanisms",
+     "year": 2025,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390849483",
+     "title": "Disclosure of investor relationship activities and stock crash risk: Evidence from private in-house meetings",
+     "year": 2024,
+     "sim": 0.68
+    }
+   ]
+  },
+  {
+   "id": "A5003174453",
+   "name": "Jianjun Wang",
+   "institution": "Dalian University of Technology",
+   "fit": {
+    "a1": 0.745
+   },
+   "fit_best": 0.745,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 30,
+    "recent_papers": 45,
+    "last_author_share": 0.32,
+    "supervises": 13,
+    "orcid_title": "Visiting Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404092529",
+     "title": "Voice or text? The role of physician media choice on patient experience in online medical communities",
+     "year": 2024,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396624754",
+     "title": "Patient influencer: the impact of homophily on value co-creation behaviour in online health communities",
+     "year": 2024,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402145184",
+     "title": "The impact of social support chatbots on patients’ value co-creation behavior in online health communities: a moderated mediation model",
+     "year": 2024,
+     "sim": 0.795
+    }
+   ]
+  },
+  {
+   "id": "A5101550738",
+   "name": "Liuan Wang",
+   "institution": "Beijing Institute of Technology",
+   "fit": {
+    "a1": 0.738
+   },
+   "fit_best": 0.738,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 8,
+    "last_author_share": 0.11,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2011, then none until 2017; career counted from 2017"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399992647",
+     "title": "The faster or richer the response, the better performance? An empirical analysis of online healthcare platforms from a competitive perspective",
+     "year": 2024,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416423485",
+     "title": "Published content vs. live-streamed: Empirical from digital content activities in online healthcare communities",
+     "year": 2025,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411115172",
+     "title": "Is It Better to Lead or Resonate? An Empirical Study on the Effect of Doctors’ Communication Style on Doctor-Patient Relationship in Online Healthcare Community",
+     "year": 2025,
+     "sim": 0.798
+    }
+   ]
+  },
+  {
+   "id": "A5076865663",
+   "name": "Xiaoqian Zhuo",
+   "institution": "National Cheng Kung University",
+   "fit": {
+    "a1": 0.699
+   },
+   "fit_best": 0.699,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389814791",
+     "title": "Why are physicians willing to contribute knowledge? Evidence from online health communities",
+     "year": 2023,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4221042152",
+     "title": "“Value for money?” Exploring the consumer experience on shared accommodation platforms: evidence from online reviews in China",
+     "year": 2022,
+     "sim": 0.729
+    }
+   ]
+  },
+  {
+   "id": "A5101012902",
+   "name": "Guo Shanshan",
+   "institution": "Shanghai International Studies University",
+   "fit": {
+    "a1": 0.677
+   },
+   "fit_best": 0.677,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 1,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4200443818",
+     "title": "Offline Reputation Matters: Physicians’ Online Reputation Bias in Online Health Communities (Preprint)",
+     "year": 2021,
+     "sim": 0.888
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4415872445",
+     "title": "Construction of doctors’ reputation systems in online health services: The combination of online and offline mechanisms",
+     "year": 2025,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3210455258",
+     "title": "水エネルギーネクサス下の持続可能な地域水配分:機会制約付き可能性平均分散多目的プログラミング【JST・京大機械翻訳】",
+     "year": 2021,
+     "sim": 0.594
+    }
+   ]
+  },
+  {
+   "id": "A5029099346",
+   "name": "Huang Dan",
+   "institution": "Guangdong University of Foreign Studies",
+   "fit": {
+    "a1": 0.6
+   },
+   "fit_best": 0.6,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 4,
+    "last_author_share": 0.83,
+    "supervises": 4,
+    "orcid_title": "post doc",
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4402819542",
+     "title": "Exploring the Impact of Medical Science Articles by Physicians on Their Online Consultation Volume in Online Health Community: The Mediating Role of Paid Feedback",
+     "year": 2024,
+     "sim": 0.828
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407374061",
+     "title": "Physicians’ Prosaically Behavior and Consultation Volume in An Online Health Community: A Longitudinal Analysis",
+     "year": 2025,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4223970056",
+     "title": "Review of Stefanie (2021): Discourses of the Arab revolutions in media and politics",
+     "year": 2022,
+     "sim": 0.6
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5101550738": 12,
+  "A5007900794": null,
+  "A5101705997": null,
+  "A5011171941": 4
+ },
+ "n_close": 22,
+ "truth_funnel": {
+  "A5101550738": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5007900794": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5101705997": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5011171941": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  }
+ }
+}

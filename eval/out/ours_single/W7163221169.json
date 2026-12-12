@@ -1,0 +1,1306 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:46Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 363,
+  "people_scored": 28,
+  "cost_usd": 0.0,
+  "seconds": 0.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 158,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.03,
+   "embedding_only": 0.01,
+   "search_works_embed": 0.07,
+   "score": 0.06,
+   "entities": 0.01,
+   "seniority": 0.01,
+   "network": 0.0,
+   "why_wait": 0.0
+  },
+  "before_year": 2026,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.16,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Referral strategies, whereby existing platform users recruit new users and thereby strengthen same‐side network effects, have long been central to digital platforms' efforts to grow the installed user base. Current referral strategies often require the referee to complete a transaction as a prerequisite for the referrer to receive the reward, something which reduces the immediacy of positive reinforcement, thereby weakening the incentive of participation. Drawing on interview and platform‐related data from users on Pinduoduo, the fastest‐growing e‐commerce platform in China, we study a new form of selfish referral strategy that is unbounded by dyadic relations and time delays. We develop a theoretical model of a multi‐motivational selfish referral strategy that consists of three interrelated phases: the initiating phase, the continuing phase, and the aborting phase. Within each phase, we reveal the compositions and interrelationships of psychological, social, and technological motivational mechanisms. We contribute to research on platform user growth and referral strategies. We conclude by discussing the theoretical and practical implications of our model.",
+   "papers_found": 50,
+   "n_close": 23,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 23 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5013818609",
+   "A5050983035",
+   "A5022969857",
+   "A5058644870",
+   "A5035418766",
+   "A5073770532",
+   "A5100356384",
+   "A5100573257",
+   "A5074803193",
+   "A5069541913"
+  ]
+ },
+ "top_overall": [
+  "A5058644870",
+  "A5035418766",
+  "A5050983035",
+  "A5022969857",
+  "A5013818609",
+  "A5048145231",
+  "A5073770532",
+  "A5000211409",
+  "A5086865466",
+  "A5060687782",
+  "A5069541913",
+  "A5091076137",
+  "A5100356384",
+  "A5081737923",
+  "A5100432832",
+  "A5015555156",
+  "A5074803193",
+  "A5100573257",
+  "A5008414915",
+  "A5073238465"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5058644870"
+   ],
+   "covers": {
+    "a1": "A5058644870"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5058644870",
+    "A5013818609",
+    "A5050983035",
+    "A5100573257"
+   ],
+   "covers": {
+    "a1": "A5013818609"
+   },
+   "missing": [],
+   "early_pick": "A5100573257"
+  },
+  "collaborator": {
+   "members": [
+    "A5058644870"
+   ],
+   "covers": {
+    "a1": "A5058644870"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5013818609",
+    "A5015555156",
+    "A5022969857",
+    "A5050983035",
+    "A5058644870",
+    "A5069541913",
+    "A5073770532",
+    "A5091076137"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5000211409",
+    "A5048145231",
+    "A5060687782",
+    "A5086865466"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5052750255",
+    "A5070256633",
+    "A5100573257"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5008414915",
+    "A5035418766"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5074803193",
+    "A5100356384"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5081737923",
+    "A5100432832"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5073238465",
+    "A5101716638"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5000211409",
+   "A5048145231",
+   6
+  ],
+  [
+   "A5000211409",
+   "A5060687782",
+   3
+  ],
+  [
+   "A5000211409",
+   "A5086865466",
+   16
+  ],
+  [
+   "A5008414915",
+   "A5035418766",
+   3
+  ],
+  [
+   "A5013818609",
+   "A5069541913",
+   1
+  ],
+  [
+   "A5015555156",
+   "A5073770532",
+   1
+  ],
+  [
+   "A5015555156",
+   "A5091076137",
+   1
+  ],
+  [
+   "A5022969857",
+   "A5050983035",
+   1
+  ],
+  [
+   "A5022969857",
+   "A5058644870",
+   3
+  ],
+  [
+   "A5022969857",
+   "A5069541913",
+   1
+  ],
+  [
+   "A5022969857",
+   "A5073770532",
+   1
+  ],
+  [
+   "A5048145231",
+   "A5060687782",
+   3
+  ],
+  [
+   "A5048145231",
+   "A5086865466",
+   5
+  ],
+  [
+   "A5050983035",
+   "A5058644870",
+   3
+  ],
+  [
+   "A5052750255",
+   "A5070256633",
+   3
+  ],
+  [
+   "A5052750255",
+   "A5100573257",
+   1
+  ],
+  [
+   "A5058644870",
+   "A5073770532",
+   1
+  ],
+  [
+   "A5060687782",
+   "A5086865466",
+   3
+  ],
+  [
+   "A5070256633",
+   "A5100573257",
+   1
+  ],
+  [
+   "A5073238465",
+   "A5101716638",
+   1
+  ],
+  [
+   "A5073770532",
+   "A5091076137",
+   1
+  ],
+  [
+   "A5074803193",
+   "A5100356384",
+   1
+  ],
+  [
+   "A5081737923",
+   "A5100432832",
+   3
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5013818609",
+   "name": "Rodrigo Belo",
+   "institution": "NOVA School of Business and Economics",
+   "fit": {
+    "a1": 0.812
+   },
+   "fit_best": 0.812,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 3,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4226379374",
+     "title": "Social Referral Programs for Freemium Platforms",
+     "year": 2022,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3217306694",
+     "title": "Free-Riding in Products with Positive Network Externalities: Empirical Evidence from a Large Mobile Network",
+     "year": 2022,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4281571154",
+     "title": "Incentive Misalignments in Programmatic Advertising: Evidence from a Randomized Field Experiment",
+     "year": 2022,
+     "sim": 0.792
+    }
+   ]
+  },
+  {
+   "id": "A5050983035",
+   "name": "Jaehwuen Jung",
+   "institution": "Temple University",
+   "fit": {
+    "a1": 0.798
+   },
+   "fit_best": 0.798,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 5,
+    "last_author_share": 0.12,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3129758486",
+     "title": "Impact of Incentive Mechanism in Online Referral Programs: Evidence from Randomized Field Experiments",
+     "year": 2021,
+     "sim": 0.88
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3184025353",
+     "title": "The Secret to Finding a Match: A Field Experiment on Choice Capacity Design in an Online Dating Platform",
+     "year": 2021,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405946227",
+     "title": "Two-Sided Impacts of Service Provider’s Identity Disclosure in e-Customer Service Platforms: Evidence from Two Field Experiments",
+     "year": 2024,
+     "sim": 0.739
+    }
+   ]
+  },
+  {
+   "id": "A5022969857",
+   "name": "Alok Kumar Gupta",
+   "institution": "University of Minnesota",
+   "fit": {
+    "a1": 0.762
+   },
+   "fit_best": 0.762,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 30,
+    "recent_papers": 11,
+    "last_author_share": 0.42,
+    "supervises": 3,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3129758486",
+     "title": "Impact of Incentive Mechanism in Online Referral Programs: Evidence from Randomized Field Experiments",
+     "year": 2021,
+     "sim": 0.88
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4310251939",
+     "title": "Buyers’ Strategic Behavior in B2B Multichannel Auction Markets: When an Online Posted Price Channel Is Incorporated into a Dutch Auction System",
+     "year": 2022,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3166747535",
+     "title": "Measuring the Impact of Crowdsourcing Features on Mobile App User Engagement and Retention: A Randomized Field Experiment",
+     "year": 2021,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
+   "id": "A5058644870",
+   "name": "Ravi Bapna",
+   "institution": "University of Minnesota",
+   "fit": {
+    "a1": 0.728
+   },
+   "fit_best": 0.728,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 29,
+    "recent_papers": 8,
+    "last_author_share": 0.13,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3129758486",
+     "title": "Impact of Incentive Mechanism in Online Referral Programs: Evidence from Randomized Field Experiments",
+     "year": 2021,
+     "sim": 0.88
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3166747535",
+     "title": "Measuring the Impact of Crowdsourcing Features on Mobile App User Engagement and Retention: A Randomized Field Experiment",
+     "year": 2021,
+     "sim": 0.755
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3134517015",
+     "title": "Social Learning in Prosumption: Evidence from a Randomized Field Experiment",
+     "year": 2021,
+     "sim": 0.727
+    }
+   ]
+  },
+  {
+   "id": "A5035418766",
+   "name": "Kanliang Wang",
+   "institution": "Renmin University of China",
+   "fit": {
+    "a1": 0.718
+   },
+   "fit_best": 0.718,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 7,
+    "last_author_share": 0.71,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4412232155",
+     "title": "Referral Intention vs. Continuous Referral Intention: Incentive Mechanism in Multi-tasking Social Referral Programs",
+     "year": 2023,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392484235",
+     "title": "Study on the moderating effect of social distance on the bonus distribution scheme in online social referrals",
+     "year": 2024,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389288665",
+     "title": "Who is more likely to initiate referrals? Effect of consumer's regulatory focus on referral intention",
+     "year": 2023,
+     "sim": 0.796
+    }
+   ]
+  },
+  {
+   "id": "A5073770532",
+   "name": "Anindya Ghose",
+   "institution": "New York University",
+   "fit": {
+    "a1": 0.709
+   },
+   "fit_best": 0.709,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 18,
+    "last_author_share": 0.41,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4285591450",
+     "title": "Evolution of Referrals over Customers’ Life Cycle: Evidence from a Ride-Sharing Platform",
+     "year": 2022,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4366410041",
+     "title": "The Interplay of Earnings, Ratings, and Penalties on Sharing Platforms: An Empirical Investigation",
+     "year": 2023,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3130527742",
+     "title": "Heterogeneous Demand Effects of Recommendation Strategies in a Mobile Application: Evidence From Econometric Models And Machine-Learning Instruments",
+     "year": 2022,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5100356384",
+   "name": "Lili Wang",
+   "institution": "Zhejiang University",
+   "fit": {
+    "a1": 0.622
+   },
+   "fit_best": 0.622,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 16,
+    "last_author_share": 0.17,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4221038403",
+     "title": "The effect of incentive structure on referral: the determining role of self-construal",
+     "year": 2022,
+     "sim": 0.844
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3176247307",
+     "title": "A Market Development Strategy Based on Changing the Product Presentation and Appointing Ambassadors: The Transformation of Workman",
+     "year": 2021,
+     "sim": 0.729
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405285274",
+     "title": "The Direct Effect of Managerial Responses: When Politeness Backfires",
+     "year": 2025,
+     "sim": 0.724
+    }
+   ]
+  },
+  {
+   "id": "A5100573257",
+   "name": "Yvmeng Yang",
+   "institution": "Wuhan University",
+   "fit": {
+    "a1": 0.621
+   },
+   "fit_best": 0.621,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 2,
+    "recent_papers": 1,
+    "last_author_share": 1.0,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4383892478",
+     "title": "The role of impulsive behaviour and meta-perception in referral reward programs",
+     "year": 2023,
+     "sim": 0.785
+    }
+   ]
+  },
+  {
+   "id": "A5074803193",
+   "name": "Zoey Chen",
+   "institution": "University of Miami",
+   "fit": {
+    "a1": 0.592
+   },
+   "fit_best": 0.592,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 1,
+    "last_author_share": 0.6,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4221038403",
+     "title": "The effect of incentive structure on referral: the determining role of self-construal",
+     "year": 2022,
+     "sim": 0.844
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4212943061",
+     "title": "How consumer digital signals are reshaping the customer journey",
+     "year": 2022,
+     "sim": 0.715
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3153634125",
+     "title": "More Rational or More Emotional Than Others? Lay Beliefs About Decision‐Making Strategies",
+     "year": 2021,
+     "sim": 0.708
+    }
+   ]
+  },
+  {
+   "id": "A5069541913",
+   "name": "Ting Li",
+   "institution": "Erasmus University Rotterdam",
+   "fit": {
+    "a1": 0.586
+   },
+   "fit_best": 0.586,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 2,
+    "last_author_share": 0.67,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": "ORCID title 'Professor' does not fit an early-career band; check the profile"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4226379374",
+     "title": "Social Referral Programs for Freemium Platforms",
+     "year": 2022,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386544352",
+     "title": "Should price cannibalization be avoided or embraced? A multimethod investigation",
+     "year": 2023,
+     "sim": 0.723
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4409728395",
+     "title": "Lemon Ads: Adverse Selection in Multichannel Display Advertising Markets",
+     "year": 2025,
+     "sim": 0.677
+    }
+   ]
+  },
+  {
+   "id": "A5081737923",
+   "name": "Yulin Zhang",
+   "institution": "Southeast University",
+   "fit": {
+    "a1": 0.566
+   },
+   "fit_best": 0.566,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 4,
+    "last_author_share": 1.0,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2002-2010, then none until 2018; career counted from 2018"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389506415",
+     "title": "Pricing strategy of first-enjoy-after-pay service offered by two-sided media platforms",
+     "year": 2023,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388816707",
+     "title": "Content marketing in the social media platform: Examining the effect of content creation modes on the payoff of participants",
+     "year": 2023,
+     "sim": 0.766
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3215698559",
+     "title": "Reward the inductor or inductee? The effect of the inductee's altruism on a shopping guide platform",
+     "year": 2021,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5100432832",
+   "name": "Xiaojing Zhang",
+   "institution": "Southeast University",
+   "fit": {
+    "a1": 0.566
+   },
+   "fit_best": 0.566,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 9,
+    "last_author_share": 0.37,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389506415",
+     "title": "Pricing strategy of first-enjoy-after-pay service offered by two-sided media platforms",
+     "year": 2023,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388816707",
+     "title": "Content marketing in the social media platform: Examining the effect of content creation modes on the payoff of participants",
+     "year": 2023,
+     "sim": 0.766
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3215698559",
+     "title": "Reward the inductor or inductee? The effect of the inductee's altruism on a shopping guide platform",
+     "year": 2021,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5048145231",
+   "name": "Yongqiang Sun",
+   "institution": "Wuhan University",
+   "fit": {
+    "a1": 0.562
+   },
+   "fit_best": 0.562,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 25,
+    "recent_papers": 37,
+    "last_author_share": 0.22,
+    "supervises": 5,
+    "orcid_title": "Associate Professor",
+    "note": "possible merged profile: 1 paper(s) in 1986, then none until 2000; career counted from 2000"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407075379",
+     "title": "Does High Knowledge Contribution Mean Low Knowledge Withholding? Distinguishing Their Underlying Mechanisms by Integrating the Motivation and Neutralization Perspectives",
+     "year": 2024,
+     "sim": 0.776
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4409304859",
+     "title": "Unravelling the role of circling and hierarchizing social capital in TikTok",
+     "year": 2025,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416425232",
+     "title": "Perceived congruity, psychological contract and support provision of live streaming viewers: toward a dual-process model",
+     "year": 2025,
+     "sim": 0.758
+    }
+   ]
+  },
+  {
+   "id": "A5008414915",
+   "name": "Shouwang Lu",
+   "institution": "Beijing Jiaotong University",
+   "fit": {
+    "a1": 0.543
+   },
+   "fit_best": 0.543,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 2,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389288665",
+     "title": "Who is more likely to initiate referrals? Effect of consumer's regulatory focus on referral intention",
+     "year": 2023,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3194068431",
+     "title": "Contingent Effect of Medium in Threshold-based Online Referral Programs on Users’ Choice and Willingness to Participate",
+     "year": 2021,
+     "sim": 0.756
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3186506452",
+     "title": "Effect of Adversative Conjunction in a Two-sided Review on Product Attitude: the Moderating Role of Presentation Order",
+     "year": 2021,
+     "sim": 0.706
+    }
+   ]
+  },
+  {
+   "id": "A5000211409",
+   "name": "Chee‐Wee Tan",
+   "institution": "Hong Kong Polytechnic University",
+   "fit": {
+    "a1": 0.516
+   },
+   "fit_best": 0.516,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 32,
+    "last_author_share": 0.68,
+    "supervises": 11,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386051953",
+     "title": "Preparing ecosystems for platformization: Insights from multiple case studies",
+     "year": 2023,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416006403",
+     "title": "The Role of Reciprocal Rivalry in Dyadic PK: Empirical Insights from Entertainment Live Streaming",
+     "year": 2025,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396973253",
+     "title": "Turning the wheels of engagement: Evidence from entertainment live streaming",
+     "year": 2024,
+     "sim": 0.758
+    }
+   ]
+  },
+  {
+   "id": "A5086865466",
+   "name": "Bingqing Xiong",
+   "institution": "University of Science and Technology of China",
+   "fit": {
+    "a1": 0.516
+   },
+   "fit_best": 0.516,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 20,
+    "last_author_share": 0.03,
+    "supervises": 1,
+    "orcid_title": "Lecturer",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3184068270",
+     "title": "Exploring the Role of Referral Programs on the Crowdsourcing Platform: A Preliminary Analysis",
+     "year": 2021,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407626540",
+     "title": "How the Metaverse is Reshaping Multichannel Retail Through Balancing Complementarity and Substitution",
+     "year": 2025,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416006055",
+     "title": "Motivating Sharing in Online Community of Practice Platforms: The Burden of Leadership",
+     "year": 2025,
+     "sim": 0.749
+    }
+   ]
+  },
+  {
+   "id": "A5091076137",
+   "name": "Carlos Fernández-Loría",
+   "institution": "Hong Kong University of Science and Technology",
+   "fit": {
+    "a1": 0.494
+   },
+   "fit_best": 0.494,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 4,
+    "last_author_share": 0.11,
+    "supervises": 1,
+    "orcid_title": "Assistant Professor, Dept of Information Systems, Business Statistics & Operations Management",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4285591450",
+     "title": "Evolution of Referrals over Customers’ Life Cycle: Evidence from a Ride-Sharing Platform",
+     "year": 2022,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3046642824",
+     "title": "A Comparison of Methods for Treatment Assignment with an Application to Playlist Generation",
+     "year": 2022,
+     "sim": 0.701
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4371785003",
+     "title": "Explaining Data-Driven Decisions made by AI Systems: The Counterfactual Approach",
+     "year": 2022,
+     "sim": 0.667
+    }
+   ]
+  },
+  {
+   "id": "A5060687782",
+   "name": "Yanping Guo",
+   "institution": "Wuhan University",
+   "fit": {
+    "a1": 0.471
+   },
+   "fit_best": 0.471,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 5,
+    "last_author_share": 0.14,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3184068270",
+     "title": "Exploring the Role of Referral Programs on the Crowdsourcing Platform: A Preliminary Analysis",
+     "year": 2021,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386807350",
+     "title": "How trust incongruence affects continuance intention in Peer-to-Peer accommodation service: transaction and consumption risks as moderators",
+     "year": 2023,
+     "sim": 0.746
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3212278886",
+     "title": "Tackling Platform Competition in the Crowdsourcing: How Referral Programs Influence Activeness and Profitability",
+     "year": 2021,
+     "sim": 0.715
+    }
+   ]
+  },
+  {
+   "id": "A5015555156",
+   "name": "Maxime C. Cohen",
+   "institution": "McGill University",
+   "fit": {
+    "a1": 0.47
+   },
+   "fit_best": 0.47,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 29,
+    "last_author_share": 0.11,
+    "supervises": 3,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4405627124",
+     "title": "When Platforms Go Public, Standards Drop",
+     "year": 2025,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4318619036",
+     "title": "Managing Airfares Under Competition: Insights from a Field Experiment",
+     "year": 2023,
+     "sim": 0.734
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4384464015",
+     "title": "Managing Multihoming Workers in the Gig Economy",
+     "year": 2023,
+     "sim": 0.707
+    }
+   ]
+  },
+  {
+   "id": "A5073238465",
+   "name": "Minzhe Xu",
+   "institution": "Iowa State University",
+   "fit": {
+    "a1": 0.436
+   },
+   "fit_best": 0.436,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": "possible merged profile: 1 paper(s) in 1998, then none until 2017; career counted from 2017"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4285726562",
+     "title": "I Will Get a Reward, Too: When Disclosing the Referrer Reward Increases Referring",
+     "year": 2022,
+     "sim": 0.742
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413910293",
+     "title": "Concealing Prices: How Delayed Price Disclosure Influences Consumer Purchase Decisions",
+     "year": 2025,
+     "sim": 0.736
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3154238695",
+     "title": "Linking Thought and Behavior: Evidence for Process—Mode of Expression Congruence Effects",
+     "year": 2021,
+     "sim": 0.736
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5120757861": null,
+  "A5050801999": null,
+  "A5055956214": null
+ },
+ "n_close": 23,
+ "truth_funnel": {
+  "A5120757861": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5050801999": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5055956214": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

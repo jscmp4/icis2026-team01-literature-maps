@@ -1,0 +1,1341 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:52:16Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 318,
+  "people_scored": 26,
+  "cost_usd": 0.0,
+  "seconds": 0.4,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 149,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.22,
+   "embedding_only": 0.01,
+   "search_works_embed": 0.25,
+   "score": 0.06,
+   "entities": 0.04,
+   "seniority": 0.0,
+   "network": 0.0,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.36,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Chatbots have been pervasively applied in online retailing to communicate with customers. However, attracting and converting customers with chatbots remains a challenge, and little is known about whether and how chatbots’ communication traits influence customer purchase intention. In this study, we draw on the stereotype content model to identify warmth and competence as two distinct traits of chatbot communication. Then, we employ interpersonal attraction theory to pinpoint perceived attraction as the underlying mechanism, where customer-chatbot similarity of communication trait plays a contingent role in shaping perceived attraction. Through a mixed methods design, we found that customers perceive higher attraction toward chatbots with the communication trait of competence, facilitating customer purchase intention. When the similarity of dyadic communication traits exists, we also found that customers perceive higher attraction toward chatbots with warmth. Our findings contribute to the literature on chatbot anthropomorphism and customer behavior. The study also provides practical insights into chatbot design for online retailing.",
+   "papers_found": 50,
+   "n_close": 25,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 25 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5005379381",
+   "A5073108089",
+   "A5074647353",
+   "A5086914631",
+   "A5029519274",
+   "A5104161520",
+   "A5066052992",
+   "A5089770063",
+   "A5046832803",
+   "A5034959312"
+  ]
+ },
+ "top_overall": [
+  "A5005379381",
+  "A5073108089",
+  "A5074647353",
+  "A5086914631",
+  "A5104161520",
+  "A5046832803",
+  "A5029519274",
+  "A5072941751",
+  "A5024116728",
+  "A5061422047",
+  "A5009771498",
+  "A5000777105",
+  "A5066052992",
+  "A5089770063",
+  "A5067800006",
+  "A5034959312",
+  "A5021490921",
+  "A5061565652",
+  "A5014162831",
+  "A5015722352"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5005379381"
+   ],
+   "covers": {
+    "a1": "A5005379381"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5005379381",
+    "A5073108089",
+    "A5074647353",
+    "A5029519274"
+   ],
+   "covers": {
+    "a1": "A5005379381"
+   },
+   "missing": [],
+   "early_pick": "A5029519274"
+  },
+  "collaborator": {
+   "members": [
+    "A5005379381"
+   ],
+   "covers": {
+    "a1": "A5005379381"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5005379381",
+    "A5073108089",
+    "A5074647353",
+    "A5086914631"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5024116728",
+    "A5046832803",
+    "A5061422047",
+    "A5072941751"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5033721513",
+    "A5061565652",
+    "A5067800006",
+    "A5102026768"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5000777105",
+    "A5021490921",
+    "A5029519274"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5014162831",
+    "A5015722352",
+    "A5019667474"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5066052992",
+    "A5089770063"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5003664602",
+    "A5064180337"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5104161520"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5034959312"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5009771498"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5000777105",
+   "A5021490921",
+   10
+  ],
+  [
+   "A5000777105",
+   "A5029519274",
+   1
+  ],
+  [
+   "A5003664602",
+   "A5064180337",
+   4
+  ],
+  [
+   "A5005379381",
+   "A5073108089",
+   14
+  ],
+  [
+   "A5005379381",
+   "A5074647353",
+   6
+  ],
+  [
+   "A5005379381",
+   "A5086914631",
+   2
+  ],
+  [
+   "A5014162831",
+   "A5015722352",
+   3
+  ],
+  [
+   "A5014162831",
+   "A5019667474",
+   3
+  ],
+  [
+   "A5015722352",
+   "A5019667474",
+   3
+  ],
+  [
+   "A5021490921",
+   "A5029519274",
+   1
+  ],
+  [
+   "A5024116728",
+   "A5046832803",
+   2
+  ],
+  [
+   "A5024116728",
+   "A5061422047",
+   3
+  ],
+  [
+   "A5024116728",
+   "A5072941751",
+   2
+  ],
+  [
+   "A5033721513",
+   "A5061565652",
+   11
+  ],
+  [
+   "A5033721513",
+   "A5067800006",
+   1
+  ],
+  [
+   "A5033721513",
+   "A5102026768",
+   3
+  ],
+  [
+   "A5046832803",
+   "A5061422047",
+   17
+  ],
+  [
+   "A5046832803",
+   "A5072941751",
+   2
+  ],
+  [
+   "A5061422047",
+   "A5072941751",
+   2
+  ],
+  [
+   "A5061565652",
+   "A5067800006",
+   7
+  ],
+  [
+   "A5061565652",
+   "A5102026768",
+   1
+  ],
+  [
+   "A5066052992",
+   "A5089770063",
+   3
+  ],
+  [
+   "A5067800006",
+   "A5102026768",
+   1
+  ],
+  [
+   "A5073108089",
+   "A5074647353",
+   6
+  ],
+  [
+   "A5073108089",
+   "A5086914631",
+   2
+  ],
+  [
+   "A5074647353",
+   "A5086914631",
+   5
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5005379381",
+   "name": "Raffaele Donvito",
+   "institution": "University of Florence",
+   "fit": {
+    "a1": 0.969
+   },
+   "fit_best": 0.969,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 16,
+    "last_author_share": 0.33,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4360846436",
+     "title": "I, chatbot! the impact of anthropomorphism and gaze direction on willingness to disclose personal information and behavioral intentions",
+     "year": 2023,
+     "sim": 0.914
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4362570202",
+     "title": "I, Chatbot! The Impact of Anthropomorphism and Gaze Direction on Willingness to Disclose Personal Information and Behavioral Intentions: An Abstract",
+     "year": 2023,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3045616852",
+     "title": "Customers’ Willingness to Disclose Personal Information throughout the Customer Purchase Journey in Retailing: The Role of Perceived Warmth",
+     "year": 2020,
+     "sim": 0.799
+    }
+   ]
+  },
+  {
+   "id": "A5073108089",
+   "name": "Valentina Mazzoli",
+   "institution": "University of Verona",
+   "fit": {
+    "a1": 0.969
+   },
+   "fit_best": 0.969,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 17,
+    "last_author_share": 0.12,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4360846436",
+     "title": "I, chatbot! the impact of anthropomorphism and gaze direction on willingness to disclose personal information and behavioral intentions",
+     "year": 2023,
+     "sim": 0.914
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4362570202",
+     "title": "I, Chatbot! The Impact of Anthropomorphism and Gaze Direction on Willingness to Disclose Personal Information and Behavioral Intentions: An Abstract",
+     "year": 2023,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3045616852",
+     "title": "Customers’ Willingness to Disclose Personal Information throughout the Customer Purchase Journey in Retailing: The Role of Perceived Warmth",
+     "year": 2020,
+     "sim": 0.799
+    }
+   ]
+  },
+  {
+   "id": "A5074647353",
+   "name": "Virginia Vannucci",
+   "institution": "University of Bologna",
+   "fit": {
+    "a1": 0.969
+   },
+   "fit_best": 0.969,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 12,
+    "last_author_share": 0.14,
+    "supervises": 0,
+    "orcid_title": "Senior Assistant Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4360846436",
+     "title": "I, chatbot! the impact of anthropomorphism and gaze direction on willingness to disclose personal information and behavioral intentions",
+     "year": 2023,
+     "sim": 0.914
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4362570202",
+     "title": "I, Chatbot! The Impact of Anthropomorphism and Gaze Direction on Willingness to Disclose Personal Information and Behavioral Intentions: An Abstract",
+     "year": 2023,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3045616852",
+     "title": "Customers’ Willingness to Disclose Personal Information throughout the Customer Purchase Journey in Retailing: The Role of Perceived Warmth",
+     "year": 2020,
+     "sim": 0.799
+    }
+   ]
+  },
+  {
+   "id": "A5086914631",
+   "name": "Gabriele Pizzi",
+   "institution": "University of Bologna",
+   "fit": {
+    "a1": 0.967
+   },
+   "fit_best": 0.967,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 8,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4360846436",
+     "title": "I, chatbot! the impact of anthropomorphism and gaze direction on willingness to disclose personal information and behavioral intentions",
+     "year": 2023,
+     "sim": 0.914
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4362570202",
+     "title": "I, Chatbot! The Impact of Anthropomorphism and Gaze Direction on Willingness to Disclose Personal Information and Behavioral Intentions: An Abstract",
+     "year": 2023,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3011790948",
+     "title": "Forecasting artificial intelligence on online customer assistance: Evidence from chatbot patents analysis",
+     "year": 2020,
+     "sim": 0.797
+    }
+   ]
+  },
+  {
+   "id": "A5029519274",
+   "name": "Lena Ganster",
+   "institution": "University of Bayreuth",
+   "fit": {
+    "a1": 0.938
+   },
+   "fit_best": 0.938,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3036081459",
+     "title": "Chatbots in retailers’ customer communication: How to measure their acceptance?",
+     "year": 2020,
+     "sim": 0.865
+    }
+   ]
+  },
+  {
+   "id": "A5104161520",
+   "name": "Yang Li",
+   "institution": "Hefei University of Technology",
+   "fit": {
+    "a1": 0.932
+   },
+   "fit_best": 0.932,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2008, then none until 2017; career counted from 2017"
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404595412",
+     "title": "How customers respond to chatbot anthropomorphism: the mediating roles of perceived humanness and perceived persuasiveness",
+     "year": 2024,
+     "sim": 0.923
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387874239",
+     "title": "How do Artificial Intelligence Chatbots Affect Customer Purchase? Uncovering the Dual Pathways of Anthropomorphism on Service Evaluation",
+     "year": 2023,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386214152",
+     "title": "Is in-store mobile usage a toxic to customer purchase? A multigroup analysis of customer type",
+     "year": 2023,
+     "sim": 0.725
+    }
+   ]
+  },
+  {
+   "id": "A5066052992",
+   "name": "Hee Jin Hur",
+   "institution": "Konkuk University",
+   "fit": {
+    "a1": 0.93
+   },
+   "fit_best": 0.93,
+   "whole_rank": 21,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 7,
+    "last_author_share": 0.33,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4380488472",
+     "title": "What Makes People Feel Empathy for AI Chatbots? Assessing the Role of Competence and Warmth",
+     "year": 2023,
+     "sim": 0.88
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3087074246",
+     "title": "The Effect of Fashion Shopping Chatbot Characteristics on Service Acceptance Intention -Focusing on Anthropomorphism and Personalization-",
+     "year": 2020,
+     "sim": 0.874
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4286271398",
+     "title": "AI 기반 패션 챗봇 서비스에 대한 소비자 수용의도",
+     "year": 2022,
+     "sim": 0.802
+    }
+   ]
+  },
+  {
+   "id": "A5089770063",
+   "name": "Woo Bin Kim",
+   "institution": "Chung-Ang University",
+   "fit": {
+    "a1": 0.896
+   },
+   "fit_best": 0.896,
+   "whole_rank": 21,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 18,
+    "last_author_share": 0.19,
+    "supervises": 1,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4380488472",
+     "title": "What Makes People Feel Empathy for AI Chatbots? Assessing the Role of Competence and Warmth",
+     "year": 2023,
+     "sim": 0.88
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388830916",
+     "title": "The Effect of Avatar Self-Integration on Consumers’ Behavioral Intention in the Metaverse",
+     "year": 2023,
+     "sim": 0.846
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4286271398",
+     "title": "AI 기반 패션 챗봇 서비스에 대한 소비자 수용의도",
+     "year": 2022,
+     "sim": 0.802
+    }
+   ]
+  },
+  {
+   "id": "A5046832803",
+   "name": "María Dolores Illescas-Manzano",
+   "institution": "University of Almería",
+   "fit": {
+    "a1": 0.879
+   },
+   "fit_best": 0.879,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 12,
+    "last_author_share": 0.21,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4395015160",
+     "title": "Purchase intentions in a chatbot environment: An examination of the effects of customer experience",
+     "year": 2024,
+     "sim": 0.878
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404194007",
+     "title": "Use of Online Shop Chatbots: How Trust in Seller Moderates Brand Preference and Purchase Intention",
+     "year": 2024,
+     "sim": 0.838
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3157577729",
+     "title": "Implementation of Chatbot in Online Commerce, and Open Innovation",
+     "year": 2021,
+     "sim": 0.797
+    }
+   ]
+  },
+  {
+   "id": "A5034959312",
+   "name": "Min Chung Han",
+   "institution": "Kean University",
+   "fit": {
+    "a1": 0.857
+   },
+   "fit_best": 0.857,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 4,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3121082616",
+     "title": "The Impact of Anthropomorphism on Consumers’ Purchase Decision in Chatbot Commerce",
+     "year": 2021,
+     "sim": 0.903
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4378800611",
+     "title": "Checkout button and online consumer impulse-buying behavior in social commerce: A trust transfer perspective",
+     "year": 2023,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4238328899",
+     "title": "Instant Messaging Chat Bot: Your New Best Friend?",
+     "year": 2021,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5072941751",
+   "name": "Paulo Ribeiro Cardoso",
+   "institution": "Fernando Pessoa University",
+   "fit": {
+    "a1": 0.849
+   },
+   "fit_best": 0.849,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 9,
+    "last_author_share": 0.28,
+    "supervises": 1,
+    "orcid_title": "Adjunct Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4395015160",
+     "title": "Purchase intentions in a chatbot environment: An examination of the effects of customer experience",
+     "year": 2024,
+     "sim": 0.878
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404194007",
+     "title": "Use of Online Shop Chatbots: How Trust in Seller Moderates Brand Preference and Purchase Intention",
+     "year": 2024,
+     "sim": 0.838
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3192575214",
+     "title": "Segmentos de Jovens Consumidores e a Influência dos Canais Digitais na Indústria da Moda",
+     "year": 2021,
+     "sim": 0.759
+    }
+   ]
+  },
+  {
+   "id": "A5024116728",
+   "name": "Cristina Segovia López",
+   "institution": "University of Almería",
+   "fit": {
+    "a1": 0.843
+   },
+   "fit_best": 0.843,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 6,
+    "last_author_share": 0.29,
+    "supervises": 1,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4395015160",
+     "title": "Purchase intentions in a chatbot environment: An examination of the effects of customer experience",
+     "year": 2024,
+     "sim": 0.878
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404194007",
+     "title": "Use of Online Shop Chatbots: How Trust in Seller Moderates Brand Preference and Purchase Intention",
+     "year": 2024,
+     "sim": 0.838
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404194039",
+     "title": "Disruptions, Diversity, and Ethics in Marketing",
+     "year": 2024,
+     "sim": 0.752
+    }
+   ]
+  },
+  {
+   "id": "A5061422047",
+   "name": "S. Martínez",
+   "institution": "University of Almería",
+   "fit": {
+    "a1": 0.843
+   },
+   "fit_best": 0.843,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 12,
+    "last_author_share": 0.17,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1992, then none until 2002; career counted from 2002"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4395015160",
+     "title": "Purchase intentions in a chatbot environment: An examination of the effects of customer experience",
+     "year": 2024,
+     "sim": 0.878
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404194007",
+     "title": "Use of Online Shop Chatbots: How Trust in Seller Moderates Brand Preference and Purchase Intention",
+     "year": 2024,
+     "sim": 0.838
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404194039",
+     "title": "Disruptions, Diversity, and Ethics in Marketing",
+     "year": 2024,
+     "sim": 0.752
+    }
+   ]
+  },
+  {
+   "id": "A5009771498",
+   "name": "Xuân Cù Lê",
+   "institution": "Thuongmai University",
+   "fit": {
+    "a1": 0.798
+   },
+   "fit_best": 0.798,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 31,
+    "last_author_share": 0.16,
+    "supervises": 2,
+    "orcid_title": "Head/Assoc. Prof",
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4415900739",
+     "title": "Nghiên cứu ý định sử dụng chatbot và mua sắm trực tuyến của khách hàng: Tiếp cận từ lý thuyết chấp nhận công nghệ và đặc trưng của chatbot",
+     "year": 2023,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405647759",
+     "title": "Artificial intelligence-based chatbots – a motivation underlying sustainable development in banking: standpoint of customer experience and behavioral outcomes",
+     "year": 2024,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4379514546",
+     "title": "Inducing AI-powered chatbot use for customer purchase: the role of information value and innovative technology",
+     "year": 2023,
+     "sim": 0.805
+    }
+   ]
+  },
+  {
+   "id": "A5000777105",
+   "name": "Alexandra Rese",
+   "institution": "University of Bayreuth",
+   "fit": {
+    "a1": 0.76
+   },
+   "fit_best": 0.76,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 8,
+    "last_author_share": 0.22,
+    "supervises": 0,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3036081459",
+     "title": "Chatbots in retailers’ customer communication: How to measure their acceptance?",
+     "year": 2020,
+     "sim": 0.865
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386110564",
+     "title": "Perceived conversational ability of task-based chatbots – Which conversational elements influence the success of text-based dialogues?",
+     "year": 2023,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388101137",
+     "title": "Bridging the adoption gap for cryptocurrencies: understanding the affordances that impact approach–avoidance behavior for potential users and continuation usage for actual users",
+     "year": 2023,
+     "sim": 0.764
+    }
+   ]
+  },
+  {
+   "id": "A5067800006",
+   "name": "Jason F. Cohen",
+   "institution": "University of the Witwatersrand",
+   "fit": {
+    "a1": 0.755
+   },
+   "fit_best": 0.755,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 8,
+    "last_author_share": 0.5,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4223469331",
+     "title": "Human vs. AI: Understanding the impact of anthropomorphism on consumer response to chatbots from the perspective of trust and relationship norms",
+     "year": 2022,
+     "sim": 0.864
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4206368953",
+     "title": "Will artificial intelligence replace human customer service? The impact of communication quality and privacy risks on adoption intention",
+     "year": 2022,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3206261414",
+     "title": "A Test of Protection Motivation Theory in the Information Security Literature: A Meta-Analytic Structural Equation Modeling Approach in Search Advertising",
+     "year": 2022,
+     "sim": 0.74
+    }
+   ]
+  },
+  {
+   "id": "A5014162831",
+   "name": "Elisa Konya-Baumbach",
+   "institution": "Bern University of Applied Sciences",
+   "fit": {
+    "a1": 0.734
+   },
+   "fit_best": 0.734,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 1,
+    "last_author_share": 0.2,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4303649269",
+     "title": "Someone out there? A study on the social presence of anthropomorphized chatbots",
+     "year": 2022,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3182305726",
+     "title": "Perceived Social Presence of Anthropomorphized Chatbots",
+     "year": 2020,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3087112454",
+     "title": "Chatbot anthropomorphism: A way to trigger perceptions of social presence?",
+     "year": 2021,
+     "sim": 0.795
+    }
+   ]
+  },
+  {
+   "id": "A5015722352",
+   "name": "Sergej von Janda",
+   "institution": "University of Mannheim",
+   "fit": {
+    "a1": 0.734
+   },
+   "fit_best": 0.734,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 1,
+    "last_author_share": 0.5,
+    "supervises": 3,
+    "orcid_title": "Assistant Professor of Marketing",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4303649269",
+     "title": "Someone out there? A study on the social presence of anthropomorphized chatbots",
+     "year": 2022,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3182305726",
+     "title": "Perceived Social Presence of Anthropomorphized Chatbots",
+     "year": 2020,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3087112454",
+     "title": "Chatbot anthropomorphism: A way to trigger perceptions of social presence?",
+     "year": 2021,
+     "sim": 0.795
+    }
+   ]
+  },
+  {
+   "id": "A5061565652",
+   "name": "Jian Mou",
+   "institution": "Pusan National University",
+   "fit": {
+    "a1": 0.673
+   },
+   "fit_best": 0.673,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 43,
+    "last_author_share": 0.58,
+    "supervises": 9,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4395040091",
+     "title": "How does the anthropomorphism of AI chatbots facilitate users' reuse intention in online health consultation services? The moderating role of disease severity",
+     "year": 2024,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4206368953",
+     "title": "Will artificial intelligence replace human customer service? The impact of communication quality and privacy risks on adoption intention",
+     "year": 2022,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386904509",
+     "title": "I can feel AI failure: the impact of service failure type and failure assessment on customer recovery expectation",
+     "year": 2023,
+     "sim": 0.786
+    }
+   ]
+  },
+  {
+   "id": "A5021490921",
+   "name": "Daniel Baier",
+   "institution": "University of Bayreuth",
+   "fit": {
+    "a1": 0.453
+   },
+   "fit_best": 0.453,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1989,
+    "career_years": 35,
+    "recent_papers": 11,
+    "last_author_share": 0.48,
+    "supervises": 6,
+    "orcid_title": "Chair holder",
+    "note": "possible merged profile: 1 paper(s) in 1953, then none until 1989; career counted from 1989"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4311756725",
+     "title": "How do customers meet their needs in in-store and online fashion shopping? A comparative study based on the jobs-to-be-done theory",
+     "year": 2022,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404628215",
+     "title": "Rental clothing box subscription: The importance of sustainable fashion labels",
+     "year": 2024,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3184590943",
+     "title": "Does sustainability really matter to consumers? Assessing the importance of online shop and apparel product attributes",
+     "year": 2021,
+     "sim": 0.725
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5100421558": null,
+  "A5079178505": null,
+  "A5076568562": null
+ },
+ "n_close": 25,
+ "truth_funnel": {
+  "A5100421558": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5079178505": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5076568562": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

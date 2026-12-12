@@ -1,0 +1,1359 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:52:15Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 410,
+  "people_scored": 27,
+  "cost_usd": 0.0,
+  "seconds": 0.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 215,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.05,
+   "embedding_only": 0.01,
+   "search_works_embed": 0.1,
+   "score": 0.05,
+   "entities": 0.01,
+   "seniority": 0.0,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.18,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Although the metaverse can offer a fusion of physical and virtual shopping experiences, there is no consensus on how multichannel retailers can capitalize on this trend by adopting extended reality (XR) online portals. Therefore, we seek to investigate the dynamic influence of XR adoption on offline store performance from the perspective of multichannel retailers. The current study also considers the boundary conditions of the XR type and offline store density. We examined 667 multichannel retailers, with data sources combining online and offline information from 2019 to 2022, resulting in 11,643 monthly retailer-level observations. Applying staggered difference-in-differences models reveals that XR adoption dynamically affects offline store transactions. Furthermore, the effects of XR vary across XR type and offline store density. We aim to provide management implications for multichannel retailers wishing to optimize their channel structures by adopting XR while jumping into the metaverse.",
+   "papers_found": 50,
+   "n_close": 27,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 27 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5046622698",
+   "A5019103864",
+   "A5064608916",
+   "A5100359193",
+   "A5007008729",
+   "A5084018510",
+   "A5053358857",
+   "A5032695564",
+   "A5039382653",
+   "A5013812138"
+  ]
+ },
+ "top_overall": [
+  "A5019103864",
+  "A5100359193",
+  "A5039382653",
+  "A5007008729",
+  "A5084018510",
+  "A5046622698",
+  "A5053358857",
+  "A5084035552",
+  "A5064608916",
+  "A5032695564",
+  "A5003959415",
+  "A5065624970",
+  "A5057258114",
+  "A5041342550",
+  "A5045190825",
+  "A5039639610",
+  "A5013812138",
+  "A5026916551",
+  "A5105410198",
+  "A5003885286"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5019103864"
+   ],
+   "covers": {
+    "a1": "A5019103864"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5019103864",
+    "A5046622698",
+    "A5064608916"
+   ],
+   "covers": {
+    "a1": "A5046622698"
+   },
+   "missing": [],
+   "early_pick": "A5064608916"
+  },
+  "collaborator": {
+   "members": [
+    "A5019103864"
+   ],
+   "covers": {
+    "a1": "A5019103864"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5007008729",
+    "A5019103864",
+    "A5039382653",
+    "A5084018510",
+    "A5092902913",
+    "A5100359193"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5026916551",
+    "A5039639610",
+    "A5064608916"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5032695564",
+    "A5045190825",
+    "A5069030197"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5013812138",
+    "A5040262557",
+    "A5087174731"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5003959415",
+    "A5057968572",
+    "A5105410198"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5003885286",
+    "A5035528981",
+    "A5075700357"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5065624970",
+    "A5084035552"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5046622698"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5053358857"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5041342550"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5057258114"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5003885286",
+   "A5019103864",
+   2
+  ],
+  [
+   "A5003885286",
+   "A5035528981",
+   1
+  ],
+  [
+   "A5003885286",
+   "A5039382653",
+   3
+  ],
+  [
+   "A5003885286",
+   "A5075700357",
+   3
+  ],
+  [
+   "A5003959415",
+   "A5057968572",
+   1
+  ],
+  [
+   "A5003959415",
+   "A5105410198",
+   1
+  ],
+  [
+   "A5007008729",
+   "A5019103864",
+   4
+  ],
+  [
+   "A5007008729",
+   "A5039382653",
+   4
+  ],
+  [
+   "A5007008729",
+   "A5084018510",
+   3
+  ],
+  [
+   "A5007008729",
+   "A5100359193",
+   3
+  ],
+  [
+   "A5013812138",
+   "A5040262557",
+   4
+  ],
+  [
+   "A5013812138",
+   "A5087174731",
+   2
+  ],
+  [
+   "A5019103864",
+   "A5039382653",
+   36
+  ],
+  [
+   "A5019103864",
+   "A5084018510",
+   3
+  ],
+  [
+   "A5019103864",
+   "A5092902913",
+   1
+  ],
+  [
+   "A5019103864",
+   "A5100359193",
+   5
+  ],
+  [
+   "A5026916551",
+   "A5039639610",
+   2
+  ],
+  [
+   "A5026916551",
+   "A5064608916",
+   1
+  ],
+  [
+   "A5032695564",
+   "A5045190825",
+   3
+  ],
+  [
+   "A5032695564",
+   "A5069030197",
+   1
+  ],
+  [
+   "A5035528981",
+   "A5075700357",
+   1
+  ],
+  [
+   "A5039382653",
+   "A5084018510",
+   5
+  ],
+  [
+   "A5039382653",
+   "A5092902913",
+   1
+  ],
+  [
+   "A5039382653",
+   "A5100359193",
+   5
+  ],
+  [
+   "A5039639610",
+   "A5064608916",
+   1
+  ],
+  [
+   "A5040262557",
+   "A5087174731",
+   12
+  ],
+  [
+   "A5045190825",
+   "A5069030197",
+   1
+  ],
+  [
+   "A5057968572",
+   "A5105410198",
+   1
+  ],
+  [
+   "A5065624970",
+   "A5084035552",
+   2
+  ],
+  [
+   "A5084018510",
+   "A5100359193",
+   2
+  ],
+  [
+   "A5092902913",
+   "A5100359193",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5046622698",
+   "name": "Xin Tian",
+   "institution": "Chinese Academy of Sciences",
+   "fit": {
+    "a1": 0.844
+   },
+   "fit_best": 0.844,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 25,
+    "last_author_share": 0.32,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": "possible merged profile: 2 paper(s) in 2001-2002, then none until 2009; career counted from 2009"
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3202051944",
+     "title": "The Effect of Online Channel Addition on Store Performance: Empirical Evidence from Chinese Chain Retailers",
+     "year": 2021,
+     "sim": 0.865
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4398206672",
+     "title": "Impact of Text and Image Information on Community Group Buying Performance: Empirical Evidence from Convenience Chain Stores",
+     "year": 2024,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3197166698",
+     "title": "Effects of visit behavior on online store sales performance: personal computer (PC) versus mobile channels",
+     "year": 2021,
+     "sim": 0.81
+    }
+   ]
+  },
+  {
+   "id": "A5019103864",
+   "name": "Nannan Xi",
+   "institution": "Tampere University",
+   "fit": {
+    "a1": 0.825
+   },
+   "fit_best": 0.825,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 28,
+    "last_author_share": 0.1,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391322182",
+     "title": "Acceptance of the metaverse: a laboratory experiment on augmented and virtual reality shopping",
+     "year": 2024,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400418209",
+     "title": "Virtual Experiences, Real Memories? A Study on Information Recall and Recognition in the Metaverse",
+     "year": 2024,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4384468776",
+     "title": "IS CONSUMER BEHAVIOR MORE SUSTAINABLE BASED ON MULTISENSORY METAVERSE SHOPPING EXPERIENCE?",
+     "year": 2023,
+     "sim": 0.81
+    }
+   ]
+  },
+  {
+   "id": "A5064608916",
+   "name": "Shafayet Mansoor",
+   "institution": "Daffodil International University",
+   "fit": {
+    "a1": 0.812
+   },
+   "fit_best": 0.812,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 0,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2018, then none until 2024; career counted from 2024"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4396935597",
+     "title": "Purchase spillovers from the metaverse to the real world: The roles of social presence, trialability, and customer experience",
+     "year": 2024,
+     "sim": 0.833
+    }
+   ]
+  },
+  {
+   "id": "A5100359193",
+   "name": "Juan Chen",
+   "institution": "Anhui University of Finance and Economics",
+   "fit": {
+    "a1": 0.805
+   },
+   "fit_best": 0.805,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 27,
+    "recent_papers": 35,
+    "last_author_share": 0.2,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391322182",
+     "title": "Acceptance of the metaverse: a laboratory experiment on augmented and virtual reality shopping",
+     "year": 2024,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400418209",
+     "title": "Virtual Experiences, Real Memories? A Study on Information Recall and Recognition in the Metaverse",
+     "year": 2024,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386864522",
+     "title": "Paying attention in metaverse: an experiment on spatial attention allocation in extended reality shopping",
+     "year": 2023,
+     "sim": 0.784
+    }
+   ]
+  },
+  {
+   "id": "A5007008729",
+   "name": "Filipe Gama",
+   "institution": "Tampere University",
+   "fit": {
+    "a1": 0.801
+   },
+   "fit_best": 0.801,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391322182",
+     "title": "Acceptance of the metaverse: a laboratory experiment on augmented and virtual reality shopping",
+     "year": 2024,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400418209",
+     "title": "Virtual Experiences, Real Memories? A Study on Information Recall and Recognition in the Metaverse",
+     "year": 2024,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3128299271",
+     "title": "The Effect of Operating in Many Realities on Memory: An Experiment on Memory Recognition in Extended Realities",
+     "year": 2021,
+     "sim": 0.78
+    }
+   ]
+  },
+  {
+   "id": "A5084018510",
+   "name": "Henry Korkeila",
+   "institution": "Tampere University",
+   "fit": {
+    "a1": 0.801
+   },
+   "fit_best": 0.801,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 8,
+    "last_author_share": 0.11,
+    "supervises": 0,
+    "orcid_title": "Postdoctoral Researcher",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391322182",
+     "title": "Acceptance of the metaverse: a laboratory experiment on augmented and virtual reality shopping",
+     "year": 2024,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400418209",
+     "title": "Virtual Experiences, Real Memories? A Study on Information Recall and Recognition in the Metaverse",
+     "year": 2024,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3128299271",
+     "title": "The Effect of Operating in Many Realities on Memory: An Experiment on Memory Recognition in Extended Realities",
+     "year": 2021,
+     "sim": 0.78
+    }
+   ]
+  },
+  {
+   "id": "A5053358857",
+   "name": "Thomas Wieland",
+   "institution": "Karlsruhe Institute of Technology",
+   "fit": {
+    "a1": 0.79
+   },
+   "fit_best": 0.79,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 5,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": "Data Scientist",
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3208687399",
+     "title": "A Micro‐Econometric Store Choice Model Incorporating Multi‐ and Omni‐Channel Shopping: The Case of Furniture Retailing in Germany",
+     "year": 2021,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3136562796",
+     "title": "Identifying the Determinants of Store Choice in a Multi-Channel Environment: A Hurdle Model Approach",
+     "year": 2021,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3134845847",
+     "title": "Auf dem Weg zur digitalen Nahversorgung? Determinanten des Einkaufsverhaltens im Multi- und Cross-Channel-Kontext am Fallbeispiel des Lebensmitteleinzelhandels",
+     "year": 2021,
+     "sim": 0.817
+    }
+   ]
+  },
+  {
+   "id": "A5032695564",
+   "name": "Fei Gao",
+   "institution": "Indiana University Bloomington",
+   "fit": {
+    "a1": 0.776
+   },
+   "fit_best": 0.776,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 7,
+    "last_author_share": 0.12,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3135921809",
+     "title": "The Effect of Multichannel and Omnichannel Retailing on Physical Stores",
+     "year": 2021,
+     "sim": 0.866
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380355816",
+     "title": "Channel Changes Choice: An Empirical Study About Omnichannel Demand Sensitivity to Fulfillment Lead Time",
+     "year": 2023,
+     "sim": 0.831
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4225598821",
+     "title": "Friend or Foe? Competing Against Unsustainable Knockoffs with Advertising and Open-Source Strategies",
+     "year": 2022,
+     "sim": 0.709
+    }
+   ]
+  },
+  {
+   "id": "A5039382653",
+   "name": "Juho Hamari",
+   "institution": "Tampere University",
+   "fit": {
+    "a1": 0.761
+   },
+   "fit_best": 0.761,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 196,
+    "last_author_share": 0.69,
+    "supervises": 29,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391322182",
+     "title": "Acceptance of the metaverse: a laboratory experiment on augmented and virtual reality shopping",
+     "year": 2024,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400418209",
+     "title": "Virtual Experiences, Real Memories? A Study on Information Recall and Recognition in the Metaverse",
+     "year": 2024,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401046767",
+     "title": "Toward next generation mixed reality games: a research through design approach",
+     "year": 2024,
+     "sim": 0.73
+    }
+   ]
+  },
+  {
+   "id": "A5013812138",
+   "name": "Marta Frasquet",
+   "institution": "Universitat de València",
+   "fit": {
+    "a1": 0.748
+   },
+   "fit_best": 0.748,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 27,
+    "recent_papers": 10,
+    "last_author_share": 0.41,
+    "supervises": 6,
+    "orcid_title": "Full Professor (Catedrática de Universidad)",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3171859714",
+     "title": "Competitive (versus loyal) showrooming: An application of the push-pull-mooring framework",
+     "year": 2021,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3168198898",
+     "title": "Complaint behaviour in multichannel retailing: a cross-stage approach",
+     "year": 2021,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3109043709",
+     "title": "Online channel adoption in supermarket retailing",
+     "year": 2020,
+     "sim": 0.805
+    }
+   ]
+  },
+  {
+   "id": "A5003959415",
+   "name": "Murali Krishna Mantrala",
+   "institution": "University of Kansas",
+   "fit": {
+    "a1": 0.724
+   },
+   "fit_best": 0.724,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1985,
+    "career_years": 39,
+    "recent_papers": 8,
+    "last_author_share": 0.58,
+    "supervises": 4,
+    "orcid_title": "Professor of Marketing",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4381282466",
+     "title": "What is happening to my nearby stores? The own- and cross-effect of a radical store transformation on existing customers",
+     "year": 2023,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4212916523",
+     "title": "Cross-channel effects of omnichannel retail marketing strategies: A review of extant data-driven research",
+     "year": 2022,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3095184334",
+     "title": "The path of support-to-sales: mediating role of seller collaborative information exchange in social commerce",
+     "year": 2020,
+     "sim": 0.778
+    }
+   ]
+  },
+  {
+   "id": "A5084035552",
+   "name": "Jean-Philippe Harrisson-Boudreau",
+   "institution": "Université du Québec à Montréal",
+   "fit": {
+    "a1": 0.715
+   },
+   "fit_best": 0.715,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385641594",
+     "title": "Adoption Potentials of Metaverse Omnichannel Retailing and Its Impact on Mass Customization Approaches",
+     "year": 2023,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3209094449",
+     "title": "Going Above and Beyond eCommerce in the Future Highly Virtualized World and Increasingly Digital Ecosystem",
+     "year": 2021,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5039639610",
+   "name": "Jana Bowden",
+   "institution": "Macquarie University",
+   "fit": {
+    "a1": 0.703
+   },
+   "fit_best": 0.703,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 9,
+    "last_author_share": 0.67,
+    "supervises": 5,
+    "orcid_title": "Professor Marketing",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4396935597",
+     "title": "Purchase spillovers from the metaverse to the real world: The roles of social presence, trialability, and customer experience",
+     "year": 2024,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404723034",
+     "title": "Metaverse platform attributes and customer experience measurement",
+     "year": 2024,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3120707560",
+     "title": "Consumer engagement within retail communication channels: an examination of online brand communities and digital content marketing initiatives",
+     "year": 2021,
+     "sim": 0.761
+    }
+   ]
+  },
+  {
+   "id": "A5003885286",
+   "name": "Henri Pirkkalainen",
+   "institution": "Tampere University",
+   "fit": {
+    "a1": 0.702
+   },
+   "fit_best": 0.702,
+   "whole_rank": 22,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 24,
+    "last_author_share": 0.36,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4395956980",
+     "title": "How extended reality influences e-commerce consumers: A literature review",
+     "year": 2024,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389216472",
+     "title": "Effect of user resistance on the organizational adoption of extended reality technologies: A mixed methods study",
+     "year": 2023,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283697095",
+     "title": "Extended reality technologies in small and medium-sized European industrial companies: level of awareness, diffusion and enablers of adoption",
+     "year": 2022,
+     "sim": 0.729
+    }
+   ]
+  },
+  {
+   "id": "A5045190825",
+   "name": "Shiliang Cui",
+   "institution": "Georgetown University",
+   "fit": {
+    "a1": 0.7
+   },
+   "fit_best": 0.7,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 22,
+    "last_author_share": 0.3,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3135921809",
+     "title": "The Effect of Multichannel and Omnichannel Retailing on Physical Stores",
+     "year": 2021,
+     "sim": 0.866
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3186975035",
+     "title": "Faster shipping or lower prices? Gender difference in online shipping",
+     "year": 2021,
+     "sim": 0.746
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380046730",
+     "title": "The role of product and market information in an online marketplace",
+     "year": 2023,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
+   "id": "A5026916551",
+   "name": "Syed Mahmudur Rahman",
+   "institution": "Macquarie University",
+   "fit": {
+    "a1": 0.699
+   },
+   "fit_best": 0.699,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 8,
+    "last_author_share": 0.11,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4396935597",
+     "title": "Purchase spillovers from the metaverse to the real world: The roles of social presence, trialability, and customer experience",
+     "year": 2024,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404723034",
+     "title": "Metaverse platform attributes and customer experience measurement",
+     "year": 2024,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4213207778",
+     "title": "SafeCX: a framework for safe customer experience in omnichannel retailing",
+     "year": 2022,
+     "sim": 0.756
+    }
+   ]
+  },
+  {
+   "id": "A5041342550",
+   "name": "Zhe Rong",
+   "institution": "Guangzhou University",
+   "fit": {
+    "a1": 0.657
+   },
+   "fit_best": 0.657,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4313452676",
+     "title": "Effects of cross-platform multichannel shopping on online customer–firm relationship length, depth, and breadth: An empirical investigation",
+     "year": 2023,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3193807081",
+     "title": "Online channel expansion strategy: An empirical investigation",
+     "year": 2021,
+     "sim": 0.71
+    }
+   ]
+  },
+  {
+   "id": "A5065624970",
+   "name": "Jocelyn Bellemare",
+   "institution": "Université du Québec à Montréal",
+   "fit": {
+    "a1": 0.62
+   },
+   "fit_best": 0.62,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 5,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": "Full Professor",
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385641594",
+     "title": "Adoption Potentials of Metaverse Omnichannel Retailing and Its Impact on Mass Customization Approaches",
+     "year": 2023,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3209094449",
+     "title": "Going Above and Beyond eCommerce in the Future Highly Virtualized World and Increasingly Digital Ecosystem",
+     "year": 2021,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385641654",
+     "title": "Mass Customization and Socio-environmental Responsibility and Sustainability of the Fashion Brand and Its Supply Chain",
+     "year": 2023,
+     "sim": 0.689
+    }
+   ]
+  },
+  {
+   "id": "A5105410198",
+   "name": "Manish Gangwar",
+   "institution": "Indian School of Business",
+   "fit": {
+    "a1": 0.583
+   },
+   "fit_best": 0.583,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 8,
+    "last_author_share": 0.36,
+    "supervises": 0,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4212916523",
+     "title": "Cross-channel effects of omnichannel retail marketing strategies: A review of extant data-driven research",
+     "year": 2022,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3214567845",
+     "title": "Examining artificial intelligence (AI) technologies in marketing via a global lens: Current trends and future research opportunities",
+     "year": 2021,
+     "sim": 0.734
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388979845",
+     "title": "Dynamic pricing: Definition, implications for managers, and future research directions",
+     "year": 2023,
+     "sim": 0.734
+    }
+   ]
+  },
+  {
+   "id": "A5057258114",
+   "name": "Gerrit Heinemann",
+   "institution": "Hochschule Niederrhein",
+   "fit": {
+    "a1": 0.528
+   },
+   "fit_best": 0.528,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 39,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 7 paper(s) in 1989-1999, then none until 2008; career counted from 2008"
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4361797811",
+     "title": "The new online trade: Business models, business systems and benchmarks in e-commerce",
+     "year": 2023,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4361795501",
+     "title": "Meta-Targeting and Business Ideas in Online Retailing",
+     "year": 2023,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285260094",
+     "title": "Der neue Online-Handel: Geschäftsmodelle, Geschäftssysteme und Benchmarks im E-Commerce",
+     "year": 2022,
+     "sim": 0.757
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5086865466": null,
+  "A5087620823": null,
+  "A5101687894": null
+ },
+ "n_close": 27,
+ "truth_funnel": {
+  "A5086865466": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5087620823": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5101687894": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

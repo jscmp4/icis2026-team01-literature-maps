@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:39:43Z",
+ "created": "2026-12-12T19:52:20Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 1769,
-  "people_scored": 120,
-  "cost_usd": 0.0105,
-  "seconds": 181.0,
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 2081,
+  "people_scored": 137,
+  "cost_usd": 0.0,
+  "seconds": 0.7,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 60,
-  "cache_hits": 1,
-  "openalex_budget_left_usd": 0.1756,
-  "papers_embedded_now": 1691,
-  "llm_calls": 16,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 824,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 10.72,
-   "search": 5.5,
-   "embed_part": 158.36,
-   "works_and_embed": 160.45,
-   "score": 0.04,
-   "entities": 0.91,
-   "seniority": 3.3,
-   "network": 0.08,
-   "why": 0.01
+   "aspects": 0.0,
+   "search_done_at": 0.39,
+   "embedding_only": 0.28,
+   "search_works_embed": 0.54,
+   "score": 0.02,
+   "entities": 0.05,
+   "seniority": 0.02,
+   "network": 0.03,
+   "why_wait": 0.0
   },
   "before_year": 2026,
-  "eval_seconds": 181.14,
-  "pipeline_sha1": "cc39976a95"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.66,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,45 +75,45 @@
    "label": "Digital Strategy",
    "query": "Digital strategy has become indistinguishable from business strategy, yet the concept lacks a rigorous definition. We examine how firms formulate and execute strategy when digital technologies pervade their operations and value creation and capture.",
    "papers_found": 50,
-   "n_close": 61,
+   "n_close": 79,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 61 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 79 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Digital Objects Ontology",
    "query": "Digital objects are editable, interactive, reprogrammable, and distributed entities whose ontology differs fundamentally from physical artifacts. We theorize the nature of digital objects and the organizing logic that governs their creation and use.",
    "papers_found": 50,
-   "n_close": 19,
+   "n_close": 21,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 19 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 21 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Core Guidance Strategy",
    "query": "The core guidance view conceives strategy as the minimal set of choices about scope, value proposition, and key functional policies that guides all other organizational decisions. We develop this choice-based theory of strategy formulation and coherence.",
    "papers_found": 35,
-   "n_close": 23,
+   "n_close": 26,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 35 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 23 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 35 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 26 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "Digital Service Stacks",
    "query": "Digital services are composed through the runtime orchestration of layered, modular components into service stacks. We study how firms architect and configure such stacks and their operational, virtual, and contextual embeddings.",
    "papers_found": 50,
-   "n_close": 31,
+   "n_close": 35,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 31 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 35 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Industrial Digital Transformation",
    "query": "Incumbent manufacturers of heavy equipment are reframing their strategies as products become connected and data-driven. We examine how long-established industrial firms undergo digital transformation and shift toward digital services.",
    "papers_found": 50,
-   "n_close": 49,
+   "n_close": 65,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 49 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 65 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -112,13 +121,13 @@
    "A5111139750",
    "A5015407330",
    "A5085274644",
+   "A5008471932",
    "A5003106793",
    "A5117794979",
    "A5087360413",
    "A5023663122",
-   "A5055533093",
-   "A5017735351",
-   "A5103179149"
+   "A5068013432",
+   "A5055533093"
   ],
   "a2": [
    "A5102976477",
@@ -137,102 +146,106 @@
    "A5051425893",
    "A5026683520",
    "A5022450286",
+   "A5008471932",
    "A5058563767",
    "A5046089410",
    "A5048380913",
    "A5002057971",
-   "A5020508829",
-   "A5101753921"
+   "A5020508829"
   ],
   "a4": [
+   "A5050052345",
+   "A5101885020",
    "A5050249763",
    "A5035539953",
    "A5001255461",
-   "A5089464718",
    "A5024413934",
    "A5085274644",
    "A5091882791",
    "A5085701288",
-   "A5029854233",
-   "A5085134473"
+   "A5029854233"
   ],
   "a5": [
    "A5068077877",
    "A5050249763",
    "A5078675084",
    "A5086165161",
+   "A5050052345",
+   "A5057433158",
+   "A5101885020",
    "A5026088308",
    "A5102972721",
-   "A5036301442",
-   "A5087360413",
-   "A5055533093",
-   "A5034528957"
+   "A5036301442"
   ]
  },
  "top_overall": [
+  "A5068013432",
+  "A5008471932",
+  "A5050052345",
+  "A5101885020",
   "A5085274644",
-  "A5023663122",
-  "A5103179149",
-  "A5091882791",
-  "A5001255461",
-  "A5085134473",
-  "A5027105121",
-  "A5111139750",
-  "A5015407330",
-  "A5050249763",
-  "A5017735351",
-  "A5117794979",
-  "A5026372305",
-  "A5036301442",
-  "A5101595148",
   "A5062948120",
-  "A5029743990",
-  "A5029854233",
-  "A5066299524",
-  "A5102972721"
+  "A5111139750",
+  "A5023663122",
+  "A5001255461",
+  "A5091882791",
+  "A5085134473",
+  "A5103179149",
+  "A5089420224",
+  "A5027105121",
+  "A5057707415",
+  "A5067318283",
+  "A5050249763",
+  "A5003106793",
+  "A5110608981",
+  "A5057433158"
  ],
  "teams": {
   "supervisor": {
    "members": [
-    "A5085274644",
-    "A5044003522"
+    "A5068013432",
+    "A5050249763",
+    "A5081624100"
    ],
    "covers": {
-    "a1": "A5085274644",
-    "a2": "A5044003522",
-    "a3": "A5085274644",
-    "a4": "A5085274644",
-    "a5": "A5085274644"
+    "a1": "A5068013432",
+    "a2": "A5068013432",
+    "a3": "A5081624100",
+    "a4": "A5050249763",
+    "a5": "A5050249763"
    },
    "missing": []
   },
   "reviewer": {
    "members": [
-    "A5085274644",
+    "A5068013432",
+    "A5050249763",
     "A5102976477",
-    "A5023663122"
+    "A5081624100"
    ],
    "covers": {
-    "a1": "A5085274644",
+    "a1": "A5068013432",
     "a2": "A5102976477",
-    "a3": "A5085274644",
-    "a4": "A5085274644",
-    "a5": "A5085274644"
+    "a3": "A5081624100",
+    "a4": "A5050249763",
+    "a5": "A5050249763"
    },
    "missing": [],
    "early_pick": "A5102976477"
   },
   "collaborator": {
    "members": [
-    "A5085274644",
-    "A5102976477"
+    "A5068013432",
+    "A5050249763",
+    "A5102976477",
+    "A5081624100"
    ],
    "covers": {
-    "a1": "A5085274644",
+    "a1": "A5068013432",
     "a2": "A5102976477",
-    "a3": "A5085274644",
-    "a4": "A5085274644",
-    "a5": "A5085274644"
+    "a3": "A5081624100",
+    "a4": "A5050249763",
+    "a5": "A5050249763"
    },
    "missing": []
   }
@@ -248,13 +261,13 @@
     "A5031786979",
     "A5031954366",
     "A5032608896",
-    "A5034528957",
     "A5036301442",
     "A5050249763",
     "A5066299524",
+    "A5077330706",
     "A5102972721"
    ],
-   "label": null
+   "label": "Industrial Digital Transformation"
   },
   {
    "id": 2,
@@ -270,7 +283,7 @@
     "A5081624100",
     "A5082636012"
    ],
-   "label": null
+   "label": "Core Guidance Strategy"
   },
   {
    "id": 3,
@@ -284,7 +297,7 @@
     "A5061991538",
     "A5085701288"
    ],
-   "label": null
+   "label": "Digital Strategy"
   },
   {
    "id": 4,
@@ -297,282 +310,310 @@
     "A5101595148",
     "A5117794979"
    ],
-   "label": null
+   "label": "Digital Strategy"
   },
   {
    "id": 5,
+   "members": [
+    "A5008471932",
+    "A5019548704",
+    "A5030343120",
+    "A5034528957",
+    "A5057707415",
+    "A5080467218"
+   ],
+   "label": "Digital Strategy"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5047009220",
+    "A5057433158",
+    "A5067318283",
+    "A5110608981"
+   ],
+   "label": "Digital Strategy"
+  },
+  {
+   "id": 7,
    "members": [
     "A5023696913",
     "A5067873078",
     "A5075733422",
     "A5108829847"
    ],
-   "label": "Sumy National Agrarian University"
+   "label": "Digital Strategy"
   },
   {
-   "id": 6,
+   "id": 8,
    "members": [
     "A5027105121",
     "A5069228902",
     "A5074915124",
     "A5079506142"
    ],
-   "label": null
+   "label": "Digital Strategy"
   },
   {
-   "id": 7,
+   "id": 9,
    "members": [
     "A5021095483",
     "A5073454707",
     "A5102976477"
    ],
-   "label": "Universidade Federal do Rio de Janeiro"
-  },
-  {
-   "id": 8,
-   "members": [
-    "A5015407330",
-    "A5085274644"
-   ],
-   "label": null
-  },
-  {
-   "id": 9,
-   "members": [
-    "A5023663122",
-    "A5103179149"
-   ],
-   "label": null
+   "label": "Digital Objects Ontology"
   },
   {
    "id": 10,
    "members": [
-    "A5085134473",
-    "A5091882791"
+    "A5050052345",
+    "A5068013432",
+    "A5101885020"
    ],
-   "label": "Open University of the Netherlands"
+   "label": "Digital Strategy"
   },
   {
    "id": 11,
    "members": [
-    "A5018070588",
-    "A5020564170"
+    "A5007138201",
+    "A5061044501",
+    "A5089420224"
    ],
-   "label": null
+   "label": "Digital Strategy"
   },
   {
    "id": 12,
    "members": [
-    "A5001868024",
-    "A5044003522"
+    "A5017715334",
+    "A5029468577",
+    "A5036860341"
    ],
-   "label": null
+   "label": "Digital Strategy"
   },
   {
    "id": 13,
    "members": [
-    "A5035539953",
-    "A5056060445"
+    "A5015407330",
+    "A5085274644"
    ],
-   "label": null
+   "label": "Digital Strategy"
   },
   {
    "id": 14,
    "members": [
-    "A5040190032",
-    "A5098813234"
+    "A5023663122",
+    "A5103179149"
    ],
-   "label": null
+   "label": "Digital Strategy"
   },
   {
    "id": 15,
    "members": [
-    "A5118734210",
-    "A5138509945"
+    "A5085134473",
+    "A5091882791"
    ],
-   "label": null
+   "label": "Digital Strategy"
   },
   {
    "id": 16,
    "members": [
-    "A5111139750"
+    "A5018070588",
+    "A5020564170"
    ],
-   "label": null
+   "label": "Digital Objects Ontology"
   },
   {
    "id": 17,
    "members": [
-    "A5003106793"
+    "A5001868024",
+    "A5044003522"
    ],
-   "label": null
+   "label": "Digital Objects Ontology"
   },
   {
    "id": 18,
    "members": [
-    "A5087360413"
+    "A5035539953",
+    "A5056060445"
    ],
-   "label": null
+   "label": "Digital Service Stacks"
   },
   {
    "id": 19,
    "members": [
-    "A5086165161"
+    "A5040190032",
+    "A5098813234"
    ],
-   "label": null
+   "label": "Digital Objects Ontology"
   },
   {
    "id": 20,
    "members": [
-    "A5062948120"
+    "A5118734210",
+    "A5138509945"
    ],
-   "label": null
+   "label": "Core Guidance Strategy"
   },
   {
    "id": 21,
    "members": [
-    "A5068772771"
+    "A5111139750"
    ],
-   "label": null
+   "label": "Digital Strategy"
   },
   {
    "id": 22,
    "members": [
-    "A5116398877"
+    "A5003106793"
    ],
-   "label": null
+   "label": "Digital Strategy"
   },
   {
    "id": 23,
    "members": [
-    "A5114975712"
+    "A5087360413"
    ],
-   "label": null
+   "label": "Digital Strategy"
   },
   {
    "id": 24,
    "members": [
-    "A5016197337"
+    "A5086165161"
    ],
-   "label": null
+   "label": "Industrial Digital Transformation"
   },
   {
    "id": 25,
    "members": [
-    "A5101202188"
+    "A5062948120"
    ],
-   "label": null
+   "label": "Industrial Digital Transformation"
   },
   {
    "id": 26,
    "members": [
-    "A5069587571"
+    "A5116398877"
    ],
-   "label": null
+   "label": "Digital Strategy"
   },
   {
    "id": 27,
    "members": [
-    "A5089464718"
+    "A5114975712"
    ],
-   "label": null
+   "label": "Digital Objects Ontology"
   },
   {
    "id": 28,
    "members": [
-    "A5024413934"
+    "A5016197337"
    ],
-   "label": null
+   "label": "Industrial Digital Transformation"
   },
   {
    "id": 29,
    "members": [
-    "A5046401791"
+    "A5101202188"
    ],
-   "label": null
+   "label": "Digital Strategy"
   },
   {
    "id": 30,
    "members": [
-    "A5002057971"
+    "A5069587571"
    ],
-   "label": null
+   "label": "Digital Objects Ontology"
   },
   {
    "id": 31,
    "members": [
-    "A5133795401"
+    "A5024413934"
    ],
-   "label": null
+   "label": "Digital Service Stacks"
   },
   {
    "id": 32,
    "members": [
-    "A5089226382"
+    "A5046401791"
    ],
-   "label": null
+   "label": "Digital Objects Ontology"
   },
   {
    "id": 33,
    "members": [
-    "A5064587163"
+    "A5002057971"
    ],
-   "label": null
+   "label": "Core Guidance Strategy"
   },
   {
    "id": 34,
    "members": [
-    "A5053703177"
+    "A5133795401"
    ],
-   "label": null
+   "label": "Digital Objects Ontology"
   },
   {
    "id": 35,
    "members": [
-    "A5090305621"
+    "A5089226382"
    ],
-   "label": null
+   "label": "Digital Objects Ontology"
   },
   {
    "id": 36,
    "members": [
-    "A5101753921"
+    "A5064587163"
    ],
-   "label": null
+   "label": "Digital Strategy"
   },
   {
    "id": 37,
    "members": [
-    "A5017715334"
+    "A5053703177"
    ],
-   "label": null
+   "label": "Digital Objects Ontology"
   },
   {
    "id": 38,
    "members": [
-    "A5047474102"
+    "A5022864575"
    ],
-   "label": null
+   "label": "Digital Strategy"
   },
   {
    "id": 39,
    "members": [
-    "A5036406120"
+    "A5101753921"
    ],
-   "label": null
+   "label": "Core Guidance Strategy"
   },
   {
    "id": 40,
    "members": [
-    "A5029626872"
+    "A5047474102"
    ],
-   "label": null
+   "label": "Digital Objects Ontology"
   },
   {
    "id": 41,
    "members": [
+    "A5036406120"
+   ],
+   "label": "Digital Service Stacks"
+  },
+  {
+   "id": 42,
+   "members": [
+    "A5029626872"
+   ],
+   "label": "Digital Objects Ontology"
+  },
+  {
+   "id": 43,
+   "members": [
     "A5056210982"
    ],
-   "label": null
+   "label": "Core Guidance Strategy"
   }
  ],
  "coauthor_edges": [
@@ -637,6 +678,16 @@
    5
   ],
   [
+   "A5007138201",
+   "A5061044501",
+   3
+  ],
+  [
+   "A5007138201",
+   "A5089420224",
+   4
+  ],
+  [
    "A5008109067",
    "A5032608896",
    1
@@ -648,8 +699,38 @@
   ],
   [
    "A5008109067",
+   "A5077330706",
+   4
+  ],
+  [
+   "A5008109067",
    "A5102972721",
    4
+  ],
+  [
+   "A5008471932",
+   "A5019548704",
+   1
+  ],
+  [
+   "A5008471932",
+   "A5030343120",
+   1
+  ],
+  [
+   "A5008471932",
+   "A5034528957",
+   1
+  ],
+  [
+   "A5008471932",
+   "A5057707415",
+   5
+  ],
+  [
+   "A5008471932",
+   "A5080467218",
+   1
   ],
   [
    "A5014362716",
@@ -682,6 +763,16 @@
    31
   ],
   [
+   "A5017715334",
+   "A5029468577",
+   2
+  ],
+  [
+   "A5017715334",
+   "A5036860341",
+   3
+  ],
+  [
    "A5017735351",
    "A5055533093",
    33
@@ -705,6 +796,26 @@
    "A5018070588",
    "A5020564170",
    7
+  ],
+  [
+   "A5019548704",
+   "A5030343120",
+   1
+  ],
+  [
+   "A5019548704",
+   "A5034528957",
+   1
+  ],
+  [
+   "A5019548704",
+   "A5057707415",
+   1
+  ],
+  [
+   "A5019548704",
+   "A5080467218",
+   1
   ],
   [
    "A5020508829",
@@ -907,6 +1018,11 @@
    9
   ],
   [
+   "A5029468577",
+   "A5036860341",
+   3
+  ],
+  [
    "A5029743990",
    "A5029854233",
    1
@@ -935,6 +1051,16 @@
    "A5029854233",
    "A5085701288",
    2
+  ],
+  [
+   "A5030343120",
+   "A5057707415",
+   2
+  ],
+  [
+   "A5030343120",
+   "A5080467218",
+   1
   ],
   [
    "A5031786979",
@@ -1028,6 +1154,11 @@
   ],
   [
    "A5036301442",
+   "A5077330706",
+   1
+  ],
+  [
+   "A5036301442",
    "A5102972721",
    29
   ],
@@ -1057,6 +1188,21 @@
    1
   ],
   [
+   "A5047009220",
+   "A5057433158",
+   7
+  ],
+  [
+   "A5047009220",
+   "A5067318283",
+   11
+  ],
+  [
+   "A5047009220",
+   "A5110608981",
+   2
+  ],
+  [
    "A5048380913",
    "A5051425893",
    1
@@ -1070,6 +1216,16 @@
    "A5048380913",
    "A5081624100",
    1
+  ],
+  [
+   "A5050052345",
+   "A5068013432",
+   2
+  ],
+  [
+   "A5050052345",
+   "A5101885020",
+   12
   ],
   [
    "A5050249763",
@@ -1127,9 +1283,29 @@
    3
   ],
   [
+   "A5057433158",
+   "A5067318283",
+   4
+  ],
+  [
+   "A5057433158",
+   "A5110608981",
+   1
+  ],
+  [
+   "A5057707415",
+   "A5080467218",
+   1
+  ],
+  [
    "A5058563767",
    "A5081624100",
    1
+  ],
+  [
+   "A5061044501",
+   "A5089420224",
+   6
   ],
   [
    "A5061479956",
@@ -1147,6 +1323,11 @@
    4
   ],
   [
+   "A5067318283",
+   "A5110608981",
+   3
+  ],
+  [
    "A5067873078",
    "A5075733422",
    1
@@ -1154,6 +1335,11 @@
   [
    "A5067873078",
    "A5108829847",
+   2
+  ],
+  [
+   "A5068013432",
+   "A5101885020",
    2
   ],
   [
@@ -1184,6 +1370,11 @@
   [
    "A5075733422",
    "A5108829847",
+   1
+  ],
+  [
+   "A5077330706",
+   "A5102972721",
    1
   ],
   [
@@ -1219,6 +1410,7 @@
     "a5": 0.563
    },
    "fit_best": 1.0,
+   "whole_rank": 15,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1234,7 +1426,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2018, then none until 2024; career counted from 2024"
    },
-   "circle": 16,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -1256,6 +1448,7 @@
     "a5": 0.59
    },
    "fit_best": 0.913,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1265,13 +1458,13 @@
    "seniority": {
     "first_year": 2007,
     "career_years": 18,
-    "recent_papers": 30,
-    "last_author_share": 0.14,
-    "supervises": 1,
+    "recent_papers": 49,
+    "last_author_share": 0.31,
+    "supervises": 4,
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -1308,6 +1501,7 @@
     "a5": 0.59
    },
    "fit_best": 0.913,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1319,12 +1513,12 @@
     "first_year": 2010,
     "career_years": 15,
     "recent_papers": 25,
-    "last_author_share": 0.76,
-    "supervises": 1,
-    "orcid_title": null,
+    "last_author_share": 0.79,
+    "supervises": 2,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 8,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -1359,6 +1553,7 @@
     "a5": 0.868
    },
    "fit_best": 0.868,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -1386,6 +1581,60 @@
    ]
   },
   {
+   "id": "A5008471932",
+   "name": "Saeed Khanagha",
+   "institution": "Vrije Universiteit Amsterdam",
+   "fit": {
+    "a1": 0.85,
+    "a3": 0.556,
+    "a4": 0.496,
+    "a5": 0.6
+   },
+   "fit_best": 0.85,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a3",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 19,
+    "last_author_share": 0.16,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3162743317",
+     "title": "Strategizing in a digital world: Overcoming cognitive barriers, reconfiguring routines and introducing new organizational forms",
+     "year": 2021,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3137787244",
+     "title": "Leading digital strategy",
+     "year": 2021,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4416912998",
+     "title": "Navigating uncertainty in a nascent ecosystem: How shifting cognitive frames influence an incumbent firm's platform scope strategies",
+     "year": 2025,
+     "sim": 0.784
+    }
+   ]
+  },
+  {
    "id": "A5102976477",
    "name": "Marcelo Jaccoud Amaral",
    "institution": "Universidade Federal do Rio de Janeiro",
@@ -1393,6 +1642,7 @@
     "a2": 0.842
    },
    "fit_best": 0.842,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1406,7 +1656,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -1427,6 +1677,7 @@
     "a5": 0.589
    },
    "fit_best": 0.817,
+   "whole_rank": 4,
    "aspects_covered": [
     "a1",
     "a5"
@@ -1441,7 +1692,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -1477,6 +1728,7 @@
     "a5": 0.539
    },
    "fit_best": 0.803,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1521,13 +1773,14 @@
   {
    "id": "A5050249763",
    "name": "Federico Adrodegari",
-   "institution": "University of Bergamo",
+   "institution": "University of Brescia",
    "fit": {
     "a1": 0.596,
     "a4": 0.555,
     "a5": 0.783
    },
    "fit_best": 0.783,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -1538,9 +1791,9 @@
     "first_year": 2011,
     "career_years": 14,
     "recent_papers": 13,
-    "last_author_share": 0.17,
+    "last_author_share": 0.16,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Assistant professor",
     "note": null
    },
    "circle": 1,
@@ -1578,6 +1831,7 @@
     "a5": 0.648
    },
    "fit_best": 0.782,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5"
@@ -1592,7 +1846,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 18,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -1615,6 +1869,7 @@
     "a5": 0.575
    },
    "fit_best": 0.78,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1628,10 +1883,10 @@
     "recent_papers": 13,
     "last_author_share": 0.41,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 9,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -1658,6 +1913,62 @@
    ]
   },
   {
+   "id": "A5068013432",
+   "name": "Varun Grover",
+   "institution": "University of Arkansas at Fayetteville",
+   "fit": {
+    "a1": 0.759,
+    "a2": 0.491,
+    "a3": 0.421,
+    "a4": 0.459,
+    "a5": 0.538
+   },
+   "fit_best": 0.759,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a2",
+    "a4",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1988,
+    "career_years": 37,
+    "recent_papers": 29,
+    "last_author_share": 0.45,
+    "supervises": 9,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400907125",
+     "title": "A foundational perspective of digital business strategy for strategic leaders",
+     "year": 2024,
+     "sim": 0.858
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4393936272",
+     "title": "Digital transformation requires digital resource primacy: Clarification and future research directions",
+     "year": 2024,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4319791670",
+     "title": "Not only data: The necessity of abstract thinking to make sense of digital phenomena",
+     "year": 2023,
+     "sim": 0.764
+    }
+   ]
+  },
+  {
    "id": "A5055533093",
    "name": "Fernando Deschamps",
    "institution": "Pontifícia Universidade Católica do Paraná",
@@ -1666,6 +1977,7 @@
     "a5": 0.644
    },
    "fit_best": 0.757,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5"
@@ -1674,10 +1986,10 @@
    "seniority": {
     "first_year": 2004,
     "career_years": 21,
-    "recent_papers": 30,
-    "last_author_share": 0.4,
-    "supervises": 9,
-    "orcid_title": null,
+    "recent_papers": 69,
+    "last_author_share": 0.36,
+    "supervises": 28,
+    "orcid_title": "Associate Professor",
     "note": null
    },
    "circle": 4,
@@ -1707,60 +2019,9 @@
    ]
   },
   {
-   "id": "A5017735351",
-   "name": "Edson Pinheiro de Lima",
-   "institution": "Universidade Tecnológica Federal do Paraná",
-   "fit": {
-    "a1": 0.747,
-    "a4": 0.42,
-    "a5": 0.603
-   },
-   "fit_best": 0.747,
-   "aspects_covered": [
-    "a1",
-    "a5",
-    "a4"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1991,
-    "career_years": 34,
-    "recent_papers": 30,
-    "last_author_share": 0.2,
-    "supervises": 6,
-    "orcid_title": null,
-    "note": "possible merged profile: 2 paper(s) in 1971-1985, then none until 1991; career counted from 1991"
-   },
-   "circle": 4,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4410940060",
-     "title": "Creating Value in Digital Era Through Operations Strategy",
-     "year": 2025,
-     "sim": 0.838
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4316876939",
-     "title": "Selection of Manufacturing Technologies in the Context of Digital Transformation: A Systematic Review",
-     "year": 2023,
-     "sim": 0.791
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4415894876",
-     "title": "IMPULSIONADORES E BARREIRAS DA TRANSFORMAÇÃO DIGITAL NAS ORGANIZAÇÕES CONTEMPORÂNEAS: UMA REVISÃO DE LITERATURA",
-     "year": 2025,
-     "sim": 0.747
-    }
-   ]
-  },
-  {
    "id": "A5103179149",
    "name": "Paul M. Leonardi",
-   "institution": "Australian National University",
+   "institution": "University of California, Santa Barbara",
    "fit": {
     "a1": 0.742,
     "a3": 0.443,
@@ -1768,6 +2029,7 @@
     "a5": 0.515
    },
    "fit_best": 0.742,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1779,12 +2041,12 @@
     "first_year": 2003,
     "career_years": 22,
     "recent_papers": 17,
-    "last_author_share": 0.38,
+    "last_author_share": 0.39,
     "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -1811,6 +2073,60 @@
    ]
   },
   {
+   "id": "A5050052345",
+   "name": "Gabriele Piccoli",
+   "institution": "Louisiana State University",
+   "fit": {
+    "a1": 0.736,
+    "a2": 0.451,
+    "a4": 0.602,
+    "a5": 0.707
+   },
+   "fit_best": 0.736,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a4",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 27,
+    "recent_papers": 8,
+    "last_author_share": 0.32,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4405083216",
+     "title": "Disentangling the ‘digital’: A critical review of information technology capabilities, information technology–enabled capabilities and digital capabilities in business research",
+     "year": 2024,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4399127990",
+     "title": "Digital Asset Creation and Orchestration: Empirical Evidence from Industrial Manufacturing",
+     "year": 2024,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3180216086",
+     "title": "Solopreneur Digital Ecosystems: Genesis, Lineage and Preliminary Categorization",
+     "year": 2021,
+     "sim": 0.769
+    }
+   ]
+  },
+  {
    "id": "A5078675084",
    "name": "Ferran Giones",
    "institution": "University of Stuttgart",
@@ -1819,6 +2135,7 @@
     "a5": 0.736
    },
    "fit_best": 0.736,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -1830,7 +2147,7 @@
     "recent_papers": 15,
     "last_author_share": 0.12,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor II",
     "note": "possible merged profile: 1 paper(s) in 2003, then none until 2010; career counted from 2010"
    },
    "circle": 4,
@@ -1860,6 +2177,60 @@
    ]
   },
   {
+   "id": "A5101885020",
+   "name": "Joaquín Rodriguez",
+   "institution": "Grenoble Ecole de Management",
+   "fit": {
+    "a1": 0.715,
+    "a2": 0.451,
+    "a4": 0.602,
+    "a5": 0.676
+   },
+   "fit_best": 0.715,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a4",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1961,
+    "career_years": 64,
+    "recent_papers": 14,
+    "last_author_share": 0.38,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1942, then none until 1961; career counted from 1961"
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4371784784",
+     "title": "Digital Strategic Initiatives and Digital Resources: Construct Definition and Future Research Directions",
+     "year": 2022,
+     "sim": 0.812
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4399127990",
+     "title": "Digital Asset Creation and Orchestration: Empirical Evidence from Industrial Manufacturing",
+     "year": 2024,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3180216086",
+     "title": "Solopreneur Digital Ecosystems: Genesis, Lineage and Preliminary Categorization",
+     "year": 2021,
+     "sim": 0.769
+    }
+   ]
+  },
+  {
    "id": "A5086165161",
    "name": "Harald Kopp",
    "institution": "Furtwangen University",
@@ -1867,6 +2238,7 @@
     "a5": 0.713
    },
    "fit_best": 0.713,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1880,7 +2252,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 19,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -1907,6 +2279,56 @@
    ]
   },
   {
+   "id": "A5057433158",
+   "name": "Владимир Владимирович Глухов",
+   "institution": "Peter the Great St. Petersburg Polytechnic University",
+   "fit": {
+    "a1": 0.709,
+    "a5": 0.681
+   },
+   "fit_best": 0.709,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 7,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2002, then none until 2013; career counted from 2013"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4308937685",
+     "title": "Digital strategizing of industrial systems based on sustainable eco-innovation and circular business models in the context of the transition to Industry 5.0",
+     "year": 2022,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4380788970",
+     "title": "Industrial Enterprise Digital Transformation Navigator: Stages and Tools for Strategic Change",
+     "year": 2023,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313498854",
+     "title": "Methodology for strategic management of the digital potential of complex economic systems based on the platform concept",
+     "year": 2023,
+     "sim": 0.803
+    }
+   ]
+  },
+  {
    "id": "A5085134473",
    "name": "Frank Grave",
    "institution": "Open University of the Netherlands",
@@ -1917,6 +2339,7 @@
     "a5": 0.444
    },
    "fit_best": 0.705,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4",
@@ -1930,10 +2353,10 @@
     "recent_papers": 3,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Enterprise architect",
     "note": null
    },
-   "circle": 10,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -1960,104 +2383,104 @@
    ]
   },
   {
-   "id": "A5101595148",
-   "name": "Sérgio E. Gouvêa da Costa",
-   "institution": "Universidade Tecnológica Federal do Paraná",
+   "id": "A5089420224",
+   "name": "Elena Nikolaevna Sheremetyeva",
+   "institution": "Samara State University of Economics",
    "fit": {
-    "a1": 0.705,
-    "a4": 0.41,
-    "a5": 0.603
+    "a1": 0.701,
+    "a4": 0.424,
+    "a5": 0.565
    },
-   "fit_best": 0.705,
+   "fit_best": 0.701,
+   "whole_rank": 21,
    "aspects_covered": [
     "a1",
     "a5",
     "a4"
    ],
-   "band": "senior",
+   "band": "early",
    "seniority": {
-    "first_year": 1993,
-    "career_years": 32,
-    "recent_papers": 30,
-    "last_author_share": 0.47,
-    "supervises": 7,
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 12,
+    "last_author_share": 0.05,
+    "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W4410940060",
-     "title": "Creating Value in Digital Era Through Operations Strategy",
-     "year": 2025,
-     "sim": 0.838
+     "work_id": "W4400855911",
+     "title": "Dominant of Digital Transformation of Strategic Management",
+     "year": 2024,
+     "sim": 0.816
     },
     {
      "aspect": "a5",
-     "work_id": "W4316876939",
-     "title": "Selection of Manufacturing Technologies in the Context of Digital Transformation: A Systematic Review",
-     "year": 2023,
-     "sim": 0.791
+     "work_id": "W4220800608",
+     "title": "Digital transformation of economy: challenges and new reality",
+     "year": 2022,
+     "sim": 0.766
     },
     {
      "aspect": "a4",
-     "work_id": "W4415894876",
-     "title": "IMPULSIONADORES E BARREIRAS DA TRANSFORMAÇÃO DIGITAL NAS ORGANIZAÇÕES CONTEMPORÂNEAS: UMA REVISÃO DE LITERATURA",
-     "year": 2025,
-     "sim": 0.747
+     "work_id": "W4400599236",
+     "title": "Vectors of Managing an Organization’s Data Economy",
+     "year": 2024,
+     "sim": 0.749
     }
    ]
   },
   {
-   "id": "A5026372305",
-   "name": "Raffaella Montera",
-   "institution": "Sapienza University of Rome",
+   "id": "A5110608981",
+   "name": "T. A. Gileva",
+   "institution": "Financial University",
    "fit": {
-    "a1": 0.687,
-    "a3": 0.435,
-    "a5": 0.618
+    "a1": 0.699,
+    "a5": 0.636
    },
-   "fit_best": 0.687,
+   "fit_best": 0.699,
+   "whole_rank": 2,
    "aspects_covered": [
     "a1",
-    "a5",
-    "a3"
+    "a5"
    ],
-   "band": "senior",
+   "band": "mid",
    "seniority": {
-    "first_year": 2010,
-    "career_years": 15,
-    "recent_papers": 15,
-    "last_author_share": 0.15,
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 13,
+    "last_author_share": 0.0,
     "supervises": 0,
     "orcid_title": null,
-    "note": null
+    "note": "possible merged profile: 2 paper(s) in 2006, then none until 2014; career counted from 2014"
    },
-   "circle": 3,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W4324283870",
-     "title": "Digital Readiness and Resilience of Digitally Servitized Firms: A Business Model Innovation Perspective",
-     "year": 2023,
-     "sim": 0.812
+     "work_id": "W4399354533",
+     "title": "FRAMEWORK FOR THE DEVELOPMENT OF DIGITAL STRATEGIES FOR INDUSTRIAL COMPANIES: PRINCIPLES, METHODS AND TOOLS",
+     "year": 2024,
+     "sim": 0.823
     },
     {
      "aspect": "a5",
-     "work_id": "W3194381025",
-     "title": "A digital servitization framework for viable manufacturing companies",
-     "year": 2021,
-     "sim": 0.803
+     "work_id": "W4411766179",
+     "title": "Digital transformation of industrial enterprises: trends and strategies",
+     "year": 2025,
+     "sim": 0.792
     },
     {
-     "aspect": "a3",
-     "work_id": "W4400443738",
-     "title": "Deconstructing Corporate Purpose: A Conceptual Framework in an Evolutionary Perspective",
-     "year": 2024,
-     "sim": 0.742
+     "aspect": "a1",
+     "work_id": "W4313498854",
+     "title": "Methodology for strategic management of the digital potential of complex economic systems based on the platform concept",
+     "year": 2023,
+     "sim": 0.803
     }
    ]
   },
@@ -2071,6 +2494,7 @@
     "a5": 0.666
    },
    "fit_best": 0.666,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -2115,13 +2539,14 @@
   {
    "id": "A5102972721",
    "name": "Slavko Rakić",
-   "institution": "Tallinn University of Technology",
+   "institution": "University of Novi Sad",
    "fit": {
     "a1": 0.497,
     "a4": 0.425,
     "a5": 0.661
    },
    "fit_best": 0.661,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -2132,9 +2557,9 @@
     "first_year": 2008,
     "career_years": 17,
     "recent_papers": 28,
-    "last_author_share": 0.3,
+    "last_author_share": 0.23,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Researcher Professor",
     "note": null
    },
    "circle": 1,
@@ -2173,6 +2598,7 @@
     "a5": 0.648
    },
    "fit_best": 0.648,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -2182,10 +2608,10 @@
    "seniority": {
     "first_year": 2010,
     "career_years": 15,
-    "recent_papers": 30,
-    "last_author_share": 0.31,
-    "supervises": 4,
-    "orcid_title": null,
+    "recent_papers": 32,
+    "last_author_share": 0.44,
+    "supervises": 6,
+    "orcid_title": "Full Professor",
     "note": null
    },
    "circle": 1,
@@ -2215,106 +2641,6 @@
    ]
   },
   {
-   "id": "A5034528957",
-   "name": "Ivanka Visnjic",
-   "institution": "Esade",
-   "fit": {
-    "a1": 0.538,
-    "a5": 0.643
-   },
-   "fit_best": 0.643,
-   "aspects_covered": [
-    "a5",
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2009,
-    "career_years": 16,
-    "recent_papers": 9,
-    "last_author_share": 0.44,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 1,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a5",
-     "work_id": "W3196376108",
-     "title": "Transformation of Manufacturing Firms: Towards Digital Servitization",
-     "year": 2021,
-     "sim": 0.823
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3208674364",
-     "title": "Managing the Transition to a Dual Business Model: Tradeoff, Paradox, and Routinized Practices",
-     "year": 2021,
-     "sim": 0.769
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4378189019",
-     "title": "Revenue models for digital services in the railway industry: A framework for choosing the right revenue model",
-     "year": 2023,
-     "sim": 0.763
-    }
-   ]
-  },
-  {
-   "id": "A5066299524",
-   "name": "Roberto Sala",
-   "institution": "University of Bergamo",
-   "fit": {
-    "a1": 0.506,
-    "a4": 0.442,
-    "a5": 0.642
-   },
-   "fit_best": 0.642,
-   "aspects_covered": [
-    "a5",
-    "a1",
-    "a4"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2016,
-    "career_years": 9,
-    "recent_papers": 30,
-    "last_author_share": 0.17,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 1,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a5",
-     "work_id": "W4386713936",
-     "title": "Lifecycle Management of Digitally-Enabled Product-Service Systems Offerings: The Next Challenge for Manufacturers",
-     "year": 2023,
-     "sim": 0.804
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4407630304",
-     "title": "Digital servitization business typologies in the manufacturing sector",
-     "year": 2025,
-     "sim": 0.778
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4413754825",
-     "title": "Manufacturing-As-A-Service: Challenges and Opportunities for Manufacturing Companies",
-     "year": 2025,
-     "sim": 0.715
-    }
-   ]
-  },
-  {
    "id": "A5081624100",
    "name": "Hart E. Posen",
    "institution": "Dartmouth College",
@@ -2323,6 +2649,7 @@
     "a3": 0.64
    },
    "fit_best": 0.64,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -2334,7 +2661,7 @@
     "recent_papers": 9,
     "last_author_share": 0.35,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 2,
@@ -2374,6 +2701,7 @@
     "a5": 0.638
    },
    "fit_best": 0.638,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4",
@@ -2385,9 +2713,9 @@
     "first_year": 2005,
     "career_years": 20,
     "recent_papers": 17,
-    "last_author_share": 0.34,
-    "supervises": 2,
-    "orcid_title": null,
+    "last_author_share": 0.35,
+    "supervises": 3,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 3,
@@ -2426,6 +2754,7 @@
     "a5": 0.635
    },
    "fit_best": 0.635,
+   "whole_rank": 5,
    "aspects_covered": [
     "a5",
     "a1",
@@ -2441,7 +2770,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 2 paper(s) in 2010-2011, then none until 2020; career counted from 2020; no papers 2023-2025"
    },
-   "circle": 20,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -2468,57 +2797,6 @@
    ]
   },
   {
-   "id": "A5029743990",
-   "name": "David Sörhammar",
-   "institution": "University of Inland Norway",
-   "fit": {
-    "a1": 0.634,
-    "a4": 0.472,
-    "a5": 0.606
-   },
-   "fit_best": 0.634,
-   "aspects_covered": [
-    "a1",
-    "a5",
-    "a4"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2005,
-    "career_years": 20,
-    "recent_papers": 7,
-    "last_author_share": 0.4,
-    "supervises": 3,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 3,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4384468808",
-     "title": "THE ROLE OF ORGANIZATIONAL AGILITY IN DIGITAL INNOVATION: A RELATIONAL PERSPECTIVE",
-     "year": 2023,
-     "sim": 0.807
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W3186384136",
-     "title": "Digital Servitization: How Manufacturing Firms Can Enhance Resource Integration and Drive Ecosystem Transformation",
-     "year": 2021,
-     "sim": 0.799
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4408540432",
-     "title": "Exploring Radical Market Changes as Phase Transitions of Service Ecosystems: Insights from Complexity Science",
-     "year": 2025,
-     "sim": 0.749
-    }
-   ]
-  },
-  {
    "id": "A5018070588",
    "name": "Sílvia Bogéa Gomes",
    "institution": "Instituto de Novas Tecnologias",
@@ -2526,6 +2804,7 @@
     "a2": 0.627
    },
    "fit_best": 0.627,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2536,10 +2815,10 @@
     "recent_papers": 8,
     "last_author_share": 0.1,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Researcher",
     "note": "possible merged profile: 1 paper(s) in 2005, then none until 2019; career counted from 2019"
    },
-   "circle": 11,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -2566,6 +2845,58 @@
    ]
   },
   {
+   "id": "A5067318283",
+   "name": "A. V. Babkin",
+   "institution": "Peter the Great St. Petersburg Polytechnic University",
+   "fit": {
+    "a1": 0.618,
+    "a4": 0.402,
+    "a5": 0.594
+   },
+   "fit_best": 0.618,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 18,
+    "last_author_share": 0.16,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4313498854",
+     "title": "Methodology for strategic management of the digital potential of complex economic systems based on the platform concept",
+     "year": 2023,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4413080569",
+     "title": "A Structural-Functional Model for Managing Digital Maturity in a Cluster-Based, Innovation-Active Industrial Ecosystem within Industry 5.0",
+     "year": 2025,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3210001572",
+     "title": "Information-Infrastructure Mechanism for Managing Industrial Enterprise Self-Development in the Setting of Digitization",
+     "year": 2021,
+     "sim": 0.721
+    }
+   ]
+  },
+  {
    "id": "A5114975712",
    "name": "Raben Fernán",
    "institution": null,
@@ -2573,6 +2904,7 @@
     "a2": 0.603
    },
    "fit_best": 0.603,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2586,7 +2918,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 23,
+   "circle": 27,
    "conflict": null,
    "evidence": [
     {
@@ -2607,6 +2939,7 @@
     "a3": 0.6
    },
    "fit_best": 0.6,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -2650,7 +2983,7 @@
   {
    "id": "A5027105121",
    "name": "Abhishek Kathuria",
-   "institution": "Deakin University",
+   "institution": "Indian School of Business",
    "fit": {
     "a1": 0.596,
     "a3": 0.44,
@@ -2658,6 +2991,7 @@
     "a5": 0.54
    },
    "fit_best": 0.596,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -2669,12 +3003,12 @@
     "first_year": 2008,
     "career_years": 17,
     "recent_papers": 19,
-    "last_author_share": 0.2,
-    "supervises": 3,
-    "orcid_title": null,
+    "last_author_share": 0.18,
+    "supervises": 4,
+    "orcid_title": "Professor of Information Systems & Business Analytics",
     "note": null
    },
-   "circle": 6,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -2703,12 +3037,13 @@
   {
    "id": "A5026683520",
    "name": "Teppo Felin",
-   "institution": "University of Utah",
+   "institution": "University of Oxford",
    "fit": {
     "a1": 0.507,
     "a3": 0.594
    },
    "fit_best": 0.594,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -2720,7 +3055,7 @@
     "recent_papers": 16,
     "last_author_share": 0.17,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 2,
@@ -2760,6 +3095,7 @@
     "a5": 0.583
    },
    "fit_best": 0.594,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -2771,12 +3107,12 @@
     "first_year": 2004,
     "career_years": 21,
     "recent_papers": 25,
-    "last_author_share": 0.28,
+    "last_author_share": 0.21,
     "supervises": 3,
     "orcid_title": null,
     "note": null
    },
-   "circle": 10,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -2810,6 +3146,7 @@
     "a2": 0.59
    },
    "fit_best": 0.59,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2820,10 +3157,10 @@
     "recent_papers": 17,
     "last_author_share": 0.54,
     "supervises": 2,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Postdoc",
+    "note": "ORCID title 'Postdoc' does not fit a senior band; the profile may merge two people"
    },
-   "circle": 12,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -2858,6 +3195,7 @@
     "a3": 0.584
    },
    "fit_best": 0.584,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -2906,6 +3244,7 @@
     "a2": 0.583
    },
    "fit_best": 0.583,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2914,12 +3253,12 @@
     "first_year": 1995,
     "career_years": 30,
     "recent_papers": 18,
-    "last_author_share": 0.37,
+    "last_author_share": 0.35,
     "supervises": 4,
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2953,6 +3292,7 @@
     "a2": 0.571
    },
    "fit_best": 0.571,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2966,7 +3306,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2002, then none until 2020; career counted from 2020"
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -3002,6 +3342,7 @@
     "a5": 0.518
    },
    "fit_best": 0.564,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -3014,7 +3355,7 @@
     "recent_papers": 10,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "full professor Business Management",
     "note": null
    },
    "circle": 3,
@@ -3046,11 +3387,12 @@
   {
    "id": "A5069587571",
    "name": "Chiara Zuanni",
-   "institution": "Universität für Weiterbildung Krems",
+   "institution": "University of Graz",
    "fit": {
     "a2": 0.553
    },
    "fit_best": 0.553,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -3061,10 +3403,10 @@
     "recent_papers": 3,
     "last_author_share": 0.67,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Full Professor of Digital Cultures and Digital Humanities",
     "note": null
    },
-   "circle": 26,
+   "circle": 30,
    "conflict": null,
    "evidence": [
     {
@@ -3099,6 +3441,7 @@
     "a4": 0.541
    },
    "fit_best": 0.541,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a2"
@@ -3113,7 +3456,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -3142,12 +3485,13 @@
   {
    "id": "A5058563767",
    "name": "Jackson A. Nickerson",
-   "institution": "Washington University in St. Louis",
+   "institution": "Saint Louis University",
    "fit": {
     "a1": 0.457,
     "a3": 0.529
    },
    "fit_best": 0.529,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -3159,7 +3503,7 @@
     "recent_papers": 8,
     "last_author_share": 0.6,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Edward Jones Dean",
     "note": null
    },
    "circle": 2,
@@ -3198,6 +3542,7 @@
     "a5": 0.511
    },
    "fit_best": 0.527,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4",
@@ -3208,9 +3553,9 @@
     "first_year": 2003,
     "career_years": 22,
     "recent_papers": 23,
-    "last_author_share": 0.41,
+    "last_author_share": 0.44,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 3,
@@ -3240,49 +3585,54 @@
    ]
   },
   {
-   "id": "A5089464718",
-   "name": "Binlei Cai",
-   "institution": "Qilu University of Technology",
+   "id": "A5057707415",
+   "name": "Henk Volberda",
+   "institution": "University of Amsterdam",
    "fit": {
-    "a4": 0.523
+    "a1": 0.52,
+    "a3": 0.443,
+    "a5": 0.506
    },
-   "fit_best": 0.523,
+   "fit_best": 0.52,
+   "whole_rank": 6,
    "aspects_covered": [
-    "a4"
+    "a1",
+    "a5",
+    "a3"
    ],
-   "band": "mid",
+   "band": "senior",
    "seniority": {
-    "first_year": 2011,
-    "career_years": 14,
-    "recent_papers": 5,
-    "last_author_share": 0.5,
-    "supervises": 0,
-    "orcid_title": null,
+    "first_year": 1990,
+    "career_years": 35,
+    "recent_papers": 26,
+    "last_author_share": 0.4,
+    "supervises": 8,
+    "orcid_title": "Professor of Strategic Management & Innovation",
     "note": null
    },
-   "circle": 27,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a4",
-     "work_id": "W4415260082",
-     "title": "Full stack optimization of microservice architecture: systematic review and research opportunity",
-     "year": 2025,
-     "sim": 0.779
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4392024362",
-     "title": "A self-stabilizing and auto-provisioning orchestration for microservices in edge-cloud continuum",
-     "year": 2024,
-     "sim": 0.753
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4320475046",
-     "title": "AutoMan: Resource-efficient provisioning with tail latency guarantees for microservices",
+     "aspect": "a1",
+     "work_id": "W4387819935",
+     "title": "The dynamics of new sharing economy ventures strategies and ecosystem legitimacy: the case of Airbnb",
      "year": 2023,
-     "sim": 0.727
+     "sim": 0.762
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4416000660",
+     "title": "From Digital to AI Transformation? Evolution or Illusion and What it Means for Management",
+     "year": 2025,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4229055109",
+     "title": "Internal and external interfaces of the executive suite: Advancing research on the porous bounds of strategic leadership",
+     "year": 2022,
+     "sim": 0.747
     }
    ]
   },
@@ -3294,6 +3644,7 @@
     "a4": 0.519
    },
    "fit_best": 0.519,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -3307,7 +3658,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 28,
+   "circle": 31,
    "conflict": null,
    "evidence": [
     {
@@ -3328,6 +3679,7 @@
     "a2": 0.506
    },
    "fit_best": 0.506,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1"
@@ -3339,10 +3691,10 @@
     "recent_papers": 7,
     "last_author_share": 0.29,
     "supervises": 1,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Postdoctoral Researcher and Adjunct Professor",
+    "note": "ORCID title 'Postdoctoral Researcher and Adjunct Professor' does not fit an early-career band; check the profile"
    },
-   "circle": 14,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -3376,6 +3728,7 @@
     "a3": 0.502
    },
    "fit_best": 0.502,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3386,7 +3739,7 @@
     "recent_papers": 6,
     "last_author_share": 0.2,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
    "circle": 2,
@@ -3423,6 +3776,7 @@
     "a2": 0.502
    },
    "fit_best": 0.502,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -3433,10 +3787,10 @@
     "recent_papers": 1,
     "last_author_share": null,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "PhD Student",
     "note": null
    },
-   "circle": 29,
+   "circle": 32,
    "conflict": null,
    "evidence": [
     {
@@ -3464,6 +3818,7 @@
     "a3": 0.501
    },
    "fit_best": 0.501,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -3513,6 +3868,7 @@
     "a3": 0.494
    },
    "fit_best": 0.494,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -3527,7 +3883,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 30,
+   "circle": 33,
    "conflict": null,
    "evidence": [
     {
@@ -3561,6 +3917,7 @@
     "a2": 0.494
    },
    "fit_best": 0.494,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -3574,7 +3931,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 31,
+   "circle": 34,
    "conflict": null,
    "evidence": [
     {
@@ -3609,6 +3966,7 @@
     "a3": 0.493
    },
    "fit_best": 0.493,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -3648,59 +4006,29 @@
      "sim": 0.716
     }
    ]
-  },
-  {
-   "id": "A5101753921",
-   "name": "Xiu-bao Yu",
-   "institution": "Tongji University",
-   "fit": {
-    "a3": 0.469
-   },
-   "fit_best": 0.469,
-   "aspects_covered": [
-    "a3"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2006,
-    "career_years": 19,
-    "recent_papers": 1,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 1998, then none until 2006; career counted from 2006"
-   },
-   "circle": 36,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W3147482328",
-     "title": "What Is an Organizational Strategic Decision?",
-     "year": 2021,
-     "sim": 0.758
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W3144975693",
-     "title": "Fundamental Elements of the Strategy Concept",
-     "year": 2021,
-     "sim": 0.748
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W3148096749",
-     "title": "Evaluation of Strategy Based on the Three Elements",
-     "year": 2021,
-     "sim": 0.72
-    }
-   ]
   }
  ],
  "truth_ranks": {
-  "A5050052345": null,
+  "A5050052345": 3,
   "A5046464686": null,
-  "A5068013432": null
+  "A5068013432": 1
  },
- "n_close": 90
+ "n_close": 106,
+ "truth_funnel": {
+  "A5050052345": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5046464686": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5068013432": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  }
+ }
 }

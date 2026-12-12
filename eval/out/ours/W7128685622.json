@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:23:19Z",
+ "created": "2026-12-12T19:51:54Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 20,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 6,
-  "papers_read": 1749,
-  "people_scored": 120,
-  "cost_usd": 0.0119,
-  "seconds": 122.2,
+  "searches": 7,
+  "whole_text_papers": 50,
+  "papers_read": 2054,
+  "people_scored": 141,
+  "cost_usd": 0.0,
+  "seconds": 1.0,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 66,
-  "cache_hits": 2,
-  "openalex_budget_left_usd": 0.51,
-  "papers_embedded_now": 1590,
-  "llm_calls": 8,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 1248,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 11.41,
-   "search": 8.32,
-   "embed_part": 95.87,
-   "works_and_embed": 97.84,
-   "score": 0.07,
-   "entities": 1.29,
-   "seniority": 3.16,
-   "network": 0.06,
-   "why": 0.01
+   "aspects": 0.0,
+   "search_done_at": 0.72,
+   "embedding_only": 0.6,
+   "search_works_embed": 0.8,
+   "score": 0.03,
+   "entities": 0.09,
+   "seniority": 0.02,
+   "network": 0.03,
+   "why_wait": 0.0
   },
   "before_year": 2026,
-  "eval_seconds": 122.34,
-  "pipeline_sha1": "e89e83089a"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.98,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,54 +75,54 @@
    "label": "Environmental Turbulence",
    "query": "Severe environmental turbulence and economic crises disrupt firm performance and challenge strategies developed under typical business cycles. We examine how firms respond to and recover from major shocks.",
    "papers_found": 50,
-   "n_close": 56,
+   "n_close": 70,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 56 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 70 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Entrepreneurial Orientation",
    "query": "Entrepreneurial orientation captures firms' innovativeness, proactiveness, and risk-taking as a strategic posture. We study how entrepreneurial postures shape firm performance under varying environmental conditions.",
    "papers_found": 50,
-   "n_close": 81,
+   "n_close": 96,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 81 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 96 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Digital Strategic Posture",
    "query": "Firms adopt digital postures by orienting strategy toward digital technologies and digital transformation. We investigate how digital orientation affects competitive performance and growth outcomes.",
    "papers_found": 50,
-   "n_close": 84,
+   "n_close": 103,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 84 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 103 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "Firm Sales Growth",
    "query": "Firm sales growth trajectories exhibit persistence and path dependence over time. We examine how prior growth conditions subsequent growth and the strategic choices that sustain or reverse growth paths.",
    "papers_found": 50,
-   "n_close": 69,
+   "n_close": 84,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 69 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 84 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Organizational Paradox",
    "query": "Paradox theory explains how organizations face contradictory yet interrelated demands, where seemingly beneficial strategies produce counterintuitive outcomes. We unpack mechanisms underlying paradoxical performance effects of strategic choices.",
    "papers_found": 50,
-   "n_close": 52,
+   "n_close": 60,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 52 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 60 close (fit >= 0.4)"
   },
   {
    "id": "a6",
    "label": "Longitudinal Panel Analysis",
    "query": "Longitudinal firm-level panel data allow estimation of performance trajectories before and after exogenous shocks. We apply panel econometric methods to trace how strategic postures interact with prior growth over time.",
    "papers_found": 50,
-   "n_close": 74,
+   "n_close": 90,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 74 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 90 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -138,18 +147,18 @@
    "A5083693516",
    "A5090250807",
    "A5034560898",
-   "A5088702196",
-   "A5010058598"
+   "A5025622743",
+   "A5088702196"
   ],
   "a3": [
    "A5034560898",
-   "A5014855851",
    "A5068425006",
    "A5073665622",
    "A5111241481",
    "A5100648290",
    "A5085630646",
    "A5092763827",
+   "A5041873171",
    "A5076051332",
    "A5070649670"
   ],
@@ -163,7 +172,7 @@
    "A5001919969",
    "A5011251920",
    "A5062525921",
-   "A5078285163"
+   "A5067283403"
   ],
   "a5": [
    "A5012993458",
@@ -183,54 +192,57 @@
    "A5078285163",
    "A5051419300",
    "A5068400819",
+   "A5102948257",
    "A5062525921",
    "A5004478892",
    "A5073075555",
-   "A5011251920",
-   "A5051068209"
+   "A5011251920"
   ]
  },
  "top_overall": [
-  "A5034560898",
   "A5062525921",
+  "A5041873171",
   "A5011462447",
+  "A5034560898",
+  "A5102948257",
   "A5037872804",
-  "A5000611051",
+  "A5067283403",
   "A5085630646",
+  "A5000611051",
+  "A5073665622",
+  "A5081657050",
+  "A5025622743",
   "A5027391789",
+  "A5031694037",
   "A5068400819",
   "A5068425006",
-  "A5014855851",
-  "A5011251920",
-  "A5102893393",
-  "A5078285163",
-  "A5013260376",
-  "A5065064974",
-  "A5044438037",
-  "A5055521530",
-  "A5073665622",
-  "A5064336277",
-  "A5019707290"
+  "A5045249710",
+  "A5017566406",
+  "A5031474720",
+  "A5011251920"
  ],
  "teams": {
   "supervisor": {
    "members": [
-    "A5034560898"
+    "A5062525921",
+    "A5034560898",
+    "A5012993458"
    ],
    "covers": {
-    "a1": "A5034560898",
-    "a2": "A5034560898",
+    "a1": "A5062525921",
+    "a2": "A5062525921",
     "a3": "A5034560898",
-    "a4": "A5034560898",
-    "a5": "A5034560898",
-    "a6": "A5034560898"
+    "a4": "A5062525921",
+    "a5": "A5012993458",
+    "a6": "A5062525921"
    },
    "missing": []
   },
   "reviewer": {
    "members": [
-    "A5034560898",
     "A5062525921",
+    "A5034560898",
+    "A5012993458",
     "A5011462447"
    ],
    "covers": {
@@ -238,7 +250,7 @@
     "a2": "A5062525921",
     "a3": "A5034560898",
     "a4": "A5011462447",
-    "a5": "A5034560898",
+    "a5": "A5012993458",
     "a6": "A5011462447"
    },
    "missing": [],
@@ -246,15 +258,17 @@
   },
   "collaborator": {
    "members": [
-    "A5034560898"
+    "A5062525921",
+    "A5034560898",
+    "A5012993458"
    ],
    "covers": {
-    "a1": "A5034560898",
-    "a2": "A5034560898",
+    "a1": "A5062525921",
+    "a2": "A5062525921",
     "a3": "A5034560898",
-    "a4": "A5034560898",
-    "a5": "A5034560898",
-    "a6": "A5034560898"
+    "a4": "A5062525921",
+    "a5": "A5012993458",
+    "a6": "A5062525921"
    },
    "missing": []
   }
@@ -263,18 +277,37 @@
   {
    "id": 1,
    "members": [
-    "A5009411795",
-    "A5010851835",
-    "A5051351829",
-    "A5063833421",
-    "A5089636812",
-    "A5109872130",
-    "A5110746760"
+    "A5002371565",
+    "A5008359350",
+    "A5011251920",
+    "A5011462447",
+    "A5011864443",
+    "A5033609883",
+    "A5041736971",
+    "A5055158022",
+    "A5064873975",
+    "A5068425006",
+    "A5085630646"
    ],
-   "label": null
+   "label": "Digital Strategic Posture"
   },
   {
    "id": 2,
+   "members": [
+    "A5001919969",
+    "A5027034546",
+    "A5041873171",
+    "A5055521530",
+    "A5062525921",
+    "A5071811688",
+    "A5078117070",
+    "A5079330825",
+    "A5102893393"
+   ],
+   "label": "Digital Strategic Posture"
+  },
+  {
+   "id": 3,
    "members": [
     "A5012129016",
     "A5012993458",
@@ -283,10 +316,22 @@
     "A5068789165",
     "A5080767366"
    ],
-   "label": null
+   "label": "Organizational Paradox"
   },
   {
-   "id": 3,
+   "id": 4,
+   "members": [
+    "A5009411795",
+    "A5010851835",
+    "A5051351829",
+    "A5063833421",
+    "A5109872130",
+    "A5110746760"
+   ],
+   "label": "Organizational Paradox"
+  },
+  {
+   "id": 5,
    "members": [
     "A5021334072",
     "A5064336277",
@@ -294,10 +339,10 @@
     "A5083693516",
     "A5090250807"
    ],
-   "label": null
+   "label": "Entrepreneurial Orientation"
   },
   {
-   "id": 4,
+   "id": 6,
    "members": [
     "A5013260376",
     "A5040844824",
@@ -305,361 +350,356 @@
     "A5065064974",
     "A5067813064"
    ],
-   "label": "University of Nicosia"
+   "label": "Environmental Turbulence"
   },
   {
-   "id": 5,
+   "id": 7,
    "members": [
     "A5025083613",
     "A5040995747",
     "A5080892462",
     "A5086294920"
    ],
-   "label": "University of Castilla-La Mancha"
-  },
-  {
-   "id": 6,
-   "members": [
-    "A5002371565",
-    "A5008359350",
-    "A5011864443",
-    "A5041736971"
-   ],
-   "label": null
-  },
-  {
-   "id": 7,
-   "members": [
-    "A5055521530",
-    "A5062525921",
-    "A5102893393"
-   ],
-   "label": null
+   "label": "Digital Strategic Posture"
   },
   {
    "id": 8,
    "members": [
-    "A5064873975",
-    "A5068425006",
-    "A5085630646"
+    "A5031474720",
+    "A5031694037",
+    "A5039572187",
+    "A5069664159"
    ],
-   "label": "University of Münster"
+   "label": "Digital Strategic Posture"
   },
   {
    "id": 9,
+   "members": [
+    "A5017566406",
+    "A5025622743",
+    "A5045249710"
+   ],
+   "label": "Entrepreneurial Orientation"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5029261761",
+    "A5032760328",
+    "A5073665622"
+   ],
+   "label": "Digital Strategic Posture"
+  },
+  {
+   "id": 11,
    "members": [
     "A5064745926",
     "A5065153496",
     "A5081043389"
    ],
-   "label": null
+   "label": "Organizational Paradox"
   },
   {
-   "id": 10,
+   "id": 12,
    "members": [
     "A5011693241",
     "A5041627564",
     "A5054823973"
    ],
-   "label": "University of Zagreb"
+   "label": "Organizational Paradox"
   },
   {
-   "id": 11,
-   "members": [
-    "A5011251920",
-    "A5011462447",
-    "A5033609883"
-   ],
-   "label": "EM Strasbourg Business School"
-  },
-  {
-   "id": 12,
+   "id": 13,
    "members": [
     "A5022216182",
     "A5079880573",
     "A5088702196"
    ],
-   "label": "University of Mediterranean Karpasia"
+   "label": "Entrepreneurial Orientation"
   },
   {
-   "id": 13,
+   "id": 14,
+   "members": [
+    "A5010058598",
+    "A5017206922",
+    "A5086326901"
+   ],
+   "label": "Entrepreneurial Orientation"
+  },
+  {
+   "id": 15,
    "members": [
     "A5052721067",
     "A5076051332",
     "A5083645048"
    ],
-   "label": "Lappeenranta-Lahti University of Technology"
+   "label": "Digital Strategic Posture"
   },
   {
-   "id": 14,
+   "id": 16,
    "members": [
     "A5027151820",
     "A5051419300",
     "A5073075555"
    ],
-   "label": "Tinbergen Institute"
+   "label": "Longitudinal Panel Analysis"
   },
   {
-   "id": 15,
+   "id": 17,
    "members": [
     "A5017697385",
     "A5030325999",
     "A5052516524"
    ],
-   "label": null
+   "label": "Entrepreneurial Orientation"
   },
   {
-   "id": 16,
+   "id": 18,
+   "members": [
+    "A5027591477",
+    "A5059559347",
+    "A5081657050"
+   ],
+   "label": "Environmental Turbulence"
+  },
+  {
+   "id": 19,
    "members": [
     "A5056827451",
     "A5065650711",
     "A5090774727"
    ],
-   "label": "Indonesia University of Education"
+   "label": "Digital Strategic Posture"
   },
   {
-   "id": 17,
+   "id": 20,
    "members": [
     "A5027463796",
     "A5064957302",
     "A5070225279"
    ],
-   "label": null
+   "label": "Longitudinal Panel Analysis"
   },
   {
-   "id": 18,
+   "id": 21,
    "members": [
     "A5040949402",
     "A5050934664",
     "A5058270949"
    ],
-   "label": null
-  },
-  {
-   "id": 19,
-   "members": [
-    "A5032760328",
-    "A5073665622"
-   ],
-   "label": "Seinäjoki University of Applied Sciences"
-  },
-  {
-   "id": 20,
-   "members": [
-    "A5100648290",
-    "A5111241481"
-   ],
-   "label": null
-  },
-  {
-   "id": 21,
-   "members": [
-    "A5048885851",
-    "A5077495914"
-   ],
-   "label": "Krakow University of Economics"
+   "label": "Environmental Turbulence"
   },
   {
    "id": 22,
    "members": [
-    "A5030403523",
-    "A5092763827"
+    "A5100648290",
+    "A5111241481"
    ],
-   "label": "University of Siegen"
+   "label": "Digital Strategic Posture"
   },
   {
    "id": 23,
    "members": [
-    "A5027391789",
-    "A5078285163"
+    "A5048885851",
+    "A5077495914"
    ],
-   "label": "University of South Carolina"
+   "label": "Entrepreneurial Orientation"
   },
   {
    "id": 24,
    "members": [
-    "A5010058598",
-    "A5017206922"
+    "A5030403523",
+    "A5092763827"
    ],
-   "label": "Universidad Nacional de San Agustin de Arequipa"
+   "label": "Digital Strategic Posture"
   },
   {
    "id": 25,
    "members": [
-    "A5035855966",
-    "A5067858272"
+    "A5027391789",
+    "A5078285163"
    ],
-   "label": "University of Manitoba"
+   "label": "Longitudinal Panel Analysis"
   },
   {
    "id": 26,
    "members": [
-    "A5049779284",
-    "A5068400819"
+    "A5035855966",
+    "A5067858272"
    ],
-   "label": null
+   "label": "Organizational Paradox"
   },
   {
    "id": 27,
    "members": [
-    "A5064197788",
-    "A5100399571"
+    "A5049779284",
+    "A5068400819"
    ],
-   "label": null
+   "label": "Longitudinal Panel Analysis"
   },
   {
    "id": 28,
    "members": [
-    "A5000611051",
-    "A5037872804"
+    "A5064197788",
+    "A5100399571"
    ],
-   "label": "Erasmus University Rotterdam"
+   "label": "Environmental Turbulence"
   },
   {
    "id": 29,
    "members": [
-    "A5015624304",
-    "A5019707290"
+    "A5000611051",
+    "A5037872804"
    ],
-   "label": null
+   "label": "Firm Sales Growth"
   },
   {
    "id": 30,
    "members": [
-    "A5000299602",
-    "A5108688426"
+    "A5015624304",
+    "A5019707290"
    ],
-   "label": null
+   "label": "Digital Strategic Posture"
   },
   {
    "id": 31,
    "members": [
-    "A5030421987",
-    "A5091576926"
+    "A5000299602",
+    "A5108688426"
    ],
-   "label": null
+   "label": "Digital Strategic Posture"
   },
   {
    "id": 32,
    "members": [
-    "A5000059602",
-    "A5058341545"
+    "A5030421987",
+    "A5091576926"
    ],
-   "label": null
+   "label": "Longitudinal Panel Analysis"
   },
   {
    "id": 33,
    "members": [
-    "A5025777754",
-    "A5070017478"
+    "A5066536982",
+    "A5071889456"
    ],
-   "label": null
+   "label": "Digital Strategic Posture"
   },
   {
    "id": 34,
    "members": [
-    "A5043254732",
-    "A5045116135"
+    "A5037463527",
+    "A5112373343"
    ],
-   "label": "University of Gothenburg"
+   "label": "Environmental Turbulence"
   },
   {
    "id": 35,
    "members": [
-    "A5034560898"
+    "A5000059602",
+    "A5058341545"
    ],
-   "label": null
+   "label": "Longitudinal Panel Analysis"
   },
   {
    "id": 36,
    "members": [
-    "A5014855851"
+    "A5025777754",
+    "A5070017478"
    ],
-   "label": null
+   "label": "Environmental Turbulence"
   },
   {
    "id": 37,
    "members": [
-    "A5017566406"
+    "A5043254732",
+    "A5045116135"
    ],
-   "label": null
+   "label": "Longitudinal Panel Analysis"
   },
   {
    "id": 38,
    "members": [
-    "A5006855964"
+    "A5034560898"
    ],
-   "label": null
+   "label": "Digital Strategic Posture"
   },
   {
    "id": 39,
    "members": [
-    "A5070649670"
+    "A5006855964"
    ],
-   "label": null
+   "label": "Entrepreneurial Orientation"
   },
   {
    "id": 40,
    "members": [
-    "A5005322042"
+    "A5070649670"
    ],
-   "label": null
+   "label": "Digital Strategic Posture"
   },
   {
    "id": 41,
    "members": [
-    "A5092533155"
+    "A5005322042"
    ],
-   "label": null
+   "label": "Entrepreneurial Orientation"
   },
   {
    "id": 42,
    "members": [
-    "A5004478892"
+    "A5092533155"
    ],
-   "label": null
+   "label": "Digital Strategic Posture"
   },
   {
    "id": 43,
    "members": [
-    "A5001919969"
+    "A5102948257"
    ],
-   "label": null
+   "label": "Longitudinal Panel Analysis"
   },
   {
    "id": 44,
    "members": [
-    "A5044438037"
+    "A5004478892"
    ],
-   "label": null
+   "label": "Firm Sales Growth"
   },
   {
    "id": 45,
    "members": [
-    "A5072878347"
+    "A5067283403"
    ],
-   "label": null
+   "label": "Firm Sales Growth"
   },
   {
    "id": 46,
    "members": [
-    "A5091078264"
+    "A5044438037"
    ],
-   "label": null
+   "label": "Entrepreneurial Orientation"
   },
   {
    "id": 47,
    "members": [
-    "A5037463527"
+    "A5072878347"
    ],
-   "label": null
+   "label": "Entrepreneurial Orientation"
   },
   {
    "id": 48,
    "members": [
+    "A5091078264"
+   ],
+   "label": "Firm Sales Growth"
+  },
+  {
+   "id": 49,
+   "members": [
     "A5100553439"
    ],
-   "label": null
+   "label": "Longitudinal Panel Analysis"
   }
  ],
  "coauthor_edges": [
@@ -677,6 +717,11 @@
    "A5000611051",
    "A5037872804",
    7
+  ],
+  [
+   "A5001919969",
+   "A5078117070",
+   2
   ],
   [
    "A5002371565",
@@ -709,6 +754,11 @@
    2
   ],
   [
+   "A5008359350",
+   "A5055158022",
+   3
+  ],
+  [
    "A5009411795",
    "A5010851835",
    3
@@ -730,11 +780,6 @@
   ],
   [
    "A5009411795",
-   "A5089636812",
-   1
-  ],
-  [
-   "A5009411795",
    "A5109872130",
    1
   ],
@@ -747,6 +792,11 @@
    "A5010058598",
    "A5017206922",
    2
+  ],
+  [
+   "A5010058598",
+   "A5086326901",
+   16
   ],
   [
    "A5010851835",
@@ -766,11 +816,6 @@
   [
    "A5010851835",
    "A5068789165",
-   3
-  ],
-  [
-   "A5010851835",
-   "A5089636812",
    3
   ],
   [
@@ -855,11 +900,6 @@
   ],
   [
    "A5012993458",
-   "A5089636812",
-   1
-  ],
-  [
-   "A5012993458",
    "A5110746760",
    1
   ],
@@ -887,6 +927,26 @@
    "A5015624304",
    "A5019707290",
    7
+  ],
+  [
+   "A5017206922",
+   "A5086326901",
+   1
+  ],
+  [
+   "A5017566406",
+   "A5025622743",
+   25
+  ],
+  [
+   "A5017566406",
+   "A5045249710",
+   18
+  ],
+  [
+   "A5017566406",
+   "A5078117070",
+   1
   ],
   [
    "A5017697385",
@@ -944,9 +1004,44 @@
    1
   ],
   [
+   "A5025622743",
+   "A5045249710",
+   19
+  ],
+  [
+   "A5025622743",
+   "A5078117070",
+   1
+  ],
+  [
    "A5025777754",
    "A5070017478",
    1
+  ],
+  [
+   "A5027034546",
+   "A5041873171",
+   5
+  ],
+  [
+   "A5027034546",
+   "A5062525921",
+   3
+  ],
+  [
+   "A5027034546",
+   "A5071811688",
+   5
+  ],
+  [
+   "A5027034546",
+   "A5078117070",
+   5
+  ],
+  [
+   "A5027034546",
+   "A5079330825",
+   3
   ],
   [
    "A5027151820",
@@ -974,6 +1069,26 @@
    1
   ],
   [
+   "A5027591477",
+   "A5059559347",
+   2
+  ],
+  [
+   "A5027591477",
+   "A5081657050",
+   1
+  ],
+  [
+   "A5029261761",
+   "A5032760328",
+   1
+  ],
+  [
+   "A5029261761",
+   "A5073665622",
+   3
+  ],
+  [
    "A5030325999",
    "A5052516524",
    1
@@ -989,9 +1104,39 @@
    2
   ],
   [
+   "A5031474720",
+   "A5031694037",
+   5
+  ],
+  [
+   "A5031474720",
+   "A5039572187",
+   5
+  ],
+  [
+   "A5031474720",
+   "A5069664159",
+   3
+  ],
+  [
+   "A5031694037",
+   "A5039572187",
+   5
+  ],
+  [
+   "A5031694037",
+   "A5069664159",
+   7
+  ],
+  [
    "A5032760328",
    "A5073665622",
    2
+  ],
+  [
+   "A5033609883",
+   "A5055158022",
+   1
   ],
   [
    "A5035855966",
@@ -999,9 +1144,24 @@
    3
   ],
   [
+   "A5037463527",
+   "A5112373343",
+   3
+  ],
+  [
+   "A5039572187",
+   "A5069664159",
+   3
+  ],
+  [
    "A5040844824",
    "A5051068209",
    83
+  ],
+  [
+   "A5040844824",
+   "A5055158022",
+   2
   ],
   [
    "A5040844824",
@@ -1012,6 +1172,11 @@
    "A5040844824",
    "A5067813064",
    29
+  ],
+  [
+   "A5040844824",
+   "A5069664159",
+   2
   ],
   [
    "A5040949402",
@@ -1039,6 +1204,26 @@
    3
   ],
   [
+   "A5041873171",
+   "A5062525921",
+   8
+  ],
+  [
+   "A5041873171",
+   "A5071811688",
+   12
+  ],
+  [
+   "A5041873171",
+   "A5078117070",
+   60
+  ],
+  [
+   "A5041873171",
+   "A5079330825",
+   3
+  ],
+  [
    "A5042219652",
    "A5047841720",
    1
@@ -1062,11 +1247,6 @@
    "A5042219652",
    "A5080767366",
    14
-  ],
-  [
-   "A5042219652",
-   "A5089636812",
-   2
   ],
   [
    "A5042219652",
@@ -1125,11 +1305,6 @@
   ],
   [
    "A5051351829",
-   "A5089636812",
-   2
-  ],
-  [
-   "A5051351829",
    "A5109872130",
    2
   ],
@@ -1154,6 +1329,11 @@
    65
   ],
   [
+   "A5055158022",
+   "A5085630646",
+   1
+  ],
+  [
    "A5055521530",
    "A5062525921",
    1
@@ -1174,6 +1354,26 @@
    2
   ],
   [
+   "A5059559347",
+   "A5081657050",
+   1
+  ],
+  [
+   "A5062525921",
+   "A5071811688",
+   3
+  ],
+  [
+   "A5062525921",
+   "A5078117070",
+   3
+  ],
+  [
+   "A5062525921",
+   "A5079330825",
+   3
+  ],
+  [
    "A5062525921",
    "A5102893393",
    1
@@ -1182,11 +1382,6 @@
    "A5063833421",
    "A5080767366",
    1
-  ],
-  [
-   "A5063833421",
-   "A5089636812",
-   2
   ],
   [
    "A5063833421",
@@ -1259,6 +1454,11 @@
    2
   ],
   [
+   "A5066536982",
+   "A5071889456",
+   2
+  ],
+  [
    "A5068425006",
    "A5085630646",
    10
@@ -1270,18 +1470,28 @@
   ],
   [
    "A5068789165",
-   "A5089636812",
-   2
+   "A5110746760",
+   3
   ],
   [
-   "A5068789165",
-   "A5110746760",
+   "A5071811688",
+   "A5078117070",
+   12
+  ],
+  [
+   "A5071811688",
+   "A5079330825",
    3
   ],
   [
    "A5076051332",
    "A5083645048",
    17
+  ],
+  [
+   "A5078117070",
+   "A5079330825",
+   3
   ],
   [
    "A5078707112",
@@ -1309,16 +1519,6 @@
    1
   ],
   [
-   "A5089636812",
-   "A5109872130",
-   2
-  ],
-  [
-   "A5089636812",
-   "A5110746760",
-   3
-  ],
-  [
    "A5100648290",
    "A5111241481",
    2
@@ -1344,6 +1544,7 @@
     "a6": 0.55
    },
    "fit_best": 1.0,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2",
@@ -1357,12 +1558,12 @@
     "first_year": 2010,
     "career_years": 15,
     "recent_papers": 21,
-    "last_author_share": 0.87,
-    "supervises": 13,
-    "orcid_title": null,
+    "last_author_share": 0.82,
+    "supervises": 14,
+    "orcid_title": "Professor of Innovation Management",
     "note": null
    },
-   "circle": 35,
+   "circle": 38,
    "conflict": null,
    "evidence": [
     {
@@ -1391,7 +1592,7 @@
   {
    "id": "A5062525921",
    "name": "William John Wales",
-   "institution": "State University of New York",
+   "institution": "University at Albany, State University of New York",
    "fit": {
     "a1": 0.7,
     "a2": 0.916,
@@ -1401,6 +1602,7 @@
     "a6": 0.704
    },
    "fit_best": 0.916,
+   "whole_rank": 4,
    "aspects_covered": [
     "a2",
     "a3",
@@ -1416,10 +1618,10 @@
     "recent_papers": 14,
     "last_author_share": 0.48,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Standish Chair and Professor",
     "note": null
    },
-   "circle": 7,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -1446,63 +1648,6 @@
    ]
   },
   {
-   "id": "A5014855851",
-   "name": "Piyush Ranjan",
-   "institution": "Xavier School of Management",
-   "fit": {
-    "a1": 0.473,
-    "a2": 0.668,
-    "a3": 0.901,
-    "a4": 0.452,
-    "a5": 0.494,
-    "a6": 0.486
-   },
-   "fit_best": 0.901,
-   "aspects_covered": [
-    "a3",
-    "a2",
-    "a5",
-    "a6",
-    "a1",
-    "a4"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2021,
-    "career_years": 4,
-    "recent_papers": 9,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 36,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4391589624",
-     "title": "Unraveling the mystery of the link between digital orientation and innovation performance: The interplay of digital business capability and environmental dynamism",
-     "year": 2024,
-     "sim": 0.878
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4321789467",
-     "title": "Performance Effects of Internal Market Orientation and Pricing Capability: The Moderating Role of Firm Innovativeness",
-     "year": 2023,
-     "sim": 0.776
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4385075362",
-     "title": "SMEs Combating Turbulence: Examining the Role of Pricing Capability in Mitigating Market Turbulence and Improving Business Performance",
-     "year": 2023,
-     "sim": 0.762
-    }
-   ]
-  },
-  {
    "id": "A5017566406",
    "name": "Marcin Suder",
    "institution": "AGH University of Krakow",
@@ -1514,6 +1659,7 @@
     "a6": 0.467
    },
    "fit_best": 0.893,
+   "whole_rank": 1,
    "aspects_covered": [
     "a2",
     "a3",
@@ -1525,13 +1671,13 @@
    "seniority": {
     "first_year": 2010,
     "career_years": 15,
-    "recent_papers": 30,
+    "recent_papers": 31,
     "last_author_share": 0.2,
-    "supervises": 2,
+    "supervises": 3,
     "orcid_title": null,
     "note": null
    },
-   "circle": 37,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -1566,6 +1712,7 @@
     "a5": 0.885
    },
    "fit_best": 0.885,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a3"
@@ -1575,12 +1722,12 @@
     "first_year": 2014,
     "career_years": 11,
     "recent_papers": 26,
-    "last_author_share": 0.6,
+    "last_author_share": 0.51,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1619,6 +1766,7 @@
     "a6": 0.496
    },
    "fit_best": 0.884,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2",
@@ -1637,7 +1785,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1666,7 +1814,7 @@
   {
    "id": "A5006855964",
    "name": "Helena Šlogar",
-   "institution": "University of Rijeka",
+   "institution": "Libertas International University",
    "fit": {
     "a2": 0.88,
     "a3": 0.652,
@@ -1674,6 +1822,7 @@
     "a6": 0.577
    },
    "fit_best": 0.88,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3",
@@ -1690,7 +1839,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1904, then none until 2012; career counted from 2012"
    },
-   "circle": 38,
+   "circle": 39,
    "conflict": null,
    "evidence": [
     {
@@ -1728,6 +1877,7 @@
     "a6": 0.51
    },
    "fit_best": 0.873,
+   "whole_rank": 24,
    "aspects_covered": [
     "a3",
     "a2",
@@ -1740,12 +1890,12 @@
     "first_year": 2012,
     "career_years": 13,
     "recent_papers": 16,
-    "last_author_share": 0.25,
+    "last_author_share": 0.23,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Principal Lecturer (Entrepreneurship Research)",
     "note": null
    },
-   "circle": 19,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -1781,6 +1931,7 @@
     "a6": 0.458
    },
    "fit_best": 0.873,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2",
@@ -1796,7 +1947,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 20,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -1832,6 +1983,7 @@
     "a4": 0.43
    },
    "fit_best": 0.872,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3",
@@ -1842,12 +1994,12 @@
     "first_year": 2002,
     "career_years": 23,
     "recent_papers": 27,
-    "last_author_share": 0.38,
+    "last_author_share": 0.34,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "full professor",
     "note": null
    },
-   "circle": 21,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -1884,6 +2036,7 @@
     "a6": 0.433
    },
    "fit_best": 0.872,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3",
@@ -1897,10 +2050,10 @@
     "recent_papers": 13,
     "last_author_share": 0.41,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 21,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -1935,6 +2088,7 @@
     "a3": 0.498
    },
    "fit_best": 0.871,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3"
@@ -1946,10 +2100,10 @@
     "recent_papers": 0,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor of Management",
     "note": "possible merged profile: 2 paper(s) in 2000, then none until 2019; career counted from 2019; no papers 2023-2025"
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1970,6 +2124,7 @@
     "a3": 0.498
    },
    "fit_best": 0.871,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3"
@@ -1981,10 +2136,10 @@
     "recent_papers": 0,
     "last_author_share": 1.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Head of Degrees",
     "note": "no papers 2023-2025"
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -2007,6 +2162,7 @@
     "a6": 0.436
    },
    "fit_best": 0.865,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a3",
@@ -2023,7 +2179,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2013, then none until 2020; career counted from 2020"
    },
-   "circle": 9,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -2052,13 +2208,14 @@
   {
    "id": "A5081043389",
    "name": "Uzma Batool",
-   "institution": "Pakistan Atomic Energy Commission",
+   "institution": "National University of Sciences and Technology",
    "fit": {
     "a2": 0.43,
     "a5": 0.865,
     "a6": 0.422
    },
    "fit_best": 0.865,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a2",
@@ -2069,12 +2226,12 @@
     "first_year": 2006,
     "career_years": 19,
     "recent_papers": 29,
-    "last_author_share": 0.38,
-    "supervises": 8,
-    "orcid_title": null,
+    "last_author_share": 0.33,
+    "supervises": 9,
+    "orcid_title": "Lecturer",
     "note": null
    },
-   "circle": 9,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -2112,6 +2269,7 @@
     "a6": 0.533
    },
    "fit_best": 0.855,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a3",
@@ -2124,12 +2282,12 @@
     "first_year": 2005,
     "career_years": 20,
     "recent_papers": 20,
-    "last_author_share": 0.07,
+    "last_author_share": 0.09,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Full Professor",
     "note": null
    },
-   "circle": 10,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -2167,6 +2325,7 @@
     "a6": 0.484
    },
    "fit_best": 0.855,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a3",
@@ -2184,7 +2343,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 10,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -2218,6 +2377,7 @@
     "a5": 0.852
    },
    "fit_best": 0.852,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2228,10 +2388,10 @@
     "recent_papers": 26,
     "last_author_share": 0.19,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Distinguished University Research Professor",
     "note": null
    },
-   "circle": 1,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -2265,6 +2425,7 @@
     "a5": 0.852
    },
    "fit_best": 0.852,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2275,10 +2436,10 @@
     "recent_papers": 18,
     "last_author_share": 0.59,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Distinguished Research Professor",
     "note": null
    },
-   "circle": 1,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -2307,13 +2468,14 @@
   {
    "id": "A5100648290",
    "name": "Baolin Wang",
-   "institution": "Henan College of Transportation",
+   "institution": "Renmin University of China",
    "fit": {
     "a2": 0.63,
     "a3": 0.846,
     "a5": 0.416
    },
    "fit_best": 0.846,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2",
@@ -2329,7 +2491,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 20,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -2368,6 +2530,7 @@
     "a6": 0.604
    },
    "fit_best": 0.836,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2",
@@ -2380,13 +2543,13 @@
    "seniority": {
     "first_year": 2014,
     "career_years": 11,
-    "recent_papers": 30,
-    "last_author_share": 0.1,
-    "supervises": 2,
-    "orcid_title": null,
+    "recent_papers": 34,
+    "last_author_share": 0.17,
+    "supervises": 4,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 8,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -2422,6 +2585,7 @@
     "a4": 0.441
    },
    "fit_best": 0.836,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2",
@@ -2437,7 +2601,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 22,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -2476,6 +2640,7 @@
     "a6": 0.797
    },
    "fit_best": 0.828,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a6",
@@ -2489,12 +2654,12 @@
     "first_year": 2020,
     "career_years": 5,
     "recent_papers": 24,
-    "last_author_share": 0.44,
+    "last_author_share": 0.4,
     "supervises": 2,
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -2531,6 +2696,7 @@
     "a6": 0.405
    },
    "fit_best": 0.823,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a2",
@@ -2542,12 +2708,12 @@
     "first_year": 2000,
     "career_years": 25,
     "recent_papers": 16,
-    "last_author_share": 0.62,
+    "last_author_share": 0.63,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": "possible merged profile: 1 paper(s) in 1994, then none until 2000; career counted from 2000"
    },
-   "circle": 1,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -2585,6 +2751,7 @@
     "a6": 0.483
    },
    "fit_best": 0.822,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a3",
@@ -2596,13 +2763,13 @@
    "seniority": {
     "first_year": 2012,
     "career_years": 13,
-    "recent_papers": 30,
-    "last_author_share": 0.13,
-    "supervises": 4,
-    "orcid_title": null,
+    "recent_papers": 61,
+    "last_author_share": 0.16,
+    "supervises": 9,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 9,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -2639,6 +2806,7 @@
     "a6": 0.426
    },
    "fit_best": 0.816,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a3",
@@ -2652,10 +2820,10 @@
     "recent_papers": 13,
     "last_author_share": 0.18,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 10,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -2682,6 +2850,120 @@
    ]
   },
   {
+   "id": "A5041873171",
+   "name": "Maksim Belitski",
+   "institution": "Loyola University New Orleans",
+   "fit": {
+    "a1": 0.477,
+    "a2": 0.731,
+    "a3": 0.811,
+    "a4": 0.575,
+    "a5": 0.456,
+    "a6": 0.511
+   },
+   "fit_best": 0.811,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a4",
+    "a6",
+    "a1",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 67,
+    "last_author_share": 0.23,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4391487051",
+     "title": "Natural selection or strategic adaptation? Entrepreneurial digital technologies and survival of the species",
+     "year": 2024,
+     "sim": 0.839
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7117757096",
+     "title": "Entrepreneurial Ecosystems in Cities: Stages of Entrepreneurship and City Technology",
+     "year": 2025,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4410017140",
+     "title": "Sales digitization and sales process optimisation for firm performance: Evidence from European firms",
+     "year": 2025,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5025622743",
+   "name": "Rafał Kusa",
+   "institution": "AGH University of Krakow",
+   "fit": {
+    "a1": 0.505,
+    "a2": 0.81,
+    "a3": 0.723,
+    "a4": 0.492,
+    "a6": 0.464
+   },
+   "fit_best": 0.81,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a2",
+    "a3",
+    "a1",
+    "a4",
+    "a6"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 24,
+    "last_author_share": 0.19,
+    "supervises": 2,
+    "orcid_title": "Faculty of Management",
+    "note": "possible merged profile: 5 paper(s) in 2003-2009, then none until 2015; career counted from 2015"
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4389785327",
+     "title": "Does knowledge management mediate the relationship between entrepreneurial orientation and firm performance?",
+     "year": 2023,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4391186246",
+     "title": "The mediating role of competitive and collaborative orientations in boosting entrepreneurial orientation’s impact on firm performance",
+     "year": 2023,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4205895938",
+     "title": "How to sustain company growth in times of crisis: The mitigating role of entrepreneurial management",
+     "year": 2022,
+     "sim": 0.769
+    }
+   ]
+  },
+  {
    "id": "A5027391789",
    "name": "Paul D. Bliese",
    "institution": "University of South Carolina",
@@ -2694,6 +2976,7 @@
     "a6": 0.806
    },
    "fit_best": 0.806,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a4",
@@ -2707,12 +2990,12 @@
     "first_year": 1991,
     "career_years": 34,
     "recent_papers": 25,
-    "last_author_share": 0.4,
+    "last_author_share": 0.41,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 23,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -2747,6 +3030,7 @@
     "a3": 0.605
    },
    "fit_best": 0.805,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3"
@@ -2761,7 +3045,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -2785,6 +3069,7 @@
     "a6": 0.635
    },
    "fit_best": 0.797,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a6",
@@ -2796,13 +3081,13 @@
    "seniority": {
     "first_year": 2005,
     "career_years": 20,
-    "recent_papers": 30,
-    "last_author_share": 0.27,
-    "supervises": 4,
-    "orcid_title": null,
+    "recent_papers": 88,
+    "last_author_share": 0.36,
+    "supervises": 10,
+    "orcid_title": "Professor, Director of GNOSIS Mediterranean Institute for Management Science",
     "note": null
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2840,6 +3125,7 @@
     "a6": 0.635
    },
    "fit_best": 0.797,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a6",
@@ -2851,13 +3137,13 @@
    "seniority": {
     "first_year": 2010,
     "career_years": 15,
-    "recent_papers": 30,
-    "last_author_share": 0.17,
-    "supervises": 0,
-    "orcid_title": null,
+    "recent_papers": 63,
+    "last_author_share": 0.21,
+    "supervises": 1,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2884,59 +3170,6 @@
    ]
   },
   {
-   "id": "A5010058598",
-   "name": "Américo Hurtado‐Palomino",
-   "institution": "Universidad Nacional de San Agustin de Arequipa",
-   "fit": {
-    "a2": 0.795,
-    "a3": 0.618,
-    "a4": 0.53,
-    "a6": 0.491
-   },
-   "fit_best": 0.795,
-   "aspects_covered": [
-    "a2",
-    "a3",
-    "a4",
-    "a6"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2020,
-    "career_years": 5,
-    "recent_papers": 9,
-    "last_author_share": 0.18,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 24,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a2",
-     "work_id": "W3213757651",
-     "title": "The Synergistic Effects of Innovativeness, Risk-taking and Proactiveness on Performance of Tourism Firms",
-     "year": 2021,
-     "sim": 0.848
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4319050460",
-     "title": "Organizational flexibility and pioneering behavior: the indirect effect of market dynamism in tourism firms",
-     "year": 2023,
-     "sim": 0.791
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4413922321",
-     "title": "How risk-taking affects pioneering orientation in tourism MSEs in developing economies: a business growth perspective",
-     "year": 2025,
-     "sim": 0.75
-    }
-   ]
-  },
-  {
    "id": "A5076051332",
    "name": "Mina Nasiri",
    "institution": "Lappeenranta-Lahti University of Technology",
@@ -2948,6 +3181,7 @@
     "a6": 0.405
    },
    "fit_best": 0.785,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2",
@@ -2962,10 +3196,10 @@
     "recent_papers": 7,
     "last_author_share": 0.17,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Post-doctoral researcher",
     "note": null
    },
-   "circle": 13,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -2992,6 +3226,62 @@
    ]
   },
   {
+   "id": "A5045249710",
+   "name": "Joanna Duda",
+   "institution": "AGH University of Krakow",
+   "fit": {
+    "a1": 0.505,
+    "a2": 0.771,
+    "a3": 0.675,
+    "a4": 0.485,
+    "a6": 0.456
+   },
+   "fit_best": 0.771,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a2",
+    "a3",
+    "a1",
+    "a4",
+    "a6"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 17,
+    "last_author_share": 0.35,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4389785327",
+     "title": "Does knowledge management mediate the relationship between entrepreneurial orientation and firm performance?",
+     "year": 2023,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4400405576",
+     "title": "Exploring impact of entrepreneurial orientation on firm performance – moderators’ variability under changing market conditions",
+     "year": 2024,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4205895938",
+     "title": "How to sustain company growth in times of crisis: The mitigating role of entrepreneurial management",
+     "year": 2022,
+     "sim": 0.769
+    }
+   ]
+  },
+  {
    "id": "A5070649670",
    "name": "Marc K. Peter",
    "institution": "Charles Sturt University",
@@ -2999,6 +3289,7 @@
     "a3": 0.77
    },
    "fit_best": 0.77,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3006,13 +3297,13 @@
    "seniority": {
     "first_year": 2011,
     "career_years": 14,
-    "recent_papers": 30,
-    "last_author_share": 0.17,
-    "supervises": 0,
+    "recent_papers": 44,
+    "last_author_share": 0.4,
+    "supervises": 8,
     "orcid_title": null,
     "note": null
    },
-   "circle": 39,
+   "circle": 40,
    "conflict": null,
    "evidence": [
     {
@@ -3051,6 +3342,7 @@
     "a6": 0.764
    },
    "fit_best": 0.764,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a4",
@@ -3069,7 +3361,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 23,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -3106,6 +3398,7 @@
     "a6": 0.755
    },
    "fit_best": 0.755,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a4",
@@ -3122,7 +3415,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2013, then none until 2020; career counted from 2020"
    },
-   "circle": 14,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -3131,63 +3424,6 @@
      "title": "Addressing endogeneity in the relationship between early entry and performance: The case of foreign market expansion",
      "year": 2024,
      "sim": 0.819
-    }
-   ]
-  },
-  {
-   "id": "A5064336277",
-   "name": "John Maynard Rudd",
-   "institution": "University of Warwick",
-   "fit": {
-    "a1": 0.471,
-    "a2": 0.753,
-    "a3": 0.558,
-    "a4": 0.408,
-    "a5": 0.587,
-    "a6": 0.465
-   },
-   "fit_best": 0.753,
-   "aspects_covered": [
-    "a2",
-    "a5",
-    "a3",
-    "a1",
-    "a6",
-    "a4"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2003,
-    "career_years": 22,
-    "recent_papers": 10,
-    "last_author_share": 0.85,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 3,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a2",
-     "work_id": "W4220876691",
-     "title": "Role of innovation and architectural marketing capabilities in channelling entrepreneurship into performance",
-     "year": 2022,
-     "sim": 0.848
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4403839660",
-     "title": "Introduction",
-     "year": 2024,
-     "sim": 0.782
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4403839552",
-     "title": "Organizational Ambidexterity in Turbulent Markets",
-     "year": 2024,
-     "sim": 0.756
     }
    ]
   },
@@ -3204,6 +3440,7 @@
     "a6": 0.751
    },
    "fit_best": 0.751,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a4",
@@ -3222,7 +3459,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 26,
+   "circle": 27,
    "conflict": null,
    "evidence": [
     {
@@ -3249,6 +3486,64 @@
    ]
   },
   {
+   "id": "A5031694037",
+   "name": "Yi Yun Xie",
+   "institution": "Southwest Minzu University",
+   "fit": {
+    "a1": 0.449,
+    "a2": 0.743,
+    "a3": 0.695,
+    "a4": 0.415,
+    "a5": 0.421,
+    "a6": 0.468
+   },
+   "fit_best": 0.743,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a2",
+    "a3",
+    "a6",
+    "a1",
+    "a5",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 14,
+    "last_author_share": 0.38,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4413039411",
+     "title": "How Do Performance Shortfalls Shape on Entrepreneurial Orientation? The Role of Managerial Overconfidence and Myopia",
+     "year": 2025,
+     "sim": 0.844
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4414529479",
+     "title": "Ambidextrous Market Orientation and Digital Business Model Innovation",
+     "year": 2025,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4362582409",
+     "title": "Trade policy uncertainty and corporate innovation: evidence from resource dependence perspective",
+     "year": 2023,
+     "sim": 0.756
+    }
+   ]
+  },
+  {
    "id": "A5064197788",
    "name": "Ding Dong",
    "institution": "Hong Kong Baptist University",
@@ -3258,6 +3553,7 @@
     "a6": 0.573
    },
    "fit_best": 0.743,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a6",
@@ -3270,10 +3566,10 @@
     "recent_papers": 8,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 27,
+   "circle": 28,
    "conflict": null,
    "evidence": [
     {
@@ -3302,13 +3598,14 @@
   {
    "id": "A5100399571",
    "name": "Pengfei Wang",
-   "institution": "Shanghai Jiao Tong University",
+   "institution": "Peking University",
    "fit": {
     "a1": 0.737,
     "a4": 0.478,
     "a6": 0.578
    },
    "fit_best": 0.737,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a6",
@@ -3324,7 +3621,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 27,
+   "circle": 28,
    "conflict": null,
    "evidence": [
     {
@@ -3363,6 +3660,7 @@
     "a6": 0.553
    },
    "fit_best": 0.731,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -3381,7 +3679,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -3420,6 +3718,7 @@
     "a6": 0.553
    },
    "fit_best": 0.731,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -3435,10 +3734,10 @@
     "recent_papers": 20,
     "last_author_share": 0.67,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Adjunct Faculty",
     "note": null
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -3477,6 +3776,7 @@
     "a6": 0.633
    },
    "fit_best": 0.73,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4",
@@ -3495,7 +3795,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 28,
+   "circle": 29,
    "conflict": null,
    "evidence": [
     {
@@ -3534,6 +3834,7 @@
     "a6": 0.63
    },
    "fit_best": 0.727,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -3549,10 +3850,10 @@
     "recent_papers": 17,
     "last_author_share": 0.35,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Full professor",
     "note": null
    },
-   "circle": 28,
+   "circle": 29,
    "conflict": null,
    "evidence": [
     {
@@ -3581,7 +3882,7 @@
   {
    "id": "A5040844824",
    "name": "Demetris Vrontis",
-   "institution": "Vienna University of Economics and Business",
+   "institution": "University of Nicosia",
    "fit": {
     "a1": 0.725,
     "a2": 0.48,
@@ -3590,6 +3891,7 @@
     "a6": 0.589
    },
    "fit_best": 0.725,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -3601,13 +3903,13 @@
    "seniority": {
     "first_year": 1998,
     "career_years": 27,
-    "recent_papers": 30,
-    "last_author_share": 0.4,
-    "supervises": 4,
-    "orcid_title": null,
+    "recent_papers": 191,
+    "last_author_share": 0.37,
+    "supervises": 19,
+    "orcid_title": "Vice Rector for Faculty and Research",
     "note": null
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -3634,6 +3936,64 @@
    ]
   },
   {
+   "id": "A5102948257",
+   "name": "Marco Iginio Bonelli",
+   "institution": "Ca' Foscari University of Venice",
+   "fit": {
+    "a1": 0.578,
+    "a2": 0.557,
+    "a3": 0.556,
+    "a4": 0.542,
+    "a5": 0.466,
+    "a6": 0.725
+   },
+   "fit_best": 0.725,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a6",
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 22,
+    "last_author_share": 0.38,
+    "supervises": 0,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 43,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a6",
+     "work_id": "W4413034383",
+     "title": "Strategic Posture and Financial Performance in a Turbulent Environment: A Contemporary Validation of Ansoff's Strategic Success Hypothesis",
+     "year": 2025,
+     "sim": 0.838
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411402213",
+     "title": "Repricing Risk: Forward-Looking Drivers of the U.S. Equity Risk Premium (ERP) in a Decade of Shocks",
+     "year": 2025,
+     "sim": 0.744
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7115746509",
+     "title": "Does Ansoff’s Strategic Posture Anticipate Stock Returns? Evidence From NVIDIA and Intel (2015–2023)",
+     "year": 2025,
+     "sim": 0.739
+    }
+   ]
+  },
+  {
    "id": "A5004478892",
    "name": "Taewon Kang",
    "institution": "Chungnam National University",
@@ -3645,6 +4005,7 @@
     "a6": 0.659
    },
    "fit_best": 0.701,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a6",
@@ -3659,10 +4020,10 @@
     "recent_papers": 7,
     "last_author_share": 0.67,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 42,
+   "circle": 44,
    "conflict": null,
    "evidence": [
     {
@@ -3700,6 +4061,7 @@
     "a6": 0.63
    },
    "fit_best": 0.692,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a2",
@@ -3711,13 +4073,13 @@
    "seniority": {
     "first_year": 2004,
     "career_years": 21,
-    "recent_papers": 30,
-    "last_author_share": 0.2,
+    "recent_papers": 48,
+    "last_author_share": 0.17,
     "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 43,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -3744,120 +4106,6 @@
    ]
   },
   {
-   "id": "A5019707290",
-   "name": "Nadine H. Kammerlander",
-   "institution": "Bond University",
-   "fit": {
-    "a1": 0.453,
-    "a2": 0.644,
-    "a3": 0.689,
-    "a4": 0.526,
-    "a5": 0.426,
-    "a6": 0.493
-   },
-   "fit_best": 0.689,
-   "aspects_covered": [
-    "a3",
-    "a2",
-    "a4",
-    "a6",
-    "a1",
-    "a5"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2011,
-    "career_years": 14,
-    "recent_papers": 30,
-    "last_author_share": 0.6,
-    "supervises": 9,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 29,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4382986084",
-     "title": "When Business Model Innovation Creates Value for Companies: A Meta‐Analysis on Institutional Contingencies",
-     "year": 2023,
-     "sim": 0.81
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4402840049",
-     "title": "Harnessing the innovative potential of start‐ups for corporate entrepreneurship in incumbent firms: a study of asymmetric buyer–supplier relationships",
-     "year": 2024,
-     "sim": 0.814
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4416757927",
-     "title": "Corporate restructuring strategies and value creation",
-     "year": 2025,
-     "sim": 0.761
-    }
-   ]
-  },
-  {
-   "id": "A5102893393",
-   "name": "Alexander Zimmermann",
-   "institution": "University of St.Gallen",
-   "fit": {
-    "a1": 0.584,
-    "a2": 0.517,
-    "a3": 0.576,
-    "a4": 0.44,
-    "a5": 0.689,
-    "a6": 0.598
-   },
-   "fit_best": 0.689,
-   "aspects_covered": [
-    "a5",
-    "a6",
-    "a1",
-    "a3",
-    "a2",
-    "a4"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2006,
-    "career_years": 19,
-    "recent_papers": 2,
-    "last_author_share": 0.6,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 7,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a5",
-     "work_id": "W4400440167",
-     "title": "Paradoxical Leadership: An Integrative Review and Future Research Agenda",
-     "year": 2024,
-     "sim": 0.815
-    },
-    {
-     "aspect": "a6",
-     "work_id": "W2898674337",
-     "title": "Stemming the downturn: How ambidexterity and public policy influence firm performance stability during economic crises",
-     "year": 2021,
-     "sim": 0.808
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3207255999",
-     "title": "Being Payed for Doing Good: The Effects of TMTs’ Social Incentives on Firms’ Social Performance",
-     "year": 2021,
-     "sim": 0.717
-    }
-   ]
-  },
-  {
    "id": "A5011251920",
    "name": "Anaïs Hamelin",
    "institution": "EM Strasbourg Business School",
@@ -3870,6 +4118,7 @@
     "a6": 0.636
    },
    "fit_best": 0.684,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a6",
@@ -3885,10 +4134,10 @@
     "recent_papers": 12,
     "last_author_share": 0.56,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Professeur des Universités",
     "note": null
    },
-   "circle": 11,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -3915,6 +4164,64 @@
    ]
   },
   {
+   "id": "A5067283403",
+   "name": "David M. Gomulya",
+   "institution": "Singapore Management University",
+   "fit": {
+    "a1": 0.508,
+    "a2": 0.408,
+    "a3": 0.642,
+    "a4": 0.652,
+    "a5": 0.604,
+    "a6": 0.552
+   },
+   "fit_best": 0.652,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a5",
+    "a6",
+    "a1",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 10,
+    "last_author_share": 0.4,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2001, then none until 2011; career counted from 2011"
+   },
+   "circle": 45,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4400441381",
+     "title": "Growth Challenge, Platform, and Optimal Growth Rate",
+     "year": 2024,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4416675426",
+     "title": "Trading with the enemy: A coopetitive perspective of resource exchange at arm's length",
+     "year": 2025,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4283834648",
+     "title": "When the Music Stops: Examining the Timing of Firm Response Following Awareness of Product Defects",
+     "year": 2022,
+     "sim": 0.784
+    }
+   ]
+  },
+  {
    "id": "A5073075555",
    "name": "Enrico Pennings",
    "institution": "Tinbergen Institute",
@@ -3926,6 +4233,7 @@
     "a6": 0.642
    },
    "fit_best": 0.642,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a4",
@@ -3940,10 +4248,10 @@
     "recent_papers": 4,
     "last_author_share": 0.71,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Full professor",
     "note": null
    },
-   "circle": 14,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -3970,6 +4278,64 @@
    ]
   },
   {
+   "id": "A5031474720",
+   "name": "Qinghua Xia",
+   "institution": "Wuhan University",
+   "fit": {
+    "a1": 0.438,
+    "a2": 0.603,
+    "a3": 0.639,
+    "a4": 0.417,
+    "a5": 0.532,
+    "a6": 0.472
+   },
+   "fit_best": 0.639,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a5",
+    "a6",
+    "a1",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 7,
+    "last_author_share": 0.25,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4281713438",
+     "title": "Exploring how entrepreneurial orientation improve firm resilience in digital era: findings from sequential mediation and FsQCA",
+     "year": 2022,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4385785707",
+     "title": "A configurational analysis of innovation ambidexterity: evidence from Chinese niche leaders",
+     "year": 2023,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4281770355",
+     "title": "The microfoundations of open innovation: CEO overconfidence and innovation choices",
+     "year": 2022,
+     "sim": 0.763
+    }
+   ]
+  },
+  {
    "id": "A5055521530",
    "name": "Claudia Doblinger",
    "institution": "Technical University of Munich",
@@ -3982,6 +4348,7 @@
     "a6": 0.537
    },
    "fit_best": 0.638,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -4000,7 +4367,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -4027,59 +4394,60 @@
    ]
   },
   {
-   "id": "A5044438037",
-   "name": "Saniye YILDIRIM ÖZMUTLU",
-   "institution": "Tekirdağ Namık Kemal University",
+   "id": "A5081657050",
+   "name": "Ploypailin Kijkasiwat",
+   "institution": "Khon Kaen University",
    "fit": {
-    "a1": 0.537,
-    "a2": 0.623,
-    "a3": 0.583,
-    "a4": 0.514,
-    "a5": 0.47,
-    "a6": 0.556
+    "a1": 0.538,
+    "a2": 0.493,
+    "a3": 0.618,
+    "a4": 0.473,
+    "a5": 0.404,
+    "a6": 0.623
    },
    "fit_best": 0.623,
+   "whole_rank": 16,
    "aspects_covered": [
-    "a2",
-    "a3",
     "a6",
+    "a3",
     "a1",
+    "a2",
     "a4",
     "a5"
    ],
-   "band": "mid",
+   "band": "early",
    "seniority": {
-    "first_year": 2017,
-    "career_years": 8,
-    "recent_papers": 12,
-    "last_author_share": 0.43,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 2011, then none until 2017; career counted from 2017"
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 23,
+    "last_author_share": 0.45,
+    "supervises": 9,
+    "orcid_title": "Lecturer",
+    "note": null
    },
-   "circle": 44,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a2",
-     "work_id": "W4303411654",
-     "title": "Investigation of the Mediating Effect of Strategic Posture on the Relationship between Environmental Conditions and Firm Performance on the Logistics Sector",
+     "aspect": "a6",
+     "work_id": "W4296742163",
+     "title": "Corporate Governance, Firm Performance and Financial Leverage across Developed and Emerging Economies",
      "year": 2022,
-     "sim": 0.796
+     "sim": 0.8
     },
     {
      "aspect": "a3",
-     "work_id": "W4382937912",
-     "title": "The effect of environmental competitiveness, customer and competitor orientation on export performance",
-     "year": 2023,
-     "sim": 0.773
+     "work_id": "W4412508945",
+     "title": "Unlocking SME Potential: The Role of Digital Financial Innovations and Human Capital in Enhancing Performance",
+     "year": 2025,
+     "sim": 0.804
     },
     {
-     "aspect": "a6",
-     "work_id": "W4416985983",
-     "title": "Strategic leadership in action: the impact of managerial discretion on competitive advantage",
-     "year": 2025,
-     "sim": 0.756
+     "aspect": "a1",
+     "work_id": "W4402617637",
+     "title": "Does corporate green innovation unlock financial doors? The mediating role of environmental performance",
+     "year": 2024,
+     "sim": 0.774
     }
    ]
   }
@@ -4088,5 +4456,17 @@
   "A5023850919": null,
   "A5079111748": null
  },
- "n_close": 113
+ "n_close": 133,
+ "truth_funnel": {
+  "A5023850919": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5079111748": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

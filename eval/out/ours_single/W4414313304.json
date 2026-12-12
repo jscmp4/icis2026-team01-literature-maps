@@ -1,0 +1,1355 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:33Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 451,
+  "people_scored": 26,
+  "cost_usd": 0.0,
+  "seconds": 0.3,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 289,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.05,
+   "embedding_only": 0.02,
+   "search_works_embed": 0.14,
+   "score": 0.09,
+   "entities": 0.02,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.27,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Hate speech is a major problem on social media platforms. Automatic hate speech detection methods relying on machine learning models, which learn from manually labeled datasets, have been proposed in both academia and industry. However, there is increasing evidence that hate speech detection datasets labeled by general annotators (e.g., amateurs or MTurk workers) contain systematic bias, as they cannot effectively consider language use differences among different speakers. When such biased datasets are used to train machine learning models, the resulting models will also be biased. Unlike general annotators, experts can produce much less biased annotations. However, expert annotations cannot be efficiently obtained in large quantities. This paper bridges the gap by adopting a weakly supervised learning method for hate speech detection using a small number of expert annotations. We propose a novel design that uses contrastive learning and prompt-based learning based on large language models, incorporating a group estimator, a pair generator, and knowledge injection. Using real-world Twitter posts written by African American English speakers and other racial groups as an example, extensive experiments were conducted to demonstrate the superior performance of the proposed method. The proposed approach was also evaluated on data in the LGBTQ+ community and achieved consistent results. The study has important academic and practical implications for hate speech detection and large",
+   "papers_found": 50,
+   "n_close": 26,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 26 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5003371719",
+   "A5041956633",
+   "A5056184938",
+   "A5018123986",
+   "A5081531826",
+   "A5019298661",
+   "A5046562304",
+   "A5089162552",
+   "A5014176390",
+   "A5046094423"
+  ]
+ },
+ "top_overall": [
+  "A5003371719",
+  "A5041956633",
+  "A5056184938",
+  "A5019298661",
+  "A5046562304",
+  "A5089162552",
+  "A5018123986",
+  "A5081531826",
+  "A5024664329",
+  "A5004398345",
+  "A5071473719",
+  "A5069570102",
+  "A5081931817",
+  "A5014176390",
+  "A5046094423",
+  "A5085842532",
+  "A5089525500",
+  "A5022479813",
+  "A5107205316",
+  "A5003465314"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5003371719"
+   ],
+   "covers": {
+    "a1": "A5003371719"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5003371719",
+    "A5041956633",
+    "A5056184938"
+   ],
+   "covers": {
+    "a1": "A5003371719"
+   },
+   "missing": [],
+   "early_pick": "A5041956633"
+  },
+  "collaborator": {
+   "members": [
+    "A5003371719"
+   ],
+   "covers": {
+    "a1": "A5003371719"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5046094423",
+    "A5085842532",
+    "A5089525500",
+    "A5100420839"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5001991004",
+    "A5024914230",
+    "A5028024287",
+    "A5039104219"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5003371719",
+    "A5004398345",
+    "A5041956633"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5014176390",
+    "A5056184938",
+    "A5107205316"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5019298661",
+    "A5046562304",
+    "A5089162552"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5003465314",
+    "A5022479813",
+    "A5062910836"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5024664329",
+    "A5071473719"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5069570102",
+    "A5081931817"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5018123986"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5081531826"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5001991004",
+   "A5024914230",
+   1
+  ],
+  [
+   "A5001991004",
+   "A5028024287",
+   1
+  ],
+  [
+   "A5001991004",
+   "A5039104219",
+   5
+  ],
+  [
+   "A5003371719",
+   "A5004398345",
+   13
+  ],
+  [
+   "A5003371719",
+   "A5041956633",
+   3
+  ],
+  [
+   "A5003465314",
+   "A5022479813",
+   1
+  ],
+  [
+   "A5003465314",
+   "A5062910836",
+   1
+  ],
+  [
+   "A5004398345",
+   "A5041956633",
+   3
+  ],
+  [
+   "A5014176390",
+   "A5056184938",
+   3
+  ],
+  [
+   "A5014176390",
+   "A5107205316",
+   32
+  ],
+  [
+   "A5019298661",
+   "A5046562304",
+   7
+  ],
+  [
+   "A5019298661",
+   "A5089162552",
+   19
+  ],
+  [
+   "A5022479813",
+   "A5062910836",
+   6
+  ],
+  [
+   "A5024664329",
+   "A5071473719",
+   28
+  ],
+  [
+   "A5024914230",
+   "A5028024287",
+   1
+  ],
+  [
+   "A5024914230",
+   "A5039104219",
+   1
+  ],
+  [
+   "A5028024287",
+   "A5039104219",
+   11
+  ],
+  [
+   "A5046094423",
+   "A5085842532",
+   3
+  ],
+  [
+   "A5046094423",
+   "A5089525500",
+   3
+  ],
+  [
+   "A5046094423",
+   "A5100420839",
+   1
+  ],
+  [
+   "A5046562304",
+   "A5089162552",
+   7
+  ],
+  [
+   "A5056184938",
+   "A5107205316",
+   3
+  ],
+  [
+   "A5069570102",
+   "A5081931817",
+   4
+  ],
+  [
+   "A5085842532",
+   "A5089525500",
+   3
+  ],
+  [
+   "A5085842532",
+   "A5100420839",
+   1
+  ],
+  [
+   "A5089525500",
+   "A5100420839",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5003371719",
+   "name": "Maximilian Wich",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a1": 1.0
+   },
+   "fit_best": 1.0,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 5,
+    "last_author_share": 0.12,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3101905815",
+     "title": "Investigating Annotator Bias with a Graph-Based Approach",
+     "year": 2020,
+     "sim": 0.912
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3212536292",
+     "title": "Investigating Annotator Bias in Abusive Language Datasets",
+     "year": 2021,
+     "sim": 0.889
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3105090453",
+     "title": "Impact of Politically Biased Data on Hate Speech Classification",
+     "year": 2020,
+     "sim": 0.885
+    }
+   ]
+  },
+  {
+   "id": "A5041956633",
+   "name": "Hala Al Kuwatly",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a1": 1.0
+   },
+   "fit_best": 1.0,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3101905815",
+     "title": "Investigating Annotator Bias with a Graph-Based Approach",
+     "year": 2020,
+     "sim": 0.912
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3102641573",
+     "title": "Identifying and Measuring Annotator Bias Based on Annotators’ Demographic Characteristics",
+     "year": 2020,
+     "sim": 0.87
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3186955206",
+     "title": "Bias and comparison framework for abusive language datasets",
+     "year": 2021,
+     "sim": 0.859
+    }
+   ]
+  },
+  {
+   "id": "A5056184938",
+   "name": "Marzieh Mozafari",
+   "institution": "Institut Polytechnique de Paris",
+   "fit": {
+    "a1": 1.0
+   },
+   "fit_best": 1.0,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 3,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": "phd student",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3049565363",
+     "title": "Hate speech detection and racial bias mitigation in social media based on BERT model",
+     "year": 2020,
+     "sim": 0.91
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7149423959",
+     "title": "Hate speech and offensive language detection using transfer learning approaches",
+     "year": 2021,
+     "sim": 0.877
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4210804765",
+     "title": "Cross-Lingual Few-Shot Hate Speech and Offensive Language Detection Using Meta Learning",
+     "year": 2022,
+     "sim": 0.855
+    }
+   ]
+  },
+  {
+   "id": "A5018123986",
+   "name": "Johannes Schäfer",
+   "institution": "University of Hildesheim",
+   "fit": {
+    "a1": 0.903
+   },
+   "fit_best": 0.903,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 7,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 1992-1997, then none until 2005; career counted from 2005"
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4361284710",
+     "title": "Bias Mitigation for Capturing Potentially Illegal Hate Speech",
+     "year": 2023,
+     "sim": 0.876
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239585382",
+     "title": "Comparative Survey of German Hate Speech Datasets: Background, Characteristics and Biases",
+     "year": 2024,
+     "sim": 0.849
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4367292728",
+     "title": "Hate Speech behandeln: Diagnosewerkzeuge aus der Computerlinguistik",
+     "year": 2023,
+     "sim": 0.815
+    }
+   ]
+  },
+  {
+   "id": "A5081531826",
+   "name": "Vishu Tyagi",
+   "institution": "Indian Institute of Information Technology, Sonepat",
+   "fit": {
+    "a1": 0.902
+   },
+   "fit_best": 0.902,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 8,
+    "last_author_share": 0.4,
+    "supervises": 3,
+    "orcid_title": "Ph.D. Research Scholar",
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3210841046",
+     "title": "Deep Learning for Hate Speech Detection in social media",
+     "year": 2021,
+     "sim": 0.863
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399079664",
+     "title": "Methods and Datasets for Detecting Hate Speech in Textual Content",
+     "year": 2024,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4320736749",
+     "title": "Automatic Detection and Monitoring of Hate Speech in Online Multi-social Media",
+     "year": 2023,
+     "sim": 0.835
+    }
+   ]
+  },
+  {
+   "id": "A5019298661",
+   "name": "Sargam Yadav",
+   "institution": "Dundalk Institute of Technology",
+   "fit": {
+    "a1": 0.87
+   },
+   "fit_best": 0.87,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 17,
+    "last_author_share": 0.15,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7126378407",
+     "title": "dkit@LT-EDI-2024: Detecting Homophobia and Transphobia in English Social Media Comments",
+     "year": 2024,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392934735",
+     "title": "Exploratory Data Analysis on Code-mixed Misogynistic Comments",
+     "year": 2024,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388449991",
+     "title": "Hate Speech is not Free Speech: Explainable Machine Learning for Hate Speech Detection in Code-Mixed Languages",
+     "year": 2023,
+     "sim": 0.837
+    }
+   ]
+  },
+  {
+   "id": "A5046562304",
+   "name": "Kevin McDaid",
+   "institution": "Dundalk Institute of Technology",
+   "fit": {
+    "a1": 0.87
+   },
+   "fit_best": 0.87,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 15,
+    "last_author_share": 0.62,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7126378407",
+     "title": "dkit@LT-EDI-2024: Detecting Homophobia and Transphobia in English Social Media Comments",
+     "year": 2024,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392934735",
+     "title": "Exploratory Data Analysis on Code-mixed Misogynistic Comments",
+     "year": 2024,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388449991",
+     "title": "Hate Speech is not Free Speech: Explainable Machine Learning for Hate Speech Detection in Code-Mixed Languages",
+     "year": 2023,
+     "sim": 0.837
+    }
+   ]
+  },
+  {
+   "id": "A5089162552",
+   "name": "Abhishek Kaushik",
+   "institution": "Dundalk Institute of Technology",
+   "fit": {
+    "a1": 0.87
+   },
+   "fit_best": 0.87,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 24,
+    "last_author_share": 0.25,
+    "supervises": 4,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7126378407",
+     "title": "dkit@LT-EDI-2024: Detecting Homophobia and Transphobia in English Social Media Comments",
+     "year": 2024,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392934735",
+     "title": "Exploratory Data Analysis on Code-mixed Misogynistic Comments",
+     "year": 2024,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388449991",
+     "title": "Hate Speech is not Free Speech: Explainable Machine Learning for Hate Speech Detection in Code-Mixed Languages",
+     "year": 2023,
+     "sim": 0.837
+    }
+   ]
+  },
+  {
+   "id": "A5014176390",
+   "name": "Reza Farahbakhsh",
+   "institution": "Institut Polytechnique de Paris",
+   "fit": {
+    "a1": 0.859
+   },
+   "fit_best": 0.859,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 31,
+    "last_author_share": 0.11,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4210804765",
+     "title": "Cross-Lingual Few-Shot Hate Speech and Offensive Language Detection Using Meta Learning",
+     "year": 2022,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387870257",
+     "title": "Hate Speech and Offensive Language Detection Using an Emotion-Aware Shared Encoder",
+     "year": 2023,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394912258",
+     "title": "Multilingual Hate Speech Detection: A Semi-Supervised Generative Adversarial Approach",
+     "year": 2024,
+     "sim": 0.821
+    }
+   ]
+  },
+  {
+   "id": "A5046094423",
+   "name": "Hriteshwar Talukder",
+   "institution": "Shahjalal University of Science and Technology",
+   "fit": {
+    "a1": 0.846
+   },
+   "fit_best": 0.846,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 8,
+    "last_author_share": 0.3,
+    "supervises": 4,
+    "orcid_title": "Doctoral Research Fellow",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4281634662",
+     "title": "BD-SHS: A Benchmark Dataset for Learning to Detect Online Bangla Hate Speech in Different Social Contexts",
+     "year": 2022,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3111436990",
+     "title": "Hate Speech Detection in the Bengali Language: A Dataset and Its Baseline Evaluation",
+     "year": 2021,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4200631230",
+     "title": "HS-BAN: A Benchmark Dataset of Social Media Comments for Hate Speech Detection in Bangla",
+     "year": 2021,
+     "sim": 0.801
+    }
+   ]
+  },
+  {
+   "id": "A5085842532",
+   "name": "Mosahed Ahmed",
+   "institution": "University of Alberta",
+   "fit": {
+    "a1": 0.846
+   },
+   "fit_best": 0.846,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4281634662",
+     "title": "BD-SHS: A Benchmark Dataset for Learning to Detect Online Bangla Hate Speech in Different Social Contexts",
+     "year": 2022,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3111436990",
+     "title": "Hate Speech Detection in the Bengali Language: A Dataset and Its Baseline Evaluation",
+     "year": 2021,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4200631230",
+     "title": "HS-BAN: A Benchmark Dataset of Social Media Comments for Hate Speech Detection in Bangla",
+     "year": 2021,
+     "sim": 0.801
+    }
+   ]
+  },
+  {
+   "id": "A5089525500",
+   "name": "Nauros Romim",
+   "institution": "University of Alberta",
+   "fit": {
+    "a1": 0.846
+   },
+   "fit_best": 0.846,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4281634662",
+     "title": "BD-SHS: A Benchmark Dataset for Learning to Detect Online Bangla Hate Speech in Different Social Contexts",
+     "year": 2022,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3111436990",
+     "title": "Hate Speech Detection in the Bengali Language: A Dataset and Its Baseline Evaluation",
+     "year": 2021,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4200631230",
+     "title": "HS-BAN: A Benchmark Dataset of Social Media Comments for Hate Speech Detection in Bangla",
+     "year": 2021,
+     "sim": 0.801
+    }
+   ]
+  },
+  {
+   "id": "A5024664329",
+   "name": "Viviana Patti",
+   "institution": "University of Turin",
+   "fit": {
+    "a1": 0.842
+   },
+   "fit_best": 0.842,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 27,
+    "recent_papers": 41,
+    "last_author_share": 0.44,
+    "supervises": 8,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7217645509",
+     "title": "DisaggregHate It Corpus: A Disaggregated Italian Dataset of Hate Speech",
+     "year": 2023,
+     "sim": 0.876
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4379964702",
+     "title": "A Multilingual Dataset of Racial Stereotypes in Social Media Conversational Threads",
+     "year": 2023,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4292937813",
+     "title": "Analysing Moral Beliefs for Detecting Hate Speech Spreaders on Twitter",
+     "year": 2022,
+     "sim": 0.801
+    }
+   ]
+  },
+  {
+   "id": "A5071473719",
+   "name": "Valerio Basile",
+   "institution": "University of Turin",
+   "fit": {
+    "a1": 0.813
+   },
+   "fit_best": 0.813,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 54,
+    "last_author_share": 0.15,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7137572299",
+     "title": "Chapter An experimental annotation task to investigate annotators’ subjectivity in a Misogyny dataset",
+     "year": 2023,
+     "sim": 0.859
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4383111939",
+     "title": "An experimental annotation task to investigate annotators’ subjectivity in a Misogyny dataset",
+     "year": 2023,
+     "sim": 0.826
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7217292783",
+     "title": "Neutral Score Detection in Lexicon-based Sentiment Analysis: the Quartile-based Approach",
+     "year": 2024,
+     "sim": 0.779
+    }
+   ]
+  },
+  {
+   "id": "A5022479813",
+   "name": "Anjalie Field",
+   "institution": "Carnegie Mellon University",
+   "fit": {
+    "a1": 0.812
+   },
+   "fit_best": 0.812,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1962,
+    "career_years": 62,
+    "recent_papers": 7,
+    "last_author_share": 0.09,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3045555759",
+     "title": "Demoting Racial Bias in Hate Speech Detection",
+     "year": 2020,
+     "sim": 0.887
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3173168772",
+     "title": "A Survey of Race, Racism, and Anti-Racism in NLP",
+     "year": 2021,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3016621059",
+     "title": "Unsupervised Discovery of Implicit Gender Bias",
+     "year": 2020,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5069570102",
+   "name": "Siddharth Krishnan",
+   "institution": "University of North Carolina at Charlotte",
+   "fit": {
+    "a1": 0.811
+   },
+   "fit_best": 0.811,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 8,
+    "last_author_share": 0.47,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3045056960",
+     "title": "Detecting Online Hate Speech: Approaches Using Weak Supervision and Network Embedding Models",
+     "year": 2020,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3200378215",
+     "title": "A Machine Learning Pipeline to Examine Political Bias with Congressional Speeches",
+     "year": 2021,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3097849745",
+     "title": "DeL-haTE: A Deep Learning Tunable Ensemble for Hate Speech Detection",
+     "year": 2020,
+     "sim": 0.815
+    }
+   ]
+  },
+  {
+   "id": "A5081931817",
+   "name": "Arunkumar Bagavathi",
+   "institution": "Oklahoma State University",
+   "fit": {
+    "a1": 0.811
+   },
+   "fit_best": 0.811,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 11,
+    "last_author_share": 0.57,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3045056960",
+     "title": "Detecting Online Hate Speech: Approaches Using Weak Supervision and Network Embedding Models",
+     "year": 2020,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3200378215",
+     "title": "A Machine Learning Pipeline to Examine Political Bias with Congressional Speeches",
+     "year": 2021,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3097849745",
+     "title": "DeL-haTE: A Deep Learning Tunable Ensemble for Hate Speech Detection",
+     "year": 2020,
+     "sim": 0.815
+    }
+   ]
+  },
+  {
+   "id": "A5004398345",
+   "name": "Georg Groh",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a1": 0.795
+   },
+   "fit_best": 0.795,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 34,
+    "last_author_share": 0.76,
+    "supervises": 17,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4226268180",
+     "title": "Mediale Hasssprache und technologische Entscheidbarkeit: Zur ethischen Bedeutung subjektiv-perzeptiver Datenannotationen in der Hate Speech Detection",
+     "year": 2022,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3199312281",
+     "title": "Introducing an Abusive Language Classification Framework for Telegram to Investigate the German Hater Community",
+     "year": 2022,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404987852",
+     "title": "Profiling Bias in LLMs: Stereotype Dimensions in Contextual Word Embeddings",
+     "year": 2024,
+     "sim": 0.803
+    }
+   ]
+  },
+  {
+   "id": "A5003465314",
+   "name": "Mengzhou Xia",
+   "institution": "Princeton University",
+   "fit": {
+    "a1": 0.787
+   },
+   "fit_best": 0.787,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 18,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3045555759",
+     "title": "Demoting Racial Bias in Hate Speech Detection",
+     "year": 2020,
+     "sim": 0.887
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385573960",
+     "title": "MABEL: Attenuating Gender Bias using Textual Entailment Data",
+     "year": 2022,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396746182",
+     "title": "Lory: Fully Differentiable Mixture-of-Experts for Autoregressive Language Model Pre-training",
+     "year": 2024,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
+   "id": "A5107205316",
+   "name": "Noël Crespi",
+   "institution": "Institut Polytechnique de Paris",
+   "fit": {
+    "a1": 0.728
+   },
+   "fit_best": 0.728,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 89,
+    "last_author_share": 0.64,
+    "supervises": 21,
+    "orcid_title": "Professor, Head of Data Intelligence and Communication Engineering Lab. MSc Programme Director. Standardization Coordina",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4394912258",
+     "title": "Multilingual Hate Speech Detection: A Semi-Supervised Generative Adversarial Approach",
+     "year": 2024,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391010896",
+     "title": "Multilingual Hate Speech Detection Using Semi-supervised Generative Adversarial Network",
+     "year": 2024,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399907508",
+     "title": "Offensive language detection in low resource languages: A use case of Persian language",
+     "year": 2024,
+     "sim": 0.776
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5062321833": null,
+  "A5088908386": null,
+  "A5033173718": null
+ },
+ "n_close": 26,
+ "truth_funnel": {
+  "A5062321833": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5088908386": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5033173718": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

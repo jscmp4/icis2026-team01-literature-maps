@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:35:18Z",
+ "created": "2026-12-12T19:52:15Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 1805,
-  "people_scored": 120,
-  "cost_usd": 0.0104,
-  "seconds": 109.5,
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 2001,
+  "people_scored": 132,
+  "cost_usd": 0.0,
+  "seconds": 0.7,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 59,
-  "cache_hits": 11,
-  "openalex_budget_left_usd": 0.2553,
-  "papers_embedded_now": 1467,
-  "llm_calls": 14,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 804,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 8.62,
-   "search": 6.57,
-   "embed_part": 88.19,
-   "works_and_embed": 89.99,
-   "score": 0.05,
-   "entities": 1.14,
-   "seniority": 3.05,
-   "network": 0.09,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 0.34,
+   "embedding_only": 0.25,
+   "search_works_embed": 0.43,
+   "score": 0.02,
+   "entities": 0.05,
+   "seniority": 0.19,
+   "network": 0.03,
+   "why_wait": 0.0
   },
   "before_year": 2025,
-  "eval_seconds": 109.72,
-  "pipeline_sha1": "cc39976a95"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.73,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,36 +75,36 @@
    "label": "Metaverse Retail",
    "query": "This study examines how the metaverse and extended reality technologies, including virtual and augmented reality storefronts, reshape consumer shopping experiences by blending physical and virtual retail environments.",
    "papers_found": 50,
-   "n_close": 33,
+   "n_close": 41,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 33 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 41 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Multichannel Retailing",
    "query": "This research investigates how multichannel retailers manage interactions between online and offline channels, including cross-channel spillover, cannibalization, and channel structure optimization affecting physical store sales.",
    "papers_found": 50,
-   "n_close": 54,
+   "n_close": 60,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 54 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 60 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Technology Adoption Effects",
    "query": "We study the firm-level performance consequences of adopting new digital technologies, examining how adoption effects evolve over time and vary with technology type.",
    "papers_found": 50,
-   "n_close": 39,
+   "n_close": 43,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 39 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 43 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "Store Network Density",
    "query": "This paper examines how the density and geographic distribution of physical retail store networks moderate consumer access, channel substitution, and store-level transaction performance.",
    "papers_found": 50,
-   "n_close": 52,
+   "n_close": 58,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 52 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 58 close (fit >= 0.4)"
   },
   {
    "id": "a5",
@@ -104,7 +113,7 @@
    "papers_found": 50,
    "n_close": 26,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 26 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 26 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -122,15 +131,15 @@
   ],
   "a2": [
    "A5112761654",
+   "A5046622698",
+   "A5013812138",
    "A5032695564",
+   "A5041342550",
    "A5088644141",
    "A5011057478",
    "A5033490507",
-   "A5074270208",
-   "A5103294584",
-   "A5005856943",
-   "A5003959415",
-   "A5045190825"
+   "A5040262557",
+   "A5087174731"
   ],
   "a3": [
    "A5047109192",
@@ -148,13 +157,13 @@
    "A5015562060",
    "A5007928041",
    "A5003959415",
+   "A5046622698",
    "A5112761654",
    "A5011057478",
    "A5005856943",
    "A5053358857",
    "A5067083366",
-   "A5011966983",
-   "A5032695564"
+   "A5011966983"
   ],
   "a5": [
    "A5043376121",
@@ -170,69 +179,73 @@
   ]
  },
  "top_overall": [
+  "A5046622698",
+  "A5013812138",
+  "A5040262557",
+  "A5003959415",
   "A5067083366",
   "A5005856943",
-  "A5072143834",
   "A5011057478",
-  "A5073086969",
-  "A5079651101",
-  "A5002909072",
-  "A5019660143",
-  "A5112761654",
-  "A5059863078",
-  "A5003959415",
-  "A5024660472",
-  "A5040137288",
   "A5032695564",
   "A5053358857",
-  "A5037070870",
-  "A5011966983",
-  "A5088644141",
-  "A5100376654",
-  "A5009924116"
+  "A5087174731",
+  "A5072143834",
+  "A5073086969",
+  "A5079651101",
+  "A5057258114",
+  "A5002909072",
+  "A5084035552",
+  "A5112761654",
+  "A5041342550",
+  "A5100359193",
+  "A5024660472"
  ],
  "teams": {
   "supervisor": {
    "members": [
-    "A5067083366",
-    "A5043376121"
+    "A5046622698",
+    "A5043376121",
+    "A5059863078",
+    "A5010718663"
    ],
    "covers": {
-    "a1": "A5067083366",
-    "a2": "A5067083366",
-    "a3": "A5067083366",
-    "a4": "A5067083366",
+    "a1": "A5059863078",
+    "a2": "A5046622698",
+    "a3": "A5010718663",
+    "a4": "A5046622698",
     "a5": "A5043376121"
    },
    "missing": []
   },
   "reviewer": {
    "members": [
-    "A5067083366",
+    "A5046622698",
     "A5043376121",
-    "A5005856943",
-    "A5072143834"
+    "A5059863078",
+    "A5047109192"
    ],
    "covers": {
-    "a1": "A5067083366",
-    "a2": "A5005856943",
-    "a3": "A5072143834",
-    "a4": "A5005856943",
+    "a1": "A5059863078",
+    "a2": "A5046622698",
+    "a3": "A5047109192",
+    "a4": "A5046622698",
     "a5": "A5043376121"
    },
    "missing": [],
-   "early_pick": "A5072143834"
+   "early_pick": "A5047109192"
   },
   "collaborator": {
    "members": [
-    "A5067083366",
-    "A5043376121"
+    "A5046622698",
+    "A5043376121",
+    "A5059863078",
+    "A5047109192"
    ],
    "covers": {
-    "a1": "A5067083366",
-    "a2": "A5067083366",
-    "a3": "A5067083366",
-    "a4": "A5067083366",
+    "a1": "A5059863078",
+    "a2": "A5046622698",
+    "a3": "A5047109192",
+    "a4": "A5046622698",
     "a5": "A5043376121"
    },
    "missing": []
@@ -241,6 +254,20 @@
  "circles": [
   {
    "id": 1,
+   "members": [
+    "A5003885286",
+    "A5007008729",
+    "A5019103864",
+    "A5035528981",
+    "A5039382653",
+    "A5084018510",
+    "A5092902913",
+    "A5100359193"
+   ],
+   "label": "Metaverse Retail"
+  },
+  {
+   "id": 2,
    "members": [
     "A5009845144",
     "A5009924116",
@@ -251,10 +278,10 @@
     "A5101583407",
     "A5101924279"
    ],
-   "label": null
+   "label": "Multichannel Retailing"
   },
   {
-   "id": 2,
+   "id": 3,
    "members": [
     "A5002909072",
     "A5003959415",
@@ -264,19 +291,7 @@
     "A5057968572",
     "A5105410198"
    ],
-   "label": null
-  },
-  {
-   "id": 3,
-   "members": [
-    "A5007008729",
-    "A5019103864",
-    "A5039382653",
-    "A5084018510",
-    "A5092902913",
-    "A5100359193"
-   ],
-   "label": "Tampere University"
+   "label": "Multichannel Retailing"
   },
   {
    "id": 4,
@@ -288,10 +303,22 @@
     "A5079303427",
     "A5086101478"
    ],
-   "label": null
+   "label": "Staggered Difference-in-Differences"
   },
   {
    "id": 5,
+   "members": [
+    "A5007928041",
+    "A5015562060",
+    "A5032695564",
+    "A5035169240",
+    "A5045190825",
+    "A5069030197"
+   ],
+   "label": "Multichannel Retailing"
+  },
+  {
+   "id": 6,
    "members": [
     "A5037977205",
     "A5083851284",
@@ -300,10 +327,10 @@
     "A5099118365",
     "A5111228478"
    ],
-   "label": null
+   "label": "Staggered Difference-in-Differences"
   },
   {
-   "id": 6,
+   "id": 7,
    "members": [
     "A5025535073",
     "A5033490507",
@@ -312,10 +339,10 @@
     "A5079651101",
     "A5100748877"
    ],
-   "label": null
+   "label": "Multichannel Retailing"
   },
   {
-   "id": 7,
+   "id": 8,
    "members": [
     "A5040137288",
     "A5059863078",
@@ -323,37 +350,27 @@
     "A5072143834",
     "A5072651226"
    ],
-   "label": "Aarhus University"
+   "label": "Metaverse Retail"
   },
   {
-   "id": 8,
+   "id": 9,
    "members": [
     "A5005856943",
     "A5011057478",
     "A5037070870",
     "A5065572995"
    ],
-   "label": "The University of Texas at Dallas"
+   "label": "Multichannel Retailing"
   },
   {
-   "id": 9,
+   "id": 10,
    "members": [
     "A5010718663",
     "A5047109192",
     "A5076533532",
     "A5110939272"
    ],
-   "label": null
-  },
-  {
-   "id": 10,
-   "members": [
-    "A5004543242",
-    "A5035656411",
-    "A5042093866",
-    "A5051762979"
-   ],
-   "label": "World Bank"
+   "label": "Technology Adoption Effects"
   },
   {
    "id": 11,
@@ -363,7 +380,7 @@
     "A5100628443",
     "A5100779226"
    ],
-   "label": null
+   "label": "Multichannel Retailing"
   },
   {
    "id": 12,
@@ -372,16 +389,16 @@
     "A5060513804",
     "A5061755779"
    ],
-   "label": null
+   "label": "Staggered Difference-in-Differences"
   },
   {
    "id": 13,
    "members": [
-    "A5032695564",
-    "A5045190825",
-    "A5069030197"
+    "A5013812138",
+    "A5040262557",
+    "A5087174731"
    ],
-   "label": "Georgetown University"
+   "label": "Multichannel Retailing"
   },
   {
    "id": 14,
@@ -390,60 +407,61 @@
     "A5088644141",
     "A5103294584"
    ],
-   "label": "Hefei University of Technology"
+   "label": "Multichannel Retailing"
   },
   {
    "id": 15,
+   "members": [
+    "A5004543242",
+    "A5035656411",
+    "A5051762979"
+   ],
+   "label": "Technology Adoption Effects"
+  },
+  {
+   "id": 16,
    "members": [
     "A5029134161",
     "A5040198507",
     "A5050954263"
    ],
-   "label": "Université Libre de Bruxelles"
+   "label": "Technology Adoption Effects"
   },
   {
-   "id": 16,
+   "id": 17,
    "members": [
     "A5009696015",
     "A5020344688",
     "A5101157508"
    ],
-   "label": null
+   "label": "Staggered Difference-in-Differences"
   },
   {
-   "id": 17,
+   "id": 18,
    "members": [
     "A5026916551",
     "A5039639610",
     "A5064608916"
    ],
-   "label": "Macquarie University"
+   "label": "Metaverse Retail"
   },
   {
-   "id": 18,
+   "id": 19,
    "members": [
     "A5017470301",
     "A5088613803",
     "A5090791456"
    ],
-   "label": null
+   "label": "Store Network Density"
   },
   {
-   "id": 19,
+   "id": 20,
    "members": [
     "A5019018948",
     "A5034010063",
     "A5069480452"
    ],
-   "label": null
-  },
-  {
-   "id": 20,
-   "members": [
-    "A5007928041",
-    "A5015562060"
-   ],
-   "label": null
+   "label": "Technology Adoption Effects"
   },
   {
    "id": 21,
@@ -451,7 +469,7 @@
     "A5011966983",
     "A5027760791"
    ],
-   "label": null
+   "label": "Multichannel Retailing"
   },
   {
    "id": 22,
@@ -459,7 +477,7 @@
     "A5002976366",
     "A5061551684"
    ],
-   "label": null
+   "label": "Technology Adoption Effects"
   },
   {
    "id": 23,
@@ -467,123 +485,139 @@
     "A5046502368",
     "A5102916662"
    ],
-   "label": null
+   "label": "Staggered Difference-in-Differences"
   },
   {
    "id": 24,
    "members": [
-    "A5055506224",
-    "A5063196993"
+    "A5065624970",
+    "A5084035552"
    ],
-   "label": null
+   "label": "Metaverse Retail"
   },
   {
    "id": 25,
    "members": [
-    "A5080919684",
-    "A5101669422"
+    "A5055506224",
+    "A5063196993"
    ],
-   "label": null
+   "label": "Technology Adoption Effects"
   },
   {
    "id": 26,
    "members": [
-    "A5024660472",
-    "A5100376654"
+    "A5080919684",
+    "A5101669422"
    ],
-   "label": null
+   "label": "Technology Adoption Effects"
   },
   {
    "id": 27,
    "members": [
-    "A5036390484",
-    "A5053171751"
+    "A5024660472",
+    "A5100376654"
    ],
-   "label": null
+   "label": "Metaverse Retail"
   },
   {
    "id": 28,
    "members": [
-    "A5041769444"
+    "A5042093866",
+    "A5083046136"
    ],
-   "label": null
+   "label": "Technology Adoption Effects"
   },
   {
    "id": 29,
    "members": [
-    "A5084771969"
+    "A5036390484",
+    "A5053171751"
    ],
-   "label": null
+   "label": "Store Network Density"
   },
   {
    "id": 30,
    "members": [
-    "A5112761654"
+    "A5041769444"
    ],
-   "label": null
+   "label": "Staggered Difference-in-Differences"
   },
   {
    "id": 31,
    "members": [
-    "A5053358857"
+    "A5084771969"
    ],
-   "label": null
+   "label": "Staggered Difference-in-Differences"
   },
   {
    "id": 32,
    "members": [
-    "A5000486871"
+    "A5112761654"
    ],
-   "label": null
+   "label": "Multichannel Retailing"
   },
   {
    "id": 33,
    "members": [
-    "A5088601660"
+    "A5046622698"
    ],
-   "label": null
+   "label": "Multichannel Retailing"
   },
   {
    "id": 34,
    "members": [
-    "A5101844600"
+    "A5041342550"
    ],
-   "label": null
+   "label": "Multichannel Retailing"
   },
   {
    "id": 35,
    "members": [
-    "A5061369322"
+    "A5053358857"
    ],
-   "label": null
+   "label": "Multichannel Retailing"
   },
   {
    "id": 36,
    "members": [
-    "A5034516992"
+    "A5088601660"
    ],
-   "label": null
+   "label": "Metaverse Retail"
   },
   {
    "id": 37,
    "members": [
-    "A5046865751"
+    "A5101844600"
    ],
-   "label": null
+   "label": "Staggered Difference-in-Differences"
   },
   {
    "id": 38,
    "members": [
-    "A5054099028"
+    "A5061369322"
    ],
-   "label": null
+   "label": "Technology Adoption Effects"
   },
   {
    "id": 39,
    "members": [
-    "A5054886175"
+    "A5046865751"
    ],
-   "label": null
+   "label": "Staggered Difference-in-Differences"
+  },
+  {
+   "id": 40,
+   "members": [
+    "A5057258114"
+   ],
+   "label": "Store Network Density"
+  },
+  {
+   "id": 41,
+   "members": [
+    "A5054099028"
+   ],
+   "label": "Metaverse Retail"
   }
  ],
  "coauthor_edges": [
@@ -616,6 +650,21 @@
    "A5002976366",
    "A5061551684",
    4
+  ],
+  [
+   "A5003885286",
+   "A5019103864",
+   2
+  ],
+  [
+   "A5003885286",
+   "A5035528981",
+   1
+  ],
+  [
+   "A5003885286",
+   "A5039382653",
+   3
   ],
   [
    "A5003959415",
@@ -685,6 +734,11 @@
   [
    "A5007928041",
    "A5015562060",
+   1
+  ],
+  [
+   "A5007928041",
+   "A5035169240",
    1
   ],
   [
@@ -761,6 +815,21 @@
    "A5011966983",
    "A5027760791",
    1
+  ],
+  [
+   "A5013812138",
+   "A5040262557",
+   4
+  ],
+  [
+   "A5013812138",
+   "A5087174731",
+   2
+  ],
+  [
+   "A5015562060",
+   "A5035169240",
+   4
   ],
   [
    "A5016032460",
@@ -904,6 +973,11 @@
   ],
   [
    "A5032695564",
+   "A5035169240",
+   1
+  ],
+  [
+   "A5032695564",
    "A5045190825",
    3
   ],
@@ -1028,6 +1102,16 @@
    2
   ],
   [
+   "A5040262557",
+   "A5087174731",
+   12
+  ],
+  [
+   "A5042093866",
+   "A5083046136",
+   12
+  ],
+  [
    "A5042697085",
    "A5046773689",
    2
@@ -1131,6 +1215,11 @@
    "A5060513804",
    "A5061755779",
    3
+  ],
+  [
+   "A5065624970",
+   "A5084035552",
+   2
   ],
   [
    "A5067083366",
@@ -1278,11 +1367,12 @@
   {
    "id": "A5043376121",
    "name": "Борусяк Кирилл Константинович",
-   "institution": "National Bureau of Economic Research",
+   "institution": "University of California, Berkeley",
    "fit": {
     "a5": 1.0
    },
    "fit_best": 1.0,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1293,8 +1383,8 @@
     "recent_papers": 15,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
    },
    "circle": 12,
    "conflict": null,
@@ -1308,28 +1398,29 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W3197062812",
-     "title": "Revisiting Event Study Designs: Robust and Efficient Estimation",
-     "year": 2021,
-     "sim": 0.902
-    },
-    {
-     "aspect": "a5",
      "work_id": "W3148290929",
      "title": "Non-random exposure to exogenous shocks: theory and applications",
      "year": 2020,
      "sim": 0.809
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3185666761",
+     "title": "DID_IMPUTATION: Stata module to perform treatment effect estimation and pre-trend testing in event studies",
+     "year": 2021,
+     "sim": 0.795
     }
    ]
   },
   {
    "id": "A5061755779",
    "name": "Jann Spiess",
-   "institution": "University of Glasgow",
+   "institution": "Stanford University",
    "fit": {
     "a5": 1.0
    },
    "fit_best": 1.0,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1355,17 +1446,17 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W3197062812",
-     "title": "Revisiting Event Study Designs: Robust and Efficient Estimation",
-     "year": 2021,
-     "sim": 0.902
-    },
-    {
-     "aspect": "a5",
      "work_id": "W3143482031",
      "title": "A Design-Based Perspective on Synthetic Control Methods",
      "year": 2023,
      "sim": 0.781
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4388276142",
+     "title": "Personalized Assignment to One of Many Treatment Arms via Regularized and Clustered Joint Assignment Forests",
+     "year": 2023,
+     "sim": 0.759
     }
    ]
   },
@@ -1377,6 +1468,7 @@
     "a5": 0.955
    },
    "fit_best": 0.955,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1390,7 +1482,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 28,
+   "circle": 30,
    "conflict": null,
    "evidence": [
     {
@@ -1412,6 +1504,7 @@
     "a4": 0.556
    },
    "fit_best": 0.944,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2",
@@ -1424,10 +1517,10 @@
     "recent_papers": 18,
     "last_author_share": 0.29,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "VIP, Associate Professor",
     "note": null
    },
-   "circle": 7,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1464,6 +1557,7 @@
     "a4": 0.671
    },
    "fit_best": 0.944,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4",
@@ -1475,12 +1569,12 @@
     "first_year": 2005,
     "career_years": 19,
     "recent_papers": 19,
-    "last_author_share": 0.33,
+    "last_author_share": 0.29,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "VIP, Professor",
     "note": null
    },
-   "circle": 7,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1517,6 +1611,7 @@
     "a4": 0.524
    },
    "fit_best": 0.944,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2",
@@ -1530,10 +1625,10 @@
     "recent_papers": 19,
     "last_author_share": 0.08,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "VIP, Associate Professor",
     "note": null
    },
-   "circle": 7,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1567,6 +1662,7 @@
     "a1": 0.942
    },
    "fit_best": 0.942,
+   "whole_rank": 1,
    "aspects_covered": [
     "a1"
    ],
@@ -1580,7 +1676,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1614,6 +1710,7 @@
     "a5": 0.932
    },
    "fit_best": 0.932,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1622,12 +1719,12 @@
     "first_year": 1986,
     "career_years": 38,
     "recent_papers": 29,
-    "last_author_share": 0.85,
+    "last_author_share": 0.86,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "University Distinguished Professor",
     "note": null
    },
-   "circle": 29,
+   "circle": 31,
    "conflict": null,
    "evidence": [
     {
@@ -1661,6 +1758,7 @@
     "a5": 0.924
    },
    "fit_best": 0.924,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1671,7 +1769,7 @@
     "recent_papers": 13,
     "last_author_share": 0.52,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": "possible merged profile: 2 paper(s) in 2001-2008, then none until 2015; career counted from 2015"
    },
    "circle": 4,
@@ -1708,6 +1806,7 @@
     "a5": 0.911
    },
    "fit_best": 0.911,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1757,6 +1856,7 @@
     "a4": 0.708
    },
    "fit_best": 0.91,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a4",
@@ -1772,7 +1872,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 30,
+   "circle": 32,
    "conflict": null,
    "evidence": [
     {
@@ -1808,6 +1908,7 @@
     "a4": 0.653
    },
    "fit_best": 0.904,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4",
@@ -1820,10 +1921,10 @@
     "recent_papers": 1,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor of Marketing",
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1832,6 +1933,60 @@
      "title": "The merchants of meta: A research agenda to understand the future of retailing in the metaverse",
      "year": 2023,
      "sim": 0.856
+    }
+   ]
+  },
+  {
+   "id": "A5046622698",
+   "name": "Xin Tian",
+   "institution": "Chinese Academy of Sciences",
+   "fit": {
+    "a1": 0.436,
+    "a2": 0.904,
+    "a3": 0.452,
+    "a4": 0.709
+   },
+   "fit_best": 0.904,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a2",
+    "a4",
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 25,
+    "last_author_share": 0.32,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": "possible merged profile: 2 paper(s) in 2001-2002, then none until 2009; career counted from 2009"
+   },
+   "circle": 33,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3202051944",
+     "title": "The Effect of Online Channel Addition on Store Performance: Empirical Evidence from Chinese Chain Retailers",
+     "year": 2021,
+     "sim": 0.883
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4394745903",
+     "title": "Product assortment and online sales in community group-buying channel: Evidence from a convenience store chain",
+     "year": 2024,
+     "sim": 0.822
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4210461105",
+     "title": "Impact of IT Capability on Inventory Management: An Empirical Study",
+     "year": 2022,
+     "sim": 0.745
     }
    ]
   },
@@ -1845,6 +2000,7 @@
     "a4": 0.486
    },
    "fit_best": 0.9,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2",
@@ -1857,10 +2013,10 @@
     "recent_papers": 3,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "PHD, PhD Fellow",
     "note": "possible merged profile: 1 paper(s) in 2002, then none until 2023; career counted from 2023"
    },
-   "circle": 7,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1894,6 +2050,7 @@
     "a5": 0.891
    },
    "fit_best": 0.891,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1902,7 +2059,7 @@
     "first_year": 2006,
     "career_years": 18,
     "recent_papers": 29,
-    "last_author_share": 0.63,
+    "last_author_share": 0.67,
     "supervises": 4,
     "orcid_title": null,
     "note": null
@@ -1919,29 +2076,30 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4388647944",
-     "title": "Designing Difference in Difference Studies With Staggered Treatment Adoption: Key Concepts and Practical Guidelines",
-     "year": 2023,
-     "sim": 0.861
-    },
-    {
-     "aspect": "a5",
      "work_id": "W4366351967",
      "title": "The validity of causal claims with repeated measures designs: A within-study comparison evaluation of differences-in-differences and the comparative interrupted time series",
      "year": 2023,
      "sim": 0.809
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4391116639",
+     "title": "Stacked Difference-in-Differences",
+     "year": 2024,
+     "sim": 0.755
     }
    ]
   },
   {
    "id": "A5100359193",
    "name": "Juan Chen",
-   "institution": "University of Miami",
+   "institution": "Anhui University of Finance and Economics",
    "fit": {
     "a1": 0.886,
     "a3": 0.408
    },
    "fit_best": 0.886,
+   "whole_rank": 1,
    "aspects_covered": [
     "a1",
     "a3"
@@ -1950,13 +2108,13 @@
    "seniority": {
     "first_year": 1997,
     "career_years": 27,
-    "recent_papers": 30,
-    "last_author_share": 0.23,
+    "recent_papers": 35,
+    "last_author_share": 0.2,
     "supervises": 3,
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1990,6 +2148,7 @@
     "a5": 0.848
    },
    "fit_best": 0.848,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1998,9 +2157,9 @@
     "first_year": 2014,
     "career_years": 10,
     "recent_papers": 23,
-    "last_author_share": 0.1,
+    "last_author_share": 0.09,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
    "circle": 4,
@@ -2015,17 +2174,17 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4388647944",
-     "title": "Designing Difference in Difference Studies With Staggered Treatment Adoption: Key Concepts and Practical Guidelines",
-     "year": 2023,
-     "sim": 0.861
-    },
-    {
-     "aspect": "a5",
      "work_id": "W4391116639",
      "title": "Stacked Difference-in-Differences",
      "year": 2024,
      "sim": 0.755
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4288421076",
+     "title": "Simulated power analyses for observational studies: An application to the Affordable Care Act Medicaid expansion",
+     "year": 2022,
+     "sim": 0.737
     }
    ]
   },
@@ -2037,6 +2196,7 @@
     "a5": 0.848
    },
    "fit_best": 0.848,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2062,28 +2222,29 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4388647944",
-     "title": "Designing Difference in Difference Studies With Staggered Treatment Adoption: Key Concepts and Practical Guidelines",
-     "year": 2023,
-     "sim": 0.861
-    },
-    {
-     "aspect": "a5",
      "work_id": "W4391116639",
      "title": "Stacked Difference-in-Differences",
      "year": 2024,
      "sim": 0.755
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4396849311",
+     "title": "Pricing Innovation in Surgical Care Markets",
+     "year": 2024,
+     "sim": 0.702
     }
    ]
   },
   {
    "id": "A5007008729",
    "name": "Filipe Gama",
-   "institution": "Czech Technical University in Prague",
+   "institution": "Tampere University",
    "fit": {
     "a1": 0.841
    },
    "fit_best": 0.841,
+   "whole_rank": 5,
    "aspects_covered": [
     "a1"
    ],
@@ -2097,7 +2258,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -2131,6 +2292,7 @@
     "a1": 0.841
    },
    "fit_best": 0.841,
+   "whole_rank": 5,
    "aspects_covered": [
     "a1"
    ],
@@ -2141,10 +2303,10 @@
     "recent_papers": 8,
     "last_author_share": 0.11,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Postdoctoral Researcher",
     "note": null
    },
-   "circle": 3,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -2178,6 +2340,7 @@
     "a5": 0.833
    },
    "fit_best": 0.833,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2218,6 +2381,60 @@
    ]
   },
   {
+   "id": "A5013812138",
+   "name": "Marta Frasquet",
+   "institution": "Universitat de València",
+   "fit": {
+    "a1": 0.47,
+    "a2": 0.832,
+    "a3": 0.41,
+    "a4": 0.619
+   },
+   "fit_best": 0.832,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a2",
+    "a4",
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 27,
+    "recent_papers": 10,
+    "last_author_share": 0.41,
+    "supervises": 6,
+    "orcid_title": "Full Professor (Catedrática de Universidad)",
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3109043709",
+     "title": "Online channel adoption in supermarket retailing",
+     "year": 2020,
+     "sim": 0.853
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3171859714",
+     "title": "Competitive (versus loyal) showrooming: An application of the push-pull-mooring framework",
+     "year": 2021,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3130331978",
+     "title": "Omnichannel retailer brand experience: conceptualisation and proposal of a comprehensive scale",
+     "year": 2021,
+     "sim": 0.751
+    }
+   ]
+  },
+  {
    "id": "A5032695564",
    "name": "Fei Gao",
    "institution": "Indiana University Bloomington",
@@ -2227,6 +2444,7 @@
     "a4": 0.656
    },
    "fit_best": 0.827,
+   "whole_rank": 15,
    "aspects_covered": [
     "a2",
     "a4",
@@ -2242,7 +2460,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -2271,11 +2489,12 @@
   {
    "id": "A5039382653",
    "name": "Juho Hamari",
-   "institution": "Ritsumeikan University",
+   "institution": "Tampere University",
    "fit": {
     "a1": 0.815
    },
    "fit_best": 0.815,
+   "whole_rank": 1,
    "aspects_covered": [
     "a1"
    ],
@@ -2283,13 +2502,13 @@
    "seniority": {
     "first_year": 2009,
     "career_years": 15,
-    "recent_papers": 30,
-    "last_author_share": 0.6,
-    "supervises": 5,
-    "orcid_title": null,
+    "recent_papers": 196,
+    "last_author_share": 0.69,
+    "supervises": 29,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 3,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -2316,6 +2535,49 @@
    ]
   },
   {
+   "id": "A5041342550",
+   "name": "Zhe Rong",
+   "institution": "Guangzhou University",
+   "fit": {
+    "a2": 0.814,
+    "a4": 0.561
+   },
+   "fit_best": 0.814,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a2",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 34,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4313452676",
+     "title": "Effects of cross-platform multichannel shopping on online customer–firm relationship length, depth, and breadth: An empirical investigation",
+     "year": 2023,
+     "sim": 0.872
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3193807081",
+     "title": "Online channel expansion strategy: An empirical investigation",
+     "year": 2021,
+     "sim": 0.714
+    }
+   ]
+  },
+  {
    "id": "A5088644141",
    "name": "Xiaojian Hu",
    "institution": "Hefei University of Technology",
@@ -2325,6 +2587,7 @@
     "a4": 0.52
    },
    "fit_best": 0.801,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a4",
@@ -2377,6 +2640,7 @@
     "a4": 0.703
    },
    "fit_best": 0.796,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a4",
@@ -2393,7 +2657,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2428,6 +2692,7 @@
     "a4": 0.51
    },
    "fit_best": 0.796,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a4"
@@ -2442,7 +2707,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 6,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -2455,100 +2720,108 @@
    ]
   },
   {
-   "id": "A5074270208",
-   "name": "Ju Zhao",
-   "institution": "Hefei University of Technology",
+   "id": "A5040262557",
+   "name": "Marco Ieva",
+   "institution": "University of Parma",
    "fit": {
-    "a2": 0.781,
-    "a4": 0.518
+    "a1": 0.458,
+    "a2": 0.784,
+    "a3": 0.431,
+    "a4": 0.575
    },
-   "fit_best": 0.781,
+   "fit_best": 0.784,
+   "whole_rank": 25,
    "aspects_covered": [
     "a2",
-    "a4"
+    "a4",
+    "a1",
+    "a3"
    ],
-   "band": "senior",
+   "band": "mid",
    "seniority": {
-    "first_year": 2005,
-    "career_years": 19,
-    "recent_papers": 4,
-    "last_author_share": 0.0,
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 19,
+    "last_author_share": 0.4,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 14,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a2",
-     "work_id": "W4304997602",
-     "title": "Can in-store recommendations for online-substitutive products integrate online and offline channels?",
-     "year": 2022,
-     "sim": 0.841
+     "work_id": "W3109043709",
+     "title": "Online channel adoption in supermarket retailing",
+     "year": 2020,
+     "sim": 0.853
     },
     {
      "aspect": "a4",
-     "work_id": "W3106776222",
-     "title": "Store brand introduction and quantity decision under asymmetric cost information in a retailer-led supply chain",
-     "year": 2020,
-     "sim": 0.749
+     "work_id": "W3201173693",
+     "title": "I read, therefore I buy? Analyzing the impact of flyer distribution and readership on purchase behaviour",
+     "year": 2021,
+     "sim": 0.755
     },
     {
-     "aspect": "a2",
-     "work_id": "W4317500251",
-     "title": "Impacts of Platform’s Omnichannel Coupons on Multichannel Suppliers",
-     "year": 2023,
-     "sim": 0.814
+     "aspect": "a1",
+     "work_id": "W3186985102",
+     "title": "Managing Online Touchpoints for a Consistent Customer Experience: Cases from Fashion Retailing",
+     "year": 2021,
+     "sim": 0.758
     }
    ]
   },
   {
-   "id": "A5103294584",
-   "name": "Ju Qiu",
-   "institution": "Anhui Jianzhu University",
+   "id": "A5087174731",
+   "name": "Cristina Ziliani",
+   "institution": "University of Parma",
    "fit": {
-    "a2": 0.781,
-    "a4": 0.486
+    "a1": 0.496,
+    "a2": 0.784,
+    "a4": 0.577
    },
-   "fit_best": 0.781,
+   "fit_best": 0.784,
+   "whole_rank": 25,
    "aspects_covered": [
     "a2",
-    "a4"
+    "a4",
+    "a1"
    ],
-   "band": "early",
+   "band": "senior",
    "seniority": {
-    "first_year": 2020,
-    "career_years": 4,
-    "recent_papers": 5,
-    "last_author_share": 0.38,
-    "supervises": 1,
+    "first_year": 1994,
+    "career_years": 30,
+    "recent_papers": 11,
+    "last_author_share": 0.53,
+    "supervises": 0,
     "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 2011, then none until 2020; career counted from 2020"
+    "note": null
    },
-   "circle": 14,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a2",
-     "work_id": "W4304997602",
-     "title": "Can in-store recommendations for online-substitutive products integrate online and offline channels?",
-     "year": 2022,
-     "sim": 0.841
+     "work_id": "W3109043709",
+     "title": "Online channel adoption in supermarket retailing",
+     "year": 2020,
+     "sim": 0.853
     },
     {
      "aspect": "a4",
-     "work_id": "W4317500251",
-     "title": "Impacts of Platform’s Omnichannel Coupons on Multichannel Suppliers",
-     "year": 2023,
-     "sim": 0.744
+     "work_id": "W3201173693",
+     "title": "I read, therefore I buy? Analyzing the impact of flyer distribution and readership on purchase behaviour",
+     "year": 2021,
+     "sim": 0.755
     },
     {
-     "aspect": "a2",
-     "work_id": "W4296143999",
-     "title": "Impacts of Cross-Channel Recommendation for Online-Niche Products",
-     "year": 2022,
-     "sim": 0.803
+     "aspect": "a1",
+     "work_id": "W7248631856",
+     "title": "BRAND AUTHENTICITY AND OMNICHANNEL RETAILING: CONCEPTUAL DISSONANCE AND EMERGING RESEARCH DIRECTIONS",
+     "year": 2021,
+     "sim": 0.761
     }
    ]
   },
@@ -2561,6 +2834,7 @@
     "a4": 0.772
    },
    "fit_best": 0.772,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a2"
@@ -2575,7 +2849,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 20,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -2587,10 +2861,10 @@
     },
     {
      "aspect": "a2",
-     "work_id": "W3183300660",
-     "title": "Scalability in Platforms for Local Groceries: An Examination of Indirect Network Economies",
-     "year": 2022,
-     "sim": 0.799
+     "work_id": "W3008086478",
+     "title": "The impact of disclosing inventory‐scarcity messages on sales in online retailing",
+     "year": 2020,
+     "sim": 0.791
     },
     {
      "aspect": "a4",
@@ -2609,6 +2883,7 @@
     "a3": 0.767
    },
    "fit_best": 0.767,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2622,7 +2897,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2657,6 +2932,7 @@
     "a5": 0.421
    },
    "fit_best": 0.766,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5"
@@ -2668,10 +2944,10 @@
     "recent_papers": 15,
     "last_author_share": 0.07,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 9,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2706,6 +2982,7 @@
     "a5": 0.416
    },
    "fit_best": 0.766,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5"
@@ -2717,10 +2994,10 @@
     "recent_papers": 12,
     "last_author_share": 0.14,
     "supervises": 1,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Senior Research Associate",
+    "note": "ORCID title 'Senior Research Associate' does not fit a senior band; the profile may merge two people"
    },
-   "circle": 9,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2749,7 +3026,7 @@
   {
    "id": "A5005856943",
    "name": "Dinesh Kumar Gauri",
-   "institution": "University at Buffalo, State University of New York",
+   "institution": "University of Arkansas at Fayetteville",
    "fit": {
     "a1": 0.708,
     "a2": 0.763,
@@ -2757,6 +3034,7 @@
     "a4": 0.691
    },
    "fit_best": 0.763,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -2773,7 +3051,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2809,6 +3087,7 @@
     "a4": 0.715
    },
    "fit_best": 0.762,
+   "whole_rank": 12,
    "aspects_covered": [
     "a2",
     "a4",
@@ -2821,10 +3100,10 @@
     "recent_papers": 8,
     "last_author_share": 0.58,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Professor of Marketing",
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -2851,106 +3130,6 @@
    ]
   },
   {
-   "id": "A5045190825",
-   "name": "Shiliang Cui",
-   "institution": "Georgetown University",
-   "fit": {
-    "a2": 0.762,
-    "a4": 0.629
-   },
-   "fit_best": 0.762,
-   "aspects_covered": [
-    "a2",
-    "a4"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2010,
-    "career_years": 14,
-    "recent_papers": 22,
-    "last_author_share": 0.3,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 13,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a2",
-     "work_id": "W3135921809",
-     "title": "The Effect of Multichannel and Omnichannel Retailing on Physical Stores",
-     "year": 2021,
-     "sim": 0.884
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4380046730",
-     "title": "The role of product and market information in an online marketplace",
-     "year": 2023,
-     "sim": 0.741
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W3186975035",
-     "title": "Faster shipping or lower prices? Gender difference in online shipping",
-     "year": 2021,
-     "sim": 0.731
-    }
-   ]
-  },
-  {
-   "id": "A5037070870",
-   "name": "Gonca Soysal",
-   "institution": "University of Arkansas at Fayetteville",
-   "fit": {
-    "a1": 0.492,
-    "a2": 0.748,
-    "a4": 0.597
-   },
-   "fit_best": 0.748,
-   "aspects_covered": [
-    "a2",
-    "a4",
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2008,
-    "career_years": 16,
-    "recent_papers": 3,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 8,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a2",
-     "work_id": "W4212812394",
-     "title": "Online and offline retailing: What we know and directions for future research",
-     "year": 2022,
-     "sim": 0.849
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4285601298",
-     "title": "Multichannel customer purchase behavior and long tail effects in the fashion goods market",
-     "year": 2022,
-     "sim": 0.76
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3111024827",
-     "title": "Forging meaningful consumer-brand relationships through creative merchandise offerings and innovative merchandising strategies",
-     "year": 2020,
-     "sim": 0.751
-    }
-   ]
-  },
-  {
    "id": "A5053358857",
    "name": "Thomas Wieland",
    "institution": "Karlsruhe Institute of Technology",
@@ -2960,6 +3139,7 @@
     "a4": 0.684
    },
    "fit_best": 0.74,
+   "whole_rank": 11,
    "aspects_covered": [
     "a2",
     "a4",
@@ -2972,10 +3152,10 @@
     "recent_papers": 5,
     "last_author_share": null,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Data Scientist",
     "note": null
    },
-   "circle": 31,
+   "circle": 35,
    "conflict": null,
    "evidence": [
     {
@@ -3010,6 +3190,7 @@
     "a4": 0.737
    },
    "fit_best": 0.737,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a2"
@@ -3024,7 +3205,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 20,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -3047,6 +3228,7 @@
     "a4": 0.57
    },
    "fit_best": 0.732,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a4",
@@ -3063,7 +3245,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 2 paper(s) in 2000-2001, then none until 2007; career counted from 2007"
    },
-   "circle": 6,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -3100,6 +3282,7 @@
     "a4": 0.57
    },
    "fit_best": 0.732,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a4",
@@ -3113,10 +3296,10 @@
     "recent_papers": 6,
     "last_author_share": 0.22,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor (Senior Lecturer)",
     "note": null
    },
-   "circle": 6,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -3152,6 +3335,7 @@
     "a4": 0.657
    },
    "fit_best": 0.728,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a4",
@@ -3164,7 +3348,7 @@
     "recent_papers": 15,
     "last_author_share": 0.22,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 21,
@@ -3201,6 +3385,7 @@
     "a3": 0.726
    },
    "fit_best": 0.726,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3211,7 +3396,7 @@
     "recent_papers": 4,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Research Associate",
     "note": null
    },
    "circle": 22,
@@ -3248,6 +3433,7 @@
     "a3": 0.723
    },
    "fit_best": 0.723,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3295,6 +3481,7 @@
     "a3": 0.722
    },
    "fit_best": 0.722,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3303,12 +3490,12 @@
     "first_year": 2003,
     "career_years": 21,
     "recent_papers": 30,
-    "last_author_share": 0.57,
+    "last_author_share": 0.59,
     "supervises": 1,
-    "orcid_title": null,
-    "note": "possible merged profile: 4 paper(s) in 1991-1993, then none until 2003; career counted from 2003"
+    "orcid_title": "Tenured Assistant Professor/Senior Lecturer in Economics",
+    "note": "possible merged profile: 4 paper(s) in 1991-1993, then none until 2003; career counted from 2003; ORCID title 'Tenured Assistant Professor/Senior Lecturer in Economics' does not fit a senior band; the profile may merge two people"
    },
-   "circle": 9,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -3342,6 +3529,7 @@
     "a3": 0.72
    },
    "fit_best": 0.72,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3350,12 +3538,12 @@
     "first_year": 2001,
     "career_years": 23,
     "recent_papers": 22,
-    "last_author_share": 0.03,
+    "last_author_share": 0.15,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Senior Economist",
     "note": null
    },
-   "circle": 10,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -3389,6 +3577,7 @@
     "a3": 0.72
    },
    "fit_best": 0.72,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3397,12 +3586,12 @@
     "first_year": 2004,
     "career_years": 20,
     "recent_papers": 27,
-    "last_author_share": 0.4,
+    "last_author_share": 0.34,
     "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 10,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -3436,6 +3625,7 @@
     "a3": 0.72
    },
    "fit_best": 0.72,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3446,10 +3636,10 @@
     "recent_papers": 22,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Personal Docente e Investigador",
     "note": null
    },
-   "circle": 10,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -3476,57 +3666,6 @@
    ]
   },
   {
-   "id": "A5009924116",
-   "name": "Xueming Luo",
-   "institution": "Hunan University of Technology",
-   "fit": {
-    "a2": 0.712,
-    "a3": 0.433,
-    "a4": 0.549
-   },
-   "fit_best": 0.712,
-   "aspects_covered": [
-    "a2",
-    "a4",
-    "a3"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2001,
-    "career_years": 23,
-    "recent_papers": 12,
-    "last_author_share": 0.21,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 1,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a2",
-     "work_id": "W3034143956",
-     "title": "Complementarity and Cannibalization of Offline-to-Online Targeting: A Field Experiment on Omnichannel Commerce",
-     "year": 2020,
-     "sim": 0.84
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4383908615",
-     "title": "Estimating assortment size effects on platforms: Leveraging imperfect geographic targeting for causal inference",
-     "year": 2023,
-     "sim": 0.778
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4214609180",
-     "title": "When More is Less: Quality and Variety Trade‐off in Sharing Economy Platforms",
-     "year": 2022,
-     "sim": 0.742
-    }
-   ]
-  },
-  {
    "id": "A5029134161",
    "name": "Jacques Bughin",
    "institution": "Université Libre de Bruxelles",
@@ -3534,6 +3673,7 @@
     "a3": 0.695
    },
    "fit_best": 0.695,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3542,12 +3682,12 @@
     "first_year": 1990,
     "career_years": 34,
     "recent_papers": 23,
-    "last_author_share": 0.08,
-    "supervises": 0,
+    "last_author_share": 0.16,
+    "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 15,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -3584,6 +3724,7 @@
     "a4": 0.521
    },
    "fit_best": 0.666,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2",
@@ -3597,10 +3738,10 @@
     "recent_papers": 12,
     "last_author_share": 0.56,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Chair",
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -3627,9 +3768,54 @@
    ]
   },
   {
+   "id": "A5084035552",
+   "name": "Jean-Philippe Harrisson-Boudreau",
+   "institution": "Université du Québec à Montréal",
+   "fit": {
+    "a1": 0.655,
+    "a2": 0.421,
+    "a4": 0.407
+   },
+   "fit_best": 0.655,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 24,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385641594",
+     "title": "Adoption Potentials of Metaverse Omnichannel Retailing and Its Impact on Mass Customization Approaches",
+     "year": 2023,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3209094449",
+     "title": "Going Above and Beyond eCommerce in the Future Highly Virtualized World and Increasingly Digital Ecosystem",
+     "year": 2021,
+     "sim": 0.711
+    }
+   ]
+  },
+  {
    "id": "A5024660472",
    "name": "Kem Z.K. Zhang",
-   "institution": "Elon University",
+   "institution": "Lakehead University",
    "fit": {
     "a1": 0.561,
     "a2": 0.508,
@@ -3637,6 +3823,7 @@
     "a4": 0.437
    },
    "fit_best": 0.561,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2",
@@ -3653,7 +3840,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 26,
+   "circle": 27,
    "conflict": null,
    "evidence": [
     {
@@ -3680,55 +3867,54 @@
    ]
   },
   {
-   "id": "A5100376654",
-   "name": "Matthew Lee",
-   "institution": "Hong Kong Metropolitan University",
+   "id": "A5057258114",
+   "name": "Gerrit Heinemann",
+   "institution": "Hochschule Niederrhein",
    "fit": {
-    "a1": 0.448,
-    "a2": 0.423,
-    "a3": 0.431,
-    "a4": 0.417
+    "a1": 0.481,
+    "a2": 0.533,
+    "a4": 0.535
    },
-   "fit_best": 0.448,
+   "fit_best": 0.535,
+   "whole_rank": 4,
    "aspects_covered": [
-    "a1",
-    "a3",
+    "a4",
     "a2",
-    "a4"
+    "a1"
    ],
    "band": "senior",
    "seniority": {
-    "first_year": 1986,
-    "career_years": 38,
-    "recent_papers": 13,
-    "last_author_share": 0.64,
-    "supervises": 4,
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 39,
+    "last_author_share": 0.0,
+    "supervises": 0,
     "orcid_title": null,
-    "note": null
+    "note": "possible merged profile: 7 paper(s) in 1989-1999, then none until 2008; career counted from 2008"
    },
-   "circle": 26,
+   "circle": 40,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a1",
-     "work_id": "W4386262154",
-     "title": "Augmented reality in the metaverse market: the role of multimodal sensory interaction",
-     "year": 2023,
-     "sim": 0.786
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W3201827356",
-     "title": "Battles of mobile payment networks: The impacts of network structures, technology complementarities and institutional mechanisms on consumer loyalty",
-     "year": 2021,
-     "sim": 0.774
+     "aspect": "a4",
+     "work_id": "W4304949820",
+     "title": "From Stationary Retail to Intelligent Retail",
+     "year": 2022,
+     "sim": 0.78
     },
     {
      "aspect": "a2",
-     "work_id": "W3046310413",
-     "title": "Cross-Side Network Effects, Brand Equity, and Consumer Loyalty: Evidence from Mobile Payment Market",
-     "year": 2020,
-     "sim": 0.726
+     "work_id": "W4361795501",
+     "title": "Meta-Targeting and Business Ideas in Online Retailing",
+     "year": 2023,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4319878844",
+     "title": "Best Practices for AI in Retail: Also for Multisensory?",
+     "year": 2023,
+     "sim": 0.756
     }
    ]
   }
@@ -3738,5 +3924,22 @@
   "A5087620823": null,
   "A5101687894": null
  },
- "n_close": 112
+ "n_close": 121,
+ "truth_funnel": {
+  "A5086865466": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5087620823": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5101687894": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

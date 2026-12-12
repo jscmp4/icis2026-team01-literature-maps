@@ -1,0 +1,1356 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:52:18Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 436,
+  "people_scored": 30,
+  "cost_usd": 0.0,
+  "seconds": 0.6,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 232,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.07,
+   "embedding_only": 0.01,
+   "search_works_embed": 0.4,
+   "score": 0.08,
+   "entities": 0.13,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2026,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.64,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Digital platforms are increasingly leveraged to address social challenges in the financial sector. However, the fintech sector, particularly in developing economies, is inherently hybrid, creating distinct governance challenges. This study examined the applicability of generativity‐control governance literature to managing dual motives, a federated structure, and a trust‐based value orientation in hybrid fintech ecosystems. Drawing on the digital platform ecosystem governance literature as the theoretical foundation and the concept of holons from information ecology theory as the analytical lens, the study analysed interview data from 41 respondents representing the regulator, ecosystem orchestrator, fintech startups, financial institutions, incubators, and media in the Indian fintech ecosystem. It employed deductive reflexive thematic analysis to analyse the interview data and used secondary data to corroborate the findings. Accordingly, this study conceptualised complementors as holons exhibiting part‐whole behaviour, offering a novel theoretical explanation of how they maintain the generativity‐control balance and address governance challenges to achieve both economic and social outcomes simultaneously in hybrid fintech ecosystems. It also identified and defined three complementary governance mechanisms (demarcation, regulation, and legitimization) that address governance challenges associated with the ecosystem's motives, structure, and value orientation, respectively.",
+   "papers_found": 50,
+   "n_close": 28,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 28 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5027189504",
+   "A5038013541",
+   "A5062691608",
+   "A5034331794",
+   "A5082424929",
+   "A5083843533",
+   "A5003992026",
+   "A5053192762",
+   "A5037076936",
+   "A5082090590"
+  ]
+ },
+ "top_overall": [
+  "A5027189504",
+  "A5062691608",
+  "A5037076936",
+  "A5003992026",
+  "A5053192762",
+  "A5082424929",
+  "A5083843533",
+  "A5038013541",
+  "A5025879772",
+  "A5019756850",
+  "A5063293579",
+  "A5034331794",
+  "A5021286178",
+  "A5004386505",
+  "A5082090590",
+  "A5032504236",
+  "A5074773944",
+  "A5004596007",
+  "A5060683414",
+  "A5001446777"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5027189504"
+   ],
+   "covers": {
+    "a1": "A5027189504"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5027189504",
+    "A5038013541",
+    "A5062691608",
+    "A5037076936"
+   ],
+   "covers": {
+    "a1": "A5027189504"
+   },
+   "missing": [],
+   "early_pick": "A5037076936"
+  },
+  "collaborator": {
+   "members": [
+    "A5027189504"
+   ],
+   "covers": {
+    "a1": "A5027189504"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5004596007",
+    "A5028060128",
+    "A5060683414",
+    "A5066180740",
+    "A5073647207",
+    "A5136271869"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5003992026",
+    "A5004386505",
+    "A5053192762",
+    "A5062691608"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5025879772",
+    "A5063293579",
+    "A5082424929",
+    "A5083843533"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5001740323",
+    "A5038013541",
+    "A5100914023"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5034331794",
+    "A5051441410",
+    "A5082090590"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5001446777",
+    "A5032504236",
+    "A5074773944"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5019756850",
+    "A5027189504"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5021286178",
+    "A5037076936"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5078556719"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5001446777",
+   "A5032504236",
+   2
+  ],
+  [
+   "A5001446777",
+   "A5074773944",
+   5
+  ],
+  [
+   "A5001740323",
+   "A5038013541",
+   1
+  ],
+  [
+   "A5001740323",
+   "A5100914023",
+   2
+  ],
+  [
+   "A5003992026",
+   "A5004386505",
+   9
+  ],
+  [
+   "A5003992026",
+   "A5053192762",
+   4
+  ],
+  [
+   "A5003992026",
+   "A5062691608",
+   13
+  ],
+  [
+   "A5004386505",
+   "A5053192762",
+   3
+  ],
+  [
+   "A5004386505",
+   "A5062691608",
+   10
+  ],
+  [
+   "A5004596007",
+   "A5028060128",
+   2
+  ],
+  [
+   "A5004596007",
+   "A5060683414",
+   49
+  ],
+  [
+   "A5004596007",
+   "A5066180740",
+   2
+  ],
+  [
+   "A5004596007",
+   "A5073647207",
+   4
+  ],
+  [
+   "A5004596007",
+   "A5136271869",
+   2
+  ],
+  [
+   "A5019756850",
+   "A5027189504",
+   1
+  ],
+  [
+   "A5021286178",
+   "A5037076936",
+   1
+  ],
+  [
+   "A5025879772",
+   "A5063293579",
+   5
+  ],
+  [
+   "A5025879772",
+   "A5082424929",
+   3
+  ],
+  [
+   "A5025879772",
+   "A5083843533",
+   1
+  ],
+  [
+   "A5028060128",
+   "A5060683414",
+   2
+  ],
+  [
+   "A5028060128",
+   "A5066180740",
+   2
+  ],
+  [
+   "A5028060128",
+   "A5073647207",
+   2
+  ],
+  [
+   "A5028060128",
+   "A5136271869",
+   2
+  ],
+  [
+   "A5032504236",
+   "A5074773944",
+   2
+  ],
+  [
+   "A5034331794",
+   "A5051441410",
+   12
+  ],
+  [
+   "A5034331794",
+   "A5082090590",
+   4
+  ],
+  [
+   "A5038013541",
+   "A5100914023",
+   1
+  ],
+  [
+   "A5051441410",
+   "A5082090590",
+   3
+  ],
+  [
+   "A5053192762",
+   "A5062691608",
+   4
+  ],
+  [
+   "A5060683414",
+   "A5066180740",
+   2
+  ],
+  [
+   "A5060683414",
+   "A5073647207",
+   3
+  ],
+  [
+   "A5060683414",
+   "A5136271869",
+   2
+  ],
+  [
+   "A5063293579",
+   "A5082424929",
+   2
+  ],
+  [
+   "A5063293579",
+   "A5083843533",
+   1
+  ],
+  [
+   "A5066180740",
+   "A5073647207",
+   3
+  ],
+  [
+   "A5066180740",
+   "A5136271869",
+   3
+  ],
+  [
+   "A5073647207",
+   "A5136271869",
+   3
+  ],
+  [
+   "A5082424929",
+   "A5083843533",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5027189504",
+   "name": "Eric Brown",
+   "institution": "Corvinus University of Budapest",
+   "fit": {
+    "a1": 0.892
+   },
+   "fit_best": 0.892,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Associate Professor",
+    "note": "no papers 2023-2025"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3154357457",
+     "title": "Governing Fintech and Fintech as Governance: The Regulatory Sandbox, Riskwashing, and Disruptive Social Classification",
+     "year": 2021,
+     "sim": 0.853
+    }
+   ]
+  },
+  {
+   "id": "A5038013541",
+   "name": "G. W. Zheng",
+   "institution": "Zhejiang University",
+   "fit": {
+    "a1": 0.849
+   },
+   "fit_best": 0.849,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 1990-1996, then none until 2003; career counted from 2003; no papers 2023-2025"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3185754450",
+     "title": "Governance mechanisms implementation in the evolution of digital platforms: a case study of the Internet of Things platform",
+     "year": 2021,
+     "sim": 0.842
+    }
+   ]
+  },
+  {
+   "id": "A5062691608",
+   "name": "Stephan Aier",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a1": 0.839
+   },
+   "fit_best": 0.839,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 7,
+    "last_author_share": 0.23,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1970, then none until 2002; career counted from 2002"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4313010718",
+     "title": "Governance Mechanisms in Digital Platform Ecosystems: Addressing the Generativity-Control Tension",
+     "year": 2022,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7208442852",
+     "title": "Innovation at Risk? Regulatory Interventions and the Fragility of Digital Platform Ecosystem Performance",
+     "year": 2025,
+     "sim": 0.826
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3208205481",
+     "title": "Taming Complexity in Business Ecosystems: Investigating theRole of Platforms",
+     "year": 2021,
+     "sim": 0.807
+    }
+   ]
+  },
+  {
+   "id": "A5034331794",
+   "name": "Michael A. Urban",
+   "institution": "University of Oxford",
+   "fit": {
+    "a1": 0.829
+   },
+   "fit_best": 0.829,
+   "whole_rank": 21,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 6,
+    "last_author_share": 0.27,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4323035421",
+     "title": "“You should do what India does”: FinTech ecosystems in India reshaping the geography of finance",
+     "year": 2023,
+     "sim": 0.878
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393454761",
+     "title": "FinTech and financial instability. Is this time different?",
+     "year": 2024,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3205703528",
+     "title": "The Financial Geography of Resilience: A Case Study of Goldman Sachs",
+     "year": 2022,
+     "sim": 0.786
+    }
+   ]
+  },
+  {
+   "id": "A5082424929",
+   "name": "Barney C. C. Tan",
+   "institution": "UNSW Sydney",
+   "fit": {
+    "a1": 0.82
+   },
+   "fit_best": 0.82,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 15,
+    "last_author_share": 0.29,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404412039",
+     "title": "Frugal Fintech Ecosystem Development: A Resource Orchestration Perspective",
+     "year": 2024,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3195142762",
+     "title": "Novel mechanisms of scalability of financial services in an emerging market context: Insights from Indonesian Fintech Ecosystem",
+     "year": 2021,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4225139294",
+     "title": "The strategic options of fintech platforms: An overview and research agenda",
+     "year": 2022,
+     "sim": 0.804
+    }
+   ]
+  },
+  {
+   "id": "A5083843533",
+   "name": "Priyadharshini Muthukannan",
+   "institution": "Australian National University",
+   "fit": {
+    "a1": 0.813
+   },
+   "fit_best": 0.813,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3195142762",
+     "title": "Novel mechanisms of scalability of financial services in an emerging market context: Insights from Indonesian Fintech Ecosystem",
+     "year": 2021,
+     "sim": 0.833
+    }
+   ]
+  },
+  {
+   "id": "A5003992026",
+   "name": "Kazem Haki",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a1": 0.807
+   },
+   "fit_best": 0.807,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 14,
+    "last_author_share": 0.17,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4313010718",
+     "title": "Governance Mechanisms in Digital Platform Ecosystems: Addressing the Generativity-Control Tension",
+     "year": 2022,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3208205481",
+     "title": "Taming Complexity in Business Ecosystems: Investigating theRole of Platforms",
+     "year": 2021,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4307446502",
+     "title": "Dynamic capabilities for transitioning from product platform ecosystem to innovation platform ecosystem",
+     "year": 2022,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
+   "id": "A5053192762",
+   "name": "Nicola Staub",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a1": 0.803
+   },
+   "fit_best": 0.803,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4313010718",
+     "title": "Governance Mechanisms in Digital Platform Ecosystems: Addressing the Generativity-Control Tension",
+     "year": 2022,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4309750494",
+     "title": "Implementation of Platform Governance Mechanisms: Insights From a B2B Platform Ecosystem",
+     "year": 2022,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3173096645",
+     "title": "Evolution of B2B Platform Ecosystems: What Can Be Learned from Salesforce?",
+     "year": 2021,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5037076936",
+   "name": "Bernadett Deák",
+   "institution": "Aalborg University",
+   "fit": {
+    "a1": 0.771
+   },
+   "fit_best": 0.771,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 0,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3083623694",
+     "title": "Fintech – stick or carrot – in innovating and transforming a financial ecosystem: toward a typology of comfort zoning",
+     "year": 2021,
+     "sim": 0.823
+    }
+   ]
+  },
+  {
+   "id": "A5082090590",
+   "name": "Julien Migozzi",
+   "institution": "University of Oxford",
+   "fit": {
+    "a1": 0.763
+   },
+   "fit_best": 0.763,
+   "whole_rank": 21,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 14,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4323035421",
+     "title": "“You should do what India does”: FinTech ecosystems in India reshaping the geography of finance",
+     "year": 2023,
+     "sim": 0.878
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412141063",
+     "title": "SCORING HIGH, PAYING UP, GATING IN: Middle‐class Formation and Asset Inequalities under Digital Capitalism in South Africa",
+     "year": 2025,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7108369391",
+     "title": "Atlas de la Finance: Cartes et infographies",
+     "year": 2025,
+     "sim": 0.758
+    }
+   ]
+  },
+  {
+   "id": "A5004596007",
+   "name": "Anna Ilsøe",
+   "institution": "University of Copenhagen",
+   "fit": {
+    "a1": 0.749
+   },
+   "fit_best": 0.749,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 18,
+    "last_author_share": 0.27,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385063853",
+     "title": "Digital disruption diversified—FinTechs and the emergence of a coopetitive market ecosystem",
+     "year": 2023,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412266379",
+     "title": "The digital transformation of financial services markets and industrial relations:The case of Danish FinTech",
+     "year": 2022,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413340457",
+     "title": "Uncharted territories: Exploring employment relations in the FinTech (sub)sector in Denmark, Estonia, the Netherlands and Sweden",
+     "year": 2025,
+     "sim": 0.777
+    }
+   ]
+  },
+  {
+   "id": "A5025879772",
+   "name": "Carmen Leong",
+   "institution": "UNSW Sydney",
+   "fit": {
+    "a1": 0.729
+   },
+   "fit_best": 0.729,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 13,
+    "last_author_share": 0.25,
+    "supervises": 2,
+    "orcid_title": "Lecturer",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3195142762",
+     "title": "Novel mechanisms of scalability of financial services in an emerging market context: Insights from Indonesian Fintech Ecosystem",
+     "year": 2021,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4414056963",
+     "title": "Value co-creation in a digital ecosystem: Exploring autonomous co-creation in a digital influencer ecosystem",
+     "year": 2025,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401666696",
+     "title": "The dynamics, organisation and evolution of digital platforms and ecosystems",
+     "year": 2024,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5060683414",
+   "name": "Trine Pernille Larsen",
+   "institution": "University of Copenhagen",
+   "fit": {
+    "a1": 0.672
+   },
+   "fit_best": 0.672,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 23,
+    "last_author_share": 0.28,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385063853",
+     "title": "Digital disruption diversified—FinTechs and the emergence of a coopetitive market ecosystem",
+     "year": 2023,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413340457",
+     "title": "Uncharted territories: Exploring employment relations in the FinTech (sub)sector in Denmark, Estonia, the Netherlands and Sweden",
+     "year": 2025,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401606270",
+     "title": "With or without algorithms: managing the self-employed in the Danish platform economy",
+     "year": 2024,
+     "sim": 0.74
+    }
+   ]
+  },
+  {
+   "id": "A5063293579",
+   "name": "Felix Ter Chian Tan",
+   "institution": "UNSW Sydney",
+   "fit": {
+    "a1": 0.67
+   },
+   "fit_best": 0.67,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 27,
+    "recent_papers": 11,
+    "last_author_share": 0.18,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3195142762",
+     "title": "Novel mechanisms of scalability of financial services in an emerging market context: Insights from Indonesian Fintech Ecosystem",
+     "year": 2021,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401666696",
+     "title": "The dynamics, organisation and evolution of digital platforms and ecosystems",
+     "year": 2024,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4415754541",
+     "title": "When digital platforms enter informal sectors: work formalization and institutional change",
+     "year": 2025,
+     "sim": 0.754
+    }
+   ]
+  },
+  {
+   "id": "A5032504236",
+   "name": "Muhamad Rahmani Abduh",
+   "institution": "Universiti Brunei Darussalam",
+   "fit": {
+    "a1": 0.631
+   },
+   "fit_best": 0.631,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 26,
+    "last_author_share": 0.32,
+    "supervises": 7,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4315478429",
+     "title": "Exploring the development of Islamic fintech ecosystem in Indonesia: a text analytics",
+     "year": 2023,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7117588155",
+     "title": "Reformulating Islamic Digital Finance Regulation in the Contemporary Era: Toward Inclusive and Sustainable Development in Indonesia",
+     "year": 2025,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402239457",
+     "title": "The Impact of Digital Financial Inclusion on Bank Profitability: Evidence from Developing Countries",
+     "year": 2024,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5019756850",
+   "name": "Dóra Piroska",
+   "institution": "Central European University",
+   "fit": {
+    "a1": 0.606
+   },
+   "fit_best": 0.606,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 6,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3154357457",
+     "title": "Governing Fintech and Fintech as Governance: The Regulatory Sandbox, Riskwashing, and Disruptive Social Classification",
+     "year": 2021,
+     "sim": 0.853
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4322492928",
+     "title": "Mandate management: a field theory approach to the EBRD’s adaptive practice in Egypt",
+     "year": 2023,
+     "sim": 0.721
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285221875",
+     "title": "From Transition Bank to EU Neighborhood Policy Bank: EBRB’s Commitment Change in Egypt",
+     "year": 2022,
+     "sim": 0.693
+    }
+   ]
+  },
+  {
+   "id": "A5074773944",
+   "name": "Fahmi Ali Hudaefi",
+   "institution": "Muhammadiyah University of Surakarta",
+   "fit": {
+    "a1": 0.599
+   },
+   "fit_best": 0.599,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 12,
+    "last_author_share": 0.2,
+    "supervises": 1,
+    "orcid_title": "Lecturer",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4315478429",
+     "title": "Exploring the development of Islamic fintech ecosystem in Indonesia: a text analytics",
+     "year": 2023,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404251540",
+     "title": "A text analytics study on the alignment of an Indonesian Muslim community’s municipal corporation policy with Sustainable Development Goals",
+     "year": 2024,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7217294660",
+     "title": "Socioeconomic Issues in Zakat Microfinance Innovation: Evidence from Cyberspace",
+     "year": 2025,
+     "sim": 0.742
+    }
+   ]
+  },
+  {
+   "id": "A5004386505",
+   "name": "Robert Winter",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a1": 0.586
+   },
+   "fit_best": 0.586,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1974,
+    "career_years": 51,
+    "recent_papers": 25,
+    "last_author_share": 0.62,
+    "supervises": 8,
+    "orcid_title": "Full Professor",
+    "note": "possible merged profile: 1 paper(s) in 1901, then none until 1974; career counted from 1974"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407074423",
+     "title": "Leveraging Corporate Data Platforms: An Architectural Perspective",
+     "year": 2024,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404802402",
+     "title": "Governance globaler Prozess- und ERP-Harmonisierung in dezentralen Unternehmen",
+     "year": 2024,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399275591",
+     "title": "Generativity and Profitability on B2B Innovation Platforms: A Simulation-Based Theory Development",
+     "year": 2024,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5001446777",
+   "name": "M. Kabir Hassan",
+   "institution": "LSU New Orleans",
+   "fit": {
+    "a1": 0.534
+   },
+   "fit_best": 0.534,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1986,
+    "career_years": 39,
+    "recent_papers": 177,
+    "last_author_share": 0.18,
+    "supervises": 25,
+    "orcid_title": "Hibernia Professor of Economics and Finance",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4406713352",
+     "title": "Religion vs. ethics: Tail dependence between Sukuk, green bond, Islamic Fintech, and fourth industrial revolution assets",
+     "year": 2025,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412629695",
+     "title": "Research on related party transactions (RPTs): a systematic review and bibliometric analysis",
+     "year": 2025,
+     "sim": 0.751
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413439570",
+     "title": "The ripple effect: How subsidies transform firm behavior",
+     "year": 2025,
+     "sim": 0.738
+    }
+   ]
+  },
+  {
+   "id": "A5021286178",
+   "name": "Romeo V. Ţurcan",
+   "institution": "Aalborg University",
+   "fit": {
+    "a1": 0.481
+   },
+   "fit_best": 0.481,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 26,
+    "last_author_share": 0.79,
+    "supervises": 7,
+    "orcid_title": "Visiting Professor",
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4412234965",
+     "title": "Exploring Environmental Social Governance in New Luxury-based Ventures in the Context of Michelin Star-rated Restaurants",
+     "year": 2023,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391183105",
+     "title": "De-internationalisation, Re-internationalisation and Business Model Innovation: Exploring the Intersection",
+     "year": 2023,
+     "sim": 0.72
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412342507",
+     "title": "Grounding the future of a changing Silicon Valley hyper-growth start-up:A practice perspective",
+     "year": 2023,
+     "sim": 0.717
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5070395102": null,
+  "A5071490400": null,
+  "A5027750236": null
+ },
+ "n_close": 28,
+ "truth_funnel": {
+  "A5070395102": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5071490400": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5027750236": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

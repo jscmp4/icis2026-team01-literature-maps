@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:30:50Z",
+ "created": "2026-12-12T19:52:07Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 1936,
-  "people_scored": 120,
-  "cost_usd": 0.01,
-  "seconds": 228.3,
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 2098,
+  "people_scored": 135,
+  "cost_usd": 0.0,
+  "seconds": 2.0,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 57,
-  "cache_hits": 1,
-  "openalex_budget_left_usd": 0.3583,
-  "papers_embedded_now": 1904,
-  "llm_calls": 12,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 573,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 7.94,
-   "search": 8.54,
-   "embed_part": 207.16,
-   "works_and_embed": 209.3,
-   "score": 0.04,
-   "entities": 0.63,
-   "seniority": 1.68,
-   "network": 0.12,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 1.69,
+   "embedding_only": 1.54,
+   "search_works_embed": 1.82,
+   "score": 0.03,
+   "entities": 0.03,
+   "seniority": 0.01,
+   "network": 0.06,
+   "why_wait": 0.0
   },
   "before_year": 2026,
-  "eval_seconds": 228.51,
-  "pipeline_sha1": "d6346a50e1"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 1.96,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,27 +75,27 @@
    "label": "Brand Alliances",
    "query": "Brand alliances and co-branding are consumer-facing collaborations in which two or more brands are jointly presented. We examine partner fit, spillover effects, and how alliance choices shape consumer evaluations and brand equity.",
    "papers_found": 50,
-   "n_close": 44,
+   "n_close": 52,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 44 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 52 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Consumer Brand Comentions",
    "query": "We extract co-mention signals from social media and other digital user traces to infer brand associations and market structure from what consumers say about brands online.",
    "papers_found": 50,
-   "n_close": 31,
+   "n_close": 35,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 31 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 35 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Network Embeddings",
    "query": "We learn network embeddings and apply link prediction to information networks, forecasting which new ties will form between nodes from the network's structure and node attributes.",
    "papers_found": 50,
-   "n_close": 22,
+   "n_close": 24,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 22 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 24 close (fit >= 0.4)"
   },
   {
    "id": "a4",
@@ -95,7 +104,7 @@
    "papers_found": 50,
    "n_close": 5,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 5 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 5 close (fit >= 0.4)"
   },
   {
    "id": "a5",
@@ -104,7 +113,7 @@
    "papers_found": 50,
    "n_close": 2,
    "thin": true,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 2 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 2 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -162,32 +171,34 @@
   "A5020750294",
   "A5003134077",
   "A5001482484",
-  "A5053369574",
-  "A5030950934",
-  "A5083535727",
-  "A5066766441",
-  "A5101649601",
-  "A5030668856",
-  "A5064385620",
   "A5084220553",
   "A5009139162",
-  "A5088950278",
-  "A5047597332",
-  "A5024932439",
-  "A5026143976",
-  "A5021889240",
-  "A5048384051"
+  "A5053369574",
+  "A5080996343",
+  "A5014223717",
+  "A5084077919",
+  "A5045675682",
+  "A5017502012",
+  "A5103186297",
+  "A5085925092",
+  "A5083535727",
+  "A5026887274",
+  "A5030950934",
+  "A5066766441",
+  "A5051390969"
  ],
  "teams": {
   "supervisor": {
    "members": [
     "A5017788815",
+    "A5079233861",
+    "A5030950934",
     "A5003134077"
    ],
    "covers": {
-    "a1": "A5017788815",
+    "a1": "A5030950934",
     "a2": "A5017788815",
-    "a3": "A5017788815",
+    "a3": "A5079233861",
     "a4": "A5003134077",
     "a5": "A5003134077"
    },
@@ -196,28 +207,31 @@
   "reviewer": {
    "members": [
     "A5017788815",
-    "A5003134077",
-    "A5017673034"
+    "A5001482484",
+    "A5025250096",
+    "A5003134077"
    ],
    "covers": {
-    "a1": "A5017673034",
+    "a1": "A5001482484",
     "a2": "A5017788815",
-    "a3": "A5017788815",
+    "a3": "A5025250096",
     "a4": "A5003134077",
     "a5": "A5003134077"
    },
    "missing": [],
-   "early_pick": "A5017673034"
+   "early_pick": "A5001482484"
   },
   "collaborator": {
    "members": [
     "A5017788815",
+    "A5001482484",
+    "A5025250096",
     "A5003134077"
    ],
    "covers": {
-    "a1": "A5017788815",
+    "a1": "A5001482484",
     "a2": "A5017788815",
-    "a3": "A5017788815",
+    "a3": "A5025250096",
     "a4": "A5003134077",
     "a5": "A5003134077"
    },
@@ -228,288 +242,298 @@
   {
    "id": 1,
    "members": [
+    "A5016233537",
+    "A5058068779",
+    "A5062039389",
+    "A5075328544",
+    "A5109486190"
+   ],
+   "label": "Brand Alliances"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5007677643",
+    "A5017502012",
+    "A5045675682",
+    "A5073788645",
+    "A5103186297"
+   ],
+   "label": "Brand Alliances"
+  },
+  {
+   "id": 3,
+   "members": [
     "A5006320927",
     "A5013200456",
     "A5047506192",
     "A5075744663"
    ],
-   "label": null
+   "label": "Brand Alliances"
   },
   {
-   "id": 2,
+   "id": 4,
+   "members": [
+    "A5033944071",
+    "A5059781945",
+    "A5073750332",
+    "A5087785022"
+   ],
+   "label": "Network Embeddings"
+  },
+  {
+   "id": 5,
    "members": [
     "A5003134077",
     "A5047597332",
     "A5084370265",
     "A5109659013"
    ],
-   "label": "University of St.Gallen"
+   "label": "Consumer Brand Comentions"
   },
   {
-   "id": 3,
+   "id": 6,
    "members": [
     "A5001482484",
     "A5026887274",
     "A5068672240"
    ],
-   "label": "University of Palermo"
+   "label": "Brand Alliances"
   },
   {
-   "id": 4,
+   "id": 7,
    "members": [
     "A5025250096",
     "A5045064652",
     "A5059627035"
    ],
-   "label": null
+   "label": "Network Embeddings"
   },
   {
-   "id": 5,
+   "id": 8,
    "members": [
     "A5014296357",
     "A5018347157",
     "A5079233861"
    ],
-   "label": null
+   "label": "Network Embeddings"
   },
   {
-   "id": 6,
+   "id": 9,
    "members": [
     "A5024932439",
     "A5030668856",
     "A5083535727"
    ],
-   "label": null
+   "label": "Brand Alliances"
   },
   {
-   "id": 7,
+   "id": 10,
    "members": [
     "A5022286570",
     "A5037377774",
     "A5065051130"
    ],
-   "label": "RMIT University"
+   "label": "Network Embeddings"
   },
   {
-   "id": 8,
+   "id": 11,
    "members": [
     "A5017673034",
     "A5017788815",
     "A5020750294"
    ],
-   "label": "Northwestern University"
+   "label": "Consumer Brand Comentions"
   },
   {
-   "id": 9,
+   "id": 12,
    "members": [
     "A5009139162",
     "A5084077919",
     "A5084220553"
    ],
-   "label": "University of Pittsburgh"
+   "label": "Consumer Brand Comentions"
   },
   {
-   "id": 10,
+   "id": 13,
    "members": [
     "A5021889240",
     "A5026143976",
     "A5066766441"
    ],
-   "label": "University of Economics Ho Chi Minh City"
+   "label": "Brand Alliances"
   },
   {
-   "id": 11,
+   "id": 14,
+   "members": [
+    "A5031396376",
+    "A5048384051",
+    "A5100626240"
+   ],
+   "label": "Brand Alliances"
+  },
+  {
+   "id": 15,
    "members": [
     "A5006840915",
     "A5022173195",
     "A5085670045"
    ],
-   "label": null
-  },
-  {
-   "id": 12,
-   "members": [
-    "A5000053090",
-    "A5103267643"
-   ],
-   "label": null
-  },
-  {
-   "id": 13,
-   "members": [
-    "A5064385620",
-    "A5106155856"
-   ],
-   "label": "Universidade de Brasília"
-  },
-  {
-   "id": 14,
-   "members": [
-    "A5000859278",
-    "A5076294580"
-   ],
-   "label": null
-  },
-  {
-   "id": 15,
-   "members": [
-    "A5033944071",
-    "A5059781945"
-   ],
-   "label": "Consorzio Interuniversitario Nazionale per l'Informatica"
+   "label": "Brand Alliances"
   },
   {
    "id": 16,
    "members": [
-    "A5031396376",
-    "A5048384051"
+    "A5000053090",
+    "A5103267643"
    ],
-   "label": null
+   "label": "Network Embeddings"
   },
   {
    "id": 17,
    "members": [
-    "A5014223717",
-    "A5080996343"
+    "A5064385620",
+    "A5106155856"
    ],
-   "label": "University of Maryland, College Park"
+   "label": "Brand Alliances"
   },
   {
    "id": 18,
    "members": [
-    "A5016233537",
-    "A5058068779"
+    "A5000859278",
+    "A5076294580"
    ],
-   "label": null
+   "label": "Brand Alliances"
   },
   {
    "id": 19,
    "members": [
-    "A5053164003",
-    "A5079941224"
+    "A5014223717",
+    "A5080996343"
    ],
-   "label": "National Taiwan Normal University"
+   "label": "Consumer Brand Comentions"
   },
   {
    "id": 20,
    "members": [
-    "A5048846036",
-    "A5053369574"
+    "A5053164003",
+    "A5079941224"
    ],
-   "label": null
+   "label": "Brand Alliances"
   },
   {
    "id": 21,
    "members": [
-    "A5036792000",
-    "A5051390969"
+    "A5048846036",
+    "A5053369574"
    ],
-   "label": null
+   "label": "Stakeholder Survey Validation"
   },
   {
    "id": 22,
    "members": [
-    "A5030950934"
+    "A5036792000",
+    "A5051390969"
    ],
-   "label": null
+   "label": "Consumer Brand Comentions"
   },
   {
    "id": 23,
    "members": [
-    "A5101564744"
+    "A5030950934"
    ],
-   "label": null
+   "label": "Brand Alliances"
   },
   {
    "id": 24,
    "members": [
-    "A5091291476"
+    "A5101564744"
    ],
-   "label": null
+   "label": "Network Embeddings"
   },
   {
    "id": 25,
    "members": [
-    "A5002727274"
+    "A5091291476"
    ],
-   "label": null
+   "label": "Network Embeddings"
   },
   {
    "id": 26,
    "members": [
-    "A5101649601"
+    "A5002727274"
    ],
-   "label": null
+   "label": "Network Embeddings"
   },
   {
    "id": 27,
    "members": [
-    "A5085925092"
+    "A5101649601"
    ],
-   "label": null
+   "label": "Brand Alliances"
   },
   {
    "id": 28,
    "members": [
-    "A5088950278"
+    "A5085925092"
    ],
-   "label": null
+   "label": "Brand Alliances"
   },
   {
    "id": 29,
    "members": [
-    "A5055236010"
+    "A5088950278"
    ],
-   "label": null
+   "label": "Brand Alliances"
   },
   {
    "id": 30,
    "members": [
-    "A5030323357"
+    "A5055236010"
    ],
-   "label": null
+   "label": "Network Embeddings"
   },
   {
    "id": 31,
    "members": [
-    "A5100398900"
+    "A5030323357"
    ],
-   "label": null
+   "label": "Network Embeddings"
   },
   {
    "id": 32,
    "members": [
-    "A5052686456"
+    "A5100398900"
    ],
-   "label": null
+   "label": "Consumer Brand Comentions"
   },
   {
    "id": 33,
    "members": [
-    "A5007677643"
+    "A5052686456"
    ],
-   "label": null
+   "label": "Consumer Brand Comentions"
   },
   {
    "id": 34,
    "members": [
     "A5069407460"
    ],
-   "label": null
+   "label": "Marketing Mix Strategy"
   },
   {
    "id": 35,
    "members": [
     "A5057302175"
    ],
-   "label": null
+   "label": "Stakeholder Survey Validation"
   },
   {
    "id": 36,
    "members": [
     "A5004382070"
    ],
-   "label": null
+   "label": "Brand Alliances"
   }
  ],
  "coauthor_edges": [
@@ -574,6 +598,21 @@
    28
   ],
   [
+   "A5007677643",
+   "A5045675682",
+   1
+  ],
+  [
+   "A5007677643",
+   "A5073788645",
+   1
+  ],
+  [
+   "A5007677643",
+   "A5103186297",
+   3
+  ],
+  [
    "A5009139162",
    "A5084077919",
    1
@@ -612,6 +651,36 @@
    "A5016233537",
    "A5058068779",
    1
+  ],
+  [
+   "A5016233537",
+   "A5062039389",
+   1
+  ],
+  [
+   "A5016233537",
+   "A5075328544",
+   1
+  ],
+  [
+   "A5016233537",
+   "A5109486190",
+   1
+  ],
+  [
+   "A5017502012",
+   "A5045675682",
+   4
+  ],
+  [
+   "A5017502012",
+   "A5073788645",
+   5
+  ],
+  [
+   "A5017502012",
+   "A5103186297",
+   2
   ],
   [
    "A5017673034",
@@ -699,9 +768,24 @@
    9
   ],
   [
+   "A5031396376",
+   "A5100626240",
+   9
+  ],
+  [
    "A5033944071",
    "A5059781945",
    3
+  ],
+  [
+   "A5033944071",
+   "A5073750332",
+   3
+  ],
+  [
+   "A5033944071",
+   "A5087785022",
+   1
   ],
   [
    "A5036792000",
@@ -719,6 +803,16 @@
    1
   ],
   [
+   "A5045675682",
+   "A5073788645",
+   10
+  ],
+  [
+   "A5045675682",
+   "A5103186297",
+   2
+  ],
+  [
    "A5047506192",
    "A5075744663",
    3
@@ -727,6 +821,11 @@
    "A5047597332",
    "A5084370265",
    11
+  ],
+  [
+   "A5048384051",
+   "A5100626240",
+   7
   ],
   [
    "A5048846036",
@@ -739,8 +838,58 @@
    8
   ],
   [
+   "A5058068779",
+   "A5062039389",
+   1
+  ],
+  [
+   "A5058068779",
+   "A5075328544",
+   1
+  ],
+  [
+   "A5058068779",
+   "A5109486190",
+   1
+  ],
+  [
+   "A5059781945",
+   "A5073750332",
+   31
+  ],
+  [
+   "A5059781945",
+   "A5087785022",
+   1
+  ],
+  [
+   "A5062039389",
+   "A5075328544",
+   1
+  ],
+  [
+   "A5062039389",
+   "A5109486190",
+   1
+  ],
+  [
    "A5064385620",
    "A5106155856",
+   2
+  ],
+  [
+   "A5073750332",
+   "A5087785022",
+   1
+  ],
+  [
+   "A5073788645",
+   "A5103186297",
+   3
+  ],
+  [
+   "A5075328544",
+   "A5109486190",
    2
   ],
   [
@@ -760,6 +909,7 @@
     "a2": 0.526
    },
    "fit_best": 1.0,
+   "whole_rank": 7,
    "aspects_covered": [
     "a1",
     "a2"
@@ -774,7 +924,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 3,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -794,6 +944,7 @@
     "a3": 0.967
    },
    "fit_best": 0.967,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -807,7 +958,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 4,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -827,6 +978,7 @@
     "a3": 0.938
    },
    "fit_best": 0.938,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -837,10 +989,10 @@
     "recent_papers": 5,
     "last_author_share": 0.62,
     "supervises": 1,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
    },
-   "circle": 5,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -869,11 +1021,12 @@
   {
    "id": "A5014296357",
    "name": "Shashi Prakash Tripathi",
-   "institution": "Veer Kunwar Singh University",
+   "institution": "Tata Consultancy Services (India)",
    "fit": {
     "a3": 0.907
    },
    "fit_best": 0.907,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -884,10 +1037,10 @@
     "recent_papers": 8,
     "last_author_share": 0.2,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Franchise Teacher",
     "note": null
    },
-   "circle": 5,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -916,11 +1069,12 @@
   {
    "id": "A5018347157",
    "name": "Rahul Kumar Yadav",
-   "institution": "Indian Institute of Technology Bombay",
+   "institution": "Tata Consultancy Services (India)",
    "fit": {
     "a3": 0.907
    },
    "fit_best": 0.907,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -934,7 +1088,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -969,6 +1123,7 @@
     "a2": 0.506
    },
    "fit_best": 0.906,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2"
@@ -980,10 +1135,10 @@
     "recent_papers": 4,
     "last_author_share": 0.33,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 22,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -1017,6 +1172,7 @@
     "a3": 0.855
    },
    "fit_best": 0.855,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1027,10 +1183,10 @@
     "recent_papers": 14,
     "last_author_share": 0.16,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 23,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -1042,17 +1198,17 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4226159819",
-     "title": "High-Order Joint Embedding for Multi-Level Link Prediction",
-     "year": 2021,
-     "sim": 0.864
-    },
-    {
-     "aspect": "a3",
      "work_id": "W4416257931",
      "title": "Estimating Heterogeneous Causal Effect on Networks via Orthogonal Learning",
      "year": 2025,
      "sim": 0.762
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4415797537",
+     "title": "Robust Offline Active Learning on Graphs",
+     "year": 2024,
+     "sim": 0.741
     }
    ]
   },
@@ -1064,6 +1220,7 @@
     "a1": 0.825
    },
    "fit_best": 0.825,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1077,7 +1234,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 1,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1097,6 +1254,7 @@
     "a3": 0.815
    },
    "fit_best": 0.815,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1107,10 +1265,10 @@
     "recent_papers": 13,
     "last_author_share": 0.44,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Professor (Associate)",
     "note": null
    },
-   "circle": 24,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -1144,6 +1302,7 @@
     "a3": 0.802
    },
    "fit_best": 0.802,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1157,7 +1316,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 25,
+   "circle": 26,
    "conflict": null,
    "evidence": [
     {
@@ -1192,6 +1351,7 @@
     "a2": 0.539
    },
    "fit_best": 0.802,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2"
@@ -1203,10 +1363,10 @@
     "recent_papers": 2,
     "last_author_share": 0.2,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Professor of Marketing",
     "note": null
    },
-   "circle": 6,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -1235,11 +1395,12 @@
   {
    "id": "A5000053090",
    "name": "Zijuan Zhao",
-   "institution": "University of Science and Technology of China",
+   "institution": "University of Shanghai for Science and Technology",
    "fit": {
     "a3": 0.799
    },
    "fit_best": 0.799,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1253,7 +1414,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -1282,11 +1443,12 @@
   {
    "id": "A5103267643",
    "name": "Kai Yang",
-   "institution": "Jiangxi University of Traditional Chinese Medicine",
+   "institution": "Yangzhou University",
    "fit": {
     "a3": 0.799
    },
    "fit_best": 0.799,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1300,7 +1462,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -1329,11 +1491,12 @@
   {
    "id": "A5059627035",
    "name": "Yen‐Liang Chen",
-   "institution": "Novartis (United States)",
+   "institution": "National Central University",
    "fit": {
     "a3": 0.795
    },
    "fit_best": 0.795,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1347,7 +1510,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1970, then none until 1997; career counted from 1997"
    },
-   "circle": 4,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -1382,6 +1545,7 @@
     "a2": 0.462
    },
    "fit_best": 0.79,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2"
@@ -1396,7 +1560,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -1431,6 +1595,7 @@
     "a2": 0.468
    },
    "fit_best": 0.785,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2"
@@ -1442,10 +1607,10 @@
     "recent_papers": 13,
     "last_author_share": 0.77,
     "supervises": 6,
-    "orcid_title": null,
+    "orcid_title": "Professor of Marketing",
     "note": null
    },
-   "circle": 26,
+   "circle": 27,
    "conflict": null,
    "evidence": [
     {
@@ -1479,6 +1644,7 @@
     "a1": 0.779
    },
    "fit_best": 0.779,
+   "whole_rank": 7,
    "aspects_covered": [
     "a1"
    ],
@@ -1489,10 +1655,10 @@
     "recent_papers": 15,
     "last_author_share": 0.33,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "full professor of Management",
     "note": null
    },
-   "circle": 3,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -1528,6 +1694,7 @@
     "a3": 0.596
    },
    "fit_best": 0.741,
+   "whole_rank": 2,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1543,7 +1710,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1577,6 +1744,7 @@
     "a1": 0.733
    },
    "fit_best": 0.733,
+   "whole_rank": 4,
    "aspects_covered": [
     "a1"
    ],
@@ -1590,7 +1758,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 27,
+   "circle": 28,
    "conflict": null,
    "evidence": [
     {
@@ -1625,6 +1793,7 @@
     "a2": 0.431
    },
    "fit_best": 0.731,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2"
@@ -1639,7 +1808,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 28,
+   "circle": 29,
    "conflict": null,
    "evidence": [
     {
@@ -1675,6 +1844,7 @@
     "a3": 0.536
    },
    "fit_best": 0.73,
+   "whole_rank": 1,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1687,10 +1857,10 @@
     "recent_papers": 6,
     "last_author_share": 0.38,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 8,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1719,13 +1889,14 @@
   {
    "id": "A5020750294",
    "name": "Keran Zhao",
-   "institution": "Pennsylvania State University",
+   "institution": "University of Houston",
    "fit": {
     "a1": 0.662,
     "a2": 0.73,
     "a3": 0.485
    },
    "fit_best": 0.73,
+   "whole_rank": 2,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1741,7 +1912,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1776,6 +1947,7 @@
     "a2": 0.511
    },
    "fit_best": 0.726,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2"
@@ -1787,10 +1959,10 @@
     "recent_papers": 19,
     "last_author_share": 0.43,
     "supervises": 6,
-    "orcid_title": null,
+    "orcid_title": "Professor of marketing",
     "note": null
    },
-   "circle": 13,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -1825,6 +1997,7 @@
     "a2": 0.706
    },
    "fit_best": 0.706,
+   "whole_rank": 14,
    "aspects_covered": [
     "a2",
     "a1"
@@ -1839,7 +2012,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 9,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1852,55 +2025,6 @@
    ]
   },
   {
-   "id": "A5024932439",
-   "name": "Benedetta Crisafulli",
-   "institution": "Birkbeck, University of London",
-   "fit": {
-    "a1": 0.683,
-    "a2": 0.469
-   },
-   "fit_best": 0.683,
-   "aspects_covered": [
-    "a1",
-    "a2"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2014,
-    "career_years": 11,
-    "recent_papers": 7,
-    "last_author_share": 0.6,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 6,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4310679552",
-     "title": "Brand Partnerships",
-     "year": 2022,
-     "sim": 0.817
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4310679583",
-     "title": "New Approaches to Brand–Consumer Research",
-     "year": 2022,
-     "sim": 0.783
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4310680576",
-     "title": "Brands and Consumers: A Research Overview",
-     "year": 2022,
-     "sim": 0.773
-    }
-   ]
-  },
-  {
    "id": "A5066766441",
    "name": "Quynh Hoa Le",
    "institution": "University of Economics Ho Chi Minh City",
@@ -1909,6 +2033,7 @@
     "a2": 0.585
    },
    "fit_best": 0.672,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2"
@@ -1920,10 +2045,10 @@
     "recent_papers": 6,
     "last_author_share": 0.33,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Lecturer",
     "note": null
    },
-   "circle": 10,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -1958,6 +2083,7 @@
     "a2": 0.641
    },
    "fit_best": 0.641,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1"
@@ -1972,7 +2098,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 31,
+   "circle": 32,
    "conflict": null,
    "evidence": [
     {
@@ -2007,6 +2133,7 @@
     "a2": 0.597
    },
    "fit_best": 0.64,
+   "whole_rank": 14,
    "aspects_covered": [
     "a1",
     "a2"
@@ -2021,7 +2148,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -2048,202 +2175,6 @@
    ]
   },
   {
-   "id": "A5047597332",
-   "name": "Johanna Gollnhofer",
-   "institution": "University of St.Gallen",
-   "fit": {
-    "a1": 0.624,
-    "a2": 0.533
-   },
-   "fit_best": 0.624,
-   "aspects_covered": [
-    "a1",
-    "a2"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2014,
-    "career_years": 11,
-    "recent_papers": 26,
-    "last_author_share": 0.66,
-    "supervises": 4,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 2,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W7208702092",
-     "title": "Inherited Brand Relationships: How Consumers Inherit Brand Relationships from Their Parents",
-     "year": 2024,
-     "sim": 0.8
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W7208494934",
-     "title": "Inherited Brands: How Consumers Inherit Brand Relationships from Their Parents",
-     "year": 2024,
-     "sim": 0.777
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W7208512293",
-     "title": "Branded Practices as a New Way of Conceptualizing Brand Loyalty",
-     "year": 2025,
-     "sim": 0.769
-    }
-   ]
-  },
-  {
-   "id": "A5021889240",
-   "name": "Thu-Hang Hoang",
-   "institution": "University of Economics Ho Chi Minh City",
-   "fit": {
-    "a1": 0.59,
-    "a2": 0.496
-   },
-   "fit_best": 0.59,
-   "aspects_covered": [
-    "a1",
-    "a2"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2015,
-    "career_years": 10,
-    "recent_papers": 24,
-    "last_author_share": 0.25,
-    "supervises": 3,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 10,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4385256931",
-     "title": "Brand posts and brand co-creation in higher education communities: a social communication process theory",
-     "year": 2023,
-     "sim": 0.797
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4284895495",
-     "title": "Customer brand co-creation on social media: a systematic review",
-     "year": 2022,
-     "sim": 0.752
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4389300381",
-     "title": "Branding in higher education: a bibliometric analysis and research agenda",
-     "year": 2023,
-     "sim": 0.734
-    }
-   ]
-  },
-  {
-   "id": "A5048384051",
-   "name": "Andreawan Honora",
-   "institution": "The University of Western Australia",
-   "fit": {
-    "a1": 0.578,
-    "a2": 0.495
-   },
-   "fit_best": 0.578,
-   "aspects_covered": [
-    "a1",
-    "a2"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2021,
-    "career_years": 4,
-    "recent_papers": 11,
-    "last_author_share": 0.13,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 16,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4391211081",
-     "title": "Investigating antecedents of brand value co-creation behaviors in social media based brand communities",
-     "year": 2024,
-     "sim": 0.814
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4388486715",
-     "title": "The bittersweet of consumer–human brand relationships in the social media context",
-     "year": 2023,
-     "sim": 0.754
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4391389389",
-     "title": "Gaining customer engagement in social media recovery: the moderating roles of timeliness and personalization",
-     "year": 2024,
-     "sim": 0.661
-    }
-   ]
-  },
-  {
-   "id": "A5026143976",
-   "name": "Luc Phan Tan",
-   "institution": "University of Economics Ho Chi Minh City",
-   "fit": {
-    "a1": 0.576,
-    "a2": 0.517
-   },
-   "fit_best": 0.576,
-   "aspects_covered": [
-    "a1",
-    "a2"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2019,
-    "career_years": 6,
-    "recent_papers": 19,
-    "last_author_share": 0.25,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 10,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4385256931",
-     "title": "Brand posts and brand co-creation in higher education communities: a social communication process theory",
-     "year": 2023,
-     "sim": 0.797
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4284895495",
-     "title": "Customer brand co-creation on social media: a systematic review",
-     "year": 2022,
-     "sim": 0.752
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4319066872",
-     "title": "THE INFLUENCE OF PERCEIVED PRICE AND QUALITY OF DELIVERY ON ONLINE REPEAT PURCHASE INTENTION: THE EVIDENCE FROM VIETNAMESE PURCHASERS",
-     "year": 2023,
-     "sim": 0.717
-    }
-   ]
-  },
-  {
    "id": "A5080996343",
    "name": "P.K. Kannan",
    "institution": "University of Maryland, College Park",
@@ -2252,6 +2183,7 @@
     "a2": 0.573
    },
    "fit_best": 0.573,
+   "whole_rank": 10,
    "aspects_covered": [
     "a2",
     "a1"
@@ -2263,10 +2195,10 @@
     "recent_papers": 15,
     "last_author_share": 0.48,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Dean's Chair in Marketing Science",
     "note": null
    },
-   "circle": 17,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -2301,6 +2233,7 @@
     "a2": 0.571
    },
    "fit_best": 0.571,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1"
@@ -2312,10 +2245,10 @@
     "recent_papers": 3,
     "last_author_share": 0.06,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 32,
+   "circle": 33,
    "conflict": null,
    "evidence": [
     {
@@ -2342,6 +2275,156 @@
    ]
   },
   {
+   "id": "A5014223717",
+   "name": "Kunpeng Zhang",
+   "institution": "University of Maryland, College Park",
+   "fit": {
+    "a2": 0.424,
+    "a3": 0.565
+   },
+   "fit_best": 0.565,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 63,
+    "last_author_share": 0.26,
+    "supervises": 9,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4410226412",
+     "title": "Disentangling Inter- and Intra-Cascades Dynamics for Information Diffusion Prediction",
+     "year": 2025,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4409109880",
+     "title": "Identifying Influential Users by Topic in Unstructured User-Generated Content",
+     "year": 2025,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4393145567",
+     "title": "THGFormer: Time-Aware Hypergraph Learning for Multimodal Social Media Popularity Prediction (Student Abstract)",
+     "year": 2024,
+     "sim": 0.766
+    }
+   ]
+  },
+  {
+   "id": "A5084077919",
+   "name": "Shawndra Hill",
+   "institution": "Columbia University",
+   "fit": {
+    "a1": 0.4,
+    "a2": 0.53
+   },
+   "fit_best": 0.53,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 6,
+    "last_author_share": 0.55,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4280617033",
+     "title": "The Language of Brands in Social Media: Using Topic Modeling on Social Media Conversations to Drive Brand Strategy",
+     "year": 2022,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3120469180",
+     "title": "Frontiers: Moment Marketing: Measuring Dynamics in Cross-Channel Ad Effectiveness",
+     "year": 2021,
+     "sim": 0.708
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4361003754",
+     "title": "Rhetoric Mining: A New Text-Analytics Approach for Quantifying Persuasion",
+     "year": 2023,
+     "sim": 0.729
+    }
+   ]
+  },
+  {
+   "id": "A5045675682",
+   "name": "Viacheslav Iurkov",
+   "institution": "Ecole des Hautes Etudes Commerciales du Nord",
+   "fit": {
+    "a1": 0.524,
+    "a2": 0.408
+   },
+   "fit_best": 0.524,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 10,
+    "last_author_share": 0.33,
+    "supervises": 2,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4416005445",
+     "title": "Relational Embeddedness and Firm Value Creation: A Contingent Role of Product Market Characteristics",
+     "year": 2025,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4306953493",
+     "title": "Editorial: Social network analysis in marketing: A step-by-step guide for researchers",
+     "year": 2022,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385213297",
+     "title": "The Interplay of International Alliance and Subsidiary Portfolios: Implications for Firm Performance",
+     "year": 2023,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
    "id": "A5069407460",
    "name": "S. Umit Kucuk",
    "institution": "University of Washington Tacoma",
@@ -2349,6 +2432,7 @@
     "a5": 0.514
    },
    "fit_best": 0.514,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2398,6 +2482,7 @@
     "a4": 0.512
    },
    "fit_best": 0.512,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a2",
@@ -2407,13 +2492,13 @@
    "seniority": {
     "first_year": 1990,
     "career_years": 35,
-    "recent_papers": 30,
-    "last_author_share": 0.1,
-    "supervises": 0,
-    "orcid_title": null,
+    "recent_papers": 92,
+    "last_author_share": 0.28,
+    "supervises": 2,
+    "orcid_title": "Professor of Marketing",
     "note": null
    },
-   "circle": 20,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -2440,13 +2525,62 @@
    ]
   },
   {
+   "id": "A5051390969",
+   "name": "Renana Peres",
+   "institution": "Hebrew University of Jerusalem",
+   "fit": {
+    "a2": 0.497
+   },
+   "fit_best": 0.497,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 10,
+    "last_author_share": 0.44,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1994, then none until 2001; career counted from 2001"
+   },
+   "circle": 22,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4415217226",
+     "title": "Special section: Frontiers of Mediated Markets: Algorithms, Aesthetics, and Actors",
+     "year": 2025,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4407089360",
+     "title": "Color Analytics for Data-Driven Brand Communications",
+     "year": 2025,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3171241005",
+     "title": "Image Analytics in Marketing",
+     "year": 2021,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
    "id": "A5057302175",
    "name": "Ulrich Mansmann",
-   "institution": "Institut für Medizinische Informatik, Biometrie und Epidemiologie",
+   "institution": "Institut für Medizinische Informationsverarbeitung, Biometrie und Epidemiologie",
    "fit": {
     "a4": 0.479
    },
    "fit_best": 0.479,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2454,10 +2588,10 @@
    "seniority": {
     "first_year": 1993,
     "career_years": 32,
-    "recent_papers": 30,
-    "last_author_share": 0.1,
-    "supervises": 1,
-    "orcid_title": null,
+    "recent_papers": 70,
+    "last_author_share": 0.13,
+    "supervises": 5,
+    "orcid_title": "Emeritus",
     "note": null
    },
    "circle": 35,
@@ -2494,6 +2628,7 @@
     "a4": 0.457
    },
    "fit_best": 0.457,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2507,7 +2642,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 2,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -2534,6 +2669,106 @@
    ]
   },
   {
+   "id": "A5103186297",
+   "name": "Shekhar Misra",
+   "institution": "Ollscoil na Gaillimhe – University of Galway",
+   "fit": {
+    "a1": 0.434,
+    "a2": 0.415
+   },
+   "fit_best": 0.434,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1985,
+    "career_years": 40,
+    "recent_papers": 6,
+    "last_author_share": 0.12,
+    "supervises": 1,
+    "orcid_title": "Lecturer",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388823705",
+     "title": "Impact of ESG distinctiveness in alliances on shareholder value",
+     "year": 2023,
+     "sim": 0.753
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4306953493",
+     "title": "Editorial: Social network analysis in marketing: A step-by-step guide for researchers",
+     "year": 2022,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406300528",
+     "title": "Media sentiments and firm’s sales growth: the moderating role of offering characteristics",
+     "year": 2025,
+     "sim": 0.714
+    }
+   ]
+  },
+  {
+   "id": "A5017502012",
+   "name": "Ghasem Zaefarian",
+   "institution": "University of Leeds",
+   "fit": {
+    "a1": 0.427,
+    "a2": 0.424
+   },
+   "fit_best": 0.427,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 9,
+    "last_author_share": 0.25,
+    "supervises": 2,
+    "orcid_title": "Associate professor of marketing",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407801636",
+     "title": "Exporter-Importer Co-Developments of Innovation with a Focus on Relational Antecedents",
+     "year": 2022,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4306953493",
+     "title": "Editorial: Social network analysis in marketing: A step-by-step guide for researchers",
+     "year": 2022,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404364749",
+     "title": "Unpacking when and how customer involvement as co-developer affects supplier new product performance",
+     "year": 2024,
+     "sim": 0.731
+    }
+   ]
+  },
+  {
    "id": "A5003134077",
    "name": "Sven Reinecke",
    "institution": "University of St.Gallen",
@@ -2544,6 +2779,7 @@
     "a5": 0.416
    },
    "fit_best": 0.421,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -2554,13 +2790,13 @@
    "seniority": {
     "first_year": 1994,
     "career_years": 31,
-    "recent_papers": 30,
-    "last_author_share": 0.1,
-    "supervises": 2,
-    "orcid_title": null,
+    "recent_papers": 44,
+    "last_author_share": 0.12,
+    "supervises": 4,
+    "orcid_title": "Associate Professor, Executive Director",
     "note": null
    },
-   "circle": 2,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -2594,6 +2830,7 @@
     "a4": 0.411
    },
    "fit_best": 0.411,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2604,10 +2841,10 @@
     "recent_papers": 7,
     "last_author_share": 0.29,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 20,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -2640,5 +2877,27 @@
   "A5020750294": 3,
   "A5017788815": 1
  },
- "n_close": 70
+ "n_close": 80,
+ "truth_funnel": {
+  "A5017673034": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5070134619": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5020750294": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5017788815": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  }
+ }
 }

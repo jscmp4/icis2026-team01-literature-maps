@@ -1,0 +1,1336 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:31Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 445,
+  "people_scored": 27,
+  "cost_usd": 0.0,
+  "seconds": 0.4,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 160,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.04,
+   "embedding_only": 0.02,
+   "search_works_embed": 0.28,
+   "score": 0.05,
+   "entities": 0.02,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.37,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "As virtual reality (VR), and specifically facial representation in VR, extend into the workplace and beyond, it is increasingly important to consider the ethical as well as the diversity, equity, and inclusion (DEI) implications of the technology. In this study we investigate, through semi-structured expert interviews with academics, VR developers, and VR end users, the perceived ethical and DEI implications of facial tracking VR technology, with a focus on identifying these stakeholders’ views of facial (mis)representations in VR. We utilize the AI4People ethical framework as the analytical lens and identify both ethical benefits and concerns across the five dimensions of this framework ( beneficence ; non-maleficence ; autonomy ; justice ; and explicability ). Most of the concerns raised centered around the non-maleficence principle, privacy issues, and intersected with DEI issues, particularly through the autonomy and justice principles. The ethical benefits identified connected to the beneficence , justice , and autonomy principles. From a DEI perspective, the technology was seen as a double-edged sword leading to both opportunities and challenges for inclusion in the context of facial representation in VR. We conclude with the strategic implications of managing these tensions within organizations.",
+   "papers_found": 50,
+   "n_close": 23,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 23 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5088784875",
+   "A5076494415",
+   "A5035310515",
+   "A5052090677",
+   "A5050774052",
+   "A5014222815",
+   "A5051866237",
+   "A5028289179",
+   "A5051220564",
+   "A5001935352"
+  ]
+ },
+ "top_overall": [
+  "A5088784875",
+  "A5035310515",
+  "A5028289179",
+  "A5075790781",
+  "A5050774052",
+  "A5052090677",
+  "A5076494415",
+  "A5014222815",
+  "A5037150817",
+  "A5051220564",
+  "A5008567339",
+  "A5013401698",
+  "A5051866237",
+  "A5065105986",
+  "A5036046476",
+  "A5041837927",
+  "A5059231094",
+  "A5001935352",
+  "A5090924794",
+  "A5037464284"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5088784875"
+   ],
+   "covers": {
+    "a1": "A5088784875"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5088784875",
+    "A5076494415",
+    "A5035310515"
+   ],
+   "covers": {
+    "a1": "A5088784875"
+   },
+   "missing": [],
+   "early_pick": "A5035310515"
+  },
+  "collaborator": {
+   "members": [
+    "A5088784875"
+   ],
+   "covers": {
+    "a1": "A5088784875"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5015928985",
+    "A5021983040",
+    "A5037464284",
+    "A5076494415"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5001935352",
+    "A5014222815",
+    "A5051866237",
+    "A5052090677"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5028289179",
+    "A5037150817",
+    "A5065105986",
+    "A5075790781"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5008567339",
+    "A5013401698",
+    "A5036046476",
+    "A5090924794"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5035310515",
+    "A5088784875"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5041837927",
+    "A5051220564"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5050774052"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5108125217"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5059231094"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5001935352",
+   "A5014222815",
+   7
+  ],
+  [
+   "A5001935352",
+   "A5051866237",
+   22
+  ],
+  [
+   "A5001935352",
+   "A5052090677",
+   12
+  ],
+  [
+   "A5008567339",
+   "A5013401698",
+   5
+  ],
+  [
+   "A5008567339",
+   "A5036046476",
+   19
+  ],
+  [
+   "A5008567339",
+   "A5090924794",
+   2
+  ],
+  [
+   "A5013401698",
+   "A5036046476",
+   2
+  ],
+  [
+   "A5013401698",
+   "A5090924794",
+   2
+  ],
+  [
+   "A5014222815",
+   "A5051866237",
+   11
+  ],
+  [
+   "A5014222815",
+   "A5052090677",
+   9
+  ],
+  [
+   "A5015928985",
+   "A5021983040",
+   2
+  ],
+  [
+   "A5015928985",
+   "A5037464284",
+   2
+  ],
+  [
+   "A5015928985",
+   "A5076494415",
+   1
+  ],
+  [
+   "A5021983040",
+   "A5037464284",
+   1
+  ],
+  [
+   "A5021983040",
+   "A5076494415",
+   1
+  ],
+  [
+   "A5028289179",
+   "A5037150817",
+   2
+  ],
+  [
+   "A5028289179",
+   "A5065105986",
+   2
+  ],
+  [
+   "A5028289179",
+   "A5075790781",
+   4
+  ],
+  [
+   "A5035310515",
+   "A5088784875",
+   2
+  ],
+  [
+   "A5036046476",
+   "A5090924794",
+   2
+  ],
+  [
+   "A5037150817",
+   "A5065105986",
+   2
+  ],
+  [
+   "A5037150817",
+   "A5075790781",
+   2
+  ],
+  [
+   "A5037464284",
+   "A5076494415",
+   1
+  ],
+  [
+   "A5041837927",
+   "A5051220564",
+   32
+  ],
+  [
+   "A5051866237",
+   "A5052090677",
+   11
+  ],
+  [
+   "A5065105986",
+   "A5075790781",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5088784875",
+   "name": "Erick José Ramirez",
+   "institution": "Santa Clara University",
+   "fit": {
+    "a1": 0.868
+   },
+   "fit_best": 0.868,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 5,
+    "last_author_share": 0.22,
+    "supervises": 1,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4200134858",
+     "title": "Why It's Unethical to Use VR and AR as “Empathy” Machines",
+     "year": 2021,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3156724185",
+     "title": "What it’s like to be a _____: why it’s (often) unethical to use VR as an empathy nudging tool",
+     "year": 2021,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3214889115",
+     "title": "AR and the Future of Selves",
+     "year": 2021,
+     "sim": 0.836
+    }
+   ]
+  },
+  {
+   "id": "A5076494415",
+   "name": "Adam Palma",
+   "institution": "Centre National de la Recherche Scientifique",
+   "fit": {
+    "a1": 0.815
+   },
+   "fit_best": 0.815,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3030031737",
+     "title": "Would you do it?: Enacting Moral Dilemmas in Virtual Reality for Understanding Ethical Decision-Making",
+     "year": 2020,
+     "sim": 0.834
+    }
+   ]
+  },
+  {
+   "id": "A5035310515",
+   "name": "Miles Elliott",
+   "institution": "Santa Clara University",
+   "fit": {
+    "a1": 0.809
+   },
+   "fit_best": 0.809,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3156724185",
+     "title": "What it’s like to be a _____: why it’s (often) unethical to use VR as an empathy nudging tool",
+     "year": 2021,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3162026166",
+     "title": "An Ethical Code for Commercial VR/AR Applications",
+     "year": 2021,
+     "sim": 0.818
+    }
+   ]
+  },
+  {
+   "id": "A5052090677",
+   "name": "Joseph O’Hagan",
+   "institution": "University of Glasgow",
+   "fit": {
+    "a1": 0.791
+   },
+   "fit_best": 0.791,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 14,
+    "last_author_share": 0.05,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3194043972",
+     "title": "Safety, Power Imbalances, Ethics and Proxy Sex: Surveying In-The-Wild Interactions Between VR Users and Bystanders",
+     "year": 2021,
+     "sim": 0.831
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4323966618",
+     "title": "BANS: Evaluation of Bystander Awareness Notification Systems for Productivity in VR",
+     "year": 2023,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283321124",
+     "title": "Exploring Attitudes Towards Increasing User Awareness of Reality From Within Virtual Reality",
+     "year": 2022,
+     "sim": 0.817
+    }
+   ]
+  },
+  {
+   "id": "A5050774052",
+   "name": "Aimee Kendall Roundtree",
+   "institution": "Texas State University",
+   "fit": {
+    "a1": 0.766
+   },
+   "fit_best": 0.766,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 8,
+    "last_author_share": 0.4,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3189736840",
+     "title": "Ethics and Facial Recognition Technology: An Integrative Review",
+     "year": 2021,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4295308925",
+     "title": "Facial Recognition Technology Codes of Ethics: Content Analysis and Review",
+     "year": 2022,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3207051889",
+     "title": "Facial Recognition UX*: A Case Study of Industry-Academic Partnerships to Promote User-Centered Ethics in Facial Recognition",
+     "year": 2021,
+     "sim": 0.773
+    }
+   ]
+  },
+  {
+   "id": "A5014222815",
+   "name": "Julie Williamson",
+   "institution": "University of Glasgow",
+   "fit": {
+    "a1": 0.765
+   },
+   "fit_best": 0.765,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 20,
+    "last_author_share": 0.37,
+    "supervises": 4,
+    "orcid_title": "Professor of Immersive Interaction",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3194043972",
+     "title": "Safety, Power Imbalances, Ethics and Proxy Sex: Surveying In-The-Wild Interactions Between VR Users and Bystanders",
+     "year": 2021,
+     "sim": 0.831
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283321124",
+     "title": "Exploring Attitudes Towards Increasing User Awareness of Reality From Within Virtual Reality",
+     "year": 2022,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4225097789",
+     "title": "“Reality Anchors”: Bringing Cues from Reality into VR on Public Transport to Alleviate Safety and Comfort Concerns",
+     "year": 2022,
+     "sim": 0.803
+    }
+   ]
+  },
+  {
+   "id": "A5051866237",
+   "name": "Mark McGill",
+   "institution": "University of Glasgow",
+   "fit": {
+    "a1": 0.729
+   },
+   "fit_best": 0.729,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 60,
+    "last_author_share": 0.18,
+    "supervises": 3,
+    "orcid_title": "Senior Lecturer in Human-Computer Interaction and Extended Reality (XR)",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4396218106",
+     "title": "Exploring the Perspectives of Social VR-Aware Non-Parent Adults and Parents on Children's Use of Social Virtual Reality",
+     "year": 2024,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416820180",
+     "title": "Review: A scoping review of the ethics frameworks describing issues related to the use of extended reality (Round1/Review1)",
+     "year": 2024,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396833360",
+     "title": "\"Pikachu would electrocute people who are misbehaving\": Expert, Guardian and Child Perspectives on Automated Embodied Moderators for Safeguarding Children in Social Virtual Reality",
+     "year": 2024,
+     "sim": 0.801
+    }
+   ]
+  },
+  {
+   "id": "A5028289179",
+   "name": "Patricia B Steele",
+   "institution": "University of Phoenix",
+   "fit": {
+    "a1": 0.721
+   },
+   "fit_best": 0.721,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Associate Research Faculty",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3009380177",
+     "title": "Ethics in Virtual Educational Environments (Vres): Designers Perceptions",
+     "year": 2020,
+     "sim": 0.816
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3107300745",
+     "title": "Considering Educators’ Perceptions of Ethics and Safety in Virtual Learning Environments (VLEs)",
+     "year": 2020,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3036597514",
+     "title": "Ethical Considerations in Designing Virtual and Augmented Reality Products—Virtual and Augmented Reality Design With Students in Mind: Designers’ Perceptions",
+     "year": 2020,
+     "sim": 0.803
+    }
+   ]
+  },
+  {
+   "id": "A5051220564",
+   "name": "Ben Egliston",
+   "institution": "The University of Sydney",
+   "fit": {
+    "a1": 0.721
+   },
+   "fit_best": 0.721,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 28,
+    "last_author_share": 0.56,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3161779054",
+     "title": "What are the risks of Virtual Reality data? Learning Analytics, Algorithmic Bias and a Fantasy of Perfect Data",
+     "year": 2021,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401428735",
+     "title": "Trust and Safety in Social VR: Current Industry Practices",
+     "year": 2024,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401428977",
+     "title": "Governing Social Virtual Reality: Preparing for the Content, Conduct and Design Challenges of Immersive Social Media",
+     "year": 2024,
+     "sim": 0.806
+    }
+   ]
+  },
+  {
+   "id": "A5001935352",
+   "name": "Mohamed Khamis",
+   "institution": "University of Glasgow",
+   "fit": {
+    "a1": 0.718
+   },
+   "fit_best": 0.718,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 66,
+    "last_author_share": 0.47,
+    "supervises": 10,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4396218106",
+     "title": "Exploring the Perspectives of Social VR-Aware Non-Parent Adults and Parents on Children's Use of Social Virtual Reality",
+     "year": 2024,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396833360",
+     "title": "\"Pikachu would electrocute people who are misbehaving\": Expert, Guardian and Child Perspectives on Automated Embodied Moderators for Safeguarding Children in Social Virtual Reality",
+     "year": 2024,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406276344",
+     "title": "Don’t Record My Private pARts: Understanding The Role of Sensitive Contexts and Privacy Perceptions in Influencing Attitudes Towards Everyday Augmented Reality Sensor Usage",
+     "year": 2024,
+     "sim": 0.798
+    }
+   ]
+  },
+  {
+   "id": "A5041837927",
+   "name": "Marcus Carter",
+   "institution": "The University of Sydney",
+   "fit": {
+    "a1": 0.713
+   },
+   "fit_best": 0.713,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 28,
+    "last_author_share": 0.35,
+    "supervises": 3,
+    "orcid_title": "Lecturer in Digital Cultures",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401428735",
+     "title": "Trust and Safety in Social VR: Current Industry Practices",
+     "year": 2024,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401428977",
+     "title": "Governing Social Virtual Reality: Preparing for the Content, Conduct and Design Challenges of Immersive Social Media",
+     "year": 2024,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4213455182",
+     "title": "The material politics of mobile virtual reality: Oculus, data, and the technics of sensemaking",
+     "year": 2022,
+     "sim": 0.805
+    }
+   ]
+  },
+  {
+   "id": "A5037464284",
+   "name": "Roman Gluszny",
+   "institution": null,
+   "fit": {
+    "a1": 0.623
+   },
+   "fit_best": 0.623,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3030031737",
+     "title": "Would you do it?: Enacting Moral Dilemmas in Virtual Reality for Understanding Ethical Decision-Making",
+     "year": 2020,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4205660655",
+     "title": "Do 3D Visual Illusions Work for Immersive Virtual Environments?",
+     "year": 2021,
+     "sim": 0.706
+    }
+   ]
+  },
+  {
+   "id": "A5075790781",
+   "name": "Cheryl L. Burleigh",
+   "institution": "National University",
+   "fit": {
+    "a1": 0.614
+   },
+   "fit_best": 0.614,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 5,
+    "last_author_share": 0.2,
+    "supervises": 3,
+    "orcid_title": "Professor",
+    "note": "possible merged profile: 1 paper(s) in 2011, then none until 2017; career counted from 2017; ORCID title 'Professor' does not fit an early-career band; check the profile"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3107300745",
+     "title": "Considering Educators’ Perceptions of Ethics and Safety in Virtual Learning Environments (VLEs)",
+     "year": 2020,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3036597514",
+     "title": "Ethical Considerations in Designing Virtual and Augmented Reality Products—Virtual and Augmented Reality Design With Students in Mind: Designers’ Perceptions",
+     "year": 2020,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401578979",
+     "title": "Generative AI: Is Authentic Qualitative Research Data Collection Possible?",
+     "year": 2024,
+     "sim": 0.7
+    }
+   ]
+  },
+  {
+   "id": "A5008567339",
+   "name": "Rigmor C. Baraas",
+   "institution": "University of South-Eastern Norway",
+   "fit": {
+    "a1": 0.587
+   },
+   "fit_best": 0.587,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 49,
+    "last_author_share": 0.44,
+    "supervises": 4,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7239010159",
+     "title": "Mapping of the ethical Issues in XR-overview of Ethical Frameworks: A Scoping Review",
+     "year": 2023,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394908901",
+     "title": "A scoping review of the ethics frameworks describing issues related to the use of extended reality",
+     "year": 2024,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239139879",
+     "title": "Mapping of risks and harms of eXtended reality (XR) technologies",
+     "year": 2024,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5013401698",
+   "name": "Rosemarie D. L. C. Bernabe",
+   "institution": "University of Oslo",
+   "fit": {
+    "a1": 0.587
+   },
+   "fit_best": 0.587,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 17,
+    "last_author_share": 0.45,
+    "supervises": 0,
+    "orcid_title": "Professor of Research Ethics and Research Integrity",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7239010159",
+     "title": "Mapping of the ethical Issues in XR-overview of Ethical Frameworks: A Scoping Review",
+     "year": 2023,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394908901",
+     "title": "A scoping review of the ethics frameworks describing issues related to the use of extended reality",
+     "year": 2024,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239139879",
+     "title": "Mapping of risks and harms of eXtended reality (XR) technologies",
+     "year": 2024,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5037150817",
+   "name": "Liston William Bailey",
+   "institution": "University of Phoenix",
+   "fit": {
+    "a1": 0.583
+   },
+   "fit_best": 0.583,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 0,
+    "last_author_share": 0.8,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3009380177",
+     "title": "Ethics in Virtual Educational Environments (Vres): Designers Perceptions",
+     "year": 2020,
+     "sim": 0.816
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3036597514",
+     "title": "Ethical Considerations in Designing Virtual and Augmented Reality Products—Virtual and Augmented Reality Design With Students in Mind: Designers’ Perceptions",
+     "year": 2020,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3209416591",
+     "title": "Multimedia Open Educational Resource Materials for Teaching-Online Diversity and Leadership: Aligning Bloom’s Taxonomy and Studio Habits of Mind",
+     "year": 2021,
+     "sim": 0.633
+    }
+   ]
+  },
+  {
+   "id": "A5036046476",
+   "name": "Ellen Svarverud",
+   "institution": "University of South-Eastern Norway",
+   "fit": {
+    "a1": 0.581
+   },
+   "fit_best": 0.581,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 25,
+    "last_author_share": 0.25,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7239010159",
+     "title": "Mapping of the ethical Issues in XR-overview of Ethical Frameworks: A Scoping Review",
+     "year": 2023,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394908901",
+     "title": "A scoping review of the ethics frameworks describing issues related to the use of extended reality",
+     "year": 2024,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239032893",
+     "title": "Exploring the association between virtual reality technologies, oculomotor function and postural control.",
+     "year": 2024,
+     "sim": 0.759
+    }
+   ]
+  },
+  {
+   "id": "A5065105986",
+   "name": "Myrene Magabo",
+   "institution": "University of Phoenix",
+   "fit": {
+    "a1": 0.572
+   },
+   "fit_best": 0.572,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 1,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": "Scholar in Residence, CEITR",
+    "note": "possible merged profile: 1 paper(s) in 2011, then none until 2017; career counted from 2017"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3009380177",
+     "title": "Ethics in Virtual Educational Environments (Vres): Designers Perceptions",
+     "year": 2020,
+     "sim": 0.816
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3036597514",
+     "title": "Ethical Considerations in Designing Virtual and Augmented Reality Products—Virtual and Augmented Reality Design With Students in Mind: Designers’ Perceptions",
+     "year": 2020,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4323898468",
+     "title": "A Framework to Enhance Graduate Employability",
+     "year": 2023,
+     "sim": 0.619
+    }
+   ]
+  },
+  {
+   "id": "A5090924794",
+   "name": "Alina Kadlubsky",
+   "institution": "Hochschule Mittweida",
+   "fit": {
+    "a1": 0.51
+   },
+   "fit_best": 0.51,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 4,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": "Research Associate",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7239010159",
+     "title": "Mapping of the ethical Issues in XR-overview of Ethical Frameworks: A Scoping Review",
+     "year": 2023,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394908901",
+     "title": "A scoping review of the ethics frameworks describing issues related to the use of extended reality",
+     "year": 2024,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4312440893",
+     "title": "Demo: End-to-end open-source location-based augmented reality in 5G",
+     "year": 2022,
+     "sim": 0.671
+    }
+   ]
+  },
+  {
+   "id": "A5059231094",
+   "name": "Gal Raz",
+   "institution": "Tel Aviv University",
+   "fit": {
+    "a1": 0.441
+   },
+   "fit_best": 0.441,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 12,
+    "last_author_share": 0.38,
+    "supervises": 3,
+    "orcid_title": "PI",
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4224245140",
+     "title": "Rage against the empathy machine revisited: The ethics of empathy-related affordances of virtual reality",
+     "year": 2022,
+     "sim": 0.75
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4220817632",
+     "title": "Rage against the Empathy Machine Revisited: The Ethics of the Empathic Affordances of Virtual Reality",
+     "year": 2022,
+     "sim": 0.741
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3111716660",
+     "title": "Author response for \"The moving learner: Object manipulation in virtual reality improves vocabulary learning\"",
+     "year": 2020,
+     "sim": 0.713
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5009459648": null,
+  "A5067925382": null,
+  "A5079048334": null,
+  "A5025995864": null,
+  "A5000269057": null,
+  "A5022250559": null
+ },
+ "n_close": 23,
+ "truth_funnel": {
+  "A5009459648": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5067925382": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5079048334": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5025995864": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5000269057": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5022250559": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

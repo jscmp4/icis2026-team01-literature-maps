@@ -1,0 +1,1463 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:35Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 412,
+  "people_scored": 26,
+  "cost_usd": 0.0,
+  "seconds": 0.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 214,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.06,
+   "embedding_only": 0.03,
+   "search_works_embed": 0.11,
+   "score": 0.07,
+   "entities": 0.02,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2026,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.22,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "On online platforms, new ideas often emerge by recombining existing ones within idea networks. Unlike traditional knowledge networks, idea networks represent curated, meaning-based associations among ideas, offering a distinct lens on recombination. Drawing upon a hypergraph perspective, we investigate how new idea success depends on their structural and content attributes, and how collaborative participation shapes these attributes. Using data from an ideation platform, we find that both structural embeddedness and bridging benefit new idea success. Content diversity has no direct effect, but it amplifies the benefits of bridging while constraining those of embeddedness. Both crowd contributions and ideator expertise strengthen ideas’ structural positions, whereas they shape content diversity in opposite ways: crowd contributions increase diversity, while ideator expertise reduces it through selective integration. These findings advance research on networks, recombination, and online collaboration by showing how structure, content, and collaborative participation jointly shape new idea success.",
+   "papers_found": 50,
+   "n_close": 26,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 26 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5102207477",
+   "A5028930962",
+   "A5121728282",
+   "A5000334658",
+   "A5034194227",
+   "A5037711258",
+   "A5082004327",
+   "A5087106540",
+   "A5100406592",
+   "A5056624403"
+  ]
+ },
+ "top_overall": [
+  "A5102207477",
+  "A5000334658",
+  "A5034194227",
+  "A5037711258",
+  "A5082004327",
+  "A5087106540",
+  "A5100406592",
+  "A5028930962",
+  "A5121728282",
+  "A5052717630",
+  "A5056624403",
+  "A5068774870",
+  "A5100686908",
+  "A5029319831",
+  "A5091136718",
+  "A5057226228",
+  "A5075283583",
+  "A5101780629",
+  "A5012497196",
+  "A5023364449"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5102207477"
+   ],
+   "covers": {
+    "a1": "A5102207477"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5102207477",
+    "A5028930962",
+    "A5121728282"
+   ],
+   "covers": {
+    "a1": "A5102207477"
+   },
+   "missing": [],
+   "early_pick": "A5121728282"
+  },
+  "collaborator": {
+   "members": [
+    "A5102207477"
+   ],
+   "covers": {
+    "a1": "A5102207477"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5000334658",
+    "A5034194227",
+    "A5037711258",
+    "A5052717630",
+    "A5068774870",
+    "A5082004327",
+    "A5087106540",
+    "A5100406592"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5002809454",
+    "A5009408707",
+    "A5012497196",
+    "A5023364449",
+    "A5047489389",
+    "A5101476223"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5029319831",
+    "A5056624403",
+    "A5100686908"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5102207477",
+    "A5121728282"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5091136718",
+    "A5101780629"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5017393131",
+    "A5063223563"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5028930962"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5057226228"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5075283583"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5000334658",
+   "A5034194227",
+   6
+  ],
+  [
+   "A5000334658",
+   "A5037711258",
+   7
+  ],
+  [
+   "A5000334658",
+   "A5052717630",
+   7
+  ],
+  [
+   "A5000334658",
+   "A5068774870",
+   3
+  ],
+  [
+   "A5000334658",
+   "A5082004327",
+   7
+  ],
+  [
+   "A5000334658",
+   "A5087106540",
+   7
+  ],
+  [
+   "A5000334658",
+   "A5100406592",
+   4
+  ],
+  [
+   "A5002809454",
+   "A5009408707",
+   4
+  ],
+  [
+   "A5002809454",
+   "A5012497196",
+   4
+  ],
+  [
+   "A5002809454",
+   "A5023364449",
+   8
+  ],
+  [
+   "A5002809454",
+   "A5047489389",
+   9
+  ],
+  [
+   "A5002809454",
+   "A5101476223",
+   7
+  ],
+  [
+   "A5009408707",
+   "A5012497196",
+   4
+  ],
+  [
+   "A5009408707",
+   "A5023364449",
+   4
+  ],
+  [
+   "A5009408707",
+   "A5047489389",
+   4
+  ],
+  [
+   "A5009408707",
+   "A5101476223",
+   4
+  ],
+  [
+   "A5012497196",
+   "A5023364449",
+   5
+  ],
+  [
+   "A5012497196",
+   "A5047489389",
+   4
+  ],
+  [
+   "A5012497196",
+   "A5101476223",
+   4
+  ],
+  [
+   "A5017393131",
+   "A5063223563",
+   3
+  ],
+  [
+   "A5023364449",
+   "A5047489389",
+   5
+  ],
+  [
+   "A5023364449",
+   "A5101476223",
+   4
+  ],
+  [
+   "A5029319831",
+   "A5056624403",
+   6
+  ],
+  [
+   "A5029319831",
+   "A5100686908",
+   5
+  ],
+  [
+   "A5034194227",
+   "A5037711258",
+   6
+  ],
+  [
+   "A5034194227",
+   "A5052717630",
+   6
+  ],
+  [
+   "A5034194227",
+   "A5068774870",
+   2
+  ],
+  [
+   "A5034194227",
+   "A5082004327",
+   6
+  ],
+  [
+   "A5034194227",
+   "A5087106540",
+   6
+  ],
+  [
+   "A5034194227",
+   "A5100406592",
+   3
+  ],
+  [
+   "A5037711258",
+   "A5052717630",
+   8
+  ],
+  [
+   "A5037711258",
+   "A5068774870",
+   3
+  ],
+  [
+   "A5037711258",
+   "A5082004327",
+   7
+  ],
+  [
+   "A5037711258",
+   "A5087106540",
+   9
+  ],
+  [
+   "A5037711258",
+   "A5100406592",
+   4
+  ],
+  [
+   "A5047489389",
+   "A5101476223",
+   4
+  ],
+  [
+   "A5052717630",
+   "A5068774870",
+   5
+  ],
+  [
+   "A5052717630",
+   "A5082004327",
+   8
+  ],
+  [
+   "A5052717630",
+   "A5087106540",
+   7
+  ],
+  [
+   "A5052717630",
+   "A5100406592",
+   4
+  ],
+  [
+   "A5056624403",
+   "A5100686908",
+   4
+  ],
+  [
+   "A5068774870",
+   "A5082004327",
+   3
+  ],
+  [
+   "A5068774870",
+   "A5087106540",
+   3
+  ],
+  [
+   "A5068774870",
+   "A5100406592",
+   3
+  ],
+  [
+   "A5082004327",
+   "A5087106540",
+   7
+  ],
+  [
+   "A5082004327",
+   "A5100406592",
+   4
+  ],
+  [
+   "A5087106540",
+   "A5100406592",
+   4
+  ],
+  [
+   "A5091136718",
+   "A5101780629",
+   2
+  ],
+  [
+   "A5102207477",
+   "A5121728282",
+   2
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5102207477",
+   "name": "Runhui Lin",
+   "institution": "Nankai University",
+   "fit": {
+    "a1": 0.872
+   },
+   "fit_best": 0.872,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 9,
+    "last_author_share": 0.12,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2002-2005, then none until 2011; career counted from 2011"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4390940310",
+     "title": "The influence of new collaborators on the innovation performance of focal inventors: the moderating role of network embeddedness",
+     "year": 2024,
+     "sim": 0.854
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399455920",
+     "title": "Degree assortativity in collaboration networks and breakthrough innovation: the moderating role of knowledge networks",
+     "year": 2024,
+     "sim": 0.847
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402010866",
+     "title": "Inventor’s ego network change and invention impact: The moderating role of knowledge networks",
+     "year": 2024,
+     "sim": 0.833
+    }
+   ]
+  },
+  {
+   "id": "A5028930962",
+   "name": "Guijie Qi",
+   "institution": "Shandong University",
+   "fit": {
+    "a1": 0.87
+   },
+   "fit_best": 0.87,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 7,
+    "last_author_share": 0.27,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3163159362",
+     "title": "The Online Social Network and User Innovation",
+     "year": 2021,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402723425",
+     "title": "Sparking innovation: exploring the dual-engine effect of idea generation and conversion enabled by open innovation communities",
+     "year": 2024,
+     "sim": 0.844
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3198454163",
+     "title": "Network Redundancy and Knowledge Contribution in Online Innovation Communities: A Conditional Process Analysis",
+     "year": 2021,
+     "sim": 0.844
+    }
+   ]
+  },
+  {
+   "id": "A5121728282",
+   "name": "Ze Ji",
+   "institution": "Nankai University",
+   "fit": {
+    "a1": 0.866
+   },
+   "fit_best": 0.866,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 1,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4390940310",
+     "title": "The influence of new collaborators on the innovation performance of focal inventors: the moderating role of network embeddedness",
+     "year": 2024,
+     "sim": 0.854
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402010866",
+     "title": "Inventor’s ego network change and invention impact: The moderating role of knowledge networks",
+     "year": 2024,
+     "sim": 0.833
+    }
+   ]
+  },
+  {
+   "id": "A5000334658",
+   "name": "Neil G. MacLaren",
+   "institution": "University at Buffalo, State University of New York",
+   "fit": {
+    "a1": 0.855
+   },
+   "fit_best": 0.855,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 7,
+    "last_author_share": 0.06,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W2985476178",
+     "title": "Capturing the Production of Innovative Ideas: An Online Social Network Experiment and “Idea Geography” Visualization",
+     "year": 2021,
+     "sim": 0.854
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406199584",
+     "title": "Effects of network connectivity and functional diversity distribution on human collective ideation",
+     "year": 2025,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3206867203",
+     "title": "Visualizing Collective Idea Generation and Innovation Processes in Social Networks",
+     "year": 2022,
+     "sim": 0.828
+    }
+   ]
+  },
+  {
+   "id": "A5034194227",
+   "name": "Yingjun Dong",
+   "institution": "Binghamton University",
+   "fit": {
+    "a1": 0.855
+   },
+   "fit_best": 0.855,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W2985476178",
+     "title": "Capturing the Production of Innovative Ideas: An Online Social Network Experiment and “Idea Geography” Visualization",
+     "year": 2021,
+     "sim": 0.854
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406199584",
+     "title": "Effects of network connectivity and functional diversity distribution on human collective ideation",
+     "year": 2025,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3206867203",
+     "title": "Visualizing Collective Idea Generation and Innovation Processes in Social Networks",
+     "year": 2022,
+     "sim": 0.828
+    }
+   ]
+  },
+  {
+   "id": "A5037711258",
+   "name": "Shelley D. Dionne",
+   "institution": "Binghamton University",
+   "fit": {
+    "a1": 0.855
+   },
+   "fit_best": 0.855,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 29,
+    "recent_papers": 9,
+    "last_author_share": 0.21,
+    "supervises": 2,
+    "orcid_title": "PhD/Professor of Management",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W2985476178",
+     "title": "Capturing the Production of Innovative Ideas: An Online Social Network Experiment and “Idea Geography” Visualization",
+     "year": 2021,
+     "sim": 0.854
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406199584",
+     "title": "Effects of network connectivity and functional diversity distribution on human collective ideation",
+     "year": 2025,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3206867203",
+     "title": "Visualizing Collective Idea Generation and Innovation Processes in Social Networks",
+     "year": 2022,
+     "sim": 0.828
+    }
+   ]
+  },
+  {
+   "id": "A5082004327",
+   "name": "Yiding Cao",
+   "institution": "Binghamton University",
+   "fit": {
+    "a1": 0.855
+   },
+   "fit_best": 0.855,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W2985476178",
+     "title": "Capturing the Production of Innovative Ideas: An Online Social Network Experiment and “Idea Geography” Visualization",
+     "year": 2021,
+     "sim": 0.854
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406199584",
+     "title": "Effects of network connectivity and functional diversity distribution on human collective ideation",
+     "year": 2025,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3206867203",
+     "title": "Visualizing Collective Idea Generation and Innovation Processes in Social Networks",
+     "year": 2022,
+     "sim": 0.828
+    }
+   ]
+  },
+  {
+   "id": "A5087106540",
+   "name": "Francis J. Yammarino",
+   "institution": "Binghamton University",
+   "fit": {
+    "a1": 0.855
+   },
+   "fit_best": 0.855,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1980,
+    "career_years": 45,
+    "recent_papers": 4,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W2985476178",
+     "title": "Capturing the Production of Innovative Ideas: An Online Social Network Experiment and “Idea Geography” Visualization",
+     "year": 2021,
+     "sim": 0.854
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406199584",
+     "title": "Effects of network connectivity and functional diversity distribution on human collective ideation",
+     "year": 2025,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3206867203",
+     "title": "Visualizing Collective Idea Generation and Innovation Processes in Social Networks",
+     "year": 2022,
+     "sim": 0.828
+    }
+   ]
+  },
+  {
+   "id": "A5100406592",
+   "name": "Min-Jun Kim",
+   "institution": "Binghamton University",
+   "fit": {
+    "a1": 0.855
+   },
+   "fit_best": 0.855,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 23,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W2985476178",
+     "title": "Capturing the Production of Innovative Ideas: An Online Social Network Experiment and “Idea Geography” Visualization",
+     "year": 2021,
+     "sim": 0.854
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406199584",
+     "title": "Effects of network connectivity and functional diversity distribution on human collective ideation",
+     "year": 2025,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3206867203",
+     "title": "Visualizing Collective Idea Generation and Innovation Processes in Social Networks",
+     "year": 2022,
+     "sim": 0.828
+    }
+   ]
+  },
+  {
+   "id": "A5056624403",
+   "name": "Jingbei Wang",
+   "institution": "Shandong University",
+   "fit": {
+    "a1": 0.836
+   },
+   "fit_best": 0.836,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 9,
+    "last_author_share": 0.23,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4405823292",
+     "title": "Beyond Collaborative Network Communities: Innovation Performance Feedback and the Formation of New Bridging Ties",
+     "year": 2024,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388985043",
+     "title": "On the duality of partner type diversity on network stability: the mediating role of knowledge recombination in R&D network",
+     "year": 2023,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4315871688",
+     "title": "Digital Orientation and Innovation Outputs in Collaboration Networks: Inside the Black Box",
+     "year": 2023,
+     "sim": 0.818
+    }
+   ]
+  },
+  {
+   "id": "A5091136718",
+   "name": "Jianyu Zhao",
+   "institution": "Harbin Engineering University",
+   "fit": {
+    "a1": 0.809
+   },
+   "fit_best": 0.809,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 9,
+    "last_author_share": 0.06,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2006, then none until 2012; career counted from 2012"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4296749293",
+     "title": "EFFECTS OF NON-REDUNDANCY AMONG TIES ON RECOMBINANT CAPABILITIES",
+     "year": 2022,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4395683077",
+     "title": "Ego–network stability or ego–network expansion? The effects of ego–network dynamics on recombinant innovation under heterogeneous knowledge base",
+     "year": 2024,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391932855",
+     "title": "Optimizing collaboration decisions in technological innovation through machine learning: identify trend and partners in collaboration-knowledge interdependent networks",
+     "year": 2024,
+     "sim": 0.792
+    }
+   ]
+  },
+  {
+   "id": "A5057226228",
+   "name": "Balázs Vedres",
+   "institution": "Central European University",
+   "fit": {
+    "a1": 0.803
+   },
+   "fit_best": 0.803,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 25,
+    "recent_papers": 7,
+    "last_author_share": 0.8,
+    "supervises": 1,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7120193284",
+     "title": "Collaborative creativity as a field within computational social science",
+     "year": 2025,
+     "sim": 0.844
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4282824246",
+     "title": "Network mechanisms in innovation: borrowing and sparking ideas around structural holes",
+     "year": 2022,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412230429",
+     "title": "Network Tension and Innovation in Teams: Deep Success in Jazz",
+     "year": 2021,
+     "sim": 0.809
+    }
+   ]
+  },
+  {
+   "id": "A5068774870",
+   "name": "Sriniwas Pandey",
+   "institution": "Binghamton University",
+   "fit": {
+    "a1": 0.784
+   },
+   "fit_best": 0.784,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4406199584",
+     "title": "Effects of network connectivity and functional diversity distribution on human collective ideation",
+     "year": 2025,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3206867203",
+     "title": "Visualizing Collective Idea Generation and Innovation Processes in Social Networks",
+     "year": 2022,
+     "sim": 0.828
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388899731",
+     "title": "Generation and influence of eccentric ideas on social networks",
+     "year": 2023,
+     "sim": 0.796
+    }
+   ]
+  },
+  {
+   "id": "A5100686908",
+   "name": "Naiding Yang",
+   "institution": "Northwestern Polytechnical University",
+   "fit": {
+    "a1": 0.784
+   },
+   "fit_best": 0.784,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 25,
+    "recent_papers": 20,
+    "last_author_share": 0.11,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388985043",
+     "title": "On the duality of partner type diversity on network stability: the mediating role of knowledge recombination in R&D network",
+     "year": 2023,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4205322916",
+     "title": "Changes in knowledge coupling and innovation performance: the moderation effect of network cohesion",
+     "year": 2022,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391423712",
+     "title": "Openness and Technological Innovation in Firms' R&D Network: A Network Pluralism View",
+     "year": 2023,
+     "sim": 0.808
+    }
+   ]
+  },
+  {
+   "id": "A5029319831",
+   "name": "Min Guo",
+   "institution": "Xi’an University of Posts and Telecommunications",
+   "fit": {
+    "a1": 0.772
+   },
+   "fit_best": 0.772,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 28,
+    "last_author_share": 0.42,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388985043",
+     "title": "On the duality of partner type diversity on network stability: the mediating role of knowledge recombination in R&D network",
+     "year": 2023,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4315871688",
+     "title": "Digital Orientation and Innovation Outputs in Collaboration Networks: Inside the Black Box",
+     "year": 2023,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3130343084",
+     "title": "The moderating effect of network power on relational risks and knowledge flow in R&D network",
+     "year": 2021,
+     "sim": 0.8
+    }
+   ]
+  },
+  {
+   "id": "A5052717630",
+   "name": "Hiroki Sayama",
+   "institution": "Binghamton University",
+   "fit": {
+    "a1": 0.715
+   },
+   "fit_best": 0.715,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 27,
+    "recent_papers": 37,
+    "last_author_share": 0.6,
+    "supervises": 15,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4406199584",
+     "title": "Effects of network connectivity and functional diversity distribution on human collective ideation",
+     "year": 2025,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391420800",
+     "title": "Effect of recommending users and opinions on the network connectivity and idea generation process",
+     "year": 2024,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400441556",
+     "title": "Leader Emergence in the Digital Realm: Exploring Communication Dynamics via Machine Learning",
+     "year": 2024,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5075283583",
+   "name": "Noshir Contractor",
+   "institution": "Northwestern University",
+   "fit": {
+    "a1": 0.683
+   },
+   "fit_best": 0.683,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1986,
+    "career_years": 39,
+    "recent_papers": 38,
+    "last_author_share": 0.65,
+    "supervises": 8,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4414461623",
+     "title": "Secondhand social capital and idea quality in open innovation communities",
+     "year": 2025,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399772030",
+     "title": "Chapter 18 Networks",
+     "year": 2024,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4365152327",
+     "title": "Introduction to the special issue on scientific networks",
+     "year": 2023,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5012497196",
+   "name": "Mengjie Cheng",
+   "institution": "Harvard University",
+   "fit": {
+    "a1": 0.587
+   },
+   "fit_best": 0.587,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4367313056",
+     "title": "How New Ideas Diffuse in Science",
+     "year": 2023,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4320011510",
+     "title": "Interdependent Creators of Engagement: The Role of Co-Followership Patterns and Content Similarity in Selecting Influencers",
+     "year": 2023,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403538279",
+     "title": "Reputation Burning: Analyzing the Impact of Brand Sponsorship on Social Influencers",
+     "year": 2024,
+     "sim": 0.738
+    }
+   ]
+  },
+  {
+   "id": "A5023364449",
+   "name": "Hancheng Cao",
+   "institution": "Stanford University",
+   "fit": {
+    "a1": 0.577
+   },
+   "fit_best": 0.577,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 16,
+    "last_author_share": 0.04,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4367313056",
+     "title": "How New Ideas Diffuse in Science",
+     "year": 2023,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387427602",
+     "title": "The Rise of Open Science: Tracking the Evolution and Perceived Value of Data and Methods Link-Sharing Practices",
+     "year": 2023,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4318905129",
+     "title": "Breaking Out of the Ivory Tower: A Large-scale Analysis of Patent Citations to HCI Research",
+     "year": 2023,
+     "sim": 0.75
+    }
+   ]
+  },
+  {
+   "id": "A5101780629",
+   "name": "Cheng Fu",
+   "institution": "China Aerodynamics Research and Development Center",
+   "fit": {
+    "a1": 0.575
+   },
+   "fit_best": 0.575,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 1,
+    "last_author_share": 0.67,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4296749293",
+     "title": "EFFECTS OF NON-REDUNDANCY AMONG TIES ON RECOMBINANT CAPABILITIES",
+     "year": 2022,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4395683077",
+     "title": "Ego–network stability or ego–network expansion? The effects of ego–network dynamics on recombinant innovation under heterogeneous knowledge base",
+     "year": 2024,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313391842",
+     "title": "Numerical Simulation of Unsteady Fluid Parameters for Maglev Flight Wind Tunnel Design",
+     "year": 2022,
+     "sim": 0.499
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5134316281": null,
+  "A5049372719": null,
+  "A5041352392": null,
+  "A5081642237": null
+ },
+ "n_close": 26,
+ "truth_funnel": {
+  "A5134316281": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5049372719": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5041352392": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5081642237": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

@@ -1,0 +1,1284 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:52:10Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 473,
+  "people_scored": 25,
+  "cost_usd": 0.0,
+  "seconds": 0.4,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 326,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.06,
+   "embedding_only": 0.04,
+   "search_works_embed": 0.15,
+   "score": 0.09,
+   "entities": 0.13,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.39,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Covariance‐based structural equation modelling (CB‐SEM) is a robust analytical technique for validating complex measurements and theoretical models. Despite criticisms regarding overfitting, misspecification and sample size limitations, SEM remains invaluable for rigorous theoretical model testing when applied correctly. This Methods Article aims to streamline the extensive SEM criteria into essential considerations segmented across three critical stages: data preparation, measurement validation and structural modelling. This provides scholars with a comprehensive guide tailored to meet the stringent requirements of top‐tier scientific journals. We outline data design considerations, progress through key SEM processes, and conclude with guidelines for testing specific hypotheses. We also illuminate relevant validation criteria for each stage, forming a foundational framework for rigorous SEM analysis. Neglecting any of these criteria can trigger irreversible analytical errors. We provide examples of how missing some criteria can drastically change results. We also demonstrate an ongoing issue with inadequate reporting of these criteria in IS journals, exacerbating these issues. Currently, SEM instruction is dispersed across numerous books and articles across different fields and decades, often with complex explanations. Our principal contribution is consolidating a comprehensive set of validation criteria into an articulated guide for scholars not yet proficient in SEM.",
+   "papers_found": 50,
+   "n_close": 23,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 23 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5058995931",
+   "A5115975046",
+   "A5009556605",
+   "A5017219378",
+   "A5005475095",
+   "A5033389701",
+   "A5005876603",
+   "A5030950934",
+   "A5048483056",
+   "A5005747945"
+  ]
+ },
+ "top_overall": [
+  "A5058995931",
+  "A5115975046",
+  "A5030950934",
+  "A5090710789",
+  "A5002703530",
+  "A5005876603",
+  "A5033389701",
+  "A5064642245",
+  "A5009556605",
+  "A5005475095",
+  "A5017219378",
+  "A5035387797",
+  "A5078098511",
+  "A5048483056",
+  "A5043995171",
+  "A5080274876",
+  "A5069965556",
+  "A5005747945",
+  "A5035477589",
+  "A5103807606"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5058995931"
+   ],
+   "covers": {
+    "a1": "A5058995931"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5058995931",
+    "A5115975046",
+    "A5009556605"
+   ],
+   "covers": {
+    "a1": "A5058995931"
+   },
+   "missing": [],
+   "early_pick": "A5115975046"
+  },
+  "collaborator": {
+   "members": [
+    "A5058995931"
+   ],
+   "covers": {
+    "a1": "A5058995931"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5009556605",
+    "A5017219378",
+    "A5043995171",
+    "A5058995931"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5002703530",
+    "A5005475095",
+    "A5090710789"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5035477589",
+    "A5069965556",
+    "A5103807606"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5033389701",
+    "A5078098511"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5005876603",
+    "A5080274876"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5005747945",
+    "A5048483056"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5012582984",
+    "A5109464821"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5115975046"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5030950934"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5064642245"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5085325322"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5035387797"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5002703530",
+   "A5005475095",
+   6
+  ],
+  [
+   "A5002703530",
+   "A5090710789",
+   12
+  ],
+  [
+   "A5005475095",
+   "A5090710789",
+   3
+  ],
+  [
+   "A5005747945",
+   "A5048483056",
+   1
+  ],
+  [
+   "A5005876603",
+   "A5080274876",
+   1
+  ],
+  [
+   "A5009556605",
+   "A5017219378",
+   3
+  ],
+  [
+   "A5009556605",
+   "A5058995931",
+   1
+  ],
+  [
+   "A5012582984",
+   "A5109464821",
+   14
+  ],
+  [
+   "A5033389701",
+   "A5078098511",
+   11
+  ],
+  [
+   "A5035477589",
+   "A5069965556",
+   4
+  ],
+  [
+   "A5035477589",
+   "A5103807606",
+   1
+  ],
+  [
+   "A5043995171",
+   "A5058995931",
+   1
+  ],
+  [
+   "A5069965556",
+   "A5103807606",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5058995931",
+   "name": "Rex B. Kline",
+   "institution": "Concordia University",
+   "fit": {
+    "a1": 0.993
+   },
+   "fit_best": 0.993,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1985,
+    "career_years": 39,
+    "recent_papers": 6,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3034761930",
+     "title": "Evaluating the Use of Covariance‐Based Structural Equation Modelling with Reflective Measurement in Organizational and Management Research: A Review and Recommendations for Best Practice",
+     "year": 2020,
+     "sim": 0.919
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4309499037",
+     "title": "Structural Parameters under Partial Least Squares and Covariance-Based Structural Equation Modeling: A Comment on Yuan and Deng (2021)",
+     "year": 2022,
+     "sim": 0.853
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4323782795",
+     "title": "Structural equation modeling in neuropsychology research.",
+     "year": 2023,
+     "sim": 0.814
+    }
+   ]
+  },
+  {
+   "id": "A5115975046",
+   "name": "Sipnarong Kanchanawongpaisan",
+   "institution": "Shinawatra University",
+   "fit": {
+    "a1": 0.991
+   },
+   "fit_best": 0.991,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 8,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7220137499",
+     "title": "A COMPARISON BETWEEN COVARIANCE - BASED (CB) AND PARTIAL LEAST SQUARES (PLS) STRUCTURAL EQUATION MODELING : APPLICATIONS, ASSUMPTIONS, AND APPROPRIATENESS",
+     "year": 2024,
+     "sim": 0.921
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7219935180",
+     "title": "A Comprehensive Review of A Beginner’s Guide to Structural Equation Modeling: Enhancing Accessibility for New Researchers",
+     "year": 2024,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7220243707",
+     "title": "NAVIGATING THE FUTURE OF QUANTITATIVE RESEARCH : THE POWER OF STUCTURAL EQUATION MODELING",
+     "year": 2024,
+     "sim": 0.809
+    }
+   ]
+  },
+  {
+   "id": "A5009556605",
+   "name": "Yves Rosseel",
+   "institution": "Ghent University",
+   "fit": {
+    "a1": 0.874
+   },
+   "fit_best": 0.874,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 25,
+    "last_author_share": 0.66,
+    "supervises": 11,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4309499037",
+     "title": "Structural Parameters under Partial Least Squares and Covariance-Based Structural Equation Modeling: A Comment on Yuan and Deng (2021)",
+     "year": 2022,
+     "sim": 0.853
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403863123",
+     "title": "The Effect of Measurement Error on Hypothesis Testing in Small Sample Structural Equation Modeling: A Comparison of Various Estimation Approaches",
+     "year": 2024,
+     "sim": 0.849
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4384282339",
+     "title": "An Evaluation of Non-Iterative Estimators in the Structural after Measurement (SAM) Approach to Structural Equation Modeling (SEM)",
+     "year": 2023,
+     "sim": 0.837
+    }
+   ]
+  },
+  {
+   "id": "A5017219378",
+   "name": "Wen Wei Loh",
+   "institution": "Emory University",
+   "fit": {
+    "a1": 0.819
+   },
+   "fit_best": 0.819,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 36,
+    "last_author_share": 0.26,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4403863123",
+     "title": "The Effect of Measurement Error on Hypothesis Testing in Small Sample Structural Equation Modeling: A Comparison of Various Estimation Approaches",
+     "year": 2024,
+     "sim": 0.849
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4308688886",
+     "title": "A structural after measurement approach to structural equation modeling.",
+     "year": 2024,
+     "sim": 0.831
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4319340063",
+     "title": "Adjusting for Baseline Measurements of the Mediators and Outcome as a First Step Toward Eliminating Confounding Biases in Mediation Analysis",
+     "year": 2023,
+     "sim": 0.805
+    }
+   ]
+  },
+  {
+   "id": "A5005475095",
+   "name": "Nazim Aimran",
+   "institution": "Universiti Teknologi MARA System",
+   "fit": {
+    "a1": 0.802
+   },
+   "fit_best": 0.802,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 14,
+    "last_author_share": 0.42,
+    "supervises": 2,
+    "orcid_title": "Senior Lecturer",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3094300335",
+     "title": "An extensive comparison of CB-SEM and PLS-SEM for reliability and validity",
+     "year": 2020,
+     "sim": 0.86
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3156663838",
+     "title": "Five Common Mistakes for Using Partial Least Squares Path Modeling (PLS-PM) in Management Research",
+     "year": 2020,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3166215117",
+     "title": "An Extensive Comparison Between CBSEM and Consistent PLS-SEM On Producing the Estimates of Construct Correlation in Applied Research",
+     "year": 2021,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5033389701",
+   "name": "Tiffany A. Whittaker",
+   "institution": "The University of Texas at Austin",
+   "fit": {
+    "a1": 0.784
+   },
+   "fit_best": 0.784,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 27,
+    "last_author_share": 0.47,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400017732",
+     "title": "Investigating Latent Interaction Effects in Multiple-Group Analysis in the Structural Equation Modeling Framework",
+     "year": 2024,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3153843697",
+     "title": "The Impact of Item Parceling on Structural Parameter Invariance in Multi-group Structural Equation Modeling",
+     "year": 2021,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4214933812",
+     "title": "A Beginner's Guide to Structural Equation Modeling",
+     "year": 2022,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
+   "id": "A5005876603",
+   "name": "Hyuncheol Kang",
+   "institution": "Hoseo University",
+   "fit": {
+    "a1": 0.774
+   },
+   "fit_best": 0.774,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1991,
+    "career_years": 33,
+    "recent_papers": 9,
+    "last_author_share": 0.57,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3169613624",
+     "title": "Model Setting and Interpretation of Results in Research Using Structural Equation Modeling: A Checklist with Guiding Questions for Reporting",
+     "year": 2021,
+     "sim": 0.846
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3011660902",
+     "title": "An Evaluation of Type I Error of Fit Indices for Structural Equation Model",
+     "year": 2020,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3134532947",
+     "title": "Evaluation of Type I Error of Fit Indices for Structural Equation Model under Normal and Exponential Distribution",
+     "year": 2021,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5030950934",
+   "name": "Kevin E. Voss",
+   "institution": "Oklahoma State University",
+   "fit": {
+    "a1": 0.739
+   },
+   "fit_best": 0.739,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 3,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4366390447",
+     "title": "Composite-based and covariance-based structural equations modeling: moving forward by changing the dialogue",
+     "year": 2023,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4378375185",
+     "title": "Guest editorial: Current issues in composite-based and covariance-based structural equations modeling: what to do and when to do it",
+     "year": 2023,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3016352956",
+     "title": "Conjunctionitis: a call for clarity in construct definitions",
+     "year": 2020,
+     "sim": 0.712
+    }
+   ]
+  },
+  {
+   "id": "A5048483056",
+   "name": "Seyyed Mostafa Rasoolimanesh",
+   "institution": "Edith Cowan University",
+   "fit": {
+    "a1": 0.725
+   },
+   "fit_best": 0.725,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 54,
+    "last_author_share": 0.33,
+    "supervises": 8,
+    "orcid_title": "Professor of Sustainable Tourism",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4318261272",
+     "title": "Which SEM to Use and What to Report? A Comparison of CB-SEM and PLS-SEM",
+     "year": 2023,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386541309",
+     "title": "Gen Z and the flight shame movement: examining the intersection of emotions, biospheric values, and environmental travel behaviour in an Eastern society",
+     "year": 2023,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391556191",
+     "title": "Beyond taste: examining sustainable value, perceived CSR and consumer behaviour in the restaurant industry",
+     "year": 2024,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5005747945",
+   "name": "Ahmet Uşaklı",
+   "institution": "Boğaziçi University",
+   "fit": {
+    "a1": 0.695
+   },
+   "fit_best": 0.695,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 12,
+    "last_author_share": 0.6,
+    "supervises": 3,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4318261272",
+     "title": "Which SEM to Use and What to Report? A Comparison of CB-SEM and PLS-SEM",
+     "year": 2023,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401286479",
+     "title": "The role of gender in shaping the destination service quality and its consequences",
+     "year": 2024,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4200193133",
+     "title": "Does self-congruity or functional congruity better predict destination attachment? A higher-order structural model",
+     "year": 2021,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
+   "id": "A5064642245",
+   "name": "Eric B. Weiser",
+   "institution": "Curry College",
+   "fit": {
+    "a1": 0.691
+   },
+   "fit_best": 0.691,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 0,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": "Chair and Professor",
+    "note": "no papers 2022-2024"
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3097771414",
+     "title": "Structural Equation Modeling in Personality Research",
+     "year": 2020,
+     "sim": 0.803
+    }
+   ]
+  },
+  {
+   "id": "A5078098511",
+   "name": "Randall E. Schumacker",
+   "institution": "University of Alabama",
+   "fit": {
+    "a1": 0.684
+   },
+   "fit_best": 0.684,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1979,
+    "career_years": 45,
+    "recent_papers": 26,
+    "last_author_share": 0.72,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4362702169",
+     "title": "Psychometric properties of the successful school leadership survey",
+     "year": 2023,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385481748",
+     "title": "Examining the Psychometric Properties of the Motivational Scale of Motivated Strategies for Learning Questionnaire for English Learning Among Chinese Secondary Students",
+     "year": 2023,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4214933812",
+     "title": "A Beginner's Guide to Structural Equation Modeling",
+     "year": 2022,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
+   "id": "A5069965556",
+   "name": "R.G.N. Meegama",
+   "institution": "University of Sri Jayewardenepura",
+   "fit": {
+    "a1": 0.657
+   },
+   "fit_best": 0.657,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 4,
+    "last_author_share": 0.69,
+    "supervises": 6,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3011166658",
+     "title": "Methods and Rule-of-Thumbs in The Determination of Minimum Sample Size When Appling Structural Equation Modelling: A Review",
+     "year": 2020,
+     "sim": 0.812
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3175561563",
+     "title": "ICT Usage, Bounded Rationality and Business Performance of SMEs in Sri Lanka",
+     "year": 2021,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3156554511",
+     "title": "ICT Usage and Business Performance of SMEs in Sri Lanka: The Mediation Effect of Bounded Rationality",
+     "year": 2020,
+     "sim": 0.773
+    }
+   ]
+  },
+  {
+   "id": "A5035477589",
+   "name": "R. V. S. P. K. Ranatunga",
+   "institution": "Sabaragamuwa University of Sri Lanka",
+   "fit": {
+    "a1": 0.647
+   },
+   "fit_best": 0.647,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Senior Lecturer",
+    "note": "possible merged profile: 2 paper(s) in 2011-2012, then none until 2020; career counted from 2020"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3011166658",
+     "title": "Methods and Rule-of-Thumbs in The Determination of Minimum Sample Size When Appling Structural Equation Modelling: A Review",
+     "year": 2020,
+     "sim": 0.812
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3175561563",
+     "title": "ICT Usage, Bounded Rationality and Business Performance of SMEs in Sri Lanka",
+     "year": 2021,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386069384",
+     "title": "The Impact of Intellectual Capital on Business Uncertainty and Business Performance of Small Enterprises: With Special Reference to Galle District in Sri Lanka",
+     "year": 2023,
+     "sim": 0.762
+    }
+   ]
+  },
+  {
+   "id": "A5090710789",
+   "name": "Zainudin Awang",
+   "institution": "Sultan Zainal Abidin University",
+   "fit": {
+    "a1": 0.634
+   },
+   "fit_best": 0.634,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 30,
+    "last_author_share": 0.34,
+    "supervises": 10,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399635812",
+     "title": "The Impact of Electronic Human Resource Management on Organizational Performance Validating The Constructs of Employees’ Competence Model Trough by Useed Confirmatory Factor Analysis The Case Study (Greater Amman Municipality Employees)",
+     "year": 2024,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404974954",
+     "title": "The influencing factors of newly employed nurses’ adaptation in Malaysia: a structural equation modelling assessment",
+     "year": 2024,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4322622183",
+     "title": "Exploratory Factor Analysis for Technostress Among Primary School Teachers",
+     "year": 2023,
+     "sim": 0.751
+    }
+   ]
+  },
+  {
+   "id": "A5002703530",
+   "name": "Asyraf Afthanorhan",
+   "institution": "Sultan Zainal Abidin University",
+   "fit": {
+    "a1": 0.63
+   },
+   "fit_best": 0.63,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 62,
+    "last_author_share": 0.43,
+    "supervises": 16,
+    "orcid_title": "Senior Lecturer",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399635812",
+     "title": "The Impact of Electronic Human Resource Management on Organizational Performance Validating The Constructs of Employees’ Competence Model Trough by Useed Confirmatory Factor Analysis The Case Study (Greater Amman Municipality Employees)",
+     "year": 2024,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4395698711",
+     "title": "Effects of stress and self-efficacy on quality of life of mothers with autistic children: Covariance-Based Structural Equation Modeling (CB-SEM) approach",
+     "year": 2024,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392714393",
+     "title": "Fostering a safety culture in manufacturing through safety behavior: A structural equation modelling approach",
+     "year": 2024,
+     "sim": 0.753
+    }
+   ]
+  },
+  {
+   "id": "A5080274876",
+   "name": "Jung‐Won Ahn",
+   "institution": "Gangneung–Wonju National University",
+   "fit": {
+    "a1": 0.625
+   },
+   "fit_best": 0.625,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 12,
+    "last_author_share": 0.75,
+    "supervises": 0,
+    "orcid_title": "Assosicate professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3169613624",
+     "title": "Model Setting and Interpretation of Results in Research Using Structural Equation Modeling: A Checklist with Guiding Questions for Reporting",
+     "year": 2021,
+     "sim": 0.846
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3202937850",
+     "title": "Development and validation of the Scale for Staff–Family Partnership in Long‐term Care (SSFPLC)",
+     "year": 2021,
+     "sim": 0.729
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403000432",
+     "title": "A Systematic Review of Questionnaire Measuring eHealth Literacy",
+     "year": 2024,
+     "sim": 0.724
+    }
+   ]
+  },
+  {
+   "id": "A5043995171",
+   "name": "Jeremy Dawson",
+   "institution": "University of Sheffield",
+   "fit": {
+    "a1": 0.577
+   },
+   "fit_best": 0.577,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 33,
+    "last_author_share": 0.18,
+    "supervises": 5,
+    "orcid_title": "Professor of Health Management",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4283832228",
+     "title": "Fathers’ Work-Family Conflicts and Children’s Work Earnings: A 17-year Dyadic Lifespan Analysis",
+     "year": 2022,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4210812164",
+     "title": "The relationship between leader support, staff influence over decision making, work pressure and patient satisfaction: a cross-sectional analysis of NHS datasets in England",
+     "year": 2022,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283835640",
+     "title": "Probing Non-Linear Three-Way Interactions",
+     "year": 2022,
+     "sim": 0.759
+    }
+   ]
+  },
+  {
+   "id": "A5035387797",
+   "name": "Patricia Wulandari",
+   "institution": "Universitas Muhammadiyah Palembang",
+   "fit": {
+    "a1": 0.5
+   },
+   "fit_best": 0.5,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 20,
+    "last_author_share": 0.8,
+    "supervises": 4,
+    "orcid_title": "MD, Psychiatrist",
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4313457361",
+     "title": "Structural Equation Modelling (SEM) in Research: Narrative Literature Review",
+     "year": 2022,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4312173015",
+     "title": "Data Analysis Procedures with Structural Equation Modelling (SEM): Narrative Literature Review",
+     "year": 2022,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400799936",
+     "title": "Analysis of Risk Factors and Predictor Scores for Bullying Tendencies in Indonesian Youth Communities: A Mixed-Methods Study",
+     "year": 2024,
+     "sim": 0.709
+    }
+   ]
+  },
+  {
+   "id": "A5103807606",
+   "name": "Hunuwala Malawarage Suranjan Priyanath",
+   "institution": "Sabaragamuwa University of Sri Lanka",
+   "fit": {
+    "a1": 0.404
+   },
+   "fit_best": 0.404,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3011166658",
+     "title": "Methods and Rule-of-Thumbs in The Determination of Minimum Sample Size When Appling Structural Equation Modelling: A Review",
+     "year": 2020,
+     "sim": 0.812
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4288425112",
+     "title": "Impact of Fast-Food Consumption on Overweight Among Young Adults in Sri Lanka",
+     "year": 2022,
+     "sim": 0.596
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5027277625": null,
+  "A5009502121": null,
+  "A5029318413": null,
+  "A5076430361": null
+ },
+ "n_close": 23,
+ "truth_funnel": {
+  "A5027277625": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5009502121": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5029318413": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5076430361": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

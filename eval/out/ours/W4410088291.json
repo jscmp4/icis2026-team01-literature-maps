@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:19:02Z",
+ "created": "2026-12-12T19:51:47Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 1905,
-  "people_scored": 120,
-  "cost_usd": 0.0118,
-  "seconds": 141.1,
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 2207,
+  "people_scored": 141,
+  "cost_usd": 0.0,
+  "seconds": 1.0,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 73,
-  "cache_hits": 2,
-  "openalex_budget_left_usd": 0.6183,
-  "papers_embedded_now": 1845,
-  "llm_calls": 6,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 1005,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 13.07,
-   "search": 6.0,
-   "embed_part": 115.79,
-   "works_and_embed": 118.06,
+   "aspects": 0.0,
+   "search_done_at": 0.63,
+   "embedding_only": 0.59,
+   "search_works_embed": 0.8,
    "score": 0.02,
-   "entities": 0.93,
-   "seniority": 2.87,
-   "network": 0.14,
-   "why": 0.01
+   "entities": 0.06,
+   "seniority": 0.02,
+   "network": 0.05,
+   "why_wait": 0.0
   },
   "before_year": 2025,
-  "eval_seconds": 141.32,
-  "pipeline_sha1": "cfbfe1cc66"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.96,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,36 +75,36 @@
    "label": "Online Game Loyalty",
    "query": "This study examines player engagement in online games, focusing on how players develop game loyalty and sustained continued use, and what drives time spent in multiplayer gaming environments.",
    "papers_found": 50,
-   "n_close": 21,
+   "n_close": 33,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 21 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 33 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Knowledge Seeking",
    "query": "This research investigates knowledge seeking behavior, examining how the intensity of individuals' information and knowledge acquisition efforts shapes learning outcomes and learning satisfaction.",
    "papers_found": 50,
-   "n_close": 23,
+   "n_close": 34,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 23 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 34 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Schema Theory",
    "query": "Drawing on schema theory, this paper explains how individuals construct and strengthen knowledge schemas through experience, and how schema development supports goal progress and subsequent behavior.",
    "papers_found": 50,
-   "n_close": 17,
+   "n_close": 21,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 17 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 21 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "Flow Experience",
    "query": "This study examines flow experience, the state of deep concentration and immersion during an activity, and its effects on users' cognition, satisfaction, and continued engagement with interactive technologies.",
    "papers_found": 50,
-   "n_close": 34,
+   "n_close": 46,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 34 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 46 close (fit >= 0.4)"
   },
   {
    "id": "a5",
@@ -104,7 +113,7 @@
    "papers_found": 50,
    "n_close": 11,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 11 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 11 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -123,9 +132,9 @@
   "a2": [
    "A5100910383",
    "A5015242703",
-   "A5067736691",
-   "A5089165062",
    "A5010256239",
+   "A5089165062",
+   "A5067736691",
    "A5036282513",
    "A5004014685",
    "A5023720681",
@@ -152,9 +161,9 @@
    "A5072725024",
    "A5021007726",
    "A5046674629",
+   "A5080936269",
    "A5026432406",
-   "A5026749155",
-   "A5052632379"
+   "A5026749155"
   ],
   "a5": [
    "A5051891666",
@@ -170,37 +179,38 @@
   ]
  },
  "top_overall": [
-  "A5035239622",
-  "A5036282513",
+  "A5017021889",
+  "A5063119767",
+  "A5036688005",
+  "A5010003957",
+  "A5035033051",
+  "A5088697332",
+  "A5104182118",
   "A5085840539",
   "A5039270053",
   "A5046160671",
+  "A5035239622",
   "A5000282376",
+  "A5036282513",
+  "A5027783854",
   "A5072119215",
-  "A5024123809",
-  "A5087288594",
-  "A5012796746",
-  "A5053760888",
-  "A5039382653",
-  "A5100910383",
-  "A5067736691",
-  "A5026749155",
+  "A5080936269",
   "A5073216478",
-  "A5009672135",
-  "A5054422803",
-  "A5048423180",
-  "A5064470371"
+  "A5007395945",
+  "A5024123809",
+  "A5085648074"
  ],
  "teams": {
   "supervisor": {
    "members": [
+    "A5017021889",
     "A5035239622",
-    "A5039270053",
+    "A5063119767",
     "A5051891666"
    ],
    "covers": {
-    "a1": "A5039270053",
-    "a2": "A5035239622",
+    "a1": "A5063119767",
+    "a2": "A5063119767",
     "a3": "A5035239622",
     "a4": "A5035239622",
     "a5": "A5051891666"
@@ -209,31 +219,37 @@
   },
   "reviewer": {
    "members": [
+    "A5017021889",
     "A5035239622",
-    "A5024123809",
-    "A5036282513"
+    "A5039270053",
+    "A5100910383",
+    "A5035033051"
    ],
    "covers": {
-    "a1": "A5024123809",
-    "a2": "A5036282513",
+    "a1": "A5039270053",
+    "a2": "A5100910383",
     "a3": "A5035239622",
-    "a4": "A5035239622",
-    "a5": "A5024123809"
+    "a4": "A5035239622"
    },
-   "missing": [],
-   "early_pick": "A5024123809"
+   "missing": [
+    "a5"
+   ],
+   "early_pick": "A5035033051"
   },
   "collaborator": {
    "members": [
+    "A5017021889",
     "A5035239622",
-    "A5024123809"
+    "A5039270053",
+    "A5100910383",
+    "A5051891666"
    ],
    "covers": {
-    "a1": "A5024123809",
-    "a2": "A5035239622",
+    "a1": "A5039270053",
+    "a2": "A5100910383",
     "a3": "A5035239622",
     "a4": "A5035239622",
-    "a5": "A5024123809"
+    "a5": "A5051891666"
    },
    "missing": []
   }
@@ -244,6 +260,7 @@
    "members": [
     "A5000282376",
     "A5012796746",
+    "A5021648469",
     "A5023422053",
     "A5032676950",
     "A5037302575",
@@ -256,10 +273,24 @@
     "A5087288594",
     "A5112447815"
    ],
-   "label": null
+   "label": "Online Game Loyalty"
   },
   {
    "id": 2,
+   "members": [
+    "A5010003957",
+    "A5017021889",
+    "A5035033051",
+    "A5063119767",
+    "A5075212496",
+    "A5085404252",
+    "A5085648074",
+    "A5088697332"
+   ],
+   "label": "Online Game Loyalty"
+  },
+  {
+   "id": 3,
    "members": [
     "A5024123809",
     "A5025992284",
@@ -268,10 +299,10 @@
     "A5072119215",
     "A5088471603"
    ],
-   "label": null
+   "label": "System Log Data"
   },
   {
-   "id": 3,
+   "id": 4,
    "members": [
     "A5020001288",
     "A5027916182",
@@ -279,10 +310,10 @@
     "A5053734837",
     "A5079111647"
    ],
-   "label": null
+   "label": "Flow Experience"
   },
   {
-   "id": 4,
+   "id": 5,
    "members": [
     "A5015242703",
     "A5049715692",
@@ -290,241 +321,261 @@
     "A5088487882",
     "A5089165062"
    ],
-   "label": null
+   "label": "Knowledge Seeking"
   },
   {
-   "id": 5,
+   "id": 6,
+   "members": [
+    "A5026432406",
+    "A5026749155",
+    "A5073688876",
+    "A5080936269"
+   ],
+   "label": "Flow Experience"
+  },
+  {
+   "id": 7,
    "members": [
     "A5028531686",
     "A5039382653",
     "A5053760888",
     "A5076232412"
    ],
-   "label": null
+   "label": "Flow Experience"
   },
   {
-   "id": 6,
+   "id": 8,
    "members": [
     "A5000398298",
     "A5048423180",
     "A5064470371"
    ],
-   "label": null
+   "label": "Schema Theory"
   },
   {
-   "id": 7,
+   "id": 9,
    "members": [
     "A5036282513",
     "A5067736691",
     "A5100910383"
    ],
-   "label": "University of Minnesota"
+   "label": "Knowledge Seeking"
   },
   {
-   "id": 8,
+   "id": 10,
    "members": [
     "A5004014685",
     "A5052171285",
     "A5068561285"
    ],
-   "label": "Ruhr University Bochum"
+   "label": "Knowledge Seeking"
   },
   {
-   "id": 9,
+   "id": 11,
    "members": [
     "A5001885115",
     "A5011662746",
     "A5016391117"
    ],
-   "label": null
-  },
-  {
-   "id": 10,
-   "members": [
-    "A5021007726",
-    "A5035239622"
-   ],
-   "label": "Karlsruhe Institute of Technology"
-  },
-  {
-   "id": 11,
-   "members": [
-    "A5027223096",
-    "A5072725024"
-   ],
-   "label": "Fraunhofer Institute of Optronics, System Technologies and Image Exploitation"
+   "label": "Knowledge Seeking"
   },
   {
    "id": 12,
    "members": [
-    "A5039280764",
-    "A5045104549"
+    "A5048052204",
+    "A5053594805",
+    "A5063707838"
    ],
-   "label": "Queen's University"
+   "label": "Knowledge Seeking"
   },
   {
    "id": 13,
    "members": [
-    "A5026432406",
-    "A5026749155"
+    "A5021007726",
+    "A5035239622"
    ],
-   "label": "University of Waterloo"
+   "label": "Flow Experience"
   },
   {
    "id": 14,
    "members": [
-    "A5023720681",
-    "A5052150259"
+    "A5027223096",
+    "A5072725024"
    ],
-   "label": null
+   "label": "Flow Experience"
   },
   {
    "id": 15,
    "members": [
-    "A5004416039",
-    "A5080925877"
+    "A5039280764",
+    "A5045104549"
    ],
-   "label": null
+   "label": "Schema Theory"
   },
   {
    "id": 16,
    "members": [
-    "A5034865525",
-    "A5090906887"
+    "A5023720681",
+    "A5052150259"
    ],
-   "label": null
+   "label": "Knowledge Seeking"
   },
   {
    "id": 17,
    "members": [
-    "A5025339225",
-    "A5073112377"
+    "A5027783854",
+    "A5036688005"
    ],
-   "label": null
+   "label": "Online Game Loyalty"
   },
   {
    "id": 18,
    "members": [
-    "A5002481111",
-    "A5060122532"
+    "A5007395945",
+    "A5104182118"
    ],
-   "label": null
+   "label": "Online Game Loyalty"
   },
   {
    "id": 19,
    "members": [
-    "A5045541224",
-    "A5079381575"
+    "A5004416039",
+    "A5080925877"
    ],
-   "label": null
+   "label": "System Log Data"
   },
   {
    "id": 20,
    "members": [
-    "A5009672135",
-    "A5028878179"
+    "A5034865525",
+    "A5090906887"
    ],
-   "label": "Universidad de Granada"
+   "label": "Schema Theory"
   },
   {
    "id": 21,
    "members": [
-    "A5019952416",
-    "A5084915697"
+    "A5025339225",
+    "A5073112377"
    ],
-   "label": null
+   "label": "System Log Data"
   },
   {
    "id": 22,
    "members": [
-    "A5044033735",
-    "A5082001198"
+    "A5002481111",
+    "A5060122532"
    ],
-   "label": "University of Amsterdam"
+   "label": "Online Game Loyalty"
   },
   {
    "id": 23,
    "members": [
-    "A5046674629"
+    "A5045541224",
+    "A5079381575"
    ],
-   "label": null
+   "label": "Knowledge Seeking"
   },
   {
    "id": 24,
    "members": [
-    "A5086506232"
+    "A5009672135",
+    "A5028878179"
    ],
-   "label": null
+   "label": "Flow Experience"
   },
   {
    "id": 25,
    "members": [
-    "A5051891666"
+    "A5019952416",
+    "A5084915697"
    ],
-   "label": null
+   "label": "Knowledge Seeking"
   },
   {
    "id": 26,
    "members": [
-    "A5010256239"
+    "A5044033735",
+    "A5082001198"
    ],
-   "label": null
+   "label": "Flow Experience"
   },
   {
    "id": 27,
    "members": [
-    "A5052632379"
+    "A5046674629"
    ],
-   "label": null
+   "label": "Flow Experience"
   },
   {
    "id": 28,
    "members": [
-    "A5084905265"
+    "A5010256239"
    ],
-   "label": null
+   "label": "Knowledge Seeking"
   },
   {
    "id": 29,
    "members": [
-    "A5039779678"
+    "A5086506232"
    ],
-   "label": null
+   "label": "Schema Theory"
   },
   {
    "id": 30,
    "members": [
-    "A5058677716"
+    "A5051891666"
    ],
-   "label": null
+   "label": "System Log Data"
   },
   {
    "id": 31,
    "members": [
-    "A5067438608"
+    "A5052632379"
    ],
-   "label": null
+   "label": "Flow Experience"
   },
   {
    "id": 32,
    "members": [
-    "A5054343995"
+    "A5084905265"
    ],
-   "label": null
+   "label": "Online Game Loyalty"
   },
   {
    "id": 33,
    "members": [
-    "A5048052204"
+    "A5039779678"
    ],
-   "label": null
+   "label": "Schema Theory"
   },
   {
    "id": 34,
    "members": [
+    "A5058677716"
+   ],
+   "label": "Schema Theory"
+  },
+  {
+   "id": 35,
+   "members": [
+    "A5067438608"
+   ],
+   "label": "Schema Theory"
+  },
+  {
+   "id": 36,
+   "members": [
+    "A5054343995"
+   ],
+   "label": "Knowledge Seeking"
+  },
+  {
+   "id": 37,
+   "members": [
     "A5027530312"
    ],
-   "label": null
+   "label": "Flow Experience"
   }
  ],
  "coauthor_edges": [
@@ -604,8 +655,38 @@
    17
   ],
   [
+   "A5007395945",
+   "A5104182118",
+   2
+  ],
+  [
    "A5009672135",
    "A5028878179",
+   12
+  ],
+  [
+   "A5010003957",
+   "A5035033051",
+   1
+  ],
+  [
+   "A5010003957",
+   "A5063119767",
+   14
+  ],
+  [
+   "A5010003957",
+   "A5075212496",
+   4
+  ],
+  [
+   "A5010003957",
+   "A5085648074",
+   3
+  ],
+  [
+   "A5010003957",
+   "A5088697332",
    12
   ],
   [
@@ -649,6 +730,36 @@
    3
   ],
   [
+   "A5017021889",
+   "A5035033051",
+   5
+  ],
+  [
+   "A5017021889",
+   "A5039382653",
+   2
+  ],
+  [
+   "A5017021889",
+   "A5063119767",
+   8
+  ],
+  [
+   "A5017021889",
+   "A5075212496",
+   3
+  ],
+  [
+   "A5017021889",
+   "A5085404252",
+   2
+  ],
+  [
+   "A5017021889",
+   "A5088697332",
+   1
+  ],
+  [
    "A5019952416",
    "A5084915697",
    8
@@ -677,6 +788,26 @@
    "A5021007726",
    "A5035239622",
    13
+  ],
+  [
+   "A5021648469",
+   "A5032676950",
+   1
+  ],
+  [
+   "A5021648469",
+   "A5039270053",
+   4
+  ],
+  [
+   "A5021648469",
+   "A5046160671",
+   3
+  ],
+  [
+   "A5021648469",
+   "A5085840539",
+   4
   ],
   [
    "A5023422053",
@@ -749,9 +880,34 @@
    6
   ],
   [
+   "A5026432406",
+   "A5073688876",
+   1
+  ],
+  [
+   "A5026432406",
+   "A5080936269",
+   12
+  ],
+  [
+   "A5026749155",
+   "A5073688876",
+   1
+  ],
+  [
+   "A5026749155",
+   "A5080936269",
+   13
+  ],
+  [
    "A5027223096",
    "A5072725024",
    5
+  ],
+  [
+   "A5027783854",
+   "A5036688005",
+   2
   ],
   [
    "A5027916182",
@@ -817,6 +973,21 @@
    "A5034865525",
    "A5090906887",
    6
+  ],
+  [
+   "A5035033051",
+   "A5063119767",
+   7
+  ],
+  [
+   "A5035033051",
+   "A5085404252",
+   3
+  ],
+  [
+   "A5035033051",
+   "A5088697332",
+   2
   ],
   [
    "A5035363327",
@@ -905,6 +1076,11 @@
   ],
   [
    "A5039382653",
+   "A5063119767",
+   1
+  ],
+  [
+   "A5039382653",
    "A5076232412",
    4
   ],
@@ -936,6 +1112,16 @@
   [
    "A5046160671",
    "A5087288594",
+   1
+  ],
+  [
+   "A5048052204",
+   "A5053594805",
+   4
+  ],
+  [
+   "A5048052204",
+   "A5063707838",
    1
   ],
   [
@@ -979,6 +1165,11 @@
    7
   ],
   [
+   "A5053594805",
+   "A5063707838",
+   2
+  ],
+  [
    "A5053734837",
    "A5079111647",
    1
@@ -999,6 +1190,26 @@
    3
   ],
   [
+   "A5063119767",
+   "A5075212496",
+   11
+  ],
+  [
+   "A5063119767",
+   "A5085404252",
+   4
+  ],
+  [
+   "A5063119767",
+   "A5085648074",
+   7
+  ],
+  [
+   "A5063119767",
+   "A5088697332",
+   27
+  ],
+  [
    "A5067736691",
    "A5100910383",
    1
@@ -1017,6 +1228,31 @@
    "A5073216478",
    "A5112447815",
    2
+  ],
+  [
+   "A5073688876",
+   "A5080936269",
+   3
+  ],
+  [
+   "A5075212496",
+   "A5085648074",
+   7
+  ],
+  [
+   "A5075212496",
+   "A5088697332",
+   5
+  ],
+  [
+   "A5085404252",
+   "A5088697332",
+   1
+  ],
+  [
+   "A5085648074",
+   "A5088697332",
+   5
   ],
   [
    "A5085840539",
@@ -1040,6 +1276,7 @@
     "a4": 0.512
    },
    "fit_best": 1.0,
+   "whole_rank": 2,
    "aspects_covered": [
     "a1",
     "a4"
@@ -1089,6 +1326,7 @@
     "a4": 0.512
    },
    "fit_best": 1.0,
+   "whole_rank": 3,
    "aspects_covered": [
     "a1",
     "a4"
@@ -1098,9 +1336,9 @@
     "first_year": 2001,
     "career_years": 23,
     "recent_papers": 22,
-    "last_author_share": 0.1,
+    "last_author_share": 0.09,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
    "circle": 1,
@@ -1138,6 +1376,7 @@
     "a4": 0.535
    },
    "fit_best": 1.0,
+   "whole_rank": 1,
    "aspects_covered": [
     "a1",
     "a4"
@@ -1146,10 +1385,10 @@
    "seniority": {
     "first_year": 2005,
     "career_years": 19,
-    "recent_papers": 30,
-    "last_author_share": 0.77,
-    "supervises": 1,
-    "orcid_title": null,
+    "recent_papers": 38,
+    "last_author_share": 0.84,
+    "supervises": 3,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 1,
@@ -1187,6 +1426,7 @@
     "a4": 0.419
    },
    "fit_best": 1.0,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -1222,6 +1462,7 @@
     "a4": 0.482
    },
    "fit_best": 0.989,
+   "whole_rank": 5,
    "aspects_covered": [
     "a1",
     "a4"
@@ -1265,12 +1506,13 @@
   {
    "id": "A5012796746",
    "name": "Wen‐Lung Shiau",
-   "institution": "Chang Gung University",
+   "institution": "Zhejiang University of Technology",
    "fit": {
     "a1": 0.907,
     "a4": 0.43
    },
    "fit_best": 0.907,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -1282,7 +1524,7 @@
     "recent_papers": 14,
     "last_author_share": 0.18,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 1,
@@ -1319,6 +1561,7 @@
     "a3": 0.88
    },
    "fit_best": 0.88,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1332,7 +1575,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2002, then none until 2009; career counted from 2009"
    },
-   "circle": 6,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1366,6 +1609,7 @@
     "a3": 0.88
    },
    "fit_best": 0.88,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1373,13 +1617,13 @@
    "seniority": {
     "first_year": 2008,
     "career_years": 16,
-    "recent_papers": 22,
+    "recent_papers": 23,
     "last_author_share": 0.04,
     "supervises": 0,
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1994, then none until 2008; career counted from 2008"
    },
-   "circle": 6,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1408,11 +1652,12 @@
   {
    "id": "A5053417152",
    "name": "Fan‐Chen Tseng",
-   "institution": "National Health Research Institutes",
+   "institution": "Kainan University",
    "fit": {
     "a1": 0.837
    },
    "fit_best": 0.837,
+   "whole_rank": 7,
    "aspects_covered": [
     "a1"
    ],
@@ -1460,6 +1705,7 @@
     "a4": 0.825
    },
    "fit_best": 0.825,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1468,12 +1714,12 @@
     "first_year": 2008,
     "career_years": 16,
     "recent_papers": 19,
-    "last_author_share": 0.37,
+    "last_author_share": 0.32,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Professor of Work and Organizational Psychology",
     "note": null
    },
-   "circle": 3,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -1509,6 +1755,7 @@
     "a4": 0.807
    },
    "fit_best": 0.807,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -1524,7 +1771,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 10,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -1553,11 +1800,12 @@
   {
    "id": "A5050736802",
    "name": "Stefano Triberti",
-   "institution": "Vytautas Magnus University",
+   "institution": "Pegaso University",
    "fit": {
     "a4": 0.779
    },
    "fit_best": 0.779,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1566,12 +1814,12 @@
     "first_year": 2012,
     "career_years": 12,
     "recent_papers": 19,
-    "last_author_share": 0.2,
+    "last_author_share": 0.16,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Senior Researcher (part time)",
     "note": null
    },
-   "circle": 3,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -1605,6 +1853,7 @@
     "a4": 0.746
    },
    "fit_best": 0.746,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1612,13 +1861,13 @@
    "seniority": {
     "first_year": 2011,
     "career_years": 13,
-    "recent_papers": 4,
-    "last_author_share": 0.12,
+    "recent_papers": 5,
+    "last_author_share": 0.11,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -1652,6 +1901,7 @@
     "a4": 0.746
    },
    "fit_best": 0.746,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1665,7 +1915,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -1699,6 +1949,7 @@
     "a1": 0.73
    },
    "fit_best": 0.73,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1746,6 +1997,7 @@
     "a4": 0.72
    },
    "fit_best": 0.72,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1753,13 +2005,13 @@
    "seniority": {
     "first_year": 1989,
     "career_years": 35,
-    "recent_papers": 30,
-    "last_author_share": 0.73,
-    "supervises": 8,
+    "recent_papers": 68,
+    "last_author_share": 0.8,
+    "supervises": 22,
     "orcid_title": null,
     "note": null
    },
-   "circle": 10,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -1794,6 +2046,7 @@
     "a3": 0.441
    },
    "fit_best": 0.72,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3"
@@ -1808,7 +2061,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -1828,6 +2081,7 @@
     "a2": 0.715
    },
    "fit_best": 0.715,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1838,10 +2092,10 @@
     "recent_papers": 8,
     "last_author_share": 0.21,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Academic Fellow",
     "note": null
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1875,6 +2129,7 @@
     "a4": 0.715
    },
    "fit_best": 0.715,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1888,7 +2143,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 23,
+   "circle": 27,
    "conflict": null,
    "evidence": [
     {
@@ -1908,6 +2163,7 @@
     "a3": 0.712
    },
    "fit_best": 0.712,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1921,7 +2177,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -1933,17 +2189,69 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4233622661",
-     "title": "Schemas, Theory of",
-     "year": 2020,
-     "sim": 0.845
-    },
-    {
-     "aspect": "a3",
      "work_id": "W4224326691",
      "title": "Facilitating Scientific Communication Between Strangers: A Preregistered Lost E-Mail Experiment",
      "year": 2022,
      "sim": 0.658
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4403758848",
+     "title": "Risky decision-making and nonsuicidal self-injury among university students: Examining the role of criticism feedback",
+     "year": 2024,
+     "sim": 0.657
+    }
+   ]
+  },
+  {
+   "id": "A5080936269",
+   "name": "Daniel Smilek",
+   "institution": "University of Waterloo",
+   "fit": {
+    "a1": 0.421,
+    "a2": 0.472,
+    "a4": 0.702
+   },
+   "fit_best": 0.702,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a4",
+    "a2",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 36,
+    "last_author_share": 0.69,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4321605071",
+     "title": "The relation between trait flow and engagement, understanding, and grades in undergraduate lectures",
+     "year": 2023,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7112144347",
+     "title": "Enthusiasm",
+     "year": 2024,
+     "sim": 0.75
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4316468823",
+     "title": "A desire for distraction: uncovering the rates of media multitasking during online research studies",
+     "year": 2023,
+     "sim": 0.765
     }
    ]
   },
@@ -1956,6 +2264,7 @@
     "a4": 0.552
    },
    "fit_best": 0.698,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -1965,12 +2274,12 @@
     "first_year": 2016,
     "career_years": 8,
     "recent_papers": 30,
-    "last_author_share": 0.3,
+    "last_author_share": 0.24,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 5,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -1997,6 +2306,54 @@
    ]
   },
   {
+   "id": "A5010256239",
+   "name": "Nilavra Bhattacharya",
+   "institution": "The University of Texas at Austin",
+   "fit": {
+    "a2": 0.697
+   },
+   "fit_best": 0.697,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 7,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": "Research Scientist - AI Applications",
+    "note": null
+   },
+   "circle": 28,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4306250674",
+     "title": "A Longitudinal Study to Understand University Students' Searching as a Learning Process",
+     "year": 2022,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7239647305",
+     "title": "A Triangulation Perspective for Search as Learning",
+     "year": 2021,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3135040503",
+     "title": "A Longitudinal Study to Understand Learning During Search",
+     "year": 2021,
+     "sim": 0.797
+    }
+   ]
+  },
+  {
    "id": "A5026432406",
    "name": "Alyssa C. Smith",
    "institution": "University of Waterloo",
@@ -2004,6 +2361,7 @@
     "a4": 0.689
    },
    "fit_best": 0.689,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2014,10 +2372,10 @@
     "recent_papers": 10,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "NSERC Postdoctoral Fellow",
     "note": "possible merged profile: 1 paper(s) in 2005, then none until 2013; career counted from 2013"
    },
-   "circle": 13,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2052,6 +2410,7 @@
     "a4": 0.682
    },
    "fit_best": 0.682,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a2"
@@ -2066,7 +2425,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2100,6 +2459,7 @@
     "a3": 0.678
    },
    "fit_best": 0.678,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2113,19 +2473,12 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 12,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a3",
      "work_id": "W3095217028",
-     "title": "Schemas, Theory of",
-     "year": 2020,
-     "sim": 0.845
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4233622661",
      "title": "Schemas, Theory of",
      "year": 2020,
      "sim": 0.845
@@ -2140,6 +2493,54 @@
    ]
   },
   {
+   "id": "A5089165062",
+   "name": "Kou Murayama",
+   "institution": "University of Tübingen",
+   "fit": {
+    "a2": 0.669
+   },
+   "fit_best": 0.669,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 69,
+    "last_author_share": 0.5,
+    "supervises": 7,
+    "orcid_title": "Professor",
+    "note": "possible merged profile: 1 paper(s) in 1990, then none until 2003; career counted from 2003"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4403824371",
+     "title": "Individual differences in information demand have a low dimensional structure predicted by some curiosity traits",
+     "year": 2024,
+     "sim": 0.826
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4405620275",
+     "title": "The role of rewards in motivation—Beyond dichotomies",
+     "year": 2024,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4402790281",
+     "title": "The Future of Motivational Research: Dialogue Among Cognitive, Educational, Social, and Neuroscience Fields",
+     "year": 2024,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
    "id": "A5067736691",
    "name": "Kara Kedrick",
    "institution": "Carnegie Mellon University",
@@ -2148,6 +2549,7 @@
     "a3": 0.496
    },
    "fit_best": 0.665,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3"
@@ -2159,10 +2561,10 @@
     "recent_papers": 4,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Postdoctoral Fellow",
     "note": null
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2191,12 +2593,13 @@
   {
    "id": "A5073216478",
    "name": "Alan R. Dennis",
-   "institution": "National Sun Yat-sen University",
+   "institution": "Indiana University Bloomington",
    "fit": {
     "a1": 0.665,
     "a4": 0.428
    },
    "fit_best": 0.665,
+   "whole_rank": 18,
    "aspects_covered": [
     "a1",
     "a4"
@@ -2205,9 +2608,9 @@
    "seniority": {
     "first_year": 1985,
     "career_years": 39,
-    "recent_papers": 30,
-    "last_author_share": 0.48,
-    "supervises": 6,
+    "recent_papers": 40,
+    "last_author_share": 0.49,
+    "supervises": 9,
     "orcid_title": null,
     "note": null
    },
@@ -2238,53 +2641,6 @@
    ]
   },
   {
-   "id": "A5089165062",
-   "name": "Kou Murayama",
-   "institution": "Kochi University of Technology",
-   "fit": {
-    "a2": 0.664
-   },
-   "fit_best": 0.664,
-   "aspects_covered": [
-    "a2"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2003,
-    "career_years": 21,
-    "recent_papers": 30,
-    "last_author_share": 0.46,
-    "supervises": 3,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 1990, then none until 2003; career counted from 2003"
-   },
-   "circle": 4,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a2",
-     "work_id": "W4403824371",
-     "title": "Individual differences in information demand have a low dimensional structure predicted by some curiosity traits",
-     "year": 2024,
-     "sim": 0.826
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4405620275",
-     "title": "The role of rewards in motivation—Beyond dichotomies",
-     "year": 2024,
-     "sim": 0.775
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4399970136",
-     "title": "Role of Metacognitive Confidence Judgments in Curiosity: Different Effects of Confidence on Curiosity Across Epistemic and Perceptual Domains",
-     "year": 2024,
-     "sim": 0.753
-    }
-   ]
-  },
-  {
    "id": "A5086506232",
    "name": "Signy Sheldon",
    "institution": "McGill University",
@@ -2292,6 +2648,7 @@
     "a3": 0.663
    },
    "fit_best": 0.663,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2300,12 +2657,12 @@
     "first_year": 2006,
     "career_years": 18,
     "recent_papers": 27,
-    "last_author_share": 0.62,
-    "supervises": 6,
+    "last_author_share": 0.67,
+    "supervises": 10,
     "orcid_title": null,
     "note": null
    },
-   "circle": 24,
+   "circle": 29,
    "conflict": null,
    "evidence": [
     {
@@ -2339,6 +2696,7 @@
     "a5": 0.662
    },
    "fit_best": 0.662,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2346,13 +2704,13 @@
    "seniority": {
     "first_year": 2007,
     "career_years": 17,
-    "recent_papers": 22,
-    "last_author_share": 0.13,
+    "recent_papers": 23,
+    "last_author_share": 0.19,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor of Social Data Science and Methodology",
     "note": null
    },
-   "circle": 25,
+   "circle": 30,
    "conflict": null,
    "evidence": [
     {
@@ -2379,96 +2737,54 @@
    ]
   },
   {
-   "id": "A5010256239",
-   "name": "Nilavra Bhattacharya",
-   "institution": "ABB (Germany)",
+   "id": "A5063119767",
+   "name": "Kristian Juha Mikael Kiili",
+   "institution": "Tampere University",
    "fit": {
-    "a2": 0.659
+    "a1": 0.642,
+    "a2": 0.499,
+    "a4": 0.412
    },
-   "fit_best": 0.659,
+   "fit_best": 0.642,
+   "whole_rank": 6,
    "aspects_covered": [
-    "a2"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2015,
-    "career_years": 9,
-    "recent_papers": 7,
-    "last_author_share": 0.08,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 26,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a2",
-     "work_id": "W4306250674",
-     "title": "A Longitudinal Study to Understand University Students' Searching as a Learning Process",
-     "year": 2022,
-     "sim": 0.807
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W3135040503",
-     "title": "A Longitudinal Study to Understand Learning During Search",
-     "year": 2021,
-     "sim": 0.797
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4366549137",
-     "title": "LongSAL: A Longitudinal Search as Learning Study with University Students",
-     "year": 2023,
-     "sim": 0.761
-    }
-   ]
-  },
-  {
-   "id": "A5052632379",
-   "name": "Giang V. Pham",
-   "institution": "University of Illinois Urbana-Champaign",
-   "fit": {
-    "a4": 0.646
-   },
-   "fit_best": 0.646,
-   "aspects_covered": [
+    "a1",
+    "a2",
     "a4"
    ],
-   "band": "early",
+   "band": "senior",
    "seniority": {
-    "first_year": 2017,
-    "career_years": 7,
-    "recent_papers": 3,
-    "last_author_share": 0.25,
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 34,
+    "last_author_share": 0.24,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Professor of game-based learning",
     "note": null
    },
-   "circle": 27,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a4",
-     "work_id": "W7220765880",
-     "title": "Gone with the flow: The cognitive, motivational, and affective cost of flow experiences in media use",
-     "year": 2022,
-     "sim": 0.81
+     "aspect": "a1",
+     "work_id": "W4386569389",
+     "title": "Game elements enhance engagement and mitigate attrition in online learning tasks",
+     "year": 2023,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4389083386",
+     "title": "Are Game Elements Fueling Learners’ Motivation via Positive Affect?",
+     "year": 2023,
+     "sim": 0.763
     },
     {
      "aspect": "a4",
-     "work_id": "W4280641338",
-     "title": "Regretful pleasure: Toward an understanding of flow cost in media use",
-     "year": 2022,
-     "sim": 0.773
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W3040939871",
-     "title": "Overly Immersed: Understanding the Two Sides of Flow and their Implications for Mediated Work Environments",
-     "year": 2020,
-     "sim": 0.772
+     "work_id": "W4404424815",
+     "title": "The Intra- and Inter-Personal Effects of Emotions on Collaborative Problem-Solving Efficiency between Competitive and Non-Competitive Teams in a Multiplayer Digital Game",
+     "year": 2024,
+     "sim": 0.738
     }
    ]
   },
@@ -2482,6 +2798,7 @@
     "a4": 0.437
    },
    "fit_best": 0.632,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3",
@@ -2497,7 +2814,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2524,51 +2841,106 @@
    ]
   },
   {
-   "id": "A5039382653",
-   "name": "Juho Hamari",
-   "institution": "Ritsumeikan University",
+   "id": "A5035033051",
+   "name": "Elizabeth B. Cloude",
+   "institution": "University of Central Florida",
    "fit": {
-    "a1": 0.582,
-    "a4": 0.631
+    "a1": 0.616,
+    "a2": 0.466,
+    "a4": 0.437
    },
-   "fit_best": 0.631,
+   "fit_best": 0.616,
+   "whole_rank": 11,
    "aspects_covered": [
-    "a4",
-    "a1"
+    "a1",
+    "a2",
+    "a4"
    ],
-   "band": "senior",
+   "band": "early",
    "seniority": {
-    "first_year": 2009,
-    "career_years": 15,
-    "recent_papers": 30,
-    "last_author_share": 0.6,
-    "supervises": 5,
-    "orcid_title": null,
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 24,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Postdoctoral Research Fellow",
     "note": null
    },
-   "circle": 5,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a4",
-     "work_id": "W4401990583",
-     "title": "The Effects of Gamification on Students’ Flow Experience: A Controlled Experimental Study",
+     "aspect": "a1",
+     "work_id": "W4404424815",
+     "title": "The Intra- and Inter-Personal Effects of Emotions on Collaborative Problem-Solving Efficiency between Competitive and Non-Competitive Teams in a Multiplayer Digital Game",
      "year": 2024,
-     "sim": 0.806
+     "sim": 0.789
     },
+    {
+     "aspect": "a2",
+     "work_id": "W4293005083",
+     "title": "Using Learning Analytics to Measure Motivational and Affective Processes During Self-Regulated Learning with Advanced Learning Technologies",
+     "year": 2022,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3184321842",
+     "title": "Revealing Data Feature Differences Between System- and Learner-Initiated Self-regulated Learning Processes Within Hypermedia",
+     "year": 2021,
+     "sim": 0.74
+    }
+   ]
+  },
+  {
+   "id": "A5088697332",
+   "name": "Manuel Ninaus",
+   "institution": "University of Graz",
+   "fit": {
+    "a1": 0.605,
+    "a2": 0.49,
+    "a4": 0.432
+   },
+   "fit_best": 0.605,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 41,
+    "last_author_share": 0.35,
+    "supervises": 2,
+    "orcid_title": "Tenure Track Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W4401991252",
-     "title": "The Effects of Ecological Gamification on Learners’ Engagement: A Quasi-Experimental Study",
-     "year": 2024,
-     "sim": 0.785
+     "work_id": "W4386569389",
+     "title": "Game elements enhance engagement and mitigate attrition in online learning tasks",
+     "year": 2023,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4389083386",
+     "title": "Are Game Elements Fueling Learners’ Motivation via Positive Affect?",
+     "year": 2023,
+     "sim": 0.763
     },
     {
      "aspect": "a4",
-     "work_id": "W4401990610",
-     "title": "Flow Experience Analysis in Gameful Educational Environments: A Systematic Literature Review",
+     "work_id": "W7196951069",
+     "title": "Analyses for \"Addressing boundary conditions of cognitive and motivational effects of gamified learning\"",
      "year": 2024,
-     "sim": 0.778
+     "sim": 0.75
     }
    ]
   },
@@ -2580,6 +2952,7 @@
     "a2": 0.6
    },
    "fit_best": 0.6,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2593,7 +2966,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2620,13 +2993,68 @@
    ]
   },
   {
+   "id": "A5017021889",
+   "name": "Muhterem Dindar",
+   "institution": "Tampere University",
+   "fit": {
+    "a1": 0.599,
+    "a2": 0.483,
+    "a3": 0.449,
+    "a4": 0.568
+   },
+   "fit_best": 0.599,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a2",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 20,
+    "last_author_share": 0.17,
+    "supervises": 0,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404424815",
+     "title": "The Intra- and Inter-Personal Effects of Emotions on Collaborative Problem-Solving Efficiency between Competitive and Non-Competitive Teams in a Multiplayer Digital Game",
+     "year": 2024,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4401990583",
+     "title": "The Effects of Gamification on Students’ Flow Experience: A Controlled Experimental Study",
+     "year": 2024,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3028965967",
+     "title": "Multimodal data indicators for capturing cognitive, motivational, and emotional learning processes: A systematic literature review",
+     "year": 2020,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
    "id": "A5023720681",
    "name": "Emily G. Liquin",
-   "institution": "University of New Hampshire",
+   "institution": "Princeton University",
    "fit": {
     "a2": 0.59
    },
    "fit_best": 0.59,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2637,10 +3065,10 @@
     "recent_papers": 5,
     "last_author_share": 0.09,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 14,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -2674,6 +3102,7 @@
     "a2": 0.579
    },
    "fit_best": 0.579,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2687,7 +3116,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2721,6 +3150,7 @@
     "a2": 0.579
    },
    "fit_best": 0.579,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2734,7 +3164,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2761,6 +3191,58 @@
    ]
   },
   {
+   "id": "A5010003957",
+   "name": "Antero Lindstedt",
+   "institution": "Tampere University",
+   "fit": {
+    "a1": 0.563,
+    "a2": 0.497,
+    "a4": 0.525
+   },
+   "fit_best": 0.563,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 8,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386569389",
+     "title": "Game elements enhance engagement and mitigate attrition in online learning tasks",
+     "year": 2023,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3110383036",
+     "title": "Flow Experience and Situational Interest in an Adaptive Math Game",
+     "year": 2020,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4389083386",
+     "title": "Are Game Elements Fueling Learners’ Motivation via Positive Affect?",
+     "year": 2023,
+     "sim": 0.763
+    }
+   ]
+  },
+  {
    "id": "A5035363327",
    "name": "Brittany I Davidson",
    "institution": "University of Bath",
@@ -2768,6 +3250,7 @@
     "a5": 0.553
    },
    "fit_best": 0.553,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2775,13 +3258,13 @@
    "seniority": {
     "first_year": 2014,
     "career_years": 10,
-    "recent_papers": 20,
-    "last_author_share": 0.23,
+    "recent_papers": 22,
+    "last_author_share": 0.22,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor of Analytics",
     "note": "possible merged profile: 1 paper(s) in 2006, then none until 2014; career counted from 2014"
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -2817,6 +3300,7 @@
     "a5": 0.55
    },
    "fit_best": 0.55,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -2829,10 +3313,10 @@
     "recent_papers": 10,
     "last_author_share": 0.04,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Postdoctoral Scholar",
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -2859,6 +3343,78 @@
    ]
   },
   {
+   "id": "A5027783854",
+   "name": "Vishnu Vandana Vemuri",
+   "institution": "Anurag University",
+   "fit": {
+    "a1": 0.545,
+    "a4": 0.54
+   },
+   "fit_best": 0.545,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 1,
+    "last_author_share": 1.0,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": "ORCID title 'Professor' does not fit an early-career band; check the profile"
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3198642512",
+     "title": "Users' In-Game Purchase Intention: The Effects of Flow Experience and Satisfaction",
+     "year": 2021,
+     "sim": 0.766
+    }
+   ]
+  },
+  {
+   "id": "A5007395945",
+   "name": "Robert E. Bradbury",
+   "institution": "University of Houston - Clear Lake",
+   "fit": {
+    "a1": 0.53,
+    "a4": 0.483
+   },
+   "fit_best": 0.53,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3016445125",
+     "title": "Fiero and Flow in Online Competitive Gaming: The Gaming Engagement Framework",
+     "year": 2020,
+     "sim": 0.762
+    }
+   ]
+  },
+  {
    "id": "A5039779678",
    "name": "Kent D. Palmer",
    "institution": "London School of Economics and Political Science",
@@ -2866,6 +3422,7 @@
     "a3": 0.529
    },
    "fit_best": 0.529,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2879,19 +3436,12 @@
     "orcid_title": null,
     "note": "possible merged profile: 2 paper(s) in 1978-1982, then none until 1994; career counted from 1994"
    },
-   "circle": 29,
+   "circle": 33,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a3",
      "work_id": "W3124427639",
-     "title": "General Schemas Theory: A New Basis for Systems Engineering Practice",
-     "year": 2021,
-     "sim": 0.807
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W3197437552",
      "title": "General Schemas Theory: A New Basis for Systems Engineering Practice",
      "year": 2021,
      "sim": 0.807
@@ -2913,6 +3463,7 @@
     "a5": 0.527
    },
    "fit_best": 0.527,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2921,12 +3472,12 @@
     "first_year": 2002,
     "career_years": 22,
     "recent_papers": 20,
-    "last_author_share": 0.5,
+    "last_author_share": 0.52,
     "supervises": 5,
-    "orcid_title": null,
+    "orcid_title": "Dean and Professor",
     "note": null
    },
-   "circle": 15,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -2962,6 +3513,7 @@
     "a5": 0.527
    },
    "fit_best": 0.527,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -2972,12 +3524,12 @@
     "first_year": 2015,
     "career_years": 9,
     "recent_papers": 19,
-    "last_author_share": 0.3,
+    "last_author_share": 0.32,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -3011,6 +3563,7 @@
     "a5": 0.527
    },
    "fit_best": 0.527,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3024,7 +3577,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 15,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -3053,11 +3606,12 @@
   {
    "id": "A5034865525",
    "name": "Guadalupe Elizabeth Morales-Martinez",
-   "institution": "Instituto de Investigaciones sobre la Universidad y la Educación",
+   "institution": "Universidad Nacional Autónoma de México",
    "fit": {
     "a3": 0.526
    },
    "fit_best": 0.526,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3071,7 +3625,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 16,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -3105,6 +3659,7 @@
     "a5": 0.521
    },
    "fit_best": 0.521,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3115,10 +3670,10 @@
     "recent_papers": 8,
     "last_author_share": 0.07,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Lecturer",
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -3145,6 +3700,58 @@
    ]
   },
   {
+   "id": "A5036688005",
+   "name": "Mahendar Goli",
+   "institution": "Anurag University",
+   "fit": {
+    "a1": 0.513,
+    "a2": 0.43,
+    "a4": 0.515
+   },
+   "fit_best": 0.515,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 8,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3198642512",
+     "title": "Users' In-Game Purchase Intention: The Effects of Flow Experience and Satisfaction",
+     "year": 2021,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394631112",
+     "title": "Adoption of streaming applications: A theory of consumption values perspective",
+     "year": 2023,
+     "sim": 0.726
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4320479473",
+     "title": "An Examination of the Emotional Impact of Technology-Driven E-Learning",
+     "year": 2023,
+     "sim": 0.764
+    }
+   ]
+  },
+  {
    "id": "A5090906887",
    "name": "Yanko Norberto Mezquita-Hoyos",
    "institution": "Autonomous University of Yucatán",
@@ -3152,6 +3759,7 @@
     "a3": 0.513
    },
    "fit_best": 0.513,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3162,10 +3770,10 @@
     "recent_papers": 1,
     "last_author_share": 0.33,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Profesor Investigador",
     "note": null
    },
-   "circle": 16,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -3192,55 +3800,6 @@
    ]
   },
   {
-   "id": "A5054422803",
-   "name": "Jacob Taylor Fisher",
-   "institution": "Michigan State University",
-   "fit": {
-    "a1": 0.412,
-    "a4": 0.51
-   },
-   "fit_best": 0.51,
-   "aspects_covered": [
-    "a4",
-    "a1"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2016,
-    "career_years": 8,
-    "recent_papers": 15,
-    "last_author_share": 0.17,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 2,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a4",
-     "work_id": "W4317914489",
-     "title": "The Conceptualization of “Presence” in Interactive Marketing: A Systematic Review of 30 Years of Literature",
-     "year": 2023,
-     "sim": 0.762
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3018822372",
-     "title": "Video Game Violence and Interactivity: Effect or Equivalence?",
-     "year": 2020,
-     "sim": 0.741
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W3021902505",
-     "title": "Advancing the Synchronization Theory of Flow Experiences",
-     "year": 2020,
-     "sim": 0.76
-    }
-   ]
-  },
-  {
    "id": "A5025339225",
    "name": "Anupama Rajesh",
    "institution": "Amity University",
@@ -3248,6 +3807,7 @@
     "a5": 0.506
    },
    "fit_best": 0.506,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3256,12 +3816,12 @@
     "first_year": 2012,
     "career_years": 12,
     "recent_papers": 24,
-    "last_author_share": 0.5,
+    "last_author_share": 0.52,
     "supervises": 2,
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -3295,6 +3855,7 @@
     "a5": 0.506
    },
    "fit_best": 0.506,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3305,10 +3866,10 @@
     "recent_papers": 6,
     "last_author_share": 0.14,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 17,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -3335,51 +3896,54 @@
    ]
   },
   {
-   "id": "A5009672135",
-   "name": "Sebastián Molinillo",
-   "institution": "Universidad de Granada",
+   "id": "A5104182118",
+   "name": "Sharon K. Andrews",
+   "institution": "University of Houston - Clear Lake",
    "fit": {
-    "a1": 0.459,
-    "a4": 0.465
+    "a1": 0.5,
+    "a3": 0.408,
+    "a4": 0.433
    },
-   "fit_best": 0.465,
+   "fit_best": 0.5,
+   "whole_rank": 14,
    "aspects_covered": [
+    "a1",
     "a4",
-    "a1"
+    "a3"
    ],
-   "band": "mid",
+   "band": "early",
    "seniority": {
-    "first_year": 2014,
-    "career_years": 10,
-    "recent_papers": 21,
-    "last_author_share": 0.37,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 8,
+    "last_author_share": 0.06,
+    "supervises": 0,
+    "orcid_title": "Professor and Director of Software Engineering",
+    "note": "ORCID title 'Professor and Director of Software Engineering' does not fit an early-career band; check the profile"
    },
-   "circle": 20,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a4",
-     "work_id": "W4400929277",
-     "title": "Impact of virtual reality experiences on destination image and visit intentions: the moderating effects of immersion, destination familiarity and sickness",
-     "year": 2024,
-     "sim": 0.758
-    },
-    {
      "aspect": "a1",
-     "work_id": "W4404283714",
-     "title": "Effect of Social Identification on Esports Viewers Behaviours",
-     "year": 2024,
-     "sim": 0.752
+     "work_id": "W3016445125",
+     "title": "Fiero and Flow in Online Competitive Gaming: The Gaming Engagement Framework",
+     "year": 2020,
+     "sim": 0.762
     },
     {
      "aspect": "a4",
-     "work_id": "W4386424150",
-     "title": "Impact of perceived value on intention to use voice assistants: The moderating effects of personal innovativeness and experience",
-     "year": 2023,
-     "sim": 0.742
+     "work_id": "W4405530850",
+     "title": "Enhancing Communication Dynamics Through Interactive Activities in Distance Education Environments: Instructional Design and Course Creation",
+     "year": 2024,
+     "sim": 0.688
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3165505523",
+     "title": "A Knowledge-Based Risk-Driven Model Supporting Collaborative Online Course Creation",
+     "year": 2021,
+     "sim": 0.733
     }
    ]
   },
@@ -3391,6 +3955,7 @@
     "a5": 0.427
    },
    "fit_best": 0.427,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3404,7 +3969,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -3429,14 +3994,91 @@
      "sim": 0.681
     }
    ]
+  },
+  {
+   "id": "A5085648074",
+   "name": "Jake A. McMullen",
+   "institution": "University of Turku",
+   "fit": {
+    "a2": 0.401,
+    "a3": 0.409
+   },
+   "fit_best": 0.409,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a3",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 25,
+    "last_author_share": 0.24,
+    "supervises": 5,
+    "orcid_title": "Professor of Learning Analytics",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4312972310",
+     "title": "Promoting Adaptive Number Knowledge Through Deliberate Practice in the Number Navigation Game",
+     "year": 2022,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4293715552",
+     "title": "Does the emotional design of scaffolds enhance learning and motivational outcomes in game‐based learning?",
+     "year": 2022,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4321368903",
+     "title": "A game-based approach to promoting adaptive rational number knowledge",
+     "year": 2023,
+     "sim": 0.724
+    }
+   ]
   }
  ],
  "truth_ranks": {
-  "A5039270053": 4,
-  "A5046160671": 5,
+  "A5039270053": 9,
+  "A5046160671": 10,
   "A5037183210": null,
-  "A5073216478": 16,
-  "A5085840539": 3
+  "A5073216478": 17,
+  "A5085840539": 8
  },
- "n_close": 83
+ "n_close": 100,
+ "truth_funnel": {
+  "A5039270053": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5046160671": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5037183210": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5073216478": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5085840539": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  }
+ }
 }

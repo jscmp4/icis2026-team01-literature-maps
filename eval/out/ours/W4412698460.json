@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:40:16Z",
+ "created": "2026-12-12T19:52:22Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 20,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 6,
-  "papers_read": 2150,
-  "people_scored": 120,
-  "cost_usd": 0.0125,
-  "seconds": 105.2,
+  "searches": 7,
+  "whole_text_papers": 50,
+  "papers_read": 2615,
+  "people_scored": 147,
+  "cost_usd": 0.0,
+  "seconds": 1.1,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 71,
-  "cache_hits": 7,
-  "openalex_budget_left_usd": 0.1626,
-  "papers_embedded_now": 1701,
-  "llm_calls": 16,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 1379,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 12.84,
-   "search": 8.06,
-   "embed_part": 77.83,
-   "works_and_embed": 79.93,
+   "aspects": 0.0,
+   "search_done_at": 0.76,
+   "embedding_only": 0.49,
+   "search_works_embed": 0.92,
    "score": 0.02,
-   "entities": 1.16,
-   "seniority": 3.11,
+   "entities": 0.09,
+   "seniority": 0.03,
    "network": 0.05,
-   "why": 0.0
+   "why_wait": 0.0
   },
   "before_year": 2025,
-  "eval_seconds": 105.23,
-  "pipeline_sha1": "cc39976a95"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 1.13,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,54 +75,54 @@
    "label": "Gamification Badge Design",
    "query": "Digital badges and gamification elements are used to motivate user behavior; we examine how badge design features such as volume, variety, difficulty, and rarity shape user engagement and motivation.",
    "papers_found": 50,
-   "n_close": 31,
+   "n_close": 48,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 31 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 48 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Online Knowledge Sharing",
    "query": "Online question-and-answer communities such as Stack Overflow rely on voluntary contributions; we study the drivers of the quantity and quality of user knowledge contributions over time.",
    "papers_found": 50,
-   "n_close": 28,
+   "n_close": 33,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 28 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 33 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Hidden Markov Models",
    "query": "We develop a structural hidden Markov model to capture latent engagement states and dynamic transitions in individual user behavior, linking observed actions to unobserved states.",
    "papers_found": 50,
-   "n_close": 34,
+   "n_close": 40,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 34 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 40 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "Endogeneity Correction",
    "query": "We address endogeneity in observational data using copula-based correction methods, which model the dependence between endogenous regressors and error terms without instrumental variables.",
    "papers_found": 50,
-   "n_close": 22,
+   "n_close": 25,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 22 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 25 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Counterfactual Policy Simulation",
    "query": "Using estimated structural models, we conduct counterfactual simulations to evaluate how alternative incentive and reward designs would change user behavior on digital platforms.",
    "papers_found": 50,
-   "n_close": 42,
+   "n_close": 49,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 42 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 49 close (fit >= 0.4)"
   },
   {
    "id": "a6",
    "label": "Reward Motivation Psychology",
    "query": "Rewards and recognition affect intrinsic and extrinsic motivation differently across users; we examine how challenge, status, and prestige incentives influence newcomers and experienced contributors.",
    "papers_found": 50,
-   "n_close": 46,
+   "n_close": 53,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 46 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 53 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -124,10 +133,10 @@
    "A5059764188",
    "A5083873313",
    "A5034515127",
-   "A5075995933",
-   "A5002454564",
-   "A5021822058",
-   "A5053760888"
+   "A5089017394",
+   "A5048891343",
+   "A5004769409",
+   "A5027068978"
   ],
   "a2": [
    "A5015731974",
@@ -135,11 +144,11 @@
    "A5079497219",
    "A5011391821",
    "A5100444393",
+   "A5088010119",
+   "A5049585534",
    "A5111054488",
    "A5007154322",
-   "A5008320530",
-   "A5077451326",
-   "A5100407775"
+   "A5008320530"
   ],
   "a3": [
    "A5058475600",
@@ -162,8 +171,8 @@
    "A5022542289",
    "A5030427570",
    "A5018690475",
-   "A5037660946",
-   "A5091257250"
+   "A5078596866",
+   "A5037660946"
   ],
   "a5": [
    "A5079497219",
@@ -175,9 +184,10 @@
    "A5069202559",
    "A5054006651",
    "A5045114890",
-   "A5055710645"
+   "A5027068978"
   ],
   "a6": [
+   "A5027068978",
    "A5023532960",
    "A5089165062",
    "A5079497219",
@@ -186,42 +196,43 @@
    "A5054006651",
    "A5034703281",
    "A5052541789",
-   "A5081663247",
-   "A5050656871"
+   "A5081663247"
   ]
  },
  "top_overall": [
-  "A5079497219",
-  "A5023532960",
   "A5054006651",
-  "A5091257250",
+  "A5027068978",
+  "A5079497219",
+  "A5049585534",
+  "A5023532960",
+  "A5045114890",
+  "A5024303852",
+  "A5005646431",
+  "A5111054488",
+  "A5089165062",
+  "A5085163804",
   "A5034703281",
   "A5052541789",
-  "A5089165062",
-  "A5045114890",
-  "A5057032098",
-  "A5024303852",
-  "A5059764188",
-  "A5083873313",
-  "A5005708167",
-  "A5075964389",
-  "A5034515127",
-  "A5076658654",
-  "A5078197686",
-  "A5075382287",
+  "A5091257250",
   "A5015731974",
-  "A5111054488"
+  "A5041089506",
+  "A5057032098",
+  "A5090196793",
+  "A5075700357",
+  "A5075964389"
  ],
  "teams": {
   "supervisor": {
    "members": [
     "A5079497219",
-    "A5047849595"
+    "A5047849595",
+    "A5005708167",
+    "A5058475600"
    ],
    "covers": {
-    "a1": "A5079497219",
+    "a1": "A5005708167",
     "a2": "A5079497219",
-    "a3": "A5079497219",
+    "a3": "A5058475600",
     "a4": "A5047849595",
     "a5": "A5079497219",
     "a6": "A5079497219"
@@ -230,34 +241,38 @@
   },
   "reviewer": {
    "members": [
-    "A5079497219",
+    "A5054006651",
     "A5047849595",
-    "A5023532960",
-    "A5054006651"
+    "A5005708167",
+    "A5015731974",
+    "A5058475600"
    ],
    "covers": {
-    "a1": "A5054006651",
-    "a2": "A5079497219",
-    "a3": "A5054006651",
+    "a1": "A5005708167",
+    "a2": "A5015731974",
+    "a3": "A5058475600",
     "a4": "A5047849595",
-    "a5": "A5079497219",
-    "a6": "A5023532960"
+    "a5": "A5054006651",
+    "a6": "A5054006651"
    },
    "missing": [],
    "early_pick": "A5054006651"
   },
   "collaborator": {
    "members": [
-    "A5079497219",
-    "A5047849595"
+    "A5054006651",
+    "A5047849595",
+    "A5005708167",
+    "A5015731974",
+    "A5058475600"
    ],
    "covers": {
-    "a1": "A5079497219",
-    "a2": "A5079497219",
-    "a3": "A5079497219",
+    "a1": "A5005708167",
+    "a2": "A5015731974",
+    "a3": "A5058475600",
     "a4": "A5047849595",
-    "a5": "A5079497219",
-    "a6": "A5079497219"
+    "a5": "A5054006651",
+    "a6": "A5054006651"
    },
    "missing": []
   }
@@ -265,6 +280,20 @@
  "circles": [
   {
    "id": 1,
+   "members": [
+    "A5006855037",
+    "A5034515127",
+    "A5059764188",
+    "A5075995933",
+    "A5083873313",
+    "A5083921214",
+    "A5089017394",
+    "A5110645706"
+   ],
+   "label": "Gamification Badge Design"
+  },
+  {
+   "id": 2,
    "members": [
     "A5000343755",
     "A5015731974",
@@ -274,10 +303,10 @@
     "A5100407775",
     "A5100444393"
    ],
-   "label": null
+   "label": "Online Knowledge Sharing"
   },
   {
-   "id": 2,
+   "id": 3,
    "members": [
     "A5023532960",
     "A5075382287",
@@ -287,10 +316,36 @@
     "A5087956269",
     "A5100424731"
    ],
-   "label": null
+   "label": "Online Knowledge Sharing"
   },
   {
-   "id": 3,
+   "id": 4,
+   "members": [
+    "A5029820682",
+    "A5031537352",
+    "A5037660946",
+    "A5077284916",
+    "A5078596866",
+    "A5087109003",
+    "A5091257250"
+   ],
+   "label": "Endogeneity Correction"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5015873569",
+    "A5017290939",
+    "A5026376235",
+    "A5029925982",
+    "A5050656871",
+    "A5090196793",
+    "A5090845035"
+   ],
+   "label": "Hidden Markov Models"
+  },
+  {
+   "id": 6,
    "members": [
     "A5000533321",
     "A5012128426",
@@ -299,10 +354,10 @@
     "A5024412967",
     "A5048579847"
    ],
-   "label": null
+   "label": "Hidden Markov Models"
   },
   {
-   "id": 4,
+   "id": 7,
    "members": [
     "A5031039880",
     "A5034703281",
@@ -311,32 +366,10 @@
     "A5055710645",
     "A5066803590"
    ],
-   "label": null
+   "label": "Counterfactual Policy Simulation"
   },
   {
-   "id": 5,
-   "members": [
-    "A5006855037",
-    "A5034515127",
-    "A5059764188",
-    "A5075995933",
-    "A5083873313"
-   ],
-   "label": null
-  },
-  {
-   "id": 6,
-   "members": [
-    "A5029820682",
-    "A5031537352",
-    "A5037660946",
-    "A5087109003",
-    "A5091257250"
-   ],
-   "label": null
-  },
-  {
-   "id": 7,
+   "id": 8,
    "members": [
     "A5035563315",
     "A5090967458",
@@ -344,239 +377,286 @@
     "A5100623849",
     "A5100738542"
    ],
-   "label": null
+   "label": "Hidden Markov Models"
   },
   {
-   "id": 8,
+   "id": 9,
    "members": [
     "A5035823220",
     "A5047849595",
     "A5059035133",
     "A5101642459"
    ],
-   "label": null
+   "label": "Endogeneity Correction"
   },
   {
-   "id": 9,
+   "id": 10,
    "members": [
     "A5024303852",
     "A5041089506",
     "A5045114890",
     "A5054006651"
    ],
-   "label": null
+   "label": "Counterfactual Policy Simulation"
   },
   {
-   "id": 10,
+   "id": 11,
    "members": [
     "A5026968379",
     "A5051233171",
     "A5088688595",
     "A5092090200"
    ],
-   "label": "Hangzhou Dianzi University"
+   "label": "Reward Motivation Psychology"
   },
   {
-   "id": 11,
+   "id": 12,
    "members": [
     "A5005708167",
     "A5076658654",
     "A5078197686"
    ],
-   "label": null
+   "label": "Gamification Badge Design"
   },
   {
-   "id": 12,
+   "id": 13,
    "members": [
     "A5016214215",
     "A5022542289",
     "A5030427570"
    ],
-   "label": "Universidade de São Paulo"
+   "label": "Endogeneity Correction"
   },
   {
-   "id": 13,
+   "id": 14,
+   "members": [
+    "A5004769409",
+    "A5048891343",
+    "A5058919701"
+   ],
+   "label": "Gamification Badge Design"
+  },
+  {
+   "id": 15,
    "members": [
     "A5023749837",
     "A5053760888",
     "A5059527864"
    ],
-   "label": "Lappeenranta-Lahti University of Technology"
+   "label": "Gamification Badge Design"
   },
   {
-   "id": 14,
+   "id": 16,
    "members": [
     "A5045143128",
     "A5057032098",
     "A5081483648"
    ],
-   "label": "University of Minnesota"
+   "label": "Gamification Badge Design"
   },
   {
-   "id": 15,
+   "id": 17,
    "members": [
     "A5045996720",
     "A5047950153",
     "A5065671403"
    ],
-   "label": null
+   "label": "Reward Motivation Psychology"
   },
   {
-   "id": 16,
+   "id": 18,
    "members": [
-    "A5015873569",
-    "A5050656871",
-    "A5090845035"
+    "A5059580144",
+    "A5083124500",
+    "A5088010119"
    ],
-   "label": null
+   "label": "Online Knowledge Sharing"
   },
   {
-   "id": 17,
+   "id": 19,
    "members": [
     "A5085163804",
     "A5086952381",
     "A5111054488"
    ],
-   "label": null
+   "label": "Gamification Badge Design"
   },
   {
-   "id": 18,
+   "id": 20,
    "members": [
     "A5007154322",
     "A5008320530",
     "A5077451326"
    ],
-   "label": "Vienna University of Economics and Business"
+   "label": "Online Knowledge Sharing"
   },
   {
-   "id": 19,
+   "id": 21,
    "members": [
     "A5007593721",
     "A5051186886",
     "A5063429149"
    ],
-   "label": "Northern Arizona University"
-  },
-  {
-   "id": 20,
-   "members": [
-    "A5018690475",
-    "A5058341815"
-   ],
-   "label": null
-  },
-  {
-   "id": 21,
-   "members": [
-    "A5002454564",
-    "A5021822058"
-   ],
-   "label": null
+   "label": "Gamification Badge Design"
   },
   {
    "id": 22,
    "members": [
-    "A5063897916",
-    "A5075063030"
+    "A5018690475",
+    "A5058341815"
    ],
-   "label": null
+   "label": "Endogeneity Correction"
   },
   {
    "id": 23,
    "members": [
-    "A5062795564",
-    "A5069202559"
+    "A5002454564",
+    "A5021822058"
    ],
-   "label": null
+   "label": "Gamification Badge Design"
   },
   {
    "id": 24,
    "members": [
-    "A5011917412",
-    "A5048503767"
+    "A5063897916",
+    "A5075063030"
    ],
-   "label": null
+   "label": "Hidden Markov Models"
   },
   {
    "id": 25,
    "members": [
-    "A5050074977",
-    "A5102908475"
+    "A5062795564",
+    "A5069202559"
    ],
-   "label": "University of Technology Sydney"
+   "label": "Counterfactual Policy Simulation"
   },
   {
    "id": 26,
    "members": [
-    "A5074627609",
-    "A5090397991"
+    "A5011917412",
+    "A5048503767"
    ],
-   "label": "MIT World Peace University"
+   "label": "Endogeneity Correction"
   },
   {
    "id": 27,
    "members": [
-    "A5071871123",
-    "A5080507324"
+    "A5046023786",
+    "A5047273727"
    ],
-   "label": null
+   "label": "Gamification Badge Design"
   },
   {
    "id": 28,
    "members": [
-    "A5006004614",
-    "A5020019504"
+    "A5009228005",
+    "A5101621113"
    ],
-   "label": null
+   "label": "Counterfactual Policy Simulation"
   },
   {
    "id": 29,
    "members": [
-    "A5069998129"
+    "A5050074977",
+    "A5102908475"
    ],
-   "label": null
+   "label": "Endogeneity Correction"
   },
   {
    "id": 30,
    "members": [
-    "A5058475600"
+    "A5074627609",
+    "A5090397991"
    ],
-   "label": null
+   "label": "Hidden Markov Models"
   },
   {
    "id": 31,
    "members": [
-    "A5089165062"
+    "A5071871123",
+    "A5080507324"
    ],
-   "label": null
+   "label": "Online Knowledge Sharing"
   },
   {
    "id": 32,
    "members": [
-    "A5076100668"
+    "A5075700357",
+    "A5108714266"
    ],
-   "label": null
+   "label": "Counterfactual Policy Simulation"
   },
   {
    "id": 33,
    "members": [
-    "A5011391821"
+    "A5006004614",
+    "A5020019504"
    ],
-   "label": null
+   "label": "Endogeneity Correction"
   },
   {
    "id": 34,
    "members": [
-    "A5113941194"
+    "A5069998129"
    ],
-   "label": null
+   "label": "Endogeneity Correction"
   },
   {
    "id": 35,
    "members": [
-    "A5009228005"
+    "A5027068978"
    ],
-   "label": null
+   "label": "Reward Motivation Psychology"
+  },
+  {
+   "id": 36,
+   "members": [
+    "A5058475600"
+   ],
+   "label": "Hidden Markov Models"
+  },
+  {
+   "id": 37,
+   "members": [
+    "A5089165062"
+   ],
+   "label": "Reward Motivation Psychology"
+  },
+  {
+   "id": 38,
+   "members": [
+    "A5076100668"
+   ],
+   "label": "Endogeneity Correction"
+  },
+  {
+   "id": 39,
+   "members": [
+    "A5011391821"
+   ],
+   "label": "Online Knowledge Sharing"
+  },
+  {
+   "id": 40,
+   "members": [
+    "A5113941194"
+   ],
+   "label": "Hidden Markov Models"
+  },
+  {
+   "id": 41,
+   "members": [
+    "A5005646431"
+   ],
+   "label": "Hidden Markov Models"
+  },
+  {
+   "id": 42,
+   "members": [
+    "A5049585534"
+   ],
+   "label": "Online Knowledge Sharing"
   }
  ],
  "coauthor_edges": [
@@ -621,6 +701,16 @@
    9
   ],
   [
+   "A5004769409",
+   "A5048891343",
+   15
+  ],
+  [
+   "A5004769409",
+   "A5058919701",
+   12
+  ],
+  [
    "A5005708167",
    "A5076658654",
    3
@@ -656,6 +746,21 @@
    36
   ],
   [
+   "A5006855037",
+   "A5083921214",
+   11
+  ],
+  [
+   "A5006855037",
+   "A5089017394",
+   5
+  ],
+  [
+   "A5006855037",
+   "A5110645706",
+   31
+  ],
+  [
    "A5007154322",
    "A5008320530",
    3
@@ -679,6 +784,11 @@
    "A5008320530",
    "A5077451326",
    3
+  ],
+  [
+   "A5009228005",
+   "A5101621113",
+   1
   ],
   [
    "A5011917412",
@@ -709,6 +819,11 @@
    "A5015731974",
    "A5100444393",
    10
+  ],
+  [
+   "A5015873569",
+   "A5029925982",
+   1
   ],
   [
    "A5015873569",
@@ -744,6 +859,21 @@
    "A5016214215",
    "A5030427570",
    2
+  ],
+  [
+   "A5017290939",
+   "A5026376235",
+   4
+  ],
+  [
+   "A5017290939",
+   "A5029925982",
+   27
+  ],
+  [
+   "A5017290939",
+   "A5090196793",
+   11
   ],
   [
    "A5018690475",
@@ -806,6 +936,16 @@
    4
   ],
   [
+   "A5026376235",
+   "A5029925982",
+   5
+  ],
+  [
+   "A5026376235",
+   "A5090196793",
+   6
+  ],
+  [
    "A5026968379",
    "A5051233171",
    2
@@ -831,6 +971,11 @@
    1
   ],
   [
+   "A5029925982",
+   "A5090196793",
+   19
+  ],
+  [
    "A5031039880",
    "A5048789742",
    5
@@ -843,6 +988,16 @@
   [
    "A5031537352",
    "A5037660946",
+   1
+  ],
+  [
+   "A5031537352",
+   "A5077284916",
+   1
+  ],
+  [
+   "A5031537352",
+   "A5078596866",
    1
   ],
   [
@@ -869,6 +1024,21 @@
    "A5034515127",
    "A5083873313",
    15
+  ],
+  [
+   "A5034515127",
+   "A5083921214",
+   14
+  ],
+  [
+   "A5034515127",
+   "A5089017394",
+   5
+  ],
+  [
+   "A5034515127",
+   "A5110645706",
+   3
   ],
   [
    "A5034703281",
@@ -908,6 +1078,16 @@
   [
    "A5035823220",
    "A5059035133",
+   1
+  ],
+  [
+   "A5037660946",
+   "A5077284916",
+   1
+  ],
+  [
+   "A5037660946",
+   "A5078596866",
    1
   ],
   [
@@ -956,6 +1136,11 @@
    4
   ],
   [
+   "A5046023786",
+   "A5047273727",
+   17
+  ],
+  [
    "A5047849595",
    "A5059035133",
    3
@@ -979,6 +1164,11 @@
    "A5048789742",
    "A5066803590",
    2
+  ],
+  [
+   "A5048891343",
+   "A5058919701",
+   8
   ],
   [
    "A5050074977",
@@ -1026,6 +1216,16 @@
    1
   ],
   [
+   "A5059580144",
+   "A5083124500",
+   3
+  ],
+  [
+   "A5059580144",
+   "A5088010119",
+   3
+  ],
+  [
    "A5059764188",
    "A5075995933",
    30
@@ -1034,6 +1234,21 @@
    "A5059764188",
    "A5083873313",
    40
+  ],
+  [
+   "A5059764188",
+   "A5083921214",
+   10
+  ],
+  [
+   "A5059764188",
+   "A5089017394",
+   6
+  ],
+  [
+   "A5059764188",
+   "A5110645706",
+   17
   ],
   [
    "A5062795564",
@@ -1086,6 +1301,11 @@
    3
   ],
   [
+   "A5075700357",
+   "A5108714266",
+   4
+  ],
+  [
    "A5075964389",
    "A5079497219",
    4
@@ -1106,9 +1326,39 @@
    30
   ],
   [
+   "A5075995933",
+   "A5083921214",
+   11
+  ],
+  [
+   "A5075995933",
+   "A5089017394",
+   8
+  ],
+  [
+   "A5075995933",
+   "A5110645706",
+   13
+  ],
+  [
    "A5076658654",
    "A5078197686",
    3
+  ],
+  [
+   "A5077284916",
+   "A5078596866",
+   1
+  ],
+  [
+   "A5077284916",
+   "A5087109003",
+   10
+  ],
+  [
+   "A5077284916",
+   "A5091257250",
+   1
   ],
   [
    "A5078558986",
@@ -1118,6 +1368,16 @@
   [
    "A5078558986",
    "A5100407775",
+   1
+  ],
+  [
+   "A5078596866",
+   "A5087109003",
+   1
+  ],
+  [
+   "A5078596866",
+   "A5091257250",
    1
   ],
   [
@@ -1134,6 +1394,36 @@
    "A5079497219",
    "A5100424731",
    2
+  ],
+  [
+   "A5083124500",
+   "A5088010119",
+   14
+  ],
+  [
+   "A5083873313",
+   "A5083921214",
+   8
+  ],
+  [
+   "A5083873313",
+   "A5089017394",
+   6
+  ],
+  [
+   "A5083873313",
+   "A5110645706",
+   21
+  ],
+  [
+   "A5083921214",
+   "A5089017394",
+   1
+  ],
+  [
+   "A5083921214",
+   "A5110645706",
+   3
   ],
   [
    "A5085163804",
@@ -1163,6 +1453,11 @@
   [
    "A5088688595",
    "A5092090200",
+   2
+  ],
+  [
+   "A5089017394",
+   "A5110645706",
    2
   ],
   [
@@ -1196,6 +1491,7 @@
     "a4": 1.0
    },
    "fit_best": 1.0,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1206,10 +1502,10 @@
     "recent_papers": 12,
     "last_author_share": 0.25,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Fred Siller Professor",
     "note": null
    },
-   "circle": 8,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -1238,11 +1534,12 @@
   {
    "id": "A5101642459",
    "name": "Hui Xie",
-   "institution": "University of Illinois Urbana-Champaign",
+   "institution": "University of Illinois Chicago",
    "fit": {
     "a4": 1.0
    },
    "fit_best": 1.0,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1256,7 +1553,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -1290,6 +1587,7 @@
     "a4": 0.908
    },
    "fit_best": 0.908,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1303,7 +1601,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 29,
+   "circle": 34,
    "conflict": null,
    "evidence": [
     {
@@ -1339,6 +1637,7 @@
     "a6": 0.475
    },
    "fit_best": 0.853,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a6",
@@ -1351,10 +1650,10 @@
     "recent_papers": 15,
     "last_author_share": 0.18,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 11,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1383,13 +1682,14 @@
   {
    "id": "A5076658654",
    "name": "Carrie Tzou",
-   "institution": "Northwestern University",
+   "institution": "University of Washington Bothell",
    "fit": {
     "a1": 0.832,
     "a5": 0.442,
     "a6": 0.432
    },
    "fit_best": 0.832,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1402,10 +1702,10 @@
     "recent_papers": 7,
     "last_author_share": 0.16,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Professor and Associate Dean",
     "note": null
    },
-   "circle": 11,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1441,6 +1741,7 @@
     "a6": 0.432
    },
    "fit_best": 0.832,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1453,10 +1754,10 @@
     "recent_papers": 3,
     "last_author_share": 0.4,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Affiliate Research Assistant Professor",
     "note": null
    },
-   "circle": 11,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1490,6 +1791,7 @@
     "a4": 0.822
    },
    "fit_best": 0.822,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1500,10 +1802,10 @@
     "recent_papers": 2,
     "last_author_share": 0.25,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 8,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -1532,13 +1834,14 @@
   {
    "id": "A5059764188",
    "name": "Paula T. Palomino",
-   "institution": "São Paulo State Technological College",
+   "institution": "Universidade Federal de Alagoas",
    "fit": {
     "a1": 0.81,
     "a5": 0.476,
     "a6": 0.577
    },
    "fit_best": 0.81,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a6",
@@ -1548,13 +1851,13 @@
    "seniority": {
     "first_year": 2013,
     "career_years": 11,
-    "recent_papers": 30,
-    "last_author_share": 0.03,
-    "supervises": 1,
-    "orcid_title": null,
+    "recent_papers": 48,
+    "last_author_share": 0.05,
+    "supervises": 2,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 5,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1583,13 +1886,14 @@
   {
    "id": "A5083873313",
    "name": "Armando M. Toda",
-   "institution": "Universidade Tecnológica Federal do Paraná",
+   "institution": "Universidade de São Paulo",
    "fit": {
     "a1": 0.81,
     "a5": 0.447,
     "a6": 0.577
    },
    "fit_best": 0.81,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a6",
@@ -1599,13 +1903,13 @@
    "seniority": {
     "first_year": 2014,
     "career_years": 10,
-    "recent_papers": 30,
-    "last_author_share": 0.14,
+    "recent_papers": 42,
+    "last_author_share": 0.08,
     "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1639,6 +1943,7 @@
     "a4": 0.791
    },
    "fit_best": 0.791,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1649,10 +1954,10 @@
     "recent_papers": 11,
     "last_author_share": 0.44,
     "supervises": 5,
-    "orcid_title": null,
+    "orcid_title": "Professor Doctor",
     "note": null
    },
-   "circle": 12,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -1664,17 +1969,17 @@
     },
     {
      "aspect": "a4",
-     "work_id": "W3028268528",
-     "title": "Endogeneity in panel data regressions: methodological guidance for corporate finance researchers",
-     "year": 2020,
-     "sim": 0.852
-    },
-    {
-     "aspect": "a4",
      "work_id": "W3168876492",
      "title": "The market, macroeconomic, and behavioural factors in emerging markets: the case of Poland",
      "year": 2021,
      "sim": 0.719
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4402146931",
+     "title": "A new economic policy uncertainty index for Brazil",
+     "year": 2024,
+     "sim": 0.718
     }
    ]
   },
@@ -1686,6 +1991,7 @@
     "a4": 0.788
    },
    "fit_best": 0.788,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1696,10 +2002,10 @@
     "recent_papers": 5,
     "last_author_share": 0.3,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 12,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -1711,17 +2017,17 @@
     },
     {
      "aspect": "a4",
-     "work_id": "W3028268528",
-     "title": "Endogeneity in panel data regressions: methodological guidance for corporate finance researchers",
-     "year": 2020,
-     "sim": 0.852
-    },
-    {
-     "aspect": "a4",
      "work_id": "W4391040038",
      "title": "Efeito da atenção do investidor na eficiência do mercado brasileiro de ações",
      "year": 2023,
      "sim": 0.715
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3199569778",
+     "title": "Individual investor attention and the predictability of stock market volatility and returns",
+     "year": 2021,
+     "sim": 0.682
     }
    ]
   },
@@ -1733,6 +2039,7 @@
     "a4": 0.785
    },
    "fit_best": 0.785,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1746,7 +2053,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -1758,17 +2065,17 @@
     },
     {
      "aspect": "a4",
-     "work_id": "W3028268528",
-     "title": "Endogeneity in panel data regressions: methodological guidance for corporate finance researchers",
-     "year": 2020,
-     "sim": 0.852
-    },
-    {
-     "aspect": "a4",
      "work_id": "W3212871088",
      "title": "An Analysis of “Sell in May and Go Away” Strategy in Latin American Stock Markets",
      "year": 2021,
      "sim": 0.711
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4382196977",
+     "title": "ANÁLISE DO TRADE-OFF RISCO-RETORNO NO MERCADO DE AÇÕES BRASILEIRO COM BASE NO EFEITO DA DEPENDÊNCIA DO PREÇO DE REFERÊNCIA",
+     "year": 2023,
+     "sim": 0.673
     }
    ]
   },
@@ -1782,6 +2089,7 @@
     "a6": 0.493
    },
    "fit_best": 0.77,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a6",
@@ -1797,7 +2105,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1826,13 +2134,14 @@
   {
    "id": "A5015731974",
    "name": "Sohaib Mustafa",
-   "institution": "Université TÉLUQ",
+   "institution": "Beijing University of Technology",
    "fit": {
     "a2": 0.746,
     "a5": 0.421,
     "a6": 0.488
    },
    "fit_best": 0.746,
+   "whole_rank": 20,
    "aspects_covered": [
     "a2",
     "a6",
@@ -1842,13 +2151,13 @@
    "seniority": {
     "first_year": 2021,
     "career_years": 3,
-    "recent_papers": 30,
-    "last_author_share": 0.13,
+    "recent_papers": 32,
+    "last_author_share": 0.15,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -1875,6 +2184,56 @@
    ]
   },
   {
+   "id": "A5089017394",
+   "name": "Anderson P. Avila-Santos",
+   "institution": "Universidade Tecnológica Federal do Paraná",
+   "fit": {
+    "a1": 0.745,
+    "a6": 0.428
+   },
+   "fit_best": 0.745,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a1",
+    "a6"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 12,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391139772",
+     "title": "Motivation no Jutsu: Exploring the Power of Badge Aesthetics in Gamified Learning",
+     "year": 2023,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W3204628112",
+     "title": "Personalization Improves Gamification: Evidence from a Mixed-methods Study",
+     "year": 2021,
+     "sim": 0.724
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4311017961",
+     "title": "Affective Memory in Gamified Learning: A Usability Study",
+     "year": 2022,
+     "sim": 0.8
+    }
+   ]
+  },
+  {
    "id": "A5079497219",
    "name": "Liangfei Qiu",
    "institution": "University of Florida",
@@ -1886,6 +2245,7 @@
     "a6": 0.656
    },
    "fit_best": 0.739,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a2",
@@ -1897,13 +2257,13 @@
    "seniority": {
     "first_year": 2010,
     "career_years": 14,
-    "recent_papers": 30,
-    "last_author_share": 0.67,
-    "supervises": 5,
-    "orcid_title": null,
+    "recent_papers": 43,
+    "last_author_share": 0.43,
+    "supervises": 7,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1930,6 +2290,60 @@
    ]
   },
   {
+   "id": "A5027068978",
+   "name": "Bo Wen",
+   "institution": "Northern Arizona University",
+   "fit": {
+    "a1": 0.712,
+    "a2": 0.497,
+    "a5": 0.566,
+    "a6": 0.735
+   },
+   "fit_best": 0.735,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a6",
+    "a1",
+    "a5",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 35,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a6",
+     "work_id": "W4391903381",
+     "title": "Examining Effects of Badge Repeatability and Level on Users’ Knowledge Sharing in Online Q&A Communities",
+     "year": 2023,
+     "sim": 0.842
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388303793",
+     "title": "Contemporaneous effects of gamified reward specificity on knowledge contribution: Evidence from a Q&A community",
+     "year": 2023,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4401576534",
+     "title": "Influences of Leaderboard Direction on Learning Performance and Satisfaction in Gamified E-Learning",
+     "year": 2024,
+     "sim": 0.731
+    }
+   ]
+  },
+  {
    "id": "A5058475600",
    "name": "Nobuoki Eshima",
    "institution": "Kurume University",
@@ -1937,6 +2351,7 @@
     "a3": 0.728
    },
    "fit_best": 0.728,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1947,10 +2362,10 @@
     "recent_papers": 14,
     "last_author_share": 0.27,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "guest professor",
     "note": null
    },
-   "circle": 30,
+   "circle": 36,
    "conflict": null,
    "evidence": [
     {
@@ -1977,6 +2392,102 @@
    ]
   },
   {
+   "id": "A5048891343",
+   "name": "Hamza Polat",
+   "institution": "Atatürk University",
+   "fit": {
+    "a1": 0.719
+   },
+   "fit_best": 0.719,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 36,
+    "last_author_share": 0.42,
+    "supervises": 2,
+    "orcid_title": "Associate Proffesor",
+    "note": null
+   },
+   "circle": 14,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4313258835",
+     "title": "The Use of Gamification Elements in an Online Introduction to Programming Course",
+     "year": 2022,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239984359",
+     "title": "Games and Gamification in Online Learning",
+     "year": 2023,
+     "sim": 0.766
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404373692",
+     "title": "Teaching enthusiasm in video lectures: Evidence from two experimental studies",
+     "year": 2024,
+     "sim": 0.687
+    }
+   ]
+  },
+  {
+   "id": "A5004769409",
+   "name": "Halil Kayaduman",
+   "institution": "Inonu University",
+   "fit": {
+    "a1": 0.713
+   },
+   "fit_best": 0.713,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 20,
+    "last_author_share": 0.29,
+    "supervises": 3,
+    "orcid_title": "Assoc. Prof.",
+    "note": null
+   },
+   "circle": 14,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4313258835",
+     "title": "The Use of Gamification Elements in an Online Introduction to Programming Course",
+     "year": 2022,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390489768",
+     "title": "HOW DO HIGHER EDUCATION INSTITUTIONS OFFER ONLINE COURSES FOR ON-CAMPUS STUDENTS? PULL AND PUSH FACTORS INFLUENCING THEIR DECISIONS",
+     "year": 2024,
+     "sim": 0.671
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4292113150",
+     "title": "The relationship between undergraduate students’ digital literacy and self-regulation in online interaction",
+     "year": 2022,
+     "sim": 0.669
+    }
+   ]
+  },
+  {
    "id": "A5018690475",
    "name": "Ayyub Sheikhi",
    "institution": "Shahid Bahonar University of Kerman",
@@ -1984,6 +2495,7 @@
     "a4": 0.71
    },
    "fit_best": 0.71,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1997,7 +2509,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2002, then none until 2009; career counted from 2009"
    },
-   "circle": 20,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -2024,149 +2536,6 @@
    ]
   },
   {
-   "id": "A5075995933",
-   "name": "Luiz Rodrigues",
-   "institution": "Universidade Tecnológica Federal do Paraná",
-   "fit": {
-    "a1": 0.708,
-    "a6": 0.435
-   },
-   "fit_best": 0.708,
-   "aspects_covered": [
-    "a1",
-    "a6"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2016,
-    "career_years": 8,
-    "recent_papers": 30,
-    "last_author_share": 0.1,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 5,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4404849034",
-     "title": "Towards Automating the Personalization of Gamified Learning's Aesthetics: A Survey Comparing Themed and Standard Badges Generated by AI",
-     "year": 2024,
-     "sim": 0.812
-    },
-    {
-     "aspect": "a6",
-     "work_id": "W4314936766",
-     "title": "How Personalization Affects Motivation in Gamified Review Assessments",
-     "year": 2023,
-     "sim": 0.755
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4400207530",
-     "title": "The Influence of Aesthetic Personalization on Gamified Learning: A Behavioral Analysis of Students’ Interactions",
-     "year": 2024,
-     "sim": 0.799
-    }
-   ]
-  },
-  {
-   "id": "A5002454564",
-   "name": "Athanasios Mazarakis",
-   "institution": "ZBW – Leibniz-Informationszentrum Wirtschaft",
-   "fit": {
-    "a1": 0.703
-   },
-   "fit_best": 0.703,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2005,
-    "career_years": 19,
-    "recent_papers": 10,
-    "last_author_share": 0.22,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 21,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4226445622",
-     "title": "Gamification is Working, but Which One Exactly? Results from an Experiment with Four Game Design Elements",
-     "year": 2022,
-     "sim": 0.835
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3082914579",
-     "title": "Gamification of an open access quiz with badges and progress bars: An experimental study with scientists.",
-     "year": 2020,
-     "sim": 0.801
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3004958230",
-     "title": "First Directions for Using Gamification to Motivate for Open Access",
-     "year": 2020,
-     "sim": 0.74
-    }
-   ]
-  },
-  {
-   "id": "A5021822058",
-   "name": "Paula Bräuer",
-   "institution": "Christian-Albrechts-Universität zu Kiel",
-   "fit": {
-    "a1": 0.703
-   },
-   "fit_best": 0.703,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2017,
-    "career_years": 7,
-    "recent_papers": 6,
-    "last_author_share": 0.46,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 21,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4226445622",
-     "title": "Gamification is Working, but Which One Exactly? Results from an Experiment with Four Game Design Elements",
-     "year": 2022,
-     "sim": 0.835
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3082914579",
-     "title": "Gamification of an open access quiz with badges and progress bars: An experimental study with scientists.",
-     "year": 2020,
-     "sim": 0.801
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3004958230",
-     "title": "First Directions for Using Gamification to Motivate for Open Access",
-     "year": 2020,
-     "sim": 0.74
-    }
-   ]
-  },
-  {
    "id": "A5048579847",
    "name": "Roland Langrock",
    "institution": "Bielefeld University",
@@ -2174,6 +2543,7 @@
     "a3": 0.695
    },
    "fit_best": 0.695,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2187,7 +2557,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2199,17 +2569,65 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4256525349",
-     "title": "Author response for \"Uncovering ecological state dynamics with hidden Markov models\"",
-     "year": 2020,
-     "sim": 0.807
-    },
-    {
-     "aspect": "a3",
      "work_id": "W3021284958",
      "title": "A primer on coupled state-switching models for multiple interacting time series",
      "year": 2020,
      "sim": 0.791
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W2888954762",
+     "title": "Hidden Markov Models for Time Series: An Introduction Using R, Second Edition",
+     "year": 2021,
+     "sim": 0.782
+    }
+   ]
+  },
+  {
+   "id": "A5078596866",
+   "name": "Phillip Heiler",
+   "institution": "Aarhus University",
+   "fit": {
+    "a4": 0.692
+   },
+   "fit_best": 0.692,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4403890147",
+     "title": "Dealing with regression models’ endogeneity by means of an adjusted estimator for the Gaussian copula approach",
+     "year": 2024,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3034654476",
+     "title": "Valid inference for treatment effect parameters under irregular identification and many extreme propensity scores",
+     "year": 2020,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4385944469",
+     "title": "A Guide to Impact Evaluation under Sample Selection and Missing Data: Teacher's Aides and Adolescent Mental Health",
+     "year": 2023,
+     "sim": 0.769
     }
    ]
   },
@@ -2221,6 +2639,7 @@
     "a4": 0.69
    },
    "fit_best": 0.69,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2234,7 +2653,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -2263,7 +2682,7 @@
   {
    "id": "A5023532960",
    "name": "Warut Khern-am-nuai",
-   "institution": "Purdue University West Lafayette",
+   "institution": "McGill University",
    "fit": {
     "a1": 0.508,
     "a2": 0.496,
@@ -2272,6 +2691,7 @@
     "a6": 0.689
    },
    "fit_best": 0.689,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a5",
@@ -2284,12 +2704,12 @@
     "first_year": 2015,
     "career_years": 9,
     "recent_papers": 22,
-    "last_author_share": 0.34,
+    "last_author_share": 0.32,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor of Information Systems",
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -2326,6 +2746,7 @@
     "a6": 0.593
    },
    "fit_best": 0.688,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a6",
@@ -2336,13 +2757,13 @@
    "seniority": {
     "first_year": 2014,
     "career_years": 10,
-    "recent_papers": 30,
-    "last_author_share": 0.4,
+    "recent_papers": 31,
+    "last_author_share": 0.38,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -2354,10 +2775,10 @@
     },
     {
      "aspect": "a6",
-     "work_id": "W4285395868",
-     "title": "The Challenge of Understanding What Users Want: Inconsistent Preferences and Engagement Optimization",
-     "year": 2022,
-     "sim": 0.799
+     "work_id": "W4396757580",
+     "title": "Content Moderation and the Formation of Online Communities: A Theoretical Framework",
+     "year": 2024,
+     "sim": 0.695
     },
     {
      "aspect": "a1",
@@ -2369,62 +2790,14 @@
    ]
   },
   {
-   "id": "A5053760888",
-   "name": "Lobna Hassan",
-   "institution": "Lappeenranta-Lahti University of Technology",
-   "fit": {
-    "a1": 0.688,
-    "a5": 0.466
-   },
-   "fit_best": 0.688,
-   "aspects_covered": [
-    "a1",
-    "a5"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2016,
-    "career_years": 8,
-    "recent_papers": 30,
-    "last_author_share": 0.3,
-    "supervises": 4,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 13,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4392519550",
-     "title": "Effects of Gamification on Motivations of Elementary School Students: An Action Research Field Experiment",
-     "year": 2024,
-     "sim": 0.842
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4385596021",
-     "title": "The multiplex of value creation and capture logics in the video game industry: An integrative review of 20 years of studies and a future research agenda",
-     "year": 2023,
-     "sim": 0.76
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4308623213",
-     "title": "Storifying a Serious Mobile Game: Exploring Players’ Perception of Storification Features, Narrative Engagement, and Behavioral Intentions",
-     "year": 2022,
-     "sim": 0.783
-    }
-   ]
-  },
-  {
    "id": "A5000343755",
    "name": "Muhammad Mateen Naveed",
-   "institution": "University of the Punjab",
+   "institution": "Beijing University of Technology",
    "fit": {
     "a2": 0.685
    },
    "fit_best": 0.685,
+   "whole_rank": 20,
    "aspects_covered": [
     "a2"
    ],
@@ -2438,7 +2811,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -2472,6 +2845,7 @@
     "a3": 0.683
    },
    "fit_best": 0.683,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2485,7 +2859,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2497,17 +2871,17 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4256525349",
-     "title": "Author response for \"Uncovering ecological state dynamics with hidden Markov models\"",
-     "year": 2020,
-     "sim": 0.807
-    },
-    {
-     "aspect": "a3",
      "work_id": "W4207083049",
      "title": "Author response for \"Hidden Markov Models: Pitfalls and Opportunities in Ecology\"",
      "year": 2021,
      "sim": 0.776
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3161626257",
+     "title": "Author response for \"Worth the effort? A practical examination of random effects in hidden Markov models for animal telemetry data\"",
+     "year": 2020,
+     "sim": 0.753
     }
    ]
   },
@@ -2519,6 +2893,7 @@
     "a3": 0.683
    },
    "fit_best": 0.683,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2532,7 +2907,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2544,17 +2919,17 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4256525349",
-     "title": "Author response for \"Uncovering ecological state dynamics with hidden Markov models\"",
-     "year": 2020,
-     "sim": 0.807
-    },
-    {
-     "aspect": "a3",
      "work_id": "W4207083049",
      "title": "Author response for \"Hidden Markov Models: Pitfalls and Opportunities in Ecology\"",
      "year": 2021,
      "sim": 0.776
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3008308101",
+     "title": "Uncovering ecological state dynamics with hidden Markov models",
+     "year": 2020,
+     "sim": 0.751
     }
    ]
   },
@@ -2569,6 +2944,7 @@
     "a6": 0.681
    },
    "fit_best": 0.681,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a3",
@@ -2579,13 +2955,13 @@
    "seniority": {
     "first_year": 2003,
     "career_years": 21,
-    "recent_papers": 30,
-    "last_author_share": 0.52,
-    "supervises": 4,
-    "orcid_title": null,
+    "recent_papers": 69,
+    "last_author_share": 0.5,
+    "supervises": 7,
+    "orcid_title": "Professor",
     "note": "possible merged profile: 1 paper(s) in 1990, then none until 2003; career counted from 2003"
    },
-   "circle": 31,
+   "circle": 37,
    "conflict": null,
    "evidence": [
     {
@@ -2622,6 +2998,7 @@
     "a6": 0.597
    },
    "fit_best": 0.68,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a6",
@@ -2633,12 +3010,12 @@
     "first_year": 1993,
     "career_years": 31,
     "recent_papers": 25,
-    "last_author_share": 0.37,
+    "last_author_share": 0.33,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -2650,10 +3027,10 @@
     },
     {
      "aspect": "a6",
-     "work_id": "W4285395868",
-     "title": "The Challenge of Understanding What Users Want: Inconsistent Preferences and Engagement Optimization",
-     "year": 2022,
-     "sim": 0.799
+     "work_id": "W4391489974",
+     "title": "Misarticulation: Why We Sometimes Feel Our Words Don’t Match Our Thoughts",
+     "year": 2024,
+     "sim": 0.699
     },
     {
      "aspect": "a1",
@@ -2675,6 +3052,7 @@
     "a6": 0.51
    },
    "fit_best": 0.678,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -2688,10 +3066,10 @@
     "recent_papers": 7,
     "last_author_share": 0.18,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 6,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -2710,21 +3088,22 @@
     },
     {
      "aspect": "a6",
-     "work_id": "W4294605800",
-     "title": "Use IT again? Dynamic roles of habit, intention and their interaction on continued system use by individuals in utilitarian, volitional contexts",
-     "year": 2022,
-     "sim": 0.772
+     "work_id": "W3000578732",
+     "title": "Quantify uncertainty in behavioral research",
+     "year": 2020,
+     "sim": 0.7
     }
    ]
   },
   {
    "id": "A5016052842",
    "name": "Toby A. Patterson",
-   "institution": "CSIRO Environment",
+   "institution": "CSIRO Oceans and Atmosphere",
    "fit": {
     "a3": 0.663
    },
    "fit_best": 0.663,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2738,7 +3117,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2750,17 +3129,17 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4256525349",
-     "title": "Author response for \"Uncovering ecological state dynamics with hidden Markov models\"",
-     "year": 2020,
-     "sim": 0.807
-    },
-    {
-     "aspect": "a3",
      "work_id": "W3008308101",
      "title": "Uncovering ecological state dynamics with hidden Markov models",
      "year": 2020,
      "sim": 0.751
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4297503472",
+     "title": "Considering behavioral state when predicting habitat use: Behavior-specific spatial models for the endangered Tasmanian wedge-tailed eagle",
+     "year": 2022,
+     "sim": 0.69
     }
    ]
   },
@@ -2772,6 +3151,7 @@
     "a3": 0.663
    },
    "fit_best": 0.663,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2782,10 +3162,10 @@
     "recent_papers": 8,
     "last_author_share": 0.14,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 3,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2797,28 +3177,29 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4256525349",
-     "title": "Author response for \"Uncovering ecological state dynamics with hidden Markov models\"",
-     "year": 2020,
-     "sim": 0.807
-    },
-    {
-     "aspect": "a3",
      "work_id": "W3008308101",
      "title": "Uncovering ecological state dynamics with hidden Markov models",
      "year": 2020,
      "sim": 0.751
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4390057730",
+     "title": "Mark loss can strongly bias estimates of demographic rates in multi-state models: a case study with simulated and empirical datasets",
+     "year": 2023,
+     "sim": 0.67
     }
    ]
   },
   {
    "id": "A5035563315",
    "name": "Qiwei He",
-   "institution": "Georgetown University",
+   "institution": "Educational Testing Service",
    "fit": {
     "a3": 0.659
    },
    "fit_best": 0.659,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2829,10 +3210,10 @@
     "recent_papers": 19,
     "last_author_share": 0.19,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Provost's Distinguished Associate Professor",
     "note": null
    },
-   "circle": 7,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -2866,6 +3247,7 @@
     "a2": 0.643
    },
    "fit_best": 0.643,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2873,13 +3255,13 @@
    "seniority": {
     "first_year": 2008,
     "career_years": 16,
-    "recent_papers": 30,
-    "last_author_share": 0.13,
+    "recent_papers": 31,
+    "last_author_share": 0.12,
     "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 33,
+   "circle": 39,
    "conflict": null,
    "evidence": [
     {
@@ -2908,11 +3290,12 @@
   {
    "id": "A5100444393",
    "name": "Wen Zhang",
-   "institution": "Tencent (China)",
+   "institution": "Beijing University of Technology",
    "fit": {
     "a2": 0.638
    },
    "fit_best": 0.638,
+   "whole_rank": 20,
    "aspects_covered": [
     "a2"
    ],
@@ -2920,13 +3303,13 @@
    "seniority": {
     "first_year": 2004,
     "career_years": 20,
-    "recent_papers": 30,
-    "last_author_share": 0.22,
+    "recent_papers": 49,
+    "last_author_share": 0.2,
     "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -2962,6 +3345,7 @@
     "a6": 0.631
    },
    "fit_best": 0.631,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a5",
@@ -2971,13 +3355,13 @@
    "seniority": {
     "first_year": 1996,
     "career_years": 28,
-    "recent_papers": 30,
-    "last_author_share": 0.62,
-    "supervises": 7,
+    "recent_papers": 40,
+    "last_author_share": 0.67,
+    "supervises": 12,
     "orcid_title": null,
     "note": null
    },
-   "circle": 15,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -3006,13 +3390,14 @@
   {
    "id": "A5075382287",
    "name": "Yinan Yu",
-   "institution": "McGill University",
+   "institution": "University of Oklahoma",
    "fit": {
     "a2": 0.48,
     "a5": 0.626,
     "a6": 0.575
    },
    "fit_best": 0.626,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a6",
@@ -3028,7 +3413,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -3065,6 +3450,7 @@
     "a6": 0.517
    },
    "fit_best": 0.625,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a6",
@@ -3078,10 +3464,10 @@
     "recent_papers": 9,
     "last_author_share": 0.16,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Faculty, Leader",
     "note": null
    },
-   "circle": 14,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -3110,13 +3496,14 @@
   {
    "id": "A5048789742",
    "name": "Ashton Anderson",
-   "institution": "Northeastern University",
+   "institution": "University of Toronto",
    "fit": {
     "a3": 0.58,
     "a5": 0.624,
     "a6": 0.427
    },
    "fit_best": 0.624,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a3",
@@ -3127,12 +3514,12 @@
     "first_year": 2010,
     "career_years": 14,
     "recent_papers": 19,
-    "last_author_share": 0.7,
+    "last_author_share": 0.68,
     "supervises": 7,
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -3161,11 +3548,12 @@
   {
    "id": "A5063897916",
    "name": "Sebastian A. Bruijns",
-   "institution": "University of Oxford",
+   "institution": "Max Planck Institute for Biological Cybernetics",
    "fit": {
     "a3": 0.624
    },
    "fit_best": 0.624,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3179,7 +3567,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 22,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -3198,10 +3586,10 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4291792831",
-     "title": "Understanding Learning Trajectories With Infinite Hidden Markov Models",
-     "year": 2022,
-     "sim": 0.696
+     "work_id": "W4322767166",
+     "title": "A modular architecture for organizing, processing and sharing neurophysiology data",
+     "year": 2023,
+     "sim": 0.66
     }
    ]
   },
@@ -3213,6 +3601,7 @@
     "a3": 0.623
    },
    "fit_best": 0.623,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3221,12 +3610,12 @@
     "first_year": 1998,
     "career_years": 26,
     "recent_papers": 26,
-    "last_author_share": 0.28,
+    "last_author_share": 0.29,
     "supervises": 6,
-    "orcid_title": null,
+    "orcid_title": "Full professor, Vice-Dean of Research",
     "note": null
    },
-   "circle": 7,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -3255,12 +3644,13 @@
   {
    "id": "A5069202559",
    "name": "Juan Feng",
-   "institution": "Shaoxing University",
+   "institution": "Tsinghua University",
    "fit": {
     "a5": 0.613,
     "a6": 0.611
    },
    "fit_best": 0.613,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a6"
@@ -3272,10 +3662,10 @@
     "recent_papers": 9,
     "last_author_share": 0.58,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 23,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -3313,6 +3703,7 @@
     "a6": 0.6
    },
    "fit_best": 0.608,
+   "whole_rank": 1,
    "aspects_covered": [
     "a1",
     "a5",
@@ -3330,7 +3721,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -3342,28 +3733,29 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W3128509655",
-     "title": "The Phantom Steering Effect in Q&A Websites",
-     "year": 2020,
-     "sim": 0.768
-    },
-    {
-     "aspect": "a6",
      "work_id": "W3088940318",
      "title": "One size does not fit all: A study of badge behavior in stack overflow",
      "year": 2020,
-     "sim": 0.74
+     "sim": 0.713
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W3011361849",
+     "title": "#Confused and beyond: detecting confusion in course forums using students' hashtags",
+     "year": 2020,
+     "sim": 0.676
     }
    ]
   },
   {
    "id": "A5100738542",
    "name": "Yue Xiao",
-   "institution": "University of Electronic Science and Technology of China",
+   "institution": "East China Normal University",
    "fit": {
     "a3": 0.608
    },
    "fit_best": 0.608,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3374,10 +3766,10 @@
     "recent_papers": 17,
     "last_author_share": 0.26,
     "supervises": 2,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
    },
-   "circle": 7,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -3413,6 +3805,7 @@
     "a6": 0.592
    },
    "fit_best": 0.592,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a5",
@@ -3423,12 +3816,12 @@
     "first_year": 1989,
     "career_years": 35,
     "recent_papers": 14,
-    "last_author_share": 0.7,
+    "last_author_share": 0.68,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Chaired Professor",
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -3455,9 +3848,167 @@
    ]
   },
   {
+   "id": "A5088010119",
+   "name": "Yao Lu",
+   "institution": "National University of Defense Technology",
+   "fit": {
+    "a1": 0.466,
+    "a2": 0.588
+   },
+   "fit_best": 0.588,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 3,
+    "last_author_share": 0.2,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3215149878",
+     "title": "Motivation under Gamification: An Empirical Study of Developers' Motivations and Contributions in Stack Overflow",
+     "year": 2021,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3096739831",
+     "title": "Haste Makes Waste: An Empirical Study of Fast Answers in Stack Overflow",
+     "year": 2020,
+     "sim": 0.698
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3133960332",
+     "title": "An Empirical Study on the Influence of Social Interactions for the Acceptance of Answers in Stack Overflow",
+     "year": 2020,
+     "sim": 0.759
+    }
+   ]
+  },
+  {
+   "id": "A5005646431",
+   "name": "Lei Wang",
+   "institution": "Pennsylvania State University",
+   "fit": {
+    "a1": 0.476,
+    "a3": 0.587,
+    "a5": 0.464,
+    "a6": 0.41
+   },
+   "fit_best": 0.587,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a3",
+    "a1",
+    "a5",
+    "a6"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 4,
+    "last_author_share": 0.29,
+    "supervises": 1,
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
+   },
+   "circle": 41,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4205188544",
+     "title": "Content Spending and Network Quality in Mobile Channels: A Hidden Markov Model of User Engagement and Content Consumption",
+     "year": 2022,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4289225776",
+     "title": "Fun Shopping: A Randomized Field Experiment on Gamification",
+     "year": 2022,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3210016119",
+     "title": "Online Users’ Identity Theft and Coping Strategies, Attribution and Sense of Urgency: A Non-Linear Quadratic Effect Assessment",
+     "year": 2021,
+     "sim": 0.727
+    }
+   ]
+  },
+  {
+   "id": "A5049585534",
+   "name": "Langtao Chen",
+   "institution": "Missouri University of Science and Technology",
+   "fit": {
+    "a1": 0.5,
+    "a2": 0.587,
+    "a5": 0.483,
+    "a6": 0.578
+   },
+   "fit_best": 0.587,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a2",
+    "a6",
+    "a1",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 10,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 4 paper(s) in 2004-2005, then none until 2012; career counted from 2012"
+   },
+   "circle": 42,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3183200292",
+     "title": "The Effect of Gamification on Knowledge Contribution in Online Q&A Communities: A Perspective of Social Comparison",
+     "year": 2021,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W3001268008",
+     "title": "The Impact of Content Commenting on User Continuance in Online Q&A Communities: An Affordance Perspective",
+     "year": 2020,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3196834842",
+     "title": "The impact of hierarchical privilege levels and non-hierarchical incentives on continued contribution in online Q&A communities: A motivational model of gamification goals",
+     "year": 2021,
+     "sim": 0.777
+    }
+   ]
+  },
+  {
    "id": "A5045114890",
    "name": "Gregory Kehne",
-   "institution": "Washington University in St. Louis",
+   "institution": "Harvard University",
    "fit": {
     "a1": 0.49,
     "a3": 0.458,
@@ -3465,6 +4016,7 @@
     "a6": 0.516
    },
    "fit_best": 0.583,
+   "whole_rank": 18,
    "aspects_covered": [
     "a5",
     "a6",
@@ -3481,7 +4033,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -3493,10 +4045,10 @@
     },
     {
      "aspect": "a6",
-     "work_id": "W3128509655",
-     "title": "The Phantom Steering Effect in Q&A Websites",
-     "year": 2020,
-     "sim": 0.767
+     "work_id": "W7133227947",
+     "title": "Recruitment Strategies that Take a Chance",
+     "year": 2022,
+     "sim": 0.635
     },
     {
      "aspect": "a1",
@@ -3508,66 +4060,16 @@
    ]
   },
   {
-   "id": "A5050656871",
-   "name": "Aniket Kittur",
-   "institution": "Carnegie Mellon University",
-   "fit": {
-    "a3": 0.442,
-    "a5": 0.452,
-    "a6": 0.582
-   },
-   "fit_best": 0.582,
-   "aspects_covered": [
-    "a6",
-    "a5",
-    "a3"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2004,
-    "career_years": 20,
-    "recent_papers": 18,
-    "last_author_share": 0.38,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 16,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a6",
-     "work_id": "W4313047369",
-     "title": "An Assessment of Intrinsic and Extrinsic Motivation on Task Performance in Crowdsourcing Markets",
-     "year": 2021,
-     "sim": 0.827
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4404403068",
-     "title": "Tasks, Time, and Tools: Quantifying Online Sensemaking Efforts Through a Survey-based Study",
-     "year": 2024,
-     "sim": 0.72
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4225080929",
-     "title": "Templates and Trust-o-meters: Towards a widely deployable indicator of trust in Wikipedia",
-     "year": 2022,
-     "sim": 0.723
-    }
-   ]
-  },
-  {
    "id": "A5111054488",
    "name": "Jianjun Sun",
-   "institution": "Sichuan University",
+   "institution": "Nanjing University",
    "fit": {
     "a1": 0.514,
     "a2": 0.581,
     "a6": 0.556
    },
    "fit_best": 0.581,
+   "whole_rank": 5,
    "aspects_covered": [
     "a2",
     "a6",
@@ -3583,7 +4085,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -3619,6 +4121,7 @@
     "a6": 0.565
    },
    "fit_best": 0.566,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a6",
@@ -3631,10 +4134,10 @@
     "recent_papers": 8,
     "last_author_share": 0.18,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 18,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -3669,6 +4172,7 @@
     "a6": 0.486
    },
    "fit_best": 0.566,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a6"
@@ -3683,7 +4187,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 18,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -3710,149 +4214,158 @@
    ]
   },
   {
-   "id": "A5077451326",
-   "name": "Christopher Ulrich Lettl",
-   "institution": "Vienna University of Economics and Business",
+   "id": "A5085163804",
+   "name": "Dandan Ma",
+   "institution": "Nanjing University of Finance and Economics",
    "fit": {
-    "a2": 0.566,
-    "a5": 0.427,
-    "a6": 0.548
+    "a1": 0.543,
+    "a2": 0.551,
+    "a6": 0.497
    },
-   "fit_best": 0.566,
+   "fit_best": 0.551,
+   "whole_rank": 5,
    "aspects_covered": [
     "a2",
-    "a6",
-    "a5"
+    "a1",
+    "a6"
    ],
-   "band": "senior",
+   "band": "mid",
    "seniority": {
-    "first_year": 2000,
-    "career_years": 24,
-    "recent_papers": 6,
-    "last_author_share": 0.56,
-    "supervises": 2,
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 5,
+    "last_author_share": 0.5,
+    "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 18,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a2",
-     "work_id": "W4283829320",
-     "title": "The Impact of Symbolic Award Introductions on Contribution Behavior in Online Communities",
-     "year": 2022,
-     "sim": 0.79
+     "work_id": "W3202970890",
+     "title": "Engaging voluntary contributions in online review platforms: The effects of a hierarchical badges system",
+     "year": 2021,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3093964595",
+     "title": "Does hierarchical badges system affect users’ efforts and opinions? A preliminary study",
+     "year": 2020,
+     "sim": 0.808
     },
     {
      "aspect": "a6",
-     "work_id": "W3213720283",
-     "title": "Sabotage and Self-promotion: How Strategic Behaviors Undermine Idea Selection",
-     "year": 2021,
-     "sim": 0.741
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W3212796530",
-     "title": "Symbolic Awards in Online Communities: Evidence from a Natural Experiment",
-     "year": 2021,
-     "sim": 0.687
+     "work_id": "W4399726162",
+     "title": "Research on information behavior in communities: a scoping review of community types, featured information behavior and research methods",
+     "year": 2024,
+     "sim": 0.642
     }
    ]
   },
   {
-   "id": "A5055710645",
-   "name": "Jon Michael Kleinberg",
-   "institution": "Google (United States)",
+   "id": "A5041089506",
+   "name": "Ariel D. Procaccia",
+   "institution": "Harvard University",
    "fit": {
-    "a3": 0.521,
-    "a5": 0.559
+    "a3": 0.462,
+    "a5": 0.536,
+    "a6": 0.408
    },
-   "fit_best": 0.559,
+   "fit_best": 0.536,
+   "whole_rank": 18,
    "aspects_covered": [
     "a5",
-    "a3"
+    "a3",
+    "a6"
    ],
    "band": "senior",
    "seniority": {
-    "first_year": 1992,
-    "career_years": 32,
-    "recent_papers": 30,
-    "last_author_share": 0.55,
-    "supervises": 6,
-    "orcid_title": null,
-    "note": null
+    "first_year": 1994,
+    "career_years": 30,
+    "recent_papers": 27,
+    "last_author_share": 0.44,
+    "supervises": 7,
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
    },
-   "circle": 4,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a5",
-     "work_id": "W4396723655",
-     "title": "Revisiting the Behavioral Foundations of User Modeling Algorithms",
-     "year": 2024,
-     "sim": 0.819
+     "work_id": "W4205446035",
+     "title": "The phantom steering effect in Q&A websites",
+     "year": 2022,
+     "sim": 0.817
     },
     {
      "aspect": "a3",
-     "work_id": "W4402205551",
-     "title": "Calibrated Recommendations for Users with Decaying Attention",
+     "work_id": "W4396758689",
+     "title": "Optimal Engagement-Diversity Tradeoffs in Social Media",
      "year": 2024,
-     "sim": 0.746
+     "sim": 0.737
     },
     {
-     "aspect": "a5",
-     "work_id": "W4396757580",
-     "title": "Content Moderation and the Formation of Online Communities: A Theoretical Framework",
+     "aspect": "a6",
+     "work_id": "W4393147704",
+     "title": "Manipulation-Robust Selection of Citizens’ Assemblies",
      "year": 2024,
-     "sim": 0.731
+     "sim": 0.65
     }
    ]
   },
   {
-   "id": "A5100407775",
-   "name": "Liya Wang",
-   "institution": "Beijing Jiaotong University",
+   "id": "A5090196793",
+   "name": "Reza Hadi Mogavi",
+   "institution": "University of Waterloo",
    "fit": {
-    "a2": 0.554
+    "a1": 0.519,
+    "a3": 0.416,
+    "a5": 0.402
    },
-   "fit_best": 0.554,
+   "fit_best": 0.519,
+   "whole_rank": 10,
    "aspects_covered": [
-    "a2"
+    "a1",
+    "a3",
+    "a5"
    ],
-   "band": "senior",
+   "band": "early",
    "seniority": {
-    "first_year": 2000,
-    "career_years": 24,
-    "recent_papers": 5,
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 22,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "CIFAR AI Safety Postdoctoral Fellow",
+    "note": "possible merged profile: 1 paper(s) in 2012, then none until 2019; career counted from 2019"
    },
-   "circle": 1,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a2",
-     "work_id": "W4285792354",
-     "title": "From knowledge seeking to knowledge contribution: A social capital perspective on knowledge sharing behaviors in online Q&A communities",
-     "year": 2022,
-     "sim": 0.784
+     "aspect": "a1",
+     "work_id": "W4399245031",
+     "title": "Long-Term Gamification: A Survey",
+     "year": 2024,
+     "sim": 0.767
     },
     {
-     "aspect": "a2",
-     "work_id": "W4367839094",
-     "title": "How peer feedback affects knowledge contribution in online innovation communities: a social identity perspective",
+     "aspect": "a3",
+     "work_id": "W4383616835",
+     "title": "Your Favorite Gameplay Speaks Volumes About You: Predicting User Behavior and Hexad Type",
      "year": 2023,
-     "sim": 0.773
+     "sim": 0.768
     },
     {
-     "aspect": "a2",
-     "work_id": "W4386374233",
-     "title": "The social side of innovation: peer influence in online brand communities",
-     "year": 2023,
-     "sim": 0.721
+     "aspect": "a5",
+     "work_id": "W4400142512",
+     "title": "Disembodied, Asocial, and Unreal: How Users Reinterpret Designed Affordances of Social VR",
+     "year": 2024,
+     "sim": 0.705
     }
    ]
   },
@@ -3867,6 +4380,7 @@
     "a6": 0.481
    },
    "fit_best": 0.516,
+   "whole_rank": 1,
    "aspects_covered": [
     "a5",
     "a6",
@@ -3877,13 +4391,13 @@
    "seniority": {
     "first_year": 2002,
     "career_years": 22,
-    "recent_papers": 30,
-    "last_author_share": 0.5,
-    "supervises": 10,
-    "orcid_title": null,
+    "recent_papers": 38,
+    "last_author_share": 0.49,
+    "supervises": 15,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 9,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -3920,6 +4434,7 @@
     "a6": 0.497
    },
    "fit_best": 0.497,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a5",
@@ -3930,13 +4445,13 @@
    "seniority": {
     "first_year": 1998,
     "career_years": 26,
-    "recent_papers": 30,
-    "last_author_share": 0.47,
-    "supervises": 4,
+    "recent_papers": 53,
+    "last_author_share": 0.64,
+    "supervises": 15,
     "orcid_title": null,
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -3961,12 +4476,83 @@
      "sim": 0.756
     }
    ]
+  },
+  {
+   "id": "A5075700357",
+   "name": "Hongxiu Li",
+   "institution": "Tampere University",
+   "fit": {
+    "a1": 0.404,
+    "a3": 0.425,
+    "a5": 0.485,
+    "a6": 0.456
+   },
+   "fit_best": 0.485,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a5",
+    "a6",
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 29,
+    "last_author_share": 0.21,
+    "supervises": 5,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 32,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4314446183",
+     "title": "Disentangling facial recognition payment service usage behavior: A trust perspective",
+     "year": 2023,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4399327984",
+     "title": "Disentangling user fatigue in WeChat use: the configurational interplay of fear of missing out and overload",
+     "year": 2024,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4364374699",
+     "title": "Understanding social media discontinuance behavior in China: a perspective of social cognitive theory",
+     "year": 2023,
+     "sim": 0.737
+    }
+   ]
   }
  ],
  "truth_ranks": {
-  "A5005646431": null,
+  "A5005646431": 8,
   "A5012507481": null,
   "A5016483439": null
  },
- "n_close": 105
+ "n_close": 128,
+ "truth_funnel": {
+  "A5005646431": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5012507481": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5016483439": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

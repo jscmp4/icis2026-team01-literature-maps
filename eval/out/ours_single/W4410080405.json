@@ -1,0 +1,1370 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:39Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 428,
+  "people_scored": 26,
+  "cost_usd": 0.0,
+  "seconds": 0.3,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 321,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.06,
+   "embedding_only": 0.07,
+   "search_works_embed": 0.17,
+   "score": 0.05,
+   "entities": 0.03,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.27,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Research on business analytics (BA) has made various incongruent assumptions about how BA systems are applied in business processes and how they create value. Meanwhile, machine learning (ML) is changing how BA systems create value, but research streams on ML and BA have yet to come to a shared view on process-level value creation. In this theoretical literature review, we draw on the Information Value Chain (IVC) to synthesize 176 articles from top journals and present a model of process-level value creation from BA systems. We contextualize and extend the IVC with six distinct value creation paths, explain how the characteristics of ML-based BA systems change value creation paths, and propose a research agenda.",
+   "papers_found": 50,
+   "n_close": 23,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 23 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5003497353",
+   "A5002371214",
+   "A5076051343",
+   "A5036703126",
+   "A5004330623",
+   "A5085950992",
+   "A5101561980",
+   "A5034103394",
+   "A5026137565",
+   "A5037324562"
+  ]
+ },
+ "top_overall": [
+  "A5085950992",
+  "A5026913424",
+  "A5025583560",
+  "A5048183744",
+  "A5036703126",
+  "A5004330623",
+  "A5101561980",
+  "A5003497353",
+  "A5026137565",
+  "A5002371214",
+  "A5076051343",
+  "A5034363461",
+  "A5128109409",
+  "A5034103394",
+  "A5051520651",
+  "A5060061319",
+  "A5037324562",
+  "A5076505082",
+  "A5048622877",
+  "A5057037559"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5026913424"
+   ],
+   "covers": {
+    "a1": "A5026913424"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5085950992",
+    "A5003497353",
+    "A5002371214"
+   ],
+   "covers": {
+    "a1": "A5003497353"
+   },
+   "missing": [],
+   "early_pick": "A5085950992"
+  },
+  "collaborator": {
+   "members": [
+    "A5085950992"
+   ],
+   "covers": {
+    "a1": "A5085950992"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5032192522",
+    "A5034103394",
+    "A5037324562",
+    "A5057037559",
+    "A5062764959",
+    "A5076505082"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5002371214",
+    "A5003497353",
+    "A5025286277",
+    "A5076051343"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5004330623",
+    "A5026137565",
+    "A5036703126",
+    "A5101561980"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5025583560",
+    "A5026913424",
+    "A5048183744",
+    "A5128109409"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5034363461",
+    "A5048622877"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5051520651",
+    "A5060061319"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5085950992"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5002371214",
+   "A5003497353",
+   2
+  ],
+  [
+   "A5002371214",
+   "A5025286277",
+   8
+  ],
+  [
+   "A5002371214",
+   "A5076051343",
+   3
+  ],
+  [
+   "A5003497353",
+   "A5025286277",
+   2
+  ],
+  [
+   "A5003497353",
+   "A5076051343",
+   2
+  ],
+  [
+   "A5004330623",
+   "A5026137565",
+   2
+  ],
+  [
+   "A5004330623",
+   "A5036703126",
+   3
+  ],
+  [
+   "A5004330623",
+   "A5101561980",
+   2
+  ],
+  [
+   "A5025286277",
+   "A5076051343",
+   2
+  ],
+  [
+   "A5025583560",
+   "A5026913424",
+   5
+  ],
+  [
+   "A5025583560",
+   "A5048183744",
+   6
+  ],
+  [
+   "A5025583560",
+   "A5128109409",
+   2
+  ],
+  [
+   "A5026137565",
+   "A5036703126",
+   2
+  ],
+  [
+   "A5026137565",
+   "A5101561980",
+   4
+  ],
+  [
+   "A5026913424",
+   "A5048183744",
+   5
+  ],
+  [
+   "A5026913424",
+   "A5128109409",
+   2
+  ],
+  [
+   "A5032192522",
+   "A5034103394",
+   7
+  ],
+  [
+   "A5032192522",
+   "A5037324562",
+   1
+  ],
+  [
+   "A5032192522",
+   "A5057037559",
+   21
+  ],
+  [
+   "A5032192522",
+   "A5062764959",
+   20
+  ],
+  [
+   "A5032192522",
+   "A5076505082",
+   2
+  ],
+  [
+   "A5034103394",
+   "A5037324562",
+   1
+  ],
+  [
+   "A5034103394",
+   "A5057037559",
+   8
+  ],
+  [
+   "A5034103394",
+   "A5062764959",
+   14
+  ],
+  [
+   "A5034103394",
+   "A5076505082",
+   1
+  ],
+  [
+   "A5034363461",
+   "A5048622877",
+   8
+  ],
+  [
+   "A5036703126",
+   "A5101561980",
+   2
+  ],
+  [
+   "A5037324562",
+   "A5057037559",
+   1
+  ],
+  [
+   "A5037324562",
+   "A5062764959",
+   1
+  ],
+  [
+   "A5037324562",
+   "A5076505082",
+   3
+  ],
+  [
+   "A5048183744",
+   "A5128109409",
+   2
+  ],
+  [
+   "A5051520651",
+   "A5060061319",
+   5
+  ],
+  [
+   "A5057037559",
+   "A5062764959",
+   20
+  ],
+  [
+   "A5057037559",
+   "A5076505082",
+   1
+  ],
+  [
+   "A5057037559",
+   "A5101561980",
+   2
+  ],
+  [
+   "A5062764959",
+   "A5076505082",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5003497353",
+   "name": "Paulo Faroleiro",
+   "institution": "NOVA School of Business and Economics",
+   "fit": {
+    "a1": 0.925
+   },
+   "fit_best": 0.925,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 0,
+    "last_author_share": 1.0,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4206836362",
+     "title": "Drivers of the Business Value of Machine Learning--Model",
+     "year": 2020,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3035328956",
+     "title": "Assessing the drivers of machine learning business value",
+     "year": 2020,
+     "sim": 0.86
+    }
+   ]
+  },
+  {
+   "id": "A5002371214",
+   "name": "Pedro Ruivo",
+   "institution": "Universidade Nova de Lisboa",
+   "fit": {
+    "a1": 0.909
+   },
+   "fit_best": 0.909,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 4,
+    "last_author_share": 0.1,
+    "supervises": 1,
+    "orcid_title": "Solution Advisor for digital transformation",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4206836362",
+     "title": "Drivers of the Business Value of Machine Learning--Model",
+     "year": 2020,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3035328956",
+     "title": "Assessing the drivers of machine learning business value",
+     "year": 2020,
+     "sim": 0.86
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3131717598",
+     "title": "How do data scientists and managers influence machine learning value creation?",
+     "year": 2021,
+     "sim": 0.841
+    }
+   ]
+  },
+  {
+   "id": "A5076051343",
+   "name": "Carolina Reis",
+   "institution": "Universidade Federal de Goiás",
+   "fit": {
+    "a1": 0.909
+   },
+   "fit_best": 0.909,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 0,
+    "last_author_share": 0.33,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2008, then none until 2019; career counted from 2019; no papers 2022-2024"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4206836362",
+     "title": "Drivers of the Business Value of Machine Learning--Model",
+     "year": 2020,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3035328956",
+     "title": "Assessing the drivers of machine learning business value",
+     "year": 2020,
+     "sim": 0.86
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3131717598",
+     "title": "How do data scientists and managers influence machine learning value creation?",
+     "year": 2021,
+     "sim": 0.841
+    }
+   ]
+  },
+  {
+   "id": "A5036703126",
+   "name": "Arisa Shollo",
+   "institution": "Copenhagen Business School",
+   "fit": {
+    "a1": 0.773
+   },
+   "fit_best": 0.773,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 8,
+    "last_author_share": 0.33,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4286110517",
+     "title": "Shifting ML value creation mechanisms: A process model of ML value creation",
+     "year": 2022,
+     "sim": 0.88
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412217957",
+     "title": "Perceptions of Artificial Intelligence Business Value in a Value Network",
+     "year": 2024,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392695242",
+     "title": "Constructing actionable insights: the missing link between data, artificial intelligence, and organizational decision-making",
+     "year": 2024,
+     "sim": 0.716
+    }
+   ]
+  },
+  {
+   "id": "A5004330623",
+   "name": "Konstantin Hopf",
+   "institution": "University of Bamberg",
+   "fit": {
+    "a1": 0.769
+   },
+   "fit_best": 0.769,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 11,
+    "last_author_share": 0.2,
+    "supervises": 4,
+    "orcid_title": "Acting Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4286110517",
+     "title": "Shifting ML value creation mechanisms: A process model of ML value creation",
+     "year": 2022,
+     "sim": 0.88
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4225607431",
+     "title": "Value creation from analytics with limited data: a case study on the retailing of durable consumer goods",
+     "year": 2022,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3176402065",
+     "title": "Knowledge Management in the Era of Artificial Intelligence : Developing an Integrative Framework",
+     "year": 2021,
+     "sim": 0.723
+    }
+   ]
+  },
+  {
+   "id": "A5085950992",
+   "name": "Fraser Beckwith",
+   "institution": "University of Canterbury",
+   "fit": {
+    "a1": 0.765
+   },
+   "fit_best": 0.765,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3175152867",
+     "title": "Business Analytics Revisited: A gap analysis of research and practice",
+     "year": 2020,
+     "sim": 0.832
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3049258808",
+     "title": "How does business analytics contribute to business value in organisations?",
+     "year": 2020,
+     "sim": 0.804
+    }
+   ]
+  },
+  {
+   "id": "A5101561980",
+   "name": "Oliver Müller",
+   "institution": "Paderborn University",
+   "fit": {
+    "a1": 0.718
+   },
+   "fit_best": 0.718,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 16,
+    "last_author_share": 0.64,
+    "supervises": 8,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4286110517",
+     "title": "Shifting ML value creation mechanisms: A process model of ML value creation",
+     "year": 2022,
+     "sim": 0.88
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391845461",
+     "title": "Challenges and design principles for the evaluation of productive AI systems in the public sector",
+     "year": 2024,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3010116109",
+     "title": "Design Principles for Explainable Sales Win-Propensity Prediction Systems",
+     "year": 2020,
+     "sim": 0.732
+    }
+   ]
+  },
+  {
+   "id": "A5034103394",
+   "name": "Bastian Wurm",
+   "institution": "Ludwig-Maximilians-Universität München",
+   "fit": {
+    "a1": 0.715
+   },
+   "fit_best": 0.715,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 11,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4309566818",
+     "title": "Creating business value with process mining",
+     "year": 2022,
+     "sim": 0.849
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3005137168",
+     "title": "Using Process Mining to Support Theorizing About Change in Organizations",
+     "year": 2020,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239567027",
+     "title": "Organizational Complexity: Insights from Digital Trace Data Research",
+     "year": 2022,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
+   "id": "A5026137565",
+   "name": "Tiemo Thiess",
+   "institution": "IT University of Copenhagen",
+   "fit": {
+    "a1": 0.687
+   },
+   "fit_best": 0.687,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 2,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4286110517",
+     "title": "Shifting ML value creation mechanisms: A process model of ML value creation",
+     "year": 2022,
+     "sim": 0.88
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3010116109",
+     "title": "Design Principles for Explainable Sales Win-Propensity Prediction Systems",
+     "year": 2020,
+     "sim": 0.732
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3088972197",
+     "title": "Setting Sail for Data-Driven Decision-Making an Action Design Research Case from the Maritime Industry",
+     "year": 2020,
+     "sim": 0.71
+    }
+   ]
+  },
+  {
+   "id": "A5037324562",
+   "name": "Jerome Geyer‐Klingeberg",
+   "institution": "University of Augsburg",
+   "fit": {
+    "a1": 0.68
+   },
+   "fit_best": 0.68,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 3,
+    "last_author_share": 0.12,
+    "supervises": 1,
+    "orcid_title": "Post Doc",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4309566818",
+     "title": "Creating business value with process mining",
+     "year": 2022,
+     "sim": 0.849
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3089828003",
+     "title": "Celonis Process Repository: A Bridge between Business Process Management and Process Mining.",
+     "year": 2020,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3206644879",
+     "title": "The Potential of Technology-Mediated Learning Processes: A Taxonomy and Research Agenda for Educational Process Mining",
+     "year": 2021,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
+   "id": "A5076505082",
+   "name": "Peyman Badakhshan",
+   "institution": "Systems, Applications & Products in Data Processing (Germany)",
+   "fit": {
+    "a1": 0.671
+   },
+   "fit_best": 0.671,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 4,
+    "last_author_share": 0.14,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4309566818",
+     "title": "Creating business value with process mining",
+     "year": 2022,
+     "sim": 0.849
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3089828003",
+     "title": "Celonis Process Repository: A Bridge between Business Process Management and Process Mining.",
+     "year": 2020,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239692175",
+     "title": "Navigation Maps for Business Process Landscapes",
+     "year": 2022,
+     "sim": 0.73
+    }
+   ]
+  },
+  {
+   "id": "A5034363461",
+   "name": "Sheshadri Chatterjee",
+   "institution": "Indian Institute of Technology Kharagpur",
+   "fit": {
+    "a1": 0.667
+   },
+   "fit_best": 0.667,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 142,
+    "last_author_share": 0.08,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404270644",
+     "title": "Business Analytics, Organizational Performance, and Business Value--Measurement Model",
+     "year": 2024,
+     "sim": 0.84
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392468776",
+     "title": "Exploring the dynamics of bigdata adoption in the Indian food industry with fuzzy analytical hierarchical process",
+     "year": 2024,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401068081",
+     "title": "Author response for \"Mapping business ethics and society: A systematic journey into research and way forward\"",
+     "year": 2024,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5026913424",
+   "name": "Marcelo Fantinato",
+   "institution": "Universidade de São Paulo",
+   "fit": {
+    "a1": 0.65
+   },
+   "fit_best": 0.65,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 39,
+    "last_author_share": 0.14,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4367156096",
+     "title": "Towards a Business-Oriented Approach to Visualization-Supported Interpretability of Prediction Results in Process Mining",
+     "year": 2023,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391904116",
+     "title": "On Deriving Business Models from Process Models: An Empirical Study",
+     "year": 2023,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4316369317",
+     "title": "Guidelines to derive an $$e^{3}value$$ business model from a BPMN process model: an experiment on real-world scenarios",
+     "year": 2023,
+     "sim": 0.749
+    }
+   ]
+  },
+  {
+   "id": "A5057037559",
+   "name": "Thomas Grisold",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a1": 0.648
+   },
+   "fit_best": 0.648,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 36,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4402835988",
+     "title": "A Context Framework for Sense-making of Process Mining Results",
+     "year": 2024,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401335658",
+     "title": "Idea generation in exploitative and explorative business process redesign techniques",
+     "year": 2024,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4294837863",
+     "title": "How to Leverage Process Mining in Organizations - Towards Process Mining Capabilities",
+     "year": 2022,
+     "sim": 0.773
+    }
+   ]
+  },
+  {
+   "id": "A5025583560",
+   "name": "Jaap Gordijn",
+   "institution": "Vrije Universiteit Amsterdam",
+   "fit": {
+    "a1": 0.61
+   },
+   "fit_best": 0.61,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 22,
+    "last_author_share": 0.57,
+    "supervises": 1,
+    "orcid_title": "Associate Professor",
+    "note": "possible merged profile: 1 paper(s) in 1991, then none until 1999; career counted from 1999"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3213770993",
+     "title": "Design Guidelines to Derive an $$e ^{3}{} value $$ Business Model from a BPMN Process Model in the Financial Securities Sector",
+     "year": 2021,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405602001",
+     "title": "Extraction Mechanisms in Digital Business Models",
+     "year": 2024,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391904116",
+     "title": "On Deriving Business Models from Process Models: An Empirical Study",
+     "year": 2023,
+     "sim": 0.774
+    }
+   ]
+  },
+  {
+   "id": "A5048183744",
+   "name": "Isaac da Silva Torres",
+   "institution": "Vrije Universiteit Amsterdam",
+   "fit": {
+    "a1": 0.61
+   },
+   "fit_best": 0.61,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3213770993",
+     "title": "Design Guidelines to Derive an $$e ^{3}{} value $$ Business Model from a BPMN Process Model in the Financial Securities Sector",
+     "year": 2021,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391904116",
+     "title": "On Deriving Business Models from Process Models: An Empirical Study",
+     "year": 2023,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4316369317",
+     "title": "Guidelines to derive an $$e^{3}value$$ business model from a BPMN process model: an experiment on real-world scenarios",
+     "year": 2023,
+     "sim": 0.749
+    }
+   ]
+  },
+  {
+   "id": "A5128109409",
+   "name": "Francisco Javier Pérez Blanco",
+   "institution": "Universidad Rey Juan Carlos",
+   "fit": {
+    "a1": 0.525
+   },
+   "fit_best": 0.525,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 8,
+    "last_author_share": 0.4,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391904116",
+     "title": "On Deriving Business Models from Process Models: An Empirical Study",
+     "year": 2023,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4319152556",
+     "title": "IDENTIFICANDO HÁBITOS DE CONSUMO DE CONTENIDOS EDUCATIVOS EN AULA VIRTUAL MEDIANTE MINERÍA DE PROCESOS",
+     "year": 2022,
+     "sim": 0.709
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3129174877",
+     "title": "Design and development of Smart Contracts for E-government through Value and Business Process Modeling",
+     "year": 2021,
+     "sim": 0.698
+    }
+   ]
+  },
+  {
+   "id": "A5048622877",
+   "name": "Yogesh Kumar Dwivedi",
+   "institution": "Symbiosis International (Deemed University)",
+   "fit": {
+    "a1": 0.447
+   },
+   "fit_best": 0.447,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 34,
+    "recent_papers": 201,
+    "last_author_share": 0.52,
+    "supervises": 30,
+    "orcid_title": "Distinguished Professor",
+    "note": "possible merged profile: 1 paper(s) in 1970, then none until 1990; career counted from 1990"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4395096043",
+     "title": "How does Federated Learning Impact Decision-Making in Firms: A Systematic Literature Review",
+     "year": 2024,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399449540",
+     "title": "AI-empowered scale development: Testing the potential of ChatGPT",
+     "year": 2024,
+     "sim": 0.728
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392650068",
+     "title": "Towards the development of an explainable e-commerce fake review index: An attribute analytics approach",
+     "year": 2024,
+     "sim": 0.717
+    }
+   ]
+  },
+  {
+   "id": "A5051520651",
+   "name": "Imane El Alaoui",
+   "institution": "Université Ibn-Tofail",
+   "fit": {
+    "a1": 0.444
+   },
+   "fit_best": 0.444,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 5,
+    "last_author_share": 0.06,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3001252221",
+     "title": "Big data monetization throughout Big Data Value Chain: a comprehensive review",
+     "year": 2020,
+     "sim": 0.746
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3123568185",
+     "title": "Big Data Value Chain: A Unified Approach for Integrated Data Quality and Security",
+     "year": 2020,
+     "sim": 0.739
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3106800841",
+     "title": "An Adaptable Big Data Value Chain Framework for End-to-End Big Data Monetization",
+     "year": 2020,
+     "sim": 0.733
+    }
+   ]
+  },
+  {
+   "id": "A5060061319",
+   "name": "Abou Zakaria Faroukhi",
+   "institution": "Université Ibn-Tofail",
+   "fit": {
+    "a1": 0.444
+   },
+   "fit_best": 0.444,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3001252221",
+     "title": "Big data monetization throughout Big Data Value Chain: a comprehensive review",
+     "year": 2020,
+     "sim": 0.746
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3123568185",
+     "title": "Big Data Value Chain: A Unified Approach for Integrated Data Quality and Security",
+     "year": 2020,
+     "sim": 0.739
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3106800841",
+     "title": "An Adaptable Big Data Value Chain Framework for End-to-End Big Data Monetization",
+     "year": 2020,
+     "sim": 0.733
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5030180114": null,
+  "A5061170560": null,
+  "A5039252960": null
+ },
+ "n_close": 23,
+ "truth_funnel": {
+  "A5030180114": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5061170560": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5039252960": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

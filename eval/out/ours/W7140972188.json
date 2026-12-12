@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:13:28Z",
+ "created": "2026-12-12T19:51:38Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 1832,
-  "people_scored": 120,
-  "cost_usd": 0.0105,
-  "seconds": 126.1,
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 2148,
+  "people_scored": 137,
+  "cost_usd": 0.0,
+  "seconds": 0.6,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 60,
-  "cache_hits": 1,
-  "openalex_budget_left_usd": 0.7445,
-  "papers_embedded_now": 1694,
-  "llm_calls": 4,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 746,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 11.81,
-   "search": 6.38,
-   "embed_part": 102.55,
-   "works_and_embed": 104.06,
+   "aspects": 0.0,
+   "search_done_at": 0.35,
+   "embedding_only": 0.24,
+   "search_works_embed": 0.48,
    "score": 0.02,
-   "entities": 0.91,
-   "seniority": 2.95,
-   "network": 0.02,
-   "why": 0.0
+   "entities": 0.04,
+   "seniority": 0.02,
+   "network": 0.07,
+   "why_wait": 0.0
   },
   "before_year": 2026,
-  "eval_seconds": 126.17,
-  "pipeline_sha1": "60b0564a98"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.64,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,36 +75,36 @@
    "label": "Digital Exclusion",
    "query": "This study examines digital exclusion and the digital divide, analysing how inequalities in connectivity, access, and digital skills prevent marginalised groups from using online services.",
    "papers_found": 50,
-   "n_close": 62,
+   "n_close": 78,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 62 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 78 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Digital Public Services",
    "query": "We investigate the digitisation of public and essential services, examining how digital-by-default delivery and poorly designed online systems shape citizens' access to welfare and government services.",
    "papers_found": 50,
-   "n_close": 25,
+   "n_close": 32,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 25 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 32 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Digital Intermediaries",
    "query": "This research explores the role of intermediaries such as community workers, librarians, and support organisations who help people access digital services, and the dependencies created by proxy use.",
    "papers_found": 50,
-   "n_close": 39,
+   "n_close": 46,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 39 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 46 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "Social Exclusion Theory",
    "query": "Drawing on theories of social exclusion, adverse incorporation, and marginalisation, this paper conceptualises how poverty and unequal inclusion produce multidimensional disadvantage.",
    "papers_found": 50,
-   "n_close": 26,
+   "n_close": 30,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 26 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 30 close (fit >= 0.4)"
   },
   {
    "id": "a5",
@@ -104,11 +113,12 @@
    "papers_found": 50,
    "n_close": 15,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 15 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 15 close (fit >= 0.4)"
   }
  ],
  "top": {
   "a1": [
+   "A5019199890",
    "A5033356159",
    "A5034852484",
    "A5067697208",
@@ -116,11 +126,11 @@
    "A5007531079",
    "A5048556240",
    "A5089737338",
-   "A5054229673",
-   "A5039351761",
-   "A5003485456"
+   "A5099472835",
+   "A5071735189"
   ],
   "a2": [
+   "A5001039139",
    "A5038739410",
    "A5081292706",
    "A5103027745",
@@ -129,8 +139,7 @@
    "A5023717825",
    "A5068954219",
    "A5061364021",
-   "A5065169485",
-   "A5056874738"
+   "A5065169485"
   ],
   "a3": [
    "A5025540208",
@@ -139,10 +148,10 @@
    "A5003485456",
    "A5007531079",
    "A5054229673",
+   "A5001039139",
    "A5009652126",
    "A5030973042",
-   "A5048982869",
-   "A5023717825"
+   "A5048982869"
   ],
   "a4": [
    "A5109497423",
@@ -171,36 +180,37 @@
  },
  "top_overall": [
   "A5033356159",
+  "A5019199890",
   "A5034852484",
+  "A5099472835",
+  "A5023424190",
+  "A5071735189",
+  "A5001039139",
+  "A5048556240",
+  "A5045714365",
+  "A5085474664",
   "A5017123929",
   "A5019397240",
   "A5025540208",
   "A5103027745",
   "A5081292706",
+  "A5089737338",
   "A5067697208",
   "A5039351761",
-  "A5048556240",
-  "A5041732716",
   "A5023717825",
-  "A5038739410",
-  "A5068954219",
-  "A5020389791",
-  "A5061364021",
-  "A5065169485",
-  "A5007531079",
-  "A5014978044",
-  "A5027086651"
+  "A5041732716"
  ],
  "teams": {
   "supervisor": {
    "members": [
     "A5033356159",
+    "A5103027745",
     "A5002434152"
    ],
    "covers": {
     "a1": "A5033356159",
-    "a2": "A5033356159",
-    "a3": "A5033356159",
+    "a2": "A5103027745",
+    "a3": "A5103027745",
     "a4": "A5033356159",
     "a5": "A5002434152"
    },
@@ -209,29 +219,29 @@
   "reviewer": {
    "members": [
     "A5033356159",
-    "A5002434152",
-    "A5034852484",
-    "A5025540208"
-   ],
-   "covers": {
-    "a1": "A5033356159",
-    "a2": "A5025540208",
-    "a3": "A5025540208",
-    "a4": "A5033356159",
-    "a5": "A5002434152"
-   },
-   "missing": [],
-   "early_pick": "A5025540208"
-  },
-  "collaborator": {
-   "members": [
-    "A5033356159",
+    "A5081292706",
     "A5002434152"
    ],
    "covers": {
     "a1": "A5033356159",
-    "a2": "A5033356159",
-    "a3": "A5033356159",
+    "a2": "A5081292706",
+    "a3": "A5081292706",
+    "a4": "A5033356159",
+    "a5": "A5002434152"
+   },
+   "missing": [],
+   "early_pick": "A5081292706"
+  },
+  "collaborator": {
+   "members": [
+    "A5033356159",
+    "A5081292706",
+    "A5002434152"
+   ],
+   "covers": {
+    "a1": "A5033356159",
+    "a2": "A5081292706",
+    "a3": "A5081292706",
     "a4": "A5033356159",
     "a5": "A5002434152"
    },
@@ -250,7 +260,7 @@
     "A5073345871",
     "A5108393279"
    ],
-   "label": null
+   "label": "Grounded Theory"
   },
   {
    "id": 2,
@@ -263,7 +273,7 @@
     "A5081292706",
     "A5103027745"
    ],
-   "label": "University of Agder"
+   "label": "Digital Public Services"
   },
   {
    "id": 3,
@@ -275,323 +285,362 @@
     "A5037982625",
     "A5077012508"
    ],
-   "label": "University of Calgary"
+   "label": "Digital Exclusion"
   },
   {
    "id": 4,
+   "members": [
+    "A5016266760",
+    "A5021606080",
+    "A5073128502",
+    "A5099472835",
+    "A5110586839"
+   ],
+   "label": "Digital Exclusion"
+  },
+  {
+   "id": 5,
    "members": [
     "A5003485456",
     "A5007531079",
     "A5024180101",
     "A5054229673"
    ],
-   "label": "University of Ljubljana"
+   "label": "Digital Exclusion"
   },
   {
-   "id": 5,
+   "id": 6,
    "members": [
     "A5017560600",
     "A5047295835",
     "A5048556240",
     "A5089737338"
    ],
-   "label": "Ghent University"
+   "label": "Digital Exclusion"
   },
   {
-   "id": 6,
+   "id": 7,
+   "members": [
+    "A5002568478",
+    "A5021252096",
+    "A5041095375",
+    "A5073019969"
+   ],
+   "label": "Digital Exclusion"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5015392418",
+    "A5017047595",
+    "A5034245615",
+    "A5041000330"
+   ],
+   "label": "Digital Exclusion"
+  },
+  {
+   "id": 9,
    "members": [
     "A5009652126",
     "A5030973042",
     "A5048982869",
     "A5086651579"
    ],
-   "label": "University of Modena and Reggio Emilia"
+   "label": "Digital Intermediaries"
   },
   {
-   "id": 7,
+   "id": 10,
    "members": [
     "A5002543596",
     "A5037251622",
     "A5090699419",
     "A5103452262"
    ],
-   "label": "The University of Melbourne"
+   "label": "Digital Public Services"
   },
   {
-   "id": 8,
+   "id": 11,
    "members": [
     "A5000988996",
     "A5059354600",
     "A5066360633",
     "A5075733122"
    ],
-   "label": "National University of Singapore"
+   "label": "Digital Intermediaries"
   },
   {
-   "id": 9,
+   "id": 12,
    "members": [
     "A5005511750",
     "A5033356159",
     "A5034852484"
    ],
-   "label": null
+   "label": "Digital Exclusion"
   },
   {
-   "id": 10,
+   "id": 13,
    "members": [
-    "A5002568478",
-    "A5021252096",
-    "A5041095375"
+    "A5045714365",
+    "A5071735189",
+    "A5085474664"
    ],
-   "label": "Universidad de La Rioja"
+   "label": "Digital Exclusion"
   },
   {
-   "id": 11,
+   "id": 14,
+   "members": [
+    "A5001039139",
+    "A5041130563",
+    "A5052211345"
+   ],
+   "label": "Digital Exclusion"
+  },
+  {
+   "id": 15,
    "members": [
     "A5003097375",
     "A5048723269",
     "A5084757094"
    ],
-   "label": "Universidad Complutense de Madrid"
+   "label": "Digital Exclusion"
   },
   {
-   "id": 12,
+   "id": 16,
    "members": [
     "A5008442844",
     "A5056874738",
     "A5097633220"
    ],
-   "label": "Newcastle University"
+   "label": "Digital Exclusion"
   },
   {
-   "id": 13,
+   "id": 17,
    "members": [
     "A5014196087",
     "A5027086651",
     "A5103129963"
    ],
-   "label": "Trinity College Dublin"
+   "label": "Grounded Theory"
   },
   {
-   "id": 14,
+   "id": 18,
    "members": [
     "A5006679827",
     "A5037505718",
     "A5073675822"
    ],
-   "label": "University of Pittsburgh"
+   "label": "Digital Intermediaries"
   },
   {
-   "id": 15,
+   "id": 19,
    "members": [
     "A5001760579",
     "A5044171473",
     "A5085505439"
    ],
-   "label": null
-  },
-  {
-   "id": 16,
-   "members": [
-    "A5020389791",
-    "A5039351761"
-   ],
-   "label": null
-  },
-  {
-   "id": 17,
-   "members": [
-    "A5034245615",
-    "A5041000330"
-   ],
-   "label": "University of Helsinki"
-  },
-  {
-   "id": 18,
-   "members": [
-    "A5056426147",
-    "A5079583121"
-   ],
-   "label": null
-  },
-  {
-   "id": 19,
-   "members": [
-    "A5019397240",
-    "A5066652096"
-   ],
-   "label": "Leiden University"
+   "label": "Social Exclusion Theory"
   },
   {
    "id": 20,
    "members": [
-    "A5068184003",
-    "A5093527218"
+    "A5020389791",
+    "A5039351761"
    ],
-   "label": "Consejo Nacional de Investigaciones Científicas y Técnicas"
+   "label": "Digital Exclusion"
   },
   {
    "id": 21,
    "members": [
-    "A5057390505",
-    "A5059768802"
+    "A5056426147",
+    "A5079583121"
    ],
-   "label": null
+   "label": "Digital Exclusion"
   },
   {
    "id": 22,
    "members": [
-    "A5019483293",
-    "A5037263405"
+    "A5019397240",
+    "A5066652096"
    ],
-   "label": null
+   "label": "Digital Exclusion"
   },
   {
    "id": 23,
    "members": [
-    "A5067697208"
+    "A5068184003",
+    "A5093527218"
    ],
-   "label": null
+   "label": "Social Exclusion Theory"
   },
   {
    "id": 24,
    "members": [
-    "A5041732716"
+    "A5057390505",
+    "A5059768802"
    ],
-   "label": null
+   "label": "Grounded Theory"
   },
   {
    "id": 25,
    "members": [
-    "A5002434152"
+    "A5019483293",
+    "A5037263405"
    ],
-   "label": null
+   "label": "Digital Exclusion"
   },
   {
    "id": 26,
    "members": [
-    "A5017123929"
+    "A5019199890"
    ],
-   "label": null
+   "label": "Digital Exclusion"
   },
   {
    "id": 27,
    "members": [
-    "A5009534453"
+    "A5067697208"
    ],
-   "label": null
+   "label": "Digital Exclusion"
   },
   {
    "id": 28,
    "members": [
-    "A5013735719"
+    "A5041732716"
    ],
-   "label": null
+   "label": "Digital Exclusion"
   },
   {
    "id": 29,
    "members": [
-    "A5109497423"
+    "A5002434152"
    ],
-   "label": null
+   "label": "Grounded Theory"
   },
   {
    "id": 30,
    "members": [
-    "A5075641318"
+    "A5023424190"
    ],
-   "label": null
+   "label": "Digital Exclusion"
   },
   {
    "id": 31,
    "members": [
-    "A5104296050"
+    "A5017123929"
    ],
-   "label": null
+   "label": "Digital Exclusion"
   },
   {
    "id": 32,
    "members": [
-    "A5065169485"
+    "A5009534453"
    ],
-   "label": null
+   "label": "Digital Exclusion"
   },
   {
    "id": 33,
    "members": [
-    "A5101574730"
+    "A5013735719"
    ],
-   "label": null
+   "label": "Grounded Theory"
   },
   {
    "id": 34,
    "members": [
-    "A5004815611"
+    "A5109497423"
    ],
-   "label": null
+   "label": "Social Exclusion Theory"
   },
   {
    "id": 35,
    "members": [
-    "A5014978044"
+    "A5075641318"
    ],
-   "label": null
+   "label": "Social Exclusion Theory"
   },
   {
    "id": 36,
    "members": [
-    "A5053215985"
+    "A5104296050"
    ],
-   "label": null
+   "label": "Social Exclusion Theory"
   },
   {
    "id": 37,
    "members": [
-    "A5043643389"
+    "A5065169485"
    ],
-   "label": null
+   "label": "Digital Public Services"
   },
   {
    "id": 38,
    "members": [
-    "A5087285887"
+    "A5101574730"
    ],
-   "label": null
+   "label": "Social Exclusion Theory"
   },
   {
    "id": 39,
    "members": [
-    "A5017880241"
+    "A5014978044"
    ],
-   "label": null
+   "label": "Digital Exclusion"
   },
   {
    "id": 40,
    "members": [
-    "A5066548778"
+    "A5053215985"
    ],
-   "label": null
+   "label": "Social Exclusion Theory"
   },
   {
    "id": 41,
    "members": [
-    "A5141242665"
+    "A5043643389"
    ],
-   "label": null
+   "label": "Social Exclusion Theory"
   },
   {
    "id": 42,
    "members": [
-    "A5081246810"
+    "A5087285887"
    ],
-   "label": null
+   "label": "Digital Exclusion"
   },
   {
    "id": 43,
    "members": [
+    "A5017880241"
+   ],
+   "label": "Digital Public Services"
+  },
+  {
+   "id": 44,
+   "members": [
+    "A5066548778"
+   ],
+   "label": "Social Exclusion Theory"
+  },
+  {
+   "id": 45,
+   "members": [
+    "A5141242665"
+   ],
+   "label": "Social Exclusion Theory"
+  },
+  {
+   "id": 46,
+   "members": [
+    "A5081246810"
+   ],
+   "label": "Grounded Theory"
+  },
+  {
+   "id": 47,
+   "members": [
     "A5069938486"
    ],
-   "label": null
+   "label": "Social Exclusion Theory"
   }
  ],
  "coauthor_edges": [
@@ -609,6 +658,16 @@
    "A5000988996",
    "A5075733122",
    3
+  ],
+  [
+   "A5001039139",
+   "A5041130563",
+   1
+  ],
+  [
+   "A5001039139",
+   "A5052211345",
+   1
   ],
   [
    "A5001760579",
@@ -673,6 +732,11 @@
   [
    "A5002568478",
    "A5041095375",
+   1
+  ],
+  [
+   "A5002568478",
+   "A5073019969",
    1
   ],
   [
@@ -826,6 +890,51 @@
    2
   ],
   [
+   "A5015392418",
+   "A5017047595",
+   7
+  ],
+  [
+   "A5015392418",
+   "A5034245615",
+   1
+  ],
+  [
+   "A5015392418",
+   "A5041000330",
+   10
+  ],
+  [
+   "A5016266760",
+   "A5021606080",
+   2
+  ],
+  [
+   "A5016266760",
+   "A5073128502",
+   1
+  ],
+  [
+   "A5016266760",
+   "A5099472835",
+   1
+  ],
+  [
+   "A5016266760",
+   "A5110586839",
+   7
+  ],
+  [
+   "A5017047595",
+   "A5034245615",
+   1
+  ],
+  [
+   "A5017047595",
+   "A5041000330",
+   9
+  ],
+  [
    "A5017560600",
    "A5047295835",
    13
@@ -879,6 +988,26 @@
    "A5021252096",
    "A5041095375",
    2
+  ],
+  [
+   "A5021252096",
+   "A5073019969",
+   2
+  ],
+  [
+   "A5021606080",
+   "A5073128502",
+   1
+  ],
+  [
+   "A5021606080",
+   "A5099472835",
+   1
+  ],
+  [
+   "A5021606080",
+   "A5110586839",
+   3
   ],
   [
    "A5023717825",
@@ -1041,9 +1170,29 @@
    3
   ],
   [
+   "A5041095375",
+   "A5073019969",
+   11
+  ],
+  [
+   "A5041130563",
+   "A5052211345",
+   1
+  ],
+  [
    "A5044171473",
    "A5085505439",
    3
+  ],
+  [
+   "A5045714365",
+   "A5071735189",
+   4
+  ],
+  [
+   "A5045714365",
+   "A5085474664",
+   7
   ],
   [
    "A5047295835",
@@ -1141,6 +1290,21 @@
    3
   ],
   [
+   "A5071735189",
+   "A5085474664",
+   6
+  ],
+  [
+   "A5073128502",
+   "A5099472835",
+   1
+  ],
+  [
+   "A5073128502",
+   "A5110586839",
+   2
+  ],
+  [
    "A5073345871",
    "A5108393279",
    2
@@ -1154,10 +1318,69 @@
    "A5090699419",
    "A5103452262",
    11
+  ],
+  [
+   "A5099472835",
+   "A5110586839",
+   1
   ]
  ],
  "paths": {},
  "people": [
+  {
+   "id": "A5019199890",
+   "name": "Magalie Duarte",
+   "institution": "ESC Dijon Bourgogne, École supérieure de commerce de Dijon-Bourgogne",
+   "fit": {
+    "a1": 0.965,
+    "a2": 0.403,
+    "a3": 0.523,
+    "a4": 0.494
+   },
+   "fit_best": 0.965,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 17,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 26,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7223190279",
+     "title": "Rethinking Digital Social Exclusion: An Interdisciplinary Approach to Invisible Social Spheres in the Digital Age",
+     "year": 2025,
+     "sim": 0.9
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7166966537",
+     "title": "Rethinking Digital Exclusion in the Digital Era: An Interdisciplinary Approach",
+     "year": 2025,
+     "sim": 0.761
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W7152047365",
+     "title": "Exploration du paradoxe d'une efficience perturbée par l'intelligence artificielle : cas des données de l'action publique",
+     "year": 2024,
+     "sim": 0.694
+    }
+   ]
+  },
   {
    "id": "A5033356159",
    "name": "Massimo Ragnedda",
@@ -1169,6 +1392,7 @@
     "a4": 0.528
    },
    "fit_best": 0.93,
+   "whole_rank": 7,
    "aspects_covered": [
     "a1",
     "a4",
@@ -1179,13 +1403,13 @@
    "seniority": {
     "first_year": 2005,
     "career_years": 20,
-    "recent_papers": 30,
-    "last_author_share": 0.59,
+    "recent_papers": 35,
+    "last_author_share": 0.46,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 9,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1222,6 +1446,7 @@
     "a4": 0.528
    },
    "fit_best": 0.916,
+   "whole_rank": 7,
    "aspects_covered": [
     "a1",
     "a4",
@@ -1233,12 +1458,12 @@
     "first_year": 2011,
     "career_years": 14,
     "recent_papers": 29,
-    "last_author_share": 0.23,
+    "last_author_share": 0.22,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1274,6 +1499,7 @@
     "a4": 0.494
    },
    "fit_best": 0.896,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4",
@@ -1286,10 +1512,10 @@
     "recent_papers": 14,
     "last_author_share": 0.27,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 23,
+   "circle": 27,
    "conflict": null,
    "evidence": [
     {
@@ -1325,6 +1551,7 @@
     "a4": 0.405
    },
    "fit_best": 0.848,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1335,12 +1562,12 @@
     "first_year": 1994,
     "career_years": 31,
     "recent_papers": 12,
-    "last_author_share": 0.57,
+    "last_author_share": 0.56,
     "supervises": 4,
     "orcid_title": null,
     "note": null
    },
-   "circle": 24,
+   "circle": 28,
    "conflict": null,
    "evidence": [
     {
@@ -1375,6 +1602,7 @@
     "a3": 0.617
    },
    "fit_best": 0.844,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3"
@@ -1386,10 +1614,10 @@
     "recent_papers": 13,
     "last_author_share": 0.2,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": "possible merged profile: 1 paper(s) in 2004, then none until 2011; career counted from 2011"
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1425,6 +1653,7 @@
     "a4": 0.46
    },
    "fit_best": 0.832,
+   "whole_rank": 1,
    "aspects_covered": [
     "a1",
     "a4",
@@ -1437,10 +1666,10 @@
     "recent_papers": 13,
     "last_author_share": 0.32,
     "supervises": 1,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Post-Doc Researcher",
+    "note": "ORCID title 'Post-Doc Researcher' does not fit a senior band; the profile may merge two people"
    },
-   "circle": 5,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -1475,6 +1704,7 @@
     "a3": 0.523
    },
    "fit_best": 0.831,
+   "whole_rank": 22,
    "aspects_covered": [
     "a1",
     "a3"
@@ -1489,7 +1719,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -1516,6 +1746,46 @@
    ]
   },
   {
+   "id": "A5099472835",
+   "name": "H. De Luca",
+   "institution": null,
+   "fit": {
+    "a1": 0.812,
+    "a2": 0.406,
+    "a3": 0.544,
+    "a4": 0.43
+   },
+   "fit_best": 0.812,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400002908",
+     "title": "Identifying and understanding digital exclusion: a mixed-methods study",
+     "year": 2024,
+     "sim": 0.833
+    }
+   ]
+  },
+  {
    "id": "A5002434152",
    "name": "Elaine Keane",
    "institution": "Ollscoil na Gaillimhe – University of Galway",
@@ -1523,6 +1793,7 @@
     "a5": 0.81
    },
    "fit_best": 0.81,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1531,12 +1802,12 @@
     "first_year": 2004,
     "career_years": 21,
     "recent_papers": 19,
-    "last_author_share": 0.29,
-    "supervises": 4,
+    "last_author_share": 0.34,
+    "supervises": 5,
     "orcid_title": null,
     "note": null
    },
-   "circle": 25,
+   "circle": 29,
    "conflict": null,
    "evidence": [
     {
@@ -1563,6 +1834,58 @@
    ]
   },
   {
+   "id": "A5071735189",
+   "name": "Barbara Fersch",
+   "institution": "University of Southern Denmark",
+   "fit": {
+    "a1": 0.806,
+    "a2": 0.55,
+    "a3": 0.52
+   },
+   "fit_best": 0.806,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 14,
+    "last_author_share": 0.11,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4412224666",
+     "title": "The rural risk of digital exclusion:a case study of local digital health and welfare services in Denmark",
+     "year": 2023,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4407157956",
+     "title": "The rural risk of digital exclusion: A case study of municipal digital health and social care services in Denmark",
+     "year": 2025,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7128345741",
+     "title": "Digital Capital:A Lens for the Study of Digital Exclusion from Health Care Services",
+     "year": 2025,
+     "sim": 0.741
+    }
+   ]
+  },
+  {
    "id": "A5059921353",
    "name": "Kathy Calkins Charmaz",
    "institution": "Sonoma State University",
@@ -1570,6 +1893,7 @@
     "a5": 0.798
    },
    "fit_best": 0.798,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1610,6 +1934,98 @@
    ]
   },
   {
+   "id": "A5001039139",
+   "name": "David P Hastings",
+   "institution": "Northumbria University",
+   "fit": {
+    "a1": 0.777,
+    "a2": 0.72,
+    "a3": 0.611
+   },
+   "fit_best": 0.777,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 14,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3196241547",
+     "title": "Understanding the costs and challenges of the digital divide through UK council services",
+     "year": 2021,
+     "sim": 0.824
+    }
+   ]
+  },
+  {
+   "id": "A5023424190",
+   "name": "Francisco Eduardo Haz Gómez",
+   "institution": "Universidade de Santiago de Compostela",
+   "fit": {
+    "a1": 0.774,
+    "a2": 0.405,
+    "a3": 0.404,
+    "a4": 0.445
+   },
+   "fit_best": 0.774,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a2",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 16,
+    "last_author_share": 0.43,
+    "supervises": 0,
+    "orcid_title": "Profesor Ayudante Doctor (Assistant Professor)",
+    "note": "possible merged profile: 2 paper(s) in 2005-2007, then none until 2015; career counted from 2015"
+   },
+   "circle": 30,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4396752322",
+     "title": "La exclusión digital como una forma de exclusión social: una revisión crítica del concepto de brecha digital",
+     "year": 2024,
+     "sim": 0.832
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W7207254736",
+     "title": "Hacia la inclusión social de la población joven extutelada",
+     "year": 2022,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7207014451",
+     "title": "E-government and older people. Improvements in access to and use of e-government by older people",
+     "year": 2021,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
    "id": "A5054229673",
    "name": "Darja Grošelj",
    "institution": "University of Ljubljana",
@@ -1618,6 +2034,7 @@
     "a3": 0.612
    },
    "fit_best": 0.756,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3"
@@ -1629,10 +2046,10 @@
     "recent_papers": 4,
     "last_author_share": 0.27,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1668,6 +2085,7 @@
     "a3": 0.483
    },
    "fit_best": 0.748,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2",
@@ -1680,10 +2098,10 @@
     "recent_papers": 1,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Chief Policy Analyst",
     "note": null
    },
-   "circle": 16,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -1718,6 +2136,7 @@
     "a3": 0.628
    },
    "fit_best": 0.741,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3"
@@ -1729,10 +2148,10 @@
     "recent_papers": 18,
     "last_author_share": 0.53,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1759,6 +2178,58 @@
    ]
   },
   {
+   "id": "A5045714365",
+   "name": "Annette Aagaard Thuesen",
+   "institution": "University of Southern Denmark",
+   "fit": {
+    "a1": 0.74,
+    "a2": 0.47,
+    "a3": 0.48
+   },
+   "fit_best": 0.74,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 11,
+    "last_author_share": 0.43,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 6 paper(s) in 1960-1990, then none until 2002; career counted from 2002"
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4412224666",
+     "title": "The rural risk of digital exclusion:a case study of local digital health and welfare services in Denmark",
+     "year": 2023,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4407157956",
+     "title": "The rural risk of digital exclusion: A case study of municipal digital health and social care services in Denmark",
+     "year": 2025,
+     "sim": 0.756
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4412231723",
+     "title": "Digital e-health and welfare services in rural areas:a Danish case study on patterns of digital exclusion",
+     "year": 2023,
+     "sim": 0.657
+    }
+   ]
+  },
+  {
    "id": "A5017123929",
    "name": "Sofia Ranchordás",
    "institution": "Tilburg University",
@@ -1769,6 +2240,7 @@
     "a4": 0.411
    },
    "fit_best": 0.726,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2",
@@ -1780,12 +2252,12 @@
     "first_year": 2013,
     "career_years": 12,
     "recent_papers": 27,
-    "last_author_share": 0.78,
+    "last_author_share": 0.75,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Chair of European and Comparative Public Law",
     "note": null
    },
-   "circle": 26,
+   "circle": 31,
    "conflict": null,
    "evidence": [
     {
@@ -1812,6 +2284,58 @@
    ]
   },
   {
+   "id": "A5085474664",
+   "name": "Egon Noe",
+   "institution": "University of Southern Denmark",
+   "fit": {
+    "a1": 0.711,
+    "a2": 0.47,
+    "a3": 0.465
+   },
+   "fit_best": 0.711,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1993,
+    "career_years": 32,
+    "recent_papers": 14,
+    "last_author_share": 0.47,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4412224666",
+     "title": "The rural risk of digital exclusion:a case study of local digital health and welfare services in Denmark",
+     "year": 2023,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4407157956",
+     "title": "The rural risk of digital exclusion: A case study of municipal digital health and social care services in Denmark",
+     "year": 2025,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7130898422",
+     "title": "Needs of Health and Social Care Providers to Promote Collaboration with Rural eHealth Facilitators",
+     "year": 2024,
+     "sim": 0.672
+    }
+   ]
+  },
+  {
    "id": "A5025540208",
    "name": "Ida Heggertveit",
    "institution": "University of Agder",
@@ -1821,6 +2345,7 @@
     "a3": 0.693
    },
    "fit_best": 0.693,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2",
@@ -1872,6 +2397,7 @@
     "a3": 0.685
    },
    "fit_best": 0.685,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2",
@@ -1923,6 +2449,7 @@
     "a3": 0.417
    },
    "fit_best": 0.682,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1974,6 +2501,7 @@
     "a3": 0.673
    },
    "fit_best": 0.68,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3",
@@ -2016,64 +2544,14 @@
    ]
   },
   {
-   "id": "A5020389791",
-   "name": "Roxana Georgiana Radu",
-   "institution": "University of Oxford",
-   "fit": {
-    "a1": 0.674,
-    "a2": 0.419,
-    "a3": 0.519
-   },
-   "fit_best": 0.674,
-   "aspects_covered": [
-    "a1",
-    "a3",
-    "a2"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2009,
-    "career_years": 16,
-    "recent_papers": 8,
-    "last_author_share": 0.38,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 16,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4294983039",
-     "title": "Digital footprints as barriers to accessing e‐government services",
-     "year": 2022,
-     "sim": 0.868
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4366371895",
-     "title": "Agency and representation in internet governance",
-     "year": 2023,
-     "sim": 0.731
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W3153386074",
-     "title": "Normfare: Norm entrepreneurship in internet governance",
-     "year": 2021,
-     "sim": 0.667
-    }
-   ]
-  },
-  {
    "id": "A5073345871",
    "name": "Janice M. Morse",
-   "institution": "University of Alberta",
+   "institution": "University of Utah",
    "fit": {
     "a5": 0.669
    },
    "fit_best": 0.669,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2084,7 +2562,7 @@
     "recent_papers": 5,
     "last_author_share": 0.27,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professor, The Ida May “Dotty” Barnes, RN & D. Keith Barnes MD, Presidential Endowed Chair",
     "note": null
    },
    "circle": 1,
@@ -2106,10 +2584,10 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W7239028112",
-     "title": "The Power of Qualitative Research in Mixed Methods Research Designs",
-     "year": 2022,
-     "sim": 0.773
+     "work_id": "W3159514829",
+     "title": "The Misfit Between Qualitative Research and Journal Requirements",
+     "year": 2021,
+     "sim": 0.695
     }
    ]
   },
@@ -2121,6 +2599,7 @@
     "a5": 0.663
    },
    "fit_best": 0.663,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2143,13 +2622,6 @@
      "title": "Developing Grounded Theory: The Second Generation Revisited",
      "year": 2021,
      "sim": 0.822
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4206718249",
-     "title": "Developing Grounded Theory: The Second Generation Revisited",
-     "year": 2021,
-     "sim": 0.752
     }
    ]
   },
@@ -2162,6 +2634,7 @@
     "a4": 0.555
    },
    "fit_best": 0.657,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -2173,10 +2646,10 @@
     "recent_papers": 9,
     "last_author_share": 0.33,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Trabajo Social y Servicios Sociales",
     "note": null
    },
-   "circle": 10,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -2210,6 +2683,7 @@
     "a5": 0.641
    },
    "fit_best": 0.641,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2242,10 +2716,10 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4206718249",
-     "title": "Developing Grounded Theory: The Second Generation Revisited",
+     "work_id": "W3147410387",
+     "title": "Situational analysis as critical pragmatist interactionism",
      "year": 2021,
-     "sim": 0.752
+     "sim": 0.702
     }
    ]
   },
@@ -2259,6 +2733,7 @@
     "a3": 0.544
    },
    "fit_best": 0.63,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -2271,7 +2746,7 @@
     "recent_papers": 5,
     "last_author_share": 0.25,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": "possible merged profile: 1 paper(s) in 2005, then none until 2014; career counted from 2014"
    },
    "circle": 2,
@@ -2309,6 +2784,7 @@
     "a4": 0.571
    },
    "fit_best": 0.611,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -2318,12 +2794,12 @@
     "first_year": 1997,
     "career_years": 28,
     "recent_papers": 20,
-    "last_author_share": 0.36,
+    "last_author_share": 0.34,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Profesora Titular de Universidad, área de Trabajo Social y Servicios Sociales",
     "note": null
    },
-   "circle": 10,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -2359,6 +2835,7 @@
     "a3": 0.534
    },
    "fit_best": 0.609,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3",
@@ -2369,9 +2846,9 @@
     "first_year": 2005,
     "career_years": 20,
     "recent_papers": 20,
-    "last_author_share": 0.29,
+    "last_author_share": 0.24,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "PhD, Associate Professor (Docent, bitr.prof)",
     "note": null
    },
    "circle": 2,
@@ -2410,6 +2887,7 @@
     "a3": 0.507
    },
    "fit_best": 0.601,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3",
@@ -2459,6 +2937,7 @@
     "a5": 0.582
    },
    "fit_best": 0.582,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2466,13 +2945,13 @@
    "seniority": {
     "first_year": 1979,
     "career_years": 46,
-    "recent_papers": 30,
-    "last_author_share": 0.4,
-    "supervises": 3,
+    "recent_papers": 33,
+    "last_author_share": 0.35,
+    "supervises": 5,
     "orcid_title": null,
     "note": null
    },
-   "circle": 28,
+   "circle": 33,
    "conflict": null,
    "evidence": [
     {
@@ -2506,6 +2985,7 @@
     "a4": 0.575
    },
    "fit_best": 0.575,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2513,13 +2993,13 @@
    "seniority": {
     "first_year": 1977,
     "career_years": 48,
-    "recent_papers": 30,
+    "recent_papers": 43,
     "last_author_share": null,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 29,
+   "circle": 34,
    "conflict": null,
    "evidence": [
     {
@@ -2538,10 +3018,10 @@
     },
     {
      "aspect": "a4",
-     "work_id": "W4391461914",
-     "title": "The Creation of Poverty and Inequality in India: Exclusion, Isolation, Domination and Extraction",
+     "work_id": "W4367838810",
+     "title": "4 National Income, Human Development and Inequality",
      "year": 2023,
-     "sim": 0.749
+     "sim": 0.711
     }
    ]
   },
@@ -2554,6 +3034,7 @@
     "a3": 0.572
    },
    "fit_best": 0.572,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -2565,10 +3046,10 @@
     "recent_papers": 15,
     "last_author_share": 0.41,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 6,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2603,6 +3084,7 @@
     "a3": 0.572
    },
    "fit_best": 0.572,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -2617,7 +3099,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2652,6 +3134,7 @@
     "a3": 0.572
    },
    "fit_best": 0.572,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -2666,7 +3149,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2701,6 +3184,7 @@
     "a4": 0.572
    },
    "fit_best": 0.572,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1"
@@ -2715,7 +3199,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 30,
+   "circle": 35,
    "conflict": null,
    "evidence": [
     {
@@ -2749,6 +3233,7 @@
     "a4": 0.565
    },
    "fit_best": 0.565,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2762,7 +3247,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1982, then none until 1988; career counted from 1988"
    },
-   "circle": 31,
+   "circle": 36,
    "conflict": null,
    "evidence": [
     {
@@ -2784,6 +3269,7 @@
     "a3": 0.416
    },
    "fit_best": 0.562,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -2799,7 +3285,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1978, then none until 1992; career counted from 1992"
    },
-   "circle": 32,
+   "circle": 37,
    "conflict": null,
    "evidence": [
     {
@@ -2833,6 +3319,7 @@
     "a5": 0.562
    },
    "fit_best": 0.562,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2858,17 +3345,17 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4206718249",
-     "title": "Developing Grounded Theory: The Second Generation Revisited",
-     "year": 2021,
-     "sim": 0.752
-    },
-    {
-     "aspect": "a5",
      "work_id": "W4388533565",
      "title": "The Pathway Building Technique in Implementation Research Using Mixed Methods Design",
      "year": 2023,
      "sim": 0.67
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4387392691",
+     "title": "Ethical conflicts experienced by community nurses: A qualitative study",
+     "year": 2023,
+     "sim": 0.637
     }
    ]
   },
@@ -2880,6 +3367,7 @@
     "a5": 0.555
    },
    "fit_best": 0.555,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2890,7 +3378,7 @@
     "recent_papers": 13,
     "last_author_share": 0.19,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 1,
@@ -2905,17 +3393,17 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4206718249",
-     "title": "Developing Grounded Theory: The Second Generation Revisited",
-     "year": 2021,
-     "sim": 0.752
-    },
-    {
-     "aspect": "a5",
      "work_id": "W4415104081",
      "title": "Reexamining Person-Centered Care Frameworks in Long-Term Care: A Cross-Cultural Perspective on Core Elements and Implementation Challenges",
      "year": 2025,
      "sim": 0.66
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4399187122",
+     "title": "Care Beyond Clinical: The Green House Model for Reimagining Nursing Homes",
+     "year": 2024,
+     "sim": 0.636
     }
    ]
   },
@@ -2930,6 +3418,7 @@
     "a4": 0.411
    },
    "fit_best": 0.553,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2",
@@ -2943,10 +3432,10 @@
     "recent_papers": 19,
     "last_author_share": 0.22,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 19,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -2973,62 +3462,14 @@
    ]
   },
   {
-   "id": "A5056874738",
-   "name": "Colin Watson",
-   "institution": "Newcastle University",
-   "fit": {
-    "a1": 0.523,
-    "a2": 0.547
-   },
-   "fit_best": 0.547,
-   "aspects_covered": [
-    "a2",
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1987,
-    "career_years": 38,
-    "recent_papers": 3,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": "possible merged profile: 2 paper(s) in 1955-1971, then none until 1987; career counted from 1987"
-   },
-   "circle": 12,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a2",
-     "work_id": "W7242552071",
-     "title": "Understanding and reducing the negative effects of digitisation on claimants’ access to online social protection services through the design of citizen-controlled digital tools",
-     "year": 2024,
-     "sim": 0.8
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4396833680",
-     "title": "Hostile Systems: A Taxonomy of Harms Articulated by Citizens Living with Socio-Economic Deprivation",
-     "year": 2024,
-     "sim": 0.754
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4396944869",
-     "title": "Precarious Experiences: Citizens' Frustrations, Anxieties and Burdens of an Online Welfare Benefit System",
-     "year": 2024,
-     "sim": 0.724
-    }
-   ]
-  },
-  {
    "id": "A5068184003",
    "name": "María María Ibáñez Martín",
-   "institution": "Consejo Nacional de Investigaciones Científicas y Técnicas",
+   "institution": "Instituto de Investigaciones Económicas y Sociales del Sur",
    "fit": {
     "a4": 0.54
    },
    "fit_best": 0.54,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -3039,10 +3480,10 @@
     "recent_papers": 17,
     "last_author_share": 0.3,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Profesora Adjunta (Ded. completa)",
     "note": null
    },
-   "circle": 20,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -3071,11 +3512,12 @@
   {
    "id": "A5093527218",
    "name": "Milena Poggiese",
-   "institution": "Consejo Nacional de Investigaciones Científicas y Técnicas",
+   "institution": "Universidad Nacional del Sur",
    "fit": {
     "a4": 0.535
    },
    "fit_best": 0.535,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -3089,7 +3531,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 20,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -3123,6 +3565,7 @@
     "a4": 0.529
    },
    "fit_best": 0.529,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -3136,7 +3579,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 33,
+   "circle": 38,
    "conflict": null,
    "evidence": [
     {
@@ -3156,108 +3599,6 @@
    ]
   },
   {
-   "id": "A5027086651",
-   "name": "Virpi Timonen",
-   "institution": "University of Helsinki",
-   "fit": {
-    "a1": 0.429,
-    "a2": 0.516,
-    "a5": 0.473
-   },
-   "fit_best": 0.516,
-   "aspects_covered": [
-    "a2",
-    "a5",
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1994,
-    "career_years": 31,
-    "recent_papers": 21,
-    "last_author_share": 0.37,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 13,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a2",
-     "work_id": "W4225502298",
-     "title": "Digitalisation of Public Services as a Challenge to Social Justice",
-     "year": 2022,
-     "sim": 0.836
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W3154321442",
-     "title": "Interviewing as a Vehicle for Theoretical Sampling in Grounded Theory",
-     "year": 2021,
-     "sim": 0.759
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4394926812",
-     "title": "Grounded Theory in Public Policy",
-     "year": 2024,
-     "sim": 0.674
-    }
-   ]
-  },
-  {
-   "id": "A5014978044",
-   "name": "Stine Piilgaard Porner Nielsen",
-   "institution": "Aalborg University",
-   "fit": {
-    "a1": 0.514,
-    "a2": 0.512,
-    "a3": 0.407
-   },
-   "fit_best": 0.514,
-   "aspects_covered": [
-    "a1",
-    "a2",
-    "a3"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2013,
-    "career_years": 12,
-    "recent_papers": 14,
-    "last_author_share": 0.2,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 35,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4310220273",
-     "title": "Digitalizing Welfare: The role of encounters in supporting marginalised citizens’ access to rights in the Danish welfare state",
-     "year": 2022,
-     "sim": 0.772
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W7139465293",
-     "title": "Access to Justice in a digital era:a conversation with Stine Pillgaard Porner Nielsen.",
-     "year": 2023,
-     "sim": 0.74
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4394723526",
-     "title": "It takes (at least) two to tango: Investigating interactional dynamics between clients and caseworkers in public encounters",
-     "year": 2024,
-     "sim": 0.72
-    }
-   ]
-  },
-  {
    "id": "A5059768802",
    "name": "Claire Howell Major",
    "institution": "University of Alabama",
@@ -3265,6 +3606,7 @@
     "a5": 0.493
    },
    "fit_best": 0.493,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3272,13 +3614,13 @@
    "seniority": {
     "first_year": 1998,
     "career_years": 27,
-    "recent_papers": 30,
-    "last_author_share": 0.97,
+    "recent_papers": 81,
+    "last_author_share": 0.8,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 21,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -3312,6 +3654,7 @@
     "a5": 0.489
    },
    "fit_best": 0.489,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3319,13 +3662,13 @@
    "seniority": {
     "first_year": 1996,
     "career_years": 29,
-    "recent_papers": 30,
-    "last_author_share": 0.04,
-    "supervises": 0,
+    "recent_papers": 141,
+    "last_author_share": 0.12,
+    "supervises": 2,
     "orcid_title": null,
     "note": null
    },
-   "circle": 21,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -3357,5 +3700,22 @@
   "A5067559258": null,
   "A5103096893": null
  },
- "n_close": 96
+ "n_close": 111,
+ "truth_funnel": {
+  "A5066010114": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5067559258": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5103096893": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

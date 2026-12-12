@@ -1,0 +1,1350 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:53Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 399,
+  "people_scored": 27,
+  "cost_usd": 0.0,
+  "seconds": 0.3,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 190,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.05,
+   "embedding_only": 0.03,
+   "search_works_embed": 0.17,
+   "score": 0.05,
+   "entities": 0.11,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.35,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Organisations are increasingly striving to become more data‐driven by embedding data into decisions, interactions and processes and by leveraging advanced AI technologies to unlock innovative use‐cases. However, many remain unprepared to meet the rising demands for data, analytics and AI. A data product mindset—combining, packaging and delivering data as a product—has emerged as a promising approach to meet the needs of an expanding user base. Despite their popularity, data products are often seen as a purely technical concept, with suitable methodologies and tools for designing them still underdeveloped. This paper introduces the data product canvas, a visual and versatile tool that helps cross‐functional teams—comprising business, data, analytics and IT experts—collaboratively design new data products and assess existing ones. The canvas ensures that critical themes are addressed: desirability from the customer perspective, feasibility from the technical perspective and viability from the economic perspective. The practical application at SAP illustrates how the data product canvas supports its data democratisation initiative, showcases real‐world examples and offers practical insights to guide future adopters: (a) tailoring designs to different data product types, (b) periodically refining data products to increase their value and (c) systematically assessing requests to build a cohesive data product portfolio.",
+   "papers_found": 50,
+   "n_close": 20,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 20 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5011372904",
+   "A5051690548",
+   "A5091107827",
+   "A5004024619",
+   "A5058181708",
+   "A5075501060",
+   "A5065725825",
+   "A5112330399",
+   "A5015198451",
+   "A5011490315"
+  ]
+ },
+ "top_overall": [
+  "A5091107827",
+  "A5011490315",
+  "A5015198451",
+  "A5011372904",
+  "A5027808222",
+  "A5058181708",
+  "A5036959633",
+  "A5035227069",
+  "A5065725825",
+  "A5112330399",
+  "A5004663611",
+  "A5075501060",
+  "A5051690548",
+  "A5077942875",
+  "A5004024619",
+  "A5002557432",
+  "A5002411623",
+  "A5030202866",
+  "A5022262073",
+  "A5112865214"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5091107827"
+   ],
+   "covers": {
+    "a1": "A5091107827"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5091107827",
+    "A5011372904",
+    "A5051690548"
+   ],
+   "covers": {
+    "a1": "A5011372904"
+   },
+   "missing": [],
+   "early_pick": "A5051690548"
+  },
+  "collaborator": {
+   "members": [
+    "A5091107827"
+   ],
+   "covers": {
+    "a1": "A5091107827"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5002411623",
+    "A5004663611",
+    "A5011490315",
+    "A5015198451",
+    "A5027808222",
+    "A5035227069",
+    "A5036959633",
+    "A5077942875"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5011372904",
+    "A5030202866",
+    "A5058181708",
+    "A5075501060",
+    "A5091107827"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5004024619",
+    "A5022262073",
+    "A5051690548"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5065725825",
+    "A5112330399"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5002557432"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5112865214"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5002411623",
+   "A5004663611",
+   1
+  ],
+  [
+   "A5002411623",
+   "A5011490315",
+   2
+  ],
+  [
+   "A5002411623",
+   "A5015198451",
+   2
+  ],
+  [
+   "A5002411623",
+   "A5027808222",
+   11
+  ],
+  [
+   "A5002411623",
+   "A5035227069",
+   40
+  ],
+  [
+   "A5002411623",
+   "A5036959633",
+   3
+  ],
+  [
+   "A5002411623",
+   "A5077942875",
+   3
+  ],
+  [
+   "A5004024619",
+   "A5022262073",
+   3
+  ],
+  [
+   "A5004024619",
+   "A5051690548",
+   4
+  ],
+  [
+   "A5004663611",
+   "A5011490315",
+   1
+  ],
+  [
+   "A5004663611",
+   "A5015198451",
+   2
+  ],
+  [
+   "A5004663611",
+   "A5035227069",
+   8
+  ],
+  [
+   "A5004663611",
+   "A5036959633",
+   8
+  ],
+  [
+   "A5004663611",
+   "A5077942875",
+   4
+  ],
+  [
+   "A5011372904",
+   "A5058181708",
+   1
+  ],
+  [
+   "A5011372904",
+   "A5075501060",
+   1
+  ],
+  [
+   "A5011372904",
+   "A5091107827",
+   1
+  ],
+  [
+   "A5011490315",
+   "A5015198451",
+   5
+  ],
+  [
+   "A5011490315",
+   "A5027808222",
+   4
+  ],
+  [
+   "A5011490315",
+   "A5035227069",
+   9
+  ],
+  [
+   "A5011490315",
+   "A5036959633",
+   4
+  ],
+  [
+   "A5011490315",
+   "A5077942875",
+   1
+  ],
+  [
+   "A5015198451",
+   "A5027808222",
+   4
+  ],
+  [
+   "A5015198451",
+   "A5035227069",
+   15
+  ],
+  [
+   "A5015198451",
+   "A5036959633",
+   8
+  ],
+  [
+   "A5022262073",
+   "A5051690548",
+   6
+  ],
+  [
+   "A5027808222",
+   "A5035227069",
+   22
+  ],
+  [
+   "A5030202866",
+   "A5091107827",
+   2
+  ],
+  [
+   "A5035227069",
+   "A5036959633",
+   59
+  ],
+  [
+   "A5035227069",
+   "A5077942875",
+   6
+  ],
+  [
+   "A5036959633",
+   "A5077942875",
+   4
+  ],
+  [
+   "A5058181708",
+   "A5075501060",
+   1
+  ],
+  [
+   "A5058181708",
+   "A5091107827",
+   1
+  ],
+  [
+   "A5065725825",
+   "A5112330399",
+   13
+  ],
+  [
+   "A5075501060",
+   "A5091107827",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5011372904",
+   "name": "Felix Köbler",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a1": 0.903
+   },
+   "fit_best": 0.903,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 1,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399362371",
+     "title": "Data products, data mesh, and data fabric: New paradigm(s) for data and analytics?",
+     "year": 2024,
+     "sim": 0.856
+    }
+   ]
+  },
+  {
+   "id": "A5051690548",
+   "name": "Michael Fruhwirth",
+   "institution": "Know Center Research GmbH (Austria)",
+   "fit": {
+    "a1": 0.874
+   },
+   "fit_best": 0.874,
+   "whole_rank": 22,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3040015129",
+     "title": "The Data Product Canvas - A Visual Collaborative Tool for Designing Data-Driven Business Models",
+     "year": 2020,
+     "sim": 0.9
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3040509965",
+     "title": "Supporting Data-Driven Business Model Innovations",
+     "year": 2020,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389616100",
+     "title": "Towards Principles For a Data-Driven Business Model Innovation Process – A Design Science Case Study",
+     "year": 2023,
+     "sim": 0.796
+    }
+   ]
+  },
+  {
+   "id": "A5091107827",
+   "name": "Christine Legner",
+   "institution": "University of Lausanne",
+   "fit": {
+    "a1": 0.838
+   },
+   "fit_best": 0.838,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 14,
+    "last_author_share": 0.58,
+    "supervises": 6,
+    "orcid_title": "Professor of Information Systems",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399362371",
+     "title": "Data products, data mesh, and data fabric: New paradigm(s) for data and analytics?",
+     "year": 2024,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4377078376",
+     "title": "Data Product Canvas: A Visual Inquiry Tool Supporting Data Product Design",
+     "year": 2023,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3186445358",
+     "title": "Sourcing the Right Open Data: A Design Science Research Approach for the Enterprise Context",
+     "year": 2021,
+     "sim": 0.802
+    }
+   ]
+  },
+  {
+   "id": "A5004024619",
+   "name": "Gert Breitfuß",
+   "institution": "Know Center Research GmbH (Austria)",
+   "fit": {
+    "a1": 0.836
+   },
+   "fit_best": 0.836,
+   "whole_rank": 22,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 8,
+    "last_author_share": 0.14,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3040015129",
+     "title": "The Data Product Canvas - A Visual Collaborative Tool for Designing Data-Driven Business Models",
+     "year": 2020,
+     "sim": 0.9
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3093033945",
+     "title": "Data Service Cards - A Supporting Tool For Data -Driven Business",
+     "year": 2020,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390534358",
+     "title": "Supply Chain Data Spaces–The Next Generation of Data Sharing",
+     "year": 2024,
+     "sim": 0.777
+    }
+   ]
+  },
+  {
+   "id": "A5058181708",
+   "name": "Ivo Blohm",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a1": 0.756
+   },
+   "fit_best": 0.756,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 12,
+    "last_author_share": 0.28,
+    "supervises": 3,
+    "orcid_title": "Director",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399362371",
+     "title": "Data products, data mesh, and data fabric: New paradigm(s) for data and analytics?",
+     "year": 2024,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3007754518",
+     "title": "Fostering Value Creation with Digital Platforms: A Unified Theory of the Application Programming Interface Design",
+     "year": 2020,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7208251980",
+     "title": "Beyond Automation: The Transformative Power of AI to Shape Consumer-Firm Relationship",
+     "year": 2024,
+     "sim": 0.75
+    }
+   ]
+  },
+  {
+   "id": "A5075501060",
+   "name": "Felix Wortmann",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a1": 0.721
+   },
+   "fit_best": 0.721,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 48,
+    "last_author_share": 0.35,
+    "supervises": 7,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 1960-1969, then none until 2004; career counted from 2004"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399362371",
+     "title": "Data products, data mesh, and data fabric: New paradigm(s) for data and analytics?",
+     "year": 2024,
+     "sim": 0.856
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7208001753",
+     "title": "Collaborative value architectures: Uncovering approaches for product-service system delivery",
+     "year": 2024,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4398770866",
+     "title": "The Product–Software–Service Matrix",
+     "year": 2024,
+     "sim": 0.751
+    }
+   ]
+  },
+  {
+   "id": "A5065725825",
+   "name": "Arka Mukherjee",
+   "institution": null,
+   "fit": {
+    "a1": 0.716
+   },
+   "fit_best": 0.716,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 13,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4367016717",
+     "title": "Developing a Path to Data Dominance: Strategies for Digital Data-Centric Enterprises",
+     "year": 2023,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4367016868",
+     "title": "Building Data-Centric Products",
+     "year": 2023,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4367016984",
+     "title": "The Digital Data-Centric Enterprise: Case Studies",
+     "year": 2023,
+     "sim": 0.793
+    }
+   ]
+  },
+  {
+   "id": "A5112330399",
+   "name": "Arthur M. Langer",
+   "institution": "Northeastern University",
+   "fit": {
+    "a1": 0.716
+   },
+   "fit_best": 0.716,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1958,
+    "career_years": 66,
+    "recent_papers": 30,
+    "last_author_share": 0.12,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4367016717",
+     "title": "Developing a Path to Data Dominance: Strategies for Digital Data-Centric Enterprises",
+     "year": 2023,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4367016868",
+     "title": "Building Data-Centric Products",
+     "year": 2023,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4367016984",
+     "title": "The Digital Data-Centric Enterprise: Case Studies",
+     "year": 2023,
+     "sim": 0.793
+    }
+   ]
+  },
+  {
+   "id": "A5015198451",
+   "name": "Maurice Meyer",
+   "institution": "Technische Universität Berlin",
+   "fit": {
+    "a1": 0.705
+   },
+   "fit_best": 0.705,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 13,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2012, then none until 2019; career counted from 2019"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7130624319",
+     "title": "How can Data Analytics Results be Exploited in the Early Phase of Product Development?",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3114726317",
+     "title": "Framework for Data Analytics in Data-Driven Product Planning",
+     "year": 2020,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3183833320",
+     "title": "Research and Consulting in Data-Driven Strategic Product Planning",
+     "year": 2020,
+     "sim": 0.786
+    }
+   ]
+  },
+  {
+   "id": "A5011490315",
+   "name": "Melina Panzner",
+   "institution": "Fraunhofer Institute for Mechatronic Systems Design",
+   "fit": {
+    "a1": 0.691
+   },
+   "fit_best": 0.691,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 7,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3196747682",
+     "title": "A Meta-Review on Artiﬁcial Intelligence in Product Creation",
+     "year": 2021,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404486262",
+     "title": "Developing a data analytics toolbox for data-driven product planning: a review and survey methodology",
+     "year": 2024,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4383648201",
+     "title": "Data-Driven Product Management: A Practitioner-Driven Research Agenda",
+     "year": 2023,
+     "sim": 0.795
+    }
+   ]
+  },
+  {
+   "id": "A5004663611",
+   "name": "Timm Fichtler",
+   "institution": "Paderborn University",
+   "fit": {
+    "a1": 0.674
+   },
+   "fit_best": 0.674,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 8,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7130624319",
+     "title": "How can Data Analytics Results be Exploited in the Early Phase of Product Development?",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4383648201",
+     "title": "Data-Driven Product Management: A Practitioner-Driven Research Agenda",
+     "year": 2023,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4214632359",
+     "title": "Potentials and challenges of analyzing use phase data in product planning of manufacturing companies",
+     "year": 2022,
+     "sim": 0.766
+    }
+   ]
+  },
+  {
+   "id": "A5027808222",
+   "name": "Sebastian von Enzberg",
+   "institution": "Fraunhofer Institute for Mechatronic Systems Design",
+   "fit": {
+    "a1": 0.671
+   },
+   "fit_best": 0.671,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 18,
+    "last_author_share": 0.04,
+    "supervises": 0,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3114726317",
+     "title": "Framework for Data Analytics in Data-Driven Product Planning",
+     "year": 2020,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404486262",
+     "title": "Developing a data analytics toolbox for data-driven product planning: a review and survey methodology",
+     "year": 2024,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4306828723",
+     "title": "Characterization of Usage Data with the Help of Data Classifications",
+     "year": 2022,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5036959633",
+   "name": "Christian Koldewey",
+   "institution": "Paderborn University",
+   "fit": {
+    "a1": 0.632
+   },
+   "fit_best": 0.632,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 49,
+    "last_author_share": 0.03,
+    "supervises": 2,
+    "orcid_title": "Chief Engineer",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4383648201",
+     "title": "Data-Driven Product Management: A Practitioner-Driven Research Agenda",
+     "year": 2023,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4408839892",
+     "title": "Guidance on Dataspaces: Development of a Learning Environment for Industrial SMEs",
+     "year": 2024,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407737560",
+     "title": "Antecedents of Data-Driven Product Management – Data Taxonomy and Cluster & Software Categories",
+     "year": 2024,
+     "sim": 0.763
+    }
+   ]
+  },
+  {
+   "id": "A5002557432",
+   "name": "Gabriel Steinhardt",
+   "institution": null,
+   "fit": {
+    "a1": 0.607
+   },
+   "fit_best": 0.607,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 6,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404708570",
+     "title": "Data-driven Decision-making for Product Managers: A Primer to Data Literacy in Product Management",
+     "year": 2024,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404708738",
+     "title": "The Data Age",
+     "year": 2024,
+     "sim": 0.761
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404690518",
+     "title": "Data-driven Decision-making (DDDM)",
+     "year": 2024,
+     "sim": 0.756
+    }
+   ]
+  },
+  {
+   "id": "A5030202866",
+   "name": "Mehadi Hasan",
+   "institution": "University of Lausanne",
+   "fit": {
+    "a1": 0.602
+   },
+   "fit_best": 0.602,
+   "whole_rank": 21,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 4,
+    "last_author_share": 0.33,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4377078376",
+     "title": "Data Product Canvas: A Visual Inquiry Tool Supporting Data Product Design",
+     "year": 2023,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285410963",
+     "title": "End-to-End Data Quality: Insights from Two Case Studies",
+     "year": 2022,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3111734751",
+     "title": "Knowledge Sharing Process in Organisations: An Integrative Framework",
+     "year": 2020,
+     "sim": 0.661
+    }
+   ]
+  },
+  {
+   "id": "A5077942875",
+   "name": "Khoren Grigoryan",
+   "institution": "Fraunhofer Institute for Mechatronic Systems Design",
+   "fit": {
+    "a1": 0.592
+   },
+   "fit_best": 0.592,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4383648201",
+     "title": "Data-Driven Product Management: A Practitioner-Driven Research Agenda",
+     "year": 2023,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407737560",
+     "title": "Antecedents of Data-Driven Product Management – Data Taxonomy and Cluster & Software Categories",
+     "year": 2024,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392014537",
+     "title": "Towards a Data-Driven Product Management – Concepts, Advantages, and Future Research",
+     "year": 2023,
+     "sim": 0.758
+    }
+   ]
+  },
+  {
+   "id": "A5002411623",
+   "name": "Arno Kühn",
+   "institution": "Fraunhofer Institute for Mechatronic Systems Design",
+   "fit": {
+    "a1": 0.591
+   },
+   "fit_best": 0.591,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 29,
+    "last_author_share": 0.05,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2002, then none until 2012; career counted from 2012"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4383648201",
+     "title": "Data-Driven Product Management: A Practitioner-Driven Research Agenda",
+     "year": 2023,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401911397",
+     "title": "Reference Architecture for the Integration of Prescriptive Analytics Use Cases in Smart Factories",
+     "year": 2024,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403423841",
+     "title": "Digital Factory Twin: A Practioner-Driven Approach for Integrated Planning of the Enterprise Architecture",
+     "year": 2024,
+     "sim": 0.754
+    }
+   ]
+  },
+  {
+   "id": "A5022262073",
+   "name": "Viktoria Pammer‐Schindler",
+   "institution": "Graz University of Technology",
+   "fit": {
+    "a1": 0.534
+   },
+   "fit_best": 0.534,
+   "whole_rank": 22,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 28,
+    "last_author_share": 0.54,
+    "supervises": 8,
+    "orcid_title": "Area Manager",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3126475965",
+     "title": "A Network-based Tool for Identifying Knowledge Risks in Data-Driven Business Models",
+     "year": 2021,
+     "sim": 0.786
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396890182",
+     "title": "Supporting Sustainable and User-Oriented Educational Technology Innovation with the University Innovation Canvas",
+     "year": 2024,
+     "sim": 0.742
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4224999635",
+     "title": "Designing for Knowledge Construction to Facilitate the Uptake of Open Science: Laying out the Design Space",
+     "year": 2022,
+     "sim": 0.739
+    }
+   ]
+  },
+  {
+   "id": "A5035227069",
+   "name": "Roman Dumitrescu",
+   "institution": "Paderborn University",
+   "fit": {
+    "a1": 0.508
+   },
+   "fit_best": 0.508,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 154,
+    "last_author_share": 0.8,
+    "supervises": 52,
+    "orcid_title": "Full Professor",
+    "note": "possible merged profile: 1 paper(s) in 1966, then none until 2002; career counted from 2002"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401911397",
+     "title": "Reference Architecture for the Integration of Prescriptive Analytics Use Cases in Smart Factories",
+     "year": 2024,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399862622",
+     "title": "Towards a Systematic Approach for Prescriptive Analytics Use Cases in Smart Factories",
+     "year": 2024,
+     "sim": 0.752
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402402291",
+     "title": "Empowering SMEs “Harnessing the Potential of Gen AI for Resilience and Competitiveness”",
+     "year": 2024,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5112865214",
+   "name": "Soon‐gyo Jung",
+   "institution": "Hamad bin Khalifa University",
+   "fit": {
+    "a1": 0.431
+   },
+   "fit_best": 0.431,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 57,
+    "last_author_share": 0.14,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386462196",
+     "title": "A Discussion of the Validity of Data Analytics",
+     "year": 2023,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401983380",
+     "title": "Using ChatGPT in Content Marketing: Enhancing Users’ Social Media Engagement in Cross-Platform Content Creation through Generative AI",
+     "year": 2024,
+     "sim": 0.73
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386456676",
+     "title": "Web and Social Media Analytics Strategy",
+     "year": 2023,
+     "sim": 0.721
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5030202866": 18,
+  "A5091107827": 1
+ },
+ "n_close": 20,
+ "truth_funnel": {
+  "A5030202866": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5091107827": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  }
+ }
+}

@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:04:40Z",
+ "created": "2026-12-12T19:51:26Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,54 +12,62 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
-  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.6->0 and 0.85->1, clipped",
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
   "fit_scale": {
-   "lo": 0.6,
-   "hi": 0.85
+   "lo": 0.63,
+   "hi": 0.88
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 1653,
-  "people_scored": 118,
-  "cost_usd": 0.003,
-  "seconds": 59.2,
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 1832,
+  "people_scored": 133,
+  "cost_usd": 0.0,
+  "seconds": 0.6,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 30,
-  "cache_hits": 36,
-  "openalex_budget_left_usd": 0.9151,
-  "papers_embedded_now": 1649,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 788,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
   "llm_calls": 0,
   "llm_cache_hits": 1,
   "timing": {
-   "aspects": 0.01,
-   "search": 0.17,
-   "embed_part": 54.78,
-   "works_and_embed": 56.98,
-   "score": 0.01,
-   "entities": 0.97,
-   "seniority": 0.09,
-   "network": 0.96,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 0.41,
+   "embedding_only": 0.37,
+   "search_works_embed": 0.52,
+   "score": 0.02,
+   "entities": 0.04,
+   "seniority": 0.02,
+   "network": 0.03,
+   "why_wait": 0.0
   },
   "before_year": 2026,
-  "eval_seconds": 59.29,
-  "pipeline_sha1": "d310e20a99"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.64,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,49 +75,50 @@
    "label": "Generative AI Pricing",
    "query": "This paper examines how platforms monetize generative AI services through paid and usage-based pricing models, and how salient usage costs affect consumer behavior and perceived service value.",
    "papers_found": 50,
-   "n_close": 72,
+   "n_close": 53,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 118 of their authors scored on their own 2021-2025 papers; 72 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 53 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Delegated Search",
    "query": "We study delegated search, in which agents or algorithms explore a solution space on behalf of a principal, contrasting probabilistic sampling by the agent with search guided and controlled by the human.",
    "papers_found": 50,
-   "n_close": 63,
+   "n_close": 38,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 118 of their authors scored on their own 2021-2025 papers; 63 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 38 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Prompt Engineering Behavior",
    "query": "We analyze how users craft, refine, and elaborate prompts to steer large language model outputs, examining prompt specificity, iterative refinement, and user control over generative AI responses.",
    "papers_found": 50,
-   "n_close": 80,
+   "n_close": 78,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 118 of their authors scored on their own 2021-2025 papers; 80 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 78 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "Human-AI Cocreation",
    "query": "This research investigates human-AI collaboration and cocreation, examining how users' sense of control and active engagement with AI tools shape exploration, satisfaction, and the quality of creative or problem-solving outcomes.",
    "papers_found": 50,
-   "n_close": 84,
+   "n_close": 77,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 118 of their authors scored on their own 2021-2025 papers; 84 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 77 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Large-Scale Prompt Logs",
    "query": "Using millions of user prompts from generative AI platform logs, we apply text analysis and econometric methods to measure changes in user interaction patterns and outcomes.",
    "papers_found": 50,
-   "n_close": 85,
+   "n_close": 80,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 118 of their authors scored on their own 2021-2025 papers; 85 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 80 close (fit >= 0.4)"
   }
  ],
  "top": {
   "a1": [
+   "A5081745403",
    "A5044193166",
    "A5080769371",
    "A5112468192",
@@ -117,8 +127,7 @@
    "A5051257652",
    "A5072380083",
    "A5100659825",
-   "A5032631068",
-   "A5033340039"
+   "A5113175289"
   ],
   "a2": [
    "A5086569853",
@@ -133,72 +142,74 @@
    "A5084108666"
   ],
   "a3": [
-   "A5000868394",
-   "A5006316120",
-   "A5012908746",
-   "A5016796548",
-   "A5023660419",
    "A5027814433",
-   "A5038706435",
+   "A5012908746",
    "A5051257652",
+   "A5102882003",
+   "A5000868394",
    "A5072380083",
-   "A5102882003"
+   "A5038706435",
+   "A5006316120",
+   "A5016796548",
+   "A5023660419"
   ],
   "a4": [
+   "A5138279072",
    "A5005530463",
    "A5032631068",
    "A5042140998",
    "A5071900800",
-   "A5138279072",
    "A5071903693",
    "A5080346697",
+   "A5054544784",
    "A5039548036",
-   "A5083877084",
-   "A5085100954"
+   "A5083877084"
   ],
   "a5": [
    "A5051257652",
    "A5038706435",
    "A5027814433",
+   "A5061320164",
    "A5016826392",
    "A5072380083",
-   "A5035698539",
-   "A5082623545",
-   "A5025427198",
-   "A5000868394",
-   "A5012908746"
+   "A5039419417",
+   "A5054544784",
+   "A5079460660",
+   "A5035698539"
   ]
  },
  "top_overall": [
   "A5038706435",
-  "A5005530463",
-  "A5051257652",
+  "A5061320164",
   "A5025427198",
-  "A5027814433",
-  "A5080346697",
-  "A5071903693",
-  "A5072380083",
+  "A5039419417",
+  "A5061981740",
+  "A5054544784",
+  "A5079460660",
+  "A5081745403",
   "A5071900800",
-  "A5042140998",
-  "A5121676091",
-  "A5032594386",
-  "A5032631068",
-  "A5085100954",
-  "A5082329468",
+  "A5071903693",
+  "A5051257652",
   "A5138279072",
-  "A5012908746",
-  "A5039548036",
-  "A5062848438",
-  "A5083877084"
+  "A5005530463",
+  "A5072380083",
+  "A5027814433",
+  "A5037240885",
+  "A5062949747",
+  "A5033766968",
+  "A5061319881",
+  "A5080346697"
  ],
  "teams": {
   "supervisor": {
    "members": [
-    "A5038706435"
+    "A5038706435",
+    "A5065332233",
+    "A5081745403"
    ],
    "covers": {
-    "a1": "A5038706435",
-    "a2": "A5038706435",
+    "a1": "A5081745403",
+    "a2": "A5065332233",
     "a3": "A5038706435",
     "a4": "A5038706435",
     "a5": "A5038706435"
@@ -208,29 +219,31 @@
   "reviewer": {
    "members": [
     "A5038706435",
-    "A5005530463",
-    "A5051257652",
-    "A5027814433"
+    "A5071900800",
+    "A5081745403",
+    "A5061320164"
    ],
    "covers": {
-    "a1": "A5051257652",
-    "a2": "A5038706435",
+    "a1": "A5081745403",
+    "a2": "A5071900800",
     "a3": "A5038706435",
-    "a4": "A5005530463",
-    "a5": "A5051257652"
+    "a4": "A5071900800",
+    "a5": "A5038706435"
    },
    "missing": [],
-   "early_pick": "A5027814433"
+   "early_pick": "A5061320164"
   },
   "collaborator": {
    "members": [
-    "A5038706435"
+    "A5038706435",
+    "A5071900800",
+    "A5081745403"
    ],
    "covers": {
-    "a1": "A5038706435",
-    "a2": "A5038706435",
+    "a1": "A5081745403",
+    "a2": "A5071900800",
     "a3": "A5038706435",
-    "a4": "A5038706435",
+    "a4": "A5071900800",
     "a5": "A5038706435"
    },
    "missing": []
@@ -253,7 +266,7 @@
     "A5076259865",
     "A5102726663"
    ],
-   "label": null
+   "label": "Prompt Engineering Behavior"
   },
   {
    "id": 2,
@@ -268,10 +281,25 @@
     "A5082329468",
     "A5083877084"
    ],
-   "label": null
+   "label": "Prompt Engineering Behavior"
   },
   {
    "id": 3,
+   "members": [
+    "A5016826392",
+    "A5025427198",
+    "A5038706435",
+    "A5039419417",
+    "A5054544784",
+    "A5061320164",
+    "A5061981740",
+    "A5079460660",
+    "A5082623545"
+   ],
+   "label": "Prompt Engineering Behavior"
+  },
+  {
+   "id": 4,
    "members": [
     "A5010137205",
     "A5033267130",
@@ -281,18 +309,7 @@
     "A5056370655",
     "A5059729212"
    ],
-   "label": "University of Illinois Urbana-Champaign"
-  },
-  {
-   "id": 4,
-   "members": [
-    "A5021946392",
-    "A5062848438",
-    "A5076515960",
-    "A5079709359",
-    "A5101464055"
-   ],
-   "label": "Korea Advanced Institute of Science and Technology"
+   "label": "Delegated Search"
   },
   {
    "id": 5,
@@ -301,12 +318,24 @@
     "A5031116483",
     "A5067680210",
     "A5071903693",
-    "A5080346697"
+    "A5080346697",
+    "A5117099262"
    ],
-   "label": null
+   "label": "Human-AI Cocreation"
   },
   {
    "id": 6,
+   "members": [
+    "A5021946392",
+    "A5062848438",
+    "A5076515960",
+    "A5079709359",
+    "A5101464055"
+   ],
+   "label": "Prompt Engineering Behavior"
+  },
+  {
+   "id": 7,
    "members": [
     "A5000245557",
     "A5018695740",
@@ -314,18 +343,7 @@
     "A5043642408",
     "A5082327781"
    ],
-   "label": null
-  },
-  {
-   "id": 7,
-   "members": [
-    "A5033340039",
-    "A5068571749",
-    "A5073711680",
-    "A5076236865",
-    "A5113842620"
-   ],
-   "label": "University of Oklahoma"
+   "label": "Human-AI Cocreation"
   },
   {
    "id": 8,
@@ -336,57 +354,57 @@
     "A5037240885",
     "A5102766827"
    ],
-   "label": null
+   "label": "Generative AI Pricing"
   },
   {
    "id": 9,
-   "members": [
-    "A5016826392",
-    "A5025427198",
-    "A5038706435",
-    "A5082623545"
-   ],
-   "label": "Microsoft (United States)"
-  },
-  {
-   "id": 10,
    "members": [
     "A5023363425",
     "A5048955398",
     "A5101756484",
     "A5102882003"
    ],
-   "label": null
+   "label": "Prompt Engineering Behavior"
   },
   {
-   "id": 11,
+   "id": 10,
    "members": [
     "A5065332233",
     "A5078920586",
     "A5083108356",
     "A5086569853"
    ],
-   "label": "Goethe University Frankfurt"
+   "label": "Delegated Search"
   },
   {
-   "id": 12,
+   "id": 11,
    "members": [
     "A5080769371",
     "A5090470678",
     "A5100666806",
     "A5101761197"
    ],
-   "label": null
+   "label": "Generative AI Pricing"
   },
   {
-   "id": 13,
+   "id": 12,
    "members": [
     "A5015082848",
     "A5027923437",
     "A5084108666",
     "A5091288542"
    ],
-   "label": "Massachusetts Institute of Technology"
+   "label": "Delegated Search"
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5031120336",
+    "A5034406723",
+    "A5068182184",
+    "A5085378897"
+   ],
+   "label": "Prompt Engineering Behavior"
   },
   {
    "id": 14,
@@ -396,34 +414,34 @@
     "A5099101790",
     "A5099101791"
    ],
-   "label": "University of Applied Sciences Upper Austria"
+   "label": "Human-AI Cocreation"
   },
   {
    "id": 15,
-   "members": [
-    "A5006316120",
-    "A5084220255",
-    "A5091880648"
-   ],
-   "label": "Galgotias University"
-  },
-  {
-   "id": 16,
    "members": [
     "A5015185178",
     "A5068034013",
     "A5138279072"
    ],
-   "label": null
+   "label": "Human-AI Cocreation"
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5033340039",
+    "A5076236865",
+    "A5113842620"
+   ],
+   "label": "Generative AI Pricing"
   },
   {
    "id": 17,
    "members": [
-    "A5055504412",
-    "A5080242015",
-    "A5087902291"
+    "A5068853777",
+    "A5100737415",
+    "A5116335696"
    ],
-   "label": null
+   "label": "Prompt Engineering Behavior"
   },
   {
    "id": 18,
@@ -432,119 +450,141 @@
     "A5100914721",
     "A5121064546"
    ],
-   "label": "Korea University"
+   "label": "Generative AI Pricing"
   },
   {
    "id": 19,
    "members": [
-    "A5016796548",
-    "A5023660419"
+    "A5032631068",
+    "A5071900800"
    ],
-   "label": null
+   "label": "Human-AI Cocreation"
   },
   {
    "id": 20,
    "members": [
-    "A5032631068",
-    "A5071900800"
+    "A5016796548",
+    "A5023660419"
    ],
-   "label": null
+   "label": "Prompt Engineering Behavior"
   },
   {
    "id": 21,
    "members": [
-    "A5044193166",
-    "A5112468192"
+    "A5081745403",
+    "A5113175289"
    ],
-   "label": null
+   "label": "Generative AI Pricing"
   },
   {
    "id": 22,
    "members": [
-    "A5008576695",
-    "A5074872542"
+    "A5044193166",
+    "A5112468192"
    ],
-   "label": null
+   "label": "Generative AI Pricing"
   },
   {
    "id": 23,
    "members": [
-    "A5001275905",
-    "A5025167086"
+    "A5008576695",
+    "A5074872542"
    ],
-   "label": "University of Southern California"
+   "label": "Prompt Engineering Behavior"
   },
   {
    "id": 24,
    "members": [
-    "A5011824095",
-    "A5105410198"
+    "A5001275905",
+    "A5025167086"
    ],
-   "label": null
+   "label": "Delegated Search"
   },
   {
    "id": 25,
    "members": [
-    "A5022872779",
-    "A5047880634"
+    "A5055504412",
+    "A5087902291"
    ],
-   "label": null
+   "label": "Delegated Search"
   },
   {
    "id": 26,
    "members": [
-    "A5121676091"
+    "A5011824095",
+    "A5105410198"
    ],
-   "label": null
+   "label": "Generative AI Pricing"
   },
   {
    "id": 27,
    "members": [
-    "A5085100954"
+    "A5006316120"
    ],
-   "label": null
+   "label": "Prompt Engineering Behavior"
   },
   {
    "id": 28,
    "members": [
-    "A5000432642"
+    "A5121676091"
    ],
-   "label": null
+   "label": "Prompt Engineering Behavior"
   },
   {
    "id": 29,
    "members": [
-    "A5040589413"
+    "A5085100954"
    ],
-   "label": null
+   "label": "Human-AI Cocreation"
   },
   {
    "id": 30,
    "members": [
-    "A5043391973"
+    "A5000432642"
    ],
-   "label": null
+   "label": "Prompt Engineering Behavior"
   },
   {
    "id": 31,
    "members": [
-    "A5100659825"
+    "A5040589413"
    ],
-   "label": null
+   "label": "Prompt Engineering Behavior"
   },
   {
    "id": 32,
    "members": [
-    "A5054280906"
+    "A5100659825"
    ],
-   "label": null
+   "label": "Generative AI Pricing"
   },
   {
    "id": 33,
    "members": [
-    "A5002456669"
+    "A5062949747"
    ],
-   "label": null
+   "label": "Generative AI Pricing"
+  },
+  {
+   "id": 34,
+   "members": [
+    "A5047880634"
+   ],
+   "label": "Delegated Search"
+  },
+  {
+   "id": 35,
+   "members": [
+    "A5054280906"
+   ],
+   "label": "Delegated Search"
+  },
+  {
+   "id": 36,
+   "members": [
+    "A5025258782"
+   ],
+   "label": "Generative AI Pricing"
   }
  ],
  "coauthor_edges": [
@@ -617,16 +657,6 @@
    "A5005530463",
    "A5083877084",
    2
-  ],
-  [
-   "A5006316120",
-   "A5084220255",
-   12
-  ],
-  [
-   "A5006316120",
-   "A5091880648",
-   36
   ],
   [
    "A5007626895",
@@ -855,6 +885,11 @@
   ],
   [
    "A5016826392",
+   "A5061320164",
+   2
+  ],
+  [
+   "A5016826392",
    "A5082623545",
    5
   ],
@@ -894,11 +929,6 @@
    4
   ],
   [
-   "A5022872779",
-   "A5047880634",
-   5
-  ],
-  [
    "A5023363425",
    "A5048955398",
    2
@@ -917,6 +947,31 @@
    "A5025427198",
    "A5038706435",
    10
+  ],
+  [
+   "A5025427198",
+   "A5039419417",
+   1
+  ],
+  [
+   "A5025427198",
+   "A5054544784",
+   4
+  ],
+  [
+   "A5025427198",
+   "A5061320164",
+   5
+  ],
+  [
+   "A5025427198",
+   "A5061981740",
+   1
+  ],
+  [
+   "A5025427198",
+   "A5079460660",
+   1
   ],
   [
    "A5025427198",
@@ -961,6 +1016,11 @@
   [
    "A5026254083",
    "A5080346697",
+   1
+  ],
+  [
+   "A5026254083",
+   "A5117099262",
    1
   ],
   [
@@ -1019,6 +1079,26 @@
    7
   ],
   [
+   "A5031116483",
+   "A5117099262",
+   1
+  ],
+  [
+   "A5031120336",
+   "A5034406723",
+   4
+  ],
+  [
+   "A5031120336",
+   "A5068182184",
+   4
+  ],
+  [
+   "A5031120336",
+   "A5085378897",
+   1
+  ],
+  [
    "A5032594386",
    "A5082329468",
    13
@@ -1055,16 +1135,6 @@
   ],
   [
    "A5033340039",
-   "A5068571749",
-   2
-  ],
-  [
-   "A5033340039",
-   "A5073711680",
-   1
-  ],
-  [
-   "A5033340039",
    "A5076236865",
    2
   ],
@@ -1082,6 +1152,16 @@
    "A5033766968",
    "A5102766827",
    3
+  ],
+  [
+   "A5034406723",
+   "A5068182184",
+   7
+  ],
+  [
+   "A5034406723",
+   "A5085378897",
+   1
   ],
   [
    "A5035698539",
@@ -1105,8 +1185,18 @@
   ],
   [
    "A5038706435",
+   "A5039419417",
+   3
+  ],
+  [
+   "A5038706435",
    "A5051257652",
    2
+  ],
+  [
+   "A5038706435",
+   "A5054544784",
+   14
   ],
   [
    "A5038706435",
@@ -1115,8 +1205,43 @@
   ],
   [
    "A5038706435",
+   "A5061320164",
+   18
+  ],
+  [
+   "A5038706435",
+   "A5061981740",
+   6
+  ],
+  [
+   "A5038706435",
+   "A5079460660",
+   4
+  ],
+  [
+   "A5038706435",
    "A5082623545",
    2
+  ],
+  [
+   "A5039419417",
+   "A5054544784",
+   4
+  ],
+  [
+   "A5039419417",
+   "A5061320164",
+   3
+  ],
+  [
+   "A5039419417",
+   "A5061981740",
+   2
+  ],
+  [
+   "A5039419417",
+   "A5079460660",
+   3
   ],
   [
    "A5039548036",
@@ -1195,6 +1320,11 @@
   ],
   [
    "A5051257652",
+   "A5054544784",
+   1
+  ],
+  [
+   "A5051257652",
    "A5057330200",
    9
   ],
@@ -1219,9 +1349,24 @@
    2
   ],
   [
-   "A5055504412",
-   "A5080242015",
+   "A5054544784",
+   "A5057330200",
    1
+  ],
+  [
+   "A5054544784",
+   "A5061320164",
+   6
+  ],
+  [
+   "A5054544784",
+   "A5061981740",
+   2
+  ],
+  [
+   "A5054544784",
+   "A5079460660",
+   4
   ],
   [
    "A5055504412",
@@ -1252,6 +1397,26 @@
    "A5061319881",
    "A5076259865",
    12
+  ],
+  [
+   "A5061320164",
+   "A5061981740",
+   6
+  ],
+  [
+   "A5061320164",
+   "A5079460660",
+   4
+  ],
+  [
+   "A5061320164",
+   "A5082623545",
+   1
+  ],
+  [
+   "A5061981740",
+   "A5079460660",
+   2
   ],
   [
    "A5062848438",
@@ -1299,23 +1464,28 @@
    1
   ],
   [
+   "A5067680210",
+   "A5117099262",
+   1
+  ],
+  [
    "A5068034013",
    "A5138279072",
    1
   ],
   [
-   "A5068571749",
-   "A5073711680",
+   "A5068182184",
+   "A5085378897",
+   3
+  ],
+  [
+   "A5068853777",
+   "A5100737415",
    1
   ],
   [
-   "A5068571749",
-   "A5076236865",
-   1
-  ],
-  [
-   "A5068571749",
-   "A5113842620",
+   "A5068853777",
+   "A5116335696",
    1
   ],
   [
@@ -1324,19 +1494,14 @@
    32
   ],
   [
-   "A5072380083",
-   "A5102726663",
+   "A5071903693",
+   "A5117099262",
    2
   ],
   [
-   "A5073711680",
-   "A5076236865",
-   1
-  ],
-  [
-   "A5073711680",
-   "A5113842620",
-   1
+   "A5072380083",
+   "A5102726663",
+   2
   ],
   [
    "A5076236865",
@@ -1369,9 +1534,9 @@
    9
   ],
   [
-   "A5080242015",
-   "A5087902291",
-   1
+   "A5080346697",
+   "A5117099262",
+   2
   ],
   [
    "A5080769371",
@@ -1399,6 +1564,11 @@
    3
   ],
   [
+   "A5081745403",
+   "A5113175289",
+   2
+  ],
+  [
    "A5083108356",
    "A5086569853",
    2
@@ -1407,11 +1577,6 @@
    "A5084108666",
    "A5091288542",
    3
-  ],
-  [
-   "A5084220255",
-   "A5091880648",
-   62
   ],
   [
    "A5090470678",
@@ -1434,6 +1599,11 @@
    1
   ],
   [
+   "A5100737415",
+   "A5116335696",
+   1
+  ],
+  [
    "A5100914721",
    "A5121064546",
    2
@@ -1447,343 +1617,22 @@
  "paths": {},
  "people": [
   {
-   "id": "A5000868394",
-   "name": "Eaman Jahani",
-   "institution": "Massachusetts Institute of Technology",
-   "fit": {
-    "a1": 0.465,
-    "a2": 0.452,
-    "a3": 1.0,
-    "a4": 0.534,
-    "a5": 0.795
-   },
-   "fit_best": 1.0,
-   "aspects_covered": [
-    "a3",
-    "a5",
-    "a4",
-    "a1",
-    "a2"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2011,
-    "career_years": 14,
-    "recent_papers": 7,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 2005, then none until 2011; career counted from 2011"
-   },
-   "circle": 1,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4400943826",
-     "title": "As Generative Models Improve, People Adapt Their Prompts *",
-     "year": 2024,
-     "sim": 0.9
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4400868980",
-     "title": "As Generative Models Improve, We Must Adapt Our Prompts",
-     "year": 2024,
-     "sim": 0.789
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4406212905",
-     "title": "The Power of Meta-Prediction Accuracy: Leveraging Predictions of Others' Predictions to Enhance Collective and Individual Intelligence",
-     "year": 2025,
-     "sim": 0.728
-    }
-   ]
-  },
-  {
-   "id": "A5005530463",
-   "name": "Mary Lou Maher",
-   "institution": "The University of Sydney",
-   "fit": {
-    "a1": 0.676,
-    "a2": 0.508,
-    "a3": 0.903,
-    "a4": 1.0,
-    "a5": 0.771
-   },
-   "fit_best": 1.0,
-   "aspects_covered": [
-    "a4",
-    "a3",
-    "a5",
-    "a1",
-    "a2"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1981,
-    "career_years": 44,
-    "recent_papers": 30,
-    "last_author_share": 0.5,
-    "supervises": 4,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 1973, then none until 1981; career counted from 1981"
-   },
-   "circle": 2,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a4",
-     "work_id": "W4414475875",
-     "title": "An Exploration of Mental Models of AI in Human–AI Co-Creativity: A Framework and Insights",
-     "year": 2025,
-     "sim": 0.873
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4408061738",
-     "title": "Agent-Centric Projection of Prompting Techniques and Implications for Synthetic Training Data for Large Language Models",
-     "year": 2025,
-     "sim": 0.843
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4417121732",
-     "title": "Introduction to the Special Issue on Human-Centric Generative AI",
-     "year": 2025,
-     "sim": 0.808
-    }
-   ]
-  },
-  {
-   "id": "A5006316120",
-   "name": "Ajantha Devi Vairamani",
-   "institution": null,
-   "fit": {
-    "a2": 0.419,
-    "a3": 1.0,
-    "a4": 0.535,
-    "a5": 0.662
-   },
-   "fit_best": 1.0,
-   "aspects_covered": [
-    "a3",
-    "a5",
-    "a4",
-    "a2"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2021,
-    "career_years": 4,
-    "recent_papers": 30,
-    "last_author_share": 0.04,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 15,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4412592768",
-     "title": "Future trends in large language models and prompt engineering",
-     "year": 2025,
-     "sim": 0.878
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4412592784",
-     "title": "Tools and platforms for prompt engineering",
-     "year": 2025,
-     "sim": 0.752
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4412590548",
-     "title": "Familiarity with effective prompt design and process",
-     "year": 2025,
-     "sim": 0.75
-    }
-   ]
-  },
-  {
-   "id": "A5012908746",
-   "name": "Benjamin S. Manning",
-   "institution": "Massachusetts Institute of Technology",
-   "fit": {
-    "a1": 0.587,
-    "a2": 0.484,
-    "a3": 1.0,
-    "a4": 0.526,
-    "a5": 0.794
-   },
-   "fit_best": 1.0,
-   "aspects_covered": [
-    "a3",
-    "a5",
-    "a1",
-    "a4",
-    "a2"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2021,
-    "career_years": 4,
-    "recent_papers": 12,
-    "last_author_share": 0.42,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 2013, then none until 2021; career counted from 2021"
-   },
-   "circle": 1,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4400943826",
-     "title": "As Generative Models Improve, People Adapt Their Prompts *",
-     "year": 2024,
-     "sim": 0.9
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4400868980",
-     "title": "As Generative Models Improve, We Must Adapt Our Prompts",
-     "year": 2024,
-     "sim": 0.789
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4416085266",
-     "title": "The Coasean Singularity? Demand, Supply, and Market Design with AI Agents",
-     "year": 2025,
-     "sim": 0.757
-    }
-   ]
-  },
-  {
-   "id": "A5016796548",
-   "name": "Kyle McDonell",
-   "institution": null,
-   "fit": {
-    "a3": 1.0,
-    "a4": 0.491,
-    "a5": 0.567
-   },
-   "fit_best": 1.0,
-   "aspects_covered": [
-    "a3",
-    "a5",
-    "a4"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2021,
-    "career_years": 4,
-    "recent_papers": 1,
-    "last_author_share": 0.4,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 19,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W3130319171",
-     "title": "Prompt Programming for Large Language Models: Beyond the Few-Shot Paradigm",
-     "year": 2021,
-     "sim": 0.877
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4388488609",
-     "title": "Role play with large language models",
-     "year": 2023,
-     "sim": 0.749
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W3129207008",
-     "title": "Multiversal views on language models",
-     "year": 2021,
-     "sim": 0.749
-    }
-   ]
-  },
-  {
-   "id": "A5023660419",
-   "name": "Laria Reynolds",
-   "institution": "University of Michigan",
-   "fit": {
-    "a3": 1.0,
-    "a4": 0.491,
-    "a5": 0.567
-   },
-   "fit_best": 1.0,
-   "aspects_covered": [
-    "a3",
-    "a5",
-    "a4"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2021,
-    "career_years": 4,
-    "recent_papers": 1,
-    "last_author_share": 0.4,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 19,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W3130319171",
-     "title": "Prompt Programming for Large Language Models: Beyond the Few-Shot Paradigm",
-     "year": 2021,
-     "sim": 0.877
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4388488609",
-     "title": "Role play with large language models",
-     "year": 2023,
-     "sim": 0.749
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W3129207008",
-     "title": "Multiversal views on language models",
-     "year": 2021,
-     "sim": 0.749
-    }
-   ]
-  },
-  {
    "id": "A5027814433",
    "name": "Mohammed Alsobay",
-   "institution": "Microsoft (United States)",
+   "institution": "Massachusetts Institute of Technology",
    "fit": {
-    "a1": 0.558,
-    "a2": 0.504,
-    "a3": 1.0,
-    "a4": 0.841,
-    "a5": 0.846
+    "a1": 0.438,
+    "a3": 0.954,
+    "a4": 0.721,
+    "a5": 0.726
    },
-   "fit_best": 1.0,
+   "fit_best": 0.954,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5",
     "a4",
-    "a1",
-    "a2"
+    "a1"
    ],
    "band": "early",
    "seniority": {
@@ -1822,167 +1671,98 @@
    ]
   },
   {
-   "id": "A5032631068",
-   "name": "Solange Margarido",
-   "institution": "University of Coimbra",
+   "id": "A5012908746",
+   "name": "Benjamin S. Manning",
+   "institution": "Massachusetts Institute of Technology",
    "fit": {
-    "a1": 0.68,
-    "a2": 0.417,
-    "a3": 0.67,
-    "a4": 1.0,
-    "a5": 0.701
+    "a1": 0.467,
+    "a3": 0.95,
+    "a4": 0.406,
+    "a5": 0.674
    },
-   "fit_best": 1.0,
+   "fit_best": 0.95,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a3",
+    "a5",
+    "a1",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 12,
+    "last_author_share": 0.42,
+    "supervises": 1,
+    "orcid_title": "PhD Student",
+    "note": "possible merged profile: 1 paper(s) in 2013, then none until 2021; career counted from 2021"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4400943826",
+     "title": "As Generative Models Improve, People Adapt Their Prompts *",
+     "year": 2024,
+     "sim": 0.9
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4400868980",
+     "title": "As Generative Models Improve, We Must Adapt Our Prompts",
+     "year": 2024,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416085266",
+     "title": "The Coasean Singularity? Demand, Supply, and Market Design with AI Agents",
+     "year": 2025,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5138279072",
+   "name": "Hui Wang",
+   "institution": "University of Duisburg-Essen",
+   "fit": {
+    "a1": 0.474,
+    "a2": 0.434,
+    "a3": 0.491,
+    "a4": 0.949,
+    "a5": 0.539
+   },
+   "fit_best": 0.949,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a5",
-    "a1",
     "a3",
+    "a1",
     "a2"
    ],
    "band": "early",
    "seniority": {
-    "first_year": 2019,
-    "career_years": 6,
-    "recent_papers": 4,
-    "last_author_share": 0.4,
+    "first_year": 2025,
+    "career_years": 0,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 20,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a4",
-     "work_id": "W4396832390",
-     "title": "A User-centered Framework for Human-AI Co-creativity",
-     "year": 2024,
-     "sim": 0.863
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W7115317671",
-     "title": "Customizing the balance between user and system agency in human-AI co-creative processes",
-     "year": 2024,
-     "sim": 0.777
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4414083113",
-     "title": "Boosting Mixed-Initiative Co-Creativity in Game Design: A Tutorial",
+     "work_id": "W4415256786",
+     "title": "Exploring Collaboration Patterns and Strategies in Human-AI Co-creation through the Lens of Agency: A Scoping Review of the Top-tier HCI Literature",
      "year": 2025,
-     "sim": 0.732
-    }
-   ]
-  },
-  {
-   "id": "A5038706435",
-   "name": "Sean Rintel",
-   "institution": "Microsoft Research (United Kingdom)",
-   "fit": {
-    "a1": 0.639,
-    "a2": 0.582,
-    "a3": 1.0,
-    "a4": 0.855,
-    "a5": 0.853
-   },
-   "fit_best": 1.0,
-   "aspects_covered": [
-    "a3",
-    "a4",
-    "a5",
-    "a1",
-    "a2"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1997,
-    "career_years": 28,
-    "recent_papers": 30,
-    "last_author_share": 0.59,
-    "supervises": 6,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 9,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4411505876",
-     "title": "Dynamic Prompt Middleware: Contextual Prompt Refinement Controls for Comprehension Tasks",
-     "year": 2025,
-     "sim": 0.863
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4396832139",
-     "title": "The Metacognitive Demands and Opportunities of Generative AI",
-     "year": 2024,
-     "sim": 0.823
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4401683284",
-     "title": "Productivity implications for generative AI role-based prompts as a networked hermeneutic",
-     "year": 2024,
-     "sim": 0.816
-    }
-   ]
-  },
-  {
-   "id": "A5042140998",
-   "name": "Jeba Rezwana",
-   "institution": "Towson University",
-   "fit": {
-    "a1": 0.607,
-    "a2": 0.487,
-    "a3": 0.807,
-    "a4": 1.0,
-    "a5": 0.704
-   },
-   "fit_best": 1.0,
-   "aspects_covered": [
-    "a4",
-    "a3",
-    "a5",
-    "a1",
-    "a2"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2020,
-    "career_years": 5,
-    "recent_papers": 19,
-    "last_author_share": 0.22,
-    "supervises": 3,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 2,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a4",
-     "work_id": "W4414475875",
-     "title": "An Exploration of Mental Models of AI in Human–AI Co-Creativity: A Framework and Insights",
-     "year": 2025,
-     "sim": 0.873
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W7239617531",
-     "title": "Conceptual Models as a Basis for a Framework for Exploring Mental Models of Co-Creative AI",
-     "year": 2024,
-     "sim": 0.795
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W7107860002",
-     "title": "Human-AI Co-Creation: A New Interaction Paradigm for Human-AI Interaction",
-     "year": 2025,
-     "sim": 0.777
+     "sim": 0.867
     }
    ]
   },
@@ -1991,19 +1771,18 @@
    "name": "Siddharth Suri",
    "institution": "Microsoft (United States)",
    "fit": {
-    "a1": 0.758,
-    "a2": 0.455,
-    "a3": 1.0,
-    "a4": 0.7,
-    "a5": 0.899
+    "a1": 0.638,
+    "a3": 0.946,
+    "a4": 0.58,
+    "a5": 0.779
    },
-   "fit_best": 1.0,
+   "fit_best": 0.946,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5",
     "a1",
-    "a4",
-    "a2"
+    "a4"
    ],
    "band": "senior",
    "seniority": {
@@ -2042,35 +1821,124 @@
    ]
   },
   {
-   "id": "A5071900800",
-   "name": "Caterina Moruzzi",
-   "institution": "University of Edinburgh",
+   "id": "A5102882003",
+   "name": "Luo Jie",
+   "institution": null,
    "fit": {
-    "a1": 0.673,
-    "a2": 0.667,
-    "a3": 0.652,
-    "a4": 1.0,
-    "a5": 0.617
+    "a3": 0.937,
+    "a5": 0.667
    },
-   "fit_best": 1.0,
+   "fit_best": 0.937,
+   "whole_rank": null,
    "aspects_covered": [
-    "a4",
-    "a1",
-    "a2",
     "a3",
     "a5"
    ],
-   "band": "mid",
+   "band": "early",
    "seniority": {
-    "first_year": 2016,
-    "career_years": 9,
-    "recent_papers": 12,
-    "last_author_share": 0.3,
-    "supervises": 1,
+    "first_year": 2023,
+    "career_years": 2,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 20,
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4327810025",
+     "title": "A Prompt Log Analysis of Text-to-Image Generation Systems",
+     "year": 2023,
+     "sim": 0.864
+    }
+   ]
+  },
+  {
+   "id": "A5005530463",
+   "name": "Mary Lou Maher",
+   "institution": "The University of Sydney",
+   "fit": {
+    "a1": 0.556,
+    "a3": 0.783,
+    "a4": 0.922,
+    "a5": 0.651
+   },
+   "fit_best": 0.922,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a5",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1981,
+    "career_years": 44,
+    "recent_papers": 40,
+    "last_author_share": 0.52,
+    "supervises": 8,
+    "orcid_title": "Professor",
+    "note": "possible merged profile: 1 paper(s) in 1973, then none until 1981; career counted from 1981"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4414475875",
+     "title": "An Exploration of Mental Models of AI in Human–AI Co-Creativity: A Framework and Insights",
+     "year": 2025,
+     "sim": 0.873
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4408061738",
+     "title": "Agent-Centric Projection of Prompting Techniques and Implications for Synthetic Training Data for Large Language Models",
+     "year": 2025,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4417121732",
+     "title": "Introduction to the Special Issue on Human-Centric Generative AI",
+     "year": 2025,
+     "sim": 0.808
+    }
+   ]
+  },
+  {
+   "id": "A5032631068",
+   "name": "Solange Margarido",
+   "institution": "University of Coimbra",
+   "fit": {
+    "a1": 0.56,
+    "a3": 0.55,
+    "a4": 0.911,
+    "a5": 0.581
+   },
+   "fit_best": 0.911,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a4",
+    "a5",
+    "a1",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 4,
+    "last_author_share": 0.4,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -2081,39 +1949,144 @@
      "sim": 0.863
     },
     {
-     "aspect": "a1",
-     "work_id": "W4417513370",
-     "title": "From “Can AI Be Creative?” to “What Is the Value of Integrating AI into Creative Processes?”",
-     "year": 2025,
-     "sim": 0.77
+     "aspect": "a5",
+     "work_id": "W7115317671",
+     "title": "Customizing the balance between user and system agency in human-AI co-creative processes",
+     "year": 2024,
+     "sim": 0.777
     },
     {
-     "aspect": "a2",
-     "work_id": "W4213302122",
-     "title": "Climbing the Ladder: How Agents Reach Counterfactual Thinking",
-     "year": 2022,
-     "sim": 0.802
+     "aspect": "a1",
+     "work_id": "W4414083113",
+     "title": "Boosting Mixed-Initiative Co-Creativity in Game Design: A Tutorial",
+     "year": 2025,
+     "sim": 0.732
+    }
+   ]
+  },
+  {
+   "id": "A5000868394",
+   "name": "Eaman Jahani",
+   "institution": "Massachusetts Institute of Technology",
+   "fit": {
+    "a3": 0.91,
+    "a4": 0.414,
+    "a5": 0.675
+   },
+   "fit_best": 0.91,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a3",
+    "a5",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 7,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": "possible merged profile: 1 paper(s) in 2005, then none until 2011; career counted from 2011"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4400943826",
+     "title": "As Generative Models Improve, People Adapt Their Prompts *",
+     "year": 2024,
+     "sim": 0.9
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4400868980",
+     "title": "As Generative Models Improve, We Must Adapt Our Prompts",
+     "year": 2024,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4406212905",
+     "title": "The Power of Meta-Prediction Accuracy: Leveraging Predictions of Others' Predictions to Enhance Collective and Individual Intelligence",
+     "year": 2025,
+     "sim": 0.728
+    }
+   ]
+  },
+  {
+   "id": "A5042140998",
+   "name": "Jeba Rezwana",
+   "institution": "Towson University",
+   "fit": {
+    "a1": 0.487,
+    "a3": 0.687,
+    "a4": 0.908,
+    "a5": 0.584
+   },
+   "fit_best": 0.908,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a5",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 19,
+    "last_author_share": 0.22,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4414475875",
+     "title": "An Exploration of Mental Models of AI in Human–AI Co-Creativity: A Framework and Insights",
+     "year": 2025,
+     "sim": 0.873
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7239617531",
+     "title": "Conceptual Models as a Basis for a Framework for Exploring Mental Models of Co-Creative AI",
+     "year": 2024,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W7107860002",
+     "title": "Human-AI Co-Creation: A New Interaction Paradigm for Human-AI Interaction",
+     "year": 2025,
+     "sim": 0.777
     }
    ]
   },
   {
    "id": "A5072380083",
    "name": "David Holtz",
-   "institution": "OpenAI (United States)",
+   "institution": "Massachusetts Institute of Technology",
    "fit": {
-    "a1": 0.698,
-    "a2": 0.445,
-    "a3": 1.0,
-    "a4": 0.664,
-    "a5": 0.835
+    "a1": 0.578,
+    "a3": 0.907,
+    "a4": 0.544,
+    "a5": 0.715
    },
-   "fit_best": 1.0,
+   "fit_best": 0.907,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5",
     "a1",
-    "a4",
-    "a2"
+    "a4"
    ],
    "band": "mid",
    "seniority": {
@@ -2122,7 +2095,7 @@
     "recent_papers": 9,
     "last_author_share": 0.44,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": "possible merged profile: 2 paper(s) in 1980, then none until 2011; career counted from 2011"
    },
    "circle": 1,
@@ -2152,149 +2125,281 @@
    ]
   },
   {
-   "id": "A5102882003",
-   "name": "Luo Jie",
-   "institution": null,
+   "id": "A5038706435",
+   "name": "Sean Rintel",
+   "institution": "Microsoft Research (United Kingdom)",
    "fit": {
-    "a1": 0.442,
-    "a3": 1.0,
-    "a5": 0.787
+    "a1": 0.519,
+    "a2": 0.462,
+    "a3": 0.9,
+    "a4": 0.735,
+    "a5": 0.733
    },
-   "fit_best": 1.0,
+   "fit_best": 0.9,
+   "whole_rank": 1,
    "aspects_covered": [
     "a3",
+    "a4",
     "a5",
-    "a1"
+    "a1",
+    "a2"
    ],
-   "band": "early",
+   "band": "senior",
    "seniority": {
-    "first_year": 2023,
-    "career_years": 2,
-    "recent_papers": 1,
-    "last_author_share": 0.0,
-    "supervises": 0,
+    "first_year": 1997,
+    "career_years": 28,
+    "recent_papers": 37,
+    "last_author_share": 0.42,
+    "supervises": 8,
     "orcid_title": null,
     "note": null
    },
-   "circle": 10,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a3",
-     "work_id": "W4327810025",
-     "title": "A Prompt Log Analysis of Text-to-Image Generation Systems",
-     "year": 2023,
-     "sim": 0.864
-    }
-   ]
-  },
-  {
-   "id": "A5138279072",
-   "name": "Hui Wang",
-   "institution": "University of Duisburg-Essen",
-   "fit": {
-    "a1": 0.594,
-    "a2": 0.554,
-    "a3": 0.611,
-    "a4": 1.0,
-    "a5": 0.659
-   },
-   "fit_best": 1.0,
-   "aspects_covered": [
-    "a4",
-    "a5",
-    "a3",
-    "a1",
-    "a2"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2025,
-    "career_years": 0,
-    "recent_papers": 1,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 16,
-   "conflict": null,
-   "evidence": [
+     "work_id": "W4411505876",
+     "title": "Dynamic Prompt Middleware: Contextual Prompt Refinement Controls for Comprehension Tasks",
+     "year": 2025,
+     "sim": 0.863
+    },
     {
      "aspect": "a4",
-     "work_id": "W4415256786",
-     "title": "Exploring Collaboration Patterns and Strategies in Human-AI Co-creation through the Lens of Agency: A Scoping Review of the Top-tier HCI Literature",
-     "year": 2025,
-     "sim": 0.867
-    }
-   ]
-  },
-  {
-   "id": "A5062848438",
-   "name": "Young‐Ho Kim",
-   "institution": "NAVER Cloud (South Korea)",
-   "fit": {
-    "a1": 0.452,
-    "a2": 0.446,
-    "a3": 0.986,
-    "a4": 0.682,
-    "a5": 0.754
-   },
-   "fit_best": 0.986,
-   "aspects_covered": [
-    "a3",
-    "a5",
-    "a4",
-    "a1",
-    "a2"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2017,
-    "career_years": 8,
-    "recent_papers": 29,
-    "last_author_share": 0.31,
-    "supervises": 4,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 4,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4396833505",
-     "title": "EvalLM: Interactive Evaluation of Large Language Model Prompts on User-Defined Criteria",
+     "work_id": "W4396832139",
+     "title": "The Metacognitive Demands and Opportunities of Generative AI",
      "year": 2024,
-     "sim": 0.859
+     "sim": 0.823
     },
     {
      "aspect": "a5",
-     "work_id": "W4396219010",
-     "title": "Leveraging Large Language Models to Power Chatbots for Collecting User Self-Reported Data",
+     "work_id": "W4401683284",
+     "title": "Productivity implications for generative AI role-based prompts as a networked hermeneutic",
      "year": 2024,
-     "sim": 0.798
+     "sim": 0.816
+    }
+   ]
+  },
+  {
+   "id": "A5006316120",
+   "name": "Ajantha Devi Vairamani",
+   "institution": null,
+   "fit": {
+    "a3": 0.892,
+    "a4": 0.415,
+    "a5": 0.542
+   },
+   "fit_best": 0.892,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a3",
+    "a5",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 44,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 27,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4412592768",
+     "title": "Future trends in large language models and prompt engineering",
+     "year": 2025,
+     "sim": 0.878
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4412592784",
+     "title": "Tools and platforms for prompt engineering",
+     "year": 2025,
+     "sim": 0.752
     },
     {
      "aspect": "a4",
-     "work_id": "W4396831908",
-     "title": "DiaryMate: Understanding User Perceptions and Experience in Human-AI Collaboration for Personal Journaling",
+     "work_id": "W4412590548",
+     "title": "Familiarity with effective prompt design and process",
+     "year": 2025,
+     "sim": 0.75
+    }
+   ]
+  },
+  {
+   "id": "A5071900800",
+   "name": "Caterina Moruzzi",
+   "institution": "University of Edinburgh",
+   "fit": {
+    "a1": 0.553,
+    "a2": 0.547,
+    "a3": 0.532,
+    "a4": 0.89,
+    "a5": 0.497
+   },
+   "fit_best": 0.89,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a2",
+    "a3",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 12,
+    "last_author_share": 0.3,
+    "supervises": 1,
+    "orcid_title": "Chancellor's Fellow",
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4396832390",
+     "title": "A User-centered Framework for Human-AI Co-creativity",
      "year": 2024,
-     "sim": 0.772
+     "sim": 0.863
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4417513370",
+     "title": "From “Can AI Be Creative?” to “What Is the Value of Integrating AI into Creative Processes?”",
+     "year": 2025,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4213302122",
+     "title": "Climbing the Ladder: How Agents Reach Counterfactual Thinking",
+     "year": 2022,
+     "sim": 0.802
+    }
+   ]
+  },
+  {
+   "id": "A5016796548",
+   "name": "Kyle McDonell",
+   "institution": null,
+   "fit": {
+    "a3": 0.88,
+    "a5": 0.447
+   },
+   "fit_best": 0.88,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a3",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 1,
+    "last_author_share": 0.4,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3130319171",
+     "title": "Prompt Programming for Large Language Models: Beyond the Few-Shot Paradigm",
+     "year": 2021,
+     "sim": 0.877
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4388488609",
+     "title": "Role play with large language models",
+     "year": 2023,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3129207008",
+     "title": "Multiversal views on language models",
+     "year": 2021,
+     "sim": 0.81
+    }
+   ]
+  },
+  {
+   "id": "A5023660419",
+   "name": "Laria Reynolds",
+   "institution": "University of Michigan",
+   "fit": {
+    "a3": 0.88,
+    "a5": 0.447
+   },
+   "fit_best": 0.88,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a3",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 1,
+    "last_author_share": 0.4,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3130319171",
+     "title": "Prompt Programming for Large Language Models: Beyond the Few-Shot Paradigm",
+     "year": 2021,
+     "sim": 0.877
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4388488609",
+     "title": "Role play with large language models",
+     "year": 2023,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3129207008",
+     "title": "Multiversal views on language models",
+     "year": 2021,
+     "sim": 0.81
     }
    ]
   },
   {
    "id": "A5016826392",
    "name": "Ian Drosos",
-   "institution": "Autodesk (Canada)",
+   "institution": "Microsoft Research (United Kingdom)",
    "fit": {
-    "a1": 0.562,
-    "a3": 0.98,
-    "a4": 0.802,
-    "a5": 0.835
+    "a1": 0.442,
+    "a3": 0.86,
+    "a4": 0.682,
+    "a5": 0.715
    },
-   "fit_best": 0.98,
+   "fit_best": 0.86,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5",
@@ -2308,10 +2413,10 @@
     "recent_papers": 12,
     "last_author_share": 0.07,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Member of Technical Staff",
     "note": null
    },
-   "circle": 9,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -2340,15 +2445,16 @@
   {
    "id": "A5025427198",
    "name": "Advait Sarkar",
-   "institution": "Microsoft (United States)",
+   "institution": "University of Cambridge",
    "fit": {
-    "a1": 0.595,
-    "a2": 0.558,
-    "a3": 0.971,
-    "a4": 0.839,
-    "a5": 0.801
+    "a1": 0.475,
+    "a2": 0.438,
+    "a3": 0.851,
+    "a4": 0.719,
+    "a5": 0.681
    },
-   "fit_best": 0.971,
+   "fit_best": 0.851,
+   "whole_rank": 1,
    "aspects_covered": [
     "a3",
     "a4",
@@ -2360,13 +2466,13 @@
    "seniority": {
     "first_year": 2014,
     "career_years": 11,
-    "recent_papers": 30,
-    "last_author_share": 0.17,
+    "recent_papers": 37,
+    "last_author_share": 0.18,
     "supervises": 3,
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -2393,72 +2499,18 @@
    ]
   },
   {
-   "id": "A5121676091",
-   "name": "Le Quang Bao Khanh",
-   "institution": null,
-   "fit": {
-    "a1": 0.475,
-    "a2": 0.57,
-    "a3": 0.969,
-    "a4": 0.704,
-    "a5": 0.794
-   },
-   "fit_best": 0.969,
-   "aspects_covered": [
-    "a3",
-    "a5",
-    "a4",
-    "a2",
-    "a1"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2024,
-    "career_years": 1,
-    "recent_papers": 13,
-    "last_author_share": null,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 26,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W7117654619",
-     "title": "Keeping GenAI in Check: How Monitoring Accountability in Detecting Illogical Responses from Generative AI (Study 3)",
-     "year": 2025,
-     "sim": 0.843
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W7117784544",
-     "title": "Keeping GenAI in Check: How Monitoring Accountability in Detecting Illogical Responses from Generative AI - Study 4",
-     "year": 2025,
-     "sim": 0.799
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W7117652455",
-     "title": "Keeping GenAI in Check: How Monitoring Accountability in Detecting Illogical Responses from Generative AI - Study 5",
-     "year": 2025,
-     "sim": 0.776
-    }
-   ]
-  },
-  {
    "id": "A5071903693",
    "name": "Janet Frances Rafner",
-   "institution": "University of Southern Denmark",
+   "institution": "Aarhus University",
    "fit": {
-    "a1": 0.613,
-    "a2": 0.554,
-    "a3": 0.769,
-    "a4": 0.963,
-    "a5": 0.758
+    "a1": 0.493,
+    "a2": 0.434,
+    "a3": 0.649,
+    "a4": 0.843,
+    "a5": 0.638
    },
-   "fit_best": 0.963,
+   "fit_best": 0.843,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -2471,9 +2523,9 @@
     "first_year": 2017,
     "career_years": 8,
     "recent_papers": 25,
-    "last_author_share": 0.1,
+    "last_author_share": 0.08,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Steering Comitte Advisor",
     "note": null
    },
    "circle": 5,
@@ -2505,11 +2557,12 @@
   {
    "id": "A5086569853",
    "name": "Niklas Hahn",
-   "institution": "Institute of Science and Technology Austria",
+   "institution": "Goethe University Frankfurt",
    "fit": {
-    "a2": 0.963
+    "a2": 0.843
    },
-   "fit_best": 0.963,
+   "fit_best": 0.843,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2523,7 +2576,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2535,17 +2588,17 @@
     },
     {
      "aspect": "a2",
-     "work_id": "W4399852899",
-     "title": "Delegated online search",
-     "year": 2024,
-     "sim": 0.82
-    },
-    {
-     "aspect": "a2",
      "work_id": "W4280611092",
      "title": "Algorithms for bayesian persuasion and delegated search",
      "year": 2022,
      "sim": 0.819
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W2957684685",
+     "title": "The secretary recommendation problem",
+     "year": 2022,
+     "sim": 0.75
     }
    ]
   },
@@ -2554,19 +2607,14 @@
    "name": "Christos Nicolaides",
    "institution": "University of Cyprus",
    "fit": {
-    "a1": 0.519,
-    "a2": 0.42,
-    "a3": 0.959,
-    "a4": 0.504,
-    "a5": 0.813
+    "a3": 0.839,
+    "a5": 0.693
    },
-   "fit_best": 0.959,
+   "fit_best": 0.839,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
-    "a5",
-    "a1",
-    "a4",
-    "a2"
+    "a5"
    ],
    "band": "senior",
    "seniority": {
@@ -2575,8 +2623,8 @@
     "recent_papers": 11,
     "last_author_share": 0.38,
     "supervises": 4,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Lecturer (US eq to Assistant Professor)",
+    "note": "ORCID title 'Lecturer (US eq to Assistant Professor)' does not fit a senior band; the profile may merge two people"
    },
    "circle": 1,
    "conflict": null,
@@ -2596,11 +2644,11 @@
      "sim": 0.789
     },
     {
-     "aspect": "a1",
-     "work_id": "W3214008123",
-     "title": "Promoting Physical Activity Through Prosocial Incentives on Mobile Platforms",
+     "aspect": "a3",
+     "work_id": "W3181929805",
+     "title": "Uncovering the fragility of large-scale engineering projects",
      "year": 2021,
-     "sim": 0.701
+     "sim": 0.653
     }
    ]
   },
@@ -2609,13 +2657,12 @@
    "name": "Martin Hoefer",
    "institution": "RWTH Aachen University",
    "fit": {
-    "a2": 0.953,
-    "a3": 0.401
+    "a2": 0.833
    },
-   "fit_best": 0.953,
+   "fit_best": 0.833,
+   "whole_rank": null,
    "aspects_covered": [
-    "a2",
-    "a3"
+    "a2"
    ],
    "band": "senior",
    "seniority": {
@@ -2627,7 +2674,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2638,18 +2685,18 @@
      "sim": 0.862
     },
     {
-     "aspect": "a3",
-     "work_id": "W4413857315",
-     "title": "Persuading Agents in Opinion Formation Games",
-     "year": 2025,
-     "sim": 0.737
+     "aspect": "a2",
+     "work_id": "W7109984531",
+     "title": "Designing Exploration Contracts",
+     "year": 2024,
+     "sim": 0.807
     },
     {
      "aspect": "a2",
-     "work_id": "W4399852899",
-     "title": "Delegated online search",
-     "year": 2024,
-     "sim": 0.82
+     "work_id": "W4413857315",
+     "title": "Persuading Agents in Opinion Formation Games",
+     "year": 2025,
+     "sim": 0.756
     }
    ]
   },
@@ -2658,9 +2705,10 @@
    "name": "Conrad Schecker",
    "institution": "Goethe University Frankfurt",
    "fit": {
-    "a2": 0.953
+    "a2": 0.833
    },
-   "fit_best": 0.953,
+   "fit_best": 0.833,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2674,7 +2722,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2683,13 +2731,6 @@
      "title": "Delegated Online Search",
      "year": 2023,
      "sim": 0.862
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4399852899",
-     "title": "Delegated online search",
-     "year": 2024,
-     "sim": 0.82
     },
     {
      "aspect": "a2",
@@ -2703,30 +2744,29 @@
   {
    "id": "A5080346697",
    "name": "Jacob Friis Sherson",
-   "institution": "University of Copenhagen",
+   "institution": "Aarhus University",
    "fit": {
-    "a1": 0.608,
-    "a2": 0.469,
-    "a3": 0.904,
-    "a4": 0.913,
-    "a5": 0.774
+    "a1": 0.488,
+    "a3": 0.784,
+    "a4": 0.793,
+    "a5": 0.654
    },
-   "fit_best": 0.913,
+   "fit_best": 0.793,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
     "a5",
-    "a1",
-    "a2"
+    "a1"
    ],
    "band": "senior",
    "seniority": {
     "first_year": 2003,
     "career_years": 22,
-    "recent_papers": 30,
-    "last_author_share": 0.48,
-    "supervises": 2,
-    "orcid_title": null,
+    "recent_papers": 35,
+    "last_author_share": 0.55,
+    "supervises": 5,
+    "orcid_title": "VIP, Professor",
     "note": null
    },
    "circle": 5,
@@ -2756,55 +2796,56 @@
    ]
   },
   {
-   "id": "A5082623545",
-   "name": "Carina Negreanu",
-   "institution": "Microsoft (United States)",
+   "id": "A5054544784",
+   "name": "Abigail J. Sellen",
+   "institution": "Microsoft Research (United Kingdom)",
    "fit": {
-    "a1": 0.506,
-    "a3": 0.9,
-    "a4": 0.677,
-    "a5": 0.811
+    "a1": 0.51,
+    "a3": 0.724,
+    "a4": 0.792,
+    "a5": 0.698
    },
-   "fit_best": 0.9,
+   "fit_best": 0.792,
+   "whole_rank": 5,
    "aspects_covered": [
+    "a4",
     "a3",
     "a5",
-    "a4",
     "a1"
    ],
-   "band": "mid",
+   "band": "senior",
    "seniority": {
-    "first_year": 2014,
-    "career_years": 11,
-    "recent_papers": 13,
-    "last_author_share": 0.06,
-    "supervises": 0,
+    "first_year": 1986,
+    "career_years": 39,
+    "recent_papers": 11,
+    "last_author_share": 0.35,
+    "supervises": 2,
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
+     "aspect": "a4",
+     "work_id": "W4400119374",
+     "title": "The Rise of the AI Co-Pilot: Lessons for Design from Aviation and Beyond",
+     "year": 2024,
+     "sim": 0.847
+    },
+    {
      "aspect": "a3",
-     "work_id": "W4390437479",
-     "title": "Participatory prompting: a user-centric research method for eliciting AI assistance opportunities in knowledge workflows",
-     "year": 2023,
-     "sim": 0.848
+     "work_id": "W4396832139",
+     "title": "The Metacognitive Demands and Opportunities of Generative AI",
+     "year": 2024,
+     "sim": 0.833
     },
     {
      "aspect": "a5",
-     "work_id": "W4399913584",
-     "title": "\"It's like a rubber duck that talks back\": Understanding Generative AI-Assisted Data Analysis Workflows through a Participatory Prompting Study",
+     "work_id": "W4403430763",
+     "title": "Ironies of Generative AI: Understanding and Mitigating Productivity Loss in Human-AI Interaction",
      "year": 2024,
-     "sim": 0.804
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4400375663",
-     "title": "Improving Steering and Verification in AI-Assisted Data Analysis with Interactive Task Decomposition",
-     "year": 2024,
-     "sim": 0.702
+     "sim": 0.814
     }
    ]
   },
@@ -2813,31 +2854,30 @@
    "name": "Michael Vössing",
    "institution": "Karlsruhe Institute of Technology",
    "fit": {
-    "a1": 0.496,
-    "a2": 0.624,
-    "a3": 0.719,
-    "a4": 0.892,
-    "a5": 0.645
+    "a2": 0.504,
+    "a3": 0.599,
+    "a4": 0.772,
+    "a5": 0.525
    },
-   "fit_best": 0.892,
+   "fit_best": 0.772,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
     "a5",
-    "a2",
-    "a1"
+    "a2"
    ],
    "band": "mid",
    "seniority": {
     "first_year": 2016,
     "career_years": 9,
     "recent_papers": 27,
-    "last_author_share": 0.17,
-    "supervises": 0,
+    "last_author_share": 0.15,
+    "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -2868,19 +2908,18 @@
    "name": "Kazjon S. Grace",
    "institution": "The University of Sydney",
    "fit": {
-    "a1": 0.502,
-    "a2": 0.548,
-    "a3": 0.795,
-    "a4": 0.885,
-    "a5": 0.584
+    "a2": 0.428,
+    "a3": 0.675,
+    "a4": 0.765,
+    "a5": 0.464
    },
-   "fit_best": 0.885,
+   "fit_best": 0.765,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
     "a5",
-    "a2",
-    "a1"
+    "a2"
    ],
    "band": "senior",
    "seniority": {
@@ -2889,7 +2928,7 @@
     "recent_papers": 20,
     "last_author_share": 0.38,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
    "circle": 2,
@@ -2919,57 +2958,56 @@
    ]
   },
   {
-   "id": "A5085100954",
-   "name": "Angel Hsing‐Chi Hwang",
-   "institution": "University of Southern California",
+   "id": "A5081745403",
+   "name": "Tao Zhou",
+   "institution": "Hangzhou Dianzi University",
    "fit": {
-    "a1": 0.605,
-    "a2": 0.416,
-    "a3": 0.815,
-    "a4": 0.877,
-    "a5": 0.753
+    "a1": 0.761,
+    "a3": 0.543,
+    "a4": 0.688,
+    "a5": 0.616
    },
-   "fit_best": 0.877,
+   "fit_best": 0.761,
+   "whole_rank": 3,
    "aspects_covered": [
-    "a4",
-    "a3",
-    "a5",
     "a1",
-    "a2"
+    "a4",
+    "a5",
+    "a3"
    ],
-   "band": "early",
+   "band": "senior",
    "seniority": {
-    "first_year": 2019,
-    "career_years": 6,
-    "recent_papers": 19,
-    "last_author_share": 0.11,
-    "supervises": 0,
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 25,
+    "last_author_share": 0.15,
+    "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 27,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a4",
-     "work_id": "W4225126561",
-     "title": "Too Late to be Creative? AI-Empowered Tools in Creative Processes",
-     "year": 2022,
-     "sim": 0.826
+     "aspect": "a1",
+     "work_id": "W4411784399",
+     "title": "Examining generative AI user payment intention: a perceived value perspective",
+     "year": 2025,
+     "sim": 0.84
     },
     {
-     "aspect": "a3",
-     "work_id": "W4409720032",
-     "title": "Human Subjects Research in the Age of Generative AI: Opportunities and Challenges of Applying LLM-Simulated Data to HCI Studies",
+     "aspect": "a4",
+     "work_id": "W4407154080",
+     "title": "Examining generative AI user continuance intention based on the SOR model",
      "year": 2025,
-     "sim": 0.812
+     "sim": 0.815
     },
     {
      "aspect": "a5",
-     "work_id": "W4399155391",
-     "title": "Empowering computer-supported collaborative learning with ChatGPT: investigating effects on student interactions",
+     "work_id": "W4400300778",
+     "title": "Examining generative AI user addiction from a C-A-C perspective",
      "year": 2024,
-     "sim": 0.784
+     "sim": 0.788
     }
    ]
   },
@@ -2978,13 +3016,12 @@
    "name": "Yang Tong",
    "institution": "Zhejiang Normal University",
    "fit": {
-    "a1": 0.874,
-    "a5": 0.403
+    "a1": 0.754
    },
-   "fit_best": 0.874,
+   "fit_best": 0.754,
+   "whole_rank": null,
    "aspects_covered": [
-    "a1",
-    "a5"
+    "a1"
    ],
    "band": "mid",
    "seniority": {
@@ -2996,7 +3033,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 21,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -3007,161 +3044,48 @@
      "sim": 0.876
     },
     {
-     "aspect": "a5",
-     "work_id": "W4327969890",
-     "title": "Impacts of online intermediary’s platform openness under asymmetric quality information",
-     "year": 2023,
-     "sim": 0.675
-    },
-    {
      "aspect": "a1",
      "work_id": "W4389513974",
      "title": "National or third-party manufacturer? Sourcing strategy of a dominant platform: Signaling game's perspective",
      "year": 2023,
      "sim": 0.768
-    }
-   ]
-  },
-  {
-   "id": "A5032594386",
-   "name": "Daniel Buschek",
-   "institution": "University of Bayreuth",
-   "fit": {
-    "a1": 0.545,
-    "a2": 0.48,
-    "a3": 0.871,
-    "a4": 0.808,
-    "a5": 0.786
-   },
-   "fit_best": 0.871,
-   "aspects_covered": [
-    "a3",
-    "a4",
-    "a5",
-    "a1",
-    "a2"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2013,
-    "career_years": 12,
-    "recent_papers": 30,
-    "last_author_share": 0.31,
-    "supervises": 4,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 2,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4409721054",
-     "title": "Composable Prompting Workspaces for Creative Writing: Exploration and Iteration Using Dynamic Widgets",
-     "year": 2025,
-     "sim": 0.822
     },
     {
-     "aspect": "a4",
-     "work_id": "W4413789566",
-     "title": "Human-AI Interaction Patterns in Creative Domains and Their Time-Based Visualization",
-     "year": 2025,
-     "sim": 0.805
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4389913593",
-     "title": "The AI Ghostwriter Effect: When Users do not Perceive Ownership of AI-Generated Text but Self-Declare as Authors",
-     "year": 2024,
-     "sim": 0.784
-    }
-   ]
-  },
-  {
-   "id": "A5082329468",
-   "name": "Florian Lehmann",
-   "institution": "University of Bayreuth",
-   "fit": {
-    "a1": 0.59,
-    "a2": 0.401,
-    "a3": 0.87,
-    "a4": 0.831,
-    "a5": 0.735
-   },
-   "fit_best": 0.87,
-   "aspects_covered": [
-    "a3",
-    "a4",
-    "a5",
-    "a1",
-    "a2"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1974,
-    "career_years": 51,
-    "recent_papers": 14,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": "possible merged profile: 4 paper(s) in 1928-1959, then none until 1974; career counted from 1974"
-   },
-   "circle": 2,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W4289596420",
-     "title": "Suggestion Lists vs. Continuous Generation: Interaction Design for Writing with Generative Models on Mobile Devices Affect Text Length, Wording and Perceived Authorship",
-     "year": 2022,
-     "sim": 0.821
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W3185451263",
-     "title": "Nine Potential Pitfalls when Designing Human-AI Co-Creative Systems",
+     "aspect": "a1",
+     "work_id": "W3199510905",
+     "title": "On-demand ride-hailing platforms in competition with the taxi industry: Pricing strategies and government supervision",
      "year": 2021,
-     "sim": 0.839
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4389913593",
-     "title": "The AI Ghostwriter Effect: When Users do not Perceive Ownership of AI-Generated Text but Self-Declare as Authors",
-     "year": 2024,
-     "sim": 0.784
+     "sim": 0.75
     }
    ]
   },
   {
    "id": "A5080769371",
    "name": "Zhaojun Yang",
-   "institution": "Central South University",
+   "institution": "Xidian University",
    "fit": {
-    "a1": 0.866,
-    "a2": 0.447,
-    "a3": 0.5,
-    "a4": 0.646,
-    "a5": 0.567
+    "a1": 0.746,
+    "a4": 0.526,
+    "a5": 0.447
    },
-   "fit_best": 0.866,
+   "fit_best": 0.746,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4",
-    "a5",
-    "a3",
-    "a2"
+    "a5"
    ],
    "band": "senior",
    "seniority": {
     "first_year": 2004,
     "career_years": 21,
-    "recent_papers": 30,
-    "last_author_share": 0.37,
-    "supervises": 2,
+    "recent_papers": 32,
+    "last_author_share": 0.3,
+    "supervises": 4,
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -3188,13 +3112,180 @@
    ]
   },
   {
+   "id": "A5061320164",
+   "name": "Lev Tankelevitch",
+   "institution": "Microsoft Research (United Kingdom)",
+   "fit": {
+    "a1": 0.51,
+    "a2": 0.438,
+    "a3": 0.738,
+    "a4": 0.718,
+    "a5": 0.718
+   },
+   "fit_best": 0.738,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a5",
+    "a1",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 23,
+    "last_author_share": 0.12,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4396832139",
+     "title": "The Metacognitive Demands and Opportunities of Generative AI",
+     "year": 2024,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4409885395",
+     "title": "The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers",
+     "year": 2025,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4403430763",
+     "title": "Ironies of Generative AI: Understanding and Mitigating Productivity Loss in Human-AI Interaction",
+     "year": 2024,
+     "sim": 0.814
+    }
+   ]
+  },
+  {
+   "id": "A5079460660",
+   "name": "Viktor Nikolaus Kewenig",
+   "institution": "University College London",
+   "fit": {
+    "a1": 0.51,
+    "a3": 0.732,
+    "a4": 0.687,
+    "a5": 0.698
+   },
+   "fit_best": 0.732,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a3",
+    "a5",
+    "a4",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 17,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4396832139",
+     "title": "The Metacognitive Demands and Opportunities of Generative AI",
+     "year": 2024,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4403430763",
+     "title": "Ironies of Generative AI: Understanding and Mitigating Productivity Loss in Human-AI Interaction",
+     "year": 2024,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4406486187",
+     "title": "The New Calculator? Practices, Norms, and Implications of Generative AI in Higher Education",
+     "year": 2025,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5039419417",
+   "name": "Auste Simkute",
+   "institution": "University of Edinburgh",
+   "fit": {
+    "a1": 0.51,
+    "a2": 0.426,
+    "a3": 0.724,
+    "a4": 0.687,
+    "a5": 0.698
+   },
+   "fit_best": 0.724,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a3",
+    "a5",
+    "a4",
+    "a1",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 9,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4396832139",
+     "title": "The Metacognitive Demands and Opportunities of Generative AI",
+     "year": 2024,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4403430763",
+     "title": "Ironies of Generative AI: Understanding and Mitigating Productivity Loss in Human-AI Interaction",
+     "year": 2024,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4406486187",
+     "title": "The New Calculator? Practices, Norms, and Implications of Generative AI in Higher Education",
+     "year": 2025,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
    "id": "A5025167086",
    "name": "Curtis Bechtel",
    "institution": "University of Southern California",
    "fit": {
-    "a2": 0.826
+    "a2": 0.706
    },
-   "fit_best": 0.826,
+   "fit_best": 0.706,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -3208,7 +3299,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 23,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -3228,13 +3319,70 @@
    ]
   },
   {
+   "id": "A5061981740",
+   "name": "Ava Elizabeth Scott",
+   "institution": "University College London",
+   "fit": {
+    "a1": 0.488,
+    "a2": 0.405,
+    "a3": 0.7,
+    "a4": 0.701,
+    "a5": 0.675
+   },
+   "fit_best": 0.701,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a5",
+    "a1",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 14,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Postdoctoral Researcher",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4396832139",
+     "title": "The Metacognitive Demands and Opportunities of Generative AI",
+     "year": 2024,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4403430763",
+     "title": "Ironies of Generative AI: Understanding and Mitigating Productivity Loss in Human-AI Interaction",
+     "year": 2024,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4412035649",
+     "title": "Designing Interfaces that Support Temporal Work Across Meetings with Generative AI",
+     "year": 2025,
+     "sim": 0.75
+    }
+   ]
+  },
+  {
    "id": "A5112468192",
    "name": "Yu Ning",
    "institution": "North China Electric Power University",
    "fit": {
-    "a1": 0.811
+    "a1": 0.691
    },
-   "fit_best": 0.811,
+   "fit_best": 0.691,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -3248,7 +3396,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 21,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -3279,13 +3427,12 @@
    "name": "Shaddin Dughmi",
    "institution": "University of Southern California",
    "fit": {
-    "a2": 0.797,
-    "a3": 0.437
+    "a2": 0.677
    },
-   "fit_best": 0.797,
+   "fit_best": 0.677,
+   "whole_rank": null,
    "aspects_covered": [
-    "a2",
-    "a3"
+    "a2"
    ],
    "band": "senior",
    "seniority": {
@@ -3297,7 +3444,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 23,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -3308,18 +3455,18 @@
      "sim": 0.847
     },
     {
-     "aspect": "a3",
-     "work_id": "W4414816516",
-     "title": "Optimal Stopping vs Best-of-$N$ for Inference Time Optimization",
-     "year": 2025,
-     "sim": 0.742
-    },
-    {
      "aspect": "a2",
      "work_id": "W2950848967",
      "title": "Bernoulli Factories and Black-box Reductions in Mechanism Design",
      "year": 2021,
      "sim": 0.753
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4416980179",
+     "title": "Near-Optimal Sparsifiers for Stochastic Knapsack and Assignment Problems",
+     "year": 2025,
+     "sim": 0.751
     }
    ]
   },
@@ -3328,17 +3475,14 @@
    "name": "Hua Jonathan Ye",
    "institution": "University of Oklahoma",
    "fit": {
-    "a1": 0.793,
-    "a2": 0.448,
-    "a4": 0.582,
-    "a5": 0.488
+    "a1": 0.673,
+    "a4": 0.462
    },
-   "fit_best": 0.793,
+   "fit_best": 0.673,
+   "whole_rank": 25,
    "aspects_covered": [
     "a1",
-    "a4",
-    "a5",
-    "a2"
+    "a4"
    ],
    "band": "senior",
    "seniority": {
@@ -3347,10 +3491,10 @@
     "recent_papers": 8,
     "last_author_share": 0.38,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Manning Endowed Chair in AI and Information Systems",
     "note": null
    },
-   "circle": 7,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -3368,11 +3512,11 @@
      "sim": 0.747
     },
     {
-     "aspect": "a5",
+     "aspect": "a1",
      "work_id": "W4321194934",
      "title": "Transparentizing the “Black Box” of Live Streaming: Impacts of Live Interactivity on Viewers’ Experience and Purchase",
      "year": 2023,
-     "sim": 0.707
+     "sim": 0.784
     }
    ]
   },
@@ -3381,15 +3525,14 @@
    "name": "Liaoliao Li",
    "institution": "Northwestern Polytechnical University",
    "fit": {
-    "a1": 0.784,
-    "a4": 0.561,
-    "a5": 0.453
+    "a1": 0.664,
+    "a4": 0.441
    },
-   "fit_best": 0.784,
+   "fit_best": 0.664,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
-    "a4",
-    "a5"
+    "a4"
    ],
    "band": "senior",
    "seniority": {
@@ -3401,7 +3544,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -3419,11 +3562,67 @@
      "sim": 0.76
     },
     {
-     "aspect": "a5",
+     "aspect": "a1",
      "work_id": "W7125913820",
      "title": "Beyond Compute Dependency: Strategic Trade-offs in AI Chip Procurement and R&D",
      "year": 2025,
-     "sim": 0.674
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5061319881",
+   "name": "Chirag Suresh Shah",
+   "institution": "University of Washington",
+   "fit": {
+    "a1": 0.447,
+    "a2": 0.493,
+    "a3": 0.662,
+    "a4": 0.52,
+    "a5": 0.585
+   },
+   "fit_best": 0.662,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a3",
+    "a5",
+    "a4",
+    "a2",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 26,
+    "recent_papers": 53,
+    "last_author_share": 0.53,
+    "supervises": 6,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4417239982",
+     "title": "Dynamic Evaluation Framework for Personalized and Trustworthy Agents: A Multi-Session Approach to Preference Adaptability",
+     "year": 2025,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4410125989",
+     "title": "Using Large Language Models to Generate, Validate, and Apply User Intent Taxonomies",
+     "year": 2025,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4408537799",
+     "title": "Panmodal Information Interaction",
+     "year": 2025,
+     "sim": 0.764
     }
    ]
   },
@@ -3432,15 +3631,12 @@
    "name": "Hana Lee",
    "institution": "Dong-Eui University",
    "fit": {
-    "a1": 0.696,
-    "a4": 0.462,
-    "a5": 0.489
+    "a1": 0.576
    },
-   "fit_best": 0.696,
+   "fit_best": 0.576,
+   "whole_rank": 4,
    "aspects_covered": [
-    "a1",
-    "a5",
-    "a4"
+    "a1"
    ],
    "band": "senior",
    "seniority": {
@@ -3452,7 +3648,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 31,
+   "circle": 32,
    "conflict": null,
    "evidence": [
     {
@@ -3463,18 +3659,18 @@
      "sim": 0.866
     },
     {
-     "aspect": "a5",
+     "aspect": "a1",
      "work_id": "W4416440799",
      "title": "Sequential Adoption of Generative AI Services : Predictive Factors of Non-Users, Free Users, and Paid Users",
      "year": 2025,
-     "sim": 0.704
+     "sim": 0.725
     },
     {
-     "aspect": "a4",
+     "aspect": "a1",
      "work_id": "W4297922108",
      "title": "The Emergence of Maker Culture Through Online Platforms: Focusing on Fashion Product Making Class",
      "year": 2022,
-     "sim": 0.613
+     "sim": 0.617
     }
    ]
   },
@@ -3483,19 +3679,18 @@
    "name": "Marta Stelmaszak",
    "institution": "University of Massachusetts Amherst",
    "fit": {
-    "a1": 0.568,
-    "a2": 0.684,
-    "a3": 0.526,
-    "a4": 0.649,
-    "a5": 0.442
+    "a1": 0.448,
+    "a2": 0.564,
+    "a3": 0.406,
+    "a4": 0.529
    },
-   "fit_best": 0.684,
+   "fit_best": 0.564,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a4",
     "a1",
-    "a3",
-    "a5"
+    "a3"
    ],
    "band": "mid",
    "seniority": {
@@ -3504,10 +3699,10 @@
     "recent_papers": 21,
     "last_author_share": 0.32,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor of Information Systems",
     "note": null
    },
-   "circle": 17,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -3534,13 +3729,120 @@
    ]
   },
   {
+   "id": "A5113175289",
+   "name": "Songtao Li",
+   "institution": "Hangzhou Dianzi University",
+   "fit": {
+    "a1": 0.562,
+    "a4": 0.492,
+    "a5": 0.461
+   },
+   "fit_best": 0.562,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 1,
+    "recent_papers": 4,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 21,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4405628034",
+     "title": "Examining user switching intention between generative AI platforms: A push-pull-mooring perspective",
+     "year": 2024,
+     "sim": 0.786
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4413133989",
+     "title": "Examining Consumer Impulsive Purchase Intention in Virtual AI Streaming: A S-O-R Perspective",
+     "year": 2025,
+     "sim": 0.761
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4394722481",
+     "title": "Understanding user switch of information seeking: From search engines to generative AI",
+     "year": 2024,
+     "sim": 0.744
+    }
+   ]
+  },
+  {
+   "id": "A5062949747",
+   "name": "Dominik Gutt",
+   "institution": "RWTH Aachen University",
+   "fit": {
+    "a1": 0.56,
+    "a3": 0.413,
+    "a4": 0.466,
+    "a5": 0.505
+   },
+   "fit_best": 0.56,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a4",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 8,
+    "last_author_share": 0.11,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 33,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4318194452",
+     "title": "When Creation Is Cheap but Attention Is Not: Congestion Dynamics in Creator Markets",
+     "year": 2023,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4411527444",
+     "title": "Heterogeneous Effects of Generative artificial intelligence (GenAI) on Knowledge Seeking in Online Communities",
+     "year": 2025,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4399382708",
+     "title": "The robo bias in conversational reviews: How the solicitation medium anthropomorphism affects product rating valence and review helpfulness",
+     "year": 2024,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
    "id": "A5083108356",
    "name": "Pirmin Braun",
    "institution": "Goethe University Frankfurt",
    "fit": {
-    "a2": 0.68
+    "a2": 0.56
    },
-   "fit_best": 0.68,
+   "fit_best": 0.56,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -3554,7 +3856,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -3566,13 +3868,6 @@
     },
     {
      "aspect": "a2",
-     "work_id": "W4399852899",
-     "title": "Delegated online search",
-     "year": 2024,
-     "sim": 0.82
-    },
-    {
-     "aspect": "a2",
      "work_id": "W4392598845",
      "title": "Tuning methods for multigap drift tube linacs",
      "year": 2024,
@@ -3581,55 +3876,56 @@
    ]
   },
   {
-   "id": "A5033340039",
-   "name": "Radhika Santhanam",
-   "institution": "University of Oklahoma",
+   "id": "A5033766968",
+   "name": "Donghee Shin",
+   "institution": "Texas Tech University",
    "fit": {
-    "a1": 0.677,
-    "a3": 0.476,
-    "a4": 0.592,
-    "a5": 0.557
+    "a1": 0.517,
+    "a3": 0.427,
+    "a4": 0.559,
+    "a5": 0.46
    },
-   "fit_best": 0.677,
+   "fit_best": 0.559,
+   "whole_rank": 11,
    "aspects_covered": [
-    "a1",
     "a4",
+    "a1",
     "a5",
     "a3"
    ],
    "band": "senior",
    "seniority": {
-    "first_year": 1989,
-    "career_years": 36,
-    "recent_papers": 7,
-    "last_author_share": 0.5,
-    "supervises": 3,
-    "orcid_title": null,
+    "first_year": 1985,
+    "career_years": 40,
+    "recent_papers": 83,
+    "last_author_share": 0.45,
+    "supervises": 12,
+    "orcid_title": "Chair & Professor",
     "note": null
    },
-   "circle": 7,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a1",
-     "work_id": "W4411527467",
-     "title": "Are You Willing to Pay for Generative Artificial Intelligence (GenAI) Products? Disentangling the Disclosure Effects and the Mediating Role of Psychological Value",
+     "aspect": "a4",
+     "work_id": "W4408519489",
+     "title": "AI and Transparency",
      "year": 2025,
-     "sim": 0.831
+     "sim": 0.778
     },
     {
-     "aspect": "a4",
-     "work_id": "W4389938255",
-     "title": "Rethinking Gamification Failure: A Model and Investigation of Gamified System Maladaptive Behaviors",
-     "year": 2023,
-     "sim": 0.751
+     "aspect": "a1",
+     "work_id": "W4409380988",
+     "title": "The Role of User Empowerment, AI Hallucination, and Privacy Concerns in Continued Use and Premium Subscription Intentions: An Extended Technology Acceptance Model for Generative AI",
+     "year": 2025,
+     "sim": 0.764
     },
     {
      "aspect": "a5",
-     "work_id": "W4399267138",
-     "title": "Design and Evaluation of a Gamified Generative AI Chatbot for Canvas LMS Courses",
-     "year": 2024,
-     "sim": 0.749
+     "work_id": "W4411275423",
+     "title": "Generative AI risks and resilience: How users adapt to hallucination and privacy challenges",
+     "year": 2025,
+     "sim": 0.754
     }
    ]
   },
@@ -3638,19 +3934,16 @@
    "name": "Chara Podimata",
    "institution": "Massachusetts Institute of Technology",
    "fit": {
-    "a1": 0.595,
-    "a2": 0.662,
-    "a3": 0.512,
-    "a4": 0.412,
-    "a5": 0.547
+    "a1": 0.475,
+    "a2": 0.542,
+    "a5": 0.427
    },
-   "fit_best": 0.662,
+   "fit_best": 0.542,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
-    "a5",
-    "a3",
-    "a4"
+    "a5"
    ],
    "band": "early",
    "seniority": {
@@ -3659,10 +3952,10 @@
     "recent_papers": 16,
     "last_author_share": 0.14,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 13,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -3693,10 +3986,11 @@
    "name": "Robert E. Schapire",
    "institution": "Microsoft Research New York City (United States)",
    "fit": {
-    "a2": 0.655,
-    "a3": 0.567
+    "a2": 0.535,
+    "a3": 0.447
    },
-   "fit_best": 0.655,
+   "fit_best": 0.535,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3"
@@ -3711,7 +4005,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -3736,11 +4030,77 @@
      "sim": 0.749
     }
    ]
+  },
+  {
+   "id": "A5037240885",
+   "name": "Joon Soo Lim",
+   "institution": "Syracuse University",
+   "fit": {
+    "a1": 0.509,
+    "a3": 0.496,
+    "a4": 0.521,
+    "a5": 0.514
+   },
+   "fit_best": 0.521,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a4",
+    "a5",
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 26,
+    "last_author_share": 0.18,
+    "supervises": 1,
+    "orcid_title": "Academic",
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4393003817",
+     "title": "Impact of misinformation from generative AI on user information processing: How people understand misinformation from generative AI",
+     "year": 2024,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4411275423",
+     "title": "Generative AI risks and resilience: How users adapt to hallucination and privacy challenges",
+     "year": 2025,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4409380988",
+     "title": "The Role of User Empowerment, AI Hallucination, and Privacy Concerns in Continued Use and Premium Subscription Intentions: An Extended Technology Acceptance Model for Generative AI",
+     "year": 2025,
+     "sim": 0.764
+    }
+   ]
   }
  ],
  "truth_ranks": {
   "A5005646431": null,
   "A5047897128": null
  },
- "n_close": 111
+ "n_close": 120,
+ "truth_funnel": {
+  "A5005646431": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5047897128": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

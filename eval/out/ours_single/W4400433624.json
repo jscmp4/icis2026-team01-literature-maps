@@ -1,0 +1,1292 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:52:05Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 487,
+  "people_scored": 25,
+  "cost_usd": 0.0,
+  "seconds": 0.6,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 157,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.17,
+   "embedding_only": 0.03,
+   "search_works_embed": 0.37,
+   "score": 0.16,
+   "entities": 0.03,
+   "seniority": 0.01,
+   "network": 0.02,
+   "why_wait": 0.0
+  },
+  "before_year": 2026,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.59,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Optimizing multiple objectives simultaneously is an important task for recommendation platforms seeking to improve their performance. However, this task is particularly challenging since the relationships between different objectives are heterogeneous across different consumers and dynamically fluctuate according to different contexts, resulting in a Pareto frontier for recommendation results, where the improvement of any objective comes at the cost of others. Existing multi-objective recommender systems do not systematically consider such dynamic relationships; instead, they balance these objectives in a static and uniform manner, resulting in suboptimal recommendation performance. In this paper, we propose a deep Pareto reinforcement learning (DeepPRL) method, where we (1) comprehensively model the complex relationships between multiple recommendation objectives, (2) effectively capture personalized and contextual consumer preferences for each objective, and (3) optimize both the short-term and the long-term recommendation performance. Our method achieved Pareto frontier dominance over the state-of-the-art baselines across four offline experiments. Furthermore, we conducted a controlled experiment on Alibaba’s video streaming platform, where our method simultaneously and significantly improved three conflicting business objectives over the latest production system, demonstrating its tangible economic impact in practice.",
+   "papers_found": 50,
+   "n_close": 20,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 20 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5102973664",
+   "A5053101226",
+   "A5007549080",
+   "A5013636671",
+   "A5008675074",
+   "A5101432489",
+   "A5051900701",
+   "A5023086553",
+   "A5005545405",
+   "A5028155508"
+  ]
+ },
+ "top_overall": [
+  "A5053101226",
+  "A5007549080",
+  "A5013636671",
+  "A5008675074",
+  "A5051900701",
+  "A5005545405",
+  "A5102973664",
+  "A5061512142",
+  "A5110280260",
+  "A5020526977",
+  "A5087294988",
+  "A5028155508",
+  "A5101432489",
+  "A5103233600",
+  "A5061114236",
+  "A5023086553",
+  "A5100410908",
+  "A5101577090",
+  "A5044414266",
+  "A5101492251"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5007549080"
+   ],
+   "covers": {
+    "a1": "A5007549080"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5053101226",
+    "A5102973664",
+    "A5007549080"
+   ],
+   "covers": {
+    "a1": "A5102973664"
+   },
+   "missing": [],
+   "early_pick": "A5053101226"
+  },
+  "collaborator": {
+   "members": [
+    "A5053101226"
+   ],
+   "covers": {
+    "a1": "A5053101226"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5020526977",
+    "A5061114236",
+    "A5061512142",
+    "A5087294988",
+    "A5103233600",
+    "A5110280260"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5023086553",
+    "A5101432489",
+    "A5101577090",
+    "A5102973664"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5007549080",
+    "A5013636671",
+    "A5053101226"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5028155508",
+    "A5100410908",
+    "A5101492251"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5008675074",
+    "A5051900701"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5005545405",
+    "A5044414266"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5005545405",
+   "A5044414266",
+   1
+  ],
+  [
+   "A5007549080",
+   "A5013636671",
+   17
+  ],
+  [
+   "A5007549080",
+   "A5053101226",
+   10
+  ],
+  [
+   "A5008675074",
+   "A5051900701",
+   10
+  ],
+  [
+   "A5013636671",
+   "A5053101226",
+   11
+  ],
+  [
+   "A5020526977",
+   "A5061114236",
+   1
+  ],
+  [
+   "A5020526977",
+   "A5061512142",
+   1
+  ],
+  [
+   "A5020526977",
+   "A5087294988",
+   4
+  ],
+  [
+   "A5020526977",
+   "A5103233600",
+   2
+  ],
+  [
+   "A5020526977",
+   "A5110280260",
+   1
+  ],
+  [
+   "A5023086553",
+   "A5101432489",
+   6
+  ],
+  [
+   "A5023086553",
+   "A5101577090",
+   44
+  ],
+  [
+   "A5023086553",
+   "A5102973664",
+   15
+  ],
+  [
+   "A5028155508",
+   "A5100410908",
+   9
+  ],
+  [
+   "A5028155508",
+   "A5101492251",
+   3
+  ],
+  [
+   "A5061114236",
+   "A5061512142",
+   1
+  ],
+  [
+   "A5061114236",
+   "A5087294988",
+   1
+  ],
+  [
+   "A5061114236",
+   "A5103233600",
+   1
+  ],
+  [
+   "A5061114236",
+   "A5110280260",
+   1
+  ],
+  [
+   "A5061512142",
+   "A5087294988",
+   1
+  ],
+  [
+   "A5061512142",
+   "A5103233600",
+   1
+  ],
+  [
+   "A5061512142",
+   "A5110280260",
+   1
+  ],
+  [
+   "A5087294988",
+   "A5103233600",
+   1
+  ],
+  [
+   "A5087294988",
+   "A5110280260",
+   1
+  ],
+  [
+   "A5100410908",
+   "A5101492251",
+   2
+  ],
+  [
+   "A5101432489",
+   "A5101577090",
+   6
+  ],
+  [
+   "A5101432489",
+   "A5102973664",
+   6
+  ],
+  [
+   "A5101577090",
+   "A5102973664",
+   17
+  ],
+  [
+   "A5103233600",
+   "A5110280260",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5102973664",
+   "name": "Feng Xia",
+   "institution": "Tencent (China)",
+   "fit": {
+    "a1": 0.799
+   },
+   "fit_best": 0.799,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 14,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3173331009",
+     "title": "Hierarchical Reinforcement Learning for Integrated Recommendation",
+     "year": 2021,
+     "sim": 0.839
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4398150962",
+     "title": "CIPPO: Contrastive Imitation Proximal Policy Optimization for Recommendation Based on Reinforcement Learning",
+     "year": 2024,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3153675609",
+     "title": "Personalized Approximate Pareto-Efficient Recommendation",
+     "year": 2021,
+     "sim": 0.811
+    }
+   ]
+  },
+  {
+   "id": "A5053101226",
+   "name": "Rahul Shrivastava",
+   "institution": "National Institute of Technology Raipur",
+   "fit": {
+    "a1": 0.775
+   },
+   "fit_best": 0.775,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 7,
+    "last_author_share": 0.09,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4412938104",
+     "title": "Deep learning-based modeling of stakeholders preferences and balancing through multi-objective optimization in a multi-stakeholder recommendation system",
+     "year": 2025,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400544086",
+     "title": "Multi-stakeholder recommendations system with deep learning-based diversity personalization and multi-objective optimization for establishing trade-off among competing preferences",
+     "year": 2024,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4381304062",
+     "title": "On Diverse and Serendipitous Item Recommendation: A Reinforced Similarity and Multi-objective Optimization-Based Composite Recommendation Framework",
+     "year": 2023,
+     "sim": 0.81
+    }
+   ]
+  },
+  {
+   "id": "A5007549080",
+   "name": "Naresh Kumar Nagwani",
+   "institution": "National Institute of Technology Raipur",
+   "fit": {
+    "a1": 0.772
+   },
+   "fit_best": 0.772,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 40,
+    "last_author_share": 0.7,
+    "supervises": 6,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4412938104",
+     "title": "Deep learning-based modeling of stakeholders preferences and balancing through multi-objective optimization in a multi-stakeholder recommendation system",
+     "year": 2025,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400544086",
+     "title": "Multi-stakeholder recommendations system with deep learning-based diversity personalization and multi-objective optimization for establishing trade-off among competing preferences",
+     "year": 2024,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405942474",
+     "title": "Preference-based crossover technique for optimizing conflicting objectives in multi-stakeholders recommendation systems",
+     "year": 2024,
+     "sim": 0.806
+    }
+   ]
+  },
+  {
+   "id": "A5013636671",
+   "name": "Dilip Singh Sisodia",
+   "institution": "National Institute of Technology Raipur",
+   "fit": {
+    "a1": 0.772
+   },
+   "fit_best": 0.772,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 47,
+    "last_author_share": 0.36,
+    "supervises": 5,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4412938104",
+     "title": "Deep learning-based modeling of stakeholders preferences and balancing through multi-objective optimization in a multi-stakeholder recommendation system",
+     "year": 2025,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400544086",
+     "title": "Multi-stakeholder recommendations system with deep learning-based diversity personalization and multi-objective optimization for establishing trade-off among competing preferences",
+     "year": 2024,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405942474",
+     "title": "Preference-based crossover technique for optimizing conflicting objectives in multi-stakeholders recommendation systems",
+     "year": 2024,
+     "sim": 0.806
+    }
+   ]
+  },
+  {
+   "id": "A5008675074",
+   "name": "David Xuejun Wang",
+   "institution": null,
+   "fit": {
+    "a1": 0.742
+   },
+   "fit_best": 0.742,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 9,
+    "last_author_share": 0.55,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3214830073",
+     "title": "A survey of recommender systems with multi-objective optimization",
+     "year": 2021,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385452442",
+     "title": "A Comparative Study of Preference Ordering Methods for Multi-Criteria Ranking",
+     "year": 2023,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380880068",
+     "title": "Multi-Criteria Ranking by Using Relaxed Pareto Ranking Methods",
+     "year": 2023,
+     "sim": 0.796
+    }
+   ]
+  },
+  {
+   "id": "A5101432489",
+   "name": "Shaoliang Zhang",
+   "institution": "Tencent (China)",
+   "fit": {
+    "a1": 0.739
+   },
+   "fit_best": 0.739,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 20,
+    "recent_papers": 9,
+    "last_author_share": 0.17,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3173331009",
+     "title": "Hierarchical Reinforcement Learning for Integrated Recommendation",
+     "year": 2021,
+     "sim": 0.839
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3153675609",
+     "title": "Personalized Approximate Pareto-Efficient Recommendation",
+     "year": 2021,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3209481761",
+     "title": "Explore, Filter and Distill: Distilled Reinforcement Learning in Recommendation",
+     "year": 2021,
+     "sim": 0.761
+    }
+   ]
+  },
+  {
+   "id": "A5051900701",
+   "name": "Yong Zheng",
+   "institution": "Illinois Institute of Technology",
+   "fit": {
+    "a1": 0.737
+   },
+   "fit_best": 0.737,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 26,
+    "last_author_share": 0.07,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4224436949",
+     "title": "DeepCARSKit: A deep learning based context-aware recommendation library",
+     "year": 2022,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385452442",
+     "title": "A Comparative Study of Preference Ordering Methods for Multi-Criteria Ranking",
+     "year": 2023,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380880068",
+     "title": "Multi-Criteria Ranking by Using Relaxed Pareto Ranking Methods",
+     "year": 2023,
+     "sim": 0.796
+    }
+   ]
+  },
+  {
+   "id": "A5023086553",
+   "name": "Leyu Lin",
+   "institution": "Tencent (China)",
+   "fit": {
+    "a1": 0.736
+   },
+   "fit_best": 0.736,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 27,
+    "last_author_share": 0.48,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2008, then none until 2018; career counted from 2018"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4398150962",
+     "title": "CIPPO: Contrastive Imitation Proximal Policy Optimization for Recommendation Based on Reinforcement Learning",
+     "year": 2024,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385890097",
+     "title": "Learning from All Sides: Diversified Positive Augmentation via Self-distillation in Recommendation",
+     "year": 2023,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404780890",
+     "title": "AuriSRec: Adversarial User Intention Learning in Sequential Recommendation",
+     "year": 2024,
+     "sim": 0.799
+    }
+   ]
+  },
+  {
+   "id": "A5005545405",
+   "name": "Dietmar Jannach",
+   "institution": "University of Klagenfurt",
+   "fit": {
+    "a1": 0.697
+   },
+   "fit_best": 0.697,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 26,
+    "recent_papers": 58,
+    "last_author_share": 0.43,
+    "supervises": 13,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4406604144",
+     "title": "A Worrying Reproducibility Study of Intent-Aware Recommendation Models",
+     "year": 2025,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413928311",
+     "title": "The SYNERISE dataset: An E-Commerce Dataset for Sequential Recommendation, Universal Behavior Modeling and Deep Relational Learning",
+     "year": 2025,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396216288",
+     "title": "On the Opportunities and Challenges of Offline Reinforcement Learning for Recommender Systems",
+     "year": 2024,
+     "sim": 0.802
+    }
+   ]
+  },
+  {
+   "id": "A5028155508",
+   "name": "Haolun Wu",
+   "institution": "McGill University",
+   "fit": {
+    "a1": 0.675
+   },
+   "fit_best": 0.675,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 21,
+    "last_author_share": 0.04,
+    "supervises": 0,
+    "orcid_title": "Postdoctoral Fellow",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4296448351",
+     "title": "A Multi-Objective Optimization Framework for Multi-Stakeholder Fairness-Aware Recommendation",
+     "year": 2022,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403582819",
+     "title": "Context Matters: Enhancing Sequential Recommendation with Context-aware Diffusion-based Contrastive Learning",
+     "year": 2024,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4415797542",
+     "title": "Density-based User Representation using Gaussian Process Regression for Multi-interest Personalized Retrieval",
+     "year": 2024,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5061512142",
+   "name": "Chu-Cheng Hsieh",
+   "institution": "Etsy (United States)",
+   "fit": {
+    "a1": 0.672
+   },
+   "fit_best": 0.672,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4212951676",
+     "title": "Toward Pareto Efficient Fairness-Utility Trade-off in Recommendation through Reinforcement Learning",
+     "year": 2022,
+     "sim": 0.798
+    }
+   ]
+  },
+  {
+   "id": "A5110280260",
+   "name": "Saurabh Paul",
+   "institution": "Etsy (United States)",
+   "fit": {
+    "a1": 0.672
+   },
+   "fit_best": 0.672,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4212951676",
+     "title": "Toward Pareto Efficient Fairness-Utility Trade-off in Recommendation through Reinforcement Learning",
+     "year": 2022,
+     "sim": 0.798
+    }
+   ]
+  },
+  {
+   "id": "A5101577090",
+   "name": "Ruobing Xie",
+   "institution": "Tencent (China)",
+   "fit": {
+    "a1": 0.643
+   },
+   "fit_best": 0.643,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 86,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Senior Researcher",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4409364732",
+     "title": "Curriculum Conditioned Diffusion for Multimodal Recommendation",
+     "year": 2025,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405643374",
+     "title": "Recommendation as Instruction Following: A Large Language Model Empowered Recommendation Approach",
+     "year": 2025,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4409657215",
+     "title": "Frequency-Augmented Mixture-of-Heterogeneous-Experts Framework for Sequential Recommendation",
+     "year": 2025,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
+   "id": "A5044414266",
+   "name": "Himan Abdollahpouri",
+   "institution": "Spotify (Sweden)",
+   "fit": {
+    "a1": 0.641
+   },
+   "fit_best": 0.641,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 6,
+    "last_author_share": 0.05,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3173755135",
+     "title": "Target-aware Aggregate Diversification in Recommendation",
+     "year": 2021,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403222349",
+     "title": "SURE 2024: Workshop on Strategic and Utility-aware REcommendation",
+     "year": 2024,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3201540698",
+     "title": "MORS 2021: 1st Workshop on Multi-Objective Recommender Systems",
+     "year": 2021,
+     "sim": 0.78
+    }
+   ]
+  },
+  {
+   "id": "A5020526977",
+   "name": "Yingqiang Ge",
+   "institution": "Rutgers, The State University of New Jersey",
+   "fit": {
+    "a1": 0.606
+   },
+   "fit_best": 0.606,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 22,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4212951676",
+     "title": "Toward Pareto Efficient Fairness-Utility Trade-off in Recommendation through Reinforcement Learning",
+     "year": 2022,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4225156780",
+     "title": "AutoLossGen: Automatic Loss Function Generation for Recommender Systems",
+     "year": 2022,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387185355",
+     "title": "User-Controllable Recommendation via Counterfactual Retrospective and Prospective Explanations",
+     "year": 2023,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5087294988",
+   "name": "Yongfeng Zhang",
+   "institution": "Rutgers, The State University of New Jersey",
+   "fit": {
+    "a1": 0.601
+   },
+   "fit_best": 0.601,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 26,
+    "recent_papers": 25,
+    "last_author_share": 0.5,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4212951676",
+     "title": "Toward Pareto Efficient Fairness-Utility Trade-off in Recommendation through Reinforcement Learning",
+     "year": 2022,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387185355",
+     "title": "User-Controllable Recommendation via Counterfactual Retrospective and Prospective Explanations",
+     "year": 2023,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386542364",
+     "title": "Sparks of Artificial General Recommender (AGR): Experiments with ChatGPT",
+     "year": 2023,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5100410908",
+   "name": "Chen Ma",
+   "institution": "City University of Hong Kong",
+   "fit": {
+    "a1": 0.573
+   },
+   "fit_best": 0.573,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 57,
+    "last_author_share": 0.23,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4412876861",
+     "title": "Shapley Value-driven Data Pruning for Recommender Systems",
+     "year": 2025,
+     "sim": 0.786
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4408112514",
+     "title": "Hierarchical Gating Network for Cross-Domain Sequential Recommendation",
+     "year": 2025,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4410342966",
+     "title": "A Survey on Side Information-Driven Session-Based Recommendation: From a Data-Centric Perspective",
+     "year": 2025,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5103233600",
+   "name": "Xiaoting Zhao",
+   "institution": "Etsy (United States)",
+   "fit": {
+    "a1": 0.561
+   },
+   "fit_best": 0.561,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4212951676",
+     "title": "Toward Pareto Efficient Fairness-Utility Trade-off in Recommendation through Reinforcement Learning",
+     "year": 2022,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4327811240",
+     "title": "Fairness-aware Differentially Private Collaborative Filtering",
+     "year": 2023,
+     "sim": 0.724
+    }
+   ]
+  },
+  {
+   "id": "A5061114236",
+   "name": "Diane J. Hu",
+   "institution": "Etsy (United States)",
+   "fit": {
+    "a1": 0.502
+   },
+   "fit_best": 0.502,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 0,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4212951676",
+     "title": "Toward Pareto Efficient Fairness-Utility Trade-off in Recommendation through Reinforcement Learning",
+     "year": 2022,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4323521069",
+     "title": "Adaptive Bandit Cluster Selection for Graph Neural Networks",
+     "year": 2022,
+     "sim": 0.685
+    }
+   ]
+  },
+  {
+   "id": "A5101492251",
+   "name": "Fernando Díaz",
+   "institution": "Carnegie Mellon University",
+   "fit": {
+    "a1": 0.471
+   },
+   "fit_best": 0.471,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 28,
+    "recent_papers": 24,
+    "last_author_share": 0.2,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4415797542",
+     "title": "Density-based User Representation using Gaussian Process Regression for Multi-interest Personalized Retrieval",
+     "year": 2024,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4281263000",
+     "title": "On Natural Language User Profiles for Transparent and Scrutable Recommendation",
+     "year": 2022,
+     "sim": 0.742
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385607286",
+     "title": "Distributionally-Informed Recommender System Evaluation",
+     "year": 2024,
+     "sim": 0.734
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5017608553": null,
+  "A5016384155": null
+ },
+ "n_close": 20,
+ "truth_funnel": {
+  "A5017608553": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5016384155": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

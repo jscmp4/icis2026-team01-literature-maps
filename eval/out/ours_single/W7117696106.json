@@ -1,0 +1,1322 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:45Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 366,
+  "people_scored": 25,
+  "cost_usd": 0.0,
+  "seconds": 0.4,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 192,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.18,
+   "embedding_only": 0.14,
+   "search_works_embed": 0.2,
+   "score": 0.08,
+   "entities": 0.05,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2026,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.35,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Prior work has advocated blockchain as a promising tool for organizations across sectors. However, given the ecosystem nature of the technology, blockchain’s benefits may not be fully realized unless it encompasses stakeholders in the focal organization’s value chain. As a result, examining how organizations orchestrate blockchain ecosystems is crucial for organizational research on blockchain. Our study addresses this question by drawing on the existing literature on ecosystem orchestration. For primary data, we relied on in-depth interviews with senior decision makers from blockchain technology vendors who were directly involved in these use cases. We inductively analyzed these data and developed visual maps of eight distinct blockchain ecosystems, spanning as many sectors. Our findings can be categorized into two groups. First, our visual maps revealed four distinct archetypes (collation, representation, replacement, and extension) of the intended benefits of blockchain ecosystems. These benefits, we argue, captured the business logic for the stakeholders to engage in a blockchain ecosystem. Our analysis further revealed a hierarchy between these artifacts. Interestingly, we found that organizations seek these intended benefits through multiple pathways. Second, our study elaborates key decisions in orchestrating blockchain ecosystems. These decisions pertain to (1) adding a stakeholder in the ecosystem, (2) designing the blockchain artifact acting as the digital hub of",
+   "papers_found": 50,
+   "n_close": 24,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 24 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5033837862",
+   "A5073822839",
+   "A5130676682",
+   "A5009842399",
+   "A5017006415",
+   "A5014560103",
+   "A5073903997",
+   "A5055415810",
+   "A5060464033",
+   "A5058203456"
+  ]
+ },
+ "top_overall": [
+  "A5055415810",
+  "A5060464033",
+  "A5033837862",
+  "A5073822839",
+  "A5130676682",
+  "A5074306497",
+  "A5073903997",
+  "A5009842399",
+  "A5017006415",
+  "A5058203456",
+  "A5028621482",
+  "A5007825964",
+  "A5022199606",
+  "A5014560103",
+  "A5059353526",
+  "A5119891905",
+  "A5040729419",
+  "A5048383296",
+  "A5035327218",
+  "A5022959737"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5060464033"
+   ],
+   "covers": {
+    "a1": "A5060464033"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5055415810",
+    "A5033837862",
+    "A5073822839"
+   ],
+   "covers": {
+    "a1": "A5033837862"
+   },
+   "missing": [],
+   "early_pick": "A5055415810"
+  },
+  "collaborator": {
+   "members": [
+    "A5055415810"
+   ],
+   "covers": {
+    "a1": "A5055415810"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5007825964",
+    "A5022199606",
+    "A5058203456",
+    "A5073903997"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5022959737",
+    "A5035327218",
+    "A5040729419",
+    "A5048383296"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5027105703",
+    "A5027499624",
+    "A5051241843",
+    "A5086847390"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5033837862",
+    "A5073822839",
+    "A5130676682"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5014560103",
+    "A5055415810",
+    "A5074306497"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5009842399",
+    "A5017006415"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5028621482",
+    "A5059353526"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5060464033"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5119891905"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5007825964",
+   "A5022199606",
+   3
+  ],
+  [
+   "A5007825964",
+   "A5058203456",
+   3
+  ],
+  [
+   "A5007825964",
+   "A5073903997",
+   3
+  ],
+  [
+   "A5009842399",
+   "A5017006415",
+   8
+  ],
+  [
+   "A5014560103",
+   "A5055415810",
+   1
+  ],
+  [
+   "A5014560103",
+   "A5074306497",
+   1
+  ],
+  [
+   "A5022199606",
+   "A5058203456",
+   3
+  ],
+  [
+   "A5022199606",
+   "A5073903997",
+   3
+  ],
+  [
+   "A5022959737",
+   "A5035327218",
+   17
+  ],
+  [
+   "A5022959737",
+   "A5040729419",
+   1
+  ],
+  [
+   "A5022959737",
+   "A5048383296",
+   57
+  ],
+  [
+   "A5027105703",
+   "A5027499624",
+   2
+  ],
+  [
+   "A5027105703",
+   "A5051241843",
+   2
+  ],
+  [
+   "A5027105703",
+   "A5086847390",
+   2
+  ],
+  [
+   "A5027499624",
+   "A5051241843",
+   3
+  ],
+  [
+   "A5027499624",
+   "A5086847390",
+   3
+  ],
+  [
+   "A5028621482",
+   "A5055415810",
+   1
+  ],
+  [
+   "A5028621482",
+   "A5059353526",
+   13
+  ],
+  [
+   "A5033837862",
+   "A5073822839",
+   10
+  ],
+  [
+   "A5033837862",
+   "A5130676682",
+   2
+  ],
+  [
+   "A5035327218",
+   "A5040729419",
+   1
+  ],
+  [
+   "A5035327218",
+   "A5048383296",
+   17
+  ],
+  [
+   "A5040729419",
+   "A5048383296",
+   1
+  ],
+  [
+   "A5051241843",
+   "A5086847390",
+   3
+  ],
+  [
+   "A5055415810",
+   "A5059353526",
+   1
+  ],
+  [
+   "A5055415810",
+   "A5074306497",
+   10
+  ],
+  [
+   "A5058203456",
+   "A5073903997",
+   3
+  ],
+  [
+   "A5073822839",
+   "A5130676682",
+   2
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5033837862",
+   "name": "Giacomo Vella",
+   "institution": "Politecnico di Milano",
+   "fit": {
+    "a1": 1.0
+   },
+   "fit_best": 1.0,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 8,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7140955486",
+     "title": "Enhancing Modularity in Business Ecosystems Through Blockchain Tokens: A Multiple Case Study",
+     "year": 2025,
+     "sim": 0.894
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7224729045",
+     "title": "The impact of tokens on ecosystems’ modularity: a multiple case study",
+     "year": 2024,
+     "sim": 0.892
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3216733698",
+     "title": "Blockchain Platform Ecosystem: An Empirical Analysis on the Italian Banking Sector",
+     "year": 2021,
+     "sim": 0.862
+    }
+   ]
+  },
+  {
+   "id": "A5073822839",
+   "name": "Luca Gastaldi",
+   "institution": "Politecnico di Milano",
+   "fit": {
+    "a1": 1.0
+   },
+   "fit_best": 1.0,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 34,
+    "last_author_share": 0.22,
+    "supervises": 4,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7140955486",
+     "title": "Enhancing Modularity in Business Ecosystems Through Blockchain Tokens: A Multiple Case Study",
+     "year": 2025,
+     "sim": 0.894
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7224729045",
+     "title": "The impact of tokens on ecosystems’ modularity: a multiple case study",
+     "year": 2024,
+     "sim": 0.892
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7152935257",
+     "title": "Unlocking Value in Platform Ecosystems: The Interplay of Design and Governance in Digital Wallets",
+     "year": 2025,
+     "sim": 0.866
+    }
+   ]
+  },
+  {
+   "id": "A5130676682",
+   "name": "Ettore Zauli",
+   "institution": "Politecnico di Milano",
+   "fit": {
+    "a1": 1.0
+   },
+   "fit_best": 1.0,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 1,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Researcher",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7140955486",
+     "title": "Enhancing Modularity in Business Ecosystems Through Blockchain Tokens: A Multiple Case Study",
+     "year": 2025,
+     "sim": 0.894
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7224729045",
+     "title": "The impact of tokens on ecosystems’ modularity: a multiple case study",
+     "year": 2024,
+     "sim": 0.892
+    }
+   ]
+  },
+  {
+   "id": "A5009842399",
+   "name": "Marvin Hanisch",
+   "institution": "University of Groningen",
+   "fit": {
+    "a1": 0.994
+   },
+   "fit_best": 0.994,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 18,
+    "last_author_share": 0.38,
+    "supervises": 4,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3185869536",
+     "title": "Platforms, Blockchains, and Hybrids: Digital Governance of Interorganizational Networks",
+     "year": 2021,
+     "sim": 0.886
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385886797",
+     "title": "Agency in the algorithmic age: The mechanisms and structures of blockchain-based organizing",
+     "year": 2023,
+     "sim": 0.875
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411463115",
+     "title": "Governing Within Semirigid Limits: Navigating the Centralization–Decentralization Paradox in Blockchain‐Based Platforms",
+     "year": 2025,
+     "sim": 0.865
+    }
+   ]
+  },
+  {
+   "id": "A5017006415",
+   "name": "Curtis M. Goldsby",
+   "institution": "Erasmus University Rotterdam",
+   "fit": {
+    "a1": 0.994
+   },
+   "fit_best": 0.994,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Enterprise Strategy Practice Leader & Senior Managing Consultant",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3185869536",
+     "title": "Platforms, Blockchains, and Hybrids: Digital Governance of Interorganizational Networks",
+     "year": 2021,
+     "sim": 0.886
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385886797",
+     "title": "Agency in the algorithmic age: The mechanisms and structures of blockchain-based organizing",
+     "year": 2023,
+     "sim": 0.875
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411463115",
+     "title": "Governing Within Semirigid Limits: Navigating the Centralization–Decentralization Paradox in Blockchain‐Based Platforms",
+     "year": 2025,
+     "sim": 0.865
+    }
+   ]
+  },
+  {
+   "id": "A5014560103",
+   "name": "Saša Malešević",
+   "institution": "ZHAW Zurich University of Applied Sciences",
+   "fit": {
+    "a1": 0.924
+   },
+   "fit_best": 0.924,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3193918354",
+     "title": "Ecosystem Readiness: Blockchain Adoption is Driven Externally",
+     "year": 2021,
+     "sim": 0.861
+    }
+   ]
+  },
+  {
+   "id": "A5073903997",
+   "name": "A.G.L. Romme",
+   "institution": "Eindhoven University of Technology",
+   "fit": {
+    "a1": 0.865
+   },
+   "fit_best": 0.865,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1987,
+    "career_years": 38,
+    "recent_papers": 24,
+    "last_author_share": 0.45,
+    "supervises": 6,
+    "orcid_title": "Professor of Entrepreneurship & Innovation",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4286209398",
+     "title": "The Dynamics of Governing Enterprise Blockchain Ecosystems",
+     "year": 2022,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404555575",
+     "title": "Creating and Testing a Guideline for Governing Blockchain Ecosystems: A Study Informed by Design Science",
+     "year": 2024,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411449076",
+     "title": "Creating and applying the Ecosystem Pie Model as a design theory",
+     "year": 2025,
+     "sim": 0.775
+    }
+   ]
+  },
+  {
+   "id": "A5055415810",
+   "name": "Florian Spychiger",
+   "institution": "University of Zurich",
+   "fit": {
+    "a1": 0.86
+   },
+   "fit_best": 0.86,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 14,
+    "last_author_share": 0.26,
+    "supervises": 2,
+    "orcid_title": "Research Associate",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3193918354",
+     "title": "Ecosystem Readiness: Blockchain Adoption is Driven Externally",
+     "year": 2021,
+     "sim": 0.861
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3120765442",
+     "title": "Unveiling the Importance and Evolution of Design Components Through the “Tree of Blockchain”",
+     "year": 2021,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386032878",
+     "title": "Analyzing decision-making in blockchain governance",
+     "year": 2023,
+     "sim": 0.818
+    }
+   ]
+  },
+  {
+   "id": "A5060464033",
+   "name": "Jannis Angelis",
+   "institution": "KTH Royal Institute of Technology",
+   "fit": {
+    "a1": 0.86
+   },
+   "fit_best": 0.86,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 27,
+    "recent_papers": 6,
+    "last_author_share": 0.38,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4390590893",
+     "title": "Finding Blockchain Value: A Business Ecosystem Approach",
+     "year": 2024,
+     "sim": 0.869
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4214936919",
+     "title": "Demonstration of a blockchain-based framework using smart contracts for supply chain collaboration",
+     "year": 2022,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4378218287",
+     "title": "Unique or Adjustable Business Model for Distributed Ledger Technology?",
+     "year": 2023,
+     "sim": 0.809
+    }
+   ]
+  },
+  {
+   "id": "A5058203456",
+   "name": "Jaime Bonnín Roca",
+   "institution": "Eindhoven University of Technology",
+   "fit": {
+    "a1": 0.855
+   },
+   "fit_best": 0.855,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 11,
+    "last_author_share": 0.19,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4286209398",
+     "title": "The Dynamics of Governing Enterprise Blockchain Ecosystems",
+     "year": 2022,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404555575",
+     "title": "Creating and Testing a Guideline for Governing Blockchain Ecosystems: A Study Informed by Design Science",
+     "year": 2024,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7125567975",
+     "title": "A cyclical governance model of open innovation in experimental spaces",
+     "year": 2025,
+     "sim": 0.762
+    }
+   ]
+  },
+  {
+   "id": "A5007825964",
+   "name": "Birgitte van Haaren-van Duijn",
+   "institution": "Eindhoven University of Technology",
+   "fit": {
+    "a1": 0.854
+   },
+   "fit_best": 0.854,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4286209398",
+     "title": "The Dynamics of Governing Enterprise Blockchain Ecosystems",
+     "year": 2022,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404555575",
+     "title": "Creating and Testing a Guideline for Governing Blockchain Ecosystems: A Study Informed by Design Science",
+     "year": 2024,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4378697536",
+     "title": "The Seven Capital Sins in the Governance of Blockchain Ecosystems",
+     "year": 2023,
+     "sim": 0.761
+    }
+   ]
+  },
+  {
+   "id": "A5022199606",
+   "name": "Mathieu Weggeman",
+   "institution": "Eindhoven University of Technology",
+   "fit": {
+    "a1": 0.854
+   },
+   "fit_best": 0.854,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 30,
+    "recent_papers": 15,
+    "last_author_share": 0.72,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1989, then none until 1995; career counted from 1995"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4286209398",
+     "title": "The Dynamics of Governing Enterprise Blockchain Ecosystems",
+     "year": 2022,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404555575",
+     "title": "Creating and Testing a Guideline for Governing Blockchain Ecosystems: A Study Informed by Design Science",
+     "year": 2024,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4378697536",
+     "title": "The Seven Capital Sins in the Governance of Blockchain Ecosystems",
+     "year": 2023,
+     "sim": 0.761
+    }
+   ]
+  },
+  {
+   "id": "A5074306497",
+   "name": "Michael Lustenberger",
+   "institution": "ZHAW Zurich University of Applied Sciences",
+   "fit": {
+    "a1": 0.838
+   },
+   "fit_best": 0.838,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 11,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2007, then none until 2016; career counted from 2016"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3193918354",
+     "title": "Ecosystem Readiness: Blockchain Adoption is Driven Externally",
+     "year": 2021,
+     "sim": 0.861
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386032878",
+     "title": "Analyzing decision-making in blockchain governance",
+     "year": 2023,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406899998",
+     "title": "Blockchain in supply chains: an unfulfilled promise",
+     "year": 2025,
+     "sim": 0.817
+    }
+   ]
+  },
+  {
+   "id": "A5028621482",
+   "name": "Liudmila Zavolokina",
+   "institution": "University of Zurich",
+   "fit": {
+    "a1": 0.72
+   },
+   "fit_best": 0.72,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 27,
+    "last_author_share": 0.44,
+    "supervises": 7,
+    "orcid_title": "Tenure-track assistant professor",
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407074848",
+     "title": "Formative Archetypes in Enterprise Blockchain Governance: Exploring the Dynamics of Participant Dominance and Platform Openness",
+     "year": 2024,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390669183",
+     "title": "Preface to the special issue on “Enterprise and organizational applications of distributed ledger technologies”",
+     "year": 2024,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4206044732",
+     "title": "Introduction to the Minitrack on Enterprise Blockchains",
+     "year": 2022,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5119891905",
+   "name": "Ioannis Giannakouros",
+   "institution": null,
+   "fit": {
+    "a1": 0.646
+   },
+   "fit_best": 0.646,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2025,
+    "career_years": 0,
+    "recent_papers": 16,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4414947906",
+     "title": "The Need for Token Ecosystem Design",
+     "year": 2025,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4414947768",
+     "title": "Economic Value Creation in Token Ecosystems",
+     "year": 2025,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4414947887",
+     "title": "Foundations of Token Ecosystems",
+     "year": 2025,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
+   "id": "A5040729419",
+   "name": "Rifan Efendy",
+   "institution": "Universitas Raharja",
+   "fit": {
+    "a1": 0.633
+   },
+   "fit_best": 0.633,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4306377156",
+     "title": "Innovation and Key Benefits of Business Models in Blockchain Companies",
+     "year": 2022,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5048383296",
+   "name": "Untung Rahardja",
+   "institution": "Universitas Raharja",
+   "fit": {
+    "a1": 0.569
+   },
+   "fit_best": 0.569,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 120,
+    "last_author_share": 0.15,
+    "supervises": 13,
+    "orcid_title": "Lecturer",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4411495279",
+     "title": "Corporate Leadership in the Digital Business Era and Its Impact on Economic Development Across Global Markets",
+     "year": 2025,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411883915",
+     "title": "Advancing Startup Ecosystems Through AI-Driven Matchmaking: A Comprehensive Bibliometric Analysis",
+     "year": 2025,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411667807",
+     "title": "Integration of Business Intelligence and Predictive Analytics for Student Success Based on Blockchain",
+     "year": 2025,
+     "sim": 0.749
+    }
+   ]
+  },
+  {
+   "id": "A5035327218",
+   "name": "Danny Manongga",
+   "institution": "Satya Wacana Christian University",
+   "fit": {
+    "a1": 0.544
+   },
+   "fit_best": 0.544,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 63,
+    "last_author_share": 0.11,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4392779684",
+     "title": "The Adoption of Blockchain Technology the Business Using Structural Equation Modelling",
+     "year": 2024,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416792090",
+     "title": "Bhinneka.Space: A Smart Digital Hub for Indonesia’s Character IP Ecosystem",
+     "year": 2025,
+     "sim": 0.741
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7125907484",
+     "title": "Blockchain Technology Adoption in the Indonesian Animation Industry: A Review",
+     "year": 2025,
+     "sim": 0.74
+    }
+   ]
+  },
+  {
+   "id": "A5022959737",
+   "name": "Qurotul Aini",
+   "institution": "Satya Wacana Christian University",
+   "fit": {
+    "a1": 0.538
+   },
+   "fit_best": 0.538,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 70,
+    "last_author_share": 0.15,
+    "supervises": 12,
+    "orcid_title": "Lecturer",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4392779684",
+     "title": "The Adoption of Blockchain Technology the Business Using Structural Equation Modelling",
+     "year": 2024,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416599338",
+     "title": "Empowering Digital Literacy through Blockchain Based AlphaSign for Secure and Sustainable E-Governance",
+     "year": 2025,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413252888",
+     "title": "Utilizing the AlphaSign Website to Create Blockchain-Based or Online Digital Signatures",
+     "year": 2025,
+     "sim": 0.736
+    }
+   ]
+  },
+  {
+   "id": "A5059353526",
+   "name": "Gerhard Schwabe",
+   "institution": "University of Zurich",
+   "fit": {
+    "a1": 0.522
+   },
+   "fit_best": 0.522,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1979,
+    "career_years": 46,
+    "recent_papers": 58,
+    "last_author_share": 0.75,
+    "supervises": 10,
+    "orcid_title": null,
+    "note": "possible merged profile: 3 paper(s) in 1932-1972, then none until 1979; career counted from 1979"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4390669183",
+     "title": "Preface to the special issue on “Enterprise and organizational applications of distributed ledger technologies”",
+     "year": 2024,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391352316",
+     "title": "Designing a Blockchain-Based Data Market and Pricing Data to Optimize Data Trading and Welfare",
+     "year": 2024,
+     "sim": 0.742
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4415404840",
+     "title": "Blockchain-Enabled Auto Data Market with RL-Driven Quality-Aware Pricing Mechanism",
+     "year": 2025,
+     "sim": 0.703
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5025750683": null,
+  "A5059794943": null,
+  "A5091252919": null
+ },
+ "n_close": 24,
+ "truth_funnel": {
+  "A5025750683": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5059794943": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5091252919": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

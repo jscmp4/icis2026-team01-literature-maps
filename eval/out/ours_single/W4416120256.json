@@ -1,0 +1,1396 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:52Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 438,
+  "people_scored": 25,
+  "cost_usd": 0.0,
+  "seconds": 0.3,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 322,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.05,
+   "embedding_only": 0.07,
+   "search_works_embed": 0.16,
+   "score": 0.06,
+   "entities": 0.03,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.27,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Live streaming e-commerce (LSE) platforms are information systems that blend real-time entertainment with instant purchasing to offer novel experiences to users. Drawing on cognitive appraisal theory, this study explains how LSE experiences stimulate users’ emotions and impulse buying behavior through a sequential process consisting of primary appraisal, secondary appraisal, and behavioral outcomes. Using a sample drawn from millennial users (18-35 years old), we conducted two studies. In the initial pilot investigation (n = 425), we examined users’ perceptions and behaviors when using LSE platforms; in the main study (n = 200), we explored the potential mediating and moderating factors affecting impulse buying tendencies. Overall, the findings show that LSE affordances predict the zero moment of truth (ZMOT) value on LSE platforms. The results also indicate that both trust in the streamer and emotional engagement play a mediating role in the relationship between ZMOT value and impulse buying tendencies. Finally, we found that trust in the LSE platform plays an important moderating role in strengthening the prediction of impulse buying tendencies. This study concludes with recommendations for future LSE research and practice.",
+   "papers_found": 50,
+   "n_close": 25,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 25 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5154656142",
+   "A5093336259",
+   "A5020977692",
+   "A5015259089",
+   "A5039733967",
+   "A5028206189",
+   "A5070991616",
+   "A5048151597",
+   "A5048622877",
+   "A5042244851"
+  ]
+ },
+ "top_overall": [
+  "A5093336259",
+  "A5020977692",
+  "A5028206189",
+  "A5154656142",
+  "A5015259089",
+  "A5039733967",
+  "A5070991616",
+  "A5042244851",
+  "A5048622877",
+  "A5050081082",
+  "A5001362889",
+  "A5048151597",
+  "A5033721513",
+  "A5057241943",
+  "A5107174716",
+  "A5044603891",
+  "A5020051671",
+  "A5009480915",
+  "A5015415097",
+  "A5007330141"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5028206189"
+   ],
+   "covers": {
+    "a1": "A5028206189"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5093336259",
+    "A5154656142",
+    "A5020977692"
+   ],
+   "covers": {
+    "a1": "A5154656142"
+   },
+   "missing": [],
+   "early_pick": "A5093336259"
+  },
+  "collaborator": {
+   "members": [
+    "A5093336259"
+   ],
+   "covers": {
+    "a1": "A5093336259"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5007330141",
+    "A5009480915",
+    "A5023488835",
+    "A5044603891",
+    "A5048151597",
+    "A5069343419",
+    "A5100425353"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5001362889",
+    "A5048622877",
+    "A5050081082",
+    "A5057241943",
+    "A5070991616",
+    "A5107174716"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5015415097",
+    "A5020051671",
+    "A5037093869",
+    "A5081172439"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5020977692",
+    "A5028206189",
+    "A5093336259"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5015259089",
+    "A5039733967"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5154656142"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5042244851"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5033721513"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5001362889",
+   "A5037093869",
+   3
+  ],
+  [
+   "A5001362889",
+   "A5048622877",
+   31
+  ],
+  [
+   "A5001362889",
+   "A5050081082",
+   81
+  ],
+  [
+   "A5001362889",
+   "A5057241943",
+   8
+  ],
+  [
+   "A5001362889",
+   "A5070991616",
+   29
+  ],
+  [
+   "A5001362889",
+   "A5107174716",
+   4
+  ],
+  [
+   "A5007330141",
+   "A5069343419",
+   1
+  ],
+  [
+   "A5007330141",
+   "A5100425353",
+   1
+  ],
+  [
+   "A5009480915",
+   "A5023488835",
+   1
+  ],
+  [
+   "A5009480915",
+   "A5044603891",
+   1
+  ],
+  [
+   "A5009480915",
+   "A5048151597",
+   2
+  ],
+  [
+   "A5015259089",
+   "A5039733967",
+   24
+  ],
+  [
+   "A5015415097",
+   "A5020051671",
+   2
+  ],
+  [
+   "A5015415097",
+   "A5037093869",
+   8
+  ],
+  [
+   "A5015415097",
+   "A5081172439",
+   3
+  ],
+  [
+   "A5020051671",
+   "A5037093869",
+   1
+  ],
+  [
+   "A5020051671",
+   "A5081172439",
+   2
+  ],
+  [
+   "A5020977692",
+   "A5028206189",
+   44
+  ],
+  [
+   "A5020977692",
+   "A5048622877",
+   4
+  ],
+  [
+   "A5020977692",
+   "A5093336259",
+   7
+  ],
+  [
+   "A5023488835",
+   "A5044603891",
+   2
+  ],
+  [
+   "A5023488835",
+   "A5048151597",
+   2
+  ],
+  [
+   "A5028206189",
+   "A5048622877",
+   4
+  ],
+  [
+   "A5028206189",
+   "A5093336259",
+   7
+  ],
+  [
+   "A5037093869",
+   "A5050081082",
+   3
+  ],
+  [
+   "A5037093869",
+   "A5070991616",
+   2
+  ],
+  [
+   "A5037093869",
+   "A5081172439",
+   8
+  ],
+  [
+   "A5044603891",
+   "A5048151597",
+   9
+  ],
+  [
+   "A5044603891",
+   "A5100425353",
+   1
+  ],
+  [
+   "A5048622877",
+   "A5050081082",
+   27
+  ],
+  [
+   "A5048622877",
+   "A5057241943",
+   3
+  ],
+  [
+   "A5048622877",
+   "A5070991616",
+   11
+  ],
+  [
+   "A5048622877",
+   "A5093336259",
+   2
+  ],
+  [
+   "A5048622877",
+   "A5107174716",
+   14
+  ],
+  [
+   "A5050081082",
+   "A5057241943",
+   9
+  ],
+  [
+   "A5050081082",
+   "A5070991616",
+   31
+  ],
+  [
+   "A5050081082",
+   "A5107174716",
+   3
+  ],
+  [
+   "A5057241943",
+   "A5070991616",
+   4
+  ],
+  [
+   "A5057241943",
+   "A5107174716",
+   1
+  ],
+  [
+   "A5069343419",
+   "A5100425353",
+   2
+  ],
+  [
+   "A5070991616",
+   "A5107174716",
+   2
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5154656142",
+   "name": "Sunanto",
+   "institution": "Siliwangi University",
+   "fit": {
+    "a1": 0.983
+   },
+   "fit_best": 0.983,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 0,
+    "recent_papers": 1,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7217315799",
+     "title": "Pengaruh Live Streaming Characteristics Dan Product Type Terhadap Impulsive Buying Melalui Trust Dan Flow Experience Dalam Live Streaming Commerce Pada Platform Tiktok Di Indonesia",
+     "year": 2024,
+     "sim": 0.876
+    }
+   ]
+  },
+  {
+   "id": "A5093336259",
+   "name": "Xi Luo",
+   "institution": "Sunway University",
+   "fit": {
+    "a1": 0.877
+   },
+   "fit_best": 0.877,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 8,
+    "last_author_share": 0.11,
+    "supervises": 0,
+    "orcid_title": "Senior Lecturer",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4398236192",
+     "title": "Inducing shoppers’ impulsive buying tendency in live-streaming: integrating signaling theory with social exchange theory",
+     "year": 2024,
+     "sim": 0.859
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388996339",
+     "title": "Boosting customers’ impulsive buying tendency in live-streaming commerce: The role of customer engagement and deal proneness",
+     "year": 2023,
+     "sim": 0.844
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399384854",
+     "title": "Unveiling impulse buying patterns in travel live-streaming through the lens of social cognitive theory",
+     "year": 2024,
+     "sim": 0.834
+    }
+   ]
+  },
+  {
+   "id": "A5020977692",
+   "name": "Xin‐Jean Lim",
+   "institution": "Universiti Putra Malaysia",
+   "fit": {
+    "a1": 0.863
+   },
+   "fit_best": 0.863,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 47,
+    "last_author_share": 0.27,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2007, then none until 2017; career counted from 2017"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4398236192",
+     "title": "Inducing shoppers’ impulsive buying tendency in live-streaming: integrating signaling theory with social exchange theory",
+     "year": 2024,
+     "sim": 0.859
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399384854",
+     "title": "Unveiling impulse buying patterns in travel live-streaming through the lens of social cognitive theory",
+     "year": 2024,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402504113",
+     "title": "Connecting the Dots: Haptic Imagery's Sequential Impact via Serial Mediation in Social Commerce Applications",
+     "year": 2024,
+     "sim": 0.831
+    }
+   ]
+  },
+  {
+   "id": "A5015259089",
+   "name": "Lifu Li",
+   "institution": "City University of Macau",
+   "fit": {
+    "a1": 0.855
+   },
+   "fit_best": 0.855,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 26,
+    "last_author_share": 0.07,
+    "supervises": 1,
+    "orcid_title": "Assistant Professor",
+    "note": "possible merged profile: 1 paper(s) in 2002, then none until 2013; career counted from 2013"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4298152336",
+     "title": "The impact of social presence and facilitation factors on online consumers' impulse buying in live shopping – celebrity endorsement as a moderating factor",
+     "year": 2022,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4309879234",
+     "title": "Understanding the real-time interaction between middle-aged consumers and online experts based on the COM-B model",
+     "year": 2022,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401434397",
+     "title": "Online younger viewers’ motivation to purchase virtual gifts: multi-group analysis of urban-rural backgrounds",
+     "year": 2024,
+     "sim": 0.823
+    }
+   ]
+  },
+  {
+   "id": "A5039733967",
+   "name": "Kyeong Kang",
+   "institution": "University of Technology Sydney",
+   "fit": {
+    "a1": 0.855
+   },
+   "fit_best": 0.855,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 30,
+    "last_author_share": 0.5,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4298152336",
+     "title": "The impact of social presence and facilitation factors on online consumers' impulse buying in live shopping – celebrity endorsement as a moderating factor",
+     "year": 2022,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4309879234",
+     "title": "Understanding the real-time interaction between middle-aged consumers and online experts based on the COM-B model",
+     "year": 2022,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401434397",
+     "title": "Online younger viewers’ motivation to purchase virtual gifts: multi-group analysis of urban-rural backgrounds",
+     "year": 2024,
+     "sim": 0.823
+    }
+   ]
+  },
+  {
+   "id": "A5028206189",
+   "name": "Jun‐Hwa Cheah",
+   "institution": "University of East Anglia",
+   "fit": {
+    "a1": 0.848
+   },
+   "fit_best": 0.848,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 78,
+    "last_author_share": 0.2,
+    "supervises": 5,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4398236192",
+     "title": "Inducing shoppers’ impulsive buying tendency in live-streaming: integrating signaling theory with social exchange theory",
+     "year": 2024,
+     "sim": 0.859
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399384854",
+     "title": "Unveiling impulse buying patterns in travel live-streaming through the lens of social cognitive theory",
+     "year": 2024,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391329094",
+     "title": "To hesitate or not to hesitate: Can popularity cues minimize the hesitation to checkout in e-commerce?",
+     "year": 2024,
+     "sim": 0.812
+    }
+   ]
+  },
+  {
+   "id": "A5070991616",
+   "name": "Eugene Cheng‐Xi Aw",
+   "institution": "UCSI University",
+   "fit": {
+    "a1": 0.813
+   },
+   "fit_best": 0.813,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 60,
+    "last_author_share": 0.14,
+    "supervises": 3,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4403252381",
+     "title": "The future of live-streaming commerce: understanding the role of AI-powered virtual streamers",
+     "year": 2024,
+     "sim": 0.842
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401672925",
+     "title": "Empowerment to commitment: how live-streaming atmosphere and relational bonds drive impulse consumption?",
+     "year": 2024,
+     "sim": 0.826
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392438511",
+     "title": "Can you resist the virtual temptations? Unveiling impulsive buying in metaverse retail",
+     "year": 2024,
+     "sim": 0.822
+    }
+   ]
+  },
+  {
+   "id": "A5048151597",
+   "name": "Muhammad Bilal",
+   "institution": "Anhui Polytechnic University",
+   "fit": {
+    "a1": 0.788
+   },
+   "fit_best": 0.788,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 9,
+    "last_author_share": 0.12,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3176109850",
+     "title": "How social presence influences impulse buying behavior in live streaming commerce? The role of S-O-R theory",
+     "year": 2021,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3008401411",
+     "title": "The Role of Motivational Factors for Determining Attitude Towards eWOM in Social Media Context",
+     "year": 2020,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387358138",
+     "title": "Unlocking luxury purchase intentions in China: A study of consumer attitude, perceived value, and the moderating effect of perceived enjoyment",
+     "year": 2023,
+     "sim": 0.787
+    }
+   ]
+  },
+  {
+   "id": "A5048622877",
+   "name": "Yogesh Kumar Dwivedi",
+   "institution": "Symbiosis International (Deemed University)",
+   "fit": {
+    "a1": 0.785
+   },
+   "fit_best": 0.785,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 34,
+    "recent_papers": 201,
+    "last_author_share": 0.52,
+    "supervises": 30,
+    "orcid_title": "Distinguished Professor",
+    "note": "possible merged profile: 1 paper(s) in 1970, then none until 1990; career counted from 1990"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4398236192",
+     "title": "Inducing shoppers’ impulsive buying tendency in live-streaming: integrating signaling theory with social exchange theory",
+     "year": 2024,
+     "sim": 0.859
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400610553",
+     "title": "Virtual reality vs traditional previews: the role of self-construal in customer decision-making",
+     "year": 2024,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396642142",
+     "title": "How celebrity attributes damage customer–brand relationship in live streaming commerce: a dark side",
+     "year": 2024,
+     "sim": 0.789
+    }
+   ]
+  },
+  {
+   "id": "A5042244851",
+   "name": "Chao-Hsing Lee",
+   "institution": "Shangrao Normal University",
+   "fit": {
+    "a1": 0.779
+   },
+   "fit_best": 0.779,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2014, then none until 2020; career counted from 2020; no papers 2022-2024"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3139208929",
+     "title": "Exploring consumers’ impulse buying behavior on online apparel websites: An empirical investigation on consumer perceptions",
+     "year": 2021,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3166629752",
+     "title": "Impulse Buying Behaviors in Live Streaming Commerce Based on the Stimulus-Organism-Response Framework",
+     "year": 2021,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3006676383",
+     "title": "An Empirical Study of Social Commerce Intention: An Example of China",
+     "year": 2020,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5050081082",
+   "name": "Garry Wei‐Han Tan",
+   "institution": "Adamson University",
+   "fit": {
+    "a1": 0.776
+   },
+   "fit_best": 0.776,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 75,
+    "last_author_share": 0.16,
+    "supervises": 8,
+    "orcid_title": "Senior Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401672925",
+     "title": "Empowerment to commitment: how live-streaming atmosphere and relational bonds drive impulse consumption?",
+     "year": 2024,
+     "sim": 0.826
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404445676",
+     "title": "Indulging in virtual luxuries: unveiling the allure of impulse buying in metaverse",
+     "year": 2024,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392438511",
+     "title": "Can you resist the virtual temptations? Unveiling impulsive buying in metaverse retail",
+     "year": 2024,
+     "sim": 0.822
+    }
+   ]
+  },
+  {
+   "id": "A5001362889",
+   "name": "Keng‐Boon Ooi",
+   "institution": "Fore School of Management",
+   "fit": {
+    "a1": 0.77
+   },
+   "fit_best": 0.77,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 72,
+    "last_author_share": 0.28,
+    "supervises": 13,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4319597768",
+     "title": "Impulsive Buying Behaviour on Social Commerce: Moderated by Cultural Dimension, and Perceived Trust",
+     "year": 2023,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392438511",
+     "title": "Can you resist the virtual temptations? Unveiling impulsive buying in metaverse retail",
+     "year": 2024,
+     "sim": 0.822
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396772394",
+     "title": "Will social media celebrities drive me crazy? Exploring the effects of celebrity endorsement on impulsive buying behavior in social commerce",
+     "year": 2024,
+     "sim": 0.812
+    }
+   ]
+  },
+  {
+   "id": "A5007330141",
+   "name": "Qingjin Wang",
+   "institution": "Qingdao University",
+   "fit": {
+    "a1": 0.755
+   },
+   "fit_best": 0.755,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 14,
+    "last_author_share": 0.11,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4223651715",
+     "title": "Understanding Consumer Online Impulse Buying in Live Streaming E-Commerce: A Stimulus-Organism-Response Framework",
+     "year": 2022,
+     "sim": 0.893
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4292729087",
+     "title": "The impact of entrepreneurs’ cognitive flexibility on the business performance of New Ventures: an empirical study based on Chinese New Ventures",
+     "year": 2022,
+     "sim": 0.746
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4213312376",
+     "title": "The Double-Edged Sword Effect of Relational Crafting on Job Well-Being",
+     "year": 2022,
+     "sim": 0.742
+    }
+   ]
+  },
+  {
+   "id": "A5020051671",
+   "name": "Shu‐Chiung Lin",
+   "institution": "Tatung University",
+   "fit": {
+    "a1": 0.748
+   },
+   "fit_best": 0.748,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4205563031",
+     "title": "Consumer decision journey for online group buying: psychological and intentional procedure perspectives",
+     "year": 2022,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399301825",
+     "title": "Explaining the gift-giving intentions of live-streaming audiences through social presence: the perspective of interactive marketing",
+     "year": 2024,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3203141240",
+     "title": "Online marketplace sellers’ influence on rating scores and comment orientation",
+     "year": 2021,
+     "sim": 0.804
+    }
+   ]
+  },
+  {
+   "id": "A5015415097",
+   "name": "Hsiao‐Ting Tseng",
+   "institution": "National Central University",
+   "fit": {
+    "a1": 0.741
+   },
+   "fit_best": 0.741,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 24,
+    "last_author_share": 0.29,
+    "supervises": 5,
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4205563031",
+     "title": "Consumer decision journey for online group buying: psychological and intentional procedure perspectives",
+     "year": 2022,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388339452",
+     "title": "Understanding consumers' interest in social commerce: the role of privacy, trust and security",
+     "year": 2023,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4291972613",
+     "title": "Exploring factors influencing impulse buying in live streaming shopping: a stimulus-organism-response (SOR) perspective",
+     "year": 2022,
+     "sim": 0.796
+    }
+   ]
+  },
+  {
+   "id": "A5044603891",
+   "name": "Umair Akram",
+   "institution": "RMIT Vietnam",
+   "fit": {
+    "a1": 0.725
+   },
+   "fit_best": 0.725,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 42,
+    "last_author_share": 0.27,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389506933",
+     "title": "Understanding the consumer's luxury webrooming intention: Moderating role of perceived risk and review",
+     "year": 2023,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4362580519",
+     "title": "Cosmetics makers have always sold ‘hope in a jar’! Understanding the cosmetics purchase intention in the Chinese mobile commerce environment",
+     "year": 2023,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387358138",
+     "title": "Unlocking luxury purchase intentions in China: A study of consumer attitude, perceived value, and the moderating effect of perceived enjoyment",
+     "year": 2023,
+     "sim": 0.787
+    }
+   ]
+  },
+  {
+   "id": "A5009480915",
+   "name": "Junlan Ming",
+   "institution": "Beijing University of Posts and Telecommunications",
+   "fit": {
+    "a1": 0.724
+   },
+   "fit_best": 0.724,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3176109850",
+     "title": "How social presence influences impulse buying behavior in live streaming commerce? The role of S-O-R theory",
+     "year": 2021,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3185455801",
+     "title": "How Consumer Brand Engagement Effect on Purchase Intention? The Role of Social Media Elements",
+     "year": 2020,
+     "sim": 0.737
+    }
+   ]
+  },
+  {
+   "id": "A5057241943",
+   "name": "Pei-San Lo",
+   "institution": "UCSI University",
+   "fit": {
+    "a1": 0.679
+   },
+   "fit_best": 0.679,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 7,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4224257787",
+     "title": "Why do consumers buy impulsively during live streaming? A deep learning-based dual-stage SEM-ANN analysis",
+     "year": 2022,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4312223262",
+     "title": "How does involvement build loyalty towards music-streaming platforms? A multi-analytical SEM-ANN technique",
+     "year": 2022,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4296459202",
+     "title": "Unlocking Pathways to Mobile Payment Satisfaction and Commitment",
+     "year": 2022,
+     "sim": 0.752
+    }
+   ]
+  },
+  {
+   "id": "A5033721513",
+   "name": "Xusen Cheng",
+   "institution": "Renmin University of China",
+   "fit": {
+    "a1": 0.678
+   },
+   "fit_best": 0.678,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 66,
+    "last_author_share": 0.19,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4367043342",
+     "title": "Design shopping as an experience: Exploring the effect of the live-streaming shopping characteristics on consumers’ participation intention and memorable experience",
+     "year": 2023,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4320717330",
+     "title": "Understanding users’ negative emotions and continuous usage intention in short video platforms",
+     "year": 2023,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404366455",
+     "title": "Passengers as defenders: Unveiling the role of customer-company identification in the trust-customer citizenship behaviour relationship within ride-hailing context",
+     "year": 2024,
+     "sim": 0.791
+    }
+   ]
+  },
+  {
+   "id": "A5107174716",
+   "name": "Bhimaraya A. Metri",
+   "institution": "Indian Institute of Management Tiruchirappalli",
+   "fit": {
+    "a1": 0.662
+   },
+   "fit_best": 0.662,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 13,
+    "last_author_share": 0.3,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4224257787",
+     "title": "Why do consumers buy impulsively during live streaming? A deep learning-based dual-stage SEM-ANN analysis",
+     "year": 2022,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4377102807",
+     "title": "How to generate loyalty in mobile payment services? An integrative dual SEM-ANN analysis",
+     "year": 2023,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4295541926",
+     "title": "Customers' online shopping intention by watching AI-based deepfake advertisements",
+     "year": 2022,
+     "sim": 0.762
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5020977692": 2,
+  "A5028206189": 3,
+  "A5073093082": null
+ },
+ "n_close": 25,
+ "truth_funnel": {
+  "A5020977692": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5028206189": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5073093082": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

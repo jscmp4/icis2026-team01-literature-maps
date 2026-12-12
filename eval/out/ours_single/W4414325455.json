@@ -1,0 +1,1285 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:26Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 450,
+  "people_scored": 26,
+  "cost_usd": 0.0,
+  "seconds": 0.3,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 311,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.04,
+   "embedding_only": 0.05,
+   "search_works_embed": 0.13,
+   "score": 0.04,
+   "entities": 0.13,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.32,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "We examine the effects of crowd characteristics on crowd value, which is measured by the improvement in the power to predict stock volatility using crowd-generated content. Leveraging a natural platform-wide event that changes the crowd compositions of S&P 500 stock discussions, we found empirical evidence that content from a larger crowd size is associated with a higher crowd value. Moreover, the magnitude of the effect of crowd size on crowd value decreases with increased diversity of the crowd’s background and the independence of the crowd’s opinions. Additionally, we found that crowd values derived using various machine learning algorithms exhibit different sensitivities to these crowd characteristics. Algorithms that can handle interrelated observations (i.e., non-independent) and potential nonlinear relationships among crowd-generated content are more robust in performance than algorithms that cannot. We discuss the mechanisms that drive these findings and highlight the implications of crowd diversity and crowd independence on model performances when analyzing crowd-generated content.",
+   "papers_found": 50,
+   "n_close": 21,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 21 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5064530837",
+   "A5101842449",
+   "A5082828305",
+   "A5160201377",
+   "A5160235267",
+   "A5100417962",
+   "A5062949033",
+   "A5012583383",
+   "A5063869991",
+   "A5039025498"
+  ]
+ },
+ "top_overall": [
+  "A5100417962",
+  "A5064530837",
+  "A5101842449",
+  "A5063869991",
+  "A5012583383",
+  "A5008439962",
+  "A5082828305",
+  "A5160201377",
+  "A5160235267",
+  "A5091759851",
+  "A5100447636",
+  "A5057032098",
+  "A5039025498",
+  "A5062949033",
+  "A5091757548",
+  "A5031442598",
+  "A5040448723",
+  "A5045016749",
+  "A5060877183",
+  "A5076657750"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5100417962"
+   ],
+   "covers": {
+    "a1": "A5100417962"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5100417962",
+    "A5064530837",
+    "A5101842449"
+   ],
+   "covers": {
+    "a1": "A5064530837"
+   },
+   "missing": [],
+   "early_pick": "A5064530837"
+  },
+  "collaborator": {
+   "members": [
+    "A5100417962"
+   ],
+   "covers": {
+    "a1": "A5100417962"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5040448723",
+    "A5062949033",
+    "A5082828305",
+    "A5160201377",
+    "A5160235267"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5064530837",
+    "A5100417962",
+    "A5100447636",
+    "A5101842449"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5039025498",
+    "A5045016749",
+    "A5076657750",
+    "A5091757548"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5060877183",
+    "A5101837788"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5031442598",
+    "A5057032098"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5008439962",
+    "A5091759851"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5012583383"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5063869991"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5008439962",
+   "A5091759851",
+   12
+  ],
+  [
+   "A5031442598",
+   "A5057032098",
+   1
+  ],
+  [
+   "A5039025498",
+   "A5045016749",
+   9
+  ],
+  [
+   "A5039025498",
+   "A5076657750",
+   3
+  ],
+  [
+   "A5039025498",
+   "A5091757548",
+   3
+  ],
+  [
+   "A5040448723",
+   "A5062949033",
+   1
+  ],
+  [
+   "A5040448723",
+   "A5082828305",
+   1
+  ],
+  [
+   "A5040448723",
+   "A5160201377",
+   1
+  ],
+  [
+   "A5040448723",
+   "A5160235267",
+   1
+  ],
+  [
+   "A5045016749",
+   "A5076657750",
+   9
+  ],
+  [
+   "A5045016749",
+   "A5091757548",
+   13
+  ],
+  [
+   "A5060877183",
+   "A5101837788",
+   5
+  ],
+  [
+   "A5062949033",
+   "A5082828305",
+   1
+  ],
+  [
+   "A5062949033",
+   "A5160201377",
+   1
+  ],
+  [
+   "A5062949033",
+   "A5160235267",
+   1
+  ],
+  [
+   "A5064530837",
+   "A5100417962",
+   2
+  ],
+  [
+   "A5064530837",
+   "A5100447636",
+   1
+  ],
+  [
+   "A5064530837",
+   "A5101842449",
+   2
+  ],
+  [
+   "A5076657750",
+   "A5091757548",
+   3
+  ],
+  [
+   "A5082828305",
+   "A5160201377",
+   1
+  ],
+  [
+   "A5082828305",
+   "A5160235267",
+   1
+  ],
+  [
+   "A5100417962",
+   "A5100447636",
+   1
+  ],
+  [
+   "A5100417962",
+   "A5101842449",
+   2
+  ],
+  [
+   "A5100447636",
+   "A5101842449",
+   1
+  ],
+  [
+   "A5160201377",
+   "A5160235267",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5064530837",
+   "name": "Xianjiao Wu",
+   "institution": "Harbin Institute of Technology",
+   "fit": {
+    "a1": 0.764
+   },
+   "fit_best": 0.764,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 1,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3006562962",
+     "title": "Stock Selection Model Based on Machine Learning with Wisdom of Experts and Crowds",
+     "year": 2020,
+     "sim": 0.883
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3124189804",
+     "title": "Impacts of Search Volume on Trading Behavior in Gold-family Investments",
+     "year": 2020,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283589512",
+     "title": "Joint Effect of Different Dimensions of eWOM on Product Sales",
+     "year": 2022,
+     "sim": 0.729
+    }
+   ]
+  },
+  {
+   "id": "A5101842449",
+   "name": "Hong Hong",
+   "institution": "Harbin Institute of Technology",
+   "fit": {
+    "a1": 0.764
+   },
+   "fit_best": 0.764,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 1,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3006562962",
+     "title": "Stock Selection Model Based on Machine Learning with Wisdom of Experts and Crowds",
+     "year": 2020,
+     "sim": 0.883
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4206659424",
+     "title": "The Influence of “Likes” on User Content Generation in Online Investment Communities",
+     "year": 2022,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3005073336",
+     "title": "Professional Connections within Analyst Teams and Forecast Accuracy",
+     "year": 2020,
+     "sim": 0.705
+    }
+   ]
+  },
+  {
+   "id": "A5082828305",
+   "name": "Jurgen Van Gael",
+   "institution": "Microsoft (United States)",
+   "fit": {
+    "a1": 0.745
+   },
+   "fit_best": 0.745,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 1,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W2144462863",
+     "title": "Crowd IQ -- Aggregating Opinions to Boost Performance",
+     "year": 2024,
+     "sim": 0.816
+    }
+   ]
+  },
+  {
+   "id": "A5160201377",
+   "name": "Giergji Kasneci",
+   "institution": "Microsoft (United States)",
+   "fit": {
+    "a1": 0.745
+   },
+   "fit_best": 0.745,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 0,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W2144462863",
+     "title": "Crowd IQ -- Aggregating Opinions to Boost Performance",
+     "year": 2024,
+     "sim": 0.816
+    }
+   ]
+  },
+  {
+   "id": "A5160235267",
+   "name": "Thore Graepel",
+   "institution": "Microsoft (United States)",
+   "fit": {
+    "a1": 0.745
+   },
+   "fit_best": 0.745,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 0,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W2144462863",
+     "title": "Crowd IQ -- Aggregating Opinions to Boost Performance",
+     "year": 2024,
+     "sim": 0.816
+    }
+   ]
+  },
+  {
+   "id": "A5100417962",
+   "name": "Qiang Ye",
+   "institution": "Harbin Institute of Technology",
+   "fit": {
+    "a1": 0.727
+   },
+   "fit_best": 0.727,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 25,
+    "last_author_share": 0.38,
+    "supervises": 10,
+    "orcid_title": "professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4280642686",
+     "title": "Crowd wisdom and internet searches: What happens when investors search for stocks?",
+     "year": 2022,
+     "sim": 0.838
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4206659424",
+     "title": "The Influence of “Likes” on User Content Generation in Online Investment Communities",
+     "year": 2022,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4225248769",
+     "title": "A literature review and integrated framework for the determinants of crowdfunding success",
+     "year": 2022,
+     "sim": 0.774
+    }
+   ]
+  },
+  {
+   "id": "A5062949033",
+   "name": "Yoram Bachrach",
+   "institution": "Microsoft (United States)",
+   "fit": {
+    "a1": 0.684
+   },
+   "fit_best": 0.684,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 25,
+    "last_author_share": 0.21,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W2144462863",
+     "title": "Crowd IQ -- Aggregating Opinions to Boost Performance",
+     "year": 2024,
+     "sim": 0.816
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W1525923969",
+     "title": "Quality Expectation-Variance Tradeoffs in Crowdsourcing Contests",
+     "year": 2021,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4289546841",
+     "title": "The Role of Soft Information in Reward-based Crowdfunding: Evidence from Crowdsourced Data",
+     "year": 2022,
+     "sim": 0.78
+    }
+   ]
+  },
+  {
+   "id": "A5012583383",
+   "name": "John J. Heim",
+   "institution": "State University of New York",
+   "fit": {
+    "a1": 0.653
+   },
+   "fit_best": 0.653,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 0,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3138540990",
+     "title": "Does Crowd Out Really Occur? Initial Empirical Evidence: One Time Period",
+     "year": 2021,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3136110301",
+     "title": "Initial Tests of Whether Crowd Out Can Be Offset by Increases in Loanable Funds",
+     "year": 2021,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3136115998",
+     "title": "Does Crowd Out Really Occur? Empirical Evidence: Replication in Many Time Periods",
+     "year": 2021,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5063869991",
+   "name": "David V. Budescu",
+   "institution": "Fordham University",
+   "fit": {
+    "a1": 0.649
+   },
+   "fit_best": 0.649,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1979,
+    "career_years": 45,
+    "recent_papers": 14,
+    "last_author_share": 0.5,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3110454325",
+     "title": "Using Selected Peers to Improve the Accuracy of Crowd Sourced Forecasts",
+     "year": 2020,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4379144652",
+     "title": "Performance-Weighted Aggregation: Ferreting Out Wisdom Within the Crowd",
+     "year": 2023,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391112691",
+     "title": "Introduction to the special issue on judgment and decision research on the wisdom of the crowds.",
+     "year": 2024,
+     "sim": 0.782
+    }
+   ]
+  },
+  {
+   "id": "A5039025498",
+   "name": "Cristina Zuheros",
+   "institution": "Universidad de Granada",
+   "fit": {
+    "a1": 0.636
+   },
+   "fit_best": 0.636,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 8,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4285116830",
+     "title": "Crowd Decision Making: Sparse Representation Guided by Sentiment Analysis for Leveraging the Wisdom of the Crowd",
+     "year": 2022,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4367185490",
+     "title": "Explainable Crowd Decision Making methodology guided by expert natural language opinions based on Sentiment Analysis with Attention-based Deep Learning and Subgroup Discovery",
+     "year": 2023,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4282982240",
+     "title": "Managing minority opinions in large-scale group decision making based on community detection and group polarization",
+     "year": 2022,
+     "sim": 0.717
+    }
+   ]
+  },
+  {
+   "id": "A5060877183",
+   "name": "Haichao Zheng",
+   "institution": "Southwestern University of Finance and Economics",
+   "fit": {
+    "a1": 0.626
+   },
+   "fit_best": 0.626,
+   "whole_rank": 24,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 8,
+    "last_author_share": 0.33,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391692568",
+     "title": "Distilling wisdom of crowds in online communities: A novel prediction market constructed with comment posters",
+     "year": 2024,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403868603",
+     "title": "How the Introduction of Machine Traders and Disclosure of Their Presence Affect Prediction Accuracy: An Online Controlled Experiment in Prediction Market",
+     "year": 2024,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3077397987",
+     "title": "Research on the financing dynamics of product crowdfunding: based on the perspective of emotion",
+     "year": 2020,
+     "sim": 0.734
+    }
+   ]
+  },
+  {
+   "id": "A5057032098",
+   "name": "Liu De",
+   "institution": "University of Minnesota",
+   "fit": {
+    "a1": 0.613
+   },
+   "fit_best": 0.613,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 9,
+    "last_author_share": 0.16,
+    "supervises": 1,
+    "orcid_title": "Faculty, Leader",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3035300288",
+     "title": "Effect of Crowd Voting on Participation in Crowdsourcing Contests",
+     "year": 2020,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4281719312",
+     "title": "The role of expertise in herding behaviors: evidence from a crowdfunding market",
+     "year": 2022,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3090590010",
+     "title": "Do Online Friends Bring Out the Best in Us? The Effect of Friend Contributions on Online Review Provision",
+     "year": 2020,
+     "sim": 0.741
+    }
+   ]
+  },
+  {
+   "id": "A5091757548",
+   "name": "Eugenio Martínez‐Cámara",
+   "institution": "Universidad de Granada",
+   "fit": {
+    "a1": 0.608
+   },
+   "fit_best": 0.608,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 18,
+    "last_author_share": 0.28,
+    "supervises": 5,
+    "orcid_title": "Profesor Titular de Universidad",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4285116830",
+     "title": "Crowd Decision Making: Sparse Representation Guided by Sentiment Analysis for Leveraging the Wisdom of the Crowd",
+     "year": 2022,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4367185490",
+     "title": "Explainable Crowd Decision Making methodology guided by expert natural language opinions based on Sentiment Analysis with Attention-based Deep Learning and Subgroup Discovery",
+     "year": 2023,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3196504426",
+     "title": "ADOPS: Aspect Discovery OPinion Summarisation Methodology based on deep learning and subgroup discovery for generating explainable opinion summaries",
+     "year": 2021,
+     "sim": 0.682
+    }
+   ]
+  },
+  {
+   "id": "A5040448723",
+   "name": "Michał Kosiński",
+   "institution": "Stanford University",
+   "fit": {
+    "a1": 0.585
+   },
+   "fit_best": 0.585,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 21,
+    "last_author_share": 0.25,
+    "supervises": 4,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W2144462863",
+     "title": "Crowd IQ -- Aggregating Opinions to Boost Performance",
+     "year": 2024,
+     "sim": 0.816
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402650660",
+     "title": "Large language models and humans converge in judging public figures’ personalities",
+     "year": 2024,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392976263",
+     "title": "Large language models know how the personality of public figures is perceived by the general public",
+     "year": 2024,
+     "sim": 0.726
+    }
+   ]
+  },
+  {
+   "id": "A5100447636",
+   "name": "Yijun Li",
+   "institution": "City University of Hong Kong",
+   "fit": {
+    "a1": 0.575
+   },
+   "fit_best": 0.575,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 7,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3006562962",
+     "title": "Stock Selection Model Based on Machine Learning with Wisdom of Experts and Crowds",
+     "year": 2020,
+     "sim": 0.883
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393154966",
+     "title": "The Causal Impact of Credit Lines on Spending Distributions",
+     "year": 2024,
+     "sim": 0.666
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385768074",
+     "title": "DeLELSTM: Decomposition-based Linear Explainable LSTM to Capture Instantaneous and Long-term Effects in Time Series",
+     "year": 2023,
+     "sim": 0.662
+    }
+   ]
+  },
+  {
+   "id": "A5008439962",
+   "name": "Stefan Michael Herzog",
+   "institution": "Max Planck Institute for Human Development",
+   "fit": {
+    "a1": 0.487
+   },
+   "fit_best": 0.487,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 28,
+    "last_author_share": 0.18,
+    "supervises": 1,
+    "orcid_title": "Senior Research Scientist",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4405982957",
+     "title": "Crowdsourcing the assessment of wine quality: Vivino ratings, professional critics, and the weather",
+     "year": 2024,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393335045",
+     "title": "A recommender network perspective on the informational value of critics and crowds",
+     "year": 2024,
+     "sim": 0.752
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411287320",
+     "title": "Simple changes to content curation algorithms affect the beliefs people form in a collaborative filtering experiment",
+     "year": 2024,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5045016749",
+   "name": "Francisco Herrera",
+   "institution": "Universidad de Granada",
+   "fit": {
+    "a1": 0.463
+   },
+   "fit_best": 0.463,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1988,
+    "career_years": 36,
+    "recent_papers": 70,
+    "last_author_share": 0.82,
+    "supervises": 29,
+    "orcid_title": "Profesor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4367185490",
+     "title": "Explainable Crowd Decision Making methodology guided by expert natural language opinions based on Sentiment Analysis with Attention-based Deep Learning and Subgroup Discovery",
+     "year": 2023,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393212580",
+     "title": "Large language models for crowd decision making based on prompt design strategies using ChatGPT: models, analysis and challenges",
+     "year": 2024,
+     "sim": 0.709
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394617578",
+     "title": "On-line linguistic Decision Support System based on Citizen Crowd Decision Making",
+     "year": 2024,
+     "sim": 0.704
+    }
+   ]
+  },
+  {
+   "id": "A5091759851",
+   "name": "Ralf H. J. M. Kurvers",
+   "institution": "Max Planck Institute for Human Development",
+   "fit": {
+    "a1": 0.452
+   },
+   "fit_best": 0.452,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 23,
+    "last_author_share": 0.43,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3168407451",
+     "title": "Impact of sharing full versus averaged social information on social influence and estimation accuracy",
+     "year": 2021,
+     "sim": 0.753
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4312201978",
+     "title": "Time pressure reduces misinformation discrimination ability but does not alter response bias",
+     "year": 2022,
+     "sim": 0.739
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393224598",
+     "title": "Collective incentives reduce over-exploitation of social information in unconstrained human groups",
+     "year": 2024,
+     "sim": 0.725
+    }
+   ]
+  },
+  {
+   "id": "A5031442598",
+   "name": "Pei Xu",
+   "institution": "Auburn University",
+   "fit": {
+    "a1": 0.444
+   },
+   "fit_best": 0.444,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 11,
+    "last_author_share": 0.32,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3035300288",
+     "title": "Effect of Crowd Voting on Participation in Crowdsourcing Contests",
+     "year": 2020,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4206439620",
+     "title": "Use of Electronic Word of Mouth as Quality Metrics: A Comparison of Airline Reviews on Twitter and Skytrax",
+     "year": 2022,
+     "sim": 0.694
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387207063",
+     "title": "Measuring service quality with text analytics: Considering both importance and performance of consumer opinions on social and non-social online platforms",
+     "year": 2023,
+     "sim": 0.67
+    }
+   ]
+  },
+  {
+   "id": "A5076657750",
+   "name": "Enrique Herrera‐Viedma",
+   "institution": "Universidad de Granada",
+   "fit": {
+    "a1": 0.424
+   },
+   "fit_best": 0.424,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 170,
+    "last_author_share": 0.65,
+    "supervises": 20,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391697004",
+     "title": "Evolution of Credit Scores of Enterprises in a Social Network: A Perspective Based on Opinion Dynamics",
+     "year": 2024,
+     "sim": 0.75
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396792566",
+     "title": "A method of predicting and managing public opinion on social media: An agent-based simulation",
+     "year": 2024,
+     "sim": 0.725
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404565362",
+     "title": "A hybrid opinion dynamics model with leaders and followers fusing dynamic social networks in large-scale group decision-making",
+     "year": 2024,
+     "sim": 0.717
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5029462628": null,
+  "A5009085358": null
+ },
+ "n_close": 21,
+ "truth_funnel": {
+  "A5029462628": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5009085358": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

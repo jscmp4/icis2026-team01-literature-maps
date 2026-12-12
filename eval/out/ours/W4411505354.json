@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:21:39Z",
+ "created": "2026-12-12T19:51:53Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 1504,
-  "people_scored": 120,
-  "cost_usd": 0.0086,
-  "seconds": 66.2,
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 1701,
+  "people_scored": 135,
+  "cost_usd": 0.0,
+  "seconds": 0.7,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 41,
-  "cache_hits": 3,
-  "openalex_budget_left_usd": 0.5412,
-  "papers_embedded_now": 1312,
-  "llm_calls": 8,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 442,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 9.62,
-   "search": 6.32,
-   "embed_part": 46.89,
-   "works_and_embed": 48.42,
+   "aspects": 0.0,
+   "search_done_at": 0.34,
+   "embedding_only": 0.43,
+   "search_works_embed": 0.59,
    "score": 0.02,
-   "entities": 0.55,
-   "seniority": 1.18,
-   "network": 0.06,
-   "why": 0.0
+   "entities": 0.01,
+   "seniority": 0.01,
+   "network": 0.02,
+   "why_wait": 0.0
   },
   "before_year": 2025,
-  "eval_seconds": 66.28,
-  "pipeline_sha1": "cfbfe1cc66"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.66,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,9 +75,9 @@
    "label": "Data-Driven Organisations",
    "query": "Organisations increasingly seek to become data-driven by embedding data and AI into decisions, interactions and processes, yet many lack the capabilities to meet rising demands for analytics and AI use-cases.",
    "papers_found": 50,
-   "n_close": 19,
+   "n_close": 22,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 19 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 22 close (fit >= 0.4)"
   },
   {
    "id": "a2",
@@ -77,7 +86,7 @@
    "papers_found": 50,
    "n_close": 0,
    "thin": true,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 0 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 0 close (fit >= 0.4)"
   },
   {
    "id": "a3",
@@ -86,7 +95,7 @@
    "papers_found": 50,
    "n_close": 13,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 13 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 13 close (fit >= 0.4)"
   },
   {
    "id": "a4",
@@ -95,16 +104,16 @@
    "papers_found": 50,
    "n_close": 13,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 13 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 13 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Enterprise Case Studies",
    "query": "Practice-oriented case studies of large software enterprises document how information systems methods and tools are applied in real-world settings and derive lessons learned for future adopters.",
    "papers_found": 50,
-   "n_close": 14,
+   "n_close": 15,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 14 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 15 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -152,18 +161,23 @@
    "A5005587026",
    "A5002667973",
    "A5064107585",
+   "A5112330399",
    "A5036070725",
    "A5091356561",
-   "A5003495409",
-   "A5048707771"
+   "A5003495409"
   ]
  },
  "top_overall": [
-  "A5059599381",
   "A5091107827",
+  "A5051690548",
+  "A5112330399",
   "A5037953290",
   "A5082453202",
-  "A5051690548",
+  "A5027808222",
+  "A5059599381",
+  "A5058181708",
+  "A5002411623",
+  "A5065725825",
   "A5084829091",
   "A5064556406",
   "A5058714105",
@@ -173,12 +187,7 @@
   "A5011975893",
   "A5028341521",
   "A5039874769",
-  "A5041460306",
-  "A5065240720",
-  "A5076583948",
-  "A5009686600",
-  "A5043683970",
-  "A5045752253"
+  "A5043683970"
  ],
  "teams": {
   "supervisor": {
@@ -199,31 +208,33 @@
   },
   "reviewer": {
    "members": [
-    "A5059599381",
+    "A5091107827",
     "A5064556406",
-    "A5084590488"
+    "A5084590488",
+    "A5064505709"
    ],
    "covers": {
-    "a1": "A5059599381",
+    "a1": "A5064505709",
     "a3": "A5064556406",
-    "a4": "A5059599381",
+    "a4": "A5091107827",
     "a5": "A5084590488"
    },
    "missing": [
     "a2"
    ],
-   "early_pick": "A5059599381"
+   "early_pick": "A5084590488"
   },
   "collaborator": {
    "members": [
-    "A5059599381",
+    "A5091107827",
     "A5064556406",
-    "A5084590488"
+    "A5084590488",
+    "A5064505709"
    ],
    "covers": {
-    "a1": "A5059599381",
+    "a1": "A5064505709",
     "a3": "A5064556406",
-    "a4": "A5059599381",
+    "a4": "A5091107827",
     "a5": "A5084590488"
    },
    "missing": [
@@ -241,7 +252,7 @@
     "A5039874769",
     "A5064556406"
    ],
-   "label": "University of Lausanne"
+   "label": "Visual Design Canvases"
   },
   {
    "id": 2,
@@ -252,7 +263,7 @@
     "A5076583948",
     "A5102712415"
    ],
-   "label": "Rose–Hulman Institute of Technology"
+   "label": "Visual Design Canvases"
   },
   {
    "id": 3,
@@ -263,7 +274,7 @@
     "A5064107585",
     "A5091356561"
    ],
-   "label": null
+   "label": "Enterprise Case Studies"
   },
   {
    "id": 4,
@@ -274,7 +285,7 @@
     "A5076861239",
     "A5081845390"
    ],
-   "label": "University of Stuttgart"
+   "label": "Data Democratisation"
   },
   {
    "id": 5,
@@ -284,7 +295,7 @@
     "A5059599381",
     "A5091107827"
    ],
-   "label": "University of Lausanne"
+   "label": "Data Democratisation"
   },
   {
    "id": 6,
@@ -293,7 +304,7 @@
     "A5041488891",
     "A5045725893"
    ],
-   "label": null
+   "label": "Data-Driven Organisations"
   },
   {
    "id": 7,
@@ -302,7 +313,7 @@
     "A5048707771",
     "A5067655880"
    ],
-   "label": "KU Leuven"
+   "label": "Enterprise Case Studies"
   },
   {
    "id": 8,
@@ -311,7 +322,7 @@
     "A5084829091",
     "A5085358277"
    ],
-   "label": null
+   "label": "Data-Driven Organisations"
   },
   {
    "id": 9,
@@ -319,7 +330,7 @@
     "A5058714105",
     "A5086109560"
    ],
-   "label": "University of Southern Queensland"
+   "label": "Data Democratisation"
   },
   {
    "id": 10,
@@ -327,7 +338,7 @@
     "A5049806807",
     "A5084590488"
    ],
-   "label": "University of Applied Sciences Wedel"
+   "label": "Enterprise Case Studies"
   },
   {
    "id": 11,
@@ -335,7 +346,7 @@
     "A5000432944",
     "A5082453202"
    ],
-   "label": "Massachusetts Institute of Technology"
+   "label": "Data-Driven Organisations"
   },
   {
    "id": 12,
@@ -343,85 +354,94 @@
     "A5062840303",
     "A5073989066"
    ],
-   "label": null
+   "label": "Data-Driven Organisations"
   },
   {
    "id": 13,
    "members": [
-    "A5003495409",
-    "A5020450595"
+    "A5065725825",
+    "A5112330399"
    ],
-   "label": null
+   "label": "Data-Driven Organisations"
   },
   {
    "id": 14,
    "members": [
-    "A5064505709"
+    "A5003495409",
+    "A5020450595"
    ],
-   "label": null
+   "label": "Enterprise Case Studies"
   },
   {
    "id": 15,
    "members": [
-    "A5045752253"
+    "A5002411623",
+    "A5027808222"
    ],
-   "label": null
+   "label": "Data-Driven Organisations"
   },
   {
    "id": 16,
    "members": [
-    "A5104229834"
+    "A5064505709"
    ],
-   "label": null
+   "label": "Data-Driven Organisations"
   },
   {
    "id": 17,
    "members": [
-    "A5051690548"
+    "A5045752253"
    ],
-   "label": null
+   "label": "Data-Driven Organisations"
   },
   {
    "id": 18,
    "members": [
-    "A5108812954"
+    "A5104229834"
    ],
-   "label": null
+   "label": "Data Democratisation"
   },
   {
    "id": 19,
    "members": [
-    "A5029613848"
+    "A5051690548"
    ],
-   "label": null
+   "label": "Data-Driven Organisations"
   },
   {
    "id": 20,
    "members": [
-    "A5053068761"
+    "A5108812954"
    ],
-   "label": null
+   "label": "Data-Driven Organisations"
   },
   {
    "id": 21,
    "members": [
-    "A5063768933"
+    "A5029613848"
    ],
-   "label": null
+   "label": "Data-Driven Organisations"
   },
   {
    "id": 22,
    "members": [
-    "A5033468759"
+    "A5053068761"
    ],
-   "label": null
+   "label": "Visual Design Canvases"
   },
   {
    "id": 23,
    "members": [
-    "A5002411623"
+    "A5063768933"
    ],
-   "label": null
+   "label": "Data Democratisation"
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5033468759"
+   ],
+   "label": "Visual Design Canvases"
   }
  ],
  "coauthor_edges": [
@@ -429,6 +449,11 @@
    "A5000432944",
    "A5082453202",
    29
+  ],
+  [
+   "A5002411623",
+   "A5027808222",
+   11
   ],
   [
    "A5002667973",
@@ -686,6 +711,11 @@
    3
   ],
   [
+   "A5065725825",
+   "A5112330399",
+   13
+  ],
+  [
    "A5074877221",
    "A5084829091",
    18
@@ -721,6 +751,7 @@
     "a3": 0.768
    },
    "fit_best": 0.768,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -754,6 +785,7 @@
     "a4": 0.747
    },
    "fit_best": 0.747,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -801,6 +833,7 @@
     "a4": 0.747
    },
    "fit_best": 0.747,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -809,9 +842,9 @@
     "first_year": 2010,
     "career_years": 14,
     "recent_papers": 15,
-    "last_author_share": 0.33,
+    "last_author_share": 0.38,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Senior Lecturer in Information Systems",
     "note": null
    },
    "circle": 9,
@@ -848,6 +881,7 @@
     "a5": 0.707
    },
    "fit_best": 0.707,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -881,6 +915,7 @@
     "a1": 0.693
    },
    "fit_best": 0.693,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -894,7 +929,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 14,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -914,6 +949,7 @@
     "a3": 0.595
    },
    "fit_best": 0.595,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -924,7 +960,7 @@
     "recent_papers": 3,
     "last_author_share": 0.54,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 1,
@@ -961,6 +997,7 @@
     "a3": 0.595
    },
    "fit_best": 0.595,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1008,6 +1045,7 @@
     "a3": 0.595
    },
    "fit_best": 0.595,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1055,6 +1093,7 @@
     "a3": 0.586
    },
    "fit_best": 0.586,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1102,6 +1141,7 @@
     "a3": 0.586
    },
    "fit_best": 0.586,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1149,6 +1189,7 @@
     "a3": 0.586
    },
    "fit_best": 0.586,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1191,11 +1232,12 @@
   {
    "id": "A5009686600",
    "name": "Hippolyte Lefebvre",
-   "institution": "University College Dublin",
+   "institution": "University of Lausanne",
    "fit": {
     "a4": 0.573
    },
    "fit_best": 0.573,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1206,8 +1248,8 @@
     "recent_papers": 2,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
-    "note": null
+    "orcid_title": "Assistant Professor in Management Information Systems",
+    "note": "ORCID title 'Assistant Professor in Management Information Systems' does not fit a senior band; the profile may merge two people"
    },
    "circle": 5,
    "conflict": null,
@@ -1244,6 +1286,7 @@
     "a4": 0.573
    },
    "fit_best": 0.573,
+   "whole_rank": 6,
    "aspects_covered": [
     "a4",
     "a1"
@@ -1253,9 +1296,9 @@
     "first_year": 1999,
     "career_years": 25,
     "recent_papers": 14,
-    "last_author_share": 0.63,
+    "last_author_share": 0.58,
     "supervises": 6,
-    "orcid_title": null,
+    "orcid_title": "Professor of Information Systems",
     "note": null
    },
    "circle": 5,
@@ -1293,6 +1336,7 @@
     "a4": 0.569
    },
    "fit_best": 0.569,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1"
@@ -1341,6 +1385,7 @@
     "a5": 0.563
    },
    "fit_best": 0.563,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1388,6 +1433,7 @@
     "a1": 0.561
    },
    "fit_best": 0.561,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1401,7 +1447,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 15,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -1421,6 +1467,7 @@
     "a5": 0.539
    },
    "fit_best": 0.539,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1461,6 +1508,7 @@
     "a4": 0.53
    },
    "fit_best": 0.53,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1474,7 +1522,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 16,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -1502,6 +1550,7 @@
     "a4": 0.477
    },
    "fit_best": 0.528,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -1550,6 +1599,7 @@
     "a5": 0.51
    },
    "fit_best": 0.51,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1592,12 +1642,13 @@
   {
    "id": "A5051690548",
    "name": "Michael Fruhwirth",
-   "institution": "TU Wien",
+   "institution": "Know Center Research GmbH (Austria)",
    "fit": {
     "a1": 0.507,
     "a3": 0.432
    },
    "fit_best": 0.507,
+   "whole_rank": 22,
    "aspects_covered": [
     "a1",
     "a3"
@@ -1612,7 +1663,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -1646,6 +1697,7 @@
     "a5": 0.498
    },
    "fit_best": 0.498,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1656,7 +1708,7 @@
     "recent_papers": 16,
     "last_author_share": 0.38,
     "supervises": 5,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 3,
@@ -1694,6 +1746,7 @@
     "a4": 0.488
    },
    "fit_best": 0.498,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -1702,9 +1755,9 @@
    "seniority": {
     "first_year": 1999,
     "career_years": 25,
-    "recent_papers": 30,
+    "recent_papers": 36,
     "last_author_share": 0.13,
-    "supervises": 0,
+    "supervises": 1,
     "orcid_title": null,
     "note": null
    },
@@ -1742,6 +1795,7 @@
     "a1": 0.495
    },
    "fit_best": 0.495,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1750,7 +1804,7 @@
     "first_year": 2002,
     "career_years": 22,
     "recent_papers": 28,
-    "last_author_share": 0.68,
+    "last_author_share": 0.82,
     "supervises": 0,
     "orcid_title": null,
     "note": "possible merged profile: 23 paper(s) in 1966-1996, then none until 2002; career counted from 2002"
@@ -1789,6 +1843,7 @@
     "a1": 0.495
    },
    "fit_best": 0.495,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1797,7 +1852,7 @@
     "first_year": 1989,
     "career_years": 35,
     "recent_papers": 23,
-    "last_author_share": 0.04,
+    "last_author_share": 0.02,
     "supervises": 0,
     "orcid_title": null,
     "note": null
@@ -1831,11 +1886,12 @@
   {
    "id": "A5021927221",
    "name": "Fatma Abdelhédi",
-   "institution": "Institut de Recherche en Informatique de Toulouse",
+   "institution": "Chimie Biologie Innovation",
    "fit": {
     "a1": 0.484
    },
    "fit_best": 0.484,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1846,7 +1902,7 @@
     "recent_papers": 10,
     "last_author_share": 0.06,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Head of CBI² research laboratory",
     "note": null
    },
    "circle": 6,
@@ -1868,21 +1924,22 @@
     },
     {
      "aspect": "a1",
-     "work_id": "W4226315059",
-     "title": "Relational Databases Ingestion into a NoSQL Data Warehouse",
+     "work_id": "W3211137885",
+     "title": "Ingestion of a Data Lake into a NoSQL Data Warehouse: The Case of Relational Databases",
      "year": 2021,
-     "sim": 0.682
+     "sim": 0.66
     }
    ]
   },
   {
    "id": "A5045725893",
    "name": "Rym Jemmali",
-   "institution": "Centre National de la Recherche Scientifique",
+   "institution": "Institut de Recherche en Informatique de Toulouse",
    "fit": {
     "a1": 0.484
    },
    "fit_best": 0.484,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1915,10 +1972,10 @@
     },
     {
      "aspect": "a1",
-     "work_id": "W4226315059",
-     "title": "Relational Databases Ingestion into a NoSQL Data Warehouse",
-     "year": 2021,
-     "sim": 0.682
+     "work_id": "W7152008963",
+     "title": "Processus d'ingestion de données hétérogènes et d'assistance au requêtage pour un lac de données médical",
+     "year": 2023,
+     "sim": 0.67
     }
    ]
   },
@@ -1930,6 +1987,7 @@
     "a4": 0.477
    },
    "fit_best": 0.477,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1977,6 +2035,7 @@
     "a4": 0.477
    },
    "fit_best": 0.477,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2024,6 +2083,7 @@
     "a1": 0.476
    },
    "fit_best": 0.476,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -2032,12 +2092,12 @@
     "first_year": 1979,
     "career_years": 45,
     "recent_papers": 23,
-    "last_author_share": 0.31,
-    "supervises": 3,
+    "last_author_share": 0.37,
+    "supervises": 6,
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1936, then none until 1979; career counted from 1979"
    },
-   "circle": 18,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -2071,6 +2131,7 @@
     "a5": 0.47
    },
    "fit_best": 0.47,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2111,6 +2172,56 @@
    ]
   },
   {
+   "id": "A5112330399",
+   "name": "Arthur M. Langer",
+   "institution": "Northeastern University",
+   "fit": {
+    "a1": 0.402,
+    "a5": 0.469
+   },
+   "fit_best": 0.469,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a5",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1958,
+    "career_years": 66,
+    "recent_papers": 30,
+    "last_author_share": 0.12,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4387162350",
+     "title": "Organizational learning, IT, and technology disruptions",
+     "year": 2023,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4367016717",
+     "title": "Developing a Path to Data Dominance: Strategies for Digital Data-Centric Enterprises",
+     "year": 2023,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4367016984",
+     "title": "The Digital Data-Centric Enterprise: Case Studies",
+     "year": 2023,
+     "sim": 0.733
+    }
+   ]
+  },
+  {
    "id": "A5036070725",
    "name": "Yves Wautelet",
    "institution": "KU Leuven",
@@ -2118,6 +2229,7 @@
     "a5": 0.464
    },
    "fit_best": 0.464,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2126,9 +2238,9 @@
     "first_year": 2004,
     "career_years": 20,
     "recent_papers": 19,
-    "last_author_share": 0.33,
+    "last_author_share": 0.37,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 7,
@@ -2165,6 +2277,7 @@
     "a3": 0.461
    },
    "fit_best": 0.461,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2178,7 +2291,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 2 paper(s) in 1988-1989, then none until 2003; career counted from 2003"
    },
-   "circle": 20,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -2193,11 +2306,12 @@
   {
    "id": "A5102712415",
    "name": "Thomas W. Mason",
-   "institution": "Guy's and St Thomas' NHS Foundation Trust",
+   "institution": "Rose–Hulman Institute of Technology",
    "fit": {
     "a3": 0.458
    },
    "fit_best": 0.458,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2245,6 +2359,7 @@
     "a5": 0.448
    },
    "fit_best": 0.448,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2255,7 +2370,7 @@
     "recent_papers": 4,
     "last_author_share": 0.29,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Doctoral Candidate",
     "note": null
    },
    "circle": 3,
@@ -2292,6 +2407,7 @@
     "a3": 0.447
    },
    "fit_best": 0.447,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2339,6 +2455,7 @@
     "a5": 0.438
    },
    "fit_best": 0.438,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2346,13 +2463,13 @@
    "seniority": {
     "first_year": 2008,
     "career_years": 16,
-    "recent_papers": 30,
-    "last_author_share": 0.46,
-    "supervises": 6,
-    "orcid_title": null,
+    "recent_papers": 34,
+    "last_author_share": 0.41,
+    "supervises": 9,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 13,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -2379,49 +2496,50 @@
    ]
   },
   {
-   "id": "A5048707771",
-   "name": "Samedi Heng",
-   "institution": "UCLouvain",
+   "id": "A5058181708",
+   "name": "Ivo Blohm",
+   "institution": "University of St.Gallen",
    "fit": {
-    "a5": 0.435
+    "a5": 0.427
    },
-   "fit_best": 0.435,
+   "fit_best": 0.427,
+   "whole_rank": 13,
    "aspects_covered": [
     "a5"
    ],
    "band": "senior",
    "seniority": {
-    "first_year": 2006,
-    "career_years": 18,
-    "recent_papers": 11,
-    "last_author_share": 0.35,
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 12,
+    "last_author_share": 0.28,
     "supervises": 3,
-    "orcid_title": null,
-    "note": "possible merged profile: 3 paper(s) in 1996-2000, then none until 2006; career counted from 2006"
+    "orcid_title": "Director",
+    "note": null
    },
-   "circle": 7,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a5",
-     "work_id": "W4207014983",
-     "title": "Using an ontology for systematic practice adoption in agile methods: Expert system and practitioners-based validation",
-     "year": 2022,
-     "sim": 0.751
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W3160781704",
-     "title": "Conceptual Modeling Versus User Story Mapping: Which is the Best Approach to Agile Requirements Engineering?",
-     "year": 2021,
-     "sim": 0.734
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W3115848254",
-     "title": "Organizational Modeling for Blockchain Oriented Software Engineering with Extended-i* and UML",
+     "work_id": "W3007754518",
+     "title": "Fostering Value Creation with Digital Platforms: A Unified Theory of the Application Programming Interface Design",
      "year": 2020,
-     "sim": 0.716
+     "sim": 0.745
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4286665249",
+     "title": "A Longitudinal Examination of Agile Work Transformation - A Process Theory",
+     "year": 2022,
+     "sim": 0.741
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3045600471",
+     "title": "A Process Theory on Transformation of Work Through Internal Crowdsourcing",
+     "year": 2020,
+     "sim": 0.711
     }
    ]
   },
@@ -2434,6 +2552,7 @@
     "a5": 0.417
    },
    "fit_best": 0.417,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -2443,9 +2562,9 @@
     "first_year": 2010,
     "career_years": 14,
     "recent_papers": 19,
-    "last_author_share": 0.24,
+    "last_author_share": 0.31,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": "possible merged profile: 1 paper(s) in 2002, then none until 2010; career counted from 2010"
    },
    "circle": 8,
@@ -2473,11 +2592,167 @@
      "sim": 0.726
     }
    ]
+  },
+  {
+   "id": "A5027808222",
+   "name": "Sebastian von Enzberg",
+   "institution": "Fraunhofer Institute for Mechatronic Systems Design",
+   "fit": {
+    "a1": 0.413
+   },
+   "fit_best": 0.413,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 18,
+    "last_author_share": 0.04,
+    "supervises": 0,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404789920",
+     "title": "On the Current State of Industrial Data Science: Challenges, Best Practices, and Future Directions",
+     "year": 2024,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285814174",
+     "title": "Towards a Process Model to Enable Domain Experts to Become Citizen Data Scientists for Industrial Applications",
+     "year": 2022,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4306828723",
+     "title": "Characterization of Usage Data with the Help of Data Classifications",
+     "year": 2022,
+     "sim": 0.708
+    }
+   ]
+  },
+  {
+   "id": "A5002411623",
+   "name": "Arno Kühn",
+   "institution": "Fraunhofer Institute for Mechatronic Systems Design",
+   "fit": {
+    "a1": 0.402
+   },
+   "fit_best": 0.402,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 29,
+    "last_author_share": 0.05,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2002, then none until 2012; career counted from 2012"
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404789920",
+     "title": "On the Current State of Industrial Data Science: Challenges, Best Practices, and Future Directions",
+     "year": 2024,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285814174",
+     "title": "Towards a Process Model to Enable Domain Experts to Become Citizen Data Scientists for Industrial Applications",
+     "year": 2022,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401911397",
+     "title": "Reference Architecture for the Integration of Prescriptive Analytics Use Cases in Smart Factories",
+     "year": 2024,
+     "sim": 0.696
+    }
+   ]
+  },
+  {
+   "id": "A5065725825",
+   "name": "Arka Mukherjee",
+   "institution": null,
+   "fit": {
+    "a1": 0.402
+   },
+   "fit_best": 0.402,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 13,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4367016717",
+     "title": "Developing a Path to Data Dominance: Strategies for Digital Data-Centric Enterprises",
+     "year": 2023,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4367016984",
+     "title": "The Digital Data-Centric Enterprise: Case Studies",
+     "year": 2023,
+     "sim": 0.72
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4367016997",
+     "title": "Organizing the Data Ecosystem",
+     "year": 2023,
+     "sim": 0.715
+    }
+   ]
   }
  ],
  "truth_ranks": {
   "A5030202866": null,
-  "A5091107827": 2
+  "A5091107827": 1
  },
- "n_close": 53
+ "n_close": 56,
+ "truth_funnel": {
+  "A5030202866": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5091107827": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  }
+ }
 }

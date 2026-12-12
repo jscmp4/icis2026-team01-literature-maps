@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:20:26Z",
+ "created": "2026-12-12T19:51:50Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 20,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 6,
-  "papers_read": 1741,
-  "people_scored": 120,
-  "cost_usd": 0.0121,
-  "seconds": 78.0,
+  "searches": 7,
+  "whole_text_papers": 50,
+  "papers_read": 2237,
+  "people_scored": 159,
+  "cost_usd": 0.0,
+  "seconds": 0.9,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 67,
-  "cache_hits": 2,
-  "openalex_budget_left_usd": 0.5725,
-  "papers_embedded_now": 1597,
-  "llm_calls": 7,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 934,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 8.94,
-   "search": 7.64,
-   "embed_part": 55.74,
-   "works_and_embed": 56.9,
-   "score": 0.05,
-   "entities": 1.11,
-   "seniority": 3.22,
-   "network": 0.09,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 0.64,
+   "embedding_only": 0.58,
+   "search_works_embed": 0.74,
+   "score": 0.02,
+   "entities": 0.05,
+   "seniority": 0.02,
+   "network": 0.04,
+   "why_wait": 0.0
   },
   "before_year": 2025,
-  "eval_seconds": 78.1,
-  "pipeline_sha1": "cfbfe1cc66"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.88,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,71 +75,72 @@
    "label": "Retail Sales Forecasting",
    "query": "We develop machine learning models for product-level sales forecasting in retail, improving predictive accuracy over state-of-the-art benchmarks to support demand planning.",
    "papers_found": 50,
-   "n_close": 36,
+   "n_close": 62,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 36 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 62 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Product Relation Modeling",
    "query": "We learn multifaceted relations among products, such as complementarity and substitution, using relational and graph-based representations disentangled into distinct relation types.",
    "papers_found": 50,
-   "n_close": 11,
+   "n_close": 13,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 11 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 13 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Cross-Category Choice",
    "query": "We model consumer choice dependence across product categories, examining how purchase decisions in one category relate to choices in others within a shopping basket.",
    "papers_found": 50,
-   "n_close": 23,
+   "n_close": 29,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 23 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 29 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "Inventory And Supply Chain",
    "query": "We study data-driven decision support for supply chain management, inventory control, and purchasing planning under uncertain retail demand.",
    "papers_found": 50,
-   "n_close": 28,
+   "n_close": 36,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 28 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 36 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Retail Merchandising Strategy",
    "query": "We examine pricing, promotion, assortment planning, cross-selling, and shelf space allocation decisions that exploit interdependencies among products in retail stores.",
    "papers_found": 50,
-   "n_close": 34,
+   "n_close": 39,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 34 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 39 close (fit >= 0.4)"
   },
   {
    "id": "a6",
    "label": "Recommender Systems",
    "query": "We design recommendation systems that balance relevance and diversity by exploiting relationships among items on retail platforms.",
    "papers_found": 50,
-   "n_close": 40,
+   "n_close": 48,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 40 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 48 close (fit >= 0.4)"
   }
  ],
  "top": {
   "a1": [
+   "A5056841014",
    "A5109271113",
    "A5019630874",
    "A5030699420",
+   "A5025035005",
    "A5049086555",
-   "A5019795148",
-   "A5070396879",
-   "A5012457625",
-   "A5026798329",
-   "A5102855818",
-   "A5009654881"
+   "A5113367846",
+   "A5106995175",
+   "A5022868153",
+   "A5113402169"
   ],
   "a2": [
    "A5042138172",
+   "A5101918345",
    "A5101789180",
    "A5100343699",
    "A5050626705",
@@ -138,8 +148,7 @@
    "A5102274943",
    "A5024142144",
    "A5103185227",
-   "A5006543313",
-   "A5031854980"
+   "A5006543313"
   ],
   "a3": [
    "A5006461190",
@@ -147,22 +156,22 @@
    "A5044577254",
    "A5075151021",
    "A5005228286",
+   "A5047803818",
    "A5012464970",
    "A5059062332",
    "A5056695943",
-   "A5037199981",
-   "A5017495439"
+   "A5037199981"
   ],
   "a4": [
-   "A5014822028",
    "A5025138102",
    "A5100335889",
-   "A5100714628",
    "A5013129686",
    "A5010488417",
    "A5047782677",
+   "A5100714628",
    "A5067909390",
    "A5019863108",
+   "A5054951135",
    "A5001433532"
   ],
   "a5": [
@@ -180,50 +189,52 @@
   "a6": [
    "A5052940596",
    "A5071245598",
+   "A5056123613",
    "A5084111561",
    "A5009118126",
    "A5044414266",
    "A5043134791",
    "A5050626705",
    "A5008043408",
-   "A5025138102",
-   "A5102274943"
+   "A5025138102"
   ]
  },
  "top_overall": [
   "A5025138102",
   "A5012457625",
+  "A5007210055",
+  "A5056123613",
+  "A5054951135",
   "A5100714628",
-  "A5043617863",
+  "A5025035005",
   "A5090807287",
   "A5100335889",
-  "A5049086555",
-  "A5072892675",
-  "A5009829808",
-  "A5014822028",
-  "A5012464970",
+  "A5043617863",
+  "A5000033260",
   "A5071245598",
-  "A5024362583",
+  "A5049086555",
+  "A5056841014",
   "A5050626705",
-  "A5017495439",
-  "A5001366717",
-  "A5101992030",
-  "A5056695943",
-  "A5067909390",
-  "A5001755853"
+  "A5012464970",
+  "A5022868153",
+  "A5009829808",
+  "A5024362583",
+  "A5072892675"
  ],
  "teams": {
   "supervisor": {
    "members": [
     "A5025138102",
+    "A5049086555",
+    "A5006461190",
     "A5042138172"
    ],
    "covers": {
-    "a1": "A5025138102",
+    "a1": "A5049086555",
     "a2": "A5042138172",
-    "a3": "A5025138102",
+    "a3": "A5006461190",
     "a4": "A5025138102",
-    "a5": "A5025138102",
+    "a5": "A5049086555",
     "a6": "A5025138102"
    },
    "missing": []
@@ -231,14 +242,15 @@
   "reviewer": {
    "members": [
     "A5025138102",
+    "A5049086555",
+    "A5006461190",
     "A5042138172",
-    "A5012457625",
     "A5043617863"
    ],
    "covers": {
-    "a1": "A5012457625",
+    "a1": "A5049086555",
     "a2": "A5042138172",
-    "a3": "A5025138102",
+    "a3": "A5006461190",
     "a4": "A5025138102",
     "a5": "A5043617863",
     "a6": "A5025138102"
@@ -249,14 +261,16 @@
   "collaborator": {
    "members": [
     "A5025138102",
+    "A5049086555",
+    "A5006461190",
     "A5042138172"
    ],
    "covers": {
-    "a1": "A5025138102",
+    "a1": "A5049086555",
     "a2": "A5042138172",
-    "a3": "A5025138102",
+    "a3": "A5006461190",
     "a4": "A5025138102",
-    "a5": "A5025138102",
+    "a5": "A5049086555",
     "a6": "A5025138102"
    },
    "missing": []
@@ -266,6 +280,75 @@
   {
    "id": 1,
    "members": [
+    "A5009118126",
+    "A5043134791",
+    "A5044414266",
+    "A5047930719",
+    "A5052940596",
+    "A5056123613",
+    "A5070768111",
+    "A5072161328",
+    "A5082580430",
+    "A5084111561"
+   ],
+   "label": "Recommender Systems"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5000201851",
+    "A5007210055",
+    "A5012457625",
+    "A5025035005",
+    "A5054951135",
+    "A5100714628",
+    "A5101899593",
+    "A5112737705"
+   ],
+   "label": "Retail Sales Forecasting"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5078067207",
+    "A5087352562",
+    "A5106843186",
+    "A5106995175",
+    "A5111288221",
+    "A5113367846",
+    "A5113402169"
+   ],
+   "label": "Retail Sales Forecasting"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5006543313",
+    "A5031854980",
+    "A5048489384",
+    "A5100343699",
+    "A5101500385",
+    "A5101789180",
+    "A5101918345"
+   ],
+   "label": "Product Relation Modeling"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5000033260",
+    "A5001433532",
+    "A5013129686",
+    "A5035951440",
+    "A5039637082",
+    "A5060452952",
+    "A5073840498"
+   ],
+   "label": "Retail Sales Forecasting"
+  },
+  {
+   "id": 6,
+   "members": [
     "A5001366717",
     "A5024362583",
     "A5029983479",
@@ -273,22 +356,10 @@
     "A5058745778",
     "A5082080982"
    ],
-   "label": "Technical University of Munich"
+   "label": "Retail Merchandising Strategy"
   },
   {
-   "id": 2,
-   "members": [
-    "A5006543313",
-    "A5031854980",
-    "A5048489384",
-    "A5100343699",
-    "A5101500385",
-    "A5101789180"
-   ],
-   "label": null
-  },
-  {
-   "id": 3,
+   "id": 7,
    "members": [
     "A5006662591",
     "A5024142144",
@@ -296,10 +367,10 @@
     "A5050626705",
     "A5071245598"
    ],
-   "label": "Amazon (United States)"
+   "label": "Recommender Systems"
   },
   {
-   "id": 4,
+   "id": 8,
    "members": [
     "A5037199981",
     "A5056695943",
@@ -307,10 +378,10 @@
     "A5075151021",
     "A5089893008"
    ],
-   "label": "University of South Australia"
+   "label": "Cross-Category Choice"
   },
   {
-   "id": 5,
+   "id": 9,
    "members": [
     "A5008043408",
     "A5101677601",
@@ -318,10 +389,21 @@
     "A5102622758",
     "A5103185227"
    ],
-   "label": "Jingdong (China)"
+   "label": "Recommender Systems"
   },
   {
-   "id": 6,
+   "id": 10,
+   "members": [
+    "A5028155508",
+    "A5048533217",
+    "A5079054140",
+    "A5079956921",
+    "A5100410908"
+   ],
+   "label": "Recommender Systems"
+  },
+  {
+   "id": 11,
    "members": [
     "A5001339397",
     "A5037145565",
@@ -329,243 +411,276 @@
     "A5100417007",
     "A5100678676"
    ],
-   "label": null
+   "label": "Recommender Systems"
   },
   {
-   "id": 7,
+   "id": 12,
    "members": [
-    "A5012457625",
-    "A5014822028",
-    "A5070927930",
-    "A5100714628"
+    "A5022868153",
+    "A5044124401",
+    "A5045701025",
+    "A5056841014"
    ],
-   "label": null
+   "label": "Retail Sales Forecasting"
   },
   {
-   "id": 8,
+   "id": 13,
    "members": [
     "A5026798329",
     "A5039147821",
     "A5050020272",
     "A5102855818"
    ],
-   "label": "Ministry of Education, Universities and Research"
+   "label": "Retail Sales Forecasting"
   },
   {
-   "id": 9,
+   "id": 14,
    "members": [
-    "A5009118126",
-    "A5043134791",
-    "A5044414266",
-    "A5082580430"
+    "A5005186090",
+    "A5064631094",
+    "A5087048928",
+    "A5090739215"
    ],
-   "label": null
+   "label": "Retail Sales Forecasting"
   },
   {
-   "id": 10,
+   "id": 15,
    "members": [
     "A5025138102",
     "A5067909390",
     "A5100335889",
     "A5112431388"
    ],
-   "label": "The University of Texas at Dallas"
+   "label": "Inventory And Supply Chain"
   },
   {
-   "id": 11,
+   "id": 16,
    "members": [
     "A5009829808",
     "A5057257089",
     "A5072892675"
    ],
-   "label": "International Institute for Management Development"
+   "label": "Retail Merchandising Strategy"
   },
   {
-   "id": 12,
-   "members": [
-    "A5047930719",
-    "A5052940596",
-    "A5084111561"
-   ],
-   "label": null
-  },
-  {
-   "id": 13,
+   "id": 17,
    "members": [
     "A5003622653",
     "A5090807287",
     "A5091694859"
    ],
-   "label": null
-  },
-  {
-   "id": 14,
-   "members": [
-    "A5001433532",
-    "A5013129686",
-    "A5060452952"
-   ],
-   "label": "Georgia Institute of Technology"
-  },
-  {
-   "id": 15,
-   "members": [
-    "A5028155508",
-    "A5078622343",
-    "A5100681020"
-   ],
-   "label": "Beijing National Research Center for Information Science and Technology"
-  },
-  {
-   "id": 16,
-   "members": [
-    "A5013658605",
-    "A5109271113"
-   ],
-   "label": "Riga Technical University"
-  },
-  {
-   "id": 17,
-   "members": [
-    "A5019630874",
-    "A5030699420"
-   ],
-   "label": "Northwest A&F University"
+   "label": "Retail Merchandising Strategy"
   },
   {
    "id": 18,
    "members": [
-    "A5043617863",
-    "A5049086555"
+    "A5024961490",
+    "A5044577254",
+    "A5047803818"
    ],
-   "label": null
+   "label": "Cross-Category Choice"
   },
   {
    "id": 19,
    "members": [
-    "A5019795148",
-    "A5037660256"
+    "A5013658605",
+    "A5109271113"
    ],
-   "label": "Universidade de São Paulo"
+   "label": "Retail Sales Forecasting"
   },
   {
    "id": 20,
    "members": [
-    "A5060944656",
-    "A5070396879"
+    "A5019630874",
+    "A5030699420"
    ],
-   "label": null
+   "label": "Retail Sales Forecasting"
   },
   {
    "id": 21,
    "members": [
-    "A5005228286",
-    "A5101992030"
+    "A5043617863",
+    "A5049086555"
    ],
-   "label": null
+   "label": "Retail Merchandising Strategy"
   },
   {
    "id": 22,
    "members": [
-    "A5019533588",
-    "A5048785270"
+    "A5019795148",
+    "A5037660256"
    ],
-   "label": null
+   "label": "Retail Sales Forecasting"
   },
   {
    "id": 23,
    "members": [
-    "A5024961490",
-    "A5044577254"
+    "A5060944656",
+    "A5070396879"
    ],
-   "label": null
+   "label": "Retail Sales Forecasting"
   },
   {
    "id": 24,
    "members": [
-    "A5001755853",
-    "A5103019865"
+    "A5043604618",
+    "A5090692325"
    ],
-   "label": null
+   "label": "Retail Sales Forecasting"
   },
   {
    "id": 25,
    "members": [
-    "A5012464970",
-    "A5017495439"
+    "A5005228286",
+    "A5101992030"
    ],
-   "label": null
+   "label": "Cross-Category Choice"
   },
   {
    "id": 26,
    "members": [
-    "A5010488417",
-    "A5047782677"
+    "A5019533588",
+    "A5048785270"
    ],
-   "label": "Rutgers, The State University of New Jersey"
+   "label": "Retail Merchandising Strategy"
   },
   {
    "id": 27,
    "members": [
-    "A5007848705",
-    "A5016694872"
+    "A5001755853",
+    "A5103019865"
    ],
-   "label": null
+   "label": "Retail Merchandising Strategy"
   },
   {
    "id": 28,
    "members": [
-    "A5019863108",
-    "A5101735874"
+    "A5012464970",
+    "A5017495439"
    ],
-   "label": null
+   "label": "Retail Merchandising Strategy"
   },
   {
    "id": 29,
    "members": [
-    "A5044175821",
-    "A5087620681"
+    "A5010488417",
+    "A5047782677"
    ],
-   "label": "Chiang Mai University"
+   "label": "Inventory And Supply Chain"
   },
   {
    "id": 30,
    "members": [
-    "A5052592659",
-    "A5076595923"
+    "A5007848705",
+    "A5016694872"
    ],
-   "label": "National Research University Higher School of Economics"
+   "label": "Inventory And Supply Chain"
   },
   {
    "id": 31,
    "members": [
-    "A5006461190"
+    "A5019863108",
+    "A5101735874"
    ],
-   "label": null
+   "label": "Inventory And Supply Chain"
   },
   {
    "id": 32,
    "members": [
-    "A5009654881"
+    "A5078622343",
+    "A5100681020"
    ],
-   "label": null
+   "label": "Recommender Systems"
   },
   {
    "id": 33,
    "members": [
-    "A5078067207"
+    "A5044175821",
+    "A5087620681"
    ],
-   "label": null
+   "label": "Inventory And Supply Chain"
   },
   {
    "id": 34,
    "members": [
+    "A5052592659",
+    "A5076595923"
+   ],
+   "label": "Retail Sales Forecasting"
+  },
+  {
+   "id": 35,
+   "members": [
+    "A5006461190"
+   ],
+   "label": "Cross-Category Choice"
+  },
+  {
+   "id": 36,
+   "members": [
+    "A5009654881"
+   ],
+   "label": "Retail Sales Forecasting"
+  },
+  {
+   "id": 37,
+   "members": [
     "A5042138172"
    ],
-   "label": null
+   "label": "Product Relation Modeling"
   }
  ],
  "coauthor_edges": [
+  [
+   "A5000033260",
+   "A5013129686",
+   8
+  ],
+  [
+   "A5000033260",
+   "A5035951440",
+   5
+  ],
+  [
+   "A5000033260",
+   "A5039637082",
+   2
+  ],
+  [
+   "A5000033260",
+   "A5073840498",
+   1
+  ],
+  [
+   "A5000201851",
+   "A5007210055",
+   2
+  ],
+  [
+   "A5000201851",
+   "A5012457625",
+   4
+  ],
+  [
+   "A5000201851",
+   "A5025035005",
+   3
+  ],
+  [
+   "A5000201851",
+   "A5054951135",
+   4
+  ],
+  [
+   "A5000201851",
+   "A5101899593",
+   3
+  ],
+  [
+   "A5000201851",
+   "A5112737705",
+   2
+  ],
   [
    "A5001339397",
    "A5037145565",
@@ -642,6 +757,21 @@
    2
   ],
   [
+   "A5005186090",
+   "A5064631094",
+   2
+  ],
+  [
+   "A5005186090",
+   "A5087048928",
+   2
+  ],
+  [
+   "A5005186090",
+   "A5090739215",
+   2
+  ],
+  [
    "A5005228286",
    "A5101992030",
    2
@@ -672,6 +802,11 @@
    1
   ],
   [
+   "A5006543313",
+   "A5101918345",
+   1
+  ],
+  [
    "A5006662591",
    "A5024142144",
    2
@@ -689,6 +824,31 @@
   [
    "A5006662591",
    "A5071245598",
+   2
+  ],
+  [
+   "A5007210055",
+   "A5012457625",
+   7
+  ],
+  [
+   "A5007210055",
+   "A5025035005",
+   2
+  ],
+  [
+   "A5007210055",
+   "A5054951135",
+   2
+  ],
+  [
+   "A5007210055",
+   "A5101899593",
+   2
+  ],
+  [
+   "A5007210055",
+   "A5112737705",
    2
   ],
   [
@@ -753,13 +913,13 @@
   ],
   [
    "A5012457625",
-   "A5014822028",
+   "A5025035005",
    6
   ],
   [
    "A5012457625",
-   "A5070927930",
-   2
+   "A5054951135",
+   6
   ],
   [
    "A5012457625",
@@ -767,9 +927,24 @@
    4
   ],
   [
+   "A5012457625",
+   "A5101899593",
+   2
+  ],
+  [
+   "A5012457625",
+   "A5112737705",
+   2
+  ],
+  [
    "A5012464970",
    "A5017495439",
    6
+  ],
+  [
+   "A5013129686",
+   "A5035951440",
+   1
   ],
   [
    "A5013129686",
@@ -779,11 +954,6 @@
   [
    "A5013658605",
    "A5109271113",
-   1
-  ],
-  [
-   "A5014822028",
-   "A5070927930",
    1
   ],
   [
@@ -805,6 +975,21 @@
    "A5019863108",
    "A5101735874",
    2
+  ],
+  [
+   "A5022868153",
+   "A5044124401",
+   1
+  ],
+  [
+   "A5022868153",
+   "A5045701025",
+   1
+  ],
+  [
+   "A5022868153",
+   "A5056841014",
+   6
   ],
   [
    "A5024142144",
@@ -832,6 +1017,26 @@
    1
   ],
   [
+   "A5024961490",
+   "A5047803818",
+   2
+  ],
+  [
+   "A5025035005",
+   "A5054951135",
+   3
+  ],
+  [
+   "A5025035005",
+   "A5101899593",
+   2
+  ],
+  [
+   "A5025035005",
+   "A5112737705",
+   2
+  ],
+  [
    "A5025138102",
    "A5112431388",
    2
@@ -853,8 +1058,28 @@
   ],
   [
    "A5028155508",
+   "A5048533217",
+   5
+  ],
+  [
+   "A5028155508",
    "A5078622343",
    1
+  ],
+  [
+   "A5028155508",
+   "A5079054140",
+   2
+  ],
+  [
+   "A5028155508",
+   "A5079956921",
+   2
+  ],
+  [
+   "A5028155508",
+   "A5100410908",
+   9
   ],
   [
    "A5029983479",
@@ -882,9 +1107,34 @@
    1
   ],
   [
+   "A5031854980",
+   "A5101918345",
+   1
+  ],
+  [
+   "A5035951440",
+   "A5039637082",
+   2
+  ],
+  [
+   "A5035951440",
+   "A5044124401",
+   1
+  ],
+  [
+   "A5035951440",
+   "A5073840498",
+   3
+  ],
+  [
    "A5037145565",
    "A5052362113",
    8
+  ],
+  [
+   "A5037145565",
+   "A5100410908",
+   1
   ],
   [
    "A5037145565",
@@ -932,6 +1182,11 @@
    3
   ],
   [
+   "A5039637082",
+   "A5073840498",
+   1
+  ],
+  [
    "A5040544261",
    "A5082080982",
    2
@@ -948,6 +1203,11 @@
   ],
   [
    "A5043134791",
+   "A5056123613",
+   1
+  ],
+  [
+   "A5043134791",
    "A5082580430",
    13
   ],
@@ -957,9 +1217,19 @@
    2
   ],
   [
+   "A5043604618",
+   "A5090692325",
+   5
+  ],
+  [
    "A5043617863",
    "A5049086555",
    13
+  ],
+  [
+   "A5044124401",
+   "A5045701025",
+   6
   ],
   [
    "A5044175821",
@@ -968,8 +1238,18 @@
   ],
   [
    "A5044414266",
+   "A5056123613",
+   1
+  ],
+  [
+   "A5044414266",
    "A5082580430",
    11
+  ],
+  [
+   "A5044577254",
+   "A5047803818",
+   16
   ],
   [
    "A5046054684",
@@ -1007,6 +1287,26 @@
    13
   ],
   [
+   "A5048489384",
+   "A5101918345",
+   26
+  ],
+  [
+   "A5048533217",
+   "A5079054140",
+   1
+  ],
+  [
+   "A5048533217",
+   "A5079956921",
+   1
+  ],
+  [
+   "A5048533217",
+   "A5100410908",
+   3
+  ],
+  [
    "A5050020272",
    "A5102855818",
    2
@@ -1035,6 +1335,31 @@
    "A5052940596",
    "A5084111561",
    1
+  ],
+  [
+   "A5054951135",
+   "A5101899593",
+   3
+  ],
+  [
+   "A5054951135",
+   "A5112737705",
+   2
+  ],
+  [
+   "A5056123613",
+   "A5070768111",
+   3
+  ],
+  [
+   "A5056123613",
+   "A5072161328",
+   1
+  ],
+  [
+   "A5056123613",
+   "A5082580430",
+   5
   ],
   [
    "A5056695943",
@@ -1077,6 +1402,16 @@
    4
   ],
   [
+   "A5064631094",
+   "A5087048928",
+   2
+  ],
+  [
+   "A5064631094",
+   "A5090739215",
+   4
+  ],
+  [
    "A5067909390",
    "A5100335889",
    1
@@ -1087,9 +1422,44 @@
    5
   ],
   [
+   "A5070768111",
+   "A5072161328",
+   1
+  ],
+  [
    "A5075151021",
    "A5089893008",
    2
+  ],
+  [
+   "A5078067207",
+   "A5087352562",
+   2
+  ],
+  [
+   "A5078067207",
+   "A5106843186",
+   1
+  ],
+  [
+   "A5078067207",
+   "A5106995175",
+   2
+  ],
+  [
+   "A5078067207",
+   "A5111288221",
+   1
+  ],
+  [
+   "A5078067207",
+   "A5113367846",
+   1
+  ],
+  [
+   "A5078067207",
+   "A5113402169",
+   3
   ],
   [
    "A5078622343",
@@ -1097,9 +1467,54 @@
    15
   ],
   [
+   "A5079054140",
+   "A5079956921",
+   1
+  ],
+  [
+   "A5079054140",
+   "A5100410908",
+   2
+  ],
+  [
+   "A5079956921",
+   "A5100410908",
+   11
+  ],
+  [
    "A5082580430",
    "A5101500385",
    1
+  ],
+  [
+   "A5087048928",
+   "A5090739215",
+   5
+  ],
+  [
+   "A5087352562",
+   "A5106843186",
+   1
+  ],
+  [
+   "A5087352562",
+   "A5106995175",
+   2
+  ],
+  [
+   "A5087352562",
+   "A5111288221",
+   1
+  ],
+  [
+   "A5087352562",
+   "A5113367846",
+   1
+  ],
+  [
+   "A5087352562",
+   "A5113402169",
+   2
   ],
   [
    "A5090807287",
@@ -1122,6 +1537,11 @@
    3
   ],
   [
+   "A5100343699",
+   "A5101918345",
+   1
+  ],
+  [
    "A5100417007",
    "A5100678676",
    1
@@ -1130,6 +1550,11 @@
    "A5101500385",
    "A5101789180",
    2
+  ],
+  [
+   "A5101500385",
+   "A5101918345",
+   1
   ],
   [
    "A5101677601",
@@ -1145,6 +1570,16 @@
    "A5101677601",
    "A5103185227",
    1
+  ],
+  [
+   "A5101789180",
+   "A5101918345",
+   3
+  ],
+  [
+   "A5101899593",
+   "A5112737705",
+   2
   ],
   [
    "A5102274943",
@@ -1160,6 +1595,56 @@
    "A5102622758",
    "A5103185227",
    8
+  ],
+  [
+   "A5106843186",
+   "A5106995175",
+   2
+  ],
+  [
+   "A5106843186",
+   "A5111288221",
+   3
+  ],
+  [
+   "A5106843186",
+   "A5113367846",
+   2
+  ],
+  [
+   "A5106843186",
+   "A5113402169",
+   3
+  ],
+  [
+   "A5106995175",
+   "A5111288221",
+   1
+  ],
+  [
+   "A5106995175",
+   "A5113367846",
+   2
+  ],
+  [
+   "A5106995175",
+   "A5113402169",
+   2
+  ],
+  [
+   "A5111288221",
+   "A5113367846",
+   1
+  ],
+  [
+   "A5111288221",
+   "A5113402169",
+   1
+  ],
+  [
+   "A5113367846",
+   "A5113402169",
+   1
   ]
  ],
  "paths": {},
@@ -1174,6 +1659,7 @@
     "a5": 0.874
    },
    "fit_best": 0.874,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a3",
@@ -1189,7 +1675,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 2 paper(s) in 2013-2014, then none until 2020; career counted from 2020; no papers 2022-2024"
    },
-   "circle": 11,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -1202,6 +1688,56 @@
    ]
   },
   {
+   "id": "A5056841014",
+   "name": "Shaohui Ma",
+   "institution": "Nanjing Audit University",
+   "fit": {
+    "a1": 0.868,
+    "a6": 0.494
+   },
+   "fit_best": 0.868,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1",
+    "a6"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 4,
+    "last_author_share": 0.14,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3029422813",
+     "title": "Retail sales forecasting with meta-learning",
+     "year": 2020,
+     "sim": 0.873
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4394563674",
+     "title": "Proactive Return Prediction in Online Fashion Retail Using Heterogeneous Graph Neural Networks",
+     "year": 2024,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3213099844",
+     "title": "Post-script—Retail forecasting: Research and practice",
+     "year": 2021,
+     "sim": 0.82
+    }
+   ]
+  },
+  {
    "id": "A5109271113",
    "name": "Linda Eglite",
    "institution": "Riga Technical University",
@@ -1210,6 +1746,7 @@
     "a4": 0.457
    },
    "fit_best": 0.862,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -1224,7 +1761,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 2 paper(s) in 1999-2002, then none until 2011; career counted from 2011"
    },
-   "circle": 16,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -1244,6 +1781,7 @@
     "a1": 0.85
    },
    "fit_best": 0.85,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1257,7 +1795,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 17,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -1277,6 +1815,7 @@
     "a1": 0.85
    },
    "fit_best": 0.85,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1290,7 +1829,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2014, then none until 2021; career counted from 2021; no papers 2022-2024"
    },
-   "circle": 17,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -1299,6 +1838,58 @@
      "title": "Application of Machine Learning Model and Hybrid Model in Retail Sales Forecast",
      "year": 2021,
      "sim": 0.843
+    }
+   ]
+  },
+  {
+   "id": "A5025035005",
+   "name": "Dazhou Lei",
+   "institution": "Beijing Jiaotong University",
+   "fit": {
+    "a1": 0.839,
+    "a3": 0.406,
+    "a5": 0.405
+   },
+   "fit_best": 0.839,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 7,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399171888",
+     "title": "Pooling and Boosting for Demand Prediction in Retail: A Transfer Learning Approach",
+     "year": 2024,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4296641042",
+     "title": "New product life cycle curve modeling and forecasting with product attributes and promotion: A Bayesian functional approach",
+     "year": 2023,
+     "sim": 0.716
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4394773708",
+     "title": "Demand Forecasting During Grand Promotion for Online Retailing",
+     "year": 2024,
+     "sim": 0.719
     }
    ]
   },
@@ -1312,6 +1903,7 @@
     "a5": 0.714
    },
    "fit_best": 0.834,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1321,13 +1913,13 @@
    "seniority": {
     "first_year": 2006,
     "career_years": 18,
-    "recent_papers": 30,
-    "last_author_share": 0.3,
-    "supervises": 3,
-    "orcid_title": null,
+    "recent_papers": 39,
+    "last_author_share": 0.29,
+    "supervises": 4,
+    "orcid_title": "PhD, DSc., associate professor",
     "note": null
    },
-   "circle": 18,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -1354,9 +1946,159 @@
    ]
   },
   {
+   "id": "A5113367846",
+   "name": "Md Rashel Miah",
+   "institution": "Westcliff University",
+   "fit": {
+    "a1": 0.834,
+    "a4": 0.467
+   },
+   "fit_best": 0.834,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 0,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Digital Mrketing Specialist",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4402848684",
+     "title": "OPTIMIZING RETAIL DEMAND FORECASTING: A PERFORMANCE EVALUATION OF MACHINE LEARNING MODELS INCLUDING LSTM AND GRADIENT BOOSTING",
+     "year": 2024,
+     "sim": 0.874
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4402241451",
+     "title": "Optimizing E-Commerce Pricing Strategies: A Comparative Analysis of Machine Learning Models for Predicting Customer Satisfaction",
+     "year": 2024,
+     "sim": 0.72
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404635320",
+     "title": "ENHANCING SMALL BUSINESS MANAGEMENT THROUGH MACHINE LEARNING: A COMPARATIVE STUDY OF PREDICTIVE MODELS FOR CUSTOMER RETENTION, FINANCIAL FORECASTING, AND INVENTORY OPTIMIZATION",
+     "year": 2024,
+     "sim": 0.804
+    }
+   ]
+  },
+  {
+   "id": "A5106995175",
+   "name": "Md Shahin Alam Mozumder",
+   "institution": null,
+   "fit": {
+    "a1": 0.828,
+    "a4": 0.433
+   },
+   "fit_best": 0.828,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 0,
+    "recent_papers": 3,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4402848684",
+     "title": "OPTIMIZING RETAIL DEMAND FORECASTING: A PERFORMANCE EVALUATION OF MACHINE LEARNING MODELS INCLUDING LSTM AND GRADIENT BOOSTING",
+     "year": 2024,
+     "sim": 0.874
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4402241451",
+     "title": "Optimizing E-Commerce Pricing Strategies: A Comparative Analysis of Machine Learning Models for Predicting Customer Satisfaction",
+     "year": 2024,
+     "sim": 0.72
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403254068",
+     "title": "MACHINE LEARNING APPROACHES FOR DEMAND FORECASTING: THE IMPACT OF CUSTOMER SATISFACTION ON PREDICTION ACCURACY",
+     "year": 2024,
+     "sim": 0.798
+    }
+   ]
+  },
+  {
+   "id": "A5022868153",
+   "name": "Robert A. Fildes",
+   "institution": "Lancaster University",
+   "fit": {
+    "a1": 0.82,
+    "a5": 0.427
+   },
+   "fit_best": 0.82,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1972,
+    "career_years": 52,
+    "recent_papers": 11,
+    "last_author_share": 0.55,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3029422813",
+     "title": "Retail sales forecasting with meta-learning",
+     "year": 2020,
+     "sim": 0.873
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4247245977",
+     "title": "The Dynamics of Judgemental Adjustments in Demand Planning",
+     "year": 2021,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3213099844",
+     "title": "Post-script—Retail forecasting: Research and practice",
+     "year": 2021,
+     "sim": 0.82
+    }
+   ]
+  },
+  {
    "id": "A5043617863",
    "name": "Kateryna Czerniachowska",
-   "institution": "Wrocław University of Science and Technology",
+   "institution": "Wroclaw University of Economics and Business",
    "fit": {
     "a1": 0.456,
     "a4": 0.443,
@@ -1364,6 +2106,7 @@
     "a6": 0.449
    },
    "fit_best": 0.818,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -1375,12 +2118,12 @@
     "first_year": 2017,
     "career_years": 7,
     "recent_papers": 20,
-    "last_author_share": 0.08,
+    "last_author_share": 0.07,
     "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 18,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -1407,96 +2150,50 @@
    ]
   },
   {
-   "id": "A5019795148",
-   "name": "Emerson Martins",
-   "institution": "Universidade de São Paulo",
+   "id": "A5113402169",
+   "name": "Ashim Chandra Das",
+   "institution": "University of the Potomac",
    "fit": {
-    "a1": 0.771
+    "a1": 0.806
    },
-   "fit_best": 0.771,
+   "fit_best": 0.806,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
    "band": "early",
    "seniority": {
-    "first_year": 2022,
-    "career_years": 2,
-    "recent_papers": 6,
+    "first_year": 2024,
+    "career_years": 0,
+    "recent_papers": 11,
     "last_author_share": 0.0,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 19,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W4283823535",
-     "title": "RETAIL SALES FORECASTING INFORMATION SYSTEMS: COMPARISON BETWEEN TRADITIONAL METHODS AND MACHINE LEARNING ALGORITHMS",
-     "year": 2022,
-     "sim": 0.848
+     "work_id": "W4402848684",
+     "title": "OPTIMIZING RETAIL DEMAND FORECASTING: A PERFORMANCE EVALUATION OF MACHINE LEARNING MODELS INCLUDING LSTM AND GRADIENT BOOSTING",
+     "year": 2024,
+     "sim": 0.874
     },
     {
      "aspect": "a1",
-     "work_id": "W4384931280",
-     "title": "Sales forecasting using machine learning algorithms",
-     "year": 2023,
-     "sim": 0.825
+     "work_id": "W4403254068",
+     "title": "MACHINE LEARNING APPROACHES FOR DEMAND FORECASTING: THE IMPACT OF CUSTOMER SATISFACTION ON PREDICTION ACCURACY",
+     "year": 2024,
+     "sim": 0.798
     },
     {
      "aspect": "a1",
-     "work_id": "W4388021422",
-     "title": "UTILIZANDO MACHINE LEARNING PARA PREDIÇÃO DE VENDAS",
-     "year": 2023,
-     "sim": 0.754
-    }
-   ]
-  },
-  {
-   "id": "A5070396879",
-   "name": "Sushil Punia",
-   "institution": "Indian Institute of Technology Kharagpur",
-   "fit": {
-    "a1": 0.767
-   },
-   "fit_best": 0.767,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2019,
-    "career_years": 5,
-    "recent_papers": 5,
-    "last_author_share": 0.18,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 20,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W3012096460",
-     "title": "Deep learning with long short-term memory networks and random forests for demand forecasting in multi-channel retail",
-     "year": 2020,
-     "sim": 0.841
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4300962982",
-     "title": "Predictive analytics for demand forecasting: A deep learning-based decision support system",
-     "year": 2022,
-     "sim": 0.827
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3083526163",
-     "title": "A cross-temporal hierarchical framework and deep learning for supply chain forecasting",
-     "year": 2020,
-     "sim": 0.765
+     "work_id": "W4405790336",
+     "title": "HARNESSING MACHINE LEARNING MODELS FOR ACCURATE CUSTOMER LIFETIME VALUE PREDICTION: A COMPARATIVE STUDY IN MODERN BUSINESS ANALYTICS",
+     "year": 2024,
+     "sim": 0.775
     }
    ]
   },
@@ -1509,6 +2206,7 @@
     "a3": 0.761
    },
    "fit_best": 0.761,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -1523,7 +2221,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 31,
+   "circle": 35,
    "conflict": null,
    "evidence": [
     {
@@ -1552,12 +2250,13 @@
   {
    "id": "A5052940596",
    "name": "Pablo Castells",
-   "institution": "Amazon (United States)",
+   "institution": "Universidad Autónoma de Madrid",
    "fit": {
     "a3": 0.404,
     "a6": 0.76
    },
    "fit_best": 0.76,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a3"
@@ -1572,7 +2271,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1609,6 +2308,7 @@
     "a5": 0.62
    },
    "fit_best": 0.747,
+   "whole_rank": 19,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1619,13 +2319,13 @@
    "seniority": {
     "first_year": 1996,
     "career_years": 28,
-    "recent_papers": 30,
+    "recent_papers": 78,
     "last_author_share": 0.67,
-    "supervises": 7,
-    "orcid_title": null,
+    "supervises": 28,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 7,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -1652,53 +2352,6 @@
    ]
   },
   {
-   "id": "A5026798329",
-   "name": "Antonio Panarese",
-   "institution": "Ministry of Education, Universities and Research",
-   "fit": {
-    "a1": 0.74
-   },
-   "fit_best": 0.74,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2011,
-    "career_years": 13,
-    "recent_papers": 2,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 8,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4307751489",
-     "title": "Developing and Preliminary Testing of a Machine Learning-Based Platform for Sales Forecasting Using a Gradient Boosting Approach",
-     "year": 2022,
-     "sim": 0.886
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3195865780",
-     "title": "Augmented Data and XGBoost Improvement for Sales Forecasting in the Large-Scale Retail Sector",
-     "year": 2021,
-     "sim": 0.756
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4323240410",
-     "title": "Modeling an e-Commerce Hybrid Recommender System Based on Machine Learning Algorithms",
-     "year": 2023,
-     "sim": 0.727
-    }
-   ]
-  },
-  {
    "id": "A5029983479",
    "name": "Kai Schaal",
    "institution": "Catholic University of Eichstätt-Ingolstadt",
@@ -1706,6 +2359,7 @@
     "a5": 0.74
    },
    "fit_best": 0.74,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1719,7 +2373,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 1,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -1728,88 +2382,6 @@
      "title": "Maximizing Profit via Assortment and Shelf‐Space Optimization for Two‐Dimensional Shelves",
      "year": 2020,
      "sim": 0.815
-    }
-   ]
-  },
-  {
-   "id": "A5102855818",
-   "name": "Angelo Maurizio Galiano",
-   "institution": "University of Salento",
-   "fit": {
-    "a1": 0.74,
-    "a4": 0.433
-   },
-   "fit_best": 0.74,
-   "aspects_covered": [
-    "a1",
-    "a4"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2013,
-    "career_years": 11,
-    "recent_papers": 5,
-    "last_author_share": 0.76,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 8,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4307751489",
-     "title": "Developing and Preliminary Testing of a Machine Learning-Based Platform for Sales Forecasting Using a Gradient Boosting Approach",
-     "year": 2022,
-     "sim": 0.886
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W3003216474",
-     "title": "Decision Support System for Multistore Online Sales Based on Priority Rules and Data Mining",
-     "year": 2020,
-     "sim": 0.741
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W3195865780",
-     "title": "Augmented Data and XGBoost Improvement for Sales Forecasting in the Large-Scale Retail Sector",
-     "year": 2021,
-     "sim": 0.756
-    }
-   ]
-  },
-  {
-   "id": "A5009654881",
-   "name": "Muntasir A Kabir",
-   "institution": "University of New Mexico",
-   "fit": {
-    "a1": 0.73
-   },
-   "fit_best": 0.73,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2018,
-    "career_years": 6,
-    "recent_papers": 1,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 32,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4221138620",
-     "title": "A Comparative Study on Forecasting of Retail Sales",
-     "year": 2022,
-     "sim": 0.812
     }
    ]
   },
@@ -1823,6 +2395,7 @@
     "a6": 0.459
    },
    "fit_best": 0.723,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4",
@@ -1835,10 +2408,10 @@
     "recent_papers": 14,
     "last_author_share": 0.57,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Full Professor Supply Chain Management & Operations",
     "note": null
    },
-   "circle": 1,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -1865,53 +2438,54 @@
    ]
   },
   {
-   "id": "A5014822028",
-   "name": "Meng Qi",
-   "institution": "Cornell University",
+   "id": "A5054951135",
+   "name": "Yongzhi Qi",
+   "institution": "Jingdong (China)",
    "fit": {
-    "a1": 0.638,
-    "a4": 0.711,
-    "a5": 0.421
+    "a1": 0.721,
+    "a3": 0.406,
+    "a4": 0.53
    },
-   "fit_best": 0.711,
+   "fit_best": 0.721,
+   "whole_rank": 19,
    "aspects_covered": [
-    "a4",
     "a1",
-    "a5"
+    "a4",
+    "a3"
    ],
    "band": "early",
    "seniority": {
-    "first_year": 2018,
-    "career_years": 6,
-    "recent_papers": 5,
-    "last_author_share": 0.0,
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 7,
+    "last_author_share": 0.12,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a4",
-     "work_id": "W3090493372",
-     "title": "Data‐driven research in retail operations—A review",
-     "year": 2020,
-     "sim": 0.851
+     "aspect": "a1",
+     "work_id": "W4399171888",
+     "title": "Pooling and Boosting for Demand Prediction in Retail: A Transfer Learning Approach",
+     "year": 2024,
+     "sim": 0.852
     },
     {
-     "aspect": "a1",
+     "aspect": "a4",
      "work_id": "W4313331545",
      "title": "A Practical End-to-End Inventory Management Model with Deep Learning",
      "year": 2022,
-     "sim": 0.771
+     "sim": 0.77
     },
     {
-     "aspect": "a5",
-     "work_id": "W4406292371",
-     "title": "Overworking or Outsourcing: Integrated Prediction-Optimization for Human-Centric Order Assignment in Last-Mile Delivery",
-     "year": 2024,
-     "sim": 0.672
+     "aspect": "a3",
+     "work_id": "W4296641042",
+     "title": "New product life cycle curve modeling and forecasting with product attributes and promotion: A Bayesian functional approach",
+     "year": 2023,
+     "sim": 0.716
     }
    ]
   },
@@ -1925,6 +2499,7 @@
     "a6": 0.693
    },
    "fit_best": 0.693,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a3",
@@ -1937,10 +2512,10 @@
     "recent_papers": 14,
     "last_author_share": 0.05,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Applied Scientist",
     "note": null
    },
-   "circle": 3,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -1967,6 +2542,58 @@
    ]
   },
   {
+   "id": "A5056123613",
+   "name": "Gediminas Adomavičius",
+   "institution": "University of Minnesota",
+   "fit": {
+    "a1": 0.594,
+    "a3": 0.559,
+    "a6": 0.692
+   },
+   "fit_best": 0.692,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a6",
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 27,
+    "recent_papers": 17,
+    "last_author_share": 0.22,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a6",
+     "work_id": "W4386206677",
+     "title": "Design and Evaluation of New Product Category Recommendations: Evidence from a Randomized Field Experiment",
+     "year": 2023,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4225838779",
+     "title": "Improving Sales Forecasting Accuracy: A Tensor Factorization Approach with Demand Awareness",
+     "year": 2022,
+     "sim": 0.842
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3118374343",
+     "title": "Effects of Personalized and Aggregate Top-N Recommendation Lists on User Preference Ratings",
+     "year": 2021,
+     "sim": 0.773
+    }
+   ]
+  },
+  {
    "id": "A5084111561",
    "name": "Neil Hurley",
    "institution": "University College Dublin",
@@ -1974,6 +2601,7 @@
     "a6": 0.691
    },
    "fit_best": 0.691,
+   "whole_rank": null,
    "aspects_covered": [
     "a6"
    ],
@@ -1984,10 +2612,10 @@
     "recent_papers": 15,
     "last_author_share": 0.45,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 12,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -2023,6 +2651,7 @@
     "a6": 0.412
    },
    "fit_best": 0.687,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4",
@@ -2032,13 +2661,13 @@
    "seniority": {
     "first_year": 2000,
     "career_years": 24,
-    "recent_papers": 30,
-    "last_author_share": 0.47,
-    "supervises": 7,
-    "orcid_title": null,
+    "recent_papers": 40,
+    "last_author_share": 0.36,
+    "supervises": 8,
+    "orcid_title": "Full Professor",
     "note": null
    },
-   "circle": 1,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2072,6 +2701,7 @@
     "a6": 0.687
    },
    "fit_best": 0.687,
+   "whole_rank": null,
    "aspects_covered": [
     "a6"
    ],
@@ -2080,12 +2710,12 @@
     "first_year": 2012,
     "career_years": 12,
     "recent_papers": 15,
-    "last_author_share": 0.11,
+    "last_author_share": 0.13,
     "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -2121,6 +2751,7 @@
     "a5": 0.682
    },
    "fit_best": 0.682,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -2133,10 +2764,10 @@
     "recent_papers": 12,
     "last_author_share": 0.88,
     "supervises": 7,
-    "orcid_title": null,
+    "orcid_title": "Professor of Technology & Operations Management",
     "note": null
    },
-   "circle": 11,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -2172,6 +2803,7 @@
     "a6": 0.432
    },
    "fit_best": 0.678,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1",
@@ -2184,10 +2816,10 @@
     "recent_papers": 2,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Research Scientist",
     "note": null
    },
-   "circle": 21,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -2221,6 +2853,7 @@
     "a6": 0.677
    },
    "fit_best": 0.677,
+   "whole_rank": null,
    "aspects_covered": [
     "a6"
    ],
@@ -2234,7 +2867,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -2268,6 +2901,7 @@
     "a6": 0.672
    },
    "fit_best": 0.672,
+   "whole_rank": null,
    "aspects_covered": [
     "a6"
    ],
@@ -2276,12 +2910,12 @@
     "first_year": 1991,
     "career_years": 33,
     "recent_papers": 18,
-    "last_author_share": 0.36,
-    "supervises": 3,
-    "orcid_title": null,
+    "last_author_share": 0.33,
+    "supervises": 4,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 9,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -2315,6 +2949,7 @@
     "a2": 0.671
    },
    "fit_best": 0.671,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2328,7 +2963,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 34,
+   "circle": 37,
    "conflict": null,
    "evidence": [
     {
@@ -2365,6 +3000,7 @@
     "a6": 0.485
    },
    "fit_best": 0.667,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a3",
@@ -2381,7 +3017,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -2415,6 +3051,7 @@
     "a5": 0.666
    },
    "fit_best": 0.666,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2428,7 +3065,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2455,55 +3092,56 @@
    ]
   },
   {
-   "id": "A5100714628",
-   "name": "Yanzhi Li",
-   "institution": "City University of Hong Kong",
+   "id": "A5007210055",
+   "name": "Sheng Liu",
+   "institution": "University of Toronto",
    "fit": {
-    "a1": 0.659,
-    "a4": 0.576,
-    "a5": 0.485,
-    "a6": 0.541
+    "a1": 0.662,
+    "a3": 0.416,
+    "a4": 0.444,
+    "a5": 0.509
    },
-   "fit_best": 0.659,
+   "fit_best": 0.662,
+   "whole_rank": 19,
    "aspects_covered": [
     "a1",
+    "a5",
     "a4",
-    "a6",
-    "a5"
+    "a3"
    ],
-   "band": "senior",
+   "band": "early",
    "seniority": {
-    "first_year": 2003,
-    "career_years": 21,
-    "recent_papers": 6,
-    "last_author_share": 0.11,
-    "supervises": 1,
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 12,
+    "last_author_share": 0.12,
+    "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W3172887016",
-     "title": "Representation Learning for Predicting Customer Orders",
-     "year": 2021,
-     "sim": 0.804
+     "work_id": "W4399171888",
+     "title": "Pooling and Boosting for Demand Prediction in Retail: A Transfer Learning Approach",
+     "year": 2024,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4306412277",
+     "title": "Joint Inventory and Pricing for a One-Warehouse Multistore Problem: Spiraling Phenomena, Near Optimal Policies, and the Value of Dynamic Pricing",
+     "year": 2022,
+     "sim": 0.774
     },
     {
      "aspect": "a4",
-     "work_id": "W4220960034",
-     "title": "Data-driven robust dual-sourcing inventory management under purchase price and demand uncertainties",
+     "work_id": "W4312179191",
+     "title": "On-Demand Delivery from Stores: Dynamic Dispatching and Routing with Random Demand",
      "year": 2022,
-     "sim": 0.78
-    },
-    {
-     "aspect": "a6",
-     "work_id": "W3022117467",
-     "title": "PARS: Peers-aware Recommender System",
-     "year": 2020,
-     "sim": 0.785
+     "sim": 0.729
     }
    ]
   },
@@ -2516,6 +3154,7 @@
     "a5": 0.657
    },
    "fit_best": 0.657,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4"
@@ -2527,10 +3166,10 @@
     "recent_papers": 10,
     "last_author_share": 0.12,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 22,
+   "circle": 26,
    "conflict": null,
    "evidence": [
     {
@@ -2566,6 +3205,7 @@
     "a6": 0.657
    },
    "fit_best": 0.657,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a2",
@@ -2578,10 +3218,10 @@
     "recent_papers": 10,
     "last_author_share": 0.41,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Senior Manager, Machine Learning",
     "note": null
    },
-   "circle": 3,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -2610,12 +3250,13 @@
   {
    "id": "A5044577254",
    "name": "Bridget K. Behe",
-   "institution": "University of Tennessee at Knoxville",
+   "institution": "Michigan State University",
    "fit": {
     "a3": 0.651,
     "a5": 0.526
    },
    "fit_best": 0.651,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5"
@@ -2626,11 +3267,11 @@
     "career_years": 37,
     "recent_papers": 22,
     "last_author_share": 0.3,
-    "supervises": 0,
-    "orcid_title": null,
+    "supervises": 1,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 23,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -2659,11 +3300,12 @@
   {
    "id": "A5075151021",
    "name": "Armando Maria Corsi",
-   "institution": "Pegaso University",
+   "institution": "The University of Adelaide",
    "fit": {
     "a3": 0.633
    },
    "fit_best": 0.633,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2677,7 +3319,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -2713,6 +3355,7 @@
     "a6": 0.555
    },
    "fit_best": 0.629,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a3",
@@ -2728,7 +3371,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 25,
+   "circle": 28,
    "conflict": null,
    "evidence": [
     {
@@ -2763,6 +3406,7 @@
     "a6": 0.471
    },
    "fit_best": 0.617,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a6"
@@ -2774,10 +3418,10 @@
     "recent_papers": 1,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Machine Learning Scientist",
     "note": null
    },
-   "circle": 21,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -2804,53 +3448,106 @@
    ]
   },
   {
-   "id": "A5017495439",
-   "name": "Xingyue Zhang",
-   "institution": "University of Washington Tacoma",
+   "id": "A5100714628",
+   "name": "Yanzhi Li",
+   "institution": "City University of Hong Kong",
    "fit": {
-    "a3": 0.57,
-    "a5": 0.611,
-    "a6": 0.463
+    "a1": 0.617,
+    "a4": 0.554,
+    "a5": 0.485,
+    "a6": 0.537
    },
-   "fit_best": 0.611,
+   "fit_best": 0.617,
+   "whole_rank": null,
    "aspects_covered": [
-    "a5",
-    "a3",
-    "a6"
+    "a1",
+    "a4",
+    "a6",
+    "a5"
    ],
-   "band": "mid",
+   "band": "senior",
    "seniority": {
-    "first_year": 2016,
-    "career_years": 8,
-    "recent_papers": 9,
-    "last_author_share": 0.09,
-    "supervises": 0,
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 4,
+    "last_author_share": 0.14,
+    "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 25,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a5",
-     "work_id": "W4286715752",
-     "title": "Let them stay or let them go? Online retailer pricing strategy for managing stockouts",
-     "year": 2022,
-     "sim": 0.822
+     "aspect": "a1",
+     "work_id": "W3172887016",
+     "title": "Representation Learning for Predicting Customer Orders",
+     "year": 2021,
+     "sim": 0.804
     },
     {
-     "aspect": "a3",
-     "work_id": "W4383164604",
-     "title": "Product Discovery and Consumer Search Routes: Evidence from a Mobile App",
-     "year": 2023,
-     "sim": 0.782
+     "aspect": "a4",
+     "work_id": "W4220960034",
+     "title": "Data-driven robust dual-sourcing inventory management under purchase price and demand uncertainties",
+     "year": 2022,
+     "sim": 0.78
     },
     {
      "aspect": "a6",
-     "work_id": "W3139648685",
-     "title": "Between online and offline markets: A structural estimation of consumer demand",
-     "year": 2021,
-     "sim": 0.7
+     "work_id": "W3022117467",
+     "title": "PARS: Peers-aware Recommender System",
+     "year": 2020,
+     "sim": 0.785
+    }
+   ]
+  },
+  {
+   "id": "A5047803818",
+   "name": "Patricia Huddleston",
+   "institution": "Michigan State University",
+   "fit": {
+    "a3": 0.614,
+    "a5": 0.505
+   },
+   "fit_best": 0.614,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a3",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1987,
+    "career_years": 37,
+    "recent_papers": 12,
+    "last_author_share": 0.29,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4380877108",
+     "title": "How does visual attendance to plant attributes influence choice behavior?",
+     "year": 2023,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4214705644",
+     "title": "Display Complexity Affects Visual Processing of Horticultural Plant Retail Displays",
+     "year": 2022,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4210701932",
+     "title": "What you see is what you get, and what you don't goes unsold: Choice overload and purchasing heuristics in a horticulture lab experiment",
+     "year": 2022,
+     "sim": 0.781
     }
    ]
   },
@@ -2862,6 +3559,7 @@
     "a6": 0.604
    },
    "fit_best": 0.604,
+   "whole_rank": null,
    "aspects_covered": [
     "a6"
    ],
@@ -2870,12 +3568,12 @@
     "first_year": 2007,
     "career_years": 17,
     "recent_papers": 18,
-    "last_author_share": 0.13,
+    "last_author_share": 0.12,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2904,7 +3602,7 @@
   {
    "id": "A5025138102",
    "name": "Boxiao Chen",
-   "institution": "The University of Texas at Dallas",
+   "institution": "University of Illinois Chicago",
    "fit": {
     "a1": 0.532,
     "a3": 0.543,
@@ -2913,6 +3611,7 @@
     "a6": 0.602
    },
    "fit_best": 0.602,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a5",
@@ -2930,7 +3629,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 10,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -2957,6 +3656,56 @@
    ]
   },
   {
+   "id": "A5101918345",
+   "name": "Jianling Wang",
+   "institution": "Texas A&M University",
+   "fit": {
+    "a2": 0.578,
+    "a6": 0.571
+   },
+   "fit_best": 0.578,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a2",
+    "a6"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 18,
+    "last_author_share": 0.05,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3134873999",
+     "title": "Item Relationship Graph Neural Networks for E-Commerce",
+     "year": 2021,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4396843797",
+     "title": "Large Language Models as Data Augmenters for Cold-Start Item Recommendation",
+     "year": 2024,
+     "sim": 0.776
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4403810490",
+     "title": "TwinCL: A Twin Graph Contrastive Learning Model for Collaborative Filtering",
+     "year": 2024,
+     "sim": 0.752
+    }
+   ]
+  },
+  {
    "id": "A5059062332",
    "name": "Carl Barrie Driesener",
    "institution": "University of South Australia",
@@ -2965,6 +3714,7 @@
     "a5": 0.404
    },
    "fit_best": 0.577,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5"
@@ -2976,10 +3726,10 @@
     "recent_papers": 6,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 4,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -3008,7 +3758,7 @@
   {
    "id": "A5100335889",
    "name": "Li Wang",
-   "institution": "Hong Kong Polytechnic University",
+   "institution": "Massachusetts Institute of Technology",
    "fit": {
     "a1": 0.563,
     "a4": 0.576,
@@ -3016,6 +3766,7 @@
     "a6": 0.406
    },
    "fit_best": 0.576,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1",
@@ -3032,7 +3783,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 10,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -3061,12 +3812,13 @@
   {
    "id": "A5102274943",
    "name": "Yulong Gu",
-   "institution": "Tsinghua University",
+   "institution": "Jingdong (China)",
    "fit": {
     "a2": 0.467,
     "a6": 0.576
    },
    "fit_best": 0.576,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a2"
@@ -3081,7 +3833,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -3117,6 +3869,7 @@
     "a6": 0.407
    },
    "fit_best": 0.575,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5",
@@ -3129,10 +3882,10 @@
     "recent_papers": 15,
     "last_author_share": 0.05,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": "possible merged profile: 1 paper(s) in 1979, then none until 1991; career counted from 1991"
    },
-   "circle": 4,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -3166,6 +3919,7 @@
     "a3": 0.574
    },
    "fit_best": 0.574,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3176,10 +3930,10 @@
     "recent_papers": 0,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Commercial Research Associate",
     "note": "no papers 2022-2024"
    },
-   "circle": 4,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -3200,6 +3954,7 @@
     "a4": 0.558
    },
    "fit_best": 0.558,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1"
@@ -3208,13 +3963,13 @@
    "seniority": {
     "first_year": 1982,
     "career_years": 42,
-    "recent_papers": 30,
-    "last_author_share": 0.63,
-    "supervises": 9,
-    "orcid_title": null,
+    "recent_papers": 48,
+    "last_author_share": 0.46,
+    "supervises": 14,
+    "orcid_title": "Professor,  Coca-Cola Chair in Material Handling and Distribution, Physical Internet Center Director",
     "note": null
    },
-   "circle": 14,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -3250,6 +4005,7 @@
     "a5": 0.462
    },
    "fit_best": 0.557,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a5",
@@ -3262,10 +4018,10 @@
     "recent_papers": 8,
     "last_author_share": 0.43,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 26,
+   "circle": 29,
    "conflict": null,
    "evidence": [
     {
@@ -3300,6 +4056,7 @@
     "a5": 0.488
    },
    "fit_best": 0.557,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a5"
@@ -3314,7 +4071,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 26,
+   "circle": 29,
    "conflict": null,
    "evidence": [
     {
@@ -3349,6 +4106,7 @@
     "a6": 0.553
    },
    "fit_best": 0.553,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a2"
@@ -3360,10 +4118,10 @@
     "recent_papers": 11,
     "last_author_share": 0.2,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Principal Applied Scientist",
     "note": null
    },
-   "circle": 3,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -3399,6 +4157,7 @@
     "a5": 0.474
    },
    "fit_best": 0.551,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1",
@@ -3414,7 +4173,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 10,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -3441,57 +4200,6 @@
    ]
   },
   {
-   "id": "A5001755853",
-   "name": "P.B. Seetharaman",
-   "institution": "Washington University in St. Louis",
-   "fit": {
-    "a1": 0.415,
-    "a3": 0.492,
-    "a5": 0.548
-   },
-   "fit_best": 0.548,
-   "aspects_covered": [
-    "a5",
-    "a3",
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1998,
-    "career_years": 26,
-    "recent_papers": 3,
-    "last_author_share": 0.75,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 24,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a5",
-     "work_id": "W4386890542",
-     "title": "Measuring the effects of customized targeted promotions on retailer profits: prescriptive analytics using basket-level econometric analysis",
-     "year": 2023,
-     "sim": 0.781
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W3112889757",
-     "title": "A multi-category demand model incorporating inter-product proximity",
-     "year": 2020,
-     "sim": 0.765
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4392362294",
-     "title": "Geodemographic drivers of store-level demand and marketing mix sensitivities",
-     "year": 2024,
-     "sim": 0.732
-    }
-   ]
-  },
-  {
    "id": "A5019863108",
    "name": "William B. Haskell",
    "institution": "Purdue University West Lafayette",
@@ -3499,6 +4207,7 @@
     "a4": 0.548
    },
    "fit_best": 0.548,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -3512,7 +4221,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 28,
+   "circle": 31,
    "conflict": null,
    "evidence": [
     {
@@ -3541,12 +4250,13 @@
   {
    "id": "A5101789180",
    "name": "Yun He",
-   "institution": "National Ilan University",
+   "institution": "Texas A&M University",
    "fit": {
     "a2": 0.546,
     "a6": 0.523
    },
    "fit_best": 0.546,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a6"
@@ -3558,10 +4268,10 @@
     "recent_papers": 4,
     "last_author_share": 0.07,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Research Scientist",
     "note": "possible merged profile: 3 paper(s) in 1993, then none until 2011; career counted from 2011"
    },
-   "circle": 2,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -3590,12 +4300,13 @@
   {
    "id": "A5001433532",
    "name": "Matthieu Lauras",
-   "institution": "Kedge Business School",
+   "institution": "IMT Mines Albi",
    "fit": {
     "a1": 0.535,
     "a4": 0.529
    },
    "fit_best": 0.535,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -3604,13 +4315,13 @@
    "seniority": {
     "first_year": 2003,
     "career_years": 21,
-    "recent_papers": 30,
-    "last_author_share": 0.27,
-    "supervises": 6,
-    "orcid_title": null,
+    "recent_papers": 47,
+    "last_author_share": 0.19,
+    "supervises": 9,
+    "orcid_title": "Senior Professor",
     "note": null
    },
-   "circle": 14,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -3639,11 +4350,12 @@
   {
    "id": "A5100343699",
    "name": "Yin Zhang",
-   "institution": "Shanghai University",
+   "institution": "Zhejiang University",
    "fit": {
     "a2": 0.519
    },
    "fit_best": 0.519,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -3652,12 +4364,12 @@
     "first_year": 2009,
     "career_years": 15,
     "recent_papers": 27,
-    "last_author_share": 0.45,
+    "last_author_share": 0.47,
     "supervises": 2,
     "orcid_title": null,
     "note": null
    },
-   "circle": 2,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -3692,6 +4404,7 @@
     "a6": 0.513
    },
    "fit_best": 0.513,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a2"
@@ -3706,7 +4419,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -3733,6 +4446,58 @@
    ]
   },
   {
+   "id": "A5000033260",
+   "name": "Walid Klibi",
+   "institution": "Kedge Business School",
+   "fit": {
+    "a1": 0.431,
+    "a4": 0.485,
+    "a5": 0.512
+   },
+   "fit_best": 0.512,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a5",
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 22,
+    "last_author_share": 0.27,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3200177940",
+     "title": "Dynamic pricing with reference price effects in integrated online and offline retailing",
+     "year": 2021,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4210923191",
+     "title": "Inventory availability commitment under uncertainty in a dropshipping supply chain",
+     "year": 2022,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3165655953",
+     "title": "Basket data-driven approach for omnichannel demand forecasting",
+     "year": 2022,
+     "sim": 0.782
+    }
+   ]
+  },
+  {
    "id": "A5006543313",
    "name": "Daniel Yeung",
    "institution": "South China University of Technology",
@@ -3740,6 +4505,7 @@
     "a2": 0.421
    },
    "fit_best": 0.421,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -3753,54 +4519,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 2,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a2",
-     "work_id": "W3134873999",
-     "title": "Item Relationship Graph Neural Networks for E-Commerce",
-     "year": 2021,
-     "sim": 0.817
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4376274832",
-     "title": "Multi-proxy based deep metric learning",
-     "year": 2023,
-     "sim": 0.657
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W3202680556",
-     "title": "Class-Specific Affinity based Weakly Supervised Semantic Segmentation with Neutral Region Exploration",
-     "year": 2021,
-     "sim": 0.651
-    }
-   ]
-  },
-  {
-   "id": "A5031854980",
-   "name": "Patrick P. K. Chan",
-   "institution": "South China University of Technology",
-   "fit": {
-    "a2": 0.421
-   },
-   "fit_best": 0.421,
-   "aspects_covered": [
-    "a2"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2004,
-    "career_years": 20,
-    "recent_papers": 12,
-    "last_author_share": 0.19,
-    "supervises": 3,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 1996, then none until 2004; career counted from 2004"
-   },
-   "circle": 2,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -3834,5 +4553,32 @@
   "A5116482511": null,
   "A5016419858": null
  },
- "n_close": 97
+ "n_close": 130,
+ "truth_funnel": {
+  "A5067617335": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5015735678": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5017614425": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5116482511": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5016419858": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

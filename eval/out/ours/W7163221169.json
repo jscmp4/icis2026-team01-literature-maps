@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:18:16Z",
+ "created": "2026-12-12T19:51:46Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 1717,
-  "people_scored": 120,
-  "cost_usd": 0.0108,
-  "seconds": 158.3,
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 2017,
+  "people_scored": 145,
+  "cost_usd": 0.0,
+  "seconds": 0.8,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 63,
-  "cache_hits": 1,
-  "openalex_budget_left_usd": 0.6319,
-  "papers_embedded_now": 1601,
-  "llm_calls": 6,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 711,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 13.55,
-   "search": 5.64,
-   "embed_part": 132.72,
-   "works_and_embed": 134.83,
-   "score": 0.02,
-   "entities": 0.89,
-   "seniority": 3.27,
-   "network": 0.06,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 0.63,
+   "embedding_only": 0.51,
+   "search_works_embed": 0.72,
+   "score": 0.03,
+   "entities": 0.04,
+   "seniority": 0.02,
+   "network": 0.03,
+   "why_wait": 0.0
   },
   "before_year": 2026,
-  "eval_seconds": 158.38,
-  "pipeline_sha1": "4f2f77223e"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.83,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,45 +75,45 @@
    "label": "Platform Network Effects",
    "query": "Digital platforms grow their installed user base by leveraging same-side network effects, where the value of participation rises with the number of users. We examine strategies platforms use to accelerate user acquisition and growth.",
    "papers_found": 50,
-   "n_close": 39,
+   "n_close": 50,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 39 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 50 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Referral Programs",
    "query": "Customer referral programs reward existing customers for recruiting new ones. We study how reward structures, conditions such as referee purchase requirements, and timing of rewards shape referrer participation and referral effectiveness.",
    "papers_found": 50,
-   "n_close": 24,
+   "n_close": 31,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 24 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 31 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Participation Motivation",
    "query": "Users' participation in online activities is driven by psychological, social, and technological motivational mechanisms. We theorize how these motivations, including reinforcement immediacy, initiate, sustain, and terminate engagement over time.",
    "papers_found": 50,
-   "n_close": 52,
+   "n_close": 59,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 52 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 59 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "Social E-Commerce China",
    "query": "Social e-commerce platforms in China such as Pinduoduo combine group buying and social sharing to drive rapid growth. We examine how users leverage social ties on these platforms to obtain discounts and rewards.",
    "papers_found": 50,
-   "n_close": 40,
+   "n_close": 43,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 40 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 43 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Qualitative Process Theorizing",
    "query": "Qualitative research using interviews and archival platform data can build process models of phenomena unfolding through phases. We apply grounded theory approaches to develop phase-based theoretical models from user accounts.",
    "papers_found": 50,
-   "n_close": 14,
+   "n_close": 20,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 14 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 24 authors scored on their own 2021-2025 papers; 20 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -129,8 +138,8 @@
    "A5100573257",
    "A5050983035",
    "A5022969857",
-   "A5008414915",
-   "A5050112175"
+   "A5013818609",
+   "A5060687782"
   ],
   "a3": [
    "A5096799880",
@@ -153,8 +162,8 @@
    "A5068482476",
    "A5060720077",
    "A5086112254",
-   "A5035418766",
-   "A5064956328"
+   "A5013818609",
+   "A5035418766"
   ],
   "a5": [
    "A5059768802",
@@ -166,72 +175,75 @@
    "A5023827533",
    "A5061581695",
    "A5018512409",
-   "A5080547619"
+   "A5042285738"
   ]
  },
  "top_overall": [
-  "A5046174897",
-  "A5101782840",
-  "A5082411878",
-  "A5076367288",
-  "A5007839129",
+  "A5013818609",
   "A5022969857",
   "A5050983035",
-  "A5049603950",
-  "A5088050242",
-  "A5058644870",
-  "A5007429853",
-  "A5054755887",
-  "A5076815046",
-  "A5029058473",
+  "A5048145231",
+  "A5046174897",
+  "A5073770532",
   "A5035418766",
-  "A5062815344",
+  "A5058644870",
+  "A5101782840",
+  "A5082411878",
+  "A5007839129",
+  "A5076367288",
+  "A5049603950",
+  "A5000211409",
   "A5060720077",
-  "A5023671017",
-  "A5066574870",
-  "A5068116015"
+  "A5088050242",
+  "A5062815344",
+  "A5086865466",
+  "A5007429853",
+  "A5076815046"
  ],
  "teams": {
   "supervisor": {
    "members": [
-    "A5046174897"
+    "A5013818609",
+    "A5007839129",
+    "A5054755887"
    ],
    "covers": {
-    "a1": "A5046174897",
-    "a2": "A5046174897",
-    "a3": "A5046174897",
-    "a4": "A5046174897",
-    "a5": "A5046174897"
+    "a1": "A5054755887",
+    "a2": "A5013818609",
+    "a3": "A5007839129",
+    "a4": "A5013818609",
+    "a5": "A5007839129"
    },
    "missing": []
   },
   "reviewer": {
    "members": [
-    "A5046174897",
-    "A5101782840",
-    "A5082411878",
-    "A5011686540"
+    "A5013818609",
+    "A5007839129",
+    "A5104221720"
    ],
    "covers": {
-    "a1": "A5082411878",
-    "a2": "A5082411878",
-    "a3": "A5101782840",
-    "a4": "A5101782840",
-    "a5": "A5046174897"
+    "a1": "A5104221720",
+    "a2": "A5013818609",
+    "a3": "A5007839129",
+    "a4": "A5013818609",
+    "a5": "A5007839129"
    },
    "missing": [],
-   "early_pick": "A5011686540"
+   "early_pick": "A5104221720"
   },
   "collaborator": {
    "members": [
-    "A5046174897"
+    "A5013818609",
+    "A5007839129",
+    "A5104221720"
    ],
    "covers": {
-    "a1": "A5046174897",
-    "a2": "A5046174897",
-    "a3": "A5046174897",
-    "a4": "A5046174897",
-    "a5": "A5046174897"
+    "a1": "A5104221720",
+    "a2": "A5013818609",
+    "a3": "A5007839129",
+    "a4": "A5013818609",
+    "a5": "A5007839129"
    },
    "missing": []
   }
@@ -249,21 +261,36 @@
     "A5088050242",
     "A5104221720"
    ],
-   "label": null
+   "label": "Platform Network Effects"
   },
   {
    "id": 2,
    "members": [
+    "A5015555156",
     "A5022969857",
     "A5043008399",
     "A5050983035",
     "A5058644870",
-    "A5076815046"
+    "A5073770532",
+    "A5076815046",
+    "A5091076137"
    ],
-   "label": null
+   "label": "Platform Network Effects"
   },
   {
    "id": 3,
+   "members": [
+    "A5018512409",
+    "A5042285738",
+    "A5068065846",
+    "A5069520510",
+    "A5074655029",
+    "A5078492001"
+   ],
+   "label": "Qualitative Process Theorizing"
+  },
+  {
+   "id": 4,
    "members": [
     "A5048322276",
     "A5052036890",
@@ -271,265 +298,309 @@
     "A5104940099",
     "A5104940100"
    ],
-   "label": null
+   "label": "Social E-Commerce China"
   },
   {
-   "id": 4,
+   "id": 5,
    "members": [
     "A5017070713",
     "A5041620604",
     "A5060720077",
     "A5096799880"
    ],
-   "label": "University of Richmond"
+   "label": "Participation Motivation"
   },
   {
-   "id": 5,
+   "id": 6,
    "members": [
     "A5048536348",
     "A5050112175",
     "A5059978781",
     "A5066104190"
    ],
-   "label": "University of Pennsylvania"
+   "label": "Participation Motivation"
   },
   {
-   "id": 6,
+   "id": 7,
+   "members": [
+    "A5015729451",
+    "A5037552059",
+    "A5053080370",
+    "A5109077530"
+   ],
+   "label": "Platform Network Effects"
+  },
+  {
+   "id": 8,
    "members": [
     "A5000611051",
     "A5001447716",
     "A5003599101",
     "A5037872804"
    ],
-   "label": "Erasmus University Rotterdam"
+   "label": "Platform Network Effects"
   },
   {
-   "id": 7,
+   "id": 9,
    "members": [
     "A5068116015",
     "A5100445388",
     "A5101782840",
     "A5101921786"
    ],
-   "label": null
+   "label": "Participation Motivation"
   },
   {
-   "id": 8,
+   "id": 10,
    "members": [
     "A5007839129",
     "A5023827533",
     "A5046174897",
     "A5062815344"
    ],
-   "label": null
+   "label": "Participation Motivation"
   },
   {
-   "id": 9,
+   "id": 11,
+   "members": [
+    "A5000211409",
+    "A5048145231",
+    "A5060687782",
+    "A5086865466"
+   ],
+   "label": "Platform Network Effects"
+  },
+  {
+   "id": 12,
    "members": [
     "A5061581695",
     "A5079841264",
     "A5080547619",
     "A5086560812"
    ],
-   "label": null
+   "label": "Participation Motivation"
   },
   {
-   "id": 10,
+   "id": 13,
    "members": [
     "A5017173112",
     "A5039992951",
     "A5045294751",
     "A5089165062"
    ],
-   "label": "Kochi University of Technology"
+   "label": "Participation Motivation"
   },
   {
-   "id": 11,
+   "id": 14,
    "members": [
     "A5042204824",
     "A5054755887",
     "A5066574870"
    ],
-   "label": null
+   "label": "Platform Network Effects"
   },
   {
-   "id": 12,
+   "id": 15,
    "members": [
     "A5029058473",
     "A5074068450",
     "A5091643070"
    ],
-   "label": "University of Southern California"
+   "label": "Platform Network Effects"
   },
   {
-   "id": 13,
+   "id": 16,
    "members": [
     "A5064956328",
     "A5068482476",
     "A5091237801"
    ],
-   "label": "Huazhong University of Science and Technology"
+   "label": "Social E-Commerce China"
   },
   {
-   "id": 14,
+   "id": 17,
    "members": [
     "A5052750255",
     "A5070256633",
     "A5100573257"
    ],
-   "label": "Wuhan University"
+   "label": "Participation Motivation"
   },
   {
-   "id": 15,
+   "id": 18,
    "members": [
     "A5058226059",
     "A5073238465",
     "A5101716638"
    ],
-   "label": null
-  },
-  {
-   "id": 16,
-   "members": [
-    "A5037131018",
-    "A5076367288"
-   ],
-   "label": null
-  },
-  {
-   "id": 17,
-   "members": [
-    "A5007172071",
-    "A5023671017"
-   ],
-   "label": null
-  },
-  {
-   "id": 18,
-   "members": [
-    "A5057390505",
-    "A5059768802"
-   ],
-   "label": null
+   "label": "Referral Programs"
   },
   {
    "id": 19,
    "members": [
-    "A5007429853",
-    "A5057833975"
+    "A5037131018",
+    "A5076367288"
    ],
-   "label": null
+   "label": "Referral Programs"
   },
   {
    "id": 20,
    "members": [
-    "A5008414915",
-    "A5035418766"
+    "A5007172071",
+    "A5023671017"
    ],
-   "label": null
+   "label": "Participation Motivation"
   },
   {
    "id": 21,
    "members": [
-    "A5011686540",
-    "A5035747785"
+    "A5057390505",
+    "A5059768802"
    ],
-   "label": null
+   "label": "Qualitative Process Theorizing"
   },
   {
    "id": 22,
    "members": [
-    "A5012190149",
-    "A5040122890"
+    "A5007429853",
+    "A5057833975"
    ],
-   "label": "Central South University"
+   "label": "Social E-Commerce China"
   },
   {
    "id": 23,
    "members": [
-    "A5103122595"
+    "A5008414915",
+    "A5035418766"
    ],
-   "label": null
+   "label": "Referral Programs"
   },
   {
    "id": 24,
    "members": [
-    "A5015729451"
+    "A5011686540",
+    "A5035747785"
    ],
-   "label": null
+   "label": "Social E-Commerce China"
   },
   {
    "id": 25,
    "members": [
-    "A5035827020"
+    "A5081737923",
+    "A5100432832"
    ],
-   "label": null
+   "label": "Platform Network Effects"
   },
   {
    "id": 26,
    "members": [
-    "A5027750236"
+    "A5074803193",
+    "A5100356384"
    ],
-   "label": null
+   "label": "Referral Programs"
   },
   {
    "id": 27,
    "members": [
-    "A5071107992"
+    "A5012190149",
+    "A5040122890"
    ],
-   "label": null
+   "label": "Social E-Commerce China"
   },
   {
    "id": 28,
    "members": [
-    "A5049603950"
+    "A5103122595"
    ],
-   "label": null
+   "label": "Referral Programs"
   },
   {
    "id": 29,
    "members": [
-    "A5065595980"
+    "A5035827020"
    ],
-   "label": null
+   "label": "Qualitative Process Theorizing"
   },
   {
    "id": 30,
    "members": [
-    "A5027188458"
+    "A5027750236"
    ],
-   "label": null
+   "label": "Platform Network Effects"
   },
   {
    "id": 31,
    "members": [
-    "A5018512409"
+    "A5013818609"
    ],
-   "label": null
+   "label": "Platform Network Effects"
   },
   {
    "id": 32,
    "members": [
-    "A5087010409"
+    "A5071107992"
    ],
-   "label": null
+   "label": "Qualitative Process Theorizing"
   },
   {
    "id": 33,
    "members": [
-    "A5071586945"
+    "A5049603950"
    ],
-   "label": null
+   "label": "Platform Network Effects"
   },
   {
    "id": 34,
    "members": [
+    "A5065595980"
+   ],
+   "label": "Platform Network Effects"
+  },
+  {
+   "id": 35,
+   "members": [
+    "A5027188458"
+   ],
+   "label": "Participation Motivation"
+  },
+  {
+   "id": 36,
+   "members": [
+    "A5087010409"
+   ],
+   "label": "Referral Programs"
+  },
+  {
+   "id": 37,
+   "members": [
+    "A5071586945"
+   ],
+   "label": "Participation Motivation"
+  },
+  {
+   "id": 38,
+   "members": [
     "A5057656319"
    ],
-   "label": null
+   "label": "Platform Network Effects"
   }
  ],
  "coauthor_edges": [
+  [
+   "A5000211409",
+   "A5048145231",
+   6
+  ],
+  [
+   "A5000211409",
+   "A5060687782",
+   3
+  ],
+  [
+   "A5000211409",
+   "A5086865466",
+   16
+  ],
   [
    "A5000611051",
    "A5001447716",
@@ -616,6 +687,31 @@
    2
   ],
   [
+   "A5015555156",
+   "A5073770532",
+   1
+  ],
+  [
+   "A5015555156",
+   "A5091076137",
+   1
+  ],
+  [
+   "A5015729451",
+   "A5037552059",
+   1
+  ],
+  [
+   "A5015729451",
+   "A5053080370",
+   2
+  ],
+  [
+   "A5015729451",
+   "A5109077530",
+   5
+  ],
+  [
    "A5017070713",
    "A5041620604",
    1
@@ -646,6 +742,31 @@
    3
   ],
   [
+   "A5018512409",
+   "A5042285738",
+   22
+  ],
+  [
+   "A5018512409",
+   "A5068065846",
+   21
+  ],
+  [
+   "A5018512409",
+   "A5069520510",
+   22
+  ],
+  [
+   "A5018512409",
+   "A5074655029",
+   22
+  ],
+  [
+   "A5018512409",
+   "A5078492001",
+   22
+  ],
+  [
    "A5022969857",
    "A5043008399",
    1
@@ -659,6 +780,11 @@
    "A5022969857",
    "A5058644870",
    3
+  ],
+  [
+   "A5022969857",
+   "A5073770532",
+   1
   ],
   [
    "A5023827533",
@@ -696,6 +822,16 @@
    2
   ],
   [
+   "A5037552059",
+   "A5053080370",
+   1
+  ],
+  [
+   "A5037552059",
+   "A5109077530",
+   1
+  ],
+  [
    "A5039992951",
    "A5045294751",
    5
@@ -726,6 +862,31 @@
    1
   ],
   [
+   "A5042285738",
+   "A5068065846",
+   21
+  ],
+  [
+   "A5042285738",
+   "A5069520510",
+   22
+  ],
+  [
+   "A5042285738",
+   "A5074655029",
+   22
+  ],
+  [
+   "A5042285738",
+   "A5078492001",
+   22
+  ],
+  [
+   "A5043008399",
+   "A5073770532",
+   1
+  ],
+  [
    "A5043008399",
    "A5076815046",
    2
@@ -739,6 +900,16 @@
    "A5046174897",
    "A5062815344",
    23
+  ],
+  [
+   "A5048145231",
+   "A5060687782",
+   3
+  ],
+  [
+   "A5048145231",
+   "A5086865466",
+   5
   ],
   [
    "A5048322276",
@@ -806,6 +977,11 @@
    1
   ],
   [
+   "A5053080370",
+   "A5109077530",
+   3
+  ],
+  [
    "A5054755887",
    "A5066574870",
    4
@@ -824,6 +1000,16 @@
    "A5058226059",
    "A5101716638",
    1
+  ],
+  [
+   "A5058644870",
+   "A5073770532",
+   1
+  ],
+  [
+   "A5060687782",
+   "A5086865466",
+   3
   ],
   [
    "A5060720077",
@@ -856,6 +1042,21 @@
    1
   ],
   [
+   "A5068065846",
+   "A5069520510",
+   21
+  ],
+  [
+   "A5068065846",
+   "A5074655029",
+   21
+  ],
+  [
+   "A5068065846",
+   "A5078492001",
+   21
+  ],
+  [
    "A5068116015",
    "A5100445388",
    1
@@ -876,6 +1077,16 @@
    1
   ],
   [
+   "A5069520510",
+   "A5074655029",
+   22
+  ],
+  [
+   "A5069520510",
+   "A5078492001",
+   22
+  ],
+  [
    "A5070256633",
    "A5100573257",
    1
@@ -891,9 +1102,24 @@
    1
   ],
   [
+   "A5073770532",
+   "A5091076137",
+   1
+  ],
+  [
    "A5074068450",
    "A5091643070",
    2
+  ],
+  [
+   "A5074655029",
+   "A5078492001",
+   22
+  ],
+  [
+   "A5074803193",
+   "A5100356384",
+   1
   ],
   [
    "A5079841264",
@@ -909,6 +1135,11 @@
    "A5080547619",
    "A5086560812",
    2
+  ],
+  [
+   "A5081737923",
+   "A5100432832",
+   3
   ],
   [
    "A5082411878",
@@ -967,6 +1198,7 @@
     "a4": 0.407
    },
    "fit_best": 0.843,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4"
@@ -981,7 +1213,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1002,6 +1234,7 @@
     "a4": 0.431
    },
    "fit_best": 0.79,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -1044,6 +1277,7 @@
     "a3": 0.766
    },
    "fit_best": 0.766,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2"
@@ -1055,10 +1289,10 @@
     "recent_papers": 19,
     "last_author_share": 0.3,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professor of Marketing",
     "note": null
    },
-   "circle": 5,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -1094,6 +1328,7 @@
     "a4": 0.492
    },
    "fit_best": 0.761,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4",
@@ -1109,7 +1344,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -1144,6 +1379,7 @@
     "a4": 0.436
    },
    "fit_best": 0.76,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a4"
@@ -1158,7 +1394,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 23,
+   "circle": 28,
    "conflict": null,
    "evidence": [
     {
@@ -1186,6 +1422,7 @@
     "a3": 0.755
    },
    "fit_best": 0.755,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2"
@@ -1200,7 +1437,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -1235,6 +1472,7 @@
     "a3": 0.749
    },
    "fit_best": 0.749,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -1246,7 +1484,7 @@
     "recent_papers": 6,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Postdoctoral Researcher",
     "note": "possible merged profile: 1 paper(s) in 2008, then none until 2020; career counted from 2020"
    },
    "circle": 1,
@@ -1283,6 +1521,7 @@
     "a2": 0.745
    },
    "fit_best": 0.745,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1296,7 +1535,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 16,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -1332,6 +1571,7 @@
     "a5": 0.416
    },
    "fit_best": 0.744,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1",
@@ -1344,10 +1584,10 @@
     "recent_papers": 6,
     "last_author_share": 0.2,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Department of Information Systems",
     "note": null
    },
-   "circle": 17,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -1382,6 +1622,7 @@
     "a4": 0.534
    },
    "fit_best": 0.74,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -1391,9 +1632,9 @@
     "first_year": 1992,
     "career_years": 33,
     "recent_papers": 20,
-    "last_author_share": 0.65,
+    "last_author_share": 0.63,
     "supervises": 5,
-    "orcid_title": null,
+    "orcid_title": "Questrom Professor",
     "note": null
    },
    "circle": 1,
@@ -1432,6 +1673,7 @@
     "a4": 0.464
    },
    "fit_best": 0.738,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1444,10 +1686,10 @@
     "recent_papers": 11,
     "last_author_share": 0.45,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Asst. Prof.",
     "note": null
    },
-   "circle": 12,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -1482,6 +1724,7 @@
     "a3": 0.734
    },
    "fit_best": 0.734,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -1493,7 +1736,7 @@
     "recent_papers": 18,
     "last_author_share": 0.61,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Emerita Provost Professor",
     "note": null
    },
    "circle": 1,
@@ -1530,6 +1773,7 @@
     "a3": 0.719
    },
    "fit_best": 0.719,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1540,10 +1784,10 @@
     "recent_papers": 1,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor of Marketing",
     "note": null
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1579,6 +1823,7 @@
     "a4": 0.446
    },
    "fit_best": 0.712,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4",
@@ -1594,7 +1839,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -1623,13 +1868,14 @@
   {
    "id": "A5076815046",
    "name": "Yifan Dou",
-   "institution": "Florida State University",
+   "institution": "Fudan University",
    "fit": {
     "a1": 0.705,
     "a3": 0.463,
     "a4": 0.506
    },
    "fit_best": 0.705,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4",
@@ -1642,7 +1888,7 @@
     "recent_papers": 12,
     "last_author_share": 0.28,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 2,
@@ -1674,12 +1920,13 @@
   {
    "id": "A5015729451",
    "name": "Liad Wagman",
-   "institution": "National Bureau of Economic Research",
+   "institution": "Rensselaer Polytechnic Institute",
    "fit": {
     "a1": 0.701,
     "a4": 0.41
    },
    "fit_best": 0.701,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -1689,12 +1936,12 @@
     "first_year": 2008,
     "career_years": 17,
     "recent_papers": 21,
-    "last_author_share": 0.8,
+    "last_author_share": 0.82,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Dean and Professor of Economics",
     "note": null
    },
-   "circle": 24,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -1728,6 +1975,7 @@
     "a4": 0.697
    },
    "fit_best": 0.697,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1741,7 +1989,7 @@
     "orcid_title": null,
     "note": "no papers 2023-2025"
    },
-   "circle": 13,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -1761,6 +2009,7 @@
     "a5": 0.694
    },
    "fit_best": 0.694,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1768,13 +2017,13 @@
    "seniority": {
     "first_year": 1998,
     "career_years": 27,
-    "recent_papers": 30,
-    "last_author_share": 0.97,
+    "recent_papers": 81,
+    "last_author_share": 0.8,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 18,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -1811,6 +2060,7 @@
     "a4": 0.46
    },
    "fit_best": 0.692,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1822,9 +2072,9 @@
     "first_year": 2011,
     "career_years": 14,
     "recent_papers": 22,
-    "last_author_share": 0.14,
+    "last_author_share": 0.12,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
    "circle": 1,
@@ -1862,6 +2112,7 @@
     "a3": 0.428
    },
    "fit_best": 0.689,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3"
@@ -1873,10 +2124,10 @@
     "recent_papers": 17,
     "last_author_share": 0.35,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Full professor",
     "note": null
    },
-   "circle": 6,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1913,6 +2164,7 @@
     "a4": 0.564
    },
    "fit_best": 0.685,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1",
@@ -1929,7 +2181,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -1963,6 +2215,7 @@
     "a5": 0.679
    },
    "fit_best": 0.679,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1970,13 +2223,13 @@
    "seniority": {
     "first_year": 1996,
     "career_years": 29,
-    "recent_papers": 30,
-    "last_author_share": 0.04,
-    "supervises": 0,
+    "recent_papers": 141,
+    "last_author_share": 0.12,
+    "supervises": 2,
     "orcid_title": null,
     "note": null
    },
-   "circle": 18,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -2013,6 +2266,7 @@
     "a4": 0.505
    },
    "fit_best": 0.679,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a3",
@@ -2029,7 +2283,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 16,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -2065,6 +2319,7 @@
     "a4": 0.499
    },
    "fit_best": 0.672,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -2077,7 +2332,7 @@
     "recent_papers": 18,
     "last_author_share": 0.05,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
    "circle": 1,
@@ -2117,6 +2372,7 @@
     "a5": 0.527
    },
    "fit_best": 0.666,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5",
@@ -2133,7 +2389,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2169,6 +2425,7 @@
     "a4": 0.665
    },
    "fit_best": 0.665,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -2184,7 +2441,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 19,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -2213,7 +2470,7 @@
   {
    "id": "A5046174897",
    "name": "Wilson Ozuem",
-   "institution": "Anglia Ruskin University",
+   "institution": "University for the Creative Arts",
    "fit": {
     "a1": 0.497,
     "a2": 0.458,
@@ -2222,6 +2479,7 @@
     "a5": 0.456
    },
    "fit_best": 0.662,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1",
@@ -2233,13 +2491,13 @@
    "seniority": {
     "first_year": 2004,
     "career_years": 21,
-    "recent_papers": 30,
-    "last_author_share": 0.1,
-    "supervises": 1,
-    "orcid_title": null,
+    "recent_papers": 34,
+    "last_author_share": 0.22,
+    "supervises": 4,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2275,6 +2533,7 @@
     "a4": 0.525
    },
    "fit_best": 0.66,
+   "whole_rank": 2,
    "aspects_covered": [
     "a2",
     "a4",
@@ -2290,7 +2549,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 20,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -2324,6 +2583,7 @@
     "a5": 0.656
    },
    "fit_best": 0.656,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2334,10 +2594,10 @@
     "recent_papers": 18,
     "last_author_share": 0.06,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": "possible merged profile: 1 paper(s) in 2010, then none until 2016; career counted from 2016"
    },
-   "circle": 25,
+   "circle": 29,
    "conflict": null,
    "evidence": [
     {
@@ -2373,6 +2633,7 @@
     "a4": 0.535
    },
    "fit_best": 0.654,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -2385,10 +2646,10 @@
     "recent_papers": 11,
     "last_author_share": 0.44,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor of Marketing",
     "note": null
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -2422,6 +2683,7 @@
     "a4": 0.651
    },
    "fit_best": 0.651,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2435,7 +2697,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 19,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -2455,6 +2717,60 @@
    ]
   },
   {
+   "id": "A5013818609",
+   "name": "Rodrigo Belo",
+   "institution": "NOVA School of Business and Economics",
+   "fit": {
+    "a1": 0.635,
+    "a2": 0.549,
+    "a3": 0.474,
+    "a4": 0.525
+   },
+   "fit_best": 0.635,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a4",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 3,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 31,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3217306694",
+     "title": "Free-Riding in Products with Positive Network Externalities: Empirical Evidence from a Large Mobile Network",
+     "year": 2022,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4226379374",
+     "title": "Social Referral Programs for Freemium Platforms",
+     "year": 2022,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4281571154",
+     "title": "Incentive Misalignments in Programmatic Advertising: Evidence from a Randomized Field Experiment",
+     "year": 2022,
+     "sim": 0.709
+    }
+   ]
+  },
+  {
    "id": "A5058644870",
    "name": "Ravi Bapna",
    "institution": "University of Minnesota",
@@ -2464,6 +2780,7 @@
     "a3": 0.556
    },
    "fit_best": 0.629,
+   "whole_rank": 1,
    "aspects_covered": [
     "a2",
     "a3",
@@ -2476,7 +2793,7 @@
     "recent_papers": 8,
     "last_author_share": 0.13,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 2,
@@ -2515,6 +2832,7 @@
     "a5": 0.527
    },
    "fit_best": 0.624,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5",
@@ -2525,12 +2843,12 @@
     "first_year": 2001,
     "career_years": 24,
     "recent_papers": 27,
-    "last_author_share": 0.3,
+    "last_author_share": 0.35,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2557,6 +2875,56 @@
    ]
   },
   {
+   "id": "A5000211409",
+   "name": "Chee‐Wee Tan",
+   "institution": "Hong Kong Polytechnic University",
+   "fit": {
+    "a1": 0.562,
+    "a3": 0.622
+   },
+   "fit_best": 0.622,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 32,
+    "last_author_share": 0.68,
+    "supervises": 11,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4323519849",
+     "title": "Unraveling the Effects of Mobile Application Usage on Users’ Health Status: Insights from Conservation of Resources Theory",
+     "year": 2023,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396973253",
+     "title": "Turning the wheels of engagement: Evidence from entertainment live streaming",
+     "year": 2024,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4388011699",
+     "title": "Disentangling consumers’ negative reactions to impulse buying in the context of in-app purchase: Insights from the affect-behavior-cognition model",
+     "year": 2023,
+     "sim": 0.752
+    }
+   ]
+  },
+  {
    "id": "A5023827533",
    "name": "Muhammad Naeem",
    "institution": "Canterbury Christ Church University",
@@ -2566,6 +2934,7 @@
     "a5": 0.498
    },
    "fit_best": 0.622,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5",
@@ -2581,7 +2950,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2616,6 +2985,7 @@
     "a3": 0.438
    },
    "fit_best": 0.598,
+   "whole_rank": 25,
    "aspects_covered": [
     "a2",
     "a3"
@@ -2630,7 +3000,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 14,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -2639,57 +3009,6 @@
      "title": "The role of impulsive behaviour and meta-perception in referral reward programs",
      "year": 2023,
      "sim": 0.779
-    }
-   ]
-  },
-  {
-   "id": "A5068116015",
-   "name": "Nuan Luo",
-   "institution": "Beijing Information Science & Technology University",
-   "fit": {
-    "a1": 0.508,
-    "a3": 0.596,
-    "a4": 0.466
-   },
-   "fit_best": 0.596,
-   "aspects_covered": [
-    "a3",
-    "a1",
-    "a4"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2010,
-    "career_years": 15,
-    "recent_papers": 4,
-    "last_author_share": 0.1,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 7,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W3198143691",
-     "title": "Understanding how participating behaviours influenced by individual motives affect continued generating behaviours in product-experience-shared communities",
-     "year": 2021,
-     "sim": 0.824
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4289533760",
-     "title": "Author response for \"The impact of social media marketing activities in the museum industry\"",
-     "year": 2022,
-     "sim": 0.73
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4289534956",
-     "title": "Author response for \"The impact of social media marketing activities in the museum industry\"",
-     "year": 2022,
-     "sim": 0.731
     }
    ]
   },
@@ -2704,6 +3023,7 @@
     "a4": 0.423
    },
    "fit_best": 0.576,
+   "whole_rank": 7,
    "aspects_covered": [
     "a2",
     "a1",
@@ -2757,6 +3077,7 @@
     "a4": 0.425
    },
    "fit_best": 0.574,
+   "whole_rank": 7,
    "aspects_covered": [
     "a2",
     "a3",
@@ -2770,7 +3091,7 @@
     "recent_papers": 11,
     "last_author_share": 0.42,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 2,
@@ -2800,14 +3121,123 @@
    ]
   },
   {
+   "id": "A5073770532",
+   "name": "Anindya Ghose",
+   "institution": "New York University",
+   "fit": {
+    "a1": 0.572,
+    "a2": 0.524,
+    "a3": 0.465,
+    "a4": 0.455
+   },
+   "fit_best": 0.572,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 18,
+    "last_author_share": 0.41,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4285591450",
+     "title": "Evolution of Referrals over Customers’ Life Cycle: Evidence from a Ride-Sharing Platform",
+     "year": 2022,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4366410041",
+     "title": "The Interplay of Earnings, Ratings, and Penalties on Sharing Platforms: An Empirical Investigation",
+     "year": 2023,
+     "sim": 0.734
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4415673033",
+     "title": "From Aversion to Adoption: The Role of Promotion Design in Mitigating Algorithm Aversion",
+     "year": 2025,
+     "sim": 0.752
+    }
+   ]
+  },
+  {
+   "id": "A5048145231",
+   "name": "Yongqiang Sun",
+   "institution": "Wuhan University",
+   "fit": {
+    "a1": 0.502,
+    "a3": 0.568,
+    "a4": 0.423,
+    "a5": 0.478
+   },
+   "fit_best": 0.568,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a3",
+    "a1",
+    "a5",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 25,
+    "recent_papers": 37,
+    "last_author_share": 0.22,
+    "supervises": 5,
+    "orcid_title": "Associate Professor",
+    "note": "possible merged profile: 1 paper(s) in 1986, then none until 2000; career counted from 2000"
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4407075375",
+     "title": "To Be Credible or to Be Creative? Understanding the Antecedents of User Satisfaction with AI-Generated Content from a Cognitive Fit Perspective",
+     "year": 2024,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4384695604",
+     "title": "Understanding the determinants of technology upgrade: an integration of retrospective and prospective perspectives",
+     "year": 2023,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W7127204734",
+     "title": "Theorizing Inverted-U Relationships through Moderated Mediation Mechanisms in Information Systems Research",
+     "year": 2025,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
    "id": "A5035747785",
    "name": "Linghua Zhang",
-   "institution": "Southwest Petroleum University",
+   "institution": "Huazhong University of Science and Technology",
    "fit": {
     "a3": 0.519,
     "a4": 0.549
    },
    "fit_best": 0.549,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3"
@@ -2819,10 +3249,10 @@
     "recent_papers": 6,
     "last_author_share": 0.43,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Lecturer",
     "note": "possible merged profile: 1 paper(s) in 2007, then none until 2022; career counted from 2022"
    },
-   "circle": 21,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -2857,6 +3287,7 @@
     "a4": 0.545
    },
    "fit_best": 0.545,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3"
@@ -2871,7 +3302,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -2898,13 +3329,14 @@
    ]
   },
   {
-   "id": "A5008414915",
-   "name": "Shouwang Lu",
-   "institution": "Beijing Jiaotong University",
+   "id": "A5060687782",
+   "name": "Yanping Guo",
+   "institution": "Wuhan University",
    "fit": {
-    "a2": 0.538
+    "a2": 0.54
    },
-   "fit_best": 0.538,
+   "fit_best": 0.54,
+   "whole_rank": 3,
    "aspects_covered": [
     "a2"
    ],
@@ -2912,35 +3344,35 @@
    "seniority": {
     "first_year": 2019,
     "career_years": 6,
-    "recent_papers": 2,
-    "last_author_share": 0.25,
-    "supervises": 0,
+    "recent_papers": 5,
+    "last_author_share": 0.14,
+    "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 20,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a2",
-     "work_id": "W4389288665",
-     "title": "Who is more likely to initiate referrals? Effect of consumer's regulatory focus on referral intention",
+     "work_id": "W3184068270",
+     "title": "Exploring the Role of Referral Programs on the Crowdsourcing Platform: A Preliminary Analysis",
+     "year": 2021,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3212278886",
+     "title": "Tackling Platform Competition in the Crowdsourcing: How Referral Programs Influence Activeness and Profitability",
+     "year": 2021,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4386807350",
+     "title": "How trust incongruence affects continuance intention in Peer-to-Peer accommodation service: transaction and consumption risks as moderators",
      "year": 2023,
-     "sim": 0.801
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W3194068431",
-     "title": "Contingent Effect of Medium in Threshold-based Online Referral Programs on Users’ Choice and Willingness to Participate",
-     "year": 2021,
-     "sim": 0.759
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W3186989230",
-     "title": "Pro-con or Con-pro? Effect of Order of Positive and Negative Content in a Two-sided Review",
-     "year": 2021,
-     "sim": 0.682
+     "sim": 0.699
     }
    ]
   },
@@ -2952,6 +3384,7 @@
     "a5": 0.533
    },
    "fit_best": 0.533,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2965,7 +3398,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 27,
+   "circle": 32,
    "conflict": null,
    "evidence": [
     {
@@ -2977,164 +3410,67 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4213288197",
-     "title": "Qualitative Research Methods for Media Studies",
-     "year": 2021,
-     "sim": 0.765
-    },
-    {
-     "aspect": "a5",
      "work_id": "W4403038351",
      "title": "Doing Qualitative Research",
      "year": 2024,
      "sim": 0.748
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4213174128",
+     "title": "Interviewing",
+     "year": 2021,
+     "sim": 0.717
     }
    ]
   },
   {
-   "id": "A5050112175",
-   "name": "Rachel Gershon",
-   "institution": "Chinese University of Hong Kong",
+   "id": "A5086865466",
+   "name": "Bingqing Xiong",
+   "institution": "University of Science and Technology of China",
    "fit": {
-    "a2": 0.526,
-    "a3": 0.524
+    "a1": 0.424,
+    "a2": 0.507
    },
-   "fit_best": 0.526,
+   "fit_best": 0.507,
+   "whole_rank": 3,
    "aspects_covered": [
     "a2",
-    "a3"
+    "a1"
    ],
    "band": "mid",
    "seniority": {
-    "first_year": 2015,
-    "career_years": 10,
-    "recent_papers": 10,
-    "last_author_share": 0.29,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 5,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a2",
-     "work_id": "W4396921781",
-     "title": "Referral Contagion: Downstream Benefits of Customer Referrals",
-     "year": 2024,
-     "sim": 0.799
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4417479061",
-     "title": "A Field Experiment on How Tracking Consumer Streaks Affects Social Media Usage",
-     "year": 2025,
-     "sim": 0.791
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W7112362987",
-     "title": "Referral Contagion",
-     "year": 2024,
-     "sim": 0.727
-    }
-   ]
-  },
-  {
-   "id": "A5064956328",
-   "name": "Yiyuan Mai",
-   "institution": "Huazhong University of Science and Technology",
-   "fit": {
-    "a4": 0.516
-   },
-   "fit_best": 0.516,
-   "aspects_covered": [
-    "a4"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2002,
-    "career_years": 23,
-    "recent_papers": 7,
-    "last_author_share": 0.25,
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 20,
+    "last_author_share": 0.03,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Lecturer",
     "note": null
    },
-   "circle": 13,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a4",
-     "work_id": "W4214740205",
-     "title": "Pinduoduo (PDD): The Pioneer in Social Commerce",
+     "aspect": "a2",
+     "work_id": "W3184068270",
+     "title": "Exploring the Role of Referral Programs on the Crowdsourcing Platform: A Preliminary Analysis",
      "year": 2021,
-     "sim": 0.804
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4322773582",
-     "title": "When do close ties to service intermediaries lead to entrepreneurial improvisation?",
-     "year": 2023,
-     "sim": 0.73
-    },
-    {
-     "aspect": "a4",
-     "work_id": "W4413982437",
-     "title": "Synergizing causation and effectuation for innovation in Chinese new ventures",
-     "year": 2025,
-     "sim": 0.689
-    }
-   ]
-  },
-  {
-   "id": "A5011686540",
-   "name": "Bei Ma",
-   "institution": "Wuhan Institute of Technology",
-   "fit": {
-    "a1": 0.413,
-    "a3": 0.497,
-    "a4": 0.506
-   },
-   "fit_best": 0.506,
-   "aspects_covered": [
-    "a4",
-    "a3",
-    "a1"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2022,
-    "career_years": 3,
-    "recent_papers": 5,
-    "last_author_share": 0.5,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 21,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a4",
-     "work_id": "W4318988811",
-     "title": "Ride-sharing platforms: the effects of online social interactions on loyalty, mediated by perceived benefits",
-     "year": 2023,
-     "sim": 0.805
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4402323344",
-     "title": "Being Anxious About Being Left Behind the Ai Age: Influences of Institutional Environments on Ai Adoption in Marketing",
-     "year": 2024,
-     "sim": 0.748
+     "sim": 0.795
     },
     {
      "aspect": "a1",
-     "work_id": "W4416777662",
-     "title": "Centralized or decentralized? How intra- and inter-team network centralization impacts customer-oriented selling and performance of the B2B cross-functional sales team",
-     "year": 2025,
-     "sim": 0.744
+     "work_id": "W4412227607",
+     "title": "The Innovation Waltz: Unpacking Developers’ Response to Market Feedback and Its Effects on Application Performance",
+     "year": 2023,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4283827289",
+     "title": "How Task Description Transforms Clients’ Expectation-Disconfirmation in Crowdsourcing",
+     "year": 2022,
+     "sim": 0.73
     }
    ]
   },
@@ -3149,6 +3485,7 @@
     "a4": 0.455
    },
    "fit_best": 0.505,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4",
@@ -3159,13 +3496,13 @@
    "seniority": {
     "first_year": 2011,
     "career_years": 14,
-    "recent_papers": 30,
-    "last_author_share": 0.46,
-    "supervises": 6,
+    "recent_papers": 34,
+    "last_author_share": 0.44,
+    "supervises": 8,
     "orcid_title": null,
     "note": null
    },
-   "circle": 28,
+   "circle": 33,
    "conflict": null,
    "evidence": [
     {
@@ -3200,6 +3537,7 @@
     "a5": 0.484
    },
    "fit_best": 0.49,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a5"
@@ -3209,12 +3547,12 @@
     "first_year": 2017,
     "career_years": 8,
     "recent_papers": 19,
-    "last_author_share": 0.21,
+    "last_author_share": 0.2,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -3248,6 +3586,7 @@
     "a5": 0.483
    },
    "fit_best": 0.483,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3255,13 +3594,13 @@
    "seniority": {
     "first_year": 2005,
     "career_years": 20,
-    "recent_papers": 30,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
+    "recent_papers": 39,
+    "last_author_share": 0.07,
+    "supervises": 1,
+    "orcid_title": "Associate Professor of Music (Education)",
     "note": null
    },
-   "circle": 31,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -3288,49 +3627,50 @@
    ]
   },
   {
-   "id": "A5080547619",
-   "name": "Yuen C. Law",
-   "institution": "Instituto Tecnológico de Costa Rica",
+   "id": "A5042285738",
+   "name": "Julia T. Shaw",
+   "institution": "Indiana University",
    "fit": {
-    "a5": 0.482
+    "a5": 0.483
    },
-   "fit_best": 0.482,
+   "fit_best": 0.483,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
-   "band": "senior",
+   "band": "mid",
    "seniority": {
-    "first_year": 2004,
-    "career_years": 21,
-    "recent_papers": 6,
-    "last_author_share": 0.56,
-    "supervises": 1,
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 22,
+    "last_author_share": 0.0,
+    "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a5",
-     "work_id": "W4223908180",
-     "title": "Obtaining Semi-Formal Models from Qualitative Data: From Interviews Into BPMN Models in User-Centered Design Processes",
-     "year": 2022,
-     "sim": 0.778
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4393469761",
-     "title": "Study Data: Obtaining Semi-Formal Models from Qualitative Data: From Interviews into BPMN Models in User-Centered Design Processes",
-     "year": 2021,
-     "sim": 0.735
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4385202231",
-     "title": "Improving Motivation and Learning Experience with a Virtual Tour of an Assembly Line to Learn about Productivity",
+     "work_id": "W4321603742",
+     "title": "Additional Qualitative Approaches: Ethnography, Grounded Theory, Narrative, and Phenomenology",
      "year": 2023,
-     "sim": 0.705
+     "sim": 0.765
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4321603821",
+     "title": "Qualitative Case Study Research",
+     "year": 2023,
+     "sim": 0.741
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4321603784",
+     "title": "Common Elements of Qualitative Research Reports",
+     "year": 2023,
+     "sim": 0.73
     }
    ]
   }
@@ -3340,5 +3680,22 @@
   "A5050801999": null,
   "A5055956214": null
  },
- "n_close": 87
+ "n_close": 107,
+ "truth_funnel": {
+  "A5120757861": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5050801999": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5055956214": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

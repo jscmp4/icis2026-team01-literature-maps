@@ -1,0 +1,1551 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:52:03Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 358,
+  "people_scored": 27,
+  "cost_usd": 0.0,
+  "seconds": 0.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 204,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.04,
+   "embedding_only": 0.01,
+   "search_works_embed": 0.11,
+   "score": 0.07,
+   "entities": 0.01,
+   "seniority": 0.0,
+   "network": 0.0,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.2,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "The widespread and rapid diffusion of artificial intelligence (AI) into all types of organizational activities necessitates the ethical and responsible deployment of these technologies. Various national and international policies, regulations, and guidelines aim to address this issue, and several organizations have developed frameworks detailing the principles of responsible AI. Nevertheless, the understanding of how such principles can be operationalized in designing, executing, monitoring, and evaluating AI applications is limited. The literature is disparate and lacks cohesion, clarity, and, in some cases, depth. Subsequently, this scoping review aims to synthesize and critically reflect on the research on responsible AI. Based on this synthesis, we developed a conceptual framework for responsible AI governance (defined through structural, relational, and procedural practices), its antecedents, and its effects. The framework serves as the foundation for developing an agenda for future research and critically reflects on the notion of responsible AI governance.",
+   "papers_found": 50,
+   "n_close": 27,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 27 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5002531936",
+   "A5065472011",
+   "A5076752202",
+   "A5088879914",
+   "A5010335689",
+   "A5067255721",
+   "A5028391851",
+   "A5009886320",
+   "A5025323426",
+   "A5075412286"
+  ]
+ },
+ "top_overall": [
+  "A5002531936",
+  "A5065472011",
+  "A5088879914",
+  "A5010335689",
+  "A5067255721",
+  "A5076752202",
+  "A5009886320",
+  "A5025323426",
+  "A5075412286",
+  "A5085013418",
+  "A5086905981",
+  "A5000272258",
+  "A5089503415",
+  "A5028391851",
+  "A5076814021",
+  "A5017197376",
+  "A5060903989",
+  "A5000966744",
+  "A5003721947",
+  "A5005364244"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5002531936"
+   ],
+   "covers": {
+    "a1": "A5002531936"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5002531936",
+    "A5065472011",
+    "A5076752202",
+    "A5088879914"
+   ],
+   "covers": {
+    "a1": "A5002531936"
+   },
+   "missing": [],
+   "early_pick": "A5088879914"
+  },
+  "collaborator": {
+   "members": [
+    "A5002531936"
+   ],
+   "covers": {
+    "a1": "A5002531936"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5000966744",
+    "A5005364244",
+    "A5017197376",
+    "A5025323426",
+    "A5075412286",
+    "A5076814021",
+    "A5085013418",
+    "A5086905981",
+    "A5089503415",
+    "A5090343823",
+    "A5112991489"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5004804513",
+    "A5006841485",
+    "A5028391851",
+    "A5064683660",
+    "A5076752202",
+    "A5100652461"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5002531936",
+    "A5018149211",
+    "A5065472011",
+    "A5088879914"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5009886320",
+    "A5010335689",
+    "A5067255721"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5000272258",
+    "A5003721947",
+    "A5060903989"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5000272258",
+   "A5003721947",
+   1
+  ],
+  [
+   "A5000272258",
+   "A5060903989",
+   2
+  ],
+  [
+   "A5000966744",
+   "A5005364244",
+   1
+  ],
+  [
+   "A5000966744",
+   "A5017197376",
+   4
+  ],
+  [
+   "A5000966744",
+   "A5025323426",
+   1
+  ],
+  [
+   "A5000966744",
+   "A5075412286",
+   1
+  ],
+  [
+   "A5000966744",
+   "A5076814021",
+   5
+  ],
+  [
+   "A5000966744",
+   "A5085013418",
+   1
+  ],
+  [
+   "A5000966744",
+   "A5086905981",
+   1
+  ],
+  [
+   "A5000966744",
+   "A5089503415",
+   3
+  ],
+  [
+   "A5000966744",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5000966744",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5002531936",
+   "A5018149211",
+   1
+  ],
+  [
+   "A5002531936",
+   "A5065472011",
+   13
+  ],
+  [
+   "A5002531936",
+   "A5088879914",
+   5
+  ],
+  [
+   "A5003721947",
+   "A5060903989",
+   1
+  ],
+  [
+   "A5004804513",
+   "A5006841485",
+   2
+  ],
+  [
+   "A5004804513",
+   "A5028391851",
+   2
+  ],
+  [
+   "A5004804513",
+   "A5064683660",
+   2
+  ],
+  [
+   "A5004804513",
+   "A5076752202",
+   2
+  ],
+  [
+   "A5004804513",
+   "A5100652461",
+   1
+  ],
+  [
+   "A5005364244",
+   "A5017197376",
+   1
+  ],
+  [
+   "A5005364244",
+   "A5025323426",
+   1
+  ],
+  [
+   "A5005364244",
+   "A5075412286",
+   1
+  ],
+  [
+   "A5005364244",
+   "A5076814021",
+   3
+  ],
+  [
+   "A5005364244",
+   "A5085013418",
+   1
+  ],
+  [
+   "A5005364244",
+   "A5086905981",
+   1
+  ],
+  [
+   "A5005364244",
+   "A5089503415",
+   3
+  ],
+  [
+   "A5005364244",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5005364244",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5006841485",
+   "A5028391851",
+   12
+  ],
+  [
+   "A5006841485",
+   "A5064683660",
+   60
+  ],
+  [
+   "A5006841485",
+   "A5076752202",
+   2
+  ],
+  [
+   "A5006841485",
+   "A5100652461",
+   26
+  ],
+  [
+   "A5009886320",
+   "A5010335689",
+   3
+  ],
+  [
+   "A5009886320",
+   "A5067255721",
+   3
+  ],
+  [
+   "A5010335689",
+   "A5067255721",
+   4
+  ],
+  [
+   "A5017197376",
+   "A5025323426",
+   1
+  ],
+  [
+   "A5017197376",
+   "A5075412286",
+   1
+  ],
+  [
+   "A5017197376",
+   "A5076814021",
+   4
+  ],
+  [
+   "A5017197376",
+   "A5085013418",
+   1
+  ],
+  [
+   "A5017197376",
+   "A5086905981",
+   1
+  ],
+  [
+   "A5017197376",
+   "A5089503415",
+   3
+  ],
+  [
+   "A5017197376",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5017197376",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5018149211",
+   "A5065472011",
+   11
+  ],
+  [
+   "A5018149211",
+   "A5088879914",
+   1
+  ],
+  [
+   "A5025323426",
+   "A5075412286",
+   1
+  ],
+  [
+   "A5025323426",
+   "A5076814021",
+   1
+  ],
+  [
+   "A5025323426",
+   "A5085013418",
+   1
+  ],
+  [
+   "A5025323426",
+   "A5086905981",
+   1
+  ],
+  [
+   "A5025323426",
+   "A5089503415",
+   1
+  ],
+  [
+   "A5025323426",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5025323426",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5028391851",
+   "A5064683660",
+   16
+  ],
+  [
+   "A5028391851",
+   "A5076752202",
+   7
+  ],
+  [
+   "A5028391851",
+   "A5100652461",
+   11
+  ],
+  [
+   "A5064683660",
+   "A5076752202",
+   3
+  ],
+  [
+   "A5064683660",
+   "A5100652461",
+   30
+  ],
+  [
+   "A5065472011",
+   "A5088879914",
+   8
+  ],
+  [
+   "A5075412286",
+   "A5076814021",
+   1
+  ],
+  [
+   "A5075412286",
+   "A5085013418",
+   1
+  ],
+  [
+   "A5075412286",
+   "A5086905981",
+   1
+  ],
+  [
+   "A5075412286",
+   "A5089503415",
+   1
+  ],
+  [
+   "A5075412286",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5075412286",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5076752202",
+   "A5100652461",
+   3
+  ],
+  [
+   "A5076814021",
+   "A5085013418",
+   1
+  ],
+  [
+   "A5076814021",
+   "A5086905981",
+   1
+  ],
+  [
+   "A5076814021",
+   "A5089503415",
+   12
+  ],
+  [
+   "A5076814021",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5076814021",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5085013418",
+   "A5086905981",
+   1
+  ],
+  [
+   "A5085013418",
+   "A5089503415",
+   1
+  ],
+  [
+   "A5085013418",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5085013418",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5086905981",
+   "A5089503415",
+   1
+  ],
+  [
+   "A5086905981",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5086905981",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5089503415",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5089503415",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5090343823",
+   "A5112991489",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5002531936",
+   "name": "Matti Minkkinen",
+   "institution": "University of Turku",
+   "fit": {
+    "a1": 1.0
+   },
+   "fit_best": 1.0,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 16,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": "Postdoctoral Researcher",
+    "note": "ORCID title 'Postdoctoral Researcher' does not fit a senior band; the profile may merge two people"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7239288121",
+     "title": "Designing an AI governance framework: From research-based premises to meta-requirements",
+     "year": 2023,
+     "sim": 0.902
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396536524",
+     "title": "Ethics-based AI auditing: A systematic literature review on conceptualizations of ethical principles and knowledge contributions to stakeholders",
+     "year": 2024,
+     "sim": 0.879
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4281620660",
+     "title": "Putting AI Ethics into Practice: The Hourglass Model of Organizational AI Governance",
+     "year": 2022,
+     "sim": 0.871
+    }
+   ]
+  },
+  {
+   "id": "A5065472011",
+   "name": "Matti Mäntymäki",
+   "institution": "University of Turku",
+   "fit": {
+    "a1": 1.0
+   },
+   "fit_best": 1.0,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 29,
+    "last_author_share": 0.59,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7239288121",
+     "title": "Designing an AI governance framework: From research-based premises to meta-requirements",
+     "year": 2023,
+     "sim": 0.902
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4312163567",
+     "title": "Artificial Intelligence (AI) and Information Systems: Perspectives to Responsible AI",
+     "year": 2022,
+     "sim": 0.884
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396536524",
+     "title": "Ethics-based AI auditing: A systematic literature review on conceptualizations of ethical principles and knowledge contributions to stakeholders",
+     "year": 2024,
+     "sim": 0.879
+    }
+   ]
+  },
+  {
+   "id": "A5076752202",
+   "name": "Didar Zowghi",
+   "institution": "University of Technology Sydney",
+   "fit": {
+    "a1": 1.0
+   },
+   "fit_best": 1.0,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 25,
+    "last_author_share": 0.13,
+    "supervises": 2,
+    "orcid_title": "Emeritus Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391156893",
+     "title": "Responsible AI Governance: A Systematic Literature Review",
+     "year": 2024,
+     "sim": 0.919
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389910922",
+     "title": "Investigating Responsible AI for Scientific Research: An Empirical Study",
+     "year": 2023,
+     "sim": 0.864
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387377782",
+     "title": "Responsible AI Pattern Catalogue: A Collection of Best Practices for AI Governance and Engineering",
+     "year": 2024,
+     "sim": 0.859
+    }
+   ]
+  },
+  {
+   "id": "A5088879914",
+   "name": "Teemu Birkstedt",
+   "institution": "University of Turku",
+   "fit": {
+    "a1": 1.0
+   },
+   "fit_best": 1.0,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 6,
+    "last_author_share": 0.12,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7239288121",
+     "title": "Designing an AI governance framework: From research-based premises to meta-requirements",
+     "year": 2023,
+     "sim": 0.902
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4281620660",
+     "title": "Putting AI Ethics into Practice: The Hourglass Model of Organizational AI Governance",
+     "year": 2022,
+     "sim": 0.871
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385156372",
+     "title": "AI governance: themes, knowledge gaps and future agendas",
+     "year": 2023,
+     "sim": 0.852
+    }
+   ]
+  },
+  {
+   "id": "A5010335689",
+   "name": "Sabrina Göllner",
+   "institution": "HAW Hamburg",
+   "fit": {
+    "a1": 0.997
+   },
+   "fit_best": 0.997,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Scientific Assistant",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7239665364",
+     "title": "Bridging the Gap between Theory and Practice: Towards Responsible AI Evaluation",
+     "year": 2023,
+     "sim": 0.892
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4323647140",
+     "title": "Aspects and Views on Responsible Artificial Intelligence",
+     "year": 2023,
+     "sim": 0.869
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392737489",
+     "title": "Responsible Artificial Intelligence: A Structured Literature Review",
+     "year": 2024,
+     "sim": 0.863
+    }
+   ]
+  },
+  {
+   "id": "A5067255721",
+   "name": "Marina Tropmann-Frick",
+   "institution": "HAW Hamburg",
+   "fit": {
+    "a1": 0.997
+   },
+   "fit_best": 0.997,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 20,
+    "last_author_share": 0.39,
+    "supervises": 6,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7239665364",
+     "title": "Bridging the Gap between Theory and Practice: Towards Responsible AI Evaluation",
+     "year": 2023,
+     "sim": 0.892
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4323647140",
+     "title": "Aspects and Views on Responsible Artificial Intelligence",
+     "year": 2023,
+     "sim": 0.869
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392737489",
+     "title": "Responsible Artificial Intelligence: A Structured Literature Review",
+     "year": 2024,
+     "sim": 0.863
+    }
+   ]
+  },
+  {
+   "id": "A5028391851",
+   "name": "Jon Whittle",
+   "institution": "Data61",
+   "fit": {
+    "a1": 0.978
+   },
+   "fit_best": 0.978,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 37,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3212272930",
+     "title": "Software engineering for Responsible AI: An empirical study and operationalised patterns",
+     "year": 2022,
+     "sim": 0.884
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4226199624",
+     "title": "Towards a roadmap on software engineering for responsible AI",
+     "year": 2022,
+     "sim": 0.87
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387377782",
+     "title": "Responsible AI Pattern Catalogue: A Collection of Best Practices for AI Governance and Engineering",
+     "year": 2024,
+     "sim": 0.859
+    }
+   ]
+  },
+  {
+   "id": "A5009886320",
+   "name": "Boštjan Brumen",
+   "institution": "University of Maribor",
+   "fit": {
+    "a1": 0.928
+   },
+   "fit_best": 0.928,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 27,
+    "recent_papers": 7,
+    "last_author_share": 0.44,
+    "supervises": 5,
+    "orcid_title": "dean / professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4323647140",
+     "title": "Aspects and Views on Responsible Artificial Intelligence",
+     "year": 2023,
+     "sim": 0.869
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392737489",
+     "title": "Responsible Artificial Intelligence: A Structured Literature Review",
+     "year": 2024,
+     "sim": 0.863
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390954357",
+     "title": "Towards a Definition of a Responsible Artificial Intelligence",
+     "year": 2024,
+     "sim": 0.843
+    }
+   ]
+  },
+  {
+   "id": "A5025323426",
+   "name": "Rodrigo Mambrini",
+   "institution": "Pontifícia Universidade Católica do Rio Grande do Sul",
+   "fit": {
+    "a1": 0.885
+   },
+   "fit_best": 0.885,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4387618732",
+     "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+     "year": 2023,
+     "sim": 0.851
+    }
+   ]
+  },
+  {
+   "id": "A5075412286",
+   "name": "Luiza Galvão",
+   "institution": "Pontifícia Universidade Católica do Rio Grande do Sul",
+   "fit": {
+    "a1": 0.885
+   },
+   "fit_best": 0.885,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4387618732",
+     "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+     "year": 2023,
+     "sim": 0.851
+    }
+   ]
+  },
+  {
+   "id": "A5085013418",
+   "name": "Carolina Del Pino",
+   "institution": "Pontifícia Universidade Católica do Rio Grande do Sul",
+   "fit": {
+    "a1": 0.885
+   },
+   "fit_best": 0.885,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4387618732",
+     "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+     "year": 2023,
+     "sim": 0.851
+    }
+   ]
+  },
+  {
+   "id": "A5086905981",
+   "name": "Edson Pontes Pinto",
+   "institution": "Pontifícia Universidade Católica do Rio Grande do Sul",
+   "fit": {
+    "a1": 0.885
+   },
+   "fit_best": 0.885,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4387618732",
+     "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+     "year": 2023,
+     "sim": 0.851
+    }
+   ]
+  },
+  {
+   "id": "A5089503415",
+   "name": "Nythamar Fernandes De Oliveira",
+   "institution": "Pontifícia Universidade Católica do Rio Grande do Sul",
+   "fit": {
+    "a1": 0.834
+   },
+   "fit_best": 0.834,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 26,
+    "last_author_share": 0.74,
+    "supervises": 3,
+    "orcid_title": "Full Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4387618732",
+     "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+     "year": 2023,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405813233",
+     "title": "Review of: \"AI Ethics by Design: Implementing Customizable Guardrails for Responsible AI Development\"",
+     "year": 2024,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390330742",
+     "title": "A DECOLONIAL CRITICAL THEORY OF ARTIFICIAL INTELLIGENCE: INTERSECTIONAL EGALITARIANISM, MORAL ALIGNMENT, AND AI GOVERNANCE",
+     "year": 2023,
+     "sim": 0.82
+    }
+   ]
+  },
+  {
+   "id": "A5076814021",
+   "name": "Nicholas Kluge Corrêa",
+   "institution": "University of Bonn",
+   "fit": {
+    "a1": 0.809
+   },
+   "fit_best": 0.809,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 11,
+    "last_author_share": 0.23,
+    "supervises": 1,
+    "orcid_title": "Postdoc Researcher",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4387618732",
+     "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+     "year": 2023,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387618750",
+     "title": "Meet the authors: Nicholas Kluge Corrêa and Camila Trindade Galvão",
+     "year": 2023,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4291006853",
+     "title": "Sobre a eficiência da ética como ferramenta de governança da inteligência artificial",
+     "year": 2022,
+     "sim": 0.795
+    }
+   ]
+  },
+  {
+   "id": "A5017197376",
+   "name": "Camila Galvão",
+   "institution": "Pontifícia Universidade Católica do Rio Grande do Sul",
+   "fit": {
+    "a1": 0.796
+   },
+   "fit_best": 0.796,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 7,
+    "last_author_share": 0.4,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2012, then none until 2022; career counted from 2022"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4387618732",
+     "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+     "year": 2023,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387618750",
+     "title": "Meet the authors: Nicholas Kluge Corrêa and Camila Trindade Galvão",
+     "year": 2023,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387360470",
+     "title": "INTELIGÊNCIA ARTIFICIAL, DISCRIMINAÇÃO ALGORÍTMICA E O DEVER DE DILIGÊNCIA DOS ADMINISTRADORES DAS SOCIEDADES ANÔNIMAS",
+     "year": 2023,
+     "sim": 0.779
+    }
+   ]
+  },
+  {
+   "id": "A5000272258",
+   "name": "Patricia Gomes Rêgo de Almeida",
+   "institution": "Universidade de Brasília",
+   "fit": {
+    "a1": 0.779
+   },
+   "fit_best": 0.779,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 3,
+    "last_author_share": 0.33,
+    "supervises": 0,
+    "orcid_title": "COORDENATOR OF DATA AND AI",
+    "note": "possible merged profile: 1 paper(s) in 2010, then none until 2017; career counted from 2017"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3154266813",
+     "title": "Artificial Intelligence Regulation: a framework for governance",
+     "year": 2021,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7213506162",
+     "title": "Governança de inteligência artificial nas organizações públicas : aplicação de fuzzy e crisp-set QCA a processos e práticas que considerem princípios éticos",
+     "year": 2023,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3005403754",
+     "title": "Artificial Intelligence Regulation: A Meta-Framework for Formulation and Governance",
+     "year": 2020,
+     "sim": 0.785
+    }
+   ]
+  },
+  {
+   "id": "A5000966744",
+   "name": "James William Santos",
+   "institution": "University of Erfurt",
+   "fit": {
+    "a1": 0.753
+   },
+   "fit_best": 0.753,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 6,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": "wissenschaftlicher Mitarbeiter",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4387618732",
+     "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+     "year": 2023,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387618750",
+     "title": "Meet the authors: Nicholas Kluge Corrêa and Camila Trindade Galvão",
+     "year": 2023,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394809996",
+     "title": "Crossing the principle–practice gap in AI ethics with ethical problem-solving",
+     "year": 2024,
+     "sim": 0.725
+    }
+   ]
+  },
+  {
+   "id": "A5005364244",
+   "name": "Diogo Fernando Massmann",
+   "institution": "Pontifícia Universidade Católica do Rio Grande do Sul",
+   "fit": {
+    "a1": 0.747
+   },
+   "fit_best": 0.747,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 8,
+    "last_author_share": 0.67,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4387618732",
+     "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+     "year": 2023,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4291006853",
+     "title": "Sobre a eficiência da ética como ferramenta de governança da inteligência artificial",
+     "year": 2022,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4310239127",
+     "title": "OS PROBLEMAS DA CONSCIÊNCIA E OS MODELOS COGNITIVISTAS",
+     "year": 2022,
+     "sim": 0.68
+    }
+   ]
+  },
+  {
+   "id": "A5003721947",
+   "name": "Carlos Denner dos Santos",
+   "institution": "Universidade de Brasília",
+   "fit": {
+    "a1": 0.743
+   },
+   "fit_best": 0.743,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 15,
+    "last_author_share": 0.39,
+    "supervises": 4,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3154266813",
+     "title": "Artificial Intelligence Regulation: a framework for governance",
+     "year": 2021,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386100584",
+     "title": "Review of: \"Artificial Intelligence and Organizational Change\"",
+     "year": 2023,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394856034",
+     "title": "The Over-Concentration of Innovation and Firm-Specific Knowledge in the Artificial Intelligence Industry",
+     "year": 2024,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5060903989",
+   "name": "Josivânia Silva Farias",
+   "institution": "Universidade de Brasília",
+   "fit": {
+    "a1": 0.713
+   },
+   "fit_best": 0.713,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 12,
+    "last_author_share": 0.68,
+    "supervises": 8,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3154266813",
+     "title": "Artificial Intelligence Regulation: a framework for governance",
+     "year": 2021,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3005403754",
+     "title": "Artificial Intelligence Regulation: A Meta-Framework for Formulation and Governance",
+     "year": 2020,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403734399",
+     "title": "Value cocreation and codestruction in artificial intelligence-enabled service interactions: literature review and research agenda",
+     "year": 2024,
+     "sim": 0.757
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5066906795": null,
+  "A5076679564": null,
+  "A5050924299": null
+ },
+ "n_close": 27,
+ "truth_funnel": {
+  "A5066906795": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5076679564": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5050924299": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

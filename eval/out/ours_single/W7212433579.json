@@ -1,0 +1,1328 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:52:12Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 435,
+  "people_scored": 27,
+  "cost_usd": 0.0,
+  "seconds": 0.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 155,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.03,
+   "embedding_only": 0.01,
+   "search_works_embed": 0.1,
+   "score": 0.06,
+   "entities": 0.04,
+   "seniority": 0.01,
+   "network": 0.0,
+   "why_wait": 0.0
+  },
+  "before_year": 2026,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.22,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "The advancements in artificial intelligence (AI) are argued to bring economic growth and create new jobs, but AI is also feared to replace humans, exacerbate societal inequalities, and cause ethical issues. We use signaling theory and the automation-augmentation perspective to examine these contrasting effects, specifically how the emphasis of a firm’s AI investment on automation and augmentation affects the firm’s stock-market reactions in the form of abnormal long-term stock returns (12-month BHAR), and how the potential consequences (specifically, opinion about ethics, layoffs and hiring) moderate this effect. The study is based on secondary data on 384 AI announcements during 2010-2023. We find that AI emphasis on automation positively affects long-term stock returns. Opinion about ethics and layoffs weaken the positive relationship between AI automation and long-term stock returns, whereas opinion about hiring strengthens this relationship. AI emphasis on augmentation also positively affects long-term stock returns. As expected, opinion about ethics and opinion about layoffs both amplify this effect, whereas opinion about hiring does not significantly moderate it.",
+   "papers_found": 50,
+   "n_close": 21,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 21 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5084538885",
+   "A5024857449",
+   "A5079664120",
+   "A5029134161",
+   "A5059892487",
+   "A5042614916",
+   "A5055060179",
+   "A5055961353",
+   "A5002588120",
+   "A5026817633"
+  ]
+ },
+ "top_overall": [
+  "A5029134161",
+  "A5084538885",
+  "A5024857449",
+  "A5002588120",
+  "A5026817633",
+  "A5055060179",
+  "A5079664120",
+  "A5022355608",
+  "A5074703746",
+  "A5100372767",
+  "A5059892487",
+  "A5042614916",
+  "A5057171687",
+  "A5057359607",
+  "A5042697409",
+  "A5080121059",
+  "A5077494404",
+  "A5067055440",
+  "A5055961353",
+  "A5041222130"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5029134161"
+   ],
+   "covers": {
+    "a1": "A5029134161"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5029134161",
+    "A5084538885",
+    "A5024857449",
+    "A5059892487"
+   ],
+   "covers": {
+    "a1": "A5084538885"
+   },
+   "missing": [],
+   "early_pick": "A5059892487"
+  },
+  "collaborator": {
+   "members": [
+    "A5029134161"
+   ],
+   "covers": {
+    "a1": "A5029134161"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5041222130",
+    "A5042614916",
+    "A5059892487",
+    "A5067055440",
+    "A5079664120"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5024857449",
+    "A5055060179",
+    "A5084538885",
+    "A5100372767"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5057171687",
+    "A5057359607",
+    "A5080121059"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5055961353",
+    "A5057273473"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5002588120",
+    "A5026817633"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5042697409",
+    "A5077494404"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5022355608",
+    "A5074703746"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5029134161"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5002588120",
+   "A5026817633",
+   6
+  ],
+  [
+   "A5022355608",
+   "A5074703746",
+   3
+  ],
+  [
+   "A5024857449",
+   "A5055060179",
+   5
+  ],
+  [
+   "A5024857449",
+   "A5084538885",
+   7
+  ],
+  [
+   "A5024857449",
+   "A5100372767",
+   2
+  ],
+  [
+   "A5041222130",
+   "A5042614916",
+   2
+  ],
+  [
+   "A5041222130",
+   "A5059892487",
+   2
+  ],
+  [
+   "A5041222130",
+   "A5067055440",
+   1
+  ],
+  [
+   "A5041222130",
+   "A5079664120",
+   5
+  ],
+  [
+   "A5042614916",
+   "A5059892487",
+   1
+  ],
+  [
+   "A5042614916",
+   "A5067055440",
+   1
+  ],
+  [
+   "A5042614916",
+   "A5079664120",
+   4
+  ],
+  [
+   "A5042697409",
+   "A5077494404",
+   2
+  ],
+  [
+   "A5055060179",
+   "A5084538885",
+   9
+  ],
+  [
+   "A5055060179",
+   "A5100372767",
+   2
+  ],
+  [
+   "A5055961353",
+   "A5057273473",
+   2
+  ],
+  [
+   "A5057171687",
+   "A5057359607",
+   4
+  ],
+  [
+   "A5057171687",
+   "A5080121059",
+   7
+  ],
+  [
+   "A5057359607",
+   "A5080121059",
+   7
+  ],
+  [
+   "A5059892487",
+   "A5067055440",
+   2
+  ],
+  [
+   "A5059892487",
+   "A5079664120",
+   8
+  ],
+  [
+   "A5059892487",
+   "A5080121059",
+   1
+  ],
+  [
+   "A5067055440",
+   "A5079664120",
+   3
+  ],
+  [
+   "A5079664120",
+   "A5080121059",
+   1
+  ],
+  [
+   "A5084538885",
+   "A5100372767",
+   2
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5084538885",
+   "name": "Baozhong Yang",
+   "institution": "Georgia State University",
+   "fit": {
+    "a1": 0.75
+   },
+   "fit_best": 0.75,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 25,
+    "recent_papers": 18,
+    "last_author_share": 0.78,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4361000950",
+     "title": "How to Talk When a Machine Is Listening: Corporate Disclosure in the Age of AI",
+     "year": 2023,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3160277104",
+     "title": "From Man vs. Machine to Man + Machine: The Art and Ai of Stock Analyses",
+     "year": 2021,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3157664789",
+     "title": "Copycat Skills and Disclosure Costs: Evidence from Peer Companies’ Digital Footprints",
+     "year": 2021,
+     "sim": 0.782
+    }
+   ]
+  },
+  {
+   "id": "A5024857449",
+   "name": "Wei Jiang",
+   "institution": "National Bureau of Economic Research",
+   "fit": {
+    "a1": 0.748
+   },
+   "fit_best": 0.748,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 25,
+    "last_author_share": 0.13,
+    "supervises": 1,
+    "orcid_title": "Charles Howard Candler Professor of Finance",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4361000950",
+     "title": "How to Talk When a Machine Is Listening: Corporate Disclosure in the Age of AI",
+     "year": 2023,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400874446",
+     "title": "From Man vs. Machine to Man + Machine: The art and AI of stock analyses",
+     "year": 2024,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411567608",
+     "title": "Corporate Finance and Governance with Artificial Intelligence: Old and New",
+     "year": 2025,
+     "sim": 0.798
+    }
+   ]
+  },
+  {
+   "id": "A5079664120",
+   "name": "Hugo K.S. Lam",
+   "institution": "University of Liverpool",
+   "fit": {
+    "a1": 0.734
+   },
+   "fit_best": 0.734,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 20,
+    "last_author_share": 0.28,
+    "supervises": 5,
+    "orcid_title": "Professor and Chair in Operations Management",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391887234",
+     "title": "The impact of artificial intelligence adoption for business-to-business marketing on shareholder reaction: A social actor perspective",
+     "year": 2024,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4417508770",
+     "title": "How Does Firms’ Artificial Intelligence Adoption Affect Different Stakeholders? A Systematic Review and the AIMS Framework",
+     "year": 2025,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7116744359",
+     "title": "How does virtual reality adoption affect firm risk? The role of external market environments",
+     "year": 2025,
+     "sim": 0.764
+    }
+   ]
+  },
+  {
+   "id": "A5029134161",
+   "name": "Jacques Bughin",
+   "institution": "Université Libre de Bruxelles",
+   "fit": {
+    "a1": 0.724
+   },
+   "fit_best": 0.724,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 35,
+    "recent_papers": 37,
+    "last_author_share": 0.11,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4408866709",
+     "title": "The Interaction of Market Power and Ai Deepening",
+     "year": 2025,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7116716760",
+     "title": "Firm AI assets and its systematic risk",
+     "year": 2025,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416010294",
+     "title": "AI AUTOMATION, SUPERSTAR FIRM AND ITS SYSTEMATIC RISK",
+     "year": 2025,
+     "sim": 0.808
+    }
+   ]
+  },
+  {
+   "id": "A5059892487",
+   "name": "Yangchun Xiong",
+   "institution": "University of York",
+   "fit": {
+    "a1": 0.694
+   },
+   "fit_best": 0.694,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 9,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Lecturer",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391887234",
+     "title": "The impact of artificial intelligence adoption for business-to-business marketing on shareholder reaction: A social actor perspective",
+     "year": 2024,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4409287178",
+     "title": "The Changing Importance of Technology Skills for Accountants in the Context of Artificial Intelligence",
+     "year": 2025,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7116744359",
+     "title": "How does virtual reality adoption affect firm risk? The role of external market environments",
+     "year": 2025,
+     "sim": 0.764
+    }
+   ]
+  },
+  {
+   "id": "A5042614916",
+   "name": "Yuanzhu Zhan",
+   "institution": "University of Birmingham",
+   "fit": {
+    "a1": 0.671
+   },
+   "fit_best": 0.671,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 18,
+    "last_author_share": 0.24,
+    "supervises": 0,
+    "orcid_title": "Senior Lecturer in Operations and Supply Chain Management",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391887234",
+     "title": "The impact of artificial intelligence adoption for business-to-business marketing on shareholder reaction: A social actor perspective",
+     "year": 2024,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416707327",
+     "title": "How AI-Generated Summaries of Reviews are Reshaping E-Commerce With Competing Retailers?",
+     "year": 2025,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400441810",
+     "title": "AI, the Firm and the Circular Economy: Towards a Maturity Model",
+     "year": 2024,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
+   "id": "A5055060179",
+   "name": "Sean Shun Cao",
+   "institution": "University of Maryland, College Park",
+   "fit": {
+    "a1": 0.662
+   },
+   "fit_best": 0.662,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 21,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400874446",
+     "title": "From Man vs. Machine to Man + Machine: The art and AI of stock analyses",
+     "year": 2024,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4415881461",
+     "title": "Investing in AI: Clinical Trial Efficiency and Market Reaction",
+     "year": 2025,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285004944",
+     "title": "Skin in the Game: Operating Growth, Firm Performance, and Future Stock Returns",
+     "year": 2022,
+     "sim": 0.79
+    }
+   ]
+  },
+  {
+   "id": "A5055961353",
+   "name": "Lorraine S. Lee",
+   "institution": "University of North Carolina Wilmington",
+   "fit": {
+    "a1": 0.657
+   },
+   "fit_best": 0.657,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 20,
+    "recent_papers": 14,
+    "last_author_share": 0.61,
+    "supervises": 6,
+    "orcid_title": "Professor of Accounting",
+    "note": "possible merged profile: 1 paper(s) in 1987, then none until 2005; career counted from 2005"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4390050448",
+     "title": "Algorithm aversion, emotions, and investor reaction: Does disclosing the use of AI influence investment decisions?",
+     "year": 2023,
+     "sim": 0.872
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394695069",
+     "title": "Information Technology Capability, Managerial Ability, and Financial Reporting Quality: A Research Note",
+     "year": 2024,
+     "sim": 0.751
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3136189837",
+     "title": "Blockchains: An Experiential Accounting Learning Activity",
+     "year": 2021,
+     "sim": 0.665
+    }
+   ]
+  },
+  {
+   "id": "A5002588120",
+   "name": "Violetta Khoreva",
+   "institution": "Hanken School of Economics",
+   "fit": {
+    "a1": 0.651
+   },
+   "fit_best": 0.651,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 7,
+    "last_author_share": 0.27,
+    "supervises": 1,
+    "orcid_title": "Adjunct Senior Fellow",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4302286437",
+     "title": "Best friend or broken tool? Exploring the co‐existence of humans and artificial intelligence in the workplace ecosystem",
+     "year": 2022,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400439840",
+     "title": "Am I Even Needed? Navigating Through Role Changes in the Age of Artificially Intelligent Agents",
+     "year": 2024,
+     "sim": 0.786
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4286665166",
+     "title": "A Critical Inquiry into an Anthropomorphized Robot Entering the Workplace",
+     "year": 2022,
+     "sim": 0.778
+    }
+   ]
+  },
+  {
+   "id": "A5026817633",
+   "name": "Katja Einola",
+   "institution": "Stockholm School of Economics",
+   "fit": {
+    "a1": 0.651
+   },
+   "fit_best": 0.651,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 10,
+    "last_author_share": 0.42,
+    "supervises": 0,
+    "orcid_title": "Associate professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4302286437",
+     "title": "Best friend or broken tool? Exploring the co‐existence of humans and artificial intelligence in the workplace ecosystem",
+     "year": 2022,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400439840",
+     "title": "Am I Even Needed? Navigating Through Role Changes in the Age of Artificially Intelligent Agents",
+     "year": 2024,
+     "sim": 0.786
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4286665166",
+     "title": "A Critical Inquiry into an Anthropomorphized Robot Entering the Workplace",
+     "year": 2022,
+     "sim": 0.778
+    }
+   ]
+  },
+  {
+   "id": "A5057171687",
+   "name": "Ariel K.H. Lui",
+   "institution": "RMIT University",
+   "fit": {
+    "a1": 0.645
+   },
+   "fit_best": 0.645,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Lecturer",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3129816658",
+     "title": "Impact of artificial intelligence investment on firm value",
+     "year": 2021,
+     "sim": 0.864
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404373812",
+     "title": "AI Orientation, Capabilities, and Business Value: Case Study",
+     "year": 2024,
+     "sim": 0.721
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4367837327",
+     "title": "The implementation of artificial intelligence in organizations: A systematic literature review",
+     "year": 2023,
+     "sim": 0.715
+    }
+   ]
+  },
+  {
+   "id": "A5057359607",
+   "name": "Maggie C. M. Lee",
+   "institution": "Swinburne University of Technology",
+   "fit": {
+    "a1": 0.645
+   },
+   "fit_best": 0.645,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 4,
+    "last_author_share": 0.14,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3129816658",
+     "title": "Impact of artificial intelligence investment on firm value",
+     "year": 2021,
+     "sim": 0.864
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404373812",
+     "title": "AI Orientation, Capabilities, and Business Value: Case Study",
+     "year": 2024,
+     "sim": 0.721
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4367837327",
+     "title": "The implementation of artificial intelligence in organizations: A systematic literature review",
+     "year": 2023,
+     "sim": 0.715
+    }
+   ]
+  },
+  {
+   "id": "A5067055440",
+   "name": "Constantin Blome",
+   "institution": "Lancaster University",
+   "fit": {
+    "a1": 0.633
+   },
+   "fit_best": 0.633,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 26,
+    "last_author_share": 0.32,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391887234",
+     "title": "The impact of artificial intelligence adoption for business-to-business marketing on shareholder reaction: A social actor perspective",
+     "year": 2024,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389336829",
+     "title": "The role of managerial activities in achieving Information technology ambidexterity and new product development performance in small and medium-sized enterprises",
+     "year": 2023,
+     "sim": 0.748
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411434650",
+     "title": "The dark and bright sides of dependence relationships and their effect on buyer-supplier unethical behaviour",
+     "year": 2025,
+     "sim": 0.728
+    }
+   ]
+  },
+  {
+   "id": "A5100372767",
+   "name": "Junbo L. Wang",
+   "institution": "Louisiana State University",
+   "fit": {
+    "a1": 0.616
+   },
+   "fit_best": 0.616,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 24,
+    "last_author_share": 0.24,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400874446",
+     "title": "From Man vs. Machine to Man + Machine: The art and AI of stock analyses",
+     "year": 2024,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4207033551",
+     "title": "Investor sentiment and stock volatility: New evidence",
+     "year": 2022,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387827358",
+     "title": "Extreme illiquidity and stock returns: Evidence from Thailand market",
+     "year": 2023,
+     "sim": 0.756
+    }
+   ]
+  },
+  {
+   "id": "A5041222130",
+   "name": "Runyue Han",
+   "institution": "University of Liverpool",
+   "fit": {
+    "a1": 0.588
+   },
+   "fit_best": 0.588,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391887234",
+     "title": "The impact of artificial intelligence adoption for business-to-business marketing on shareholder reaction: A social actor perspective",
+     "year": 2024,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3191907342",
+     "title": "Artificial intelligence in business-to-business marketing: a bibliometric analysis of current research status, development and future directions",
+     "year": 2021,
+     "sim": 0.72
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416003400",
+     "title": "The Impact of NPD-Focused Company-Built Social Media Technologies on Firm Performance",
+     "year": 2025,
+     "sim": 0.714
+    }
+   ]
+  },
+  {
+   "id": "A5042697409",
+   "name": "Michael A. Wiles",
+   "institution": "Arizona State University",
+   "fit": {
+    "a1": 0.569
+   },
+   "fit_best": 0.569,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 4,
+    "last_author_share": 0.62,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4221039286",
+     "title": "The effect of implementing chatbot customer service on stock returns: an event study analysis",
+     "year": 2022,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4221073861",
+     "title": "Economic policy uncertainty and shareholder wealth: the role of marketing, operations, and R&D capabilities",
+     "year": 2022,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4384828549",
+     "title": "When Do Marketing Ideation Crowdsourcing Contests Create Shareholder Value? The Effect of Contest Design and Marketing Resource Factors",
+     "year": 2023,
+     "sim": 0.695
+    }
+   ]
+  },
+  {
+   "id": "A5080121059",
+   "name": "Eric W.T. Ngai",
+   "institution": "Hong Kong Polytechnic University",
+   "fit": {
+    "a1": 0.48
+   },
+   "fit_best": 0.48,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1991,
+    "career_years": 34,
+    "recent_papers": 51,
+    "last_author_share": 0.54,
+    "supervises": 7,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4409526602",
+     "title": "Is bottom-of-the-pyramid orientation a new reason for product imitation in emerging markets?",
+     "year": 2025,
+     "sim": 0.755
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403636084",
+     "title": "Evaluating the Impact of Complaints on Firms’ Idiosyncratic Risk: The Roles of Valance and Channel",
+     "year": 2024,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400386716",
+     "title": "Consumers’ Opinion Orientations and Their Credit Risk: An Econometric Analysis Enhanced by Multimodal Analytics",
+     "year": 2024,
+     "sim": 0.739
+    }
+   ]
+  },
+  {
+   "id": "A5022355608",
+   "name": "Hisham O. Khogali",
+   "institution": "King Fahd University of Petroleum and Minerals",
+   "fit": {
+    "a1": 0.469
+   },
+   "fit_best": 0.469,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 2,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4360838298",
+     "title": "The blended future of automation and AI: Examining some long-term societal and ethical impact features",
+     "year": 2023,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405529007",
+     "title": "Perception and Ethical Challenges for the Future of AI as Encountered by Surveyed New Engineers",
+     "year": 2024,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412386722",
+     "title": "Intricate and Multifaceted Socio-Ethical Dilemmas Facing the Development of Drone Technology: A Qualitative Exploration",
+     "year": 2025,
+     "sim": 0.66
+    }
+   ]
+  },
+  {
+   "id": "A5074703746",
+   "name": "Samir Mekid",
+   "institution": "King Fahd University of Petroleum and Minerals",
+   "fit": {
+    "a1": 0.469
+   },
+   "fit_best": 0.469,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1992,
+    "career_years": 33,
+    "recent_papers": 30,
+    "last_author_share": 0.41,
+    "supervises": 3,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4360838298",
+     "title": "The blended future of automation and AI: Examining some long-term societal and ethical impact features",
+     "year": 2023,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405529007",
+     "title": "Perception and Ethical Challenges for the Future of AI as Encountered by Surveyed New Engineers",
+     "year": 2024,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412386722",
+     "title": "Intricate and Multifaceted Socio-Ethical Dilemmas Facing the Development of Drone Technology: A Qualitative Exploration",
+     "year": 2025,
+     "sim": 0.66
+    }
+   ]
+  },
+  {
+   "id": "A5077494404",
+   "name": "Darima Fotheringham",
+   "institution": "Texas Tech University",
+   "fit": {
+    "a1": 0.452
+   },
+   "fit_best": 0.452,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4221039286",
+     "title": "The effect of implementing chatbot customer service on stock returns: an event study analysis",
+     "year": 2022,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386626154",
+     "title": "A Longitudinal Examination of the Relationship Between National-Level Per Capita Advertising Expenditure and National-Level Life Satisfaction Across 76 Countries",
+     "year": 2023,
+     "sim": 0.69
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406319448",
+     "title": "Lighting the fire of curiosity: How agents of transformation can ignite and sustain transformative consumer journeys",
+     "year": 2025,
+     "sim": 0.676
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5116226647": null,
+  "A5033893808": null
+ },
+ "n_close": 21,
+ "truth_funnel": {
+  "A5116226647": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5033893808": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:21:10Z",
+ "created": "2026-12-12T19:51:51Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 1973,
-  "people_scored": 120,
-  "cost_usd": 0.0113,
-  "seconds": 90.8,
+  "searches": 6,
+  "whole_text_papers": 49,
+  "papers_read": 2379,
+  "people_scored": 147,
+  "cost_usd": 0.0,
+  "seconds": 0.7,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 68,
-  "cache_hits": 2,
-  "openalex_budget_left_usd": 0.5577,
-  "papers_embedded_now": 1896,
-  "llm_calls": 7,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 898,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 7.56,
-   "search": 6.03,
-   "embed_part": 70.34,
-   "works_and_embed": 72.0,
-   "score": 0.05,
-   "entities": 1.03,
-   "seniority": 4.04,
-   "network": 0.11,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 0.45,
+   "embedding_only": 0.39,
+   "search_works_embed": 0.56,
+   "score": 0.02,
+   "entities": 0.05,
+   "seniority": 0.02,
+   "network": 0.03,
+   "why_wait": 0.0
   },
   "before_year": 2025,
-  "eval_seconds": 90.93,
-  "pipeline_sha1": "cfbfe1cc66"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.7,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,18 +75,18 @@
    "label": "Work Coordination",
    "query": "Coordination of interdependent work activities through information exchange is fundamental to organizational performance, yet coordination breakdowns are frequent. We examine coordination episodes and the types of dependencies, such as pooled and sequential, that coordination mechanisms must manage.",
    "papers_found": 50,
-   "n_close": 63,
+   "n_close": 78,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 63 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 78 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Technology Affordances",
    "query": "Technology affordances describe the action possibilities that information technology features offer to users. We examine how first-order affordances enabled by system features combine into higher-level affordances that shape work practices.",
    "papers_found": 50,
-   "n_close": 34,
+   "n_close": 52,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 34 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 52 close (fit >= 0.4)"
   },
   {
    "id": "a3",
@@ -86,7 +95,7 @@
    "papers_found": 50,
    "n_close": 10,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 10 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 10 close (fit >= 0.4)"
   },
   {
    "id": "a4",
@@ -95,16 +104,16 @@
    "papers_found": 50,
    "n_close": 23,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 23 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 23 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Coordination Systems Design",
    "query": "Collaborative and coordination support systems are designed to help people share information and align interdependent work over technology. We derive design principles for systems that augment human coordination processes and prevent breakdowns.",
    "papers_found": 49,
-   "n_close": 41,
+   "n_close": 51,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 49 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 41 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 49 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 51 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -161,45 +170,47 @@
    "A5044358472",
    "A5062628157",
    "A5019813072",
+   "A5035144777",
    "A5082463433",
+   "A5085213531",
    "A5008301836",
    "A5072808100",
-   "A5080341107",
-   "A5033677515",
-   "A5044339791"
+   "A5080341107"
   ]
  },
  "top_overall": [
   "A5102895394",
+  "A5003690939",
   "A5086849442",
+  "A5085213531",
+  "A5035144777",
+  "A5048562225",
   "A5080505347",
-  "A5082463433",
-  "A5085738350",
   "A5019813072",
-  "A5081663247",
+  "A5082463433",
   "A5076436430",
-  "A5052599376",
-  "A5062173109",
-  "A5071199006",
+  "A5085738350",
   "A5080341107",
+  "A5081663247",
   "A5029757784",
-  "A5027561703",
-  "A5022914393",
-  "A5088020274",
-  "A5001423150",
-  "A5005118679",
-  "A5044358472",
-  "A5062628157"
+  "A5010981460",
+  "A5071199006",
+  "A5048835196",
+  "A5078374309",
+  "A5040206247",
+  "A5052599376"
  ],
  "teams": {
   "supervisor": {
    "members": [
+    "A5003690939",
     "A5086849442",
+    "A5062102391",
     "A5069092426"
    ],
    "covers": {
-    "a1": "A5069092426",
-    "a2": "A5086849442",
+    "a1": "A5003690939",
+    "a2": "A5062102391",
     "a3": "A5086849442",
     "a4": "A5086849442",
     "a5": "A5069092426"
@@ -209,14 +220,15 @@
   "reviewer": {
    "members": [
     "A5102895394",
-    "A5086849442",
-    "A5082463433"
+    "A5082463433",
+    "A5037519720",
+    "A5062102391"
    ],
    "covers": {
     "a1": "A5082463433",
-    "a2": "A5102895394",
-    "a3": "A5086849442",
-    "a4": "A5086849442",
+    "a2": "A5062102391",
+    "a3": "A5102895394",
+    "a4": "A5037519720",
     "a5": "A5082463433"
    },
    "missing": [],
@@ -224,14 +236,17 @@
   },
   "collaborator": {
    "members": [
-    "A5102895394"
+    "A5102895394",
+    "A5082463433",
+    "A5037519720",
+    "A5062102391"
    ],
    "covers": {
-    "a1": "A5102895394",
-    "a2": "A5102895394",
+    "a1": "A5082463433",
+    "a2": "A5062102391",
     "a3": "A5102895394",
-    "a4": "A5102895394",
-    "a5": "A5102895394"
+    "a4": "A5037519720",
+    "a5": "A5082463433"
    },
    "missing": []
   }
@@ -239,6 +254,20 @@
  "circles": [
   {
    "id": 1,
+   "members": [
+    "A5001423150",
+    "A5003690939",
+    "A5033196306",
+    "A5040206247",
+    "A5044339791",
+    "A5058730767",
+    "A5066197951",
+    "A5085650804"
+   ],
+   "label": "Work Coordination"
+  },
+  {
+   "id": 2,
    "members": [
     "A5022914393",
     "A5029757784",
@@ -248,10 +277,10 @@
     "A5086849442",
     "A5088465493"
    ],
-   "label": null
+   "label": "Work Coordination"
   },
   {
-   "id": 2,
+   "id": 3,
    "members": [
     "A5017502012",
     "A5054404014",
@@ -261,10 +290,10 @@
     "A5084538776",
     "A5103097541"
    ],
-   "label": null
+   "label": "Qualitative Comparative Analysis"
   },
   {
-   "id": 3,
+   "id": 4,
    "members": [
     "A5041361719",
     "A5072808100",
@@ -272,349 +301,424 @@
     "A5101523676",
     "A5113780514"
    ],
-   "label": null
+   "label": "Coordination Systems Design"
   },
   {
-   "id": 4,
+   "id": 5,
    "members": [
     "A5071199006",
     "A5076436430",
     "A5082463433",
     "A5091517683"
    ],
-   "label": "SINTEF"
+   "label": "Work Coordination"
   },
   {
-   "id": 5,
+   "id": 6,
    "members": [
     "A5008996667",
     "A5033677515",
     "A5039111768",
     "A5080341107"
    ],
-   "label": "Eindhoven University of Technology"
+   "label": "Work Coordination"
   },
   {
-   "id": 6,
+   "id": 7,
    "members": [
     "A5021192609",
     "A5052438394",
     "A5064995711",
     "A5067963555"
    ],
-   "label": null
+   "label": "Work Coordination"
   },
   {
-   "id": 7,
+   "id": 8,
+   "members": [
+    "A5023770552",
+    "A5033146872",
+    "A5045961001",
+    "A5048562225"
+   ],
+   "label": "Work Coordination"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5027561703",
+    "A5088020274",
+    "A5103201087",
+    "A5114734360"
+   ],
+   "label": "Work Coordination"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5001382659",
+    "A5032745045",
+    "A5048835196",
+    "A5078374309"
+   ],
+   "label": "Technology Affordances"
+  },
+  {
+   "id": 11,
    "members": [
     "A5043096639",
     "A5052599376",
     "A5062173109"
    ],
-   "label": null
+   "label": "Technology Affordances"
   },
   {
-   "id": 8,
+   "id": 12,
    "members": [
     "A5020011308",
     "A5055873328",
     "A5081663247"
    ],
-   "label": "Rensselaer Polytechnic Institute"
+   "label": "Technology Affordances"
   },
   {
-   "id": 9,
+   "id": 13,
+   "members": [
+    "A5022108327",
+    "A5061491764",
+    "A5072464425"
+   ],
+   "label": "Technology Affordances"
+  },
+  {
+   "id": 14,
    "members": [
     "A5006085117",
     "A5034999573",
     "A5057420103"
    ],
-   "label": null
+   "label": "Work Coordination"
   },
   {
-   "id": 10,
+   "id": 15,
    "members": [
-    "A5044339791",
-    "A5058730767",
-    "A5066197951"
+    "A5025735796",
+    "A5085213531",
+    "A5100718548"
    ],
-   "label": null
+   "label": "Coordination Systems Design"
   },
   {
-   "id": 11,
+   "id": 16,
    "members": [
     "A5004547952",
     "A5027008075",
     "A5077747219"
    ],
-   "label": null
+   "label": "Technology Affordances"
   },
   {
-   "id": 12,
+   "id": 17,
    "members": [
     "A5016464967",
     "A5057106551",
     "A5090290465"
    ],
-   "label": null
+   "label": "Work Coordination"
   },
   {
-   "id": 13,
+   "id": 18,
    "members": [
     "A5003830555",
     "A5054154442",
     "A5091344667"
    ],
-   "label": "Technische Universität Dresden"
-  },
-  {
-   "id": 14,
-   "members": [
-    "A5062102391",
-    "A5086231923"
-   ],
-   "label": "University of Oslo"
-  },
-  {
-   "id": 15,
-   "members": [
-    "A5010915935",
-    "A5042492053"
-   ],
-   "label": null
-  },
-  {
-   "id": 16,
-   "members": [
-    "A5015472333",
-    "A5023019774"
-   ],
-   "label": null
-  },
-  {
-   "id": 17,
-   "members": [
-    "A5003035325",
-    "A5086701840"
-   ],
-   "label": null
-  },
-  {
-   "id": 18,
-   "members": [
-    "A5005118679",
-    "A5069092426"
-   ],
-   "label": null
+   "label": "Configurational Theorizing"
   },
   {
    "id": 19,
    "members": [
-    "A5044358472",
-    "A5062628157"
+    "A5062102391",
+    "A5086231923"
    ],
-   "label": "Norwegian Defence Research Establishment"
+   "label": "Technology Affordances"
   },
   {
    "id": 20,
    "members": [
-    "A5027561703",
-    "A5088020274"
+    "A5010915935",
+    "A5042492053"
    ],
-   "label": null
+   "label": "Technology Affordances"
   },
   {
    "id": 21,
    "members": [
-    "A5044409463",
-    "A5087551550"
+    "A5015472333",
+    "A5023019774"
    ],
-   "label": "Michigan State University"
+   "label": "Qualitative Comparative Analysis"
   },
   {
    "id": 22,
    "members": [
-    "A5009539703",
-    "A5010981460"
+    "A5003035325",
+    "A5086701840"
    ],
-   "label": null
+   "label": "Technology Affordances"
   },
   {
    "id": 23,
    "members": [
-    "A5003748255",
-    "A5019145437"
+    "A5005118679",
+    "A5069092426"
    ],
-   "label": "Aarhus University"
+   "label": "Coordination Systems Design"
   },
   {
    "id": 24,
    "members": [
-    "A5070953064",
-    "A5087108584"
+    "A5044358472",
+    "A5062628157"
    ],
-   "label": null
+   "label": "Coordination Systems Design"
   },
   {
    "id": 25,
    "members": [
-    "A5037519720"
+    "A5018794750",
+    "A5090478854"
    ],
-   "label": null
+   "label": "Technology Affordances"
   },
   {
    "id": 26,
    "members": [
-    "A5085738350"
+    "A5035144777",
+    "A5076684346"
    ],
-   "label": null
+   "label": "Technology Affordances"
   },
   {
    "id": 27,
    "members": [
-    "A5022108327"
+    "A5044409463",
+    "A5087551550"
    ],
-   "label": null
+   "label": "Work Coordination"
   },
   {
    "id": 28,
    "members": [
-    "A5023517559"
+    "A5009539703",
+    "A5010981460"
    ],
-   "label": null
+   "label": "Technology Affordances"
   },
   {
    "id": 29,
    "members": [
-    "A5015596231"
+    "A5003748255",
+    "A5019145437"
    ],
-   "label": null
+   "label": "Coordination Systems Design"
   },
   {
    "id": 30,
    "members": [
-    "A5076680417"
+    "A5070953064",
+    "A5087108584"
    ],
-   "label": null
+   "label": "Work Coordination"
   },
   {
    "id": 31,
    "members": [
-    "A5081889006"
+    "A5037519720"
    ],
-   "label": null
+   "label": "Qualitative Comparative Analysis"
   },
   {
    "id": 32,
    "members": [
-    "A5019813072"
+    "A5085738350"
    ],
-   "label": null
+   "label": "Technology Affordances"
   },
   {
    "id": 33,
    "members": [
-    "A5064156406"
+    "A5023517559"
    ],
-   "label": null
+   "label": "Qualitative Comparative Analysis"
   },
   {
    "id": 34,
    "members": [
-    "A5009906543"
+    "A5015596231"
    ],
-   "label": null
+   "label": "Qualitative Comparative Analysis"
   },
   {
    "id": 35,
    "members": [
-    "A5025383769"
+    "A5076680417"
    ],
-   "label": null
+   "label": "Qualitative Comparative Analysis"
   },
   {
    "id": 36,
    "members": [
-    "A5101606112"
+    "A5081889006"
    ],
-   "label": null
+   "label": "Qualitative Comparative Analysis"
   },
   {
    "id": 37,
    "members": [
-    "A5102895394"
+    "A5019813072"
    ],
-   "label": null
+   "label": "Work Coordination"
   },
   {
    "id": 38,
    "members": [
-    "A5008301836"
+    "A5064156406"
    ],
-   "label": null
+   "label": "Technology Affordances"
   },
   {
    "id": 39,
    "members": [
-    "A5043527705"
+    "A5009906543"
    ],
-   "label": null
+   "label": "Qualitative Comparative Analysis"
   },
   {
    "id": 40,
    "members": [
-    "A5020025957"
+    "A5025383769"
    ],
-   "label": null
+   "label": "Qualitative Comparative Analysis"
   },
   {
    "id": 41,
    "members": [
-    "A5060785708"
+    "A5101606112"
    ],
-   "label": null
+   "label": "Technology Affordances"
   },
   {
    "id": 42,
    "members": [
-    "A5001423150"
+    "A5102895394"
    ],
-   "label": null
+   "label": "Work Coordination"
   },
   {
    "id": 43,
    "members": [
-    "A5045028267"
+    "A5008301836"
    ],
-   "label": null
+   "label": "Coordination Systems Design"
   },
   {
    "id": 44,
    "members": [
-    "A5048160984"
+    "A5043527705"
    ],
-   "label": null
+   "label": "Qualitative Comparative Analysis"
   },
   {
    "id": 45,
    "members": [
-    "A5028571830"
+    "A5020025957"
    ],
-   "label": null
+   "label": "Work Coordination"
   },
   {
    "id": 46,
    "members": [
+    "A5060785708"
+   ],
+   "label": "Coordination Systems Design"
+  },
+  {
+   "id": 47,
+   "members": [
+    "A5045028267"
+   ],
+   "label": "Qualitative Comparative Analysis"
+  },
+  {
+   "id": 48,
+   "members": [
+    "A5048160984"
+   ],
+   "label": "Work Coordination"
+  },
+  {
+   "id": 49,
+   "members": [
+    "A5028571830"
+   ],
+   "label": "Work Coordination"
+  },
+  {
+   "id": 50,
+   "members": [
+    "A5090766785"
+   ],
+   "label": "Technology Affordances"
+  },
+  {
+   "id": 51,
+   "members": [
     "A5013041322"
    ],
-   "label": null
+   "label": "Qualitative Comparative Analysis"
   }
  ],
  "coauthor_edges": [
   [
+   "A5001382659",
+   "A5032745045",
+   6
+  ],
+  [
+   "A5001382659",
+   "A5048835196",
+   9
+  ],
+  [
+   "A5001382659",
+   "A5078374309",
+   10
+  ],
+  [
+   "A5001423150",
+   "A5003690939",
+   1
+  ],
+  [
    "A5003035325",
    "A5086701840",
    8
+  ],
+  [
+   "A5003690939",
+   "A5033196306",
+   1
+  ],
+  [
+   "A5003690939",
+   "A5040206247",
+   1
+  ],
+  [
+   "A5003690939",
+   "A5085650804",
+   1
   ],
   [
    "A5003748255",
@@ -712,6 +816,11 @@
    1
   ],
   [
+   "A5018794750",
+   "A5090478854",
+   1
+  ],
+  [
    "A5020011308",
    "A5055873328",
    3
@@ -735,6 +844,16 @@
    "A5021192609",
    "A5067963555",
    2
+  ],
+  [
+   "A5022108327",
+   "A5061491764",
+   5
+  ],
+  [
+   "A5022108327",
+   "A5072464425",
+   8
   ],
   [
    "A5022914393",
@@ -767,6 +886,31 @@
    1
   ],
   [
+   "A5023770552",
+   "A5033146872",
+   3
+  ],
+  [
+   "A5023770552",
+   "A5045961001",
+   2
+  ],
+  [
+   "A5023770552",
+   "A5048562225",
+   2
+  ],
+  [
+   "A5025735796",
+   "A5085213531",
+   1
+  ],
+  [
+   "A5025735796",
+   "A5100718548",
+   1
+  ],
+  [
    "A5027008075",
    "A5077747219",
    1
@@ -775,6 +919,16 @@
    "A5027561703",
    "A5088020274",
    4
+  ],
+  [
+   "A5027561703",
+   "A5103201087",
+   3
+  ],
+  [
+   "A5027561703",
+   "A5114734360",
+   2
   ],
   [
    "A5029757784",
@@ -797,6 +951,36 @@
    3
   ],
   [
+   "A5032745045",
+   "A5048835196",
+   7
+  ],
+  [
+   "A5032745045",
+   "A5078374309",
+   7
+  ],
+  [
+   "A5033146872",
+   "A5045961001",
+   2
+  ],
+  [
+   "A5033146872",
+   "A5048562225",
+   3
+  ],
+  [
+   "A5033196306",
+   "A5040206247",
+   3
+  ],
+  [
+   "A5033196306",
+   "A5085650804",
+   1
+  ],
+  [
    "A5033677515",
    "A5039111768",
    6
@@ -812,9 +996,24 @@
    2
   ],
   [
+   "A5035144777",
+   "A5076684346",
+   3
+  ],
+  [
    "A5039111768",
    "A5080341107",
    5
+  ],
+  [
+   "A5040206247",
+   "A5044339791",
+   1
+  ],
+  [
+   "A5040206247",
+   "A5085650804",
+   3
   ],
   [
    "A5041361719",
@@ -865,6 +1064,16 @@
    "A5044409463",
    "A5087551550",
    16
+  ],
+  [
+   "A5045961001",
+   "A5048562225",
+   1
+  ],
+  [
+   "A5048835196",
+   "A5078374309",
+   10
   ],
   [
    "A5052438394",
@@ -920,6 +1129,11 @@
    "A5060050816",
    "A5088465493",
    1
+  ],
+  [
+   "A5061491764",
+   "A5072464425",
+   50
   ],
   [
    "A5062102391",
@@ -1007,6 +1221,11 @@
    5
   ],
   [
+   "A5085213531",
+   "A5100718548",
+   1
+  ],
+  [
    "A5085797169",
    "A5086849442",
    1
@@ -1032,8 +1251,23 @@
    1
   ],
   [
+   "A5088020274",
+   "A5103201087",
+   1
+  ],
+  [
+   "A5088020274",
+   "A5114734360",
+   1
+  ],
+  [
    "A5101523676",
    "A5113780514",
+   3
+  ],
+  [
+   "A5103201087",
+   "A5114734360",
    3
   ]
  ],
@@ -1047,6 +1281,7 @@
     "a4": 0.974
    },
    "fit_best": 0.974,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1057,10 +1292,10 @@
     "recent_papers": 4,
     "last_author_share": 0.6,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Full Professor",
     "note": null
    },
-   "circle": 25,
+   "circle": 31,
    "conflict": null,
    "evidence": [
     {
@@ -1072,17 +1307,17 @@
     },
     {
      "aspect": "a4",
-     "work_id": "W4293199106",
-     "title": "Qualitative Comparative Analysis",
-     "year": 2022,
-     "sim": 0.874
+     "work_id": "W4403418300",
+     "title": "Qualitative-comparative, set-theoretic and case-based methods",
+     "year": 2024,
+     "sim": 0.787
     },
     {
      "aspect": "a4",
-     "work_id": "W4361752444",
-     "title": "Qualitative Comparative Analysis",
-     "year": 2023,
-     "sim": 0.874
+     "work_id": "W4238939676",
+     "title": "Configurative Methods",
+     "year": 2020,
+     "sim": 0.768
     }
    ]
   },
@@ -1096,6 +1331,7 @@
     "a5": 0.605
    },
    "fit_best": 0.858,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1108,10 +1344,10 @@
     "recent_papers": 11,
     "last_author_share": 0.29,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Postdoctoral research fellow",
     "note": null
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1145,6 +1381,7 @@
     "a2": 0.833
    },
    "fit_best": 0.833,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1158,7 +1395,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 14,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -1192,6 +1429,7 @@
     "a2": 0.833
    },
    "fit_best": 0.833,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1202,10 +1440,10 @@
     "recent_papers": 3,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "PhD Research Fellow",
     "note": null
    },
-   "circle": 14,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -1234,13 +1472,14 @@
   {
    "id": "A5085738350",
    "name": "Claudio Vitari",
-   "institution": "Centre National de la Recherche Scientifique",
+   "institution": "Centre d'Etudes et de Recherche en Gestion d'Aix-Marseille",
    "fit": {
     "a1": 0.622,
     "a2": 0.809,
     "a5": 0.459
    },
    "fit_best": 0.809,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1250,13 +1489,13 @@
    "seniority": {
     "first_year": 2001,
     "career_years": 23,
-    "recent_papers": 30,
-    "last_author_share": 0.7,
-    "supervises": 4,
-    "orcid_title": null,
+    "recent_papers": 37,
+    "last_author_share": 0.64,
+    "supervises": 6,
+    "orcid_title": "Professeur des Universités",
     "note": null
    },
-   "circle": 26,
+   "circle": 32,
    "conflict": null,
    "evidence": [
     {
@@ -1292,6 +1531,7 @@
     "a5": 0.55
    },
    "fit_best": 0.787,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1301,13 +1541,13 @@
    "seniority": {
     "first_year": 1999,
     "career_years": 25,
-    "recent_papers": 30,
-    "last_author_share": 0.3,
-    "supervises": 1,
-    "orcid_title": null,
+    "recent_papers": 36,
+    "last_author_share": 0.36,
+    "supervises": 3,
+    "orcid_title": "Senior Researcher",
     "note": null
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1343,6 +1583,7 @@
     "a5": 0.501
    },
    "fit_best": 0.784,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1353,12 +1594,12 @@
     "first_year": 1997,
     "career_years": 27,
     "recent_papers": 20,
-    "last_author_share": 0.53,
+    "last_author_share": 0.57,
     "supervises": 5,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 7,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1387,13 +1628,14 @@
   {
    "id": "A5062173109",
    "name": "Sophia Xiaoxia Duan",
-   "institution": "La Trobe University",
+   "institution": "RMIT University",
    "fit": {
     "a1": 0.519,
     "a2": 0.784,
     "a5": 0.486
    },
    "fit_best": 0.784,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1409,7 +1651,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1438,13 +1680,14 @@
   {
    "id": "A5071199006",
    "name": "Viktoria Gulliksen Stray",
-   "institution": "Gdańsk University of Technology",
+   "institution": "SINTEF",
    "fit": {
     "a1": 0.779,
     "a2": 0.462,
     "a5": 0.527
    },
    "fit_best": 0.779,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -1454,13 +1697,13 @@
    "seniority": {
     "first_year": 2010,
     "career_years": 14,
-    "recent_papers": 30,
-    "last_author_share": 0.2,
-    "supervises": 0,
-    "orcid_title": null,
+    "recent_papers": 31,
+    "last_author_share": 0.28,
+    "supervises": 3,
+    "orcid_title": "Full Professor",
     "note": null
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -1496,6 +1739,7 @@
     "a5": 0.493
    },
    "fit_best": 0.776,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1506,12 +1750,12 @@
     "first_year": 1989,
     "career_years": 35,
     "recent_papers": 14,
-    "last_author_share": 0.7,
+    "last_author_share": 0.68,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Chaired Professor",
     "note": null
    },
-   "circle": 8,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1545,6 +1789,7 @@
     "a2": 0.772
    },
    "fit_best": 0.772,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1555,10 +1800,10 @@
     "recent_papers": 3,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Research Associate",
     "note": null
    },
-   "circle": 27,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -1592,6 +1837,7 @@
     "a4": 0.761
    },
    "fit_best": 0.761,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1605,7 +1851,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 28,
+   "circle": 33,
    "conflict": null,
    "evidence": [
     {
@@ -1634,12 +1880,13 @@
   {
    "id": "A5015596231",
    "name": "Patrick A. Mello",
-   "institution": "Vrije Universiteit Amsterdam",
+   "institution": "National School of Political Science and Public Administration",
    "fit": {
     "a1": 0.407,
     "a4": 0.756
    },
    "fit_best": 0.756,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1"
@@ -1654,7 +1901,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 29,
+   "circle": 34,
    "conflict": null,
    "evidence": [
     {
@@ -1683,12 +1930,13 @@
   {
    "id": "A5034999573",
    "name": "Tejasav Kalra",
-   "institution": "University of Manchester",
+   "institution": "University College London",
    "fit": {
     "a1": 0.75,
     "a5": 0.538
    },
    "fit_best": 0.75,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5"
@@ -1700,10 +1948,10 @@
     "recent_papers": 7,
     "last_author_share": 0.17,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor in Operations Management",
     "note": null
    },
-   "circle": 9,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -1737,6 +1985,7 @@
     "a4": 0.738
    },
    "fit_best": 0.738,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1747,10 +1996,10 @@
     "recent_papers": 10,
     "last_author_share": 0.33,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "senior researcher",
     "note": null
    },
-   "circle": 30,
+   "circle": 35,
    "conflict": null,
    "evidence": [
     {
@@ -1785,6 +2034,7 @@
     "a5": 0.478
    },
    "fit_best": 0.735,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5"
@@ -1794,12 +2044,12 @@
     "first_year": 2006,
     "career_years": 18,
     "recent_papers": 30,
-    "last_author_share": 0.23,
+    "last_author_share": 0.27,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 9,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -1834,6 +2084,7 @@
     "a2": 0.727
    },
    "fit_best": 0.727,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1"
@@ -1848,7 +2099,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1877,11 +2128,12 @@
   {
    "id": "A5055873328",
    "name": "Saggi Nevo",
-   "institution": "Rensselaer Polytechnic Institute",
+   "institution": "University at Albany, State University of New York",
    "fit": {
     "a2": 0.726
    },
    "fit_best": 0.726,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1895,7 +2147,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1929,6 +2181,7 @@
     "a2": 0.706
    },
    "fit_best": 0.706,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1942,7 +2195,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 15,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -1977,6 +2230,7 @@
     "a5": 0.557
    },
    "fit_best": 0.702,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5"
@@ -1986,12 +2240,12 @@
     "first_year": 1995,
     "career_years": 29,
     "recent_papers": 13,
-    "last_author_share": 0.21,
+    "last_author_share": 0.2,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 10,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -2025,6 +2279,7 @@
     "a4": 0.694
    },
    "fit_best": 0.694,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2035,10 +2290,10 @@
     "recent_papers": 10,
     "last_author_share": 0.39,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 16,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -2073,6 +2328,7 @@
     "a5": 0.574
    },
    "fit_best": 0.694,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5"
@@ -2082,12 +2338,12 @@
     "first_year": 2012,
     "career_years": 12,
     "recent_papers": 25,
-    "last_author_share": 0.2,
-    "supervises": 2,
-    "orcid_title": null,
+    "last_author_share": 0.3,
+    "supervises": 3,
+    "orcid_title": "Assistant Professor",
     "note": "possible merged profile: 13 paper(s) in 1980-1995, then none until 2012; career counted from 2012"
    },
-   "circle": 5,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2124,6 +2380,7 @@
     "a4": 0.677
    },
    "fit_best": 0.689,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -2140,7 +2397,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -2169,11 +2426,12 @@
   {
    "id": "A5081889006",
    "name": "Sofia Pagliarin",
-   "institution": "Erasmus University Rotterdam",
+   "institution": "University of Bamberg",
    "fit": {
     "a4": 0.685
    },
    "fit_best": 0.685,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2184,10 +2442,10 @@
     "recent_papers": 16,
     "last_author_share": 0.29,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Researcher in urban transitions and digitisation",
     "note": "possible merged profile: 1 paper(s) in 2004, then none until 2012; career counted from 2012"
    },
-   "circle": 31,
+   "circle": 36,
    "conflict": null,
    "evidence": [
     {
@@ -2222,6 +2480,7 @@
     "a5": 0.679
    },
    "fit_best": 0.679,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -2233,10 +2492,10 @@
     "recent_papers": 7,
     "last_author_share": 1.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Senior Professor",
     "note": "possible merged profile: 3 paper(s) in 1970-1974, then none until 1987; career counted from 1987"
    },
-   "circle": 18,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -2272,6 +2531,7 @@
     "a5": 0.664
    },
    "fit_best": 0.678,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -2284,10 +2544,10 @@
     "recent_papers": 10,
     "last_author_share": 0.3,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Postdoc",
     "note": null
    },
-   "circle": 32,
+   "circle": 37,
    "conflict": null,
    "evidence": [
     {
@@ -2322,6 +2582,7 @@
     "a5": 0.677
    },
    "fit_best": 0.677,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -2336,7 +2597,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 19,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -2371,6 +2632,7 @@
     "a5": 0.677
    },
    "fit_best": 0.677,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -2385,7 +2647,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 19,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -2414,12 +2676,13 @@
   {
    "id": "A5067963555",
    "name": "Julia Brennecke",
-   "institution": "Carl von Ossietzky Universität Oldenburg",
+   "institution": "University of Liverpool",
    "fit": {
     "a1": 0.677,
     "a5": 0.441
    },
    "fit_best": 0.677,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5"
@@ -2431,10 +2694,10 @@
     "recent_papers": 12,
     "last_author_share": 0.18,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Chair of Organization and Leadership",
     "note": null
    },
-   "circle": 6,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -2469,6 +2732,7 @@
     "a5": 0.523
    },
    "fit_best": 0.671,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5"
@@ -2483,7 +2747,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
@@ -2495,30 +2759,76 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4226025881",
-     "title": "Using Objectives and Key Results (OKRs) and Slack: A Case Study of Coordination in Large-Scale Distributed Agile",
+     "work_id": "W3208185525",
+     "title": "Managing Dependencies in Large-Scale Agile",
      "year": 2021,
-     "sim": 0.761
-    },
+     "sim": 0.697
+    }
+   ]
+  },
+  {
+   "id": "A5003690939",
+   "name": "Ann Majchrzak",
+   "institution": "University of Southern California",
+   "fit": {
+    "a1": 0.663,
+    "a2": 0.493,
+    "a5": 0.566
+   },
+   "fit_best": 0.663,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1982,
+    "career_years": 42,
+    "recent_papers": 22,
+    "last_author_share": 0.36,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W4226069093",
-     "title": "Using Objectives and Key Results (OKRs) and Slack: A Case Study of Coordination in Large-Scale Distributed Agile",
+     "work_id": "W4286623866",
+     "title": "Does Member Familiarity Help or Hinder Innovation? The Roles of Expertise and Dialogic Coordination",
+     "year": 2022,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3136281921",
+     "title": "Socio-Technical Affordances for Large-Scale Collaborations: Introduction to a Virtual Special Issue",
+     "year": 2021,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4360949795",
+     "title": "Creating and Capturing Value from Open Innovation: Humans, Firms, Platforms, and Ecosystems",
      "year": 2023,
-     "sim": 0.798
+     "sim": 0.743
     }
    ]
   },
   {
    "id": "A5022914393",
    "name": "Santi Furnari",
-   "institution": "City St George's, University of London",
+   "institution": "City, University of London",
    "fit": {
     "a1": 0.482,
     "a2": 0.408,
     "a3": 0.652
    },
    "fit_best": 0.652,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1",
@@ -2534,7 +2844,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -2570,6 +2880,7 @@
     "a5": 0.578
    },
    "fit_best": 0.646,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -2585,7 +2896,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 6,
    "conflict": null,
    "evidence": [
     {
@@ -2620,6 +2931,7 @@
     "a3": 0.644
    },
    "fit_best": 0.644,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -2634,7 +2946,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -2661,6 +2973,110 @@
    ]
   },
   {
+   "id": "A5048562225",
+   "name": "Maaike Endedijk",
+   "institution": "University of Twente",
+   "fit": {
+    "a1": 0.641,
+    "a2": 0.457,
+    "a5": 0.545
+   },
+   "fit_best": 0.641,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 12,
+    "last_author_share": 0.42,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400613297",
+     "title": "Using a digital data analytic tool to capture dynamic change in coordination patterns: An exploratory study of the Apollo 13 mission",
+     "year": 2024,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3109100592",
+     "title": "Collaboration objects : Types of collaboration objects and how they can help shared sense-making",
+     "year": 2020,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3184160114",
+     "title": "Alterations of a visual and how they work for and at the boundaries of an interorganizational team",
+     "year": 2021,
+     "sim": 0.749
+    }
+   ]
+  },
+  {
+   "id": "A5035144777",
+   "name": "Lena Waizenegger",
+   "institution": "Auckland University of Technology",
+   "fit": {
+    "a1": 0.414,
+    "a2": 0.503,
+    "a5": 0.628
+   },
+   "fit_best": 0.628,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a5",
+    "a2",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 10,
+    "last_author_share": 0.38,
+    "supervises": 0,
+    "orcid_title": "Senior Lecturer",
+    "note": null
+   },
+   "circle": 26,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3184720936",
+     "title": "Collaboration with automation: Machines as teammates",
+     "year": 2020,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4318570131",
+     "title": "When Harry, the human, met Sally, the software robot: Metaphorical sensemaking and sensegiving around an emergent digital technology",
+     "year": 2023,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4379518569",
+     "title": "Did you get my Email?!—Leveraging boundary work tactics to safeguard connectivity boundaries",
+     "year": 2023,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
    "id": "A5009906543",
    "name": "Wendy Kay Olsen",
    "institution": "University of Manchester",
@@ -2668,6 +3084,7 @@
     "a4": 0.619
    },
    "fit_best": 0.619,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2681,7 +3098,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 34,
+   "circle": 39,
    "conflict": null,
    "evidence": [
     {
@@ -2715,6 +3132,7 @@
     "a4": 0.615
    },
    "fit_best": 0.615,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2722,13 +3140,13 @@
    "seniority": {
     "first_year": 2010,
     "career_years": 14,
-    "recent_papers": 30,
-    "last_author_share": 0.46,
-    "supervises": 3,
-    "orcid_title": null,
+    "recent_papers": 46,
+    "last_author_share": 0.38,
+    "supervises": 8,
+    "orcid_title": "Research Professor",
     "note": null
    },
-   "circle": 35,
+   "circle": 40,
    "conflict": null,
    "evidence": [
     {
@@ -2764,6 +3182,7 @@
     "a4": 0.611
    },
    "fit_best": 0.611,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -2779,7 +3198,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -2817,6 +3236,7 @@
     "a5": 0.418
    },
    "fit_best": 0.603,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2",
@@ -2831,10 +3251,10 @@
     "recent_papers": 12,
     "last_author_share": 0.21,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Tenure track assistant professor",
     "note": null
    },
-   "circle": 37,
+   "circle": 42,
    "conflict": null,
    "evidence": [
     {
@@ -2861,53 +3281,54 @@
    ]
   },
   {
-   "id": "A5027561703",
-   "name": "Chu‐Ding Ling",
-   "institution": "Renmin University of China",
+   "id": "A5085213531",
+   "name": "Yulin Fang",
+   "institution": "University of Hong Kong",
    "fit": {
-    "a1": 0.6,
-    "a2": 0.519,
-    "a5": 0.442
+    "a1": 0.592,
+    "a2": 0.412,
+    "a5": 0.597
    },
-   "fit_best": 0.6,
+   "fit_best": 0.597,
+   "whole_rank": 16,
    "aspects_covered": [
+    "a5",
     "a1",
-    "a2",
-    "a5"
+    "a2"
    ],
-   "band": "mid",
+   "band": "senior",
    "seniority": {
-    "first_year": 2015,
-    "career_years": 9,
-    "recent_papers": 15,
-    "last_author_share": 0.11,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 19,
+    "last_author_share": 0.19,
+    "supervises": 4,
+    "orcid_title": "Professor",
+    "note": "possible merged profile: 1 paper(s) in 1993, then none until 2003; career counted from 2003"
    },
-   "circle": 20,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
+     "aspect": "a5",
+     "work_id": "W3191192277",
+     "title": "Knowledge coordination via digital artefacts in highly dispersed teams",
+     "year": 2021,
+     "sim": 0.816
+    },
+    {
      "aspect": "a1",
-     "work_id": "W3045997142",
-     "title": "Implications of Individual Boundary Spanning Behaviors for Team Performance: A Bottom-Up Model",
-     "year": 2020,
-     "sim": 0.785
+     "work_id": "W3197354535",
+     "title": "Attaining Individual Creativity and Performance in Multidisciplinary and Geographically Distributed IT Project Teams: The Role of Transactive Memory Systems",
+     "year": 2022,
+     "sim": 0.767
     },
     {
      "aspect": "a2",
-     "work_id": "W4400444020",
-     "title": "Investigating the Double-Edged Sword Effect of Digital Connectivity on Employee Creativity",
-     "year": 2024,
-     "sim": 0.77
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4280615195",
-     "title": "Inter-team coordination, information elaboration, and performance in teams: The moderating effect of knowledge integration capability",
-     "year": 2022,
-     "sim": 0.745
+     "work_id": "W3202744853",
+     "title": "The Role of Vendor Legitimacy in IT Outsourcing Performance: Theory and Evidence",
+     "year": 2021,
+     "sim": 0.691
     }
    ]
   },
@@ -2920,6 +3341,7 @@
     "a5": 0.591
    },
    "fit_best": 0.591,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -2934,7 +3356,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 38,
+   "circle": 43,
    "conflict": null,
    "evidence": [
     {
@@ -2961,53 +3383,52 @@
    ]
   },
   {
-   "id": "A5088020274",
-   "name": "Wu Liu",
-   "institution": "Hong Kong Polytechnic University",
+   "id": "A5010981460",
+   "name": "Viswanath Venkatesh",
+   "institution": "Virginia Tech",
    "fit": {
-    "a1": 0.591,
-    "a2": 0.495,
-    "a5": 0.421
+    "a1": 0.516,
+    "a2": 0.586
    },
-   "fit_best": 0.591,
+   "fit_best": 0.586,
+   "whole_rank": 5,
    "aspects_covered": [
-    "a1",
     "a2",
-    "a5"
+    "a1"
    ],
    "band": "senior",
    "seniority": {
-    "first_year": 1996,
-    "career_years": 28,
-    "recent_papers": 15,
-    "last_author_share": 0.12,
+    "first_year": 1994,
+    "career_years": 30,
+    "recent_papers": 22,
+    "last_author_share": 0.48,
     "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 20,
+   "circle": 28,
    "conflict": null,
    "evidence": [
     {
+     "aspect": "a2",
+     "work_id": "W4371784801",
+     "title": "Deviant Affordances: When Tensions, Deadlocks, and Nonconformance Generate Performance",
+     "year": 2022,
+     "sim": 0.789
+    },
+    {
      "aspect": "a1",
-     "work_id": "W3045997142",
-     "title": "Implications of Individual Boundary Spanning Behaviors for Team Performance: A Bottom-Up Model",
-     "year": 2020,
-     "sim": 0.785
+     "work_id": "W4223534712",
+     "title": "Impact of an Enterprise System Implementation on Job Outcomes: Challenging the Linearity Assumption",
+     "year": 2022,
+     "sim": 0.765
     },
     {
      "aspect": "a2",
-     "work_id": "W4385739274",
-     "title": "A new perspective on time pressure and creativity: Distinguishing employees' radical versus incremental creativity",
-     "year": 2023,
-     "sim": 0.771
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4280615195",
-     "title": "Inter-team coordination, information elaboration, and performance in teams: The moderating effect of knowledge integration capability",
+     "work_id": "W4295046725",
+     "title": "IT Use and Job Outcomes: A Longitudinal Field Study of Technology Contingencies",
      "year": 2022,
-     "sim": 0.745
+     "sim": 0.765
     }
    ]
   },
@@ -3020,6 +3441,7 @@
     "a5": 0.584
    },
    "fit_best": 0.584,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -3034,7 +3456,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -3061,6 +3483,156 @@
    ]
   },
   {
+   "id": "A5040206247",
+   "name": "Cristina B. Gibson",
+   "institution": "Pepperdine University",
+   "fit": {
+    "a1": 0.58,
+    "a2": 0.539
+   },
+   "fit_best": 0.58,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 29,
+    "recent_papers": 25,
+    "last_author_share": 0.23,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4225386763",
+     "title": "Riding the wave to recovery: Relational energy as an HR managerial resource for employees during crisis recovery",
+     "year": 2022,
+     "sim": 0.78
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4391280548",
+     "title": "The Technology-Enabled, Task-Specific, and Time-Variant Role of Culture in Teams",
+     "year": 2024,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3187438885",
+     "title": "Sustaining Effectiveness in Global Teams: The Coevolution of Knowledge Management Activities and Technology Affordances",
+     "year": 2021,
+     "sim": 0.777
+    }
+   ]
+  },
+  {
+   "id": "A5048835196",
+   "name": "Kirsi Syynimaa",
+   "institution": "University of Jyväskylä",
+   "fit": {
+    "a2": 0.559,
+    "a5": 0.404
+   },
+   "fit_best": 0.559,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a2",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 2,
+    "last_author_share": 0.11,
+    "supervises": 0,
+    "orcid_title": "Research Funding Advisor",
+    "note": "possible merged profile: 2 paper(s) in 2010-2011, then none until 2017; career counted from 2017"
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3208419352",
+     "title": "Organizing for collaboration in simulation-based environments: An affordance perspective",
+     "year": 2021,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3132843896",
+     "title": "Technological, Organisational and Socio-Interactional Affordances in Simulation-Based Collaborative Learning",
+     "year": 2021,
+     "sim": 0.728
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3194894531",
+     "title": "Virtual Enterprise Simulation Game as an Environment for Collaborative Creativity and Learning",
+     "year": 2021,
+     "sim": 0.678
+    }
+   ]
+  },
+  {
+   "id": "A5078374309",
+   "name": "Kirsi Lainema",
+   "institution": "University of Jyväskylä",
+   "fit": {
+    "a2": 0.559,
+    "a5": 0.404
+   },
+   "fit_best": 0.559,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a2",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 3,
+    "last_author_share": 0.2,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2007, then none until 2013; career counted from 2013"
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3208419352",
+     "title": "Organizing for collaboration in simulation-based environments: An affordance perspective",
+     "year": 2021,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3132843896",
+     "title": "Technological, Organisational and Socio-Interactional Affordances in Simulation-Based Collaborative Learning",
+     "year": 2021,
+     "sim": 0.728
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3194894531",
+     "title": "Virtual Enterprise Simulation Game as an Environment for Collaborative Creativity and Learning",
+     "year": 2021,
+     "sim": 0.678
+    }
+   ]
+  },
+  {
    "id": "A5054154442",
    "name": "Clemens Dubslaff",
    "institution": "Technische Universität Dresden",
@@ -3068,6 +3640,7 @@
     "a3": 0.552
    },
    "fit_best": 0.552,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3076,12 +3649,12 @@
     "first_year": 2012,
     "career_years": 12,
     "recent_papers": 26,
-    "last_author_share": 0.07,
+    "last_author_share": 0.05,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Research Associate",
     "note": null
    },
-   "circle": 13,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -3093,17 +3666,17 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4226377756",
-     "title": "Causality in configurable software systems",
-     "year": 2022,
-     "sim": 0.762
-    },
-    {
-     "aspect": "a3",
      "work_id": "W4296970508",
      "title": "Operational Causality – Necessarily Sufficient and Sufficiently Necessary",
      "year": 2022,
      "sim": 0.748
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4389454481",
+     "title": "Feature causality",
+     "year": 2023,
+     "sim": 0.69
     }
    ]
   },
@@ -3118,6 +3691,7 @@
     "a5": 0.445
    },
    "fit_best": 0.53,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a2",
@@ -3128,13 +3702,13 @@
    "seniority": {
     "first_year": 2011,
     "career_years": 13,
-    "recent_papers": 30,
-    "last_author_share": 0.28,
-    "supervises": 2,
-    "orcid_title": null,
+    "recent_papers": 54,
+    "last_author_share": 0.34,
+    "supervises": 6,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -3169,6 +3743,7 @@
     "a3": 0.527
    },
    "fit_best": 0.527,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -3183,7 +3758,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 2,
    "conflict": null,
    "evidence": [
     {
@@ -3210,108 +3785,6 @@
    ]
   },
   {
-   "id": "A5001423150",
-   "name": "Sirkka L. Järvenpää",
-   "institution": "The University of Texas at Austin",
-   "fit": {
-    "a1": 0.523,
-    "a2": 0.491,
-    "a5": 0.458
-   },
-   "fit_best": 0.523,
-   "aspects_covered": [
-    "a1",
-    "a2",
-    "a5"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1984,
-    "career_years": 40,
-    "recent_papers": 27,
-    "last_author_share": 0.25,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 42,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4292258329",
-     "title": "Forking From the Future: How an Interorganizational Network Learned Its Way to New Software Business",
-     "year": 2022,
-     "sim": 0.788
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4220882095",
-     "title": "Introduction to the Minitrack on Social Impact and Information Systems",
-     "year": 2022,
-     "sim": 0.768
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4407074880",
-     "title": "Introduction to the Minitrack on IS for Social Good and Ills: Implications for Research, Practice, and Policy",
-     "year": 2024,
-     "sim": 0.747
-    }
-   ]
-  },
-  {
-   "id": "A5005118679",
-   "name": "Ina Wagner",
-   "institution": "University of Siegen",
-   "fit": {
-    "a1": 0.439,
-    "a2": 0.478,
-    "a5": 0.513
-   },
-   "fit_best": 0.513,
-   "aspects_covered": [
-    "a5",
-    "a2",
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1984,
-    "career_years": 40,
-    "recent_papers": 30,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 18,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a5",
-     "work_id": "W4412221223",
-     "title": "The work to make coordination technologies work",
-     "year": 2024,
-     "sim": 0.799
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4395086284",
-     "title": "Gender and Technology at the Workplace",
-     "year": 2024,
-     "sim": 0.751
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4220910211",
-     "title": "Looking across and connecting",
-     "year": 2022,
-     "sim": 0.706
-    }
-   ]
-  },
-  {
    "id": "A5003830555",
    "name": "Kallistos Weis",
    "institution": "Saarland University",
@@ -3319,6 +3792,7 @@
     "a3": 0.506
    },
    "fit_best": 0.506,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3329,10 +3803,10 @@
     "recent_papers": 6,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "PhD Candidate",
     "note": null
    },
-   "circle": 13,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -3344,17 +3818,17 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4226377756",
-     "title": "Causality in configurable software systems",
-     "year": 2022,
-     "sim": 0.762
-    },
-    {
-     "aspect": "a3",
      "work_id": "W4389454481",
      "title": "Feature causality",
      "year": 2023,
      "sim": 0.69
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4403536704",
+     "title": "Blackbox Observability of Features and Feature Interactions",
+     "year": 2024,
+     "sim": 0.602
     }
    ]
   },
@@ -3366,6 +3840,7 @@
     "a3": 0.455
    },
    "fit_best": 0.455,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3373,13 +3848,13 @@
    "seniority": {
     "first_year": 1991,
     "career_years": 33,
-    "recent_papers": 30,
-    "last_author_share": 0.15,
+    "recent_papers": 33,
+    "last_author_share": 0.16,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Special, Dean",
     "note": null
    },
-   "circle": 13,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -3414,6 +3889,7 @@
     "a3": 0.405
    },
    "fit_best": 0.417,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3"
@@ -3423,12 +3899,12 @@
     "first_year": 1990,
     "career_years": 34,
     "recent_papers": 16,
-    "last_author_share": 0.27,
+    "last_author_share": 0.25,
     "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -3459,5 +3935,17 @@
   "A5009616911": null,
   "A5015254262": null
  },
- "n_close": 96
+ "n_close": 120,
+ "truth_funnel": {
+  "A5009616911": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5015254262": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

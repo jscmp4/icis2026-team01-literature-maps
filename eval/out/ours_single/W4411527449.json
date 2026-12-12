@@ -1,0 +1,1331 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:51Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 49,
+  "papers_read": 431,
+  "people_scored": 26,
+  "cost_usd": 0.0,
+  "seconds": 0.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 186,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.05,
+   "embedding_only": 0.02,
+   "search_works_embed": 0.08,
+   "score": 0.06,
+   "entities": 0.01,
+   "seniority": 0.01,
+   "network": 0.0,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.16,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Coordination of work activities through information exchange is fundamental and increasingly occurs over technology, yet breakdowns are frequent and lead to performance declines. Taking an episodic lens and applying configurational theorizing, we identify seven technology-enabled coordination affordances that facilitate enactment of coordination episodes. Given that coordination episodes often involve combinations of these affordances, we use qualitative comparative analysis (a technique used for configurational analysis) to identify affordance configurations associated with successful coordination. By analyzing our data and paying special attention to coordination breakdowns, we uncover how each configuration is suited to manage a specific type of coordination dependency (pooled, sequential, or kairotic). We contribute to the affordances literature by recognizing the relationship between first-order affordances, which are enabled by technology features, and affordance configurations (analogous to higher-level affordances). We contribute to coordination theory by providing new insights into how technology can augment human coordination and describe a new type of dependency (kairotic). Our work helps inform the design of systems to support coordination processes.",
+   "papers_found": 49,
+   "n_close": 23,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 49 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 23 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5048562225",
+   "A5101606112",
+   "A5033146872",
+   "A5040206247",
+   "A5023770552",
+   "A5003690939",
+   "A5090478854",
+   "A5032745045",
+   "A5048835196",
+   "A5078374309"
+  ]
+ },
+ "top_overall": [
+  "A5032745045",
+  "A5048835196",
+  "A5078374309",
+  "A5101606112",
+  "A5040206247",
+  "A5001382659",
+  "A5003690939",
+  "A5010981460",
+  "A5035144777",
+  "A5048562225",
+  "A5033146872",
+  "A5033196306",
+  "A5090478854",
+  "A5076684346",
+  "A5023770552",
+  "A5085213531",
+  "A5085650804",
+  "A5100718548",
+  "A5090766785",
+  "A5045961001"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5032745045"
+   ],
+   "covers": {
+    "a1": "A5032745045"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5032745045",
+    "A5048562225",
+    "A5101606112",
+    "A5033146872"
+   ],
+   "covers": {
+    "a1": "A5048562225"
+   },
+   "missing": [],
+   "early_pick": "A5033146872"
+  },
+  "collaborator": {
+   "members": [
+    "A5032745045"
+   ],
+   "covers": {
+    "a1": "A5032745045"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5023770552",
+    "A5033146872",
+    "A5045961001",
+    "A5048562225"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5003690939",
+    "A5033196306",
+    "A5040206247",
+    "A5085650804"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5001382659",
+    "A5032745045",
+    "A5048835196",
+    "A5078374309"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5025735796",
+    "A5085213531",
+    "A5100718548"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5018794750",
+    "A5090478854"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5035144777",
+    "A5076684346"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5009539703",
+    "A5010981460"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5101606112"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5090766785"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5001382659",
+   "A5032745045",
+   6
+  ],
+  [
+   "A5001382659",
+   "A5048835196",
+   9
+  ],
+  [
+   "A5001382659",
+   "A5078374309",
+   10
+  ],
+  [
+   "A5003690939",
+   "A5033196306",
+   1
+  ],
+  [
+   "A5003690939",
+   "A5040206247",
+   1
+  ],
+  [
+   "A5003690939",
+   "A5085650804",
+   1
+  ],
+  [
+   "A5009539703",
+   "A5010981460",
+   1
+  ],
+  [
+   "A5018794750",
+   "A5090478854",
+   1
+  ],
+  [
+   "A5023770552",
+   "A5033146872",
+   3
+  ],
+  [
+   "A5023770552",
+   "A5045961001",
+   2
+  ],
+  [
+   "A5023770552",
+   "A5048562225",
+   2
+  ],
+  [
+   "A5025735796",
+   "A5085213531",
+   1
+  ],
+  [
+   "A5025735796",
+   "A5100718548",
+   1
+  ],
+  [
+   "A5032745045",
+   "A5048835196",
+   7
+  ],
+  [
+   "A5032745045",
+   "A5078374309",
+   7
+  ],
+  [
+   "A5033146872",
+   "A5045961001",
+   2
+  ],
+  [
+   "A5033146872",
+   "A5048562225",
+   3
+  ],
+  [
+   "A5033196306",
+   "A5040206247",
+   3
+  ],
+  [
+   "A5033196306",
+   "A5085650804",
+   1
+  ],
+  [
+   "A5035144777",
+   "A5076684346",
+   3
+  ],
+  [
+   "A5040206247",
+   "A5085650804",
+   3
+  ],
+  [
+   "A5045961001",
+   "A5048562225",
+   1
+  ],
+  [
+   "A5048835196",
+   "A5078374309",
+   10
+  ],
+  [
+   "A5085213531",
+   "A5100718548",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5048562225",
+   "name": "Maaike Endedijk",
+   "institution": "University of Twente",
+   "fit": {
+    "a1": 0.717
+   },
+   "fit_best": 0.717,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 12,
+    "last_author_share": 0.42,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400613297",
+     "title": "Using a digital data analytic tool to capture dynamic change in coordination patterns: An exploratory study of the Apollo 13 mission",
+     "year": 2024,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3184160114",
+     "title": "Alterations of a visual and how they work for and at the boundaries of an interorganizational team",
+     "year": 2021,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3188644229",
+     "title": "Toward the incorporation of temporal interaction analysis techniques in modeling and understanding sociotechnical systems",
+     "year": 2021,
+     "sim": 0.775
+    }
+   ]
+  },
+  {
+   "id": "A5101606112",
+   "name": "Jenny L. Davis",
+   "institution": "Australian National University",
+   "fit": {
+    "a1": 0.677
+   },
+   "fit_best": 0.677,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 15,
+    "last_author_share": 0.26,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4381851578",
+     "title": "Role-taking and robotic form: an exploratory study of social connection in human-robot interaction",
+     "year": 2023,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4231160062",
+     "title": "How Artifacts Afford: The Power and Politics of Everyday Things",
+     "year": 2020,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380321809",
+     "title": "‘Affordances’ for Machine Learning",
+     "year": 2023,
+     "sim": 0.78
+    }
+   ]
+  },
+  {
+   "id": "A5033146872",
+   "name": "Lida Z. David",
+   "institution": "University of Twente",
+   "fit": {
+    "a1": 0.664
+   },
+   "fit_best": 0.664,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Human Factors Engineer",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400613297",
+     "title": "Using a digital data analytic tool to capture dynamic change in coordination patterns: An exploratory study of the Apollo 13 mission",
+     "year": 2024,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3188644229",
+     "title": "Toward the incorporation of temporal interaction analysis techniques in modeling and understanding sociotechnical systems",
+     "year": 2021,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4293659833",
+     "title": "Investigating Interaction Dynamics: A Temporal Approach to Team Learning",
+     "year": 2022,
+     "sim": 0.734
+    }
+   ]
+  },
+  {
+   "id": "A5040206247",
+   "name": "Cristina B. Gibson",
+   "institution": "Pepperdine University",
+   "fit": {
+    "a1": 0.662
+   },
+   "fit_best": 0.662,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 29,
+    "recent_papers": 25,
+    "last_author_share": 0.23,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3187438885",
+     "title": "Sustaining Effectiveness in Global Teams: The Coevolution of Knowledge Management Activities and Technology Affordances",
+     "year": 2021,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391280548",
+     "title": "The Technology-Enabled, Task-Specific, and Time-Variant Role of Culture in Teams",
+     "year": 2024,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4319311311",
+     "title": "Enhancing work relationships across cultures: The role of energy in cross-cultural work interactions",
+     "year": 2023,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5023770552",
+   "name": "Jan Maarten Schraagen",
+   "institution": "Netherlands Organisation for Applied Scientific Research",
+   "fit": {
+    "a1": 0.653
+   },
+   "fit_best": 0.653,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1988,
+    "career_years": 36,
+    "recent_papers": 9,
+    "last_author_share": 0.22,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400613297",
+     "title": "Using a digital data analytic tool to capture dynamic change in coordination patterns: An exploratory study of the Apollo 13 mission",
+     "year": 2024,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3188644229",
+     "title": "Toward the incorporation of temporal interaction analysis techniques in modeling and understanding sociotechnical systems",
+     "year": 2021,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399581952",
+     "title": "Introduction to the Special Issue on Automation Failure",
+     "year": 2024,
+     "sim": 0.72
+    }
+   ]
+  },
+  {
+   "id": "A5003690939",
+   "name": "Ann Majchrzak",
+   "institution": "University of Southern California",
+   "fit": {
+    "a1": 0.652
+   },
+   "fit_best": 0.652,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1982,
+    "career_years": 42,
+    "recent_papers": 22,
+    "last_author_share": 0.36,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4286623866",
+     "title": "Does Member Familiarity Help or Hinder Innovation? The Roles of Expertise and Dialogic Coordination",
+     "year": 2022,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3136649752",
+     "title": "Avoiding an Oppressive Future of Machine Learning: A Design Theory for Emancipatory assistants",
+     "year": 2021,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3215525413",
+     "title": "How Information Contributed After an Idea Shapes New High-Quality Ideas in Online Ideation Contests",
+     "year": 2022,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5090478854",
+   "name": "Daniel D. Suthers",
+   "institution": "University of Hawaiʻi at Mānoa",
+   "fit": {
+    "a1": 0.642
+   },
+   "fit_best": 0.642,
+   "whole_rank": 19,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1988,
+    "career_years": 36,
+    "recent_papers": 7,
+    "last_author_share": 0.62,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3182184045",
+     "title": "Investigation 4. Technology Affordances for Intersubjective Meaning Making: A Research Agenda for CSCL",
+     "year": 2021,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4379230581",
+     "title": "From affordances to cultural affordances: An analytic framework for tracing the dynamic interaction among technology, people and culture",
+     "year": 2023,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285059414",
+     "title": "Understanding Affordances in Short-Form Videos: A Performative Perspective",
+     "year": 2022,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5032745045",
+   "name": "Timo Lainema",
+   "institution": "University of Turku",
+   "fit": {
+    "a1": 0.64
+   },
+   "fit_best": 0.64,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 2,
+    "last_author_share": 0.14,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3208419352",
+     "title": "Organizing for collaboration in simulation-based environments: An affordance perspective",
+     "year": 2021,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3132843896",
+     "title": "Technological, Organisational and Socio-Interactional Affordances in Simulation-Based Collaborative Learning",
+     "year": 2021,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4312304955",
+     "title": "Generating Research Questions from Digital Trace Data: A Machine-Learning Method for Discovering Patterns in a Dynamic Environment",
+     "year": 2022,
+     "sim": 0.71
+    }
+   ]
+  },
+  {
+   "id": "A5048835196",
+   "name": "Kirsi Syynimaa",
+   "institution": "University of Jyväskylä",
+   "fit": {
+    "a1": 0.639
+   },
+   "fit_best": 0.639,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 2,
+    "last_author_share": 0.11,
+    "supervises": 0,
+    "orcid_title": "Research Funding Advisor",
+    "note": "possible merged profile: 2 paper(s) in 2010-2011, then none until 2017; career counted from 2017"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3208419352",
+     "title": "Organizing for collaboration in simulation-based environments: An affordance perspective",
+     "year": 2021,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3132843896",
+     "title": "Technological, Organisational and Socio-Interactional Affordances in Simulation-Based Collaborative Learning",
+     "year": 2021,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4312120589",
+     "title": "IDENTIFYING CHALLENGES IN VIRTUAL TEAMS: A CASE STUDY OF TEAMWORK IN A GAME-BASED LEARNING ENVIRONMENT",
+     "year": 2022,
+     "sim": 0.709
+    }
+   ]
+  },
+  {
+   "id": "A5078374309",
+   "name": "Kirsi Lainema",
+   "institution": "University of Turku",
+   "fit": {
+    "a1": 0.639
+   },
+   "fit_best": 0.639,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 3,
+    "last_author_share": 0.2,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2007, then none until 2013; career counted from 2013"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3208419352",
+     "title": "Organizing for collaboration in simulation-based environments: An affordance perspective",
+     "year": 2021,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3132843896",
+     "title": "Technological, Organisational and Socio-Interactional Affordances in Simulation-Based Collaborative Learning",
+     "year": 2021,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4312120589",
+     "title": "IDENTIFYING CHALLENGES IN VIRTUAL TEAMS: A CASE STUDY OF TEAMWORK IN A GAME-BASED LEARNING ENVIRONMENT",
+     "year": 2022,
+     "sim": 0.709
+    }
+   ]
+  },
+  {
+   "id": "A5085213531",
+   "name": "Yulin Fang",
+   "institution": "University of Hong Kong",
+   "fit": {
+    "a1": 0.619
+   },
+   "fit_best": 0.619,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 19,
+    "last_author_share": 0.19,
+    "supervises": 4,
+    "orcid_title": "Professor",
+    "note": "possible merged profile: 1 paper(s) in 1993, then none until 2003; career counted from 2003"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3191192277",
+     "title": "Knowledge coordination via digital artefacts in highly dispersed teams",
+     "year": 2021,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3197354535",
+     "title": "Attaining Individual Creativity and Performance in Multidisciplinary and Geographically Distributed IT Project Teams: The Role of Transactive Memory Systems",
+     "year": 2022,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402917449",
+     "title": "Untangling the Performance Impact of E-marketplace Sellers’ Deployment of Platform-Based Functions: A Configurational Perspective",
+     "year": 2024,
+     "sim": 0.722
+    }
+   ]
+  },
+  {
+   "id": "A5045961001",
+   "name": "Marcella Hoogeboom",
+   "institution": "University of Twente",
+   "fit": {
+    "a1": 0.609
+   },
+   "fit_best": 0.609,
+   "whole_rank": 23,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400613297",
+     "title": "Using a digital data analytic tool to capture dynamic change in coordination patterns: An exploratory study of the Apollo 13 mission",
+     "year": 2024,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7135822900",
+     "title": "Roundtable 1.1:Challenges of understanding, measuring, and supporting the dynamics of production workers' learning-on-the-go in the Smart Industry sector",
+     "year": 2024,
+     "sim": 0.741
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7135614478",
+     "title": "Uncovering informal learning processes with a mobile application:Comparing time-based and event-based experience sampling",
+     "year": 2024,
+     "sim": 0.717
+    }
+   ]
+  },
+  {
+   "id": "A5033196306",
+   "name": "Terence Chia",
+   "institution": "The University of Western Australia",
+   "fit": {
+    "a1": 0.601
+   },
+   "fit_best": 0.601,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 3,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": "Lecturer",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3187438885",
+     "title": "Sustaining Effectiveness in Global Teams: The Coevolution of Knowledge Management Activities and Technology Affordances",
+     "year": 2021,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391280548",
+     "title": "The Technology-Enabled, Task-Specific, and Time-Variant Role of Culture in Teams",
+     "year": 2024,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3132457654",
+     "title": "Pathways to managing diverse teams",
+     "year": 2020,
+     "sim": 0.696
+    }
+   ]
+  },
+  {
+   "id": "A5035144777",
+   "name": "Lena Waizenegger",
+   "institution": "Auckland University of Technology",
+   "fit": {
+    "a1": 0.594
+   },
+   "fit_best": 0.594,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 10,
+    "last_author_share": 0.38,
+    "supervises": 0,
+    "orcid_title": "Senior Lecturer",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4318570131",
+     "title": "When Harry, the human, met Sally, the software robot: Metaphorical sensemaking and sensegiving around an emergent digital technology",
+     "year": 2023,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407075551",
+     "title": "Introduction to the Minitrack on Collaboration with Intelligent Systems: Machines as Teammates",
+     "year": 2024,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3004892764",
+     "title": "Conversational Agents - Exploring Generative Mechanisms and Second-hand Effects of Actualized Technology Affordances",
+     "year": 2020,
+     "sim": 0.756
+    }
+   ]
+  },
+  {
+   "id": "A5010981460",
+   "name": "Viswanath Venkatesh",
+   "institution": "Virginia Tech",
+   "fit": {
+    "a1": 0.556
+   },
+   "fit_best": 0.556,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 30,
+    "recent_papers": 22,
+    "last_author_share": 0.48,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4371784801",
+     "title": "Deviant Affordances: When Tensions, Deadlocks, and Nonconformance Generate Performance",
+     "year": 2022,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4223534712",
+     "title": "Impact of an Enterprise System Implementation on Job Outcomes: Challenging the Linearity Assumption",
+     "year": 2022,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3168030364",
+     "title": "Meta-Analysis of the Unified Theory of Acceptance and Use of Technology (UTAUT): Challenging its Validity and Charting a Research Agenda in the Red Ocean",
+     "year": 2022,
+     "sim": 0.762
+    }
+   ]
+  },
+  {
+   "id": "A5100718548",
+   "name": "Xiaojie Zhang",
+   "institution": "Ocean University of China",
+   "fit": {
+    "a1": 0.545
+   },
+   "fit_best": 0.545,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 13,
+    "last_author_share": 0.33,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3191192277",
+     "title": "Knowledge coordination via digital artefacts in highly dispersed teams",
+     "year": 2021,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3120081040",
+     "title": "When and why does a “poker face” facilitate workplace creativity?",
+     "year": 2021,
+     "sim": 0.717
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385551345",
+     "title": "A self-programming theory of perception",
+     "year": 2023,
+     "sim": 0.692
+    }
+   ]
+  },
+  {
+   "id": "A5001382659",
+   "name": "Raija Hämäläinen",
+   "institution": "University of Jyväskylä",
+   "fit": {
+    "a1": 0.481
+   },
+   "fit_best": 0.481,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 40,
+    "last_author_share": 0.54,
+    "supervises": 15,
+    "orcid_title": "Professor",
+    "note": "possible merged profile: 1 paper(s) in 1990, then none until 2004; career counted from 2004"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388195326",
+     "title": "Towards emotionally intelligent scripting: A methodological and multimodal approach to capture emotions",
+     "year": 2023,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399497292",
+     "title": "Digital environments as sites for informal workplace learning in knowledge work",
+     "year": 2024,
+     "sim": 0.744
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387954516",
+     "title": "Exploring technology readiness among Finnish university students",
+     "year": 2023,
+     "sim": 0.721
+    }
+   ]
+  },
+  {
+   "id": "A5085650804",
+   "name": "Patrick Damien Dunlop",
+   "institution": "Curtin University",
+   "fit": {
+    "a1": 0.456
+   },
+   "fit_best": 0.456,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 27,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4402014833",
+     "title": "Integrating behavior and organizational change literatures to uncover crucial psychological mechanisms underlying the adoption and maintenance of organizational change",
+     "year": 2024,
+     "sim": 0.748
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4229457720",
+     "title": "Understanding and shaping the future of work with self-determination theory",
+     "year": 2022,
+     "sim": 0.744
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3120367486",
+     "title": "Understanding orientations to participation: overcoming status differences to foster engagement in global teams",
+     "year": 2021,
+     "sim": 0.733
+    }
+   ]
+  },
+  {
+   "id": "A5076684346",
+   "name": "Brad McKenna",
+   "institution": "University of East Anglia",
+   "fit": {
+    "a1": 0.451
+   },
+   "fit_best": 0.451,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 11,
+    "last_author_share": 0.26,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4405885391",
+     "title": "Confronting and alleviating AI resistance in the workplace: An integrative review and a process framework",
+     "year": 2024,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391251844",
+     "title": "From Technology and Virtuality to “Our Digital Lives”",
+     "year": 2024,
+     "sim": 0.727
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3036403407",
+     "title": "The Influence of Personal and Professional Commitments on Digitally Disconnected Experiences",
+     "year": 2020,
+     "sim": 0.726
+    }
+   ]
+  },
+  {
+   "id": "A5090766785",
+   "name": "Bas de Boer",
+   "institution": "University of Twente",
+   "fit": {
+    "a1": 0.442
+   },
+   "fit_best": 0.442,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 15,
+    "last_author_share": 0.43,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": "possible merged profile: 4 paper(s) in 1994-2000, then none until 2017; career counted from 2017"
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3152606825",
+     "title": "Does an Ontic Whole Exist?: Conditions of Possibility and Technology Use",
+     "year": 2021,
+     "sim": 0.746
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403448984",
+     "title": "Introduction: Articulating the Phenomenological Legacy of the Philosophy of Technology",
+     "year": 2024,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3196312853",
+     "title": "Explaining multistability: postphenomenology and affordances of technologies",
+     "year": 2021,
+     "sim": 0.731
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5009616911": null,
+  "A5015254262": null
+ },
+ "n_close": 23,
+ "truth_funnel": {
+  "A5009616911": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5015254262": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

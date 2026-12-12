@@ -1,8 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:41:28Z",
+ "created": "2026-12-12T19:52:00Z",
  "settings": {
-  "pipeline_version": "2026-12-12.5",
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -22,8 +22,11 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
@@ -34,36 +37,37 @@
   "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 6,
-  "papers_read": 1972,
-  "people_scored": 128,
+  "searches": 7,
+  "whole_text_papers": 50,
+  "papers_read": 2263,
+  "people_scored": 155,
   "cost_usd": 0.0,
-  "seconds": 0.6,
+  "seconds": 1.2,
   "openalex_date": "2026-12-12",
   "from_cache": true,
   "network_calls": 0,
-  "cache_hits": 53,
+  "cache_hits": 661,
   "openalex_budget_left_usd": null,
   "papers_embedded_now": 0,
   "llm_calls": 0,
   "llm_cache_hits": 1,
   "timing": {
    "aspects": 0.0,
-   "search_done_at": 0.47,
-   "embedding_only": 0.3,
-   "search_works_embed": 0.48,
-   "score": 0.07,
-   "entities": 0.01,
-   "seniority": 0.03,
-   "network": 0.03,
+   "search_done_at": 0.44,
+   "embedding_only": 0.8,
+   "search_works_embed": 1.11,
+   "score": 0.02,
+   "entities": 0.03,
+   "seniority": 0.01,
+   "network": 0.05,
    "why_wait": 0.0
   },
   "before_year": 2025,
   "llm_answers_by_backend": {
    "claude-cli": 1
   },
-  "eval_seconds": 0.63,
-  "pipeline_sha1": "cc39976a95"
+  "eval_seconds": 1.23,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -71,9 +75,9 @@
    "label": "Discourse in IS",
    "query": "Discourse theory in information systems research examines how organizational and public discourses shape the adoption, framing, and sensemaking of new digital technologies.",
    "papers_found": 50,
-   "n_close": 48,
+   "n_close": 54,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 48 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 54 close (fit >= 0.4)"
   },
   {
    "id": "a2",
@@ -89,18 +93,18 @@
    "label": "Digital Infrastructures",
    "query": "Large-scale digital infrastructures evolve over long time spans through shifting programs, installed-base conditions, and the interplay of heterogeneous actors and technologies.",
    "papers_found": 50,
-   "n_close": 13,
+   "n_close": 16,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 13 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 16 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "E-Health Infrastructure",
    "query": "Regional and national e-health infrastructures integrate health information systems across hospitals, primary care, and municipalities, raising challenges of development, governance, and adoption.",
    "papers_found": 50,
-   "n_close": 1,
-   "thin": true,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 1 close (fit >= 0.4)"
+   "n_close": 3,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 3 close (fit >= 0.4)"
   },
   {
    "id": "a5",
@@ -156,9 +160,11 @@
    "A5086666016",
    "A5013791553",
    "A5047701892",
-   "A5045089938"
+   "A5008593714"
   ],
   "a4": [
+   "A5008593714",
+   "A5013730266",
    "A5070169373"
   ],
   "a5": [],
@@ -170,40 +176,39 @@
   ]
  },
  "top_overall": [
-  "A5004526260",
-  "A5158552131",
-  "A5061629985",
-  "A5086050070",
+  "A5008593714",
   "A5013791553",
-  "A5086655365",
-  "A5045089938",
-  "A5086666016",
+  "A5013730266",
   "A5083288170",
-  "A5019612132",
-  "A5017918303",
-  "A5036540389",
-  "A5090248730",
-  "A5047701892",
+  "A5078871043",
+  "A5003302166",
   "A5090908915",
-  "A5027623149",
   "A5067717932",
-  "A5088792789",
-  "A5009502121",
-  "A5030129212"
+  "A5061629985",
+  "A5086655365",
+  "A5019612132",
+  "A5045089938",
+  "A5004526260",
+  "A5048090738",
+  "A5158552131",
+  "A5086666016",
+  "A5075135526",
+  "A5086050070",
+  "A5017918303",
+  "A5036540389"
  ],
  "teams": {
   "supervisor": {
    "members": [
+    "A5008593714",
     "A5061629985",
-    "A5055036378",
-    "A5086050070",
-    "A5070169373"
+    "A5055036378"
    ],
    "covers": {
     "a1": "A5061629985",
     "a2": "A5055036378",
-    "a3": "A5086050070",
-    "a4": "A5070169373",
+    "a3": "A5008593714",
+    "a4": "A5008593714",
     "a6": "A5061629985"
    },
    "missing": [
@@ -212,17 +217,16 @@
   },
   "reviewer": {
    "members": [
+    "A5008593714",
     "A5061629985",
     "A5055036378",
-    "A5086050070",
-    "A5070169373",
     "A5158552131"
    ],
    "covers": {
     "a1": "A5061629985",
     "a2": "A5055036378",
-    "a3": "A5086050070",
-    "a4": "A5070169373",
+    "a3": "A5158552131",
+    "a4": "A5008593714",
     "a6": "A5061629985"
    },
    "missing": [
@@ -232,16 +236,15 @@
   },
   "collaborator": {
    "members": [
+    "A5008593714",
     "A5061629985",
-    "A5055036378",
-    "A5086050070",
-    "A5070169373"
+    "A5055036378"
    ],
    "covers": {
     "a1": "A5061629985",
     "a2": "A5055036378",
-    "a3": "A5086050070",
-    "a4": "A5070169373",
+    "a3": "A5008593714",
+    "a4": "A5008593714",
     "a6": "A5061629985"
    },
    "missing": [
@@ -253,6 +256,20 @@
   {
    "id": 1,
    "members": [
+    "A5003302166",
+    "A5004526260",
+    "A5013791553",
+    "A5069120157",
+    "A5075135526",
+    "A5078871043",
+    "A5083288170",
+    "A5158552131"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 2,
+   "members": [
     "A5022431080",
     "A5032192522",
     "A5034103394",
@@ -263,23 +280,13 @@
    "label": "Discourse in IS"
   },
   {
-   "id": 2,
+   "id": 3,
    "members": [
     "A5045089938",
     "A5053787352",
     "A5072373487",
     "A5082596542",
     "A5082636839"
-   ],
-   "label": "Discourse in IS"
-  },
-  {
-   "id": 3,
-   "members": [
-    "A5004526260",
-    "A5013791553",
-    "A5083288170",
-    "A5158552131"
    ],
    "label": "Discourse in IS"
   },
@@ -304,6 +311,15 @@
   {
    "id": 6,
    "members": [
+    "A5008593714",
+    "A5013730266",
+    "A5048090738"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 7,
+   "members": [
     "A5068432604",
     "A5088840761",
     "A5088926604"
@@ -311,7 +327,7 @@
    "label": "Discourse in IS"
   },
   {
-   "id": 7,
+   "id": 8,
    "members": [
     "A5009502121",
     "A5027623149"
@@ -319,7 +335,7 @@
    "label": "Discourse in IS"
   },
   {
-   "id": 8,
+   "id": 9,
    "members": [
     "A5066548920",
     "A5088792789"
@@ -327,7 +343,7 @@
    "label": "Discourse in IS"
   },
   {
-   "id": 9,
+   "id": 10,
    "members": [
     "A5032134541",
     "A5079630051"
@@ -335,7 +351,7 @@
    "label": "Discourse in IS"
   },
   {
-   "id": 10,
+   "id": 11,
    "members": [
     "A5047701892",
     "A5086050070"
@@ -343,7 +359,7 @@
    "label": "Digital Infrastructures"
   },
   {
-   "id": 11,
+   "id": 12,
    "members": [
     "A5036540389",
     "A5090248730"
@@ -351,7 +367,7 @@
    "label": "Digital Infrastructures"
   },
   {
-   "id": 12,
+   "id": 13,
    "members": [
     "A5017918303",
     "A5086666016"
@@ -359,7 +375,7 @@
    "label": "Discourse in IS"
   },
   {
-   "id": 13,
+   "id": 14,
    "members": [
     "A5024683800",
     "A5078807285"
@@ -367,7 +383,7 @@
    "label": "Foucauldian Discourse Analysis"
   },
   {
-   "id": 14,
+   "id": 15,
    "members": [
     "A5019659250",
     "A5033770733"
@@ -375,7 +391,7 @@
    "label": "Digital Health Policy"
   },
   {
-   "id": 15,
+   "id": 16,
    "members": [
     "A5061364021",
     "A5082619868"
@@ -383,7 +399,7 @@
    "label": "Discourse in IS"
   },
   {
-   "id": 16,
+   "id": 17,
    "members": [
     "A5067717932",
     "A5090908915"
@@ -391,7 +407,7 @@
    "label": "Digital Infrastructures"
   },
   {
-   "id": 17,
+   "id": 18,
    "members": [
     "A5035294712",
     "A5039949038"
@@ -399,60 +415,53 @@
    "label": "Foucauldian Discourse Analysis"
   },
   {
-   "id": 18,
+   "id": 19,
    "members": [
     "A5030129212"
    ],
    "label": "Discourse in IS"
   },
   {
-   "id": 19,
+   "id": 20,
    "members": [
     "A5055036378"
    ],
    "label": "Foucauldian Discourse Analysis"
   },
   {
-   "id": 20,
+   "id": 21,
    "members": [
     "A5006752368"
    ],
    "label": "Discourse in IS"
   },
   {
-   "id": 21,
+   "id": 22,
    "members": [
     "A5073401318"
    ],
    "label": "Foucauldian Discourse Analysis"
   },
   {
-   "id": 22,
+   "id": 23,
    "members": [
     "A5082828713"
    ],
    "label": "Discourse in IS"
   },
   {
-   "id": 23,
+   "id": 24,
    "members": [
     "A5028960524"
    ],
    "label": "Foucauldian Discourse Analysis"
   },
   {
-   "id": 24,
+   "id": 25,
    "members": [
     "A5066717143"
    ],
    "label": "Foucauldian Discourse Analysis"
-  },
-  {
-   "id": 25,
-   "members": [
-    "A5069120157"
-   ],
-   "label": "Discourse in IS"
   },
   {
    "id": 26,
@@ -513,9 +522,24 @@
  ],
  "coauthor_edges": [
   [
+   "A5003302166",
+   "A5008593714",
+   1
+  ],
+  [
+   "A5003302166",
+   "A5078871043",
+   2
+  ],
+  [
    "A5004526260",
    "A5013791553",
    1
+  ],
+  [
+   "A5004526260",
+   "A5078871043",
+   2
   ],
   [
    "A5004526260",
@@ -523,8 +547,33 @@
    1
   ],
   [
+   "A5008593714",
+   "A5013730266",
+   38
+  ],
+  [
+   "A5008593714",
+   "A5013791553",
+   1
+  ],
+  [
+   "A5008593714",
+   "A5048090738",
+   12
+  ],
+  [
    "A5009502121",
    "A5027623149",
+   3
+  ],
+  [
+   "A5013730266",
+   "A5048090738",
+   14
+  ],
+  [
+   "A5013791553",
+   "A5075135526",
    3
   ],
   [
@@ -723,6 +772,11 @@
    5
   ],
   [
+   "A5069120157",
+   "A5078871043",
+   1
+  ],
+  [
    "A5070471120",
    "A5087902291",
    3
@@ -758,6 +812,7 @@
     "a1": 0.892
    },
    "fit_best": 0.892,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -771,7 +826,7 @@
     "orcid_title": "Head of Department",
     "note": "possible merged profile: 1 paper(s) in 1996, then none until 2003; career counted from 2003"
    },
-   "circle": 7,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -805,6 +860,7 @@
     "a1": 0.757
    },
    "fit_best": 0.757,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -818,7 +874,7 @@
     "orcid_title": "Professor",
     "note": "possible merged profile: 1 paper(s) in 1972, then none until 1992; career counted from 1992"
    },
-   "circle": 8,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -847,11 +903,12 @@
   {
    "id": "A5009502121",
    "name": "Paul Benjamin Lowry",
-   "institution": "Queensland University of Technology",
+   "institution": "Virginia Tech",
    "fit": {
     "a1": 0.737
    },
    "fit_best": 0.737,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -865,7 +922,7 @@
     "orcid_title": "Suzanne Parker Thornhill Chair Professor and Eminent Scholar in Business Information Technology; and BIT Ph.D. Program D",
     "note": "possible merged profile: 3 paper(s) in 1982-1992, then none until 2000; career counted from 2000"
    },
-   "circle": 7,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -877,28 +934,29 @@
     },
     {
      "aspect": "a1",
-     "work_id": "W3186937019",
-     "title": "Useful Products in Information Systems Theorizing: A Discursive Formation Perspective",
-     "year": 2022,
-     "sim": 0.799
-    },
-    {
-     "aspect": "a1",
      "work_id": "W4408881382",
      "title": "The Role of Dissonant Relational Multiplexity in Information System Implementation Failures: Insights from a Grounded Theory Approach",
      "year": 2024,
      "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4382069374",
+     "title": "Cross-country determinants of citizens' e-government reuse intention: empirical evidence from Kuwait and Poland",
+     "year": 2023,
+     "sim": 0.738
     }
    ]
   },
   {
    "id": "A5030129212",
    "name": "Frida Ivarsson",
-   "institution": "Reykjavík University",
+   "institution": "University of Gothenburg",
    "fit": {
     "a1": 0.718
    },
    "fit_best": 0.718,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -912,7 +970,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 18,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -946,6 +1004,7 @@
     "a1": 0.711
    },
    "fit_best": 0.711,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -959,7 +1018,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -993,6 +1052,7 @@
     "a2": 0.709
    },
    "fit_best": 0.709,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1006,7 +1066,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 19,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -1041,6 +1101,7 @@
     "a3": 0.706
    },
    "fit_best": 0.706,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -1055,7 +1116,7 @@
     "orcid_title": "Associate Professor",
     "note": "no papers 2022-2024"
    },
-   "circle": 10,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1075,6 +1136,7 @@
     "a1": 0.695
    },
    "fit_best": 0.695,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1088,7 +1150,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -1122,6 +1184,7 @@
     "a1": 0.687
    },
    "fit_best": 0.687,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1135,7 +1198,7 @@
     "orcid_title": "Prof of Man & Organization Studies",
     "note": null
    },
-   "circle": 8,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -1170,6 +1233,7 @@
     "a3": 0.678
    },
    "fit_best": 0.678,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -1184,7 +1248,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 3,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1205,6 +1269,7 @@
     "a6": 0.507
    },
    "fit_best": 0.673,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a6"
@@ -1254,6 +1319,7 @@
     "a6": 0.467
    },
    "fit_best": 0.66,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a6"
@@ -1302,6 +1368,7 @@
     "a1": 0.645
    },
    "fit_best": 0.645,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1350,6 +1417,7 @@
     "a3": 0.475
    },
    "fit_best": 0.641,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3"
@@ -1364,7 +1432,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 2,
+   "circle": 3,
    "conflict": null,
    "evidence": [
     {
@@ -1385,6 +1453,7 @@
     "a3": 0.441
    },
    "fit_best": 0.627,
+   "whole_rank": 18,
    "aspects_covered": [
     "a1",
     "a3"
@@ -1396,10 +1465,10 @@
     "recent_papers": 5,
     "last_author_share": 0.33,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor Information Systems",
     "note": null
    },
-   "circle": 3,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1418,10 +1487,10 @@
     },
     {
      "aspect": "a1",
-     "work_id": "W3092518658",
-     "title": "PATTERNS OF INTERACTION: MAKING SENSE OF DIGITALIZATION IN INCUMBENT FIRMS",
-     "year": 2020,
-     "sim": 0.786
+     "work_id": "W4220768304",
+     "title": "Familiarity with digital twin totality: Exploring the relation and perception of affordances through a Heideggerian perspective",
+     "year": 2022,
+     "sim": 0.783
     }
    ]
   },
@@ -1434,6 +1503,7 @@
     "a3": 0.516
    },
    "fit_best": 0.625,
+   "whole_rank": 13,
    "aspects_covered": [
     "a1",
     "a3"
@@ -1448,7 +1518,7 @@
     "orcid_title": "Professor",
     "note": null
    },
-   "circle": 3,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1483,6 +1553,7 @@
     "a3": 0.615
    },
    "fit_best": 0.615,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -1497,7 +1568,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 1,
    "conflict": null,
    "evidence": [
     {
@@ -1524,6 +1595,54 @@
    ]
   },
   {
+   "id": "A5075135526",
+   "name": "Lars Erik Kjekshus",
+   "institution": "University of Oslo",
+   "fit": {
+    "a1": 0.6
+   },
+   "fit_best": 0.6,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 29,
+    "recent_papers": 7,
+    "last_author_share": 0.14,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3216877917",
+     "title": "The Institutional Logic of Digitalism",
+     "year": 2021,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3168464192",
+     "title": "The Institutional Logic of Digitalism: Exploring The Aftermath of Large-Scale Technology In Healthcare Organisations",
+     "year": 2021,
+     "sim": 0.78
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402126074",
+     "title": "Competing institutional logics in healthcare organizations: theorising digitalism",
+     "year": 2024,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
    "id": "A5019612132",
    "name": "Sara Nyhlén",
    "institution": "Mid Sweden University",
@@ -1532,6 +1651,7 @@
     "a6": 0.432
    },
    "fit_best": 0.598,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a6"
@@ -1573,6 +1693,56 @@
    ]
   },
   {
+   "id": "A5078871043",
+   "name": "Margunn Aanestad",
+   "institution": "University of Oslo",
+   "fit": {
+    "a1": 0.594,
+    "a3": 0.437
+   },
+   "fit_best": 0.594,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 26,
+    "recent_papers": 8,
+    "last_author_share": 0.4,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4405165657",
+     "title": "Digital Technologies and the Advancement of Social Justice: A Framework and Agenda",
+     "year": 2024,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3024136136",
+     "title": "Infrastructural Tuning in Public-Private Partnerships",
+     "year": 2020,
+     "sim": 0.747
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3127125534",
+     "title": "Digital Transformation through Collaborative Platformization: A Study of Incumbent-Entrepreneur Relations",
+     "year": 2021,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
    "id": "A5036540389",
    "name": "Tony Cornford",
    "institution": "London School of Economics and Political Science",
@@ -1581,6 +1751,7 @@
     "a3": 0.583
    },
    "fit_best": 0.583,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -1595,7 +1766,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1630,6 +1801,7 @@
     "a3": 0.583
    },
    "fit_best": 0.583,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -1644,7 +1816,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -1678,6 +1850,7 @@
     "a2": 0.581
    },
    "fit_best": 0.581,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1691,7 +1864,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 2 paper(s) in 2003, then none until 2011; career counted from 2011"
    },
-   "circle": 21,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -1726,6 +1899,7 @@
     "a3": 0.519
    },
    "fit_best": 0.555,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3"
@@ -1740,7 +1914,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -1767,6 +1941,54 @@
    ]
   },
   {
+   "id": "A5048090738",
+   "name": "Hajar Mozaffar",
+   "institution": "University of Edinburgh",
+   "fit": {
+    "a1": 0.535
+   },
+   "fit_best": 0.535,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Senior Lecturer in Innovation",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401919652",
+     "title": "Extending the process frontier of digital transformation: A flow‐oriented perspective",
+     "year": 2024,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3122015094",
+     "title": "The online community knowledge flows: distance and direction",
+     "year": 2021,
+     "sim": 0.755
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3186667911",
+     "title": "Interorganizational Knowledge Sharing to Establish Digital Health Learning Ecosystems: Qualitative Evaluation of a National Digital Health Transformation Program in England",
+     "year": 2021,
+     "sim": 0.739
+    }
+   ]
+  },
+  {
    "id": "A5078807285",
    "name": "Ana Carolina Neves Dias",
    "institution": "Universidade Federal de Juiz de Fora",
@@ -1774,6 +1996,7 @@
     "a2": 0.533
    },
    "fit_best": 0.533,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1787,7 +2010,7 @@
     "orcid_title": "Revisão de Textos",
     "note": null
    },
-   "circle": 13,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -1821,6 +2044,7 @@
     "a6": 0.526
    },
    "fit_best": 0.526,
+   "whole_rank": null,
    "aspects_covered": [
     "a6"
    ],
@@ -1834,7 +2058,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 14,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -1855,6 +2079,7 @@
     "a3": 0.519
    },
    "fit_best": 0.519,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -1869,7 +2094,7 @@
     "orcid_title": "Associate Teaching Professor",
     "note": null
    },
-   "circle": 12,
+   "circle": 13,
    "conflict": null,
    "evidence": [
     {
@@ -1888,10 +2113,62 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4225525915",
-     "title": "Infrastructures of Time: An Introduction to Hardwired Temporalities",
-     "year": 2021,
-     "sim": 0.765
+     "work_id": "W4307068510",
+     "title": "Film as the First Universal Data Medium",
+     "year": 2022,
+     "sim": 0.636
+    }
+   ]
+  },
+  {
+   "id": "A5008593714",
+   "name": "Robin Williams",
+   "institution": "University of Edinburgh",
+   "fit": {
+    "a1": 0.509,
+    "a3": 0.482,
+    "a4": 0.467
+   },
+   "fit_best": 0.509,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1978,
+    "career_years": 46,
+    "recent_papers": 44,
+    "last_author_share": 0.46,
+    "supervises": 5,
+    "orcid_title": "Director",
+    "note": "possible merged profile: 1 paper(s) in 1952, then none until 1978; career counted from 1978"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4403011324",
+     "title": "Governance by information infrastructures: Origins and evolution of the concept",
+     "year": 2024,
+     "sim": 0.78
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4391735798",
+     "title": "Preface",
+     "year": 2024,
+     "sim": 0.75
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4405381551",
+     "title": "Implementing integrated care infrastructure: A longitudinal study on the interplay of policies, interorganizational arrangements and interoperability in NHS England",
+     "year": 2024,
+     "sim": 0.75
     }
    ]
   },
@@ -1903,6 +2180,7 @@
     "a2": 0.504
    },
    "fit_best": 0.504,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1916,7 +2194,7 @@
     "orcid_title": "Professor of Archaeology",
     "note": "possible merged profile: 1 paper(s) in 1970, then none until 1986; career counted from 1986"
    },
-   "circle": 23,
+   "circle": 24,
    "conflict": null,
    "evidence": [
     {
@@ -1951,6 +2229,7 @@
     "a3": 0.504
    },
    "fit_best": 0.504,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a1"
@@ -1965,7 +2244,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 10,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1994,11 +2273,12 @@
   {
    "id": "A5066717143",
    "name": "Elías José Palti",
-   "institution": "National University of Quilmes",
+   "institution": "Universidad de Buenos Aires",
    "fit": {
     "a2": 0.503
    },
    "fit_best": 0.503,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2012,7 +2292,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 24,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -2047,6 +2327,7 @@
     "a3": 0.472
    },
    "fit_best": 0.472,
+   "whole_rank": 19,
    "aspects_covered": [
     "a3",
     "a1"
@@ -2058,10 +2339,10 @@
     "recent_papers": 4,
     "last_author_share": 0.57,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Course Tutor, Inclusive Leadership",
     "note": null
    },
-   "circle": 16,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -2088,6 +2369,56 @@
    ]
   },
   {
+   "id": "A5013730266",
+   "name": "Kathrin M. Cresswell",
+   "institution": "University of Edinburgh",
+   "fit": {
+    "a1": 0.403,
+    "a4": 0.467
+   },
+   "fit_best": 0.467,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 35,
+    "last_author_share": 0.15,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4405381551",
+     "title": "Implementing integrated care infrastructure: A longitudinal study on the interplay of policies, interorganizational arrangements and interoperability in NHS England",
+     "year": 2024,
+     "sim": 0.75
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283463961",
+     "title": "Socio-Organizational Dimensions: The Key to Advancing the Shared Care Record Agenda in Health and Social Care",
+     "year": 2023,
+     "sim": 0.737
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4390775783",
+     "title": "Opportunities and challenges of promoting integrated care through digitalisation–Learning lessons from large-scale national programmes in England",
+     "year": 2024,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
    "id": "A5089150019",
    "name": "Vivien Burr",
    "institution": "University of Huddersfield",
@@ -2095,6 +2426,7 @@
     "a2": 0.466
    },
    "fit_best": 0.466,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2142,6 +2474,7 @@
     "a2": 0.457
    },
    "fit_best": 0.457,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2155,7 +2488,7 @@
     "orcid_title": "Professor",
     "note": null
    },
-   "circle": 17,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -2189,6 +2522,7 @@
     "a2": 0.447
    },
    "fit_best": 0.447,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2229,6 +2563,56 @@
    ]
   },
   {
+   "id": "A5003302166",
+   "name": "Miria Grisot",
+   "institution": "University of Oslo",
+   "fit": {
+    "a1": 0.44,
+    "a3": 0.417
+   },
+   "fit_best": 0.44,
+   "whole_rank": 15,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 10,
+    "last_author_share": 0.53,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3081368219",
+     "title": "Effectual tactics in digital intrapreneurship: A process model",
+     "year": 2020,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3024136136",
+     "title": "Infrastructural Tuning in Public-Private Partnerships",
+     "year": 2020,
+     "sim": 0.747
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3040490176",
+     "title": "Data Curation as Governance Practice",
+     "year": 2020,
+     "sim": 0.724
+    }
+   ]
+  },
+  {
    "id": "A5070169373",
    "name": "Jarmo Reponen",
    "institution": "Oulu University Hospital",
@@ -2236,6 +2620,7 @@
     "a4": 0.439
    },
    "fit_best": 0.439,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2283,6 +2668,7 @@
     "a2": 0.437
    },
    "fit_best": 0.437,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2296,7 +2682,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -2330,6 +2716,7 @@
     "a2": 0.425
    },
    "fit_best": 0.425,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2343,7 +2730,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -2372,12 +2759,13 @@
   {
    "id": "A5067717932",
    "name": "Eleni Papadonikolaki",
-   "institution": "Delft University of Technology",
+   "institution": "University College London",
    "fit": {
     "a1": 0.423,
     "a3": 0.414
    },
    "fit_best": 0.423,
+   "whole_rank": 19,
    "aspects_covered": [
     "a1",
     "a3"
@@ -2389,10 +2777,10 @@
     "recent_papers": 40,
     "last_author_share": 0.41,
     "supervises": 5,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor and Head of Section",
     "note": null
    },
-   "circle": 16,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -2421,8 +2809,25 @@
  ],
  "truth_ranks": {
   "A5086955127": null,
-  "A5013791553": 5,
-  "A5004526260": 1
+  "A5013791553": 2,
+  "A5004526260": 13
  },
- "n_close": 62
+ "n_close": 68,
+ "truth_funnel": {
+  "A5086955127": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5013791553": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5004526260": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": false
+  }
+ }
 }

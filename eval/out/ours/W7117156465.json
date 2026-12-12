@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:15:32Z",
+ "created": "2026-12-12T19:51:41Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 2246,
-  "people_scored": 120,
-  "cost_usd": 0.0123,
-  "seconds": 117.8,
+  "searches": 6,
+  "whole_text_papers": 49,
+  "papers_read": 2514,
+  "people_scored": 137,
+  "cost_usd": 0.0,
+  "seconds": 1.2,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 78,
-  "cache_hits": 0,
-  "openalex_budget_left_usd": 0.6867,
-  "papers_embedded_now": 2237,
-  "llm_calls": 5,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 814,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 8.15,
-   "search": 8.59,
-   "embed_part": 93.21,
-   "works_and_embed": 95.43,
+   "aspects": 0.0,
+   "search_done_at": 0.74,
+   "embedding_only": 0.65,
+   "search_works_embed": 0.96,
    "score": 0.02,
-   "entities": 1.0,
-   "seniority": 4.41,
-   "network": 0.18,
-   "why": 0.0
+   "entities": 0.07,
+   "seniority": 0.04,
+   "network": 0.1,
+   "why_wait": 0.0
   },
   "before_year": 2025,
-  "eval_seconds": 118.03,
-  "pipeline_sha1": "4f2f77223e"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 1.2,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,9 +75,9 @@
    "label": "Machine Learning Generated Variables",
    "query": "Machine learning models are increasingly used to extract variables from text, images, and other unstructured data for downstream econometric analysis, yet prediction errors in these generated variables can bias estimates and distort inference.",
    "papers_found": 49,
-   "n_close": 31,
+   "n_close": 41,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 49 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 31 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 49 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 41 close (fit >= 0.4)"
   },
   {
    "id": "a2",
@@ -77,7 +86,7 @@
    "papers_found": 50,
    "n_close": 21,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 21 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 21 close (fit >= 0.4)"
   },
   {
    "id": "a3",
@@ -86,16 +95,16 @@
    "papers_found": 50,
    "n_close": 26,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 26 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 26 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "Prediction-Powered Inference",
    "query": "We develop methods that combine a small set of gold-standard labeled data with abundant machine learning predictions to debias estimates and construct valid confidence intervals, in the spirit of prediction-powered and semi-supervised inference.",
    "papers_found": 50,
-   "n_close": 40,
+   "n_close": 47,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 40 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 47 close (fit >= 0.4)"
   },
   {
    "id": "a5",
@@ -104,7 +113,7 @@
    "papers_found": 50,
    "n_close": 6,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 6 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 6 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -167,36 +176,37 @@
  },
  "top_overall": [
   "A5032589324",
+  "A5020868614",
   "A5061331093",
+  "A5032482329",
   "A5136033753",
   "A5044176523",
   "A5078000016",
-  "A5015190140",
-  "A5020868614",
   "A5068007439",
-  "A5000162562",
-  "A5039253688",
-  "A5082384975",
-  "A5032482329",
-  "A5045046961",
-  "A5025940525",
-  "A5002730429",
-  "A5019661690",
-  "A5060167568",
-  "A5015949165",
   "A5015326615",
+  "A5045046961",
+  "A5015190140",
+  "A5039253688",
+  "A5011749347",
+  "A5068098596",
+  "A5002575847",
+  "A5019661690",
+  "A5058102069",
+  "A5063345981",
+  "A5074825066",
   "A5022723546"
  ],
  "teams": {
   "supervisor": {
    "members": [
     "A5032589324",
+    "A5035521253",
     "A5012666416"
    ],
    "covers": {
     "a1": "A5032589324",
     "a2": "A5032589324",
-    "a3": "A5032589324",
+    "a3": "A5035521253",
     "a4": "A5032589324",
     "a5": "A5012666416"
    },
@@ -205,15 +215,16 @@
   "reviewer": {
    "members": [
     "A5032589324",
+    "A5035521253",
+    "A5032482329",
     "A5012666416",
-    "A5061331093",
     "A5136033753"
    ],
    "covers": {
     "a1": "A5032589324",
     "a2": "A5032589324",
-    "a3": "A5061331093",
-    "a4": "A5061331093",
+    "a3": "A5035521253",
+    "a4": "A5032482329",
     "a5": "A5012666416"
    },
    "missing": [],
@@ -222,13 +233,15 @@
   "collaborator": {
    "members": [
     "A5032589324",
+    "A5035521253",
+    "A5032482329",
     "A5012666416"
    ],
    "covers": {
     "a1": "A5032589324",
     "a2": "A5032589324",
-    "a3": "A5032589324",
-    "a4": "A5032589324",
+    "a3": "A5035521253",
+    "a4": "A5032482329",
     "a5": "A5012666416"
    },
    "missing": []
@@ -247,7 +260,7 @@
     "A5103116788",
     "A5110208713"
    ],
-   "label": null
+   "label": "Measurement Error Inference"
   },
   {
    "id": 2,
@@ -261,7 +274,7 @@
     "A5089429866",
     "A5101906042"
    ],
-   "label": "University of Washington"
+   "label": "Prediction-Powered Inference"
   },
   {
    "id": 3,
@@ -273,7 +286,7 @@
     "A5049812527",
     "A5072495084"
    ],
-   "label": null
+   "label": "Prediction-Powered Inference"
   },
   {
    "id": 4,
@@ -284,7 +297,7 @@
     "A5086975125",
     "A5101445344"
    ],
-   "label": null
+   "label": "Robust Optimization"
   },
   {
    "id": 5,
@@ -295,7 +308,7 @@
     "A5055033421",
     "A5130381508"
    ],
-   "label": null
+   "label": "Prediction-Powered Inference"
   },
   {
    "id": 6,
@@ -305,7 +318,7 @@
     "A5078000016",
     "A5136033753"
    ],
-   "label": null
+   "label": "Machine Learning Generated Variables"
   },
   {
    "id": 7,
@@ -315,7 +328,7 @@
     "A5072849868",
     "A5082213199"
    ],
-   "label": "Wrocław University of Science and Technology"
+   "label": "Robust Optimization"
   },
   {
    "id": 8,
@@ -325,7 +338,7 @@
     "A5061331093",
     "A5068007439"
    ],
-   "label": "Stanford University"
+   "label": "Prediction-Powered Inference"
   },
   {
    "id": 9,
@@ -335,162 +348,190 @@
     "A5029123069",
     "A5044274253"
    ],
-   "label": null
+   "label": "Robust Optimization"
   },
   {
    "id": 10,
+   "members": [
+    "A5002575847",
+    "A5058102069",
+    "A5063345981",
+    "A5074825066"
+   ],
+   "label": "Machine Learning Generated Variables"
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5034148005",
+    "A5057464580",
+    "A5063350327",
+    "A5064659680"
+   ],
+   "label": "Machine Learning Generated Variables"
+  },
+  {
+   "id": 12,
    "members": [
     "A5000630110",
     "A5004673415",
     "A5053536156"
    ],
-   "label": "Centre National de la Recherche Scientifique"
+   "label": "Prediction-Powered Inference"
   },
   {
-   "id": 11,
+   "id": 13,
    "members": [
     "A5006713595",
     "A5012481605",
     "A5038212603"
    ],
-   "label": null
-  },
-  {
-   "id": 12,
-   "members": [
-    "A5017502760",
-    "A5082363368"
-   ],
-   "label": "Nazi Boni University"
-  },
-  {
-   "id": 13,
-   "members": [
-    "A5015949165",
-    "A5082384975"
-   ],
-   "label": "University of Southern California"
+   "label": "Machine Learning Generated Variables"
   },
   {
    "id": 14,
    "members": [
-    "A5013952864",
-    "A5036125007"
+    "A5017502760",
+    "A5082363368"
    ],
-   "label": "Indiana University Bloomington"
+   "label": "Robust Optimization"
   },
   {
    "id": 15,
    "members": [
-    "A5008516941",
-    "A5060167568"
+    "A5015949165",
+    "A5082384975"
    ],
-   "label": "Bank of England"
+   "label": "Machine Learning Generated Variables"
   },
   {
    "id": 16,
    "members": [
-    "A5010567064",
-    "A5054244566"
+    "A5013952864",
+    "A5036125007"
    ],
-   "label": "Imperial College London"
+   "label": "Measurement Error Inference"
   },
   {
    "id": 17,
    "members": [
-    "A5012666416",
-    "A5012667390"
+    "A5008516941",
+    "A5060167568"
    ],
-   "label": null
+   "label": "Machine Learning Generated Variables"
   },
   {
    "id": 18,
    "members": [
-    "A5050660899",
-    "A5082044822"
+    "A5010567064",
+    "A5054244566"
    ],
-   "label": null
+   "label": "Robust Optimization"
   },
   {
    "id": 19,
    "members": [
-    "A5034347097",
-    "A5044246594"
+    "A5011749347",
+    "A5068098596"
    ],
-   "label": null
+   "label": "Prediction-Powered Inference"
   },
   {
    "id": 20,
    "members": [
-    "A5067206764",
-    "A5103146308"
+    "A5012666416",
+    "A5012667390"
    ],
-   "label": null
+   "label": "Online Review Analytics"
   },
   {
    "id": 21,
    "members": [
-    "A5022520503",
-    "A5029105431"
+    "A5050660899",
+    "A5082044822"
    ],
-   "label": "Consejo Nacional de Investigaciones Científicas y Técnicas"
+   "label": "Online Review Analytics"
   },
   {
    "id": 22,
    "members": [
-    "A5006027723",
-    "A5036761076"
+    "A5034347097",
+    "A5044246594"
    ],
-   "label": "Argonne National Laboratory"
+   "label": "Measurement Error Inference"
   },
   {
    "id": 23,
    "members": [
-    "A5004028534"
+    "A5067206764",
+    "A5103146308"
    ],
-   "label": null
+   "label": "Measurement Error Inference"
   },
   {
    "id": 24,
    "members": [
-    "A5003865135"
+    "A5022520503",
+    "A5029105431"
    ],
-   "label": null
+   "label": "Machine Learning Generated Variables"
   },
   {
    "id": 25,
    "members": [
-    "A5028945060"
+    "A5006027723",
+    "A5036761076"
    ],
-   "label": null
+   "label": "Robust Optimization"
   },
   {
    "id": 26,
    "members": [
-    "A5070146233"
+    "A5004028534"
    ],
-   "label": null
+   "label": "Robust Optimization"
   },
   {
    "id": 27,
    "members": [
-    "A5062418507"
+    "A5003865135"
    ],
-   "label": null
+   "label": "Measurement Error Inference"
   },
   {
    "id": 28,
    "members": [
-    "A5006922046"
+    "A5028945060"
    ],
-   "label": null
+   "label": "Prediction-Powered Inference"
   },
   {
    "id": 29,
    "members": [
+    "A5070146233"
+   ],
+   "label": "Machine Learning Generated Variables"
+  },
+  {
+   "id": 30,
+   "members": [
+    "A5062418507"
+   ],
+   "label": "Online Review Analytics"
+  },
+  {
+   "id": 31,
+   "members": [
+    "A5006922046"
+   ],
+   "label": "Online Review Analytics"
+  },
+  {
+   "id": 32,
+   "members": [
     "A5055653945"
    ],
-   "label": null
+   "label": "Robust Optimization"
   }
  ],
  "coauthor_edges": [
@@ -555,6 +596,21 @@
    5
   ],
   [
+   "A5002575847",
+   "A5058102069",
+   5
+  ],
+  [
+   "A5002575847",
+   "A5063345981",
+   2
+  ],
+  [
+   "A5002575847",
+   "A5074825066",
+   5
+  ],
+  [
    "A5002730429",
    "A5039253688",
    3
@@ -598,6 +654,11 @@
    "A5010567064",
    "A5054244566",
    4
+  ],
+  [
+   "A5011749347",
+   "A5068098596",
+   17
   ],
   [
    "A5012382150",
@@ -875,6 +936,21 @@
    3
   ],
   [
+   "A5034148005",
+   "A5057464580",
+   3
+  ],
+  [
+   "A5034148005",
+   "A5063350327",
+   7
+  ],
+  [
+   "A5034148005",
+   "A5064659680",
+   7
+  ],
+  [
    "A5034234826",
    "A5101906042",
    1
@@ -975,9 +1051,39 @@
    3
   ],
   [
+   "A5057464580",
+   "A5063350327",
+   7
+  ],
+  [
+   "A5057464580",
+   "A5064659680",
+   6
+  ],
+  [
+   "A5058102069",
+   "A5063345981",
+   21
+  ],
+  [
+   "A5058102069",
+   "A5074825066",
+   3
+  ],
+  [
    "A5061331093",
    "A5068007439",
    7
+  ],
+  [
+   "A5063345981",
+   "A5074825066",
+   2
+  ],
+  [
+   "A5063350327",
+   "A5064659680",
+   13
   ],
   [
    "A5067206764",
@@ -1033,6 +1139,7 @@
     "a4": 0.558
    },
    "fit_best": 0.83,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3",
@@ -1078,13 +1185,14 @@
   {
    "id": "A5044176523",
    "name": "Stephen E. Hansen",
-   "institution": "Center for Economic and Policy Research",
+   "institution": "Centre for Economic Policy Research",
    "fit": {
     "a1": 0.83,
     "a2": 0.458,
     "a4": 0.532
    },
    "fit_best": 0.83,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4",
@@ -1097,7 +1205,7 @@
     "recent_papers": 12,
     "last_author_share": 0.1,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
    "circle": 6,
@@ -1119,10 +1227,10 @@
     },
     {
      "aspect": "a2",
-     "work_id": "W4399170610",
-     "title": "Inference for Regression with Variables Generated from Unstructured Data",
-     "year": 2024,
-     "sim": 0.679
+     "work_id": "W3184071321",
+     "title": "Hamiltonian Monte Carlo for Regression with High-Dimensional Categorical Data",
+     "year": 2021,
+     "sim": 0.665
     }
    ]
   },
@@ -1136,6 +1244,7 @@
     "a4": 0.532
    },
    "fit_best": 0.83,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4",
@@ -1170,10 +1279,10 @@
     },
     {
      "aspect": "a2",
-     "work_id": "W4399170610",
-     "title": "Inference for Regression with Variables Generated from Unstructured Data",
-     "year": 2024,
-     "sim": 0.679
+     "work_id": "W3184071321",
+     "title": "Hamiltonian Monte Carlo for Regression with High-Dimensional Categorical Data",
+     "year": 2021,
+     "sim": 0.665
     }
    ]
   },
@@ -1187,6 +1296,7 @@
     "a4": 0.532
    },
    "fit_best": 0.83,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4",
@@ -1236,6 +1346,7 @@
     "a3": 0.829
    },
    "fit_best": 0.829,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1283,6 +1394,7 @@
     "a3": 0.829
    },
    "fit_best": 0.829,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1293,7 +1405,7 @@
     "recent_papers": 14,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "dr hab. inż.",
     "note": null
    },
    "circle": 7,
@@ -1332,6 +1444,7 @@
     "a4": 0.438
    },
    "fit_best": 0.789,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1381,6 +1494,7 @@
     "a3": 0.78
    },
    "fit_best": 0.78,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1388,10 +1502,10 @@
    "seniority": {
     "first_year": 2010,
     "career_years": 14,
-    "recent_papers": 30,
-    "last_author_share": 0.07,
+    "recent_papers": 35,
+    "last_author_share": 0.11,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 7,
@@ -1423,11 +1537,12 @@
   {
    "id": "A5072849868",
    "name": "Michael Hartisch",
-   "institution": "University of Passau",
+   "institution": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
    "fit": {
     "a3": 0.78
    },
    "fit_best": 0.78,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1436,9 +1551,9 @@
     "first_year": 2010,
     "career_years": 14,
     "recent_papers": 22,
-    "last_author_share": 0.59,
+    "last_author_share": 0.57,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Postdoc",
     "note": null
    },
    "circle": 7,
@@ -1475,6 +1590,7 @@
     "a3": 0.763
    },
    "fit_best": 0.763,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1485,10 +1601,10 @@
     "recent_papers": 10,
     "last_author_share": 0.07,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Enseignant chercheur",
     "note": null
    },
-   "circle": 12,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -1522,6 +1638,7 @@
     "a3": 0.763
    },
    "fit_best": 0.763,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1535,7 +1652,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -1569,6 +1686,7 @@
     "a3": 0.72
    },
    "fit_best": 0.72,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1577,12 +1695,12 @@
     "first_year": 2011,
     "career_years": 13,
     "recent_papers": 17,
-    "last_author_share": 0.43,
+    "last_author_share": 0.47,
     "supervises": 4,
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2005, then none until 2011; career counted from 2011"
    },
-   "circle": 23,
+   "circle": 26,
    "conflict": null,
    "evidence": [
     {
@@ -1617,6 +1735,7 @@
     "a4": 0.504
    },
    "fit_best": 0.719,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -1631,7 +1750,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -1665,6 +1784,7 @@
     "a2": 0.717
    },
    "fit_best": 0.717,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1673,12 +1793,12 @@
     "first_year": 2004,
     "career_years": 20,
     "recent_papers": 30,
-    "last_author_share": 0.47,
+    "last_author_share": 0.41,
     "supervises": 5,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 14,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -1712,6 +1832,7 @@
     "a2": 0.717
    },
    "fit_best": 0.717,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1719,13 +1840,13 @@
    "seniority": {
     "first_year": 2012,
     "career_years": 12,
-    "recent_papers": 30,
-    "last_author_share": 0.07,
+    "recent_papers": 33,
+    "last_author_share": 0.05,
     "supervises": 1,
     "orcid_title": null,
     "note": null
    },
-   "circle": 14,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
@@ -1760,6 +1881,7 @@
     "a4": 0.688
    },
    "fit_best": 0.688,
+   "whole_rank": 3,
    "aspects_covered": [
     "a4",
     "a1"
@@ -1771,7 +1893,7 @@
     "recent_papers": 13,
     "last_author_share": 0.35,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Postdoctoral Fellow",
     "note": null
    },
    "circle": 3,
@@ -1809,6 +1931,7 @@
     "a4": 0.674
    },
    "fit_best": 0.674,
+   "whole_rank": 17,
    "aspects_covered": [
     "a4",
     "a1"
@@ -1820,7 +1943,7 @@
     "recent_papers": 27,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "CEO",
     "note": null
    },
    "circle": 3,
@@ -1858,6 +1981,7 @@
     "a4": 0.671
    },
    "fit_best": 0.671,
+   "whole_rank": 17,
    "aspects_covered": [
     "a4",
     "a1"
@@ -1866,10 +1990,10 @@
    "seniority": {
     "first_year": 2018,
     "career_years": 6,
-    "recent_papers": 30,
-    "last_author_share": 0.13,
+    "recent_papers": 31,
+    "last_author_share": 0.1,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
    "circle": 3,
@@ -1901,12 +2025,13 @@
   {
    "id": "A5002730429",
    "name": "Suyash Gupta",
-   "institution": "University of Oregon",
+   "institution": "Stanford University",
    "fit": {
     "a3": 0.454,
     "a4": 0.656
    },
    "fit_best": 0.656,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3"
@@ -1916,9 +2041,9 @@
     "first_year": 2011,
     "career_years": 13,
     "recent_papers": 12,
-    "last_author_share": 0.07,
+    "last_author_share": 0.06,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
    "circle": 8,
@@ -1957,6 +2082,7 @@
     "a4": 0.656
    },
    "fit_best": 0.656,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1",
@@ -2009,6 +2135,7 @@
     "a4": 0.656
    },
    "fit_best": 0.656,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -2020,7 +2147,7 @@
     "first_year": 2007,
     "career_years": 17,
     "recent_papers": 23,
-    "last_author_share": 0.37,
+    "last_author_share": 0.42,
     "supervises": 4,
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2001, then none until 2007; career counted from 2007"
@@ -2061,6 +2188,7 @@
     "a4": 0.656
    },
    "fit_best": 0.656,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1",
@@ -2110,6 +2238,7 @@
     "a3": 0.655
    },
    "fit_best": 0.655,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2158,6 +2287,7 @@
     "a4": 0.425
    },
    "fit_best": 0.653,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -2172,7 +2302,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -2201,13 +2331,14 @@
   {
    "id": "A5000162562",
    "name": "Jean Pauphilet",
-   "institution": "École Polytechnique Fédérale de Lausanne",
+   "institution": "London Business School",
    "fit": {
     "a1": 0.418,
     "a3": 0.642,
     "a4": 0.513
    },
    "fit_best": 0.642,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4",
@@ -2220,7 +2351,7 @@
     "recent_papers": 14,
     "last_author_share": 0.4,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
    "circle": 9,
@@ -2252,12 +2383,13 @@
   {
    "id": "A5025940525",
    "name": "Dimitris Bertsimas",
-   "institution": "Dynamic Ideas (United States)",
+   "institution": "Massachusetts Institute of Technology",
    "fit": {
     "a3": 0.641,
     "a4": 0.47
    },
    "fit_best": 0.641,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a4"
@@ -2266,10 +2398,10 @@
    "seniority": {
     "first_year": 1988,
     "career_years": 36,
-    "recent_papers": 30,
-    "last_author_share": 0.07,
-    "supervises": 2,
-    "orcid_title": null,
+    "recent_papers": 93,
+    "last_author_share": 0.11,
+    "supervises": 5,
+    "orcid_title": "Vice Provost; Associate Dean",
     "note": null
    },
    "circle": 9,
@@ -2301,11 +2433,12 @@
   {
    "id": "A5003865135",
    "name": "Linda Nab",
-   "institution": "University Medical Center Utrecht",
+   "institution": "Leiden University Medical Center",
    "fit": {
     "a2": 0.637
    },
    "fit_best": 0.637,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2316,10 +2449,10 @@
     "recent_papers": 23,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 24,
+   "circle": 27,
    "conflict": null,
    "evidence": [
     {
@@ -2353,6 +2486,7 @@
     "a1": 0.635
    },
    "fit_best": 0.635,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -2366,7 +2500,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 15,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -2401,6 +2535,7 @@
     "a4": 0.635
    },
    "fit_best": 0.635,
+   "whole_rank": 17,
    "aspects_covered": [
     "a4",
     "a1"
@@ -2450,6 +2585,7 @@
     "a4": 0.45
    },
    "fit_best": 0.635,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a4"
@@ -2464,7 +2600,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 15,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -2498,6 +2634,7 @@
     "a4": 0.632
    },
    "fit_best": 0.632,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2545,6 +2682,7 @@
     "a4": 0.632
    },
    "fit_best": 0.632,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2552,9 +2690,9 @@
    "seniority": {
     "first_year": 2001,
     "career_years": 23,
-    "recent_papers": 30,
-    "last_author_share": 0.5,
-    "supervises": 5,
+    "recent_papers": 40,
+    "last_author_share": 0.56,
+    "supervises": 16,
     "orcid_title": null,
     "note": null
    },
@@ -2587,13 +2725,14 @@
   {
    "id": "A5020868614",
    "name": "Jeffrey T. Leek",
-   "institution": "University of Washington",
+   "institution": "Fred Hutch Cancer Center",
    "fit": {
     "a1": 0.629,
     "a2": 0.433,
     "a4": 0.554
    },
    "fit_best": 0.629,
+   "whole_rank": 4,
    "aspects_covered": [
     "a1",
     "a4",
@@ -2643,6 +2782,7 @@
     "a2": 0.628
    },
    "fit_best": 0.628,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2653,7 +2793,7 @@
     "recent_papers": 11,
     "last_author_share": 0.19,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
    "circle": 1,
@@ -2685,11 +2825,12 @@
   {
    "id": "A5072724343",
    "name": "Victor Kipnis",
-   "institution": "National Institutes of Health",
+   "institution": "National Cancer Institute",
    "fit": {
     "a2": 0.606
    },
    "fit_best": 0.606,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2738,6 +2879,7 @@
     "a4": 0.48
    },
    "fit_best": 0.589,
+   "whole_rank": 4,
    "aspects_covered": [
     "a1",
     "a4"
@@ -2747,9 +2889,9 @@
     "first_year": 2006,
     "career_years": 18,
     "recent_papers": 30,
-    "last_author_share": 0.53,
-    "supervises": 4,
-    "orcid_title": null,
+    "last_author_share": 0.43,
+    "supervises": 5,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 2,
@@ -2787,6 +2929,7 @@
     "a2": 0.589
    },
    "fit_best": 0.589,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1"
@@ -2828,13 +2971,164 @@
    ]
   },
   {
+   "id": "A5002575847",
+   "name": "Angelina Wang",
+   "institution": "Princeton University",
+   "fit": {
+    "a1": 0.568,
+    "a4": 0.453
+   },
+   "fit_best": 0.568,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 14,
+    "last_author_share": 0.05,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3130912008",
+     "title": "A Technical and Normative Investigation of Social Bias Amplification",
+     "year": 2021,
+     "sim": 0.786
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4389676498",
+     "title": "Against Predictive Optimization: On the Legitimacy of Decision-making Algorithms That Optimize Predictive Accuracy",
+     "year": 2024,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390871840",
+     "title": "Overwriting Pretrained Bias with Finetuning Data",
+     "year": 2023,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5011749347",
+   "name": "Stefan Riezler",
+   "institution": "Heidelberg University",
+   "fit": {
+    "a1": 0.439,
+    "a4": 0.542
+   },
+   "fit_best": 0.542,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 29,
+    "recent_papers": 26,
+    "last_author_share": 0.54,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4320165432",
+     "title": "Towards Inferential Reproducibility of Machine Learning Research",
+     "year": 2023,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388481972",
+     "title": "Validity problems in clinical machine learning by indirect data labeling using consensus definitions",
+     "year": 2023,
+     "sim": 0.722
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4399474018",
+     "title": "Analyzing Inferential Reproducibility",
+     "year": 2024,
+     "sim": 0.738
+    }
+   ]
+  },
+  {
+   "id": "A5068098596",
+   "name": "Michael Hagmann",
+   "institution": "Heidelberg University",
+   "fit": {
+    "a1": 0.439,
+    "a4": 0.542
+   },
+   "fit_best": 0.542,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1993,
+    "career_years": 31,
+    "recent_papers": 16,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4320165432",
+     "title": "Towards Inferential Reproducibility of Machine Learning Research",
+     "year": 2023,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388481972",
+     "title": "Validity problems in clinical machine learning by indirect data labeling using consensus definitions",
+     "year": 2023,
+     "sim": 0.722
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4399474018",
+     "title": "Analyzing Inferential Reproducibility",
+     "year": 2024,
+     "sim": 0.738
+    }
+   ]
+  },
+  {
    "id": "A5110208713",
    "name": "Kevin Wayne Dodd",
-   "institution": "National Institutes of Health",
+   "institution": "National Cancer Institute",
    "fit": {
     "a2": 0.532
    },
    "fit_best": 0.532,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2843,7 +3137,7 @@
     "first_year": 1995,
     "career_years": 29,
     "recent_papers": 15,
-    "last_author_share": 0.13,
+    "last_author_share": 0.11,
     "supervises": 0,
     "orcid_title": null,
     "note": null
@@ -2877,11 +3171,12 @@
   {
    "id": "A5012666416",
    "name": "Muhammad Bilal",
-   "institution": "Birmingham City University",
+   "institution": "National University of Computer and Emerging Sciences",
    "fit": {
     "a5": 0.524
    },
    "fit_best": 0.524,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2892,10 +3187,10 @@
     "recent_papers": 18,
     "last_author_share": 0.17,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": "possible merged profile: 1 paper(s) in 2005, then none until 2013; career counted from 2013"
    },
-   "circle": 17,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -2922,6 +3217,106 @@
    ]
   },
   {
+   "id": "A5058102069",
+   "name": "Arvind Narayanan",
+   "institution": "Princeton University",
+   "fit": {
+    "a1": 0.512,
+    "a4": 0.482
+   },
+   "fit_best": 0.512,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 29,
+    "last_author_share": 0.44,
+    "supervises": 5,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385576721",
+     "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+     "year": 2023,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4396541948",
+     "title": "REFORMS: Consensus-based Recommendations for Machine-learning-based Science",
+     "year": 2024,
+     "sim": 0.747
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389676498",
+     "title": "Against Predictive Optimization: On the Legitimacy of Decision-making Algorithms That Optimize Predictive Accuracy",
+     "year": 2024,
+     "sim": 0.746
+    }
+   ]
+  },
+  {
+   "id": "A5063345981",
+   "name": "Sayash Kapoor",
+   "institution": "Princeton University",
+   "fit": {
+    "a1": 0.512,
+    "a4": 0.482
+   },
+   "fit_best": 0.512,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 25,
+    "last_author_share": 0.23,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385576721",
+     "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+     "year": 2023,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4396541948",
+     "title": "REFORMS: Consensus-based Recommendations for Machine-learning-based Science",
+     "year": 2024,
+     "sim": 0.747
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389676498",
+     "title": "Against Predictive Optimization: On the Legitimacy of Decision-making Algorithms That Optimize Predictive Accuracy",
+     "year": 2024,
+     "sim": 0.746
+    }
+   ]
+  },
+  {
    "id": "A5062418507",
    "name": "Chengbin Qi",
    "institution": "Xinjiang University",
@@ -2929,6 +3324,7 @@
     "a5": 0.505
    },
    "fit_best": 0.505,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2942,7 +3338,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 27,
+   "circle": 30,
    "conflict": null,
    "evidence": [
     {
@@ -2955,6 +3351,56 @@
    ]
   },
   {
+   "id": "A5074825066",
+   "name": "Solon Barocas",
+   "institution": "Microsoft (United States)",
+   "fit": {
+    "a1": 0.48,
+    "a4": 0.502
+   },
+   "fit_best": 0.502,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 22,
+    "last_author_share": 0.13,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4280576890",
+     "title": "REAL ML: Recognizing, Exploring, and Articulating Limitations of Machine Learning Research",
+     "year": 2022,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393161133",
+     "title": "Arbitrariness and Social Prediction: The Confounding Role of Variance in Fair Classification",
+     "year": 2024,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4389676498",
+     "title": "Against Predictive Optimization: On the Legitimacy of Decision-making Algorithms That Optimize Predictive Accuracy",
+     "year": 2024,
+     "sim": 0.74
+    }
+   ]
+  },
+  {
    "id": "A5050660899",
    "name": "Yun Kyung Oh",
    "institution": "Dongduk Women's University",
@@ -2962,6 +3408,7 @@
     "a5": 0.501
    },
    "fit_best": 0.501,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2972,10 +3419,10 @@
     "recent_papers": 11,
     "last_author_share": 0.33,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": "possible merged profile: 1 paper(s) in 1987, then none until 1994; career counted from 1994"
    },
-   "circle": 18,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -3004,12 +3451,13 @@
   {
    "id": "A5044246594",
    "name": "Christian Fong",
-   "institution": "Johns Hopkins University",
+   "institution": "University of Michigan",
    "fit": {
     "a1": 0.449,
     "a2": 0.478
    },
    "fit_best": 0.478,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1"
@@ -3024,7 +3472,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 19,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -3058,6 +3506,7 @@
     "a5": 0.468
    },
    "fit_best": 0.468,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3071,7 +3520,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 20,
    "conflict": null,
    "evidence": [
     {
@@ -3105,6 +3554,7 @@
     "a5": 0.455
    },
    "fit_best": 0.455,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3118,7 +3568,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 28,
+   "circle": 31,
    "conflict": null,
    "evidence": [
     {
@@ -3133,11 +3583,12 @@
   {
    "id": "A5082044822",
    "name": "Jisu Yi",
-   "institution": "University of Seoul",
+   "institution": "Gachon University",
    "fit": {
     "a5": 0.428
    },
    "fit_best": 0.428,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3151,7 +3602,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 18,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -3182,5 +3633,17 @@
   "A5062746868": null,
   "A5008726578": null
  },
- "n_close": 83
+ "n_close": 93,
+ "truth_funnel": {
+  "A5062746868": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5008726578": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:23:45Z",
+ "created": "2026-12-12T19:51:55Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 24,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 1782,
-  "people_scored": 120,
-  "cost_usd": 0.0093,
-  "seconds": 129.9,
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 2295,
+  "people_scored": 156,
+  "cost_usd": 0.0,
+  "seconds": 0.8,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 49,
-  "cache_hits": 1,
-  "openalex_budget_left_usd": 0.4992,
-  "papers_embedded_now": 1684,
-  "llm_calls": 9,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 677,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 8.08,
-   "search": 8.61,
-   "embed_part": 109.44,
-   "works_and_embed": 110.31,
-   "score": 0.02,
-   "entities": 0.68,
-   "seniority": 2.19,
-   "network": 0.06,
-   "why": 0.0
+   "aspects": 0.0,
+   "search_done_at": 0.57,
+   "embedding_only": 0.52,
+   "search_works_embed": 0.69,
+   "score": 0.03,
+   "entities": 0.03,
+   "seniority": 0.01,
+   "network": 0.03,
+   "why_wait": 0.0
   },
   "before_year": 2025,
-  "eval_seconds": 130.0,
-  "pipeline_sha1": "e89e83089a"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.8,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,9 +75,9 @@
    "label": "Immersive Virtual Platforms",
    "query": "Immersive platforms such as virtual and mixed reality environments enable users to interact with human-like artificial agents, blurring the boundary between physical and virtual worlds and shaping how users behave when consequences seem intangible.",
    "papers_found": 50,
-   "n_close": 12,
+   "n_close": 18,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 12 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 18 close (fit >= 0.4)"
   },
   {
    "id": "a2",
@@ -77,16 +86,16 @@
    "papers_found": 50,
    "n_close": 17,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 17 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 17 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Digital Platform Governance",
    "query": "Governance mechanisms for digital platforms regulate user conduct and organizational responsibility through rules, oversight, and ethical principles, addressing harms that arise in technology-mediated interactions.",
    "papers_found": 50,
-   "n_close": 11,
+   "n_close": 14,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 11 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 14 close (fit >= 0.4)"
   },
   {
    "id": "a4",
@@ -95,16 +104,16 @@
    "papers_found": 50,
    "n_close": 3,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 3 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 3 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Diversity and Inclusion",
    "query": "Diversity, equity, and inclusion initiatives in organizations shape employee experiences and stakeholder perceptions of fairness, drawing on organizational justice research to explain how inclusive practices are designed and evaluated.",
    "papers_found": 50,
-   "n_close": 22,
+   "n_close": 28,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 22 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 28 close (fit >= 0.4)"
   }
  ],
  "top": {
@@ -114,11 +123,11 @@
    "A5082810494",
    "A5056266983",
    "A5101871125",
+   "A5008567339",
+   "A5013401698",
    "A5071161877",
-   "A5057472944",
-   "A5026781538",
-   "A5003174272",
-   "A5009831283"
+   "A5036046476",
+   "A5091965736"
   ],
   "a2": [
    "A5013407592",
@@ -140,9 +149,9 @@
    "A5008972380",
    "A5009045849",
    "A5038759186",
+   "A5054888597",
    "A5049054386",
-   "A5087461076",
-   "A5054426708"
+   "A5087461076"
   ],
   "a4": [
    "A5003026037",
@@ -163,38 +172,38 @@
   ]
  },
  "top_overall": [
+  "A5024177158",
+  "A5008567339",
+  "A5013401698",
+  "A5036046476",
+  "A5090924794",
+  "A5072914616",
+  "A5054888597",
+  "A5057220026",
+  "A5073659236",
   "A5013407592",
   "A5048435447",
-  "A5049795765",
-  "A5019143783",
-  "A5044986931",
-  "A5059234769",
   "A5016132882",
-  "A5086621503",
-  "A5069710294",
-  "A5055533790",
-  "A5027331476",
-  "A5030496826",
-  "A5086340355",
-  "A5042336034",
-  "A5082445187",
-  "A5021466282",
-  "A5032264718",
   "A5035667251",
-  "A5005135585",
-  "A5101721207"
+  "A5003026037",
+  "A5038425737",
+  "A5049795765",
+  "A5055533790",
+  "A5010564871",
+  "A5075874214",
+  "A5082810494"
  ],
  "teams": {
   "supervisor": {
    "members": [
+    "A5024177158",
     "A5048435447",
     "A5016132882",
     "A5055533790",
-    "A5035667251",
     "A5003026037"
    ],
    "covers": {
-    "a1": "A5035667251",
+    "a1": "A5024177158",
     "a2": "A5055533790",
     "a3": "A5016132882",
     "a4": "A5003026037",
@@ -204,24 +213,26 @@
   },
   "reviewer": {
    "members": [
+    "A5024177158",
     "A5013407592",
     "A5048435447",
     "A5016132882",
-    "A5035667251",
-    "A5003026037"
+    "A5035667251"
    ],
    "covers": {
     "a1": "A5035667251",
     "a2": "A5013407592",
     "a3": "A5016132882",
-    "a4": "A5003026037",
     "a5": "A5048435447"
    },
-   "missing": [],
+   "missing": [
+    "a4"
+   ],
    "early_pick": "A5013407592"
   },
   "collaborator": {
    "members": [
+    "A5024177158",
     "A5013407592",
     "A5048435447",
     "A5016132882",
@@ -248,7 +259,7 @@
     "A5082445187",
     "A5086621503"
    ],
-   "label": null
+   "label": "Diversity and Inclusion"
   },
   {
    "id": 2,
@@ -258,7 +269,7 @@
     "A5054856925",
     "A5069710294"
    ],
-   "label": null
+   "label": "Moral Philosophy"
   },
   {
    "id": 3,
@@ -268,7 +279,7 @@
     "A5085015965",
     "A5087593137"
    ],
-   "label": null
+   "label": "Moral Philosophy"
   },
   {
    "id": 4,
@@ -278,253 +289,309 @@
     "A5071161877",
     "A5101871125"
    ],
-   "label": null
+   "label": "Immersive Virtual Platforms"
   },
   {
    "id": 5,
+   "members": [
+    "A5008567339",
+    "A5013401698",
+    "A5036046476",
+    "A5090924794"
+   ],
+   "label": "Immersive Virtual Platforms"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5006784255",
+    "A5017142527",
+    "A5033277150",
+    "A5059811567"
+   ],
+   "label": "Diversity and Inclusion"
+  },
+  {
+   "id": 7,
    "members": [
     "A5044986931",
     "A5049795765",
     "A5050830860"
    ],
-   "label": null
+   "label": "Diversity and Inclusion"
   },
   {
-   "id": 6,
+   "id": 8,
    "members": [
     "A5010564871",
     "A5046172579",
     "A5087461076"
    ],
-   "label": null
-  },
-  {
-   "id": 7,
-   "members": [
-    "A5013407592",
-    "A5086340355"
-   ],
-   "label": "The University of Melbourne"
-  },
-  {
-   "id": 8,
-   "members": [
-    "A5016132882",
-    "A5055541447"
-   ],
-   "label": null
+   "label": "Digital Platform Governance"
   },
   {
    "id": 9,
    "members": [
-    "A5021466282",
-    "A5030496826"
+    "A5013407592",
+    "A5086340355"
    ],
-   "label": null
+   "label": "Moral Philosophy"
   },
   {
    "id": 10,
    "members": [
-    "A5005135585",
-    "A5101721207"
+    "A5016132882",
+    "A5055541447"
    ],
-   "label": null
+   "label": "Digital Platform Governance"
   },
   {
    "id": 11,
    "members": [
-    "A5010841370",
-    "A5042203475"
+    "A5021466282",
+    "A5030496826"
    ],
-   "label": "University of Utah"
+   "label": "Diversity and Inclusion"
   },
   {
    "id": 12,
    "members": [
-    "A5054426708",
-    "A5058840149"
+    "A5005135585",
+    "A5101721207"
    ],
-   "label": null
+   "label": "Diversity and Inclusion"
   },
   {
    "id": 13,
    "members": [
-    "A5003026037",
-    "A5038425737"
+    "A5010841370",
+    "A5042203475"
    ],
-   "label": null
+   "label": "Diversity and Inclusion"
   },
   {
    "id": 14,
    "members": [
-    "A5075874214",
-    "A5082810494"
+    "A5054426708",
+    "A5058840149"
    ],
-   "label": "Cyprus University of Technology"
+   "label": "Digital Platform Governance"
   },
   {
    "id": 15,
    "members": [
-    "A5009045849",
-    "A5038759186"
+    "A5003026037",
+    "A5038425737"
    ],
-   "label": null
+   "label": "Strategic Ethics Alignment"
   },
   {
    "id": 16,
    "members": [
-    "A5056266983",
-    "A5057472944"
+    "A5024177158",
+    "A5073659236"
    ],
-   "label": null
+   "label": "Diversity and Inclusion"
   },
   {
    "id": 17,
    "members": [
-    "A5035048512",
-    "A5112974676"
+    "A5075874214",
+    "A5082810494"
    ],
-   "label": null
+   "label": "Immersive Virtual Platforms"
   },
   {
    "id": 18,
    "members": [
-    "A5019143783"
+    "A5009045849",
+    "A5038759186"
    ],
-   "label": null
+   "label": "Digital Platform Governance"
   },
   {
    "id": 19,
    "members": [
-    "A5059234769"
+    "A5056266983",
+    "A5057472944"
    ],
-   "label": null
+   "label": "Immersive Virtual Platforms"
   },
   {
    "id": 20,
    "members": [
-    "A5055533790"
+    "A5035048512",
+    "A5112974676"
    ],
-   "label": null
+   "label": "Immersive Virtual Platforms"
   },
   {
    "id": 21,
    "members": [
-    "A5032264718"
+    "A5019143783"
    ],
-   "label": null
+   "label": "Diversity and Inclusion"
   },
   {
    "id": 22,
    "members": [
-    "A5035667251"
+    "A5059234769"
    ],
-   "label": null
+   "label": "Diversity and Inclusion"
   },
   {
    "id": 23,
    "members": [
-    "A5075746591"
+    "A5055533790"
    ],
-   "label": null
+   "label": "Moral Philosophy"
   },
   {
    "id": 24,
    "members": [
-    "A5049326822"
+    "A5032264718"
    ],
-   "label": null
+   "label": "Diversity and Inclusion"
   },
   {
    "id": 25,
    "members": [
-    "A5029072680"
+    "A5035667251"
    ],
-   "label": null
+   "label": "Immersive Virtual Platforms"
   },
   {
    "id": 26,
    "members": [
-    "A5008972380"
+    "A5075746591"
    ],
-   "label": null
+   "label": "Moral Philosophy"
   },
   {
    "id": 27,
    "members": [
-    "A5060070350"
+    "A5110810638"
    ],
-   "label": null
+   "label": "Diversity and Inclusion"
   },
   {
    "id": 28,
    "members": [
-    "A5063762282"
+    "A5049326822"
    ],
-   "label": null
+   "label": "Diversity and Inclusion"
   },
   {
    "id": 29,
    "members": [
-    "A5043583629"
+    "A5029072680"
    ],
-   "label": null
+   "label": "Strategic Ethics Alignment"
   },
   {
    "id": 30,
    "members": [
-    "A5006784255"
+    "A5008972380"
    ],
-   "label": null
+   "label": "Digital Platform Governance"
   },
   {
    "id": 31,
    "members": [
-    "A5049054386"
+    "A5060070350"
    ],
-   "label": null
+   "label": "Moral Philosophy"
   },
   {
    "id": 32,
    "members": [
-    "A5057373145"
+    "A5054888597"
    ],
-   "label": null
+   "label": "Digital Platform Governance"
   },
   {
    "id": 33,
    "members": [
-    "A5009831283"
+    "A5063762282"
    ],
-   "label": null
+   "label": "Moral Philosophy"
   },
   {
    "id": 34,
    "members": [
-    "A5032358784"
+    "A5043583629"
    ],
-   "label": null
+   "label": "Diversity and Inclusion"
   },
   {
    "id": 35,
    "members": [
-    "A5003684412"
+    "A5091965736"
    ],
-   "label": null
+   "label": "Immersive Virtual Platforms"
   },
   {
    "id": 36,
    "members": [
-    "A5083453990"
+    "A5049054386"
    ],
-   "label": null
+   "label": "Digital Platform Governance"
   },
   {
    "id": 37,
    "members": [
+    "A5057373145"
+   ],
+   "label": "Moral Philosophy"
+  },
+  {
+   "id": 38,
+   "members": [
+    "A5009831283"
+   ],
+   "label": "Immersive Virtual Platforms"
+  },
+  {
+   "id": 39,
+   "members": [
+    "A5032358784"
+   ],
+   "label": "Moral Philosophy"
+  },
+  {
+   "id": 40,
+   "members": [
+    "A5072914616"
+   ],
+   "label": "Digital Platform Governance"
+  },
+  {
+   "id": 41,
+   "members": [
+    "A5057220026"
+   ],
+   "label": "Digital Platform Governance"
+  },
+  {
+   "id": 42,
+   "members": [
+    "A5003684412"
+   ],
+   "label": "Moral Philosophy"
+  },
+  {
+   "id": 43,
+   "members": [
+    "A5083453990"
+   ],
+   "label": "Moral Philosophy"
+  },
+  {
+   "id": 44,
+   "members": [
     "A5090344728"
    ],
-   "label": null
+   "label": "Diversity and Inclusion"
   }
  ],
  "coauthor_edges": [
@@ -554,6 +621,36 @@
    4
   ],
   [
+   "A5006784255",
+   "A5017142527",
+   3
+  ],
+  [
+   "A5006784255",
+   "A5033277150",
+   3
+  ],
+  [
+   "A5006784255",
+   "A5059811567",
+   3
+  ],
+  [
+   "A5008567339",
+   "A5013401698",
+   5
+  ],
+  [
+   "A5008567339",
+   "A5036046476",
+   19
+  ],
+  [
+   "A5008567339",
+   "A5090924794",
+   2
+  ],
+  [
    "A5009045849",
    "A5038759186",
    3
@@ -574,6 +671,16 @@
    2
   ],
   [
+   "A5013401698",
+   "A5036046476",
+   2
+  ],
+  [
+   "A5013401698",
+   "A5090924794",
+   2
+  ],
+  [
    "A5013407592",
    "A5086340355",
    1
@@ -584,9 +691,24 @@
    5
   ],
   [
+   "A5017142527",
+   "A5033277150",
+   3
+  ],
+  [
+   "A5017142527",
+   "A5059811567",
+   3
+  ],
+  [
    "A5021466282",
    "A5030496826",
    4
+  ],
+  [
+   "A5024177158",
+   "A5073659236",
+   12
   ],
   [
    "A5026781538",
@@ -629,9 +751,19 @@
    2
   ],
   [
+   "A5033277150",
+   "A5059811567",
+   3
+  ],
+  [
    "A5035048512",
    "A5112974676",
    11
+  ],
+  [
+   "A5036046476",
+   "A5090924794",
+   2
   ],
   [
    "A5042336034",
@@ -729,6 +861,7 @@
     "a2": 0.813
    },
    "fit_best": 0.813,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -742,7 +875,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -762,6 +895,7 @@
     "a5": 0.8
    },
    "fit_best": 0.8,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -772,7 +906,7 @@
     "recent_papers": 14,
     "last_author_share": 0.29,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": "possible merged profile: 1 paper(s) in 2004, then none until 2011; career counted from 2011"
    },
    "circle": 1,
@@ -809,6 +943,7 @@
     "a5": 0.772
    },
    "fit_best": 0.772,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -822,7 +957,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -856,6 +991,7 @@
     "a5": 0.764
    },
    "fit_best": 0.764,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -869,7 +1005,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 18,
+   "circle": 21,
    "conflict": null,
    "evidence": [
     {
@@ -903,6 +1039,7 @@
     "a5": 0.688
    },
    "fit_best": 0.688,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -913,10 +1050,10 @@
     "recent_papers": 8,
     "last_author_share": 0.2,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 5,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
@@ -945,11 +1082,12 @@
   {
    "id": "A5059234769",
    "name": "Cam Caldwell",
-   "institution": "Modern College of Business and Science",
+   "institution": "Alabama Agricultural and Mechanical University",
    "fit": {
     "a5": 0.682
    },
    "fit_best": 0.682,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -963,7 +1101,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 19,
+   "circle": 22,
    "conflict": null,
    "evidence": [
     {
@@ -997,6 +1135,7 @@
     "a3": 0.68
    },
    "fit_best": 0.68,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1004,13 +1143,13 @@
    "seniority": {
     "first_year": 1990,
     "career_years": 34,
-    "recent_papers": 30,
-    "last_author_share": 0.06,
+    "recent_papers": 41,
+    "last_author_share": 0.07,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Professor of Digital Communication and Culture",
     "note": null
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -1044,6 +1183,7 @@
     "a5": 0.676
    },
    "fit_best": 0.676,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1051,10 +1191,10 @@
    "seniority": {
     "first_year": 2005,
     "career_years": 19,
-    "recent_papers": 30,
-    "last_author_share": 0.75,
-    "supervises": 6,
-    "orcid_title": null,
+    "recent_papers": 59,
+    "last_author_share": 0.41,
+    "supervises": 9,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 1,
@@ -1091,6 +1231,7 @@
     "a5": 0.668
    },
    "fit_best": 0.668,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1098,8 +1239,8 @@
    "seniority": {
     "first_year": 2014,
     "career_years": 10,
-    "recent_papers": 30,
-    "last_author_share": 0.05,
+    "recent_papers": 32,
+    "last_author_share": 0.09,
     "supervises": 0,
     "orcid_title": null,
     "note": null
@@ -1138,6 +1279,7 @@
     "a2": 0.661
    },
    "fit_best": 0.661,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1151,7 +1293,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 20,
+   "circle": 23,
    "conflict": null,
    "evidence": [
     {
@@ -1185,6 +1327,7 @@
     "a5": 0.654
    },
    "fit_best": 0.654,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1195,7 +1338,7 @@
     "recent_papers": 8,
     "last_author_share": 0.73,
     "supervises": 2,
-    "orcid_title": null,
+    "orcid_title": "Associate professor",
     "note": null
    },
    "circle": 1,
@@ -1232,6 +1375,7 @@
     "a5": 0.634
    },
    "fit_best": 0.634,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1245,7 +1389,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 11,
    "conflict": null,
    "evidence": [
     {
@@ -1279,6 +1423,7 @@
     "a2": 0.612
    },
    "fit_best": 0.612,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1292,7 +1437,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -1326,6 +1471,7 @@
     "a5": 0.611
    },
    "fit_best": 0.611,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -1336,7 +1482,7 @@
     "recent_papers": 2,
     "last_author_share": 0.25,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Operations Research Specialist",
     "note": null
    },
    "circle": 1,
@@ -1366,147 +1512,6 @@
    ]
   },
   {
-   "id": "A5082445187",
-   "name": "David Lee",
-   "institution": "Sungkyunkwan University",
-   "fit": {
-    "a5": 0.605
-   },
-   "fit_best": 0.605,
-   "aspects_covered": [
-    "a5"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2017,
-    "career_years": 7,
-    "recent_papers": 4,
-    "last_author_share": 0.45,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 1,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a5",
-     "work_id": "W3034926315",
-     "title": "Organizational Justice and the Inclusion of LGBT Federal Employees: A Quasi-Experimental Analysis Using Coarsened Exact Matching",
-     "year": 2020,
-     "sim": 0.837
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4387610054",
-     "title": "LGBTQ+ officers in US federal service: an examination of workplace inclusion and experiencing sex-based discrimination",
-     "year": 2023,
-     "sim": 0.734
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4292261636",
-     "title": "The influence of planning group diversity on the quality of local strategic plan design",
-     "year": 2022,
-     "sim": 0.714
-    }
-   ]
-  },
-  {
-   "id": "A5021466282",
-   "name": "D. Ramona Bobocel",
-   "institution": "University of Waterloo",
-   "fit": {
-    "a5": 0.598
-   },
-   "fit_best": 0.598,
-   "aspects_covered": [
-    "a5"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1988,
-    "career_years": 36,
-    "recent_papers": 8,
-    "last_author_share": 0.39,
-    "supervises": 2,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 9,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a5",
-     "work_id": "W4399426451",
-     "title": "How Justice Theory and Research Can Help Address Organizational and Societal Problems",
-     "year": 2024,
-     "sim": 0.796
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W3045953262",
-     "title": "Broadening Our Understanding of \"\"Doing Justice\"\" in Organizations",
-     "year": 2020,
-     "sim": 0.765
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W3162318789",
-     "title": "Current directions in organizational justice.",
-     "year": 2021,
-     "sim": 0.759
-    }
-   ]
-  },
-  {
-   "id": "A5032264718",
-   "name": "Angela L. Workman-Stark",
-   "institution": "Athabasca University",
-   "fit": {
-    "a5": 0.582
-   },
-   "fit_best": 0.582,
-   "aspects_covered": [
-    "a5"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2014,
-    "career_years": 10,
-    "recent_papers": 6,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 21,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a5",
-     "work_id": "W4313490194",
-     "title": "Getting to diversity: an examination of the antecedents and outcomes of resistance to diversity-related organizational change",
-     "year": 2023,
-     "sim": 0.783
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W3097648721",
-     "title": "Fair Treatment for All: Testing the Predictors of Workplace Inclusion in a Canadian Police Organization",
-     "year": 2020,
-     "sim": 0.777
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W3040700971",
-     "title": "Enhancing police engagement: An examination of the links between fair treatment and job engagement in a Canadian police organization",
-     "year": 2020,
-     "sim": 0.756
-    }
-   ]
-  },
-  {
    "id": "A5035667251",
    "name": "Jonathan Harth",
    "institution": "Witten/Herdecke University",
@@ -1514,6 +1519,7 @@
     "a1": 0.578
    },
    "fit_best": 0.578,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -1527,7 +1533,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 22,
+   "circle": 25,
    "conflict": null,
    "evidence": [
     {
@@ -1554,100 +1560,6 @@
    ]
   },
   {
-   "id": "A5005135585",
-   "name": "Christine Unterhitzenberger",
-   "institution": "University of Leeds",
-   "fit": {
-    "a5": 0.577
-   },
-   "fit_best": 0.577,
-   "aspects_covered": [
-    "a5"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2016,
-    "career_years": 8,
-    "recent_papers": 15,
-    "last_author_share": 0.18,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 10,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a5",
-     "work_id": "W4386373127",
-     "title": "Fairness matters: organisational justice in project contexts",
-     "year": 2023,
-     "sim": 0.802
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4386951728",
-     "title": "Fairness and justice in the governance of projects",
-     "year": 2023,
-     "sim": 0.752
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4386288857",
-     "title": "Fairness and Unfairness in Projects",
-     "year": 2022,
-     "sim": 0.739
-    }
-   ]
-  },
-  {
-   "id": "A5101721207",
-   "name": "Kate Lawrence",
-   "institution": "Pennsylvania State University",
-   "fit": {
-    "a5": 0.577
-   },
-   "fit_best": 0.577,
-   "aspects_covered": [
-    "a5"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2022,
-    "career_years": 2,
-    "recent_papers": 5,
-    "last_author_share": 1.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 10,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a5",
-     "work_id": "W4386373127",
-     "title": "Fairness matters: organisational justice in project contexts",
-     "year": 2023,
-     "sim": 0.802
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4386951728",
-     "title": "Fairness and justice in the governance of projects",
-     "year": 2023,
-     "sim": 0.752
-    },
-    {
-     "aspect": "a5",
-     "work_id": "W4386288857",
-     "title": "Fairness and Unfairness in Projects",
-     "year": 2022,
-     "sim": 0.739
-    }
-   ]
-  },
-  {
    "id": "A5075746591",
    "name": "Paul Hurley",
    "institution": "Claremont McKenna College",
@@ -1655,6 +1567,7 @@
     "a2": 0.567
    },
    "fit_best": 0.567,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1665,10 +1578,10 @@
     "recent_papers": 10,
     "last_author_share": null,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Sexton Professor of Philosophy",
     "note": null
    },
-   "circle": 23,
+   "circle": 26,
    "conflict": null,
    "evidence": [
     {
@@ -1697,11 +1610,12 @@
   {
    "id": "A5043058171",
    "name": "Kathryn Francis",
-   "institution": "University of Oxford",
+   "institution": "Keele University",
    "fit": {
     "a2": 0.554
    },
    "fit_best": 0.554,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1749,6 +1663,7 @@
     "a3": 0.549
    },
    "fit_best": 0.549,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1757,12 +1672,12 @@
     "first_year": 2003,
     "career_years": 21,
     "recent_papers": 15,
-    "last_author_share": 0.6,
+    "last_author_share": 0.58,
     "supervises": 7,
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1985, then none until 2003; career counted from 2003"
    },
-   "circle": 6,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -1796,6 +1711,7 @@
     "a2": 0.541
    },
    "fit_best": 0.541,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1843,6 +1759,7 @@
     "a3": 0.538
    },
    "fit_best": 0.538,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -1851,12 +1768,12 @@
     "first_year": 1981,
     "career_years": 43,
     "recent_papers": 27,
-    "last_author_share": 0.67,
+    "last_author_share": 0.64,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Emeritus Professor",
     "note": null
    },
-   "circle": 12,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -1890,6 +1807,7 @@
     "a4": 0.528
    },
    "fit_best": 0.528,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1903,7 +1821,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 13,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -1916,6 +1834,56 @@
    ]
   },
   {
+   "id": "A5024177158",
+   "name": "Matteo Zallio",
+   "institution": "University of Cambridge",
+   "fit": {
+    "a1": 0.453,
+    "a5": 0.528
+   },
+   "fit_best": 0.528,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a5",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 17,
+    "last_author_share": 0.08,
+    "supervises": 0,
+    "orcid_title": "Senior Research Fellow",
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4225579325",
+     "title": "The Inclusion, Diversity, Equity and Accessibility audit. A post-occupancy evaluation method to help design the buildings of tomorrow",
+     "year": 2022,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4376853852",
+     "title": "The Ethics of the Metaverse and Digital, Virtual and Immersive Environments: Metavethics",
+     "year": 2023,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4402726101",
+     "title": "Exploring Inclusion, Diversity, Equity, and Accessibility in the Built Environment: A Case Study",
+     "year": 2024,
+     "sim": 0.766
+    }
+   ]
+  },
+  {
    "id": "A5038425737",
    "name": "Méndez Ballén",
    "institution": null,
@@ -1923,6 +1891,7 @@
     "a4": 0.528
    },
    "fit_best": 0.528,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -1936,7 +1905,7 @@
     "orcid_title": null,
     "note": "no papers 2022-2024"
    },
-   "circle": 13,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -1956,6 +1925,7 @@
     "a2": 0.524
    },
    "fit_best": 0.524,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -1963,10 +1933,10 @@
    "seniority": {
     "first_year": 2008,
     "career_years": 16,
-    "recent_papers": 30,
-    "last_author_share": 0.57,
+    "recent_papers": 33,
+    "last_author_share": 0.47,
     "supervises": 5,
-    "orcid_title": null,
+    "orcid_title": "Senior Lecturer",
     "note": null
    },
    "circle": 2,
@@ -2003,6 +1973,7 @@
     "a3": 0.518
    },
    "fit_best": 0.518,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2016,7 +1987,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -2050,6 +2021,7 @@
     "a1": 0.503
    },
    "fit_best": 0.503,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -2060,10 +2032,10 @@
     "recent_papers": 2,
     "last_author_share": 0.17,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Research Associate",
     "note": null
    },
-   "circle": 14,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -2097,6 +2069,7 @@
     "a1": 0.503
    },
    "fit_best": 0.503,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -2110,7 +2083,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 14,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -2144,6 +2117,7 @@
     "a4": 0.5
    },
    "fit_best": 0.5,
+   "whole_rank": null,
    "aspects_covered": [
     "a4"
    ],
@@ -2157,7 +2131,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2000, then none until 2017; career counted from 2017; no papers 2022-2024"
    },
-   "circle": 25,
+   "circle": 29,
    "conflict": null,
    "evidence": [
     {
@@ -2177,6 +2151,7 @@
     "a3": 0.497
    },
    "fit_best": 0.497,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2190,7 +2165,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 26,
+   "circle": 30,
    "conflict": null,
    "evidence": [
     {
@@ -2224,6 +2199,7 @@
     "a2": 0.49
    },
    "fit_best": 0.49,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2237,7 +2213,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 27,
+   "circle": 31,
    "conflict": null,
    "evidence": [
     {
@@ -2271,6 +2247,7 @@
     "a3": 0.487
    },
    "fit_best": 0.487,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2278,13 +2255,13 @@
    "seniority": {
     "first_year": 2003,
     "career_years": 21,
-    "recent_papers": 30,
-    "last_author_share": 0.45,
-    "supervises": 3,
-    "orcid_title": null,
+    "recent_papers": 32,
+    "last_author_share": 0.5,
+    "supervises": 4,
+    "orcid_title": "Professor of Sustainable Business",
     "note": null
    },
-   "circle": 15,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -2318,6 +2295,7 @@
     "a3": 0.484
    },
    "fit_best": 0.484,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2331,7 +2309,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 15,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -2358,6 +2336,54 @@
    ]
   },
   {
+   "id": "A5054888597",
+   "name": "Andrej Zwitter",
+   "institution": "University of Groningen",
+   "fit": {
+    "a3": 0.483
+   },
+   "fit_best": 0.483,
+   "whole_rank": 17,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 13,
+    "last_author_share": 0.5,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 32,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3085629412",
+     "title": "Cyberspace, Blockchain, Governance: How Technology Implies Normative Power and Regulation",
+     "year": 2020,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4393271217",
+     "title": "Cybernetic governance: implications of technology convergence on governance convergence",
+     "year": 2024,
+     "sim": 0.722
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4403451205",
+     "title": "Ethics of smart cities and smart societies",
+     "year": 2024,
+     "sim": 0.715
+    }
+   ]
+  },
+  {
    "id": "A5056266983",
    "name": "Frank Steinicke",
    "institution": "Universität Hamburg",
@@ -2365,6 +2391,7 @@
     "a1": 0.475
    },
    "fit_best": 0.475,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -2372,13 +2399,13 @@
    "seniority": {
     "first_year": 2005,
     "career_years": 19,
-    "recent_papers": 30,
-    "last_author_share": 0.67,
-    "supervises": 5,
-    "orcid_title": null,
+    "recent_papers": 91,
+    "last_author_share": 0.61,
+    "supervises": 15,
+    "orcid_title": "Professor",
     "note": "possible merged profile: 1 paper(s) in 1991, then none until 2005; career counted from 2005"
    },
-   "circle": 16,
+   "circle": 19,
    "conflict": null,
    "evidence": [
     {
@@ -2407,11 +2434,12 @@
   {
    "id": "A5101871125",
    "name": "Matthias Hoppe",
-   "institution": "TU Wien",
+   "institution": "Ludwig-Maximilians-Universität München",
    "fit": {
     "a1": 0.474
    },
    "fit_best": 0.474,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -2452,6 +2480,102 @@
    ]
   },
   {
+   "id": "A5008567339",
+   "name": "Rigmor C. Baraas",
+   "institution": "University of South-Eastern Norway",
+   "fit": {
+    "a1": 0.472
+   },
+   "fit_best": 0.472,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 49,
+    "last_author_share": 0.44,
+    "supervises": 4,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4394908901",
+     "title": "A scoping review of the ethics frameworks describing issues related to the use of extended reality",
+     "year": 2024,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239010159",
+     "title": "Mapping of the ethical Issues in XR-overview of Ethical Frameworks: A Scoping Review",
+     "year": 2023,
+     "sim": 0.756
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239139879",
+     "title": "Mapping of risks and harms of eXtended reality (XR) technologies",
+     "year": 2024,
+     "sim": 0.712
+    }
+   ]
+  },
+  {
+   "id": "A5013401698",
+   "name": "Rosemarie D. L. C. Bernabe",
+   "institution": "University of Oslo",
+   "fit": {
+    "a1": 0.472
+   },
+   "fit_best": 0.472,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 17,
+    "last_author_share": 0.45,
+    "supervises": 0,
+    "orcid_title": "Professor of Research Ethics and Research Integrity",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4394908901",
+     "title": "A scoping review of the ethics frameworks describing issues related to the use of extended reality",
+     "year": 2024,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239010159",
+     "title": "Mapping of the ethical Issues in XR-overview of Ethical Frameworks: A Scoping Review",
+     "year": 2023,
+     "sim": 0.756
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239139879",
+     "title": "Mapping of risks and harms of eXtended reality (XR) technologies",
+     "year": 2024,
+     "sim": 0.712
+    }
+   ]
+  },
+  {
    "id": "A5085015965",
    "name": "Natalina Zlatevska",
    "institution": "University of Technology Sydney",
@@ -2459,6 +2583,7 @@
     "a2": 0.471
    },
    "fit_best": 0.471,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2501,11 +2626,12 @@
   {
    "id": "A5087593137",
    "name": "Aimee Eleanor Smith",
-   "institution": "The University of Queensland",
+   "institution": "University of Technology Sydney",
    "fit": {
     "a2": 0.471
    },
    "fit_best": 0.471,
+   "whole_rank": null,
    "aspects_covered": [
     "a2"
    ],
@@ -2516,7 +2642,7 @@
     "recent_papers": 4,
     "last_author_share": 0.25,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Junior Research Fellow",
     "note": null
    },
    "circle": 3,
@@ -2553,6 +2679,7 @@
     "a1": 0.466
    },
    "fit_best": 0.466,
+   "whole_rank": null,
    "aspects_covered": [
     "a1"
    ],
@@ -2593,13 +2720,96 @@
    ]
   },
   {
+   "id": "A5036046476",
+   "name": "Ellen Svarverud",
+   "institution": "University of South-Eastern Norway",
+   "fit": {
+    "a1": 0.464
+   },
+   "fit_best": 0.464,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 25,
+    "last_author_share": 0.25,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4394908901",
+     "title": "A scoping review of the ethics frameworks describing issues related to the use of extended reality",
+     "year": 2024,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239010159",
+     "title": "Mapping of the ethical Issues in XR-overview of Ethical Frameworks: A Scoping Review",
+     "year": 2023,
+     "sim": 0.756
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7239287697",
+     "title": "An executive function task in mixed reality affects dynamic accommodation.",
+     "year": 2022,
+     "sim": 0.703
+    }
+   ]
+  },
+  {
+   "id": "A5091965736",
+   "name": "Katharina Goinska",
+   "institution": "Medical University of Vienna",
+   "fit": {
+    "a1": 0.457
+   },
+   "fit_best": 0.457,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 35,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4376877067",
+     "title": "A Virtual Character’s Agency Affects Social Responses in Immersive Virtual Reality: A Systematic Review and Meta-Analysis",
+     "year": 2023,
+     "sim": 0.744
+    }
+   ]
+  },
+  {
    "id": "A5049054386",
    "name": "Marlis Prinzing",
-   "institution": "Austrian Academy of Sciences",
+   "institution": "Macromedia University of Applied Sciences",
    "fit": {
     "a3": 0.452
    },
    "fit_best": 0.452,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2610,10 +2820,10 @@
     "recent_papers": 19,
     "last_author_share": 0.35,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Lecturer",
     "note": "possible merged profile: 1 paper(s) in 1989, then none until 2005; career counted from 2005"
    },
-   "circle": 31,
+   "circle": 36,
    "conflict": null,
    "evidence": [
     {
@@ -2642,11 +2852,12 @@
   {
    "id": "A5087461076",
    "name": "Shaoqin Tang",
-   "institution": "University of South Carolina",
+   "institution": "University of Colorado Boulder",
    "fit": {
     "a3": 0.452
    },
    "fit_best": 0.452,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2660,7 +2871,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -2687,230 +2898,194 @@
    ]
   },
   {
-   "id": "A5057472944",
-   "name": "Susanne Schmidt",
-   "institution": "University of Canterbury",
+   "id": "A5072914616",
+   "name": "Prabu David",
+   "institution": "Rochester Institute of Technology",
    "fit": {
-    "a1": 0.445
+    "a3": 0.431
    },
-   "fit_best": 0.445,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "mid",
-   "seniority": {
-    "first_year": 2016,
-    "career_years": 8,
-    "recent_papers": 24,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": "possible merged profile: 2 paper(s) in 2008-2009, then none until 2016; career counted from 2016"
-   },
-   "circle": 16,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4402402067",
-     "title": "Frankenstein's Monster in the Metaverse: User Interaction With Customized Virtual Agents",
-     "year": 2024,
-     "sim": 0.748
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4311806011",
-     "title": "The Continuity of Locomotion: Rethinking Conventions for Locomotion and its Visualization in Shared Virtual Reality Spaces",
-     "year": 2022,
-     "sim": 0.74
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4225115426",
-     "title": "Simulating Human Imprecision in Temporal Statements of Intelligent Virtual Agents",
-     "year": 2022,
-     "sim": 0.728
-    }
-   ]
-  },
-  {
-   "id": "A5026781538",
-   "name": "Stephan Streuber",
-   "institution": "Coburg University of Applied Sciences",
-   "fit": {
-    "a1": 0.444
-   },
-   "fit_best": 0.444,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2007,
-    "career_years": 17,
-    "recent_papers": 7,
-    "last_author_share": 0.29,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 4,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W3031955824",
-     "title": "A Human Touch: Social Touch Increases the Perceived Human-likeness of Agents in Virtual Reality",
-     "year": 2020,
-     "sim": 0.761
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4307986437",
-     "title": "How immersive virtual reality can become a key tool to advance research and psychotherapy of eating and weight disorders",
-     "year": 2022,
-     "sim": 0.737
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4297777096",
-     "title": "Immersive Multimodal Virtual Environment Stress Test",
-     "year": 2021,
-     "sim": 0.696
-    }
-   ]
-  },
-  {
-   "id": "A5003174272",
-   "name": "Daniel Peter Neumann",
-   "institution": "University of St.Gallen",
-   "fit": {
-    "a1": 0.443
-   },
-   "fit_best": 0.443,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2020,
-    "career_years": 4,
-    "recent_papers": 1,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 4,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W3031955824",
-     "title": "A Human Touch: Social Touch Increases the Perceived Human-likeness of Agents in Virtual Reality",
-     "year": 2020,
-     "sim": 0.761
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4366550433",
-     "title": "Do You Mind? User Perceptions of Machine Consciousness",
-     "year": 2023,
-     "sim": 0.707
-    }
-   ]
-  },
-  {
-   "id": "A5054426708",
-   "name": "Fernando de Barros Filgueiras",
-   "institution": "Escola Nacional de Administração Pública",
-   "fit": {
-    "a3": 0.436
-   },
-   "fit_best": 0.436,
+   "fit_best": 0.431,
+   "whole_rank": 7,
    "aspects_covered": [
     "a3"
    ],
    "band": "senior",
    "seniority": {
-    "first_year": 2003,
-    "career_years": 21,
-    "recent_papers": 30,
-    "last_author_share": 0.14,
+    "first_year": 1992,
+    "career_years": 32,
+    "recent_papers": 13,
+    "last_author_share": 0.43,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Provost and Sr. Vice President for Academic Affairs",
     "note": null
    },
-   "circle": 12,
+   "circle": 40,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a3",
-     "work_id": "W4405493871",
-     "title": "Thinking of Algorithms as Institutions",
+     "work_id": "W4401116784",
+     "title": "Leadership and Governance for the Digital Future",
      "year": 2024,
-     "sim": 0.756
+     "sim": 0.746
     },
     {
      "aspect": "a3",
-     "work_id": "W4319838779",
-     "title": "Designing governance and policy for disruptive digital technologies",
-     "year": 2023,
-     "sim": 0.729
+     "work_id": "W4401116789",
+     "title": "A Multilevel Framework for AI Governance",
+     "year": 2024,
+     "sim": 0.739
     },
     {
      "aspect": "a3",
-     "work_id": "W4387143023",
-     "title": "Governing Artificial Intelligence Through a Sociotechnical Lens",
-     "year": 2023,
-     "sim": 0.712
+     "work_id": "W4391650356",
+     "title": "Who is responsible? US Public perceptions of AI governance through the lenses of trust and ethics",
+     "year": 2024,
+     "sim": 0.716
     }
    ]
   },
   {
-   "id": "A5009831283",
-   "name": "Nathan Caruana",
-   "institution": "Flinders University",
+   "id": "A5073659236",
+   "name": "P. John Clarkson",
+   "institution": "University of Cambridge",
    "fit": {
-    "a1": 0.433
+    "a5": 0.427
    },
-   "fit_best": 0.433,
+   "fit_best": 0.427,
+   "whole_rank": 25,
    "aspects_covered": [
-    "a1"
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1987,
+    "career_years": 37,
+    "recent_papers": 63,
+    "last_author_share": 0.75,
+    "supervises": 8,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4402726101",
+     "title": "Exploring Inclusion, Diversity, Equity, and Accessibility in the Built Environment: A Case Study",
+     "year": 2024,
+     "sim": 0.766
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4388128721",
+     "title": "A study to depict challenges and opportunities building industry professionals face when designing inclusive and accessible buildings",
+     "year": 2023,
+     "sim": 0.711
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4383906827",
+     "title": "Applying a participatory systems and value approach in a transdisciplinary exercise: on assessing the impact of training and education initiatives",
+     "year": 2023,
+     "sim": 0.702
+    }
+   ]
+  },
+  {
+   "id": "A5057220026",
+   "name": "Marcello Ienca",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a3": 0.425
+   },
+   "fit_best": 0.425,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a3"
    ],
    "band": "mid",
    "seniority": {
-    "first_year": 2012,
-    "career_years": 12,
-    "recent_papers": 20,
-    "last_author_share": 0.18,
-    "supervises": 4,
-    "orcid_title": null,
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 35,
+    "last_author_share": 0.33,
+    "supervises": 6,
+    "orcid_title": "Head of the Intelligent Systems Ethics Group",
     "note": null
    },
-   "circle": 33,
+   "circle": 41,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4392236389",
+     "title": "Why converging technologies need converging international regulation",
+     "year": 2024,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4398175786",
+     "title": "Epilogue: Harmonizing the ethical symbiosis of brains and machines",
+     "year": 2024,
+     "sim": 0.718
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4280595986",
+     "title": "Information and Communication Technologies and Human Rights",
+     "year": 2022,
+     "sim": 0.704
+    }
+   ]
+  },
+  {
+   "id": "A5090924794",
+   "name": "Alina Kadlubsky",
+   "institution": "Hochschule Mittweida",
+   "fit": {
+    "a1": 0.414
+   },
+   "fit_best": 0.414,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 4,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": "Research Associate",
+    "note": null
+   },
+   "circle": 5,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W4401352684",
-     "title": "The Role of Intentional Stance Beliefs and Agent Appearance on Gaze Use during Joint Attention",
+     "work_id": "W4394908901",
+     "title": "A scoping review of the ethics frameworks describing issues related to the use of extended reality",
      "year": 2024,
-     "sim": 0.742
+     "sim": 0.757
     },
     {
      "aspect": "a1",
-     "work_id": "W7117739335",
-     "title": "The Role of Agent Form and Intentional Stance on Gaze Use during Joint Attention",
+     "work_id": "W7239010159",
+     "title": "Mapping of the ethical Issues in XR-overview of Ethical Frameworks: A Scoping Review",
      "year": 2023,
-     "sim": 0.741
+     "sim": 0.756
     },
     {
      "aspect": "a1",
-     "work_id": "W4368376417",
-     "title": "Editorial: Do we really interact with artificial agents as if they are human?",
-     "year": 2023,
-     "sim": 0.725
+     "work_id": "W4404102397",
+     "title": "An Open Spatial Computing Platform",
+     "year": 2024,
+     "sim": 0.64
     }
    ]
   }
@@ -2919,5 +3094,17 @@
   "A5058007145": null,
   "A5063338404": null
  },
- "n_close": 65
+ "n_close": 79,
+ "truth_funnel": {
+  "A5058007145": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5063338404": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

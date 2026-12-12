@@ -1,0 +1,1355 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:28Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 381,
+  "people_scored": 26,
+  "cost_usd": 0.0,
+  "seconds": 0.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 129,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.03,
+   "embedding_only": 0.02,
+   "search_works_embed": 0.11,
+   "score": 0.04,
+   "entities": 0.03,
+   "seniority": 0.01,
+   "network": 0.01,
+   "why_wait": 0.0
+  },
+  "before_year": 2026,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.19,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "The increasing complexity of websites poses significant challenges for engaging users and supporting effective information search. It is therefore essential for online businesses to organize and present rich content in ways that align with users’ cognitive styles, ensuring that their experiences are not compromised by website complexity. This research examines how individuals’ culturally grounded holistic and analytic cognitive styles influence their performance, perceptions, and satisfaction as website complexity increases along two dimensions: component complexity and coordinative complexity. Across three studies, we find that individuals with an analytic cognitive style perceive websites with high component complexity as more complex and take longer to locate target information than individuals with a holistic cognitive style. Conversely, individuals with a holistic cognitive style perceive websites with high coordinative complexity as more complex and require more time to find target information than analytic individuals. Moreover, cognitive style interacts with website complexity to shape user satisfaction, with perceived complexity mediating this effect. These findings are observed using both participants’ chronic cognitive styles, proxied by their country of origin, and experimentally activated cognitive styles via priming in bicultural participants. Overall, this research provides a robust theoretical foundation for website acculturation strategies and actionable",
+   "papers_found": 50,
+   "n_close": 24,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 24 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5076544613",
+   "A5029563909",
+   "A5063499566",
+   "A5031767289",
+   "A5021870283",
+   "A5040914364",
+   "A5004389826",
+   "A5020072191",
+   "A5001401819",
+   "A5049067322"
+  ]
+ },
+ "top_overall": [
+  "A5021870283",
+  "A5063499566",
+  "A5001401819",
+  "A5049067322",
+  "A5064997133",
+  "A5076544613",
+  "A5029563909",
+  "A5020072191",
+  "A5091355202",
+  "A5049847350",
+  "A5031767289",
+  "A5029317631",
+  "A5091038720",
+  "A5040914364",
+  "A5019208311",
+  "A5004389826",
+  "A5066021973",
+  "A5076852435",
+  "A5048216582",
+  "A5100434478"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5021870283"
+   ],
+   "covers": {
+    "a1": "A5021870283"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5021870283",
+    "A5076544613",
+    "A5029563909"
+   ],
+   "covers": {
+    "a1": "A5076544613"
+   },
+   "missing": [],
+   "early_pick": "A5076544613"
+  },
+  "collaborator": {
+   "members": [
+    "A5021870283"
+   ],
+   "covers": {
+    "a1": "A5021870283"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5002262440",
+    "A5029563909",
+    "A5048216582",
+    "A5076544613",
+    "A5076852435"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5001401819",
+    "A5049067322",
+    "A5049847350",
+    "A5064997133"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5080233103",
+    "A5100338771",
+    "A5100434478",
+    "A5113885674"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5019208311",
+    "A5029317631",
+    "A5066021973",
+    "A5091038720"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5004389826",
+    "A5031767289",
+    "A5040914364"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5020072191",
+    "A5063499566"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5021870283",
+    "A5091355202"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5001401819",
+   "A5049067322",
+   13
+  ],
+  [
+   "A5001401819",
+   "A5049847350",
+   12
+  ],
+  [
+   "A5001401819",
+   "A5064997133",
+   16
+  ],
+  [
+   "A5002262440",
+   "A5029563909",
+   1
+  ],
+  [
+   "A5002262440",
+   "A5048216582",
+   1
+  ],
+  [
+   "A5002262440",
+   "A5076544613",
+   1
+  ],
+  [
+   "A5002262440",
+   "A5076852435",
+   4
+  ],
+  [
+   "A5004389826",
+   "A5031767289",
+   1
+  ],
+  [
+   "A5004389826",
+   "A5040914364",
+   3
+  ],
+  [
+   "A5019208311",
+   "A5029317631",
+   19
+  ],
+  [
+   "A5019208311",
+   "A5066021973",
+   6
+  ],
+  [
+   "A5019208311",
+   "A5091038720",
+   19
+  ],
+  [
+   "A5020072191",
+   "A5063499566",
+   9
+  ],
+  [
+   "A5021870283",
+   "A5091355202",
+   2
+  ],
+  [
+   "A5029317631",
+   "A5066021973",
+   9
+  ],
+  [
+   "A5029317631",
+   "A5091038720",
+   31
+  ],
+  [
+   "A5029563909",
+   "A5048216582",
+   1
+  ],
+  [
+   "A5029563909",
+   "A5076544613",
+   1
+  ],
+  [
+   "A5029563909",
+   "A5076852435",
+   4
+  ],
+  [
+   "A5031767289",
+   "A5040914364",
+   1
+  ],
+  [
+   "A5048216582",
+   "A5076544613",
+   1
+  ],
+  [
+   "A5048216582",
+   "A5076852435",
+   3
+  ],
+  [
+   "A5049067322",
+   "A5049847350",
+   18
+  ],
+  [
+   "A5049067322",
+   "A5064997133",
+   8
+  ],
+  [
+   "A5049847350",
+   "A5064997133",
+   8
+  ],
+  [
+   "A5066021973",
+   "A5091038720",
+   13
+  ],
+  [
+   "A5076544613",
+   "A5076852435",
+   1
+  ],
+  [
+   "A5080233103",
+   "A5100338771",
+   18
+  ],
+  [
+   "A5080233103",
+   "A5100434478",
+   10
+  ],
+  [
+   "A5080233103",
+   "A5113885674",
+   4
+  ],
+  [
+   "A5100338771",
+   "A5100434478",
+   7
+  ],
+  [
+   "A5100338771",
+   "A5113885674",
+   3
+  ],
+  [
+   "A5100434478",
+   "A5113885674",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5076544613",
+   "name": "Amanda Baughan",
+   "institution": "University of Washington",
+   "fit": {
+    "a1": 0.701
+   },
+   "fit_best": 0.701,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 7,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3163756194",
+     "title": "Do Cross-Cultural Differences in Visual Attention Patterns Affect Search Efficiency on Websites?",
+     "year": 2021,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4366548134",
+     "title": "Attached to “The Algorithm”: Making Sense of Algorithmic Precarity on Instagram",
+     "year": 2023,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413573596",
+     "title": "It’s not just bad behavior – why social media design makes it hard to have constructive disagreements online",
+     "year": 2021,
+     "sim": 0.763
+    }
+   ]
+  },
+  {
+   "id": "A5029563909",
+   "name": "Tal August",
+   "institution": "University of Illinois Urbana-Champaign",
+   "fit": {
+    "a1": 0.687
+   },
+   "fit_best": 0.687,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 17,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3163756194",
+     "title": "Do Cross-Cultural Differences in Visual Attention Patterns Affect Search Efficiency on Websites?",
+     "year": 2021,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4366549689",
+     "title": "How Language Formality in Security and Privacy Interfaces Impacts Intended Compliance",
+     "year": 2023,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412889872",
+     "title": "Research Borderlands: Analysing Writing Across Research Cultures",
+     "year": 2025,
+     "sim": 0.733
+    }
+   ]
+  },
+  {
+   "id": "A5063499566",
+   "name": "Alexander V. Yakunin",
+   "institution": "St Petersburg University",
+   "fit": {
+    "a1": 0.676
+   },
+   "fit_best": 0.676,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3199390370",
+     "title": "Website Aesthetics and Functional User States as Factors of Web Usability",
+     "year": 2021,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4409727029",
+     "title": "Contextual Fidelity Factors in Usability Testing and Their Combined Impact Upon Efficiency of Human-Interface Interaction",
+     "year": 2025,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285235172",
+     "title": "Cumulative Distortions in Usability Testing: Combined Impact of Web Design, Experiment Conditions, and Type of Task and Upon User States During Internet Use",
+     "year": 2022,
+     "sim": 0.781
+    }
+   ]
+  },
+  {
+   "id": "A5031767289",
+   "name": "Rukshan Alexander",
+   "institution": "University of Vavuniya",
+   "fit": {
+    "a1": 0.643
+   },
+   "fit_best": 0.643,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 1,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": "Senior Lecturer in Information Technology",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3181906702",
+     "title": "The Influence of User Culture on Website Usability",
+     "year": 2021,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4384786449",
+     "title": "The use of gamification in the knowledge management practices",
+     "year": 2023,
+     "sim": 0.716
+    }
+   ]
+  },
+  {
+   "id": "A5021870283",
+   "name": "Lisanne Talen",
+   "institution": "University of Amsterdam",
+   "fit": {
+    "a1": 0.639
+   },
+   "fit_best": 0.639,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3171508043",
+     "title": "Complex Website Tasks Increase the Expression Anger Measured with FaceReader Online",
+     "year": 2021,
+     "sim": 0.79
+    }
+   ]
+  },
+  {
+   "id": "A5040914364",
+   "name": "Tanya Jane McGill",
+   "institution": "Curtin University",
+   "fit": {
+    "a1": 0.638
+   },
+   "fit_best": 0.638,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1984,
+    "career_years": 41,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Emerita Professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3181906702",
+     "title": "The Influence of User Culture on Website Usability",
+     "year": 2021,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4322763677",
+     "title": "Time distortion in student YouTube use: The effects of use motivation, personality, and pattern of use on study efficiency",
+     "year": 2023,
+     "sim": 0.744
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4398185848",
+     "title": "\"No point worrying\" – The role of threat devaluation in information security behavior",
+     "year": 2024,
+     "sim": 0.742
+    }
+   ]
+  },
+  {
+   "id": "A5004389826",
+   "name": "Nik Thompson",
+   "institution": "Curtin University",
+   "fit": {
+    "a1": 0.631
+   },
+   "fit_best": 0.631,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 7,
+    "last_author_share": 0.36,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3181906702",
+     "title": "The Influence of User Culture on Website Usability",
+     "year": 2021,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4398185848",
+     "title": "\"No point worrying\" – The role of threat devaluation in information security behavior",
+     "year": 2024,
+     "sim": 0.742
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4322008049",
+     "title": "Virtual Reality at a Prehistoric Museum: Exploring the Influence of System Quality and Personality on User Intentions",
+     "year": 2023,
+     "sim": 0.737
+    }
+   ]
+  },
+  {
+   "id": "A5020072191",
+   "name": "Svetlana S. Bodrunova",
+   "institution": "St Petersburg University",
+   "fit": {
+    "a1": 0.613
+   },
+   "fit_best": 0.613,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 31,
+    "last_author_share": 0.4,
+    "supervises": 3,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4409727029",
+     "title": "Contextual Fidelity Factors in Usability Testing and Their Combined Impact Upon Efficiency of Human-Interface Interaction",
+     "year": 2025,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7125531318",
+     "title": "Traditional vs. neural-network-based methods in UX/UI design of corporate web portals: Comparing user efficiency",
+     "year": 2025,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4383616746",
+     "title": "Dysfunctional User States in Interface Use and Their Dependency on Work Environment and Task Complexity",
+     "year": 2023,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5001401819",
+   "name": "Čeněk Šašinka",
+   "institution": "Masaryk University",
+   "fit": {
+    "a1": 0.572
+   },
+   "fit_best": 0.572,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 22,
+    "last_author_share": 0.38,
+    "supervises": 2,
+    "orcid_title": "Assistant professor",
+    "note": "ORCID title 'Assistant professor' does not fit a senior band; the profile may merge two people"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4380450287",
+     "title": "Analytic and holistic cognitive style as a set of independent manifests: Evidence from a validation study of six measurement instruments",
+     "year": 2023,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388125331",
+     "title": "Exploring cross-cultural variations in visual attention patterns inside and outside national borders using immersive virtual reality",
+     "year": 2023,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3190291003",
+     "title": "Development of methods measuring analytic and holistic cognitive style",
+     "year": 2021,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
+   "id": "A5049067322",
+   "name": "Jiří Čeněk",
+   "institution": "Masaryk University",
+   "fit": {
+    "a1": 0.572
+   },
+   "fit_best": 0.572,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 16,
+    "last_author_share": 0.08,
+    "supervises": 1,
+    "orcid_title": "researcher III",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4380450287",
+     "title": "Analytic and holistic cognitive style as a set of independent manifests: Evidence from a validation study of six measurement instruments",
+     "year": 2023,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388125331",
+     "title": "Exploring cross-cultural variations in visual attention patterns inside and outside national borders using immersive virtual reality",
+     "year": 2023,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3190291003",
+     "title": "Development of methods measuring analytic and holistic cognitive style",
+     "year": 2021,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
+   "id": "A5064997133",
+   "name": "Pavel Ugwitz",
+   "institution": "Masaryk University",
+   "fit": {
+    "a1": 0.572
+   },
+   "fit_best": 0.572,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 9,
+    "last_author_share": 0.05,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4380450287",
+     "title": "Analytic and holistic cognitive style as a set of independent manifests: Evidence from a validation study of six measurement instruments",
+     "year": 2023,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388125331",
+     "title": "Exploring cross-cultural variations in visual attention patterns inside and outside national borders using immersive virtual reality",
+     "year": 2023,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3190291003",
+     "title": "Development of methods measuring analytic and holistic cognitive style",
+     "year": 2021,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
+   "id": "A5100434478",
+   "name": "Jiahao Chen",
+   "institution": "Northeastern University",
+   "fit": {
+    "a1": 0.57
+   },
+   "fit_best": 0.57,
+   "whole_rank": 22,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 20,
+    "last_author_share": 0.16,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3163323756",
+     "title": "Effects of visual complexity on user search behavior and satisfaction: an eye-tracking study of mobile news apps",
+     "year": 2021,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399696527",
+     "title": "Different dimensions of anthropomorphic design cues: How visual appearance and conversational style influence users’ information disclosure tendency towards chatbots",
+     "year": 2024,
+     "sim": 0.752
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393968981",
+     "title": "Evolving Agents: Interactive Simulation of Dynamic and Diverse Human Personalities",
+     "year": 2024,
+     "sim": 0.718
+    }
+   ]
+  },
+  {
+   "id": "A5029317631",
+   "name": "Minas Pergantis",
+   "institution": "Ionian University",
+   "fit": {
+    "a1": 0.564
+   },
+   "fit_best": 0.564,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 17,
+    "last_author_share": 0.03,
+    "supervises": 0,
+    "orcid_title": "Adjunct Lecturer",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4392588445",
+     "title": "User Experience, Functionality and Aesthetics Evaluation in an Academic Multi-Site Web Ecosystem",
+     "year": 2024,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7207284937",
+     "title": "Insights Regarding the Cultural Identity of Different Countries on the Web through Aesthetic Analysis",
+     "year": 2024,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380372939",
+     "title": "Searching Online for Art and Culture: User Behavior Analysis",
+     "year": 2023,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5091038720",
+   "name": "Andreas P. Giannakoulopoulos",
+   "institution": "Ionian University",
+   "fit": {
+    "a1": 0.564
+   },
+   "fit_best": 0.564,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 18,
+    "last_author_share": 0.63,
+    "supervises": 4,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4392588445",
+     "title": "User Experience, Functionality and Aesthetics Evaluation in an Academic Multi-Site Web Ecosystem",
+     "year": 2024,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7207284937",
+     "title": "Insights Regarding the Cultural Identity of Different Countries on the Web through Aesthetic Analysis",
+     "year": 2024,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380372939",
+     "title": "Searching Online for Art and Culture: User Behavior Analysis",
+     "year": 2023,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5019208311",
+   "name": "Aristeidis Lamprogeorgos",
+   "institution": "Ionian University",
+   "fit": {
+    "a1": 0.557
+   },
+   "fit_best": 0.557,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 12,
+    "last_author_share": 0.11,
+    "supervises": 0,
+    "orcid_title": "Ph.D",
+    "note": "possible merged profile: 1 paper(s) in 2011, then none until 2020; career counted from 2020"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4392588445",
+     "title": "User Experience, Functionality and Aesthetics Evaluation in an Academic Multi-Site Web Ecosystem",
+     "year": 2024,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7207284937",
+     "title": "Insights Regarding the Cultural Identity of Different Countries on the Web through Aesthetic Analysis",
+     "year": 2024,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416846251",
+     "title": "ADVANCEMENT OF VISUAL COMPLEXITY AND ADOPTION OF LAYOUT TECHNIQUES IN WEBSITES RELATED TO THE FIELDS OF SCIENCE AND EDUCATION THOUGH TIME",
+     "year": 2025,
+     "sim": 0.758
+    }
+   ]
+  },
+  {
+   "id": "A5076852435",
+   "name": "Katharina Reinecke",
+   "institution": "University of Washington",
+   "fit": {
+    "a1": 0.552
+   },
+   "fit_best": 0.552,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 23,
+    "last_author_share": 0.4,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4366549689",
+     "title": "How Language Formality in Security and Privacy Interfaces Impacts Intended Compliance",
+     "year": 2023,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411541898",
+     "title": "Not Like Us, Hunty: Measuring Perceptions and Behavioral Effects of Minoritized Anthropomorphic Cues in LLMs",
+     "year": 2025,
+     "sim": 0.755
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411120467",
+     "title": "NormAd: A Framework for Measuring the Cultural Adaptability of Large Language Models",
+     "year": 2025,
+     "sim": 0.752
+    }
+   ]
+  },
+  {
+   "id": "A5049847350",
+   "name": "David Lacko",
+   "institution": "Masaryk University",
+   "fit": {
+    "a1": 0.525
+   },
+   "fit_best": 0.525,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 37,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": "associate professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4380450287",
+     "title": "Analytic and holistic cognitive style as a set of independent manifests: Evidence from a validation study of six measurement instruments",
+     "year": 2023,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416634976",
+     "title": "Measuring Prejudice and Stereotypes: A Systematic Review of Psychometric Quality and Conceptual Foundations",
+     "year": 2025,
+     "sim": 0.741
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401720277",
+     "title": "Adolescents' perceptions of the credibility of informational content on fitness and dietary supplements: The impact of banner and native advertising",
+     "year": 2024,
+     "sim": 0.739
+    }
+   ]
+  },
+  {
+   "id": "A5066021973",
+   "name": "Laida Limniati",
+   "institution": "Ionian University",
+   "fit": {
+    "a1": 0.52
+   },
+   "fit_best": 0.52,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 4,
+    "last_author_share": 0.08,
+    "supervises": 1,
+    "orcid_title": "Doctoral Candidate",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7207284937",
+     "title": "Insights Regarding the Cultural Identity of Different Countries on the Web through Aesthetic Analysis",
+     "year": 2024,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416846251",
+     "title": "ADVANCEMENT OF VISUAL COMPLEXITY AND ADOPTION OF LAYOUT TECHNIQUES IN WEBSITES RELATED TO THE FIELDS OF SCIENCE AND EDUCATION THOUGH TIME",
+     "year": 2025,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7206338814",
+     "title": "Comparative Analysis of the User Experience offered by International Art and Cultural Heritage Content Providers",
+     "year": 2024,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
+   "id": "A5091355202",
+   "name": "Tess E. den Uyl",
+   "institution": "University of Amsterdam",
+   "fit": {
+    "a1": 0.509
+   },
+   "fit_best": 0.509,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 2,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": "Lecturer",
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3171508043",
+     "title": "Complex Website Tasks Increase the Expression Anger Measured with FaceReader Online",
+     "year": 2021,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4376114357",
+     "title": "Promoting Healthy Aging Using a Robot Support System and Emotion Recognition",
+     "year": 2023,
+     "sim": 0.628
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7117974091",
+     "title": "Creating a Biomedical Dataset: Conceiving a Purpose Statement, Developing an Experimental Protocol, and Addressing Data Management",
+     "year": 2025,
+     "sim": 0.608
+    }
+   ]
+  },
+  {
+   "id": "A5048216582",
+   "name": "Nigini Oliveira",
+   "institution": "University of Washington",
+   "fit": {
+    "a1": 0.478
+   },
+   "fit_best": 0.478,
+   "whole_rank": 13,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2007, then none until 2013; career counted from 2013"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3163756194",
+     "title": "Do Cross-Cultural Differences in Visual Attention Patterns Affect Search Efficiency on Websites?",
+     "year": 2021,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4417168966",
+     "title": "Culturally-attuned AI: Implicit learning of altruistic cultural values through inverse reinforcement learning",
+     "year": 2025,
+     "sim": 0.695
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3134778922",
+     "title": "Identifying with all humanity predicts cooperative health behaviors and helpful responding during COVID-19",
+     "year": 2021,
+     "sim": 0.602
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5100326634": null,
+  "A5033201088": null,
+  "A5075557058": null,
+  "A5088573125": null
+ },
+ "n_close": 24,
+ "truth_funnel": {
+  "A5100326634": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5033201088": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5075557058": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5088573125": {
+   "retrieved": false,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

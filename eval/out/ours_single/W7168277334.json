@@ -1,0 +1,1376 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:57Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 342,
+  "people_scored": 26,
+  "cost_usd": 0.0,
+  "seconds": 0.1,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 163,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.03,
+   "embedding_only": 0.01,
+   "search_works_embed": 0.08,
+   "score": 0.04,
+   "entities": 0.01,
+   "seniority": 0.0,
+   "network": 0.0,
+   "why_wait": 0.0
+  },
+  "before_year": 2026,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.14,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "When platform owners wield substantial market power, the rules they set often impose unfavorable terms on app developers while restricting their ability to push back through conventional market channels. But platform owners remain vulnerable to challenges from beyond the market. Drawing on a 15-year historical analysis of Apple’s iOS ecosystem (2009–2024), this study explains how large complementors such as Spotify and Epic Games used nonmarket strategies—public advocacy, litigation, and coalition-building—to pressure Apple into changing platform rules, including adaptations to the infamous “Apple tax” and anti-steering provisions. We identify three interlinked mechanisms through which these “complementor giants” orchestrate change: They create public opportunities for stakeholders to voice concerns, generate confluence across separate grievances, and render tensions salient. Together, these mechanisms invite legitimizing responses from regulators, media, users, other developers, and even the platform owner itself. Over time, these dynamics build sustained pressure and momentum for rule change. For practitioners, the findings suggest that complementors in concentrated platform markets may need to look beyond market tactics and invest in carefully designed nonmarket campaigns. For policymakers, the study suggests that rather than prescribing platform owner behavior, regulation could focus on strengthening the conditions under which complementors can advocate for themselves.",
+   "papers_found": 50,
+   "n_close": 26,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 26 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5054755887",
+   "A5002990219",
+   "A5057530637",
+   "A5040116158",
+   "A5067238947",
+   "A5034116139",
+   "A5101598951",
+   "A5077958375",
+   "A5059313887",
+   "A5055342328"
+  ]
+ },
+ "top_overall": [
+  "A5057530637",
+  "A5054755887",
+  "A5002990219",
+  "A5034116139",
+  "A5059313887",
+  "A5101598951",
+  "A5015408997",
+  "A5055342328",
+  "A5077958375",
+  "A5015511003",
+  "A5054941904",
+  "A5100353454",
+  "A5009489720",
+  "A5040116158",
+  "A5067238947",
+  "A5041482677",
+  "A5066574870",
+  "A5010564871",
+  "A5058010478",
+  "A5042204824"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5057530637"
+   ],
+   "covers": {
+    "a1": "A5057530637"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5057530637",
+    "A5054755887",
+    "A5002990219"
+   ],
+   "covers": {
+    "a1": "A5054755887"
+   },
+   "missing": [],
+   "early_pick": "A5002990219"
+  },
+  "collaborator": {
+   "members": [
+    "A5057530637"
+   ],
+   "covers": {
+    "a1": "A5057530637"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5002990219",
+    "A5009489720",
+    "A5042204824",
+    "A5054755887",
+    "A5057530637",
+    "A5059313887",
+    "A5066574870"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5010564871",
+    "A5034116139",
+    "A5058010478",
+    "A5077958375",
+    "A5100334639",
+    "A5101598951"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5015408997",
+    "A5041482677",
+    "A5046109857",
+    "A5048877954"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5015511003",
+    "A5054941904",
+    "A5100353454"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5003960549",
+    "A5007592085",
+    "A5026713109"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5040116158",
+    "A5067238947"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5055342328"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5002990219",
+   "A5009489720",
+   1
+  ],
+  [
+   "A5002990219",
+   "A5054755887",
+   1
+  ],
+  [
+   "A5002990219",
+   "A5057530637",
+   4
+  ],
+  [
+   "A5002990219",
+   "A5066574870",
+   1
+  ],
+  [
+   "A5003960549",
+   "A5007592085",
+   7
+  ],
+  [
+   "A5003960549",
+   "A5026713109",
+   6
+  ],
+  [
+   "A5007592085",
+   "A5026713109",
+   22
+  ],
+  [
+   "A5009489720",
+   "A5054755887",
+   1
+  ],
+  [
+   "A5009489720",
+   "A5057530637",
+   1
+  ],
+  [
+   "A5009489720",
+   "A5066574870",
+   1
+  ],
+  [
+   "A5010564871",
+   "A5058010478",
+   1
+  ],
+  [
+   "A5010564871",
+   "A5077958375",
+   1
+  ],
+  [
+   "A5010564871",
+   "A5100334639",
+   4
+  ],
+  [
+   "A5015408997",
+   "A5041482677",
+   2
+  ],
+  [
+   "A5015408997",
+   "A5046109857",
+   3
+  ],
+  [
+   "A5015408997",
+   "A5048877954",
+   4
+  ],
+  [
+   "A5015511003",
+   "A5054941904",
+   3
+  ],
+  [
+   "A5015511003",
+   "A5100353454",
+   3
+  ],
+  [
+   "A5034116139",
+   "A5101598951",
+   1
+  ],
+  [
+   "A5040116158",
+   "A5067238947",
+   4
+  ],
+  [
+   "A5041482677",
+   "A5048877954",
+   1
+  ],
+  [
+   "A5042204824",
+   "A5054755887",
+   1
+  ],
+  [
+   "A5042204824",
+   "A5066574870",
+   1
+  ],
+  [
+   "A5046109857",
+   "A5048877954",
+   6
+  ],
+  [
+   "A5054755887",
+   "A5057530637",
+   1
+  ],
+  [
+   "A5054755887",
+   "A5066574870",
+   4
+  ],
+  [
+   "A5054941904",
+   "A5100353454",
+   3
+  ],
+  [
+   "A5057530637",
+   "A5059313887",
+   1
+  ],
+  [
+   "A5057530637",
+   "A5066574870",
+   1
+  ],
+  [
+   "A5058010478",
+   "A5077958375",
+   6
+  ],
+  [
+   "A5058010478",
+   "A5100334639",
+   5
+  ],
+  [
+   "A5077958375",
+   "A5100334639",
+   11
+  ],
+  [
+   "A5077958375",
+   "A5101598951",
+   1
+  ],
+  [
+   "A5100334639",
+   "A5101598951",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5054755887",
+   "name": "Shiva Agarwal",
+   "institution": "The University of Texas at Austin",
+   "fit": {
+    "a1": 0.882
+   },
+   "fit_best": 0.882,
+   "whole_rank": 3,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 5,
+    "last_author_share": 0.22,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4316371193",
+     "title": "Growing platforms within platforms: How platforms manage the adoption of complementor products in the presence of network effects?",
+     "year": 2023,
+     "sim": 0.869
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4287981138",
+     "title": "The option value in complements within platform‐based ecosystems",
+     "year": 2022,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385220535",
+     "title": "A Platform for Change? The Impact of Platform Core Component Innovations on Complementors’ Actions",
+     "year": 2023,
+     "sim": 0.829
+    }
+   ]
+  },
+  {
+   "id": "A5002990219",
+   "name": "Ahmadreza Mostajabi",
+   "institution": "London Business School",
+   "fit": {
+    "a1": 0.876
+   },
+   "fit_best": 0.876,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 5,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor of Strategy and Entrepreneurship",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401199238",
+     "title": "Competing with the platform: Complementor positioning and cross‐platform response to entry",
+     "year": 2024,
+     "sim": 0.869
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4286664933",
+     "title": "Platform Entry and Innovation: How Adjustment Costs Shape Complementor Innovation Strategies",
+     "year": 2022,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400442698",
+     "title": "Myopic Expansions on Platforms: Evidence From Mobile Application Markets",
+     "year": 2024,
+     "sim": 0.827
+    }
+   ]
+  },
+  {
+   "id": "A5057530637",
+   "name": "Aldona Kapacinskaite",
+   "institution": "Bocconi University",
+   "fit": {
+    "a1": 0.876
+   },
+   "fit_best": 0.876,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 9,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401199238",
+     "title": "Competing with the platform: Complementor positioning and cross‐platform response to entry",
+     "year": 2024,
+     "sim": 0.869
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4286664933",
+     "title": "Platform Entry and Innovation: How Adjustment Costs Shape Complementor Innovation Strategies",
+     "year": 2022,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400442698",
+     "title": "Myopic Expansions on Platforms: Evidence From Mobile Application Markets",
+     "year": 2024,
+     "sim": 0.827
+    }
+   ]
+  },
+  {
+   "id": "A5040116158",
+   "name": "Sruthi Monica Thatchenkery",
+   "institution": "Vanderbilt University",
+   "fit": {
+    "a1": 0.845
+   },
+   "fit_best": 0.845,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3183571209",
+     "title": "The wild west? Complementor performance following antitrust intervention against a dominant platform",
+     "year": 2021,
+     "sim": 0.844
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4307919124",
+     "title": "Innovation and profitability following antitrust intervention against a dominant platform: The wild, wild west?",
+     "year": 2022,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283833899",
+     "title": "Antitrust Intervention in Platform Ecosystems and Implications for Complementor Firms",
+     "year": 2022,
+     "sim": 0.832
+    }
+   ]
+  },
+  {
+   "id": "A5067238947",
+   "name": "Riitta Katila",
+   "institution": "Stanford University",
+   "fit": {
+    "a1": 0.845
+   },
+   "fit_best": 0.845,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 35,
+    "recent_papers": 15,
+    "last_author_share": 0.48,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3183571209",
+     "title": "The wild west? Complementor performance following antitrust intervention against a dominant platform",
+     "year": 2021,
+     "sim": 0.844
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4307919124",
+     "title": "Innovation and profitability following antitrust intervention against a dominant platform: The wild, wild west?",
+     "year": 2022,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283833899",
+     "title": "Antitrust Intervention in Platform Ecosystems and Implications for Complementor Firms",
+     "year": 2022,
+     "sim": 0.832
+    }
+   ]
+  },
+  {
+   "id": "A5034116139",
+   "name": "Hye Young Kang",
+   "institution": "Ewha Womans University",
+   "fit": {
+    "a1": 0.828
+   },
+   "fit_best": 0.828,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1991,
+    "career_years": 34,
+    "recent_papers": 5,
+    "last_author_share": 0.17,
+    "supervises": 0,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4281666293",
+     "title": "Platform Owner Entry Into Complementor Spaces Under Different Governance Modes",
+     "year": 2022,
+     "sim": 0.853
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393231626",
+     "title": "How optimal distinctiveness shapes platform complementors' adoption of boundary resources",
+     "year": 2024,
+     "sim": 0.828
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416003217",
+     "title": "Uncovering App Diversity in Managing Consumer Experience: Implications for Platform Entrepreneurs",
+     "year": 2025,
+     "sim": 0.81
+    }
+   ]
+  },
+  {
+   "id": "A5101598951",
+   "name": "Fernando F. Suárez",
+   "institution": "Northeastern University",
+   "fit": {
+    "a1": 0.816
+   },
+   "fit_best": 0.816,
+   "whole_rank": 9,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1988,
+    "career_years": 37,
+    "recent_papers": 10,
+    "last_author_share": 0.42,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4281666293",
+     "title": "Platform Owner Entry Into Complementor Spaces Under Different Governance Modes",
+     "year": 2022,
+     "sim": 0.853
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385213841",
+     "title": "Flying in Flocks? How Platform Entry Influences Firm Strategies in Traditional Industries?",
+     "year": 2023,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416912998",
+     "title": "Navigating uncertainty in a nascent ecosystem: How shifting cognitive frames influence an incumbent firm's platform scope strategies",
+     "year": 2025,
+     "sim": 0.787
+    }
+   ]
+  },
+  {
+   "id": "A5077958375",
+   "name": "Sali Li",
+   "institution": "University of South Carolina",
+   "fit": {
+    "a1": 0.804
+   },
+   "fit_best": 0.804,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 14,
+    "last_author_share": 0.6,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4221074720",
+     "title": "Externalization in the platform economy: Social platforms and institutions",
+     "year": 2022,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3114481013",
+     "title": "Platform Governance Design in Platform Ecosystems: Implications for Complementors’ Multihoming Decision",
+     "year": 2021,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4286622450",
+     "title": "Inverted legitimacy: Institutional theory in the Age of Multinational Platforms",
+     "year": 2022,
+     "sim": 0.78
+    }
+   ]
+  },
+  {
+   "id": "A5059313887",
+   "name": "Hakan Ozalp",
+   "institution": "University of Amsterdam",
+   "fit": {
+    "a1": 0.789
+   },
+   "fit_best": 0.789,
+   "whole_rank": 5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 14,
+    "last_author_share": 0.41,
+    "supervises": 2,
+    "orcid_title": "Academic, Associate Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4285176299",
+     "title": "Platform competition and complementor responses: insights from combining design rules with the comparative adjustment, transaction, and opportunity cost framework",
+     "year": 2022,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406498574",
+     "title": "Strategic Responses to Innovation Shocks: Evidence from the Video Game Industry",
+     "year": 2025,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3184652938",
+     "title": "Platforms in Highly Regulated Industries: An Analysis of GAFAM Entry into Healthcare and Education",
+     "year": 2021,
+     "sim": 0.819
+    }
+   ]
+  },
+  {
+   "id": "A5055342328",
+   "name": "Johannes Loh",
+   "institution": "BI Norwegian Business School",
+   "fit": {
+    "a1": 0.763
+   },
+   "fit_best": 0.763,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 5,
+    "last_author_share": 0.43,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385214084",
+     "title": "Complementor Reactions to Platform Control --Evidence from the YouTube “Adpocalypse”",
+     "year": 2023,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385221344",
+     "title": "Competition and Value Capture in Platform Markets: Implications for Complementor Strategy",
+     "year": 2023,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4286623507",
+     "title": "How do Complementors React to a Change in Platform Openness? Evidence from YouTube",
+     "year": 2022,
+     "sim": 0.803
+    }
+   ]
+  },
+  {
+   "id": "A5066574870",
+   "name": "Cameron D. Miller",
+   "institution": "Syracuse University",
+   "fit": {
+    "a1": 0.759
+   },
+   "fit_best": 0.759,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 7,
+    "last_author_share": 0.18,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4316371193",
+     "title": "Growing platforms within platforms: How platforms manage the adoption of complementor products in the presence of network effects?",
+     "year": 2023,
+     "sim": 0.869
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3183254655",
+     "title": "Platforms and Ecosystems: Building and Sustaining Competitive Advantages",
+     "year": 2021,
+     "sim": 0.786
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391881445",
+     "title": "Product digitization and differentiation strategy change: Evidence from the book publishing industry",
+     "year": 2024,
+     "sim": 0.747
+    }
+   ]
+  },
+  {
+   "id": "A5015511003",
+   "name": "Xavier Martín",
+   "institution": "Tilburg University",
+   "fit": {
+    "a1": 0.743
+   },
+   "fit_best": 0.743,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1982,
+    "career_years": 43,
+    "recent_papers": 14,
+    "last_author_share": 0.57,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 1972-1975, then none until 1982; career counted from 1982"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4416007252",
+     "title": "Genre Dynamics and Strategic Entry into Submarkets: Unveiling the Motives for Platform Owner Entry",
+     "year": 2025,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385211621",
+     "title": "First-Party Complement Provision: Effects of Genre Development and Complementor Multihoming",
+     "year": 2023,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400440918",
+     "title": "How Complementors Respond to First-Party Complement Provision: The Moderating Role of Multihoming",
+     "year": 2024,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5054941904",
+   "name": "Niels Noorderhaven",
+   "institution": "Tilburg University",
+   "fit": {
+    "a1": 0.743
+   },
+   "fit_best": 0.743,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 35,
+    "recent_papers": 21,
+    "last_author_share": 0.13,
+    "supervises": 2,
+    "orcid_title": "Emeritus Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4416007252",
+     "title": "Genre Dynamics and Strategic Entry into Submarkets: Unveiling the Motives for Platform Owner Entry",
+     "year": 2025,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385211621",
+     "title": "First-Party Complement Provision: Effects of Genre Development and Complementor Multihoming",
+     "year": 2023,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400440918",
+     "title": "How Complementors Respond to First-Party Complement Provision: The Moderating Role of Multihoming",
+     "year": 2024,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5100353454",
+   "name": "Xiaowei Zhang",
+   "institution": "Tilburg University",
+   "fit": {
+    "a1": 0.743
+   },
+   "fit_best": 0.743,
+   "whole_rank": 11,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 6,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4416007252",
+     "title": "Genre Dynamics and Strategic Entry into Submarkets: Unveiling the Motives for Platform Owner Entry",
+     "year": 2025,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385211621",
+     "title": "First-Party Complement Provision: Effects of Genre Development and Complementor Multihoming",
+     "year": 2023,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400440918",
+     "title": "How Complementors Respond to First-Party Complement Provision: The Moderating Role of Multihoming",
+     "year": 2024,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5010564871",
+   "name": "Tony W. Tong",
+   "institution": "University of Colorado Boulder",
+   "fit": {
+    "a1": 0.739
+   },
+   "fit_best": 0.739,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 17,
+    "last_author_share": 0.59,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1985, then none until 2003; career counted from 2003"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3114481013",
+     "title": "Platform Governance Design in Platform Ecosystems: Implications for Complementors’ Multihoming Decision",
+     "year": 2021,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3194056670",
+     "title": "Governance and Design of Digital Platforms: A Review and Future Research Directions on a Meta-Organization",
+     "year": 2021,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3153462515",
+     "title": "A stakeholder-based view of the evolution of intellectual property institutions",
+     "year": 2021,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5042204824",
+   "name": "Martin Ganco",
+   "institution": "University of Wisconsin–Madison",
+   "fit": {
+    "a1": 0.737
+   },
+   "fit_best": 0.737,
+   "whole_rank": 18,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 13,
+    "last_author_share": 0.42,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4316371193",
+     "title": "Growing platforms within platforms: How platforms manage the adoption of complementor products in the presence of network effects?",
+     "year": 2023,
+     "sim": 0.869
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400894951",
+     "title": "Strategic restraint: When do human‐capital‐intensive companies choose (not) to use noncompete agreements?",
+     "year": 2024,
+     "sim": 0.766
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3175027824",
+     "title": "When Subjective Judgments Lead to Spinouts: Employee Entrepreneurship Under Uncertainty, Firm-Specificity, and Appropriability",
+     "year": 2021,
+     "sim": 0.749
+    }
+   ]
+  },
+  {
+   "id": "A5015408997",
+   "name": "Thomas Huber",
+   "institution": "École Supérieure des Sciences Économiques et Commerciales",
+   "fit": {
+    "a1": 0.727
+   },
+   "fit_best": 0.727,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 27,
+    "recent_papers": 4,
+    "last_author_share": 0.14,
+    "supervises": 0,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400011026",
+     "title": "Responding to platform owner moves: A 14‐year qualitative study of four enterprise software complementors",
+     "year": 2024,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3177794208",
+     "title": "Power dynamics in software platform ecosystems",
+     "year": 2021,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4312790240",
+     "title": "How Access to Resources Affects Complementor Innovation in Platform Ecosystems",
+     "year": 2022,
+     "sim": 0.801
+    }
+   ]
+  },
+  {
+   "id": "A5009489720",
+   "name": "Yongzhi Wang",
+   "institution": "The Ohio State University",
+   "fit": {
+    "a1": 0.719
+   },
+   "fit_best": 0.719,
+   "whole_rank": 8,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 1,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400369922",
+     "title": "The entry‐deterring effects of synergies in complementor acquisitions: Evidence from Apple's digital platform market, the iOS app store",
+     "year": 2024,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416004712",
+     "title": "Frontier Strategy Research on Competition and Regulation in Platform Markets",
+     "year": 2025,
+     "sim": 0.732
+    }
+   ]
+  },
+  {
+   "id": "A5058010478",
+   "name": "Jingtao Yi",
+   "institution": "Renmin University of China",
+   "fit": {
+    "a1": 0.668
+   },
+   "fit_best": 0.668,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 13,
+    "last_author_share": 0.15,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3114481013",
+     "title": "Platform Governance Design in Platform Ecosystems: Implications for Complementors’ Multihoming Decision",
+     "year": 2021,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400441001",
+     "title": "Coevolution of Board Interlocks and Digital Transformation: Learning About Business Model Innovation",
+     "year": 2024,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400187495",
+     "title": "Home country’s economic and political institutions: firms’ ownership decisions in cross-border acquisitions",
+     "year": 2024,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5041482677",
+   "name": "Thomas Kude",
+   "institution": "University of Bamberg",
+   "fit": {
+    "a1": 0.65
+   },
+   "fit_best": 0.65,
+   "whole_rank": 7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 3,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": "Professeur associé",
+    "note": "possible merged profile: 1 paper(s) in 2002, then none until 2008; career counted from 2008"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400011026",
+     "title": "Responding to platform owner moves: A 14‐year qualitative study of four enterprise software complementors",
+     "year": 2024,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4376275143",
+     "title": "Platform governance as a social movement",
+     "year": 2023,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4320715408",
+     "title": "How deadline orientation and architectural modularity influence software quality and job satisfaction",
+     "year": 2023,
+     "sim": 0.725
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5015408997": 7,
+  "A5041482677": 16,
+  "A5067893660": null,
+  "A5064620160": null
+ },
+ "n_close": 26,
+ "truth_funnel": {
+  "A5015408997": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5041482677": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5067893660": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  },
+  "A5064620160": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
+}

@@ -1,7 +1,8 @@
 {
  "schema": "runresult/1",
- "created": "2026-12-12T18:10:47Z",
+ "created": "2026-12-12T19:51:33Z",
  "settings": {
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
   "llm_backend": "claude-cli",
   "llm_effort": "low",
@@ -11,7 +12,7 @@
   "embedded_text": "title + first 80 words of the abstract",
   "recent_years": 5,
   "papers_per_aspect": 50,
-  "pool_per_aspect": 25,
+  "pool_per_aspect": 20,
   "max_pool": 120,
   "works_per_person": 30,
   "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
@@ -21,44 +22,52 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
   },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
   "conflict_years": 5,
   "chair_years": 10,
-  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 6,
-  "papers_read": 1665,
-  "people_scored": 120,
-  "cost_usd": 0.0118,
-  "seconds": 139.0,
+  "searches": 7,
+  "whole_text_papers": 50,
+  "papers_read": 2032,
+  "people_scored": 146,
+  "cost_usd": 0.0,
+  "seconds": 0.6,
   "openalex_date": "2026-12-12",
-  "from_cache": false,
-  "network_calls": 65,
-  "cache_hits": 3,
-  "openalex_budget_left_usd": 0.8044,
-  "papers_embedded_now": 1591,
-  "llm_calls": 2,
-  "llm_cache_hits": 0,
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 761,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
   "timing": {
-   "aspects": 8.31,
-   "search": 9.71,
-   "embed_part": 114.99,
-   "works_and_embed": 115.96,
+   "aspects": 0.0,
+   "search_done_at": 0.19,
+   "embedding_only": 0.2,
+   "search_works_embed": 0.48,
    "score": 0.03,
-   "entities": 0.92,
-   "seniority": 3.94,
-   "network": 0.09,
-   "why": 0.01
+   "entities": 0.04,
+   "seniority": 0.02,
+   "network": 0.03,
+   "why_wait": 0.0
   },
   "before_year": 2026,
-  "eval_seconds": 139.11,
-  "pipeline_sha1": "60b0564a98"
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.61,
+  "pipeline_sha1": "b29216d7f5"
  },
  "aspects": [
   {
@@ -66,80 +75,80 @@
    "label": "Human-Algorithm Collaboration",
    "query": "We study how workers interact with algorithmic decision-support tools, examining when algorithmic guidance complements or substitutes for human experience and skill in operational tasks.",
    "papers_found": 50,
-   "n_close": 42,
+   "n_close": 62,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 42 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 62 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Gig Economy Work",
    "query": "We examine the behavior and performance of gig workers on on-demand platforms, focusing on how platform-provided technologies shape productivity and service outcomes for independent contractors.",
    "papers_found": 50,
-   "n_close": 34,
+   "n_close": 51,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 34 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 51 close (fit >= 0.4)"
   },
   {
    "id": "a3",
    "label": "Field Experiments",
    "query": "We conduct a large-scale randomized field experiment with an online platform to estimate causal treatment effects and their heterogeneity across worker and task characteristics.",
    "papers_found": 50,
-   "n_close": 41,
+   "n_close": 57,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 41 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 57 close (fit >= 0.4)"
   },
   {
    "id": "a4",
    "label": "Worker Learning and Skill",
    "query": "We study how experience accumulation and heterogeneity in worker skill drive individual productivity, learning curves, and performance dispersion among frontline workers.",
    "papers_found": 50,
-   "n_close": 37,
+   "n_close": 55,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 37 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 55 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Workload and Complexity",
    "query": "We analyze how workload levels and task complexity affect worker speed and service quality in operational settings such as order picking and fulfillment.",
    "papers_found": 50,
-   "n_close": 34,
+   "n_close": 46,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 34 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 46 close (fit >= 0.4)"
   },
   {
    "id": "a6",
    "label": "Grocery Order Fulfillment",
    "query": "We investigate in-store item picking for online grocery delivery, measuring picking time and service quality through outcomes such as refund rates.",
    "papers_found": 50,
-   "n_close": 6,
+   "n_close": 7,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 6 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 20 authors scored on their own 2021-2025 papers; 7 close (fit >= 0.4)"
   }
  ],
  "top": {
   "a1": [
+   "A5068596543",
+   "A5084405003",
+   "A5018834080",
    "A5077394673",
    "A5005919993",
+   "A5064161050",
    "A5001239956",
    "A5010866431",
    "A5042444838",
-   "A5075584709",
-   "A5076811550",
-   "A5028438026",
-   "A5080438804",
-   "A5031693872"
+   "A5075584709"
   ],
   "a2": [
    "A5029350578",
+   "A5021112441",
    "A5013126780",
+   "A5033029181",
    "A5029565282",
+   "A5076025902",
    "A5010043276",
    "A5052691922",
-   "A5007776783",
-   "A5110094385",
-   "A5100731026",
-   "A5049336989",
-   "A5032687361"
+   "A5100365667",
+   "A5049602630"
   ],
   "a3": [
    "A5019780693",
@@ -150,8 +159,8 @@
    "A5068383641",
    "A5015565298",
    "A5050184772",
-   "A5066952559",
-   "A5002757499"
+   "A5084405003",
+   "A5066952559"
   ],
   "a4": [
    "A5008460009",
@@ -182,60 +191,64 @@
    "A5029565282",
    "A5069425448",
    "A5153627166",
+   "A5094139795",
    "A5050993228",
    "A5090716571"
   ]
  },
  "top_overall": [
+  "A5084405003",
+  "A5018834080",
+  "A5101680490",
+  "A5064161050",
+  "A5076025902",
+  "A5029565282",
+  "A5025465501",
+  "A5021112441",
+  "A5051585041",
+  "A5013126780",
+  "A5066882356",
+  "A5068596543",
+  "A5049602630",
   "A5110737589",
   "A5005782204",
+  "A5100365667",
   "A5069199514",
+  "A5082664253",
   "A5010043276",
-  "A5089003769",
-  "A5008460009",
-  "A5045205797",
-  "A5049581802",
-  "A5065237212",
-  "A5082216903",
-  "A5029565282",
-  "A5021604824",
-  "A5029350578",
-  "A5022358794",
-  "A5013126780",
-  "A5050184772",
-  "A5074107728",
-  "A5084265580",
-  "A5005919993",
-  "A5075584709"
+  "A5089003769"
  ],
  "teams": {
   "supervisor": {
    "members": [
-    "A5110737589",
-    "A5029565282"
+    "A5084405003",
+    "A5029565282",
+    "A5008460009",
+    "A5005782204"
    ],
    "covers": {
-    "a1": "A5110737589",
+    "a1": "A5084405003",
     "a2": "A5029565282",
-    "a3": "A5110737589",
-    "a4": "A5110737589",
-    "a5": "A5110737589",
+    "a3": "A5084405003",
+    "a4": "A5008460009",
+    "a5": "A5005782204",
     "a6": "A5029565282"
    },
    "missing": []
   },
   "reviewer": {
    "members": [
-    "A5110737589",
+    "A5084405003",
     "A5013126780",
-    "A5005782204"
+    "A5008460009",
+    "A5000815837"
    ],
    "covers": {
-    "a1": "A5110737589",
+    "a1": "A5084405003",
     "a2": "A5013126780",
-    "a3": "A5005782204",
-    "a4": "A5110737589",
-    "a5": "A5005782204",
+    "a3": "A5084405003",
+    "a4": "A5008460009",
+    "a5": "A5000815837",
     "a6": "A5013126780"
    },
    "missing": [],
@@ -243,15 +256,17 @@
   },
   "collaborator": {
    "members": [
-    "A5110737589",
-    "A5013126780"
+    "A5084405003",
+    "A5013126780",
+    "A5008460009",
+    "A5000815837"
    ],
    "covers": {
-    "a1": "A5110737589",
+    "a1": "A5084405003",
     "a2": "A5013126780",
-    "a3": "A5110737589",
-    "a4": "A5110737589",
-    "a5": "A5110737589",
+    "a3": "A5084405003",
+    "a4": "A5008460009",
+    "a5": "A5000815837",
     "a6": "A5013126780"
    },
    "missing": []
@@ -274,7 +289,7 @@
     "A5092247161",
     "A5092247162"
    ],
-   "label": "Carnegie Mellon University"
+   "label": "Human-Algorithm Collaboration"
   },
   {
    "id": 2,
@@ -292,7 +307,7 @@
     "A5102007305",
     "A5103085238"
    ],
-   "label": null
+   "label": "Workload and Complexity"
   },
   {
    "id": 3,
@@ -308,10 +323,36 @@
     "A5089003769",
     "A5110737589"
    ],
-   "label": null
+   "label": "Worker Learning and Skill"
   },
   {
    "id": 4,
+   "members": [
+    "A5002246552",
+    "A5005782204",
+    "A5017492288",
+    "A5022358794",
+    "A5069425448",
+    "A5073115209",
+    "A5084451958",
+    "A5088411759"
+   ],
+   "label": "Workload and Complexity"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5024209452",
+    "A5066882356",
+    "A5076025902",
+    "A5082664253",
+    "A5101462465",
+    "A5101680490"
+   ],
+   "label": "Human-Algorithm Collaboration"
+  },
+  {
+   "id": 6,
    "members": [
     "A5002757499",
     "A5009130093",
@@ -320,10 +361,21 @@
     "A5046427713",
     "A5086971492"
    ],
-   "label": "Meta (United States)"
+   "label": "Field Experiments"
   },
   {
-   "id": 5,
+   "id": 7,
+   "members": [
+    "A5018834080",
+    "A5051585041",
+    "A5065000784",
+    "A5068596543",
+    "A5084405003"
+   ],
+   "label": "Human-Algorithm Collaboration"
+  },
+  {
+   "id": 8,
    "members": [
     "A5016244017",
     "A5021604824",
@@ -331,215 +383,254 @@
     "A5058539967",
     "A5072239798"
    ],
-   "label": null
+   "label": "Worker Learning and Skill"
   },
   {
-   "id": 6,
+   "id": 9,
    "members": [
     "A5015565298",
     "A5019780693",
     "A5050184772",
     "A5068383641"
    ],
-   "label": "National Bureau of Economic Research"
+   "label": "Field Experiments"
   },
   {
-   "id": 7,
-   "members": [
-    "A5005782204",
-    "A5017492288",
-    "A5022358794",
-    "A5069425448"
-   ],
-   "label": null
-  },
-  {
-   "id": 8,
-   "members": [
-    "A5002246552",
-    "A5073115209",
-    "A5084451958",
-    "A5088411759"
-   ],
-   "label": "Toronto Metropolitan University"
-  },
-  {
-   "id": 9,
+   "id": 10,
    "members": [
     "A5029350578",
     "A5052691922",
     "A5100731026"
    ],
-   "label": null
+   "label": "Gig Economy Work"
   },
   {
-   "id": 10,
+   "id": 11,
    "members": [
     "A5042554865",
     "A5076811550",
     "A5084265580"
    ],
-   "label": null
+   "label": "Human-Algorithm Collaboration"
   },
   {
-   "id": 11,
+   "id": 12,
    "members": [
     "A5050993228",
     "A5090716571",
     "A5153627166"
    ],
-   "label": "Universidade de Vigo"
+   "label": "Grocery Order Fulfillment"
   },
   {
-   "id": 12,
+   "id": 13,
    "members": [
     "A5014683755",
     "A5042127042",
     "A5042367477"
    ],
-   "label": null
-  },
-  {
-   "id": 13,
-   "members": [
-    "A5013126780",
-    "A5029565282"
-   ],
-   "label": null
+   "label": "Gig Economy Work"
   },
   {
    "id": 14,
    "members": [
-    "A5032294826",
-    "A5035398709"
+    "A5013126780",
+    "A5029565282"
    ],
-   "label": null
+   "label": "Gig Economy Work"
   },
   {
    "id": 15,
    "members": [
-    "A5020108888",
-    "A5075584709"
+    "A5032294826",
+    "A5035398709"
    ],
-   "label": null
+   "label": "Field Experiments"
   },
   {
    "id": 16,
    "members": [
-    "A5071897125",
-    "A5089516883"
+    "A5064161050",
+    "A5153333123"
    ],
-   "label": null
+   "label": "Human-Algorithm Collaboration"
   },
   {
    "id": 17,
    "members": [
-    "A5056688851",
-    "A5060011263"
+    "A5020108888",
+    "A5075584709"
    ],
-   "label": "Organisation de Coopération et de Développement Economiques"
+   "label": "Worker Learning and Skill"
   },
   {
    "id": 18,
    "members": [
-    "A5088243652",
-    "A5088734644"
+    "A5071897125",
+    "A5089516883"
    ],
-   "label": null
+   "label": "Field Experiments"
   },
   {
    "id": 19,
    "members": [
-    "A5049336989",
-    "A5110094385"
+    "A5022309361",
+    "A5100365667"
    ],
-   "label": null
+   "label": "Human-Algorithm Collaboration"
   },
   {
    "id": 20,
    "members": [
-    "A5021381765",
-    "A5077175323"
+    "A5056688851",
+    "A5060011263"
    ],
-   "label": null
+   "label": "Worker Learning and Skill"
   },
   {
    "id": 21,
    "members": [
-    "A5019997492",
-    "A5103233698"
+    "A5088243652",
+    "A5088734644"
    ],
-   "label": null
+   "label": "Worker Learning and Skill"
   },
   {
    "id": 22,
    "members": [
-    "A5005919993"
+    "A5049336989",
+    "A5110094385"
    ],
-   "label": null
+   "label": "Gig Economy Work"
   },
   {
    "id": 23,
    "members": [
-    "A5028438026"
+    "A5021381765",
+    "A5077175323"
    ],
-   "label": null
+   "label": "Human-Algorithm Collaboration"
   },
   {
    "id": 24,
    "members": [
-    "A5031693872"
+    "A5019468812",
+    "A5094139795"
    ],
-   "label": null
+   "label": "Field Experiments"
   },
   {
    "id": 25,
    "members": [
-    "A5007776783"
+    "A5019997492",
+    "A5103233698"
    ],
-   "label": null
+   "label": "Gig Economy Work"
   },
   {
    "id": 26,
    "members": [
-    "A5066952559"
+    "A5021112441"
    ],
-   "label": null
+   "label": "Gig Economy Work"
   },
   {
    "id": 27,
    "members": [
-    "A5019468812"
+    "A5033029181"
    ],
-   "label": null
+   "label": "Gig Economy Work"
   },
   {
    "id": 28,
    "members": [
-    "A5101957812"
+    "A5005919993"
    ],
-   "label": null
+   "label": "Human-Algorithm Collaboration"
   },
   {
    "id": 29,
    "members": [
-    "A5062471720"
+    "A5028438026"
    ],
-   "label": null
+   "label": "Human-Algorithm Collaboration"
   },
   {
    "id": 30,
    "members": [
-    "A5076476841"
+    "A5031693872"
    ],
-   "label": null
+   "label": "Human-Algorithm Collaboration"
   },
   {
    "id": 31,
    "members": [
+    "A5049602630"
+   ],
+   "label": "Gig Economy Work"
+  },
+  {
+   "id": 32,
+   "members": [
+    "A5007776783"
+   ],
+   "label": "Gig Economy Work"
+  },
+  {
+   "id": 33,
+   "members": [
+    "A5066952559"
+   ],
+   "label": "Field Experiments"
+  },
+  {
+   "id": 34,
+   "members": [
+    "A5025465501"
+   ],
+   "label": "Gig Economy Work"
+  },
+  {
+   "id": 35,
+   "members": [
+    "A5053977111"
+   ],
+   "label": "Human-Algorithm Collaboration"
+  },
+  {
+   "id": 36,
+   "members": [
+    "A5101957812"
+   ],
+   "label": "Field Experiments"
+  },
+  {
+   "id": 37,
+   "members": [
+    "A5062471720"
+   ],
+   "label": "Workload and Complexity"
+  },
+  {
+   "id": 38,
+   "members": [
+    "A5076476841"
+   ],
+   "label": "Human-Algorithm Collaboration"
+  },
+  {
+   "id": 39,
+   "members": [
+    "A5101635984"
+   ],
+   "label": "Human-Algorithm Collaboration"
+  },
+  {
+   "id": 40,
+   "members": [
     "A5065905094"
    ],
-   "label": null
+   "label": "Worker Learning and Skill"
   }
  ],
  "coauthor_edges": [
@@ -899,6 +990,31 @@
    15
   ],
   [
+   "A5018834080",
+   "A5051585041",
+   2
+  ],
+  [
+   "A5018834080",
+   "A5065000784",
+   2
+  ],
+  [
+   "A5018834080",
+   "A5068596543",
+   2
+  ],
+  [
+   "A5018834080",
+   "A5084405003",
+   7
+  ],
+  [
+   "A5019468812",
+   "A5094139795",
+   1
+  ],
+  [
    "A5019780693",
    "A5050184772",
    3
@@ -937,6 +1053,11 @@
    "A5021604824",
    "A5072239798",
    2
+  ],
+  [
+   "A5022309361",
+   "A5100365667",
+   9
   ],
   [
    "A5022358794",
@@ -1027,6 +1148,11 @@
    "A5023807975",
    "A5086971492",
    1
+  ],
+  [
+   "A5024209452",
+   "A5076025902",
+   6
   ],
   [
    "A5029350578",
@@ -1244,6 +1370,21 @@
    4
   ],
   [
+   "A5051585041",
+   "A5065000784",
+   2
+  ],
+  [
+   "A5051585041",
+   "A5068596543",
+   2
+  ],
+  [
+   "A5051585041",
+   "A5084405003",
+   2
+  ],
+  [
    "A5051842323",
    "A5053097987",
    4
@@ -1314,6 +1455,21 @@
    1
   ],
   [
+   "A5064161050",
+   "A5153333123",
+   5
+  ],
+  [
+   "A5065000784",
+   "A5068596543",
+   2
+  ],
+  [
+   "A5065000784",
+   "A5084405003",
+   3
+  ],
+  [
    "A5065237212",
    "A5069199514",
    3
@@ -1339,9 +1495,34 @@
    4
   ],
   [
+   "A5066882356",
+   "A5076025902",
+   2
+  ],
+  [
+   "A5066882356",
+   "A5082664253",
+   1
+  ],
+  [
+   "A5066882356",
+   "A5101462465",
+   1
+  ],
+  [
+   "A5066882356",
+   "A5101680490",
+   3
+  ],
+  [
    "A5068383641",
    "A5086971492",
    1
+  ],
+  [
+   "A5068596543",
+   "A5084405003",
+   3
   ],
   [
    "A5069199514",
@@ -1399,6 +1580,21 @@
    2
   ],
   [
+   "A5076025902",
+   "A5082664253",
+   1
+  ],
+  [
+   "A5076025902",
+   "A5101462465",
+   1
+  ],
+  [
+   "A5076025902",
+   "A5101680490",
+   2
+  ],
+  [
    "A5076811550",
    "A5084265580",
    2
@@ -1434,6 +1630,16 @@
    8
   ],
   [
+   "A5082664253",
+   "A5101462465",
+   1
+  ],
+  [
+   "A5082664253",
+   "A5101680490",
+   6
+  ],
+  [
    "A5084451958",
    "A5088411759",
    6
@@ -1467,6 +1673,11 @@
    "A5092247161",
    "A5092247162",
    1
+  ],
+  [
+   "A5101462465",
+   "A5101680490",
+   1
   ]
  ],
  "paths": {},
@@ -1483,6 +1694,7 @@
     "a5": 0.527
    },
    "fit_best": 0.861,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a5",
@@ -1512,10 +1724,10 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4308394490",
-     "title": "Opening the Black Box: Task and Skill Mix and Productivity Dispersion",
+     "work_id": "W3210269786",
+     "title": "Dispersion in Dispersion: Measuring Establishment‐Level Differences in Productivity",
      "year": 2022,
-     "sim": 0.773
+     "sim": 0.738
     },
     {
      "aspect": "a2",
@@ -1538,6 +1750,7 @@
     "a5": 0.527
    },
    "fit_best": 0.861,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a5",
@@ -1567,24 +1780,24 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4308394490",
-     "title": "Opening the Black Box: Task and Skill Mix and Productivity Dispersion",
+     "work_id": "W3210269786",
+     "title": "Dispersion in Dispersion: Measuring Establishment‐Level Differences in Productivity",
      "year": 2022,
-     "sim": 0.773
+     "sim": 0.738
     },
     {
      "aspect": "a2",
-     "work_id": "W4313193745",
-     "title": "Opening the Black Box: Task and Skill Mix and Productivity Dispersion",
-     "year": 2022,
-     "sim": 0.73
+     "work_id": "W3201505346",
+     "title": "Productivity Dispersion, Entry, and Growth in U.S. Manufacturing Industries",
+     "year": 2021,
+     "sim": 0.692
     }
    ]
   },
   {
    "id": "A5049581802",
    "name": "Cody R. Tuttle",
-   "institution": "University of Maryland, College Park",
+   "institution": "The University of Texas at Austin",
    "fit": {
     "a1": 0.419,
     "a2": 0.423,
@@ -1593,6 +1806,7 @@
     "a5": 0.527
    },
    "fit_best": 0.861,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a5",
@@ -1622,17 +1836,17 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4308394490",
-     "title": "Opening the Black Box: Task and Skill Mix and Productivity Dispersion",
+     "work_id": "W4297103811",
+     "title": "Rising Markups or Changing Technology?",
      "year": 2022,
-     "sim": 0.773
+     "sim": 0.65
     },
     {
      "aspect": "a2",
-     "work_id": "W4313193745",
-     "title": "Opening the Black Box: Task and Skill Mix and Productivity Dispersion",
-     "year": 2022,
-     "sim": 0.73
+     "work_id": "W4396985769",
+     "title": "Representative compensation and disability claimant outcomes",
+     "year": 2024,
+     "sim": 0.638
     }
    ]
   },
@@ -1648,6 +1862,7 @@
     "a5": 0.527
    },
    "fit_best": 0.861,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a5",
@@ -1677,17 +1892,17 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4308394490",
-     "title": "Opening the Black Box: Task and Skill Mix and Productivity Dispersion",
-     "year": 2022,
-     "sim": 0.773
+     "work_id": "W3140334815",
+     "title": "Macro and Micro Dynamics of Productivity: From Devilish Details to Insights",
+     "year": 2021,
+     "sim": 0.706
     },
     {
      "aspect": "a2",
-     "work_id": "W4313193745",
-     "title": "Opening the Black Box: Task and Skill Mix and Productivity Dispersion",
-     "year": 2022,
-     "sim": 0.73
+     "work_id": "W4409669769",
+     "title": "Financial markets and misallocation: the long and short of leverage and productivity dispersion",
+     "year": 2025,
+     "sim": 0.675
     }
    ]
   },
@@ -1703,6 +1918,7 @@
     "a5": 0.527
    },
    "fit_best": 0.861,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a5",
@@ -1732,10 +1948,10 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4308394490",
-     "title": "Opening the Black Box: Task and Skill Mix and Productivity Dispersion",
+     "work_id": "W3210269786",
+     "title": "Dispersion in Dispersion: Measuring Establishment‐Level Differences in Productivity",
      "year": 2022,
-     "sim": 0.773
+     "sim": 0.738
     },
     {
      "aspect": "a2",
@@ -1758,6 +1974,7 @@
     "a5": 0.527
    },
    "fit_best": 0.861,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a5",
@@ -1787,17 +2004,17 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4308394490",
-     "title": "Opening the Black Box: Task and Skill Mix and Productivity Dispersion",
+     "work_id": "W3210269786",
+     "title": "Dispersion in Dispersion: Measuring Establishment‐Level Differences in Productivity",
      "year": 2022,
-     "sim": 0.773
+     "sim": 0.738
     },
     {
      "aspect": "a2",
-     "work_id": "W4313193745",
-     "title": "Opening the Black Box: Task and Skill Mix and Productivity Dispersion",
-     "year": 2022,
-     "sim": 0.73
+     "work_id": "W3140334815",
+     "title": "Macro and Micro Dynamics of Productivity: From Devilish Details to Insights",
+     "year": 2021,
+     "sim": 0.719
     }
    ]
   },
@@ -1813,6 +2030,7 @@
     "a5": 0.527
    },
    "fit_best": 0.861,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a5",
@@ -1842,10 +2060,10 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4308394490",
-     "title": "Opening the Black Box: Task and Skill Mix and Productivity Dispersion",
+     "work_id": "W3210269786",
+     "title": "Dispersion in Dispersion: Measuring Establishment‐Level Differences in Productivity",
      "year": 2022,
-     "sim": 0.773
+     "sim": 0.738
     },
     {
      "aspect": "a2",
@@ -1859,7 +2077,7 @@
   {
    "id": "A5110737589",
    "name": "Lucia Foster",
-   "institution": "National Bureau of Economic Research",
+   "institution": "United States Census Bureau",
    "fit": {
     "a1": 0.629,
     "a2": 0.458,
@@ -1868,6 +2086,7 @@
     "a5": 0.527
    },
    "fit_best": 0.861,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a1",
@@ -1904,17 +2123,17 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4308394490",
-     "title": "Opening the Black Box: Task and Skill Mix and Productivity Dispersion",
+     "work_id": "W3210269786",
+     "title": "Dispersion in Dispersion: Measuring Establishment‐Level Differences in Productivity",
      "year": 2022,
-     "sim": 0.773
+     "sim": 0.738
     }
    ]
   },
   {
    "id": "A5029350578",
    "name": "Jianyu Chen",
-   "institution": "Jiangnan University",
+   "institution": "Tongji University",
    "fit": {
     "a1": 0.612,
     "a2": 0.835,
@@ -1922,6 +2141,7 @@
     "a4": 0.523
    },
    "fit_best": 0.835,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -1938,7 +2158,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -1965,6 +2185,172 @@
    ]
   },
   {
+   "id": "A5068596543",
+   "name": "Haoyuan Hu",
+   "institution": "Alibaba Group (China)",
+   "fit": {
+    "a1": 0.796,
+    "a3": 0.485,
+    "a4": 0.587,
+    "a5": 0.516
+   },
+   "fit_best": 0.796,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a5",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 16,
+    "last_author_share": 0.29,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3184953244",
+     "title": "The Impacts of Algorithmic Work Assignment on Fairness Perceptions and Productivity",
+     "year": 2021,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4298140460",
+     "title": "The Impacts of Algorithmic Work Assignment on Fairness Perceptions and Productivity: Evidence from Field Experiments",
+     "year": 2022,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3198953741",
+     "title": "Predicting Human Discretion to Adjust Algorithmic Prescription: A Large-Scale Field Experiment in Warehouse Operations",
+     "year": 2021,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
+   "id": "A5084405003",
+   "name": "Dennis Zhang",
+   "institution": "Washington University in St. Louis",
+   "fit": {
+    "a1": 0.796,
+    "a2": 0.571,
+    "a3": 0.647,
+    "a4": 0.587,
+    "a5": 0.516
+   },
+   "fit_best": 0.796,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4",
+    "a2",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 19,
+    "last_author_share": 0.39,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3184953244",
+     "title": "The Impacts of Algorithmic Work Assignment on Fairness Perceptions and Productivity",
+     "year": 2021,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4415223242",
+     "title": "Deep Learning-Based Causal Inference for Large-Scale Combinatorial Experiments: Theory and Empirical Evidence",
+     "year": 2025,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4298140460",
+     "title": "The Impacts of Algorithmic Work Assignment on Fairness Perceptions and Productivity: Evidence from Field Experiments",
+     "year": 2022,
+     "sim": 0.791
+    }
+   ]
+  },
+  {
+   "id": "A5021112441",
+   "name": "Wichinpong Park Sinchaisri",
+   "institution": "University of California, Berkeley",
+   "fit": {
+    "a1": 0.602,
+    "a2": 0.792,
+    "a3": 0.415,
+    "a4": 0.559,
+    "a5": 0.461
+   },
+   "fit_best": 0.792,
+   "whole_rank": 14,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a4",
+    "a5",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 7,
+    "last_author_share": 0.7,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2001, then none until 2016; career counted from 2016"
+   },
+   "circle": 26,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4415250334",
+     "title": "Learning on the Go: Understanding How Gig Economy Workers Learn with Recommendation Algorithms",
+     "year": 2025,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402800840",
+     "title": "The Teacher's Knapsack: Generative AI and Teacher Productivity",
+     "year": 2024,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4384464015",
+     "title": "Managing Multihoming Workers in the Gig Economy",
+     "year": 2023,
+     "sim": 0.731
+    }
+   ]
+  },
+  {
    "id": "A5074107728",
    "name": "Matthew S. Dey",
    "institution": "Bureau of Labor Statistics",
@@ -1975,6 +2361,7 @@
     "a5": 0.522
    },
    "fit_best": 0.787,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a5",
@@ -2003,17 +2390,17 @@
     },
     {
      "aspect": "a5",
-     "work_id": "W4308394490",
-     "title": "Opening the Black Box: Task and Skill Mix and Productivity Dispersion",
-     "year": 2022,
-     "sim": 0.773
-    },
-    {
-     "aspect": "a3",
      "work_id": "W4410084612",
      "title": "The Contagion of Labor: Linking Workplace Copresence and Occupational Mobility Patterns",
      "year": 2025,
-     "sim": 0.747
+     "sim": 0.744
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3164573319",
+     "title": "A look at the new job-task information in the National Longitudinal Surveys of Youth",
+     "year": 2021,
+     "sim": 0.705
     }
    ]
   },
@@ -2028,6 +2415,7 @@
     "a6": 0.534
    },
    "fit_best": 0.767,
+   "whole_rank": 3,
    "aspects_covered": [
     "a2",
     "a4",
@@ -2041,10 +2429,10 @@
     "recent_papers": 8,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor of Operations Management",
     "note": null
    },
-   "circle": 13,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -2056,10 +2444,10 @@
     },
     {
      "aspect": "a4",
-     "work_id": "W4400943855",
-     "title": "The Role of Within-Day Learning on Gig Workers' Performance and Task Allocation: Evidence from an On-demand Platform",
-     "year": 2024,
-     "sim": 0.798
+     "work_id": "W4413436176",
+     "title": "The Effect of a Third‐Party Facilitator on Supply Chain Collaboration: Evidence From a Dutch Supply Chain Network",
+     "year": 2025,
+     "sim": 0.7
     },
     {
      "aspect": "a6",
@@ -2071,6 +2459,114 @@
    ]
   },
   {
+   "id": "A5033029181",
+   "name": "Michael David Maffie",
+   "institution": "Cornell University",
+   "fit": {
+    "a2": 0.762,
+    "a3": 0.447,
+    "a4": 0.446
+   },
+   "fit_best": 0.762,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 24,
+    "last_author_share": 0.05,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 27,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4412951469",
+     "title": "The Enshittification of Work: Platform Decay and Labour Conditions in the Gig Economy",
+     "year": 2025,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4380590963",
+     "title": "Visible hands: How gig companies shape workers' exposure to market risk",
+     "year": 2023,
+     "sim": 0.737
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4409710073",
+     "title": "Human Resource Management in New Service Arrangements: Extending the Ability, Motivation, Opportunity Framework Into the Gig Economy",
+     "year": 2025,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5018834080",
+   "name": "Hengchen Dai",
+   "institution": "University of California, Los Angeles",
+   "fit": {
+    "a1": 0.752,
+    "a2": 0.486,
+    "a3": 0.534,
+    "a4": 0.57,
+    "a5": 0.456
+   },
+   "fit_best": 0.752,
+   "whole_rank": 6,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a3",
+    "a2",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 16,
+    "last_author_share": 0.03,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3184953244",
+     "title": "The Impacts of Algorithmic Work Assignment on Fairness Perceptions and Productivity",
+     "year": 2021,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4298140460",
+     "title": "The Impacts of Algorithmic Work Assignment on Fairness Perceptions and Productivity: Evidence from Field Experiments",
+     "year": 2022,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3213096031",
+     "title": "When Impact Appeals Backfire: Evidence from a Multinational Field Experiment and the Lab",
+     "year": 2021,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
    "id": "A5019780693",
    "name": "Iván Fernández‐Val",
    "institution": "Boston University",
@@ -2078,6 +2574,7 @@
     "a3": 0.732
    },
    "fit_best": 0.732,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2091,7 +2588,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2125,6 +2622,7 @@
     "a3": 0.732
    },
    "fit_best": 0.732,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2138,7 +2636,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 14,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -2172,6 +2670,7 @@
     "a3": 0.73
    },
    "fit_best": 0.73,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2180,12 +2679,12 @@
     "first_year": 2019,
     "career_years": 6,
     "recent_papers": 17,
-    "last_author_share": 0.69,
+    "last_author_share": 0.7,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 14,
+   "circle": 15,
    "conflict": null,
    "evidence": [
     {
@@ -2223,6 +2722,7 @@
     "a5": 0.405
    },
    "fit_best": 0.726,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a3",
@@ -2240,7 +2740,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 8,
    "conflict": null,
    "evidence": [
     {
@@ -2275,6 +2775,7 @@
     "a3": 0.435
    },
    "fit_best": 0.705,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3"
@@ -2325,6 +2826,7 @@
     "a5": 0.55
    },
    "fit_best": 0.704,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a5",
@@ -2340,7 +2842,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 22,
+   "circle": 28,
    "conflict": null,
    "evidence": [
     {
@@ -2367,14 +2869,71 @@
    ]
   },
   {
+   "id": "A5064161050",
+   "name": "Dmitry Mitrofanov",
+   "institution": "Boston College",
+   "fit": {
+    "a1": 0.702,
+    "a2": 0.512,
+    "a3": 0.472,
+    "a4": 0.592,
+    "a5": 0.403
+   },
+   "fit_best": 0.702,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a2",
+    "a3",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 13,
+    "last_author_share": 0.5,
+    "supervises": 3,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4403353660",
+     "title": "AI and Worker Learning: Evidence from a Large-Scale Field Experiment",
+     "year": 2024,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4405464841",
+     "title": "The Impact of AI Technology on the Productivity of Gig Economy Workers",
+     "year": 2024,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7117357808",
+     "title": "Will AI Trigger Layoffs and Kill the Gig? The Role of Generalist AI under Hybrid Staffing",
+     "year": 2025,
+     "sim": 0.731
+    }
+   ]
+  },
+  {
    "id": "A5001239956",
    "name": "Hao-Fei Cheng",
-   "institution": "Amazon (United States)",
+   "institution": "Carnegie Mellon University",
    "fit": {
     "a1": 0.698,
     "a3": 0.414
    },
    "fit_best": 0.698,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3"
@@ -2418,12 +2977,13 @@
   {
    "id": "A5010866431",
    "name": "Venkatesh Sivaraman",
-   "institution": "University of California, San Francisco",
+   "institution": "Carnegie Mellon University",
    "fit": {
     "a1": 0.698,
     "a3": 0.414
    },
    "fit_best": 0.698,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3"
@@ -2435,7 +2995,7 @@
     "recent_papers": 8,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Postdoctoral Scholar",
     "note": null
    },
    "circle": 1,
@@ -2467,12 +3027,13 @@
   {
    "id": "A5042444838",
    "name": "Logan Stapleton",
-   "institution": "University of Virginia",
+   "institution": "University of Minnesota",
    "fit": {
     "a1": 0.698,
     "a3": 0.445
    },
    "fit_best": 0.698,
+   "whole_rank": null,
    "aspects_covered": [
     "a1",
     "a3"
@@ -2525,6 +3086,7 @@
     "a6": 0.534
    },
    "fit_best": 0.697,
+   "whole_rank": 15,
    "aspects_covered": [
     "a2",
     "a4",
@@ -2539,10 +3101,10 @@
     "recent_papers": 8,
     "last_author_share": 0.82,
     "supervises": 3,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
-   "circle": 13,
+   "circle": 14,
    "conflict": null,
    "evidence": [
     {
@@ -2554,10 +3116,10 @@
     },
     {
      "aspect": "a4",
-     "work_id": "W4400943855",
-     "title": "The Role of Within-Day Learning on Gig Workers' Performance and Task Allocation: Evidence from an On-demand Platform",
+     "work_id": "W4400944003",
+     "title": "The Impact of Service Quality and Customer Experience in Online Store Choice and Platform-Exit Behavior",
      "year": 2024,
-     "sim": 0.798
+     "sim": 0.669
     },
     {
      "aspect": "a6",
@@ -2571,13 +3133,14 @@
   {
    "id": "A5075584709",
    "name": "Ryan T. Allen",
-   "institution": "Brigham Young University",
+   "institution": "University of Washington",
    "fit": {
     "a1": 0.69,
     "a3": 0.429,
     "a4": 0.538
    },
    "fit_best": 0.69,
+   "whole_rank": 17,
    "aspects_covered": [
     "a1",
     "a4",
@@ -2590,10 +3153,10 @@
     "recent_papers": 7,
     "last_author_share": 0.12,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor of Strategy",
     "note": null
    },
-   "circle": 15,
+   "circle": 17,
    "conflict": null,
    "evidence": [
     {
@@ -2627,6 +3190,7 @@
     "a3": 0.686
    },
    "fit_best": 0.686,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2640,7 +3204,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 16,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -2652,64 +3216,17 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4405901184",
-     "title": "Linear Estimation of Global Average Treatment Effects",
-     "year": 2024,
-     "sim": 0.806
+     "work_id": "W3145326497",
+     "title": "Managing Self-Confidence: Theory and Experimental Evidence",
+     "year": 2022,
+     "sim": 0.72
     },
     {
      "aspect": "a3",
-     "work_id": "W4405992797",
-     "title": "Linear Estimation of Global Average Treatment Effects",
-     "year": 2025,
-     "sim": 0.783
-    }
-   ]
-  },
-  {
-   "id": "A5076811550",
-   "name": "Marco Marabelli",
-   "institution": "Bentley University",
-   "fit": {
-    "a1": 0.686
-   },
-   "fit_best": 0.686,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 2007,
-    "career_years": 18,
-    "recent_papers": 27,
-    "last_author_share": 0.18,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 10,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4229017463",
-     "title": "Algorithms as co‐workers: Human algorithm role interactions in algorithmic work",
+     "work_id": "W4282827280",
+     "title": "Targeting Impact versus Deprivation",
      "year": 2022,
-     "sim": 0.812
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4396582096",
-     "title": "AI, Ethics, and Discrimination in Business: The DEI Implications of Algorithmic Decision-Making",
-     "year": 2024,
-     "sim": 0.801
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4313589447",
-     "title": "Algorithm Sensemaking: How Platform Workers Make Sense of Algorithmic Management",
-     "year": 2023,
-     "sim": 0.776
+     "sim": 0.71
     }
    ]
   },
@@ -2721,6 +3238,7 @@
     "a3": 0.686
    },
    "fit_best": 0.686,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2731,10 +3249,10 @@
     "recent_papers": 4,
     "last_author_share": 0.0,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 16,
+   "circle": 18,
    "conflict": null,
    "evidence": [
     {
@@ -2746,28 +3264,29 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4405901184",
-     "title": "Linear Estimation of Global Average Treatment Effects",
-     "year": 2024,
-     "sim": 0.806
+     "work_id": "W4414988258",
+     "title": "When is p-hacking detectable?",
+     "year": 2025,
+     "sim": 0.611
     },
     {
      "aspect": "a3",
-     "work_id": "W4405992797",
-     "title": "Linear Estimation of Global Average Treatment Effects",
-     "year": 2025,
-     "sim": 0.783
+     "work_id": "W4388124904",
+     "title": "Purpose, Practice and Teacher Transformation - An RCT of a Learning to Learn Teacher Training in Ugandan Secondary Schools",
+     "year": 2023,
+     "sim": 0.6
     }
    ]
   },
   {
    "id": "A5068383641",
    "name": "Victor Chernozhukov",
-   "institution": "Rutgers, The State University of New Jersey",
+   "institution": "Boston University",
    "fit": {
     "a3": 0.682
    },
    "fit_best": 0.682,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2775,13 +3294,13 @@
    "seniority": {
     "first_year": 2001,
     "career_years": 24,
-    "recent_papers": 30,
-    "last_author_share": 0.03,
-    "supervises": 0,
+    "recent_papers": 54,
+    "last_author_share": 0.07,
+    "supervises": 2,
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2815,6 +3334,7 @@
     "a5": 0.681
    },
    "fit_best": 0.681,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -2852,6 +3372,7 @@
     "a5": 0.678
    },
    "fit_best": 0.678,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a4",
@@ -2863,13 +3384,13 @@
    "seniority": {
     "first_year": 2002,
     "career_years": 23,
-    "recent_papers": 30,
-    "last_author_share": 0.61,
-    "supervises": 10,
+    "recent_papers": 49,
+    "last_author_share": 0.49,
+    "supervises": 15,
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -2903,6 +3424,7 @@
     "a3": 0.678
    },
    "fit_best": 0.678,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -2911,12 +3433,12 @@
     "first_year": 1997,
     "career_years": 28,
     "recent_papers": 30,
-    "last_author_share": 0.28,
+    "last_author_share": 0.31,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Lemann Foundation Professor",
     "note": null
    },
-   "circle": 6,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2953,6 +3475,7 @@
     "a4": 0.519
    },
    "fit_best": 0.678,
+   "whole_rank": null,
    "aspects_covered": [
     "a3",
     "a2",
@@ -2969,7 +3492,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 9,
    "conflict": null,
    "evidence": [
     {
@@ -2996,143 +3519,170 @@
    ]
   },
   {
-   "id": "A5028438026",
-   "name": "R. Wesselink",
-   "institution": "Wageningen University & Research",
+   "id": "A5076025902",
+   "name": "Jialiang Pei",
+   "institution": "South China University of Technology",
    "fit": {
-    "a1": 0.672
+    "a1": 0.663,
+    "a2": 0.675,
+    "a3": 0.45,
+    "a4": 0.593,
+    "a5": 0.522
+   },
+   "fit_best": 0.675,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a4",
+    "a5",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 15,
+    "last_author_share": 0.22,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3129560446",
+     "title": "Is the Platform Work Autonomous? The Effect of Online Labor Platform Algorithm Management on Job Autonomy",
+     "year": 2021,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400441331",
+     "title": "A Daily Diary Study of Perceived Algorithmic Control and Delivery Riders’ Multitasking Performance",
+     "year": 2024,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4400798807",
+     "title": "Perceived algorithmic evaluation and app‐workers' service performance: The roles of flow experience and challenges of gig work",
+     "year": 2024,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5101680490",
+   "name": "Guangjian Liu",
+   "institution": "Shandong University",
+   "fit": {
+    "a1": 0.672,
+    "a2": 0.609,
+    "a3": 0.43,
+    "a4": 0.646,
+    "a5": 0.532
    },
    "fit_best": 0.672,
+   "whole_rank": 25,
    "aspects_covered": [
-    "a1"
+    "a1",
+    "a4",
+    "a2",
+    "a5",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 10,
+    "last_author_share": 0.44,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400441331",
+     "title": "A Daily Diary Study of Perceived Algorithmic Control and Delivery Riders’ Multitasking Performance",
+     "year": 2024,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3185891623",
+     "title": "Complementary Effects of HPWS and Leadership on Creativity: A Social Embeddedness Perspective",
+     "year": 2021,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4400798807",
+     "title": "Perceived algorithmic evaluation and app‐workers' service performance: The roles of flow experience and challenges of gig work",
+     "year": 2024,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5051585041",
+   "name": "Fuqiang Zhang",
+   "institution": "Washington University in St. Louis",
+   "fit": {
+    "a1": 0.663,
+    "a2": 0.464,
+    "a3": 0.438,
+    "a4": 0.562,
+    "a5": 0.459
+   },
+   "fit_best": 0.663,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a2",
+    "a5",
+    "a3"
    ],
    "band": "senior",
    "seniority": {
     "first_year": 2001,
     "career_years": 24,
-    "recent_papers": 19,
-    "last_author_share": 0.12,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 23,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W7110577405",
-     "title": "The role of algorithms in operators' meaningful work",
-     "year": 2024,
-     "sim": 0.826
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W7110465337",
-     "title": "Creating meaningful work experiences for algorithm users: a case study",
-     "year": 2024,
-     "sim": 0.817
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4406942868",
-     "title": "Process industry disrupted: AI and the need for human orchestration",
-     "year": 2025,
-     "sim": 0.699
-    }
-   ]
-  },
-  {
-   "id": "A5080438804",
-   "name": "Yanghuidi Cheng",
-   "institution": "Carnegie Mellon University",
-   "fit": {
-    "a1": 0.669
-   },
-   "fit_best": 0.669,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2022,
-    "career_years": 3,
-    "recent_papers": 1,
-    "last_author_share": 0.25,
+    "recent_papers": 9,
+    "last_author_share": 0.35,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 7,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a1",
-     "work_id": "W4225001143",
-     "title": "Improving Human-AI Partnerships in Child Welfare: Understanding Worker Practices, Challenges, and Desires for Algorithmic Decision Support",
-     "year": 2022,
-     "sim": 0.825
+     "work_id": "W3184953244",
+     "title": "The Impacts of Algorithmic Work Assignment on Fairness Perceptions and Productivity",
+     "year": 2021,
+     "sim": 0.833
     },
     {
-     "aspect": "a1",
-     "work_id": "W4225087473",
-     "title": "How Child Welfare Workers Reduce Racial Disparities in Algorithmic Decisions",
+     "aspect": "a4",
+     "work_id": "W4298140460",
+     "title": "The Impacts of Algorithmic Work Assignment on Fairness Perceptions and Productivity: Evidence from Field Experiments",
      "year": 2022,
-     "sim": 0.77
+     "sim": 0.791
     },
     {
-     "aspect": "a1",
-     "work_id": "W4366004108",
-     "title": "Toward Supporting Perceptual Complementarity in Human-AI Collaboration via Reflection on Unobservables",
-     "year": 2023,
-     "sim": 0.768
-    }
-   ]
-  },
-  {
-   "id": "A5031693872",
-   "name": "Marvin Neumann",
-   "institution": "Vrije Universiteit Amsterdam",
-   "fit": {
-    "a1": 0.665
-   },
-   "fit_best": 0.665,
-   "aspects_covered": [
-    "a1"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2019,
-    "career_years": 6,
-    "recent_papers": 8,
-    "last_author_share": 0.23,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 24,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4408581598",
-     "title": "Improving Advisor Systems: Algorithms that Explain Themselves",
+     "aspect": "a2",
+     "work_id": "W4413044416",
+     "title": "Balancing Efficiency and Consumer Experience: An Investigation of Gig vs. Traditional Customer Support",
      "year": 2025,
-     "sim": 0.808
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4387048494",
-     "title": "“Adding an egg” in algorithmic decision making: improving stakeholder and user perceptions, and predictive validity by enhancing autonomy",
-     "year": 2023,
-     "sim": 0.794
-    },
-    {
-     "aspect": "a1",
-     "work_id": "W4360954913",
-     "title": "Predicting decision-makers’ algorithm use",
-     "year": 2023,
-     "sim": 0.77
+     "sim": 0.76
     }
    ]
   },
@@ -3148,6 +3698,7 @@
     "a5": 0.44
    },
    "fit_best": 0.661,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a1",
@@ -3159,8 +3710,8 @@
    "seniority": {
     "first_year": 1979,
     "career_years": 46,
-    "recent_papers": 30,
-    "last_author_share": 0.13,
+    "recent_papers": 38,
+    "last_author_share": 0.14,
     "supervises": 2,
     "orcid_title": null,
     "note": null
@@ -3192,6 +3743,60 @@
    ]
   },
   {
+   "id": "A5100365667",
+   "name": "Tian Lu",
+   "institution": "Arizona State University",
+   "fit": {
+    "a1": 0.659,
+    "a2": 0.636,
+    "a3": 0.464,
+    "a4": 0.442
+   },
+   "fit_best": 0.659,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 27,
+    "last_author_share": 0.27,
+    "supervises": 1,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4409884049",
+     "title": "Unraveling Human-AI Teaming: A Review and Outlook",
+     "year": 2025,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7116687059",
+     "title": "Algorithmic Advancements and Workforce Dynamics in the Gig Economy: Evidence from the On-Demand Delivery Market",
+     "year": 2025,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4414199338",
+     "title": "Human–Algorithmic Bias: Source, Evolution, and Impact",
+     "year": 2025,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
    "id": "A5022358794",
    "name": "Dominic Loske",
    "institution": "Technische Universität Darmstadt",
@@ -3202,6 +3807,7 @@
     "a5": 0.641
    },
    "fit_best": 0.651,
+   "whole_rank": null,
    "aspects_covered": [
     "a4",
     "a5",
@@ -3213,12 +3819,12 @@
     "first_year": 2017,
     "career_years": 8,
     "recent_papers": 26,
-    "last_author_share": 0.07,
+    "last_author_share": 0.12,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Post-doctoral researcher",
     "note": null
    },
-   "circle": 7,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -3253,6 +3859,7 @@
     "a4": 0.535
    },
    "fit_best": 0.637,
+   "whole_rank": null,
    "aspects_covered": [
     "a2",
     "a4"
@@ -3267,7 +3874,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2008, then none until 2017; career counted from 2017"
    },
-   "circle": 9,
+   "circle": 10,
    "conflict": null,
    "evidence": [
     {
@@ -3294,60 +3901,70 @@
    ]
   },
   {
-   "id": "A5007776783",
-   "name": "Lutfun Nahar Lata",
-   "institution": "Murdoch University",
+   "id": "A5049602630",
+   "name": "Xue Lei",
+   "institution": "East China University of Science and Technology",
    "fit": {
-    "a2": 0.617
+    "a1": 0.501,
+    "a2": 0.623,
+    "a3": 0.425,
+    "a4": 0.434,
+    "a5": 0.448
    },
-   "fit_best": 0.617,
+   "fit_best": 0.623,
+   "whole_rank": 16,
    "aspects_covered": [
-    "a2"
+    "a2",
+    "a1",
+    "a5",
+    "a4",
+    "a3"
    ],
-   "band": "senior",
+   "band": "mid",
    "seniority": {
-    "first_year": 2010,
-    "career_years": 15,
-    "recent_papers": 26,
-    "last_author_share": 0.23,
-    "supervises": 1,
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 25,
+   "circle": 31,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a2",
-     "work_id": "W4416853097",
-     "title": "Precarity and agency in the gig economy",
+     "work_id": "W4416003006",
+     "title": "Enhancing Service Performance of Platform Gig Workers: The Role of Work Identification",
      "year": 2025,
-     "sim": 0.802
+     "sim": 0.811
     },
     {
-     "aspect": "a2",
-     "work_id": "W4412894044",
-     "title": "The everyday lives of gig workers in Melbourne",
+     "aspect": "a1",
+     "work_id": "W4412926753",
+     "title": "The Dual Effects of Algorithmic Management on Platform Workers: An Attribution Perspective",
      "year": 2025,
-     "sim": 0.789
+     "sim": 0.771
     },
     {
-     "aspect": "a2",
-     "work_id": "W4408523117",
-     "title": "Parasitic platform urbanism in Dhaka and Melbourne",
+     "aspect": "a5",
+     "work_id": "W4408333860",
+     "title": "Algorithmic Competency of On‐Demand Labor Platform Workers: Scale Development, Antecedents, and Consequences",
      "year": 2025,
-     "sim": 0.732
+     "sim": 0.708
     }
    ]
   },
   {
    "id": "A5066952559",
    "name": "Weiwen Yin",
-   "institution": "Jinan University",
+   "institution": "University of Macau",
    "fit": {
     "a3": 0.616
    },
    "fit_best": 0.616,
+   "whole_rank": null,
    "aspects_covered": [
     "a3"
    ],
@@ -3361,7 +3978,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 26,
+   "circle": 33,
    "conflict": null,
    "evidence": [
     {
@@ -3388,6 +4005,116 @@
    ]
   },
   {
+   "id": "A5082664253",
+   "name": "Zhipeng Zhang",
+   "institution": "University of Science and Technology Beijing",
+   "fit": {
+    "a1": 0.611,
+    "a2": 0.518,
+    "a4": 0.616,
+    "a5": 0.45
+   },
+   "fit_best": 0.616,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a2",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 9,
+    "last_author_share": 0.36,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4315797341",
+     "title": "Complementary effects of high‐performance work systems and temporal leadership on employee creativity: a social embeddedness perspective of thriving",
+     "year": 2023,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400798807",
+     "title": "Perceived algorithmic evaluation and app‐workers' service performance: The roles of flow experience and challenges of gig work",
+     "year": 2024,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4406042065",
+     "title": "Navigating algorithmic paradox management: the role of workplace game engagement and regulatory focus",
+     "year": 2025,
+     "sim": 0.74
+    }
+   ]
+  },
+  {
+   "id": "A5066882356",
+   "name": "Shuxia Zhang",
+   "institution": "Wayne State University",
+   "fit": {
+    "a1": 0.604,
+    "a2": 0.552,
+    "a3": 0.413,
+    "a4": 0.553,
+    "a5": 0.477
+   },
+   "fit_best": 0.604,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a2",
+    "a5",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Assistant professor",
+    "note": "ORCID title 'Assistant professor' does not fit a senior band; the profile may merge two people"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400441331",
+     "title": "A Daily Diary Study of Perceived Algorithmic Control and Delivery Riders’ Multitasking Performance",
+     "year": 2024,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4400798807",
+     "title": "Perceived algorithmic evaluation and app‐workers' service performance: The roles of flow experience and challenges of gig work",
+     "year": 2024,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4211096676",
+     "title": "Prototypical leaders reinforce efficacy beliefs: How and when leader–leader exchange relates to team effectiveness",
+     "year": 2022,
+     "sim": 0.669
+    }
+   ]
+  },
+  {
    "id": "A5086663129",
    "name": "Katrien M. Ramaekers",
    "institution": "Hasselt University",
@@ -3396,6 +4123,7 @@
     "a5": 0.598
    },
    "fit_best": 0.598,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -3407,7 +4135,7 @@
     "recent_papers": 12,
     "last_author_share": 0.42,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Associate professor",
     "note": null
    },
    "circle": 2,
@@ -3437,178 +4165,58 @@
    ]
   },
   {
-   "id": "A5002757499",
-   "name": "Tyrone Palmer",
-   "institution": "Meta (United States)",
+   "id": "A5025465501",
+   "name": "Lan Wang",
+   "institution": "Peking University",
    "fit": {
-    "a3": 0.597
+    "a1": 0.483,
+    "a2": 0.597,
+    "a3": 0.482,
+    "a4": 0.596,
+    "a5": 0.401
    },
    "fit_best": 0.597,
-   "aspects_covered": [
-    "a3"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2021,
-    "career_years": 4,
-    "recent_papers": 0,
-    "last_author_share": 0.0,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 2015, then none until 2021; career counted from 2021; no papers 2023-2025"
-   },
-   "circle": 4,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a3",
-     "work_id": "W3166749140",
-     "title": "Network Experimentation at Scale",
-     "year": 2021,
-     "sim": 0.779
-    }
-   ]
-  },
-  {
-   "id": "A5110094385",
-   "name": "Howard S. Rosenbaum",
-   "institution": "Indiana University Bloomington",
-   "fit": {
-    "a2": 0.597
-   },
-   "fit_best": 0.597,
-   "aspects_covered": [
-    "a2"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1986,
-    "career_years": 39,
-    "recent_papers": 7,
-    "last_author_share": 0.4,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": "possible merged profile: 1 paper(s) in 1980, then none until 1986; career counted from 1986"
-   },
-   "circle": 19,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a2",
-     "work_id": "W4391995334",
-     "title": "Working with Algorithms? The Socio-Technical Issues of the Platform-Mediated Gig Economy",
-     "year": 2024,
-     "sim": 0.845
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4390669522",
-     "title": "Socio‐technical issues in the platform‐mediated gig economy: A systematic literature review: An Annual Review of Information Science and Technology (ARIST) paper",
-     "year": 2024,
-     "sim": 0.759
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4387864032",
-     "title": "Social Informatics Perspectives on Emerging Technologies: The Way Forward",
-     "year": 2023,
-     "sim": 0.645
-    }
-   ]
-  },
-  {
-   "id": "A5100731026",
-   "name": "Jinlian Luo",
-   "institution": "Tongji University",
-   "fit": {
-    "a2": 0.588,
-    "a4": 0.501
-   },
-   "fit_best": 0.588,
+   "whole_rank": 1,
    "aspects_covered": [
     "a2",
-    "a4"
+    "a4",
+    "a1",
+    "a3",
+    "a5"
    ],
    "band": "senior",
    "seniority": {
-    "first_year": 2009,
-    "career_years": 16,
-    "recent_papers": 16,
-    "last_author_share": 0.32,
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 10,
+    "last_author_share": 0.45,
     "supervises": 3,
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 34,
    "conflict": null,
    "evidence": [
     {
      "aspect": "a2",
-     "work_id": "W4378212109",
-     "title": "Fit into work! From formalizing governance of gig platform ecosystems to helping gig workers craft their platform work",
+     "work_id": "W7158730857",
+     "title": "algorithmic influence and social influence in gig work",
      "year": 2023,
-     "sim": 0.85
+     "sim": 0.779
     },
     {
      "aspect": "a4",
-     "work_id": "W4416388967",
-     "title": "Striving to Self‐Verify in Teamwork: Linking Team Self‐Verification Striving to Team Interaction Process and Team Creativity",
-     "year": 2025,
-     "sim": 0.762
+     "work_id": "W7162942614",
+     "title": "job mobility and performance",
+     "year": 2023,
+     "sim": 0.788
     },
     {
-     "aspect": "a2",
-     "work_id": "W4417148241",
-     "title": "How W_ICTs influences knowledge hiding? A moderated chain mediation model",
-     "year": 2025,
-     "sim": 0.697
-    }
-   ]
-  },
-  {
-   "id": "A5049336989",
-   "name": "Meredith Dedema",
-   "institution": "Peking University",
-   "fit": {
-    "a2": 0.587
-   },
-   "fit_best": 0.587,
-   "aspects_covered": [
-    "a2"
-   ],
-   "band": "early",
-   "seniority": {
-    "first_year": 2019,
-    "career_years": 6,
-    "recent_papers": 7,
-    "last_author_share": 0.22,
-    "supervises": 0,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 19,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a2",
-     "work_id": "W4391995334",
-     "title": "Working with Algorithms? The Socio-Technical Issues of the Platform-Mediated Gig Economy",
+     "aspect": "a1",
+     "work_id": "W4400443684",
+     "title": "A Digital Heart in the Gig Economy: How Algorithmic Norms Influence Doctors’ Compassion Expression",
      "year": 2024,
-     "sim": 0.845
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4390669522",
-     "title": "Socio‐technical issues in the platform‐mediated gig economy: A systematic literature review: An Annual Review of Information Science and Technology (ARIST) paper",
-     "year": 2024,
-     "sim": 0.759
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4410483727",
-     "title": "AI-driven public consultation platforms: Transforming civic engagement in local governments",
-     "year": 2025,
-     "sim": 0.633
+     "sim": 0.749
     }
    ]
   },
@@ -3620,6 +4228,7 @@
     "a5": 0.582
    },
    "fit_best": 0.582,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3630,7 +4239,7 @@
     "recent_papers": 10,
     "last_author_share": 0.65,
     "supervises": 5,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 2,
@@ -3662,13 +4271,14 @@
   {
    "id": "A5062908240",
    "name": "Jelle de Vries",
-   "institution": "Tilburg University",
+   "institution": "Erasmus University Rotterdam",
    "fit": {
     "a1": 0.555,
     "a4": 0.46,
     "a5": 0.58
    },
    "fit_best": 0.58,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1",
@@ -3681,7 +4291,7 @@
     "recent_papers": 8,
     "last_author_share": 0.2,
     "supervises": 1,
-    "orcid_title": null,
+    "orcid_title": "Associate Professor",
     "note": null
    },
    "circle": 2,
@@ -3718,6 +4328,7 @@
     "a5": 0.574
    },
    "fit_best": 0.574,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3728,7 +4339,7 @@
     "recent_papers": 18,
     "last_author_share": 0.34,
     "supervises": 4,
-    "orcid_title": null,
+    "orcid_title": "Professor",
     "note": null
    },
    "circle": 2,
@@ -3765,6 +4376,7 @@
     "a5": 0.57
    },
    "fit_best": 0.57,
+   "whole_rank": null,
    "aspects_covered": [
     "a5"
    ],
@@ -3773,8 +4385,8 @@
     "first_year": 1960,
     "career_years": 65,
     "recent_papers": 23,
-    "last_author_share": 0.14,
-    "supervises": 1,
+    "last_author_share": 0.17,
+    "supervises": 3,
     "orcid_title": null,
     "note": "possible merged profile: 2 paper(s) in 1953-1954, then none until 1960; career counted from 1960"
    },
@@ -3813,6 +4425,7 @@
     "a5": 0.562
    },
    "fit_best": 0.562,
+   "whole_rank": null,
    "aspects_covered": [
     "a5",
     "a1"
@@ -3822,8 +4435,8 @@
     "first_year": 1983,
     "career_years": 42,
     "recent_papers": 29,
-    "last_author_share": 0.37,
-    "supervises": 6,
+    "last_author_share": 0.38,
+    "supervises": 9,
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1970, then none until 1983; career counted from 1983"
    },
@@ -3854,61 +4467,69 @@
    ]
   },
   {
-   "id": "A5032687361",
-   "name": "Jane Hsieh",
-   "institution": "Carnegie Mellon University",
+   "id": "A5153333123",
+   "name": "Benjamin Knight",
+   "institution": "Instacart (United States)",
    "fit": {
-    "a2": 0.558
+    "a1": 0.556,
+    "a2": 0.473,
+    "a3": 0.41,
+    "a4": 0.494
    },
-   "fit_best": 0.558,
+   "fit_best": 0.556,
+   "whole_rank": 4,
    "aspects_covered": [
-    "a2"
+    "a1",
+    "a4",
+    "a2",
+    "a3"
    ],
    "band": "early",
    "seniority": {
-    "first_year": 2018,
-    "career_years": 7,
-    "recent_papers": 9,
+    "first_year": 2024,
+    "career_years": 1,
+    "recent_papers": 5,
     "last_author_share": 0.0,
     "supervises": 0,
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 16,
    "conflict": null,
    "evidence": [
     {
-     "aspect": "a2",
-     "work_id": "W4379790466",
-     "title": "Co-Designing Alternatives for the Future of Gig Worker Well-Being: Navigating Multi-Stakeholder Incentives and Preferences",
-     "year": 2023,
-     "sim": 0.778
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4407308822",
-     "title": "Gig2Gether: Datasharing to Empower, Unify and Demystify Gig Work",
-     "year": 2025,
-     "sim": 0.764
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4405035999",
-     "title": "Supporting Gig Worker Needs and Advancing Policy Through Worker-Centered Data-Sharing",
+     "aspect": "a1",
+     "work_id": "W4403353660",
+     "title": "AI and Worker Learning: Evidence from a Large-Scale Field Experiment",
      "year": 2024,
-     "sim": 0.758
+     "sim": 0.843
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4405464841",
+     "title": "The Impact of AI Technology on the Productivity of Gig Economy Workers",
+     "year": 2024,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4405464803",
+     "title": "How effective is the High Stock Delivery Windows Information Sharing Policy for Online Platforms",
+     "year": 2024,
+     "sim": 0.689
     }
    ]
   },
   {
    "id": "A5069425448",
    "name": "Xiaochen Chou",
-   "institution": "University of Milano-Bicocca",
+   "institution": "University of Modena and Reggio Emilia",
    "fit": {
     "a5": 0.434,
     "a6": 0.502
    },
    "fit_best": 0.502,
+   "whole_rank": null,
    "aspects_covered": [
     "a6",
     "a5"
@@ -3920,10 +4541,10 @@
     "recent_papers": 6,
     "last_author_share": 0.05,
     "supervises": 0,
-    "orcid_title": null,
+    "orcid_title": "Postdoctoral Researcher",
     "note": null
    },
-   "circle": 7,
+   "circle": 4,
    "conflict": null,
    "evidence": [
     {
@@ -3950,59 +4571,6 @@
    ]
   },
   {
-   "id": "A5084265580",
-   "name": "Monideepa Tarafdar",
-   "institution": "University of Massachusetts Amherst",
-   "fit": {
-    "a1": 0.498,
-    "a2": 0.461,
-    "a3": 0.431,
-    "a4": 0.403
-   },
-   "fit_best": 0.498,
-   "aspects_covered": [
-    "a1",
-    "a2",
-    "a3",
-    "a4"
-   ],
-   "band": "senior",
-   "seniority": {
-    "first_year": 1998,
-    "career_years": 27,
-    "recent_papers": 26,
-    "last_author_share": 0.38,
-    "supervises": 1,
-    "orcid_title": null,
-    "note": null
-   },
-   "circle": 10,
-   "conflict": null,
-   "evidence": [
-    {
-     "aspect": "a1",
-     "work_id": "W4415999721",
-     "title": "One Decade of Algorithmic Management: Reflections on Progress, Impact, and Future Trajectories",
-     "year": 2025,
-     "sim": 0.808
-    },
-    {
-     "aspect": "a2",
-     "work_id": "W4313898235",
-     "title": "Integrating and synthesising technostress research: a meta-analysis on technostress creators, outcomes, and IS usage contexts",
-     "year": 2023,
-     "sim": 0.768
-    },
-    {
-     "aspect": "a3",
-     "work_id": "W4417468555",
-     "title": "Technostress and interventions to prevent it",
-     "year": 2025,
-     "sim": 0.71
-    }
-   ]
-  },
-  {
    "id": "A5153627166",
    "name": "Mar Vázquez-Noguerol",
    "institution": "Universidade de Vigo",
@@ -4010,6 +4578,7 @@
     "a6": 0.493
    },
    "fit_best": 0.493,
+   "whole_rank": null,
    "aspects_covered": [
     "a6"
    ],
@@ -4023,7 +4592,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -4050,6 +4619,40 @@
    ]
   },
   {
+   "id": "A5094139795",
+   "name": "Alice Harter",
+   "institution": "Ludwig-Maximilians-Universität München",
+   "fit": {
+    "a6": 0.436
+   },
+   "fit_best": 0.436,
+   "whole_rank": null,
+   "aspects_covered": [
+    "a6"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 24,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a6",
+     "work_id": "W4392756658",
+     "title": "The Effect of Delivery Time on Repurchase Behavior in Quick Commerce",
+     "year": 2024,
+     "sim": 0.739
+    }
+   ]
+  },
+  {
    "id": "A5050993228",
    "name": "Sara Riveiro-Sanromán",
    "institution": "Universidade de Vigo",
@@ -4057,6 +4660,7 @@
     "a6": 0.416
    },
    "fit_best": 0.416,
+   "whole_rank": null,
    "aspects_covered": [
     "a6"
    ],
@@ -4070,7 +4674,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -4104,6 +4708,7 @@
     "a6": 0.405
    },
    "fit_best": 0.405,
+   "whole_rank": null,
    "aspects_covered": [
     "a6"
    ],
@@ -4112,12 +4717,12 @@
     "first_year": 2011,
     "career_years": 14,
     "recent_papers": 25,
-    "last_author_share": 0.53,
-    "supervises": 8,
-    "orcid_title": null,
+    "last_author_share": 0.51,
+    "supervises": 10,
+    "orcid_title": "Assistant Professor",
     "note": null
    },
-   "circle": 11,
+   "circle": 12,
    "conflict": null,
    "evidence": [
     {
@@ -4145,9 +4750,26 @@
   }
  ],
  "truth_ranks": {
-  "A5153333123": null,
-  "A5064161050": null,
+  "A5153333123": 27,
+  "A5064161050": 4,
   "A5026183367": null
  },
- "n_close": 97
+ "n_close": 119,
+ "truth_funnel": {
+  "A5153333123": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5064161050": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5026183367": {
+   "retrieved": true,
+   "pool": false,
+   "whole_text_pool": false
+  }
+ }
 }

@@ -1,0 +1,1360 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T19:51:57Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter (anthropic/claude-opus-5.5)",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 2,
+  "whole_text_papers": 50,
+  "papers_read": 414,
+  "people_scored": 27,
+  "cost_usd": 0.0,
+  "seconds": 0.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 168,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.05,
+   "embedding_only": 0.02,
+   "search_works_embed": 0.1,
+   "score": 0.05,
+   "entities": 0.01,
+   "seniority": 0.0,
+   "network": 0.0,
+   "why_wait": 0.0
+  },
+  "before_year": 2026,
+  "llm_answers_by_backend": {},
+  "eval_seconds": 0.17,
+  "pipeline_sha1": "b29216d7f5"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Whole abstract",
+   "query": "Digital resilience has become increasingly crucial for organizations and professionals in times of major exogenous shocks and escalating crises. Complementing capability-oriented accounts of digital resilience, we examined how resources are created through evolving relations, offering a process view of digital resilience. Through a longitudinal, qualitative study of Greek primary school teachers, we explored how digital resilience emerges through evolving relations despite limited organizational support. Drawing on a resourcing lens, our study establishes that digital resilience emerges and is sustained when professionals, motivated by value-laden beliefs that make them assume responsibility for turning potential resources into resources-in-use to respond to a shock, engage in a process we call relational resourcing. Our model of relational resourcing shows how resourcing convictions are enacted through processes including appropriating personal digital technologies, enlarging relational functionalities, and routinizing new enactments of resourcing convictions. Our findings expand resourcing theory by showing how resourcing activities entail new ways of relating from which resource value derives. Furthermore, the findings add to the relational view of technology by theorizing how and why entities or professionals learn to relate.",
+   "papers_found": 50,
+   "n_close": 22,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; their top 25 authors scored on their own 2021-2025 papers; 22 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5041554519",
+   "A5037043054",
+   "A5022713563",
+   "A5102434153",
+   "A5004902813",
+   "A5085334142",
+   "A5103155487",
+   "A5044904849",
+   "A5019714974",
+   "A5090252880"
+  ]
+ },
+ "top_overall": [
+  "A5041554519",
+  "A5037043054",
+  "A5022713563",
+  "A5102434153",
+  "A5004902813",
+  "A5085334142",
+  "A5019714974",
+  "A5057778229",
+  "A5023119636",
+  "A5090252880",
+  "A5044904849",
+  "A5036898335",
+  "A5103155487",
+  "A5076296340",
+  "A5036372331",
+  "A5019196596",
+  "A5083546489",
+  "A5009848744",
+  "A5060539896",
+  "A5055554542"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5041554519"
+   ],
+   "covers": {
+    "a1": "A5041554519"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5041554519",
+    "A5037043054",
+    "A5022713563",
+    "A5090252880"
+   ],
+   "covers": {
+    "a1": "A5041554519"
+   },
+   "missing": [],
+   "early_pick": "A5090252880"
+  },
+  "collaborator": {
+   "members": [
+    "A5041554519"
+   ],
+   "covers": {
+    "a1": "A5041554519"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5004902813",
+    "A5022713563",
+    "A5037043054",
+    "A5041554519",
+    "A5085334142",
+    "A5102434153"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5006493080",
+    "A5009848744",
+    "A5019196596",
+    "A5036602569",
+    "A5060539896"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5036372331",
+    "A5055554542",
+    "A5103155487"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5019714974",
+    "A5023119636",
+    "A5057778229"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5044904849",
+    "A5083546489"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5036898335",
+    "A5090252880"
+   ],
+   "label": "Whole abstract"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5076296340"
+   ],
+   "label": "Whole abstract"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5004902813",
+   "A5022713563",
+   2
+  ],
+  [
+   "A5004902813",
+   "A5037043054",
+   2
+  ],
+  [
+   "A5004902813",
+   "A5041554519",
+   6
+  ],
+  [
+   "A5004902813",
+   "A5085334142",
+   4
+  ],
+  [
+   "A5004902813",
+   "A5102434153",
+   4
+  ],
+  [
+   "A5006493080",
+   "A5009848744",
+   1
+  ],
+  [
+   "A5006493080",
+   "A5019196596",
+   1
+  ],
+  [
+   "A5006493080",
+   "A5036602569",
+   2
+  ],
+  [
+   "A5006493080",
+   "A5060539896",
+   1
+  ],
+  [
+   "A5009848744",
+   "A5019196596",
+   1
+  ],
+  [
+   "A5009848744",
+   "A5036602569",
+   7
+  ],
+  [
+   "A5009848744",
+   "A5060539896",
+   13
+  ],
+  [
+   "A5019196596",
+   "A5036602569",
+   1
+  ],
+  [
+   "A5019196596",
+   "A5060539896",
+   1
+  ],
+  [
+   "A5019714974",
+   "A5023119636",
+   10
+  ],
+  [
+   "A5019714974",
+   "A5057778229",
+   5
+  ],
+  [
+   "A5022713563",
+   "A5037043054",
+   2
+  ],
+  [
+   "A5022713563",
+   "A5041554519",
+   2
+  ],
+  [
+   "A5022713563",
+   "A5085334142",
+   2
+  ],
+  [
+   "A5022713563",
+   "A5102434153",
+   2
+  ],
+  [
+   "A5023119636",
+   "A5057778229",
+   5
+  ],
+  [
+   "A5036372331",
+   "A5055554542",
+   1
+  ],
+  [
+   "A5036372331",
+   "A5103155487",
+   8
+  ],
+  [
+   "A5036602569",
+   "A5060539896",
+   14
+  ],
+  [
+   "A5036898335",
+   "A5090252880",
+   3
+  ],
+  [
+   "A5037043054",
+   "A5041554519",
+   2
+  ],
+  [
+   "A5037043054",
+   "A5085334142",
+   2
+  ],
+  [
+   "A5037043054",
+   "A5102434153",
+   2
+  ],
+  [
+   "A5041554519",
+   "A5085334142",
+   2
+  ],
+  [
+   "A5041554519",
+   "A5102434153",
+   2
+  ],
+  [
+   "A5041554519",
+   "A5103155487",
+   1
+  ],
+  [
+   "A5044904849",
+   "A5083546489",
+   1
+  ],
+  [
+   "A5055554542",
+   "A5103155487",
+   1
+  ],
+  [
+   "A5085334142",
+   "A5102434153",
+   4
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5041554519",
+   "name": "Lars Mathiassen",
+   "institution": "Georgia State University",
+   "fit": {
+    "a1": 0.884
+   },
+   "fit_best": 0.884,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1977,
+    "career_years": 48,
+    "recent_papers": 24,
+    "last_author_share": 0.64,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4323045351",
+     "title": "Tensions in transfer, translation, and transformation of information: A sociomaterial perspective on heterogeneous work arrangements",
+     "year": 2023,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385305360",
+     "title": "Organizational resilience and digital resources: Evidence from responding to exogenous shock by going virtual",
+     "year": 2023,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313589518",
+     "title": "Same but Different: Variations in Reactions to Digital Transformation Within an Organizational Field",
+     "year": 2023,
+     "sim": 0.84
+    }
+   ]
+  },
+  {
+   "id": "A5037043054",
+   "name": "Esko Penttinen",
+   "institution": "Aalto University",
+   "fit": {
+    "a1": 0.874
+   },
+   "fit_best": 0.874,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 12,
+    "last_author_share": 0.38,
+    "supervises": 5,
+    "orcid_title": "Professor of Practice",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3215637539",
+     "title": "Digital Resilience: How a Danish University Recovered From an Exogenous Shock by Activating Accumulated Digital Resources",
+     "year": 2021,
+     "sim": 0.872
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385305360",
+     "title": "Organizational resilience and digital resources: Evidence from responding to exogenous shock by going virtual",
+     "year": 2023,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4371779603",
+     "title": "Getting Trapped in Technical Debt: Sociotechnical Analysis of a Legacy System’s Replacement",
+     "year": 2023,
+     "sim": 0.784
+    }
+   ]
+  },
+  {
+   "id": "A5022713563",
+   "name": "Olivia Benfeldt",
+   "institution": "Copenhagen Business School",
+   "fit": {
+    "a1": 0.873
+   },
+   "fit_best": 0.873,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 8,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Assistant professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3215637539",
+     "title": "Digital Resilience: How a Danish University Recovered From an Exogenous Shock by Activating Accumulated Digital Resources",
+     "year": 2021,
+     "sim": 0.872
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385305360",
+     "title": "Organizational resilience and digital resources: Evidence from responding to exogenous shock by going virtual",
+     "year": 2023,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7125687570",
+     "title": "Modalities of Data Diplomacy: How Negotiations Shape Data Governance in PracticeGovernance in Practice",
+     "year": 2025,
+     "sim": 0.782
+    }
+   ]
+  },
+  {
+   "id": "A5102434153",
+   "name": "Sabine Madsen",
+   "institution": "Roskilde University",
+   "fit": {
+    "a1": 0.86
+   },
+   "fit_best": 0.86,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3215637539",
+     "title": "Digital Resilience: How a Danish University Recovered From an Exogenous Shock by Activating Accumulated Digital Resources",
+     "year": 2021,
+     "sim": 0.872
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385305360",
+     "title": "Organizational resilience and digital resources: Evidence from responding to exogenous shock by going virtual",
+     "year": 2023,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412210355",
+     "title": "Becoming Sustainable Through Pathway Practices and Serious Games:A Household Perspective",
+     "year": 2024,
+     "sim": 0.766
+    }
+   ]
+  },
+  {
+   "id": "A5004902813",
+   "name": "Jeppe Agger Nielsen",
+   "institution": "Aalborg University",
+   "fit": {
+    "a1": 0.848
+   },
+   "fit_best": 0.848,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 22,
+    "last_author_share": 0.44,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385305360",
+     "title": "Organizational resilience and digital resources: Evidence from responding to exogenous shock by going virtual",
+     "year": 2023,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313589518",
+     "title": "Same but Different: Variations in Reactions to Digital Transformation Within an Organizational Field",
+     "year": 2023,
+     "sim": 0.84
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412340726",
+     "title": "Data Work at the Coalface:Documentation Practices and Mitigation Tactics Among Frontline Workers",
+     "year": 2022,
+     "sim": 0.821
+    }
+   ]
+  },
+  {
+   "id": "A5085334142",
+   "name": "Christian Ravn Haslam",
+   "institution": "Aalborg University",
+   "fit": {
+    "a1": 0.842
+   },
+   "fit_best": 0.842,
+   "whole_rank": 4,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 3,
+    "last_author_share": 0.3,
+    "supervises": 0,
+    "orcid_title": "Teaching Associate Professor",
+    "note": "possible merged profile: 1 paper(s) in 2009, then none until 2016; career counted from 2016"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3215637539",
+     "title": "Digital Resilience: How a Danish University Recovered From an Exogenous Shock by Activating Accumulated Digital Resources",
+     "year": 2021,
+     "sim": 0.872
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385305360",
+     "title": "Organizational resilience and digital resources: Evidence from responding to exogenous shock by going virtual",
+     "year": 2023,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3080585723",
+     "title": "Crisis-Driven Digital Transformation: Examining the Online University Triggered by COVID-19",
+     "year": 2021,
+     "sim": 0.744
+    }
+   ]
+  },
+  {
+   "id": "A5103155487",
+   "name": "Jonny Holmström",
+   "institution": "Umeå University",
+   "fit": {
+    "a1": 0.832
+   },
+   "fit_best": 0.832,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1993,
+    "career_years": 32,
+    "recent_papers": 25,
+    "last_author_share": 0.62,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4323045351",
+     "title": "Tensions in transfer, translation, and transformation of information: A sociomaterial perspective on heterogeneous work arrangements",
+     "year": 2023,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4286620742",
+     "title": "Resilient Users and Emerging Infrastructural Relations: The Making of Digital Resilience",
+     "year": 2022,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4311526005",
+     "title": "Managing unbounded digital transformation: exploring the role of tensions in a digital transformation initiative in the forestry industry",
+     "year": 2022,
+     "sim": 0.817
+    }
+   ]
+  },
+  {
+   "id": "A5044904849",
+   "name": "Chih‐Yuan Chou",
+   "institution": "National Chengchi University",
+   "fit": {
+    "a1": 0.777
+   },
+   "fit_best": 0.777,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 9,
+    "last_author_share": 0.29,
+    "supervises": 0,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7127816535",
+     "title": "From Cup-Bap Street to Clicks: Ecosystem Reconfiguration Through Forced Digital Transformation",
+     "year": 2025,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7127217082",
+     "title": "Hype-contingent Resource Orchestration: Lessons from MarTech Entrepreneurs",
+     "year": 2025,
+     "sim": 0.831
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7127835653",
+     "title": "The Development of Digital Innovator Tri-Ecosystems: A Case Study of a Cryptocurrency Exchange",
+     "year": 2025,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5019714974",
+   "name": "Amandine Pascal",
+   "institution": "Aix-Marseille Université",
+   "fit": {
+    "a1": 0.774
+   },
+   "fit_best": 0.774,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 20,
+    "last_author_share": 0.45,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7131338648",
+     "title": "Regard sur les technologies digitales et les transformations du travail induites",
+     "year": 2025,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7205246707",
+     "title": "Quels tensions et paradoxes naissent de la transformation digitale des PME et ETI et comment y répondre ? Eclairages par une étude menée par le Groupe REEL IT",
+     "year": 2024,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400433222",
+     "title": "Transformation digitale des PME : étude par la théorie des paradoxes",
+     "year": 2024,
+     "sim": 0.815
+    }
+   ]
+  },
+  {
+   "id": "A5090252880",
+   "name": "Yuliana Sri Purbiyati",
+   "institution": "Universitas Katolik Darma Cendika",
+   "fit": {
+    "a1": 0.739
+   },
+   "fit_best": 0.739,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 16,
+    "last_author_share": 0.1,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7213546547",
+     "title": "DYNAMIC EFFECT CAPABILITIES ON ORGANIZATION RESILIENCE WITH DIGITAL TRANSFORMATION AS A MEDIATION VARIABLE",
+     "year": 2023,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4321257398",
+     "title": "The Effect of Dynamic Capabilities on Organization Resilience With Mediation of Digital Transformation",
+     "year": 2023,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7143480565",
+     "title": "THE EFFECT OF DYNAMIC CAPABILITIES ON ORGANIZATION RESILIENCE WITH MEDIATION OF DIGITAL TRANSFORMATION: A COMPARISON",
+     "year": 2023,
+     "sim": 0.808
+    }
+   ]
+  },
+  {
+   "id": "A5036372331",
+   "name": "Angelos Kostis",
+   "institution": "Umeå University",
+   "fit": {
+    "a1": 0.736
+   },
+   "fit_best": 0.736,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 13,
+    "last_author_share": 0.2,
+    "supervises": 1,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4286620742",
+     "title": "Resilient Users and Emerging Infrastructural Relations: The Making of Digital Resilience",
+     "year": 2022,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3195398163",
+     "title": "Mechanisms and Dynamics in the Interplay of Trust and Distrust: Insights from project-based collaboration",
+     "year": 2021,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400087695",
+     "title": "Stalled data flows in digital innovation networks: Underlying mechanisms and the role of related variety",
+     "year": 2024,
+     "sim": 0.799
+    }
+   ]
+  },
+  {
+   "id": "A5023119636",
+   "name": "Cécile Godé",
+   "institution": "Centre d'Etudes et de Recherche en Gestion d'Aix-Marseille",
+   "fit": {
+    "a1": 0.724
+   },
+   "fit_best": 0.724,
+   "whole_rank": 2,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 45,
+    "last_author_share": 0.43,
+    "supervises": 5,
+    "orcid_title": "Full Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4403942113",
+     "title": "“Je t’aime… moi non plus”: between information sharing and retention in the distribution channel",
+     "year": 2024,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7108844126",
+     "title": "Le développement de la résilience digitale dans les organisations : Approche par les capacités dynamiques",
+     "year": 2025,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7128664731",
+     "title": "Le développement de la résilience digitale dans les organisations : une approche par les capacités dynamiques",
+     "year": 2025,
+     "sim": 0.804
+    }
+   ]
+  },
+  {
+   "id": "A5057778229",
+   "name": "Jean-Julien Dupin",
+   "institution": "Laboratoire d'Economie et de Sociologie du Travail",
+   "fit": {
+    "a1": 0.713
+   },
+   "fit_best": 0.713,
+   "whole_rank": 1,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4414698846",
+     "title": "Face aux crises : Le développement de la Résilience Digitale dans la Sécurité Civile",
+     "year": 2025,
+     "sim": 0.812
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7108844126",
+     "title": "Le développement de la résilience digitale dans les organisations : Approche par les capacités dynamiques",
+     "year": 2025,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7128664731",
+     "title": "Le développement de la résilience digitale dans les organisations : une approche par les capacités dynamiques",
+     "year": 2025,
+     "sim": 0.804
+    }
+   ]
+  },
+  {
+   "id": "A5055554542",
+   "name": "Stefan Haefliger",
+   "institution": "Stockholm School of Economics",
+   "fit": {
+    "a1": 0.699
+   },
+   "fit_best": 0.699,
+   "whole_rank": 25,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 14,
+    "last_author_share": 0.41,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4286620742",
+     "title": "Resilient Users and Emerging Infrastructural Relations: The Making of Digital Resilience",
+     "year": 2022,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400443933",
+     "title": "The Role of Imaginaries in the Governance of Online Communities of Creation: A Netnographic Study",
+     "year": 2024,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385210453",
+     "title": "The Effects of Human and Machine Feedback on Productivity in Innovation Communities",
+     "year": 2023,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5019196596",
+   "name": "Milagritos Leonor Rodríguez Rojas",
+   "institution": "Universidad César Vallejo",
+   "fit": {
+    "a1": 0.627
+   },
+   "fit_best": 0.627,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 9,
+    "last_author_share": 0.38,
+    "supervises": 4,
+    "orcid_title": "Docente de investigación",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3186409721",
+     "title": "Competencias digitales y resiliencia: una revisión teórica enfocada en el profesorado",
+     "year": 2021,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387544027",
+     "title": "Innovación educativa en acción: herramientas digitales y su impacto en la motivación de estudiantes universitarios",
+     "year": 2023,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394770797",
+     "title": "Mentoría en la formación docente como base para el aprendizaje significativo de las competencias investigativas",
+     "year": 2024,
+     "sim": 0.74
+    }
+   ]
+  },
+  {
+   "id": "A5009848744",
+   "name": "Fernando Ledesma-Pérez",
+   "institution": "Universidad César Vallejo",
+   "fit": {
+    "a1": 0.607
+   },
+   "fit_best": 0.607,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 16,
+    "last_author_share": 0.3,
+    "supervises": 4,
+    "orcid_title": "Docente",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3186409721",
+     "title": "Competencias digitales y resiliencia: una revisión teórica enfocada en el profesorado",
+     "year": 2021,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4383106127",
+     "title": "Explorando la actitud docente en el e-learning: Un enfoque cualitativo desde la perspectiva de docentes y estudiantes",
+     "year": 2023,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3134461628",
+     "title": "Digital Competences in the Elderly and University Students: Didactic Interaction from the Use of Social Networks",
+     "year": 2021,
+     "sim": 0.726
+    }
+   ]
+  },
+  {
+   "id": "A5036898335",
+   "name": "Vincentia Devina Setyawati",
+   "institution": "Universitas Katolik Darma Cendika",
+   "fit": {
+    "a1": 0.606
+   },
+   "fit_best": 0.606,
+   "whole_rank": 10,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 8,
+    "last_author_share": 0.4,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7213546547",
+     "title": "DYNAMIC EFFECT CAPABILITIES ON ORGANIZATION RESILIENCE WITH DIGITAL TRANSFORMATION AS A MEDIATION VARIABLE",
+     "year": 2023,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7155733828",
+     "title": "THE MODERATION ROLE OF EMPOWERMENT LEADERSHIP IN DIGITAL TRANSFORMATIONAL RELATIONSHIP TOWARDS ORGANIZATIONAL RESILIENCE",
+     "year": 2023,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7220400079",
+     "title": "Pengaplikasian Sistem Informasi Aplikasi Pencatatan Informasi Akuntansi (SiAPik) Pada UMKM Mama Mili Surabaya",
+     "year": 2025,
+     "sim": 0.653
+    }
+   ]
+  },
+  {
+   "id": "A5060539896",
+   "name": "Juana María Cruz Montero",
+   "institution": "Universidad César Vallejo",
+   "fit": {
+    "a1": 0.602
+   },
+   "fit_best": 0.602,
+   "whole_rank": 20,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 15,
+    "last_author_share": 0.13,
+    "supervises": 1,
+    "orcid_title": "Docente investigador _ Renacyt -UCV",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3186409721",
+     "title": "Competencias digitales y resiliencia: una revisión teórica enfocada en el profesorado",
+     "year": 2021,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400420409",
+     "title": "Dinámicas, estrategias y retroalimentación aplicadas con gamificación mixta: ¿mejoran el bajo rendimiento cognitivo escolar?",
+     "year": 2024,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3134461628",
+     "title": "Digital Competences in the Elderly and University Students: Didactic Interaction from the Use of Social Networks",
+     "year": 2021,
+     "sim": 0.726
+    }
+   ]
+  },
+  {
+   "id": "A5083546489",
+   "name": "Carol W. Hsu",
+   "institution": "The University of Sydney",
+   "fit": {
+    "a1": 0.596
+   },
+   "fit_best": 0.596,
+   "whole_rank": 16,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 16,
+    "last_author_share": 0.39,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3202744853",
+     "title": "The Role of Vendor Legitimacy in IT Outsourcing Performance: Theory and Evidence",
+     "year": 2021,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4318953237",
+     "title": "Unraveling the effect of organisational resources and top management support on e-commerce capabilities: evidence from ADANCO-SEM and fsQCA",
+     "year": 2023,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388965223",
+     "title": "The antecedents of employees' proactive information security behaviour: The perspective of proactive motivation",
+     "year": 2023,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5076296340",
+   "name": "HE Shu-zhi",
+   "institution": "Jiangsu Vocational College of Medicine",
+   "fit": {
+    "a1": 0.469
+   },
+   "fit_best": 0.469,
+   "whole_rank": 12,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2008-2009, then none until 2022; career counted from 2022; no papers 2023-2025"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4220677615",
+     "title": "Digital Resilience Among Individuals in School Education Settings: A Concept Analysis Based on a Scoping Review",
+     "year": 2022,
+     "sim": 0.747
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5036372331": 15,
+  "A5103155487": 13,
+  "A5055554542": 20
+ },
+ "n_close": 22,
+ "truth_funnel": {
+  "A5036372331": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5103155487": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  },
+  "A5055554542": {
+   "retrieved": true,
+   "pool": true,
+   "whole_text_pool": true
+  }
+ }
+}
