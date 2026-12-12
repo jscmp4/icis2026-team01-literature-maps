@@ -122,10 +122,21 @@ need to check how existing tools handle multi-aspect matching).
    (**superseded**). `product_brief_v1.html` = draft 1, "who knows both fields?"
    (**superseded**). `product_brief.html` = draft 2 (**current**).
 
+## Build (started Sat 12 Dec, evening)
+
+The UI follows the mock in `notes/shichao/mock_ui.html`. **Read `app/CONTRACT.md` before
+writing code**: folder owners, HTTP API, the Python interface and the `RunResult` JSON every
+part shares. `app/fixtures/sample_run.json` is the mock's made-up data in that shape.
+`app/backend/openalex.py` is the shared OpenAlex client: every response is cached as a file in
+`data/cache/` (git-ignored), so reruns are free and work offline. Parts: pipeline
+(`app/backend/`, `prompts/`), web app (`app/web/`), evaluation (`eval/`).
+
 ## File map
 
 | Path | Contents | Language |
 |---|---|---|
+| `app/` | **The build.** `CONTRACT.md` first; `backend/`, `web/`, `runs/`, `fixtures/` | English |
+| `eval/` | Evaluation: test set, baselines, results | English |
 | `05_团队方案/product_brief.html` | **Current plan**, draft 2 | English |
 | `05_团队方案/product_brief_v1.html` | Draft 1 | English |
 | `05_团队方案/index.html` | Stream Bridge build plan, superseded | English |

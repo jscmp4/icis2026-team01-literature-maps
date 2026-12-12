@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scholar finder mock</title>
+<meta name="claude:search" content="A clickable mock-up of a research people finder. You paste a project description, see it split into colour-coded aspects, and explore a map of matching researchers, their co-author circles, a suggested reviewer team and backup reviewers. Looks like a clean web app built around a network map; also called an expert finder or reviewer recommender prototype.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f6f3,#121211);--card:light-dark(#fff,#1c1c1a);--line:light-dark(#e4e2da,#34332f);--line2:light-dark(#c9c7bd,#4a4944);
+--ink:light-dark(#1d1d1b,#eceae4);--muted:light-dark(#6b6a64,#a3a19a);--accent:light-dark(#0f766e,#2bb3a3);--soft:light-dark(#eeede8,#2a2a27);
+--face:light-dark(#fff,#262624);--bubble:light-dark(#f3f2ec,#1f1f1c);--warn:light-dark(#8a5200,#f0b45c);--warn-bg:light-dark(#fdf3e1,#33260f);
+--bad:light-dark(#a12c2c,#f08a8a);--bad-bg:light-dark(#fbeaea,#3a1a1a);
+--a1c:#7F77DD;--a1t:light-dark(#3C3489,#CECBF6);--a1s:light-dark(#EEEDFE,#2b2850);
+--a2c:#1D9E75;--a2t:light-dark(#085041,#9FE1CB);--a2s:light-dark(#E1F5EE,#123a2e);
+--a3c:#D85A30;--a3t:light-dark(#712B13,#F5C4B3);--a3s:light-dark(#FAECE7,#3f2016);
+--a4c:#378ADD;--a4t:light-dark(#0C447C,#B5D4F4);--a4s:light-dark(#E6F1FB,#13304d);
+--early:light-dark(#27500a,#c0dd97);--early-s:light-dark(#eaf3de,#24351a);--early-c:#639922;
+--mid:light-dark(#633806,#fac775);--mid-s:light-dark(#faeeda,#3a2a10);
+--senior:light-dark(#3c3489,#cecbf6);--senior-s:light-dark(#eeedfe,#2b2850)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:10px max(16px,3vw);background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand b{font-size:18px}.brand span{color:var(--muted);font-size:13px;margin-left:8px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:9px 13px;cursor:pointer;color:var(--muted);min-height:40px}
+.seg button.on{background:var(--accent);color:#fff}
+.seg button:focus-visible,.btn:focus-visible,.lrow:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chair{display:flex;gap:6px;align-items:center;color:var(--muted);cursor:pointer;min-height:40px}
+.chair input{width:18px;height:18px;accent-color:var(--accent)}
+.note{background:var(--warn-bg);color:var(--warn);padding:5px max(16px,3vw);font-size:13px}
+.wrap{max-width:1360px;margin:0 auto;padding:16px max(16px,3vw) 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.ttl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+h2{font-size:16px;margin:0;font-weight:650}
+h3{font-size:13px;color:var(--muted);font-weight:600;margin:14px 0 6px}
+.muted{color:var(--muted);font-size:13px}
+.pill{font-size:13px;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--muted)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px}
+textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg);resize:vertical;min-height:84px}
+.btn{border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--accent);color:#fff;min-height:40px}
+.btn.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}
+.btn.small{padding:5px 12px;font-size:13px;min-height:32px}
+.steps{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;padding:0;margin:10px 0 0;font-size:13px;color:var(--muted)}
+.steps li{display:flex;align-items:center;gap:6px}
+.steps li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);box-sizing:border-box}
+.steps li.done{color:var(--ink)}
+.steps li.done::before{border:0;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E")}
+.steps li.run::before{border-color:var(--accent);border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:7px;border-radius:999px;padding:6px 8px 6px 11px;font-weight:550;font-size:14px}
+.chip i{width:10px;height:10px;border-radius:50%;flex:none}
+.chip span{outline:none}
+.chip em{font-style:normal;font-size:12px;font-weight:500;background:var(--warn-bg);color:var(--warn);border-radius:999px;padding:1px 7px;display:none}
+body[data-mode=reviewer] .chip em{display:inline}
+.chip button{border:0;background:none;cursor:pointer;opacity:.55;font-size:17px;line-height:1;padding:0 3px}
+.chip.add{background:none;border:1px dashed var(--line2);color:var(--muted);cursor:pointer;font-weight:400}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);align-items:flex-end}
+.stats div{font-size:13px;color:var(--muted)}.stats b{display:block;font-size:22px;color:var(--ink);line-height:1.1}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}
+@media (max-width:1000px){.top,.main{grid-template-columns:minmax(0,1fr)}}
+#map{width:100%;height:auto;display:block}
+#map .lay-aspect,#map .lay-circle{transition:opacity .5s}
+.res[data-view=circle] #map .lay-aspect,.res[data-view=aspect] #map .lay-circle{opacity:0;pointer-events:none}
+body:not(.is-chair) #map .ae{display:none}
+.res[data-view=list] #map,.res:not([data-view=list]) #list,.res[data-view=list] .legend{display:none}
+.hub{font:650 16px system-ui,sans-serif;text-anchor:middle}
+.ini{font:650 15px system-ui,sans-serif;text-anchor:middle;fill:var(--ink);pointer-events:none}
+.cap{font:13px system-ui,sans-serif;fill:var(--muted);text-anchor:middle}
+.hubg .thin-l,.rv-t{display:none}
+body[data-mode=reviewer] .hubg.thin .thin-l,body[data-mode=reviewer] .rv-t{display:inline}
+body[data-mode=reviewer] .hubg.thin circle{stroke-dasharray:6 4}
+.thin-l{fill:var(--warn);font-weight:600}
+body[data-mode=reviewer] .bub6{stroke:var(--bad)}
+.al{transition:stroke-opacity .4s}.al.dim{stroke-opacity:.08}
+.pn{cursor:pointer;transition:transform .7s ease,opacity .4s}
+.pn .halo,.pn .x,.pn .altr,.xn .altr{display:none}
+.pn.team .halo,.pn.cf .x,.pn.dec .x,.pn.alt .altr,.xn.alt .altr{display:inline}
+.pn.faded{opacity:.28}
+.pn.dec .face{fill:var(--soft)}
+.pn.sel .face{stroke:var(--ink);stroke-width:2.5}
+.pn:hover .face{stroke:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.altr{animation:pulse 1.3s ease-in-out infinite}}
+@media (prefers-reduced-motion:reduce){.pn,#map .lay-aspect,#map .lay-circle{transition:none}.steps li.run::before{animation:none}}
+@keyframes pulse{50%{opacity:.2}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend span{display:flex;align-items:center;gap:6px}
+.res[data-view=circle] .lg-a,.res:not([data-view=circle]) .lg-c{display:none}
+body:not([data-mode=reviewer]) .lg-r,body:not(.is-chair) .lg-ch{display:none}
+#list{display:grid;grid-template-columns:repeat(4,minmax(200px,1fr));gap:12px;overflow-x:auto}
+.lh{display:flex;align-items:center;gap:7px;font-weight:650;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.lh i{width:10px;height:10px;border-radius:50%}
+.lrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-bottom:8px;cursor:pointer}
+.lrow.on{border-color:var(--ink)}.lrow.dim{opacity:.35}
+.lrow b{display:block;font-size:14px;font-weight:600}
+.lrow small{display:block;color:var(--bad);font-size:12px}
+.lrow.struck{cursor:default;border-style:dashed;border-color:var(--bad);background:var(--bad-bg)}
+.lrow.struck b{text-decoration:line-through}
+.thinbox{font-size:13px;color:var(--warn);background:var(--warn-bg);border-radius:10px;padding:8px 10px}
+.trk{display:block;height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:4px}.trk i{display:block;height:100%;border-radius:4px}
+.band{font-size:12px;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.band.early{background:var(--early-s);color:var(--early)}.band.mid{background:var(--mid-s);color:var(--mid)}.band.senior{background:var(--senior-s);color:var(--senior)}
+.who{display:flex;gap:10px;align-items:center}
+.nm{font-weight:650;font-size:17px}
+.cfbox{font-size:13px;color:var(--bad);background:var(--bad-bg);border-radius:10px;padding:8px 10px;margin-top:10px}
+.fr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;margin-bottom:5px}
+.fr .trk{margin:0}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.sig div{background:var(--bg);border-radius:8px;padding:6px 8px;font-size:13px}
+.sig small{display:block;color:var(--muted);font-size:12px}
+.mates{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+.mates .muted{margin-left:6px}
+.why{font-style:italic;margin:0;font-size:14px}
+.pp{display:flex;gap:7px;align-items:baseline;font-size:13px;margin-bottom:5px}
+.pp i{flex:0 0 9px;height:9px;border-radius:50%}
+.pp span{color:var(--muted);margin-left:auto;padding-left:6px}
+.teamrow{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center}
+.mem{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-width:90px;background:none;border:0;padding:4px;border-radius:10px}
+.mem .n2{font-size:13px}
+.sq{display:flex;gap:3px}.sq i{width:15px;height:15px;border-radius:4px}
+.meter{display:flex;align-items:center;gap:12px;padding-left:20px;border-left:1px solid var(--line)}
+.mbar{display:flex;gap:3px}.mbar i{width:38px;height:16px;border-radius:4px}
+.big{font-size:30px;font-weight:700;line-height:1}
+.facts{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);align-items:flex-end}
+.facts b{display:block;font-size:22px;color:var(--ink);line-height:1.1}
+.mix{display:flex;gap:4px;margin-bottom:3px}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.paths{grid-template-columns:minmax(0,1fr)}}
+.pc{border:1px solid var(--line);border-radius:12px;padding:8px 8px 10px;text-align:center}
+.pc svg{width:100%;height:auto;display:block}
+.chair-only{display:none}
+body[data-mode=reviewer].is-chair .chair-only{display:block}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+</style>
+</head>
+<body data-mode="reviewer" class="is-chair">
+<header>
+  <div class="brand"><b>Scholar finder</b><span>working name</span></div>
+  <div class="ctl">
+    <div class="seg" id="modes" role="group" aria-label="Role"><button id="m-supervisor" data-m="supervisor">Supervisor</button><button id="m-reviewer" data-m="reviewer" class="on">Reviewer</button><button id="m-collaborator" data-m="collaborator">Collaborator</button></div>
+    <label class="chair"><input type="checkbox" id="chair" checked> I'm the chair / AE</label>
+  </div>
+</header>
+<div class="note">Sample data: every name, paper and number is made up, and nothing is computed.</div>
+
+<div class="wrap">
+  <div class="top">
+    <section class="card">
+      <div class="ttl"><h2>Your project</h2></div>
+      <textarea id="project" aria-label="Project description">We study how AI chatbots in online mental-health communities change whether members trust peer advice, using text mining of forum posts and a field experiment with a platform partner.</textarea>
+      <div class="ttl" style="margin:10px 0 0"><button class="btn" id="run">Find people</button></div>
+      <ol class="steps" id="steps"><li class="done">Split into aspects</li><li class="done">Search papers</li><li class="done">Score people</li><li class="done">Build team</li></ol>
+    </section>
+    <section class="card">
+      <div class="ttl"><h2>Aspects</h2><span class="muted">written by the LLM, yours to edit</span></div>
+      <div class="chips" id="chips"></div>
+      <div class="stats"><div><b>4</b>searches</div><div><b>200</b>papers read</div><div><b>31</b>people scored</div><div><b>$0.01</b>cost</div><div>OpenAlex, cached 12 Dec</div></div>
+    </section>
+  </div>
+
+  <div class="main">
+    <section class="card res" id="res" data-view="aspect">
+      <div class="ttl">
+        <div class="seg" id="views" role="group" aria-label="View"><button id="v-aspect" data-v="aspect" class="on">By aspect</button><button id="v-circle" data-v="circle">Inner circles</button><button id="v-list" data-v="list">List</button></div>
+        <span class="pill" id="hint"></span>
+      </div>
+      <svg id="map" viewBox="0 0 800 525" role="img" aria-label="Map of matching researchers"></svg>
+      <div id="list"></div>
+      <div class="legend">
+        <span class="lg-a"><svg width="30" height="18"><circle cx="7" cy="9" r="5" fill="var(--face)" stroke="var(--line2)"/><circle cx="21" cy="9" r="8" fill="var(--face)" stroke="var(--line2)"/></svg>closer fit</span>
+        <span><svg width="20" height="20"><circle cx="10" cy="10" r="7" fill="none" stroke="#7F77DD" stroke-width="4" stroke-dasharray="20 44"/><circle cx="10" cy="10" r="7" fill="none" stroke="#1D9E75" stroke-width="4" stroke-dasharray="20 44" stroke-dashoffset="-22"/></svg>aspects they cover</span>
+        <span><svg width="20" height="20"><circle cx="10" cy="10" r="8" fill="none" stroke="var(--ink)" stroke-dasharray="3 3"/></svg>suggested team</span>
+        <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#639922"/></svg>early career</span>
+        <span class="lg-r"><svg width="14" height="14"><path d="M2 2L12 12M12 2L2 12" stroke="var(--bad)" stroke-width="2.5"/></svg>conflict</span>
+        <span class="lg-a"><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="var(--line2)"/></svg>other candidates</span>
+        <span class="lg-c"><svg width="26" height="18"><ellipse cx="13" cy="9" rx="11" ry="7" fill="var(--bubble)" stroke="var(--line2)" stroke-dasharray="3 3"/></svg>inner circle: people who publish together</span>
+        <span class="lg-c lg-ch"><svg width="26" height="18"><ellipse cx="13" cy="9" rx="11" ry="7" fill="none" stroke="var(--accent)" stroke-dasharray="3 3"/></svg>your circle</span>
+        <span class="lg-ch"><svg width="20" height="20"><circle cx="10" cy="10" r="7" fill="none" stroke="var(--accent)" stroke-width="3"/></svg>alternate after a decline</span>
+      </div>
+    </section>
+    <section class="card" id="detail" aria-live="polite"></section>
+  </div>
+
+  <section class="card">
+    <div class="ttl"><h2>Suggested team</h2><button class="btn small ghost" id="copy">Copy shortlist</button></div>
+    <div class="teamrow" id="team"></div>
+  </section>
+
+  <section class="card chair-only">
+    <div class="ttl"><h2>Path to yes</h2><span class="muted">shared contacts show how to ask; they never change the order</span></div>
+    <div class="paths" id="path"></div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const AS=[{id:'a1',n:'Chatbots',x:130,y:90},{id:'a2',n:'Health forums',x:670,y:90},{id:'a3',n:'Trust',x:130,y:430},{id:'a4',n:'Field experiments',x:670,y:430}];
+const Cc=id=>`var(--${id}c)`,Ct=id=>`var(--${id}t)`,Cs=id=>`var(--${id}s)`;
+const A=id=>AS.find(a=>a.id===id);
+const P={
+ A:{ax:200,ay:210,cx:125,cy:120,fit:.9,b:'senior',first:2006,c:1,s:{a1:2,a3:1},sig:['9 papers','70% of them','6 early-career first authors','Professor'],why:'Studies when people follow advice from LLM chatbots.',pp:[['a1','Chatbots as advice givers',2025],['a1','When users follow chatbot advice',2024],['a3','Trust in machine vs human advice',2023]]},
+ B:{ax:280,ay:180,cx:365,cy:85,fit:.82,b:'mid',first:2014,c:2,s:{a1:2},sig:['7 papers','45% of them','2 early-career first authors','empty'],why:'Builds and tests chatbots for support settings.',pp:[['a1','Designing support chatbots',2025],['a1','Chatbot empathy at scale',2023],['a1','Evaluating conversational agents',2022]]},
+ C:{ax:400,ay:110,cx:105,cy:195,fit:.64,b:'early',first:2021,c:1,s:{a1:1,a2:1},sig:['5 papers','none','none yet','PhD candidate'],why:'Recent work on chatbot replies inside health forums.',pp:[['a2','Bots in peer-support threads',2025],['a1','Chatbot replies and user uptake',2024],['a2','Reply speed in health forums',2023]]},
+ D:{ax:400,ay:260,cx:615,cy:130,fit:.88,b:'mid',first:2013,c:3,s:{a2:2,a3:2},sig:['8 papers','55% of them','3 early-career first authors','Associate professor'],why:'Links trust to who answers in mental-health forums.',pp:[['a3','Whom do forum members trust?',2025],['a2','Support exchange in health forums',2024],['a3','Credibility cues in peer advice',2022]]},
+ E:{ax:600,ay:200,cx:690,cy:115,fit:.8,b:'senior',first:2004,c:3,s:{a2:2},sig:['6 papers','80% of them','7 early-career first authors','Professor'],why:'Long record on peer support in online health communities.',pp:[['a2','Twenty years of online peer support',2025],['a2','Who stays in health forums?',2023],['a2','Emotional support exchange online',2022]]},
+ F:{ax:620,ay:320,cx:625,cy:400,fit:.74,b:'early',first:2020,c:4,s:{a4:2,a2:1},sig:['6 papers','10% of them','none yet','Assistant professor'],why:'Ran a field experiment inside a health community.',pp:[['a4','A field experiment on forum nudges',2025],['a2','Nudging replies in peer support',2024],['a4','Randomising features with a platform',2023]]},
+ G:{ax:260,ay:480,cx:400,cy:430,fit:.84,b:'senior',first:2008,c:5,s:{a3:2},sig:['4 papers','65% of them','5 early-career first authors','empty'],why:'Theory of trust and advice taking online.',pp:[['a3','A theory of online advice taking',2024],['a3','Calibrated trust in algorithms',2023],['a3','Source credibility revisited',2021]]},
+ H:{ax:400,ay:420,cx:435,cy:100,fit:.6,b:'mid',first:2016,c:2,s:{a3:1,a4:1},sig:['5 papers','35% of them','1 early-career first author','empty'],why:'Causal estimates of trust signals on platforms.',pp:[['a4','Trust badges: a natural experiment',2025],['a3','Signals of reliable advice',2023],['a4','Feature launches as experiments',2022]]},
+ I:{ax:555,ay:355,cx:185,cy:395,fit:.8,b:'senior',first:2007,c:6,s:{a4:2},sig:['7 papers','60% of them','4 early-career first authors','Professor'],why:'Runs randomised trials with platform partners.',conflict:'in the same inner circle as the submitting authors (2 joint papers, 2022)',pp:[['a4','Platform field experiments at scale',2025],['a4','Designing trials with partners',2023],['a4','Spillovers in online experiments',2021]]}};
+const EXTRA={J:{x:175,y:215,c:1,s:{a1:1,a3:1}},K:{x:660,y:205,c:3,s:{a3:1}},L:{x:690,y:430,c:4,s:{a4:1}},X:{x:115,y:380,c:6,sub:1},Y:{x:135,y:450,c:6,sub:1}};
+const CIRC=[{id:1,x:150,y:150,r:100},{id:2,x:400,y:90,r:70},{id:3,x:650,y:150,r:100},{id:4,x:650,y:410,r:80},{id:5,x:400,y:430,r:60},{id:6,x:150,y:410,r:90}];
+const EDGES=[['A','C'],['A','J'],['C','J'],['B','H'],['D','E'],['D','K'],['E','K'],['F','L'],['I','X'],['I','Y'],['X','Y']];
+const AEN={You:[400,250,18],Q:[365,292,12],R:[435,292,12]};
+const POOL=[[330,55],[480,50],[75,250],[735,255],[480,500],[340,330],[470,340],[520,250],[300,270],[735,170],[720,350],[360,190],[560,470],[60,330]];
+const TOP={a1:['A','B','C'],a2:['E','D','F'],a3:['G','D','A'],a4:['I','F','H']};
+const FIT={a1:[.92,.86,.71],a2:[.9,.84,.62],a3:[.88,.8,.66],a4:[.83,.78,.55]};
+const PATH={A:{via:'Q',n:3,same:['C','J'],other:['B']},D:{via:'R',n:1,same:['E','K'],other:['G']},F:{via:null,same:['L'],other:['H']}};
+const BAND={early:'Early career',mid:'Mid career',senior:'Senior'},SHORT={early:'Early',mid:'Mid',senior:'Senior'};
+const SIGL=['Papers, last 3 years','Last author on','Supervises','ORCID job title'];
+const HINT={supervisor:'early career faded',reviewer:'conflicts crossed out',collaborator:'everyone close, any stage'};
+const $=id=>document.getElementById(id);
+const svg=$('map'),res=$('res');
+let sel='A',view='aspect';const declined={};
+const mode=()=>document.body.dataset.mode;
+const chairOn=()=>mode()==='reviewer'&&document.body.classList.contains('is-chair');
+const team=m=>m==='supervisor'?['A','D','H']:['A','D','F'];
+const faded=(id,m)=>!!P[id]&&((m==='supervisor'&&P[id].b==='early')||(m==='reviewer'&&!!P[id].conflict));
+const info=id=>P[id]||EXTRA[id]||{};
+const cpos=id=>P[id]?[P[id].cx,P[id].cy]:EXTRA[id]?[EXTRA[id].x,EXTRA[id].y]:AEN[id];
+function alts(){const s=new Set();if(chairOn())for(const id in declined)if(declined[id])[...PATH[id].same,...PATH[id].other].forEach(x=>s.add(x));return s}
+
+function ring(cx,cy,r,s,sw){const v=Object.entries(s||{}),tot=v.reduce((t,e)=>t+e[1],0);
+ if(!tot)return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--line2)" stroke-width="${sw}"/>`;
+ const C=2*Math.PI*r;let off=0,h='';
+ for(const a of AS){const x=s[a.id];if(!x)continue;const L=C*x/tot;
+  h+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${Cc(a.id)}" stroke-width="${sw}" stroke-dasharray="${Math.max(L-(v.length>1?3:0),1)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cy})"/>`;off+=L}
+ return h}
+function face(id,cx,cy,r,o={}){const p=info(id);let h=p.sub?'':ring(cx,cy,r+4,p.s,5);
+ h+=`<circle class="face" cx="${cx}" cy="${cy}" r="${r}" fill="${o.gray||p.sub?'var(--soft)':'var(--face)'}" stroke="${p.sub?'var(--bad)':'var(--line2)'}" stroke-width="${p.sub?1.5:1}"/>`;
+ h+=`<text x="${cx}" y="${cy+5}" class="ini" style="font-size:${Math.max(12,Math.min(15,r*.8))}px">${id}</text>`;
+ if(p.b==='early')h+=`<circle cx="${cx+r*.78}" cy="${cy-r*.78}" r="5.5" fill="#639922" stroke="var(--face)" stroke-width="1.5"/>`;
+ if(o.cross)h+=`<path d="M${cx-r} ${cy-r}L${cx+r} ${cy+r}M${cx+r} ${cy-r}L${cx-r} ${cy+r}" stroke="var(--bad)" stroke-width="2.5"/>`;
+ return h}
+const avatar=(id,r)=>{const w=2*r+14;return `<svg width="${w}" height="${w}" viewBox="0 0 ${w} ${w}" aria-hidden="true">${face(id,r+7,r+7,r)}</svg>`};
+
+function buildMap(){let h='<g class="lay-aspect">';
+ for(const a of AS){const w=a.n.split(' ');
+  h+=`<g class="hubg" data-a="${a.id}"><circle cx="${a.x}" cy="${a.y}" r="58" fill="${Cc(a.id)}" fill-opacity=".14" stroke="${Cc(a.id)}" stroke-opacity=".6"/>`+
+   (w.length>1?`<text x="${a.x}" y="${a.y-4}" class="hub" fill="${Ct(a.id)}">${w[0]}</text><text x="${a.x}" y="${a.y+16}" class="hub" fill="${Ct(a.id)}">${w[1]}</text>`:`<text x="${a.x}" y="${a.y+6}" class="hub" fill="${Ct(a.id)}">${a.n}</text>`)+
+   `<text x="${a.x}" y="${a.y+80}" class="cap thin-l">only 2 people close</text></g>`}
+ h+=POOL.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="var(--line2)"/>`).join('');
+ for(const id in P)for(const a of AS){const v=P[id].s[a.id];if(v)h+=`<line class="al" data-p="${id}" x1="${P[id].ax}" y1="${P[id].ay}" x2="${a.x}" y2="${a.y}" stroke="${Cc(a.id)}" stroke-width="${v*1.6}" stroke-opacity=".45"/>`}
+ h+='</g><g class="lay-circle">';
+ h+=CIRC.map(c=>`<circle class="bub${c.id}" cx="${c.x}" cy="${c.y}" r="${c.r}" fill="var(--bubble)" stroke="var(--line2)" stroke-dasharray="6 5"/><text x="${c.x}" y="${c.y-c.r+20}" class="cap">Circle ${c.id}</text>`).join('');
+ h+=`<text x="150" y="358" class="cap rv-t" style="fill:var(--bad)">with the submitting authors</text>`;
+ h+=EDGES.map(([a,b])=>{const p=cpos(a),q=cpos(b);return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--line2)" stroke-width="2"/>`}).join('');
+ {const p=cpos('A'),q=cpos('B');h+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--line2)" stroke-width="1.5" stroke-dasharray="4 5"/>`}
+ h+='</g><g class="lay-circle ae">';
+ h+=`<circle cx="400" cy="268" r="68" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 5"/><text x="400" y="220" class="cap" style="fill:var(--accent)">Your circle</text>`;
+ h+=[['You','Q'],['You','R'],['Q','A'],['R','D']].map(([a,b])=>{const p=cpos(a),q=cpos(b);return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--accent)" stroke-width="2" stroke-opacity=".7"/>`}).join('');
+ for(const k in AEN){const [x,y,r]=AEN[k];h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--soft)" stroke="var(--accent)"/><text x="${x}" y="${y+5}" class="ini" style="font-size:${k==='You'?13:12}px">${k}</text>`}
+ h+='</g><g class="lay-circle">';
+ for(const k in EXTRA){const e=EXTRA[k];h+=`<g class="xn" data-x="${k}"><title>${e.sub?'Submitting author':'Researcher '+k}</title><circle class="altr" cx="${e.x}" cy="${e.y}" r="22" fill="none" stroke="var(--accent)" stroke-width="3"/>${face(k,e.x,e.y,12)}</g>`}
+ h+='</g><g id="people">';
+ for(const id in P){const p=P[id],R=12+p.fit*12;
+  h+=`<g class="pn" data-p="${id}" tabindex="0" role="button" aria-label="Researcher ${id}" style="transform:translate(${p.ax}px,${p.ay}px)"><title>Researcher ${id}</title>`+
+   `<circle class="halo" r="${R+13}" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="4 4"/><circle class="altr" r="${R+9}" fill="none" stroke="var(--accent)" stroke-width="3"/>`+
+   face(id,0,0,R)+`<path class="x" d="M${-R} ${-R}L${R} ${R}M${R} ${-R}L${-R} ${R}" stroke="var(--bad)" stroke-width="2.5"/></g>`}
+ svg.innerHTML=h+'</g>'}
+
+function updateMap(){const m=mode(),T=team(m),al=alts();
+ for(const g of svg.querySelectorAll('.pn')){const id=g.dataset.p,p=P[id];
+  g.style.transform=`translate(${view==='circle'?p.cx:p.ax}px,${view==='circle'?p.cy:p.ay}px)`;
+  g.classList.toggle('team',T.includes(id)&&!(declined[id]&&chairOn()));g.classList.toggle('faded',faded(id,m));
+  g.classList.toggle('cf',m==='reviewer'&&!!p.conflict);g.classList.toggle('sel',sel===id);
+  g.classList.toggle('dec',!!declined[id]&&chairOn());g.classList.toggle('alt',al.has(id))}
+ for(const l of svg.querySelectorAll('.al'))l.classList.toggle('dim',faded(l.dataset.p,m));
+ for(const g of svg.querySelectorAll('.xn'))g.classList.toggle('alt',al.has(g.dataset.x));
+ svg.querySelector('.hubg[data-a="a4"]').classList.toggle('thin',m==='reviewer')}
+
+function drawList(){const m=mode();
+ $('list').innerHTML=AS.map(a=>`<div><div class="lh"><i style="background:${Cc(a.id)}"></i>${a.n}</div>`+TOP[a.id].map((id,k)=>{const p=P[id];
+  if(m==='reviewer'&&p.conflict)return `<div class="lrow struck">${avatar(id,12)}<div><b>Researcher ${id}</b><small>removed: ${p.conflict}</small></div><span></span></div>`;
+  return `<button class="lrow${faded(id,m)?' dim':''}${sel===id?' on':''}" data-p="${id}">${avatar(id,12)}<div><b>Researcher ${id}</b><span class="trk"><i style="width:${FIT[a.id][k]*100}%;background:${Cc(a.id)}"></i></span></div><span class="band ${p.b}">${SHORT[p.b]}</span></button>`}).join('')+
+  (a.id==='a4'&&m==='reviewer'?'<div class="thinbox">Only 2 people close after filters. We read 50 papers for this aspect.</div>':'')+'</div>').join('')}
+
+function career(p){const x=y=>10+(y-2000)*(300/26);let h=`<svg viewBox="0 0 320 70" width="100%" aria-label="Career since ${p.first}">`;
+ h+=`<rect x="${x(2000)}" y="22" width="${x(2011)-x(2000)}" height="14" fill="var(--senior-s)"/><rect x="${x(2011)}" y="22" width="${x(2018)-x(2011)}" height="14" fill="var(--mid-s)"/><rect x="${x(2018)}" y="22" width="${x(2026)-x(2018)}" height="14" fill="var(--early-s)"/>`;
+ h+=`<text x="${(x(2000)+x(2011))/2}" y="52" class="cap">senior</text><text x="${(x(2011)+x(2018))/2}" y="52" class="cap">mid</text><text x="${(x(2018)+x(2026))/2}" y="52" class="cap">early</text>`;
+ for(let y=p.first;y<=2025.01;y+=p.b==='early'?1:1.6)h+=`<circle cx="${x(Math.round(y))}" cy="29" r="3" fill="var(--ink)" opacity=".75"/>`;
+ h+=`<path d="M${x(p.first)} 8 L${x(p.first)} 36" stroke="var(--ink)" stroke-width="1.5"/><text x="${x(p.first)}" y="13" class="cap" style="fill:var(--ink);font-weight:600" text-anchor="${p.first<2005?'start':'middle'}" dx="${p.first<2005?4:0}">first paper ${p.first}</text>`;
+ return h+`<text x="${x(2000)}" y="68" class="cap" text-anchor="start">2000</text><text x="${x(2026)}" y="68" class="cap" text-anchor="end">2026</text></svg>`}
+
+function drawDetail(){const id=sel,p=P[id],m=mode();
+ const mates=[...Object.keys(P).filter(k=>P[k].c===p.c&&k!==id),...Object.keys(EXTRA).filter(k=>EXTRA[k].c===p.c)];
+ let h=`<div class="who">${avatar(id,24)}<div><div class="nm">Researcher ${id}</div><span class="band ${p.b}">${BAND[p.b]}</span> <span class="muted">· circle ${p.c}</span></div></div>`;
+ if(m==='reviewer'&&p.conflict)h+=`<div class="cfbox">Removed: ${p.conflict}.</div>`;
+ if(declined[id]&&chairOn())h+=`<div class="cfbox">Declined. Alternates are marked on the map.</div>`;
+ h+='<h3>Fit by aspect</h3>'+AS.map(a=>`<div class="fr"><span style="color:${Ct(a.id)}">${a.n}</span><span class="trk"><i style="width:${(p.s[a.id]||0)*48}%;background:${Cc(a.id)}"></i></span></div>`).join('');
+ h+='<h3>Career</h3>'+career(p)+'<div class="sig">'+p.sig.map((t,i)=>`<div><small>${SIGL[i]}</small>${t}</div>`).join('')+'</div>';
+ h+='<h3>Inner circle</h3><div class="mates">'+mates.map(k=>`<span title="${EXTRA[k]&&EXTRA[k].sub?'Submitting author':'Researcher '+k}">${avatar(k,11)}</span>`).join('')+`<span class="muted">${mates.length+1} people who publish together</span></div>`;
+ h+=`<h3>Why</h3><p class="why">“${p.why}”</p><h3>Evidence</h3>`+p.pp.map(q=>`<div class="pp"><i style="background:${Cc(q[0])}"></i>${q[1]}<span>${q[2]}</span></div>`).join('');
+ $('detail').innerHTML=h}
+
+function drawTeam(){const m=mode(),T=team(m),cov=AS.map(a=>T.some(id=>P[id].s[a.id]));
+ let h=T.map(id=>`<button class="mem" data-p="${id}">${avatar(id,20)}<span class="n2">Researcher ${id}</span><span class="sq">${AS.map(a=>`<i title="${a.n}" style="background:${P[id].s[a.id]?Cc(a.id):'var(--soft)'}"></i>`).join('')}</span></button>`).join('');
+ h+=`<div class="meter"><div><div class="mbar">${AS.map((a,k)=>`<i title="${a.n}" style="background:${cov[k]?Cc(a.id):'var(--soft)'}"></i>`).join('')}</div><div class="muted" style="margin-top:5px">aspects covered</div></div><div class="big">${cov.filter(Boolean).length}/${AS.length}</div></div>`;
+ h+=`<div class="facts"><div><b>${new Set(T.map(id=>P[id].c)).size}</b>different circles</div><div><div class="mix">${T.map(id=>`<span class="band ${P[id].b}">${SHORT[P[id].b]}</span>`).join('')}</div>career mix</div>${m==='reviewer'?`<div><b>${T.filter(id=>P[id].b==='early').length}</b>early career</div>`:''}</div>`;
+ $('team').innerHTML=h}
+
+function pathCard(id){const x=PATH[id];let h='';
+ const you=`<circle cx="36" cy="62" r="19" fill="var(--soft)" stroke="var(--accent)"/><text x="36" y="67" class="ini" style="font-size:13px">You</text>`;
+ if(!declined[id]){
+  if(x.via)h+=`<line x1="55" y1="62" x2="125" y2="62" stroke="var(--accent)" stroke-width="2"/><line x1="155" y1="62" x2="216" y2="62" stroke="var(--accent)" stroke-width="2"/>`+you+`<circle cx="140" cy="62" r="15" fill="var(--soft)" stroke="var(--accent)"/><text x="140" y="67" class="ini">${x.via}</text>`+face(id,244,62,18)+`<text x="140" y="120" class="cap">via ${x.via} · ${x.n} joint paper${x.n>1?'s':''}</text>`;
+  else h+=`<line x1="56" y1="62" x2="216" y2="62" stroke="var(--line2)" stroke-width="2" stroke-dasharray="5 5"/>`+you+face(id,244,62,18)+`<text x="140" y="120" class="cap">no shared contact: cold invitation</text>`}
+ else{h+=face(id,34,82,16,{gray:1,cross:1})+`<line x1="56" y1="74" x2="100" y2="50" stroke="var(--line2)" stroke-width="1.5"/><line x1="56" y1="90" x2="100" y2="116" stroke="var(--line2)" stroke-width="1.5"/>`;
+  const bub=(cy,ids,lbl,ly)=>`<ellipse cx="192" cy="${cy}" rx="86" ry="25" fill="var(--bubble)" stroke="var(--line2)" stroke-dasharray="4 4"/><text x="192" y="${ly}" class="cap">${lbl}</text>`+ids.map((a,k)=>`<g class="alt" data-a="${a}" style="cursor:pointer"><title>Add Researcher ${a} to alternates</title>${face(a,192+(k-(ids.length-1)/2)*44,cy,12)}</g>`).join('');
+  h+=bub(48,x.same,'same inner circle',15)+bub(122,x.other,'another circle, same aspect',90)}
+ return `<div class="pc"><svg viewBox="0 0 280 152" role="img" aria-label="Path to Researcher ${id}">${h}</svg><button class="btn small ${declined[id]?'ghost':''}" data-dec="${id}">${declined[id]?'Undo':'Declined'}</button></div>`}
+function drawPath(){$('path').innerHTML=['A','D','F'].map(pathCard).join('')}
+
+function drawChips(){$('chips').innerHTML=AS.map((a,k)=>`<div class="chip" style="background:${Cs(a.id)};color:${Ct(a.id)}"><i style="background:${Cc(a.id)}"></i><span contenteditable spellcheck="false">${a.n}</span>${a.id==='a4'?'<em>only 2 close</em>':''}<button data-k="${k}" style="color:inherit" aria-label="Remove aspect">×</button></div>`).join('')+'<button class="chip add" id="add">+ add aspect</button>'}
+
+function drawAll(){$('hint').textContent=HINT[mode()];res.dataset.view=view;
+ document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+ updateMap();drawList();drawDetail();drawTeam();drawPath()}
+function setMode(m){document.body.dataset.mode=m;document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+ if(m!=='reviewer'){$('chair').checked=false;document.body.classList.remove('is-chair')}drawAll()}
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
+function pick(id){if(P[id]){sel=id;updateMap();drawList();drawDetail()}}
+
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+$('views').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;drawAll()}});
+$('chair').addEventListener('change',e=>{document.body.classList.toggle('is-chair',e.target.checked);if(e.target.checked)setMode('reviewer');else drawAll()});
+svg.addEventListener('click',e=>{const g=e.target.closest('.pn');if(g)pick(g.dataset.p)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.pn');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.p)}});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.lrow[data-p]');if(b)pick(b.dataset.p)});
+$('team').addEventListener('click',e=>{const b=e.target.closest('.mem');if(b)pick(b.dataset.p)});
+$('path').addEventListener('click',e=>{const d=e.target.closest('[data-dec]');if(d){const id=d.dataset.dec;declined[id]=!declined[id];drawAll();return}
+ const a=e.target.closest('.alt');if(a)toast(`Researcher ${a.dataset.a} added to alternates`)});
+$('chips').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){k.parentElement.remove();return}
+ if(e.target.id==='add'){const c=document.createElement('div');c.className='chip';c.style.background='var(--soft)';c.innerHTML='<i style="background:var(--line2)"></i><span contenteditable spellcheck="false">New aspect</span>';e.target.before(c);c.querySelector('span').focus()}});
+$('copy').addEventListener('click',async()=>{const t=team(mode()).map(id=>`Researcher ${id} (${BAND[P[id].b]}): ${Object.keys(P[id].s).map(k=>A(k).n).join(', ')}`).join('\n');
+ try{await navigator.clipboard.writeText(t);toast('Shortlist copied')}catch(err){toast('Copy is blocked here')}});
+$('run').addEventListener('click',()=>{const li=[...document.querySelectorAll('#steps li')];
+ const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;li.forEach(l=>l.className='');
+ li.forEach((l,i)=>{setTimeout(()=>{l.className='run'},fast?0:i*550);setTimeout(()=>{l.className='done';if(i===li.length-1)toast('Sample results only: nothing was computed')},fast?0:i*550+500)})});
+
+drawChips();buildMap();drawAll();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core problem and plan</title>
+<meta name="claude:search" content="A one-page team memo for a hackathon project that recommends researchers for a project, paper or review. It states the core problem in one sentence, shows a before-and-after diagram of how people find experts, lists the players, the pipeline steps where an AI model does the reading, which mock features to keep or cut, a three-minute demo script, an evaluation design and a plan to the deadline. Reads like a briefing note or decision memo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8edf0);--muted:light-dark(#566068,#9fb1bb);
+--red:light-dark(#e3120b,#ff5d52);--slate:light-dark(#2e6f8e,#7fb8d4);--panel:light-dark(#e3ecf0,#1a2830);
+--rule:light-dark(#cfd9de,#2c3d47);--grey:light-dark(#b9c4ca,#43555f);
+--p1:light-dark(#2e6f8e,#6fb3d4);--p2:light-dark(#b47b00,#f0b53a);--p3:light-dark(#7a4e9c,#bb93e3);--p4:light-dark(#16807f,#4cc6c4);
+--keep:light-dark(#2e6f8e,#7fb8d4);--add:light-dark(#121212,#e8edf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:24px}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--slate)}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:5px 12px;margin-bottom:22px}
+.dek{font-size:clamp(17px,1.6vw,19px);margin-top:18px;max-width:62ch}
+.meta{font-size:14px;color:var(--muted);margin-top:10px}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.pic{background:var(--panel);padding:16px 16px 12px}
+.pic h3{font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:600}
+.pic svg{width:100%;height:auto;display:block;margin:6px 0}
+.pic p{font-size:15px;color:var(--muted);margin:0}
+svg text{font-family:Inter,system-ui,sans-serif;fill:var(--ink)}
+.t{font-size:17px}.tb{font-size:17px;font-weight:600}.tm{font-size:17px;fill:var(--muted)}.tr{font-size:17px;fill:var(--red);font-weight:600}
+.ask{border-top:3px solid var(--ink);margin-top:26px;padding-top:14px;display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:8px 28px}
+.ask ol{margin:0;padding-left:20px}.ask li{margin-bottom:6px}
+nav{display:flex;gap:6px 18px;border-block:1px solid var(--rule);padding:10px max(5vw,16px);font-size:15px;white-space:nowrap}
+nav a{text-decoration:none;color:var(--ink)}nav a:hover{color:var(--red)}
+section.band+section.band{border-top:1px solid var(--rule)}
+.alt{background:var(--panel)}
+.one{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(21px,2.2vw,27px);line-height:1.3;max-width:46ch;border-left:4px solid var(--red);padding-left:18px;margin:6px 0 22px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:10px 0 20px}
+.cols3>div{border-top:2px solid var(--ink);padding-top:10px}
+.cols3 p{font-size:15px;margin:0}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:8px 0 18px;font-size:15px}
+.flow span{background:var(--bg);border:1px solid var(--rule);padding:6px 11px}
+.alt .flow span{background:var(--bg)}
+.flow b{color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:9px 14px 9px 0;vertical-align:top}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.k{background:light-dark(#dcebf2,#1d3a49);color:var(--keep)}.a{background:var(--ink);color:var(--bg)}.c{background:var(--red);color:#fff}.d{border:1px solid var(--red);color:var(--red)}
+.llm{background:var(--ink);color:var(--bg)}.code{background:light-dark(#dcebf2,#1d3a49);color:var(--slate)}.api{border:1px solid var(--muted);color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr));gap:2px;margin:6px 0 18px}
+.st{background:var(--bg);padding:12px 12px 14px}
+.st h3{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.st p{font-size:14px;margin:6px 0 0}
+.st .fx{color:var(--red);font-weight:600}
+.quote{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(19px,2vw,23px);line-height:1.35;max-width:52ch;margin:16px 0 4px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+ul{margin:0;padding-left:20px}li{margin-bottom:6px}
+.tl{margin:8px 0 6px}
+.row{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;align-items:center;margin-bottom:8px;font-size:15px}
+.row .tt{color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{position:relative;height:auto;min-height:34px;background:var(--panel)}
+.bar i{position:absolute;inset-block:0;background:var(--slate);opacity:.22}
+.bar span{position:relative;display:block;padding:6px 10px}
+.arms{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 16px;font-size:15px}
+.arms span{padding:7px 12px;background:var(--panel)}
+.arms span:last-child{background:var(--ink);color:var(--bg)}
+.small{font-size:14px;color:var(--muted)}
+.mile{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin-top:14px;border-top:3px solid var(--ink)}
+.mile div{padding:10px 14px 4px 0}
+.mile b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:24px;font-weight:600}
+.mile p{font-size:14px;margin:2px 0 0}
+.mile div:last-child b{color:var(--red)}
+@media(max-width:760px){.pics,.two,.cols3,.ask{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--muted);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+ <div class="in">
+  <span class="tab">Team 01 · for discussion tonight</span>
+  <h1>People pick experts by fame and friendship because expertise is invisible</h1>
+  <p class="dek">When you need experts for a specific piece of work, you cannot see who actually works on each part of it, so you ask people you know and people who are famous. That is the problem we solve. Our tool makes it visible: for each part of your project, who works on it, with the sentence from their paper that proves it.</p>
+  <p class="meta">Draft by Shichao, written with Claude, Sat 12 Dec, evening. It merges our core-problem discussion with three second opinions (Codex, Gemini, Claude) in <code>notes/shichao/ai_core_consult/</code>. Effort hours are guesses; nothing here is a measured result unless it says so.</p>
+
+  <div class="pics">
+   <div class="pic">
+    <h3>Today</h3>
+    <svg viewBox="0 0 460 320" role="img" aria-label="Today: a project with four parts reaches only a famous person who declines and a few known people who cover one part; early-career people stay unseen">
+     <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
+      <symbol id="doc" viewBox="0 0 12 15"><path d="M1 1H8L11 4V14H1Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/><path d="M3 7H9M3 10H9" stroke="var(--ink)" stroke-width="1"/></symbol>
+      <g id="proj">
+       <text x="81" y="26" text-anchor="middle" class="tb">Your project</text>
+       <rect x="6" y="38" width="150" height="196" rx="12" fill="var(--bg)" stroke="var(--rule)"/>
+       <rect x="18" y="54" width="126" height="34" rx="6" fill="var(--p1)" fill-opacity=".16"/><rect x="18" y="54" width="6" height="34" fill="var(--p1)"/><text x="32" y="77" class="t">Chatbots</text>
+       <rect x="18" y="98" width="126" height="34" rx="6" fill="var(--p2)" fill-opacity=".16"/><rect x="18" y="98" width="6" height="34" fill="var(--p2)"/><text x="32" y="121" class="t">Forums</text>
+       <rect x="18" y="142" width="126" height="34" rx="6" fill="var(--p3)" fill-opacity=".16"/><rect x="18" y="142" width="6" height="34" fill="var(--p3)"/><text x="32" y="165" class="t">Trust</text>
+       <rect x="18" y="186" width="126" height="34" rx="6" fill="var(--p4)" fill-opacity=".16"/><rect x="18" y="186" width="6" height="34" fill="var(--p4)"/><text x="32" y="209" class="t">Experiments</text>
+      </g>
+     </defs>
+     <use href="#proj"/>
+     <line x1="440" y1="10" x2="338" y2="46" stroke="var(--grey)" stroke-width="2" marker-end="url(#ar)"/>
+     <line x1="456" y1="62" x2="348" y2="64" stroke="var(--grey)" stroke-width="2" marker-end="url(#ar)"/>
+     <line x1="452" y1="112" x2="342" y2="80" stroke="var(--grey)" stroke-width="2" marker-end="url(#ar)"/>
+     <circle cx="318" cy="62" r="27" fill="var(--ink)"/>
+     <line x1="146" y1="71" x2="286" y2="64" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar)"/>
+     <path d="M208 60L222 74M222 60L208 74" stroke="var(--red)" stroke-width="3"/>
+     <text x="215" y="50" text-anchor="middle" class="tr">declines</text>
+     <text x="318" y="112" text-anchor="middle" class="t">famous name,</text>
+     <text x="318" y="132" text-anchor="middle" class="tm">asked by everyone</text>
+     <circle cx="300" cy="214" r="44" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5"/>
+     <circle cx="286" cy="204" r="10" fill="var(--p1)"/><circle cx="315" cy="226" r="10" fill="var(--p1)"/>
+     <line x1="146" y1="150" x2="254" y2="202" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar)"/>
+     <text x="300" y="284" text-anchor="middle" class="t">people you know:</text>
+     <text x="300" y="304" text-anchor="middle" class="tm">one part covered</text>
+     <text x="418" y="168" text-anchor="middle" class="tm">unseen</text>
+     <circle cx="404" cy="190" r="8" fill="var(--grey)"/><circle cx="436" cy="210" r="8" fill="var(--grey)"/><circle cx="410" cy="238" r="8" fill="var(--grey)"/><circle cx="444" cy="262" r="8" fill="var(--grey)"/><circle cx="414" cy="294" r="8" fill="var(--grey)"/>
+    </svg>
+    <p>Grey dots are early-career people and people in other fields who work on your parts. Nobody finds them.</p>
+   </div>
+   <div class="pic">
+    <h3>With our tool</h3>
+    <svg viewBox="0 0 460 320" role="img" aria-label="With our tool: each of the four parts connects to people who work on it, each with an evidence paper, including an early-career person">
+     <use href="#proj"/>
+     <line x1="146" y1="71" x2="286" y2="44" stroke="var(--p1)" stroke-width="2.5"/>
+     <line x1="146" y1="71" x2="360" y2="82" stroke="var(--p1)" stroke-width="2.5"/>
+     <line x1="146" y1="115" x2="318" y2="134" stroke="var(--p2)" stroke-width="2.5"/>
+     <line x1="146" y1="159" x2="280" y2="190" stroke="var(--p3)" stroke-width="2.5"/>
+     <line x1="146" y1="159" x2="410" y2="152" stroke="var(--p3)" stroke-width="2.5"/>
+     <line x1="146" y1="203" x2="352" y2="246" stroke="var(--p4)" stroke-width="2.5"/>
+     <circle cx="300" cy="42" r="13" fill="var(--p1)"/><use href="#doc" x="317" y="30" width="15" height="19"/>
+     <circle cx="372" cy="82" r="11" fill="var(--p1)"/><use href="#doc" x="387" y="70" width="15" height="19"/>
+     <circle cx="330" cy="136" r="12" fill="var(--p2)"/><use href="#doc" x="346" y="124" width="15" height="19"/>
+     <circle cx="300" cy="192" r="20" fill="var(--ink)"/><use href="#doc" x="324" y="182" width="15" height="19"/>
+     <circle cx="421" cy="152" r="10" fill="var(--p3)"/><use href="#doc" x="436" y="138" width="15" height="19"/>
+     <circle cx="364" cy="248" r="12" fill="var(--p4)"/><circle cx="364" cy="248" r="18" fill="none" stroke="var(--p4)" stroke-width="2"/><use href="#doc" x="386" y="236" width="15" height="19"/>
+     <text x="364" y="290" text-anchor="middle" class="t">early career,</text>
+     <text x="364" y="310" text-anchor="middle" class="tm">found by fit</text>
+     <circle cx="444" cy="208" r="7" fill="var(--grey)"/><circle cx="252" cy="290" r="7" fill="var(--grey)"/>
+    </svg>
+    <p>Every part reaches people who work on it, each with the paper and quoted sentence that shows it. The famous name is still an option, not the only one.</p>
+   </div>
+  </div>
+
+  <div class="ask">
+   <h3>What we need from you tonight</h3>
+   <ol>
+    <li>Agree with the problem sentence above, or replace it. Every slide and the brief hang on it.</li>
+    <li>Agree to make the AI the <b>reader</b>, not just the splitter: translate each part into other fields' words, then read and quote (see <a href="#ai">where the AI goes</a>).</li>
+    <li>Agree to cut "path to yes" and the inner-circles view from the demo, and to demo one role: a chair or AE finding reviewers.</li>
+    <li>Take a workstream in <a href="#plan">the plan</a>. Three of them have no owner yet.</li>
+   </ol>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections"><a href="#problem">Problem</a><a href="#players">Players</a><a href="#ai">Where the AI goes</a><a href="#test">Feature test</a><a href="#mock">The mock</a><a href="#demo">Demo</a><a href="#eval">Evaluation</a><a href="#plan">Plan</a><a href="#caveats">Caveats</a></nav>
+
+<section class="band" id="problem">
+ <div class="in">
+  <h2>The problem, in one sentence</h2>
+  <p class="one">When you need experts for a specific piece of work, you can't see who actually knows each part of it, so you fall back on people you know and people who are famous.</p>
+  <p>Expertise is invisible for three reasons, and each one is a place where a model can help:</p>
+  <div class="cols3">
+   <div><h3>Tools index papers, not people per part</h3><p>You can search a topic. You cannot ask "who works on part 2 and part 4 of my project, recently".</p></div>
+   <div><h3>Fields use different words</h3><p>The same idea is a "conversational agent" in computer science and a "digital therapeutic alliance" in psychology. Search in your own words and you find your own field.</p></div>
+   <div><h3>Sounding like it is not working on it</h3><p>Embedding search cannot tell a paper that studies trust from one that mentions trust once in the discussion.</p></div>
+  </div>
+  <p>So people fall back on two proxies, and each proxy causes one thing our interviews heard:</p>
+  <div class="flow"><span>Expertise invisible</span><b>→</b><span>ask who you know, or who is famous</span><b>→</b><span>famous people overloaded, they decline (P3, M1)</span><span>early-career experts unseen (P2)</span><span>cross-field work gets nobody who covers it (P1, S1)</span></div>
+  <p><b>Why now.</b> Generative AI raised submissions (Organization Science: +42%, Gartenberg et al., 2026), so review requests pile up on the same people. The same AI can now read at the scale of a whole field: the OpenAlex part of one run costs about $0.01 (measured 12 Dec); the LLM part is not measured yet.</p>
+  <p><b>Theory hooks for the brief.</b> Transactive memory, "who knows what" in a group (Wegner, 1987), built for a whole field; and the expertise-location systems of IS knowledge management. Our 11 Dec discussion said the same about credit: it rests on proxies because contribution is hard to see. Fame and networks are proxies for expertise nobody can see.</p>
+  <p class="small">Codes: P1–P3 = the professors we interviewed (relevance is not one topic; a mix of experience; backups for rejections). M1 = mentor (chairs struggle to find reviewers). S1 = one of us, two years looking for a supervisor who knew both computer science and psychology.</p>
+ </div>
+</section>
+
+<section class="band alt" id="players">
+ <div class="in">
+  <h2>The players, and where it breaks for each</h2>
+  <p>Four kinds of user do the same thing: they hold a piece of work and need some scarce expert attention for it. The experts are players too.</p>
+  <table class="stack">
+   <thead><tr><th>Player</th><th>Wants</th><th>What goes wrong today</th></tr></thead>
+   <tbody>
+    <tr><td>PhD student</td><td>A supervisor who knows every part of the topic</td><td>Searches return one field at a time (S1: two years)</td></tr>
+    <tr><td>Author</td><td>Reviewers who understand the whole paper</td><td>Suggests people they know; editors discount that</td></tr>
+    <tr><td>Chair or AE</td><td>Reviewers who fit and say yes, fast</td><td>Asks the usual names; they decline; the hunt starts again (M1, P3)</td></tr>
+    <tr><td>Project lead</td><td>Co-authors for the missing part</td><td>Stays inside their own network</td></tr>
+    <tr><td>Senior scholar</td><td>Fewer requests, and the right ones</td><td>Asked by everyone, declines most</td></tr>
+    <tr><td>Early-career scholar</td><td>Visibility and review experience</td><td>Fits well, nobody sees them (P2)</td></tr>
+    <tr><td>The field</td><td>Work judged by people who understand it</td><td>Cross-field work gets judges who cover one part; interdisciplinary proposals are funded less often (Bromham et al., 2016; from memory, check)</td></tr>
+   </tbody>
+  </table>
+  <p class="small" style="margin-top:12px">Our first user in the demo: the chair or AE. The pain recurs every week, and all three judges are editors. The pitch still opens with the student's story: the same blindness, felt once and for two years.</p>
+ </div>
+</section>
+
+<section class="band" id="ai">
+ <div class="in">
+  <h2>Where the AI goes: where expertise is invisible</h2>
+  <p>A teammate worried we are "not AI enough": the LLM only splits the text and writes a caption, and code does the judging in between. All three second opinions agreed the worry is half right. The fix is not more LLM calls. The fix is to give the model the step only a reader can do, and keep it checkable.</p>
+  <div class="steps alt">
+   <div class="st"><h3>Split <span class="pill llm">LLM</span></h3><p>Your project, part by part. You edit the parts.</p><p class="fx">Fixes: no per-part search</p></div>
+   <div class="st"><h3>Translate <span class="pill llm">LLM</span></h3><p>2–3 queries per part, in neighbouring fields' words.</p><p class="fx">Fixes: different words</p><p>about 1.5 h</p></div>
+   <div class="st"><h3>Search <span class="pill api">OpenAlex</span></h3><p>Semantic search per query, merge, remove duplicates.</p><p>Exists; 1.2 s per call, measured</p></div>
+   <div class="st"><h3>Read <span class="pill llm">LLM</span></h3><p>Each abstract: works <b>on</b> the part, <b>uses</b> it, or only <b>mentions</b> it, with the exact sentence.</p><p class="fx">Fixes: sounds like ≠ works on</p><p>about 3 h</p></div>
+   <div class="st"><h3>Check <span class="pill code">code</span></h3><p>The quote must appear word for word; the paper must be in the pool.</p><p class="fx">Guards: invented papers</p><p>about 0.5 h</p></div>
+   <div class="st"><h3>Rank and team <span class="pill code">code</span></h3><p>Fit from "on" and "uses" papers only. Career mix, conflicts removed.</p><p class="fx">Fixes: fame as the proxy</p></div>
+   <div class="st"><h3>Show <span class="pill code">screen</span></h3><p>Every name with its papers and quoted sentences, and a trace: searched as, read, kept, dropped.</p></div>
+  </div>
+  <p class="quote">"Embedding search finds papers that sound like yours. Our agent reads them and shows you which ones actually work on your problem, quoting the sentence."</p>
+  <p class="small">Candidate pitch line, from the second opinions. Cost and speed of the reader: about 200 abstracts per run, about 20 batched calls, 15–30 s in parallel (estimate, not measured). Cache every demo run as a file.</p>
+ </div>
+</section>
+
+<section class="band alt" id="test">
+ <div class="in">
+  <h2>One test for every feature</h2>
+  <p>Does it make expertise visible, or reduce reliance on fame and connections? If not, it leaves the demo.</p>
+  <table class="stack">
+   <thead><tr><th>Feature</th><th>Verdict</th><th>Why</th></tr></thead>
+   <tbody>
+    <tr><td>Editable aspects</td><td><span class="pill k">Keep</span></td><td>Makes the need visible, part by part</td></tr>
+    <tr><td>Evidence papers with the quoted sentence</td><td><span class="pill k">Keep</span></td><td>Makes the expertise visible and checkable</td></tr>
+    <tr><td>Order by fit; citations barely count</td><td><span class="pill k">Keep</span></td><td>Removes the fame proxy</td></tr>
+    <tr><td>Career mix, at least one early-career pick</td><td><span class="pill k">Keep</span></td><td>Answers P2; keep the band simple (first-paper year, recent papers)</td></tr>
+    <tr><td>Conflict screening</td><td><span class="pill k">Keep</span></td><td>Label it incomplete, never "cleared": co-author data has gaps</td></tr>
+    <tr><td>Decline → next fitting person, including the decliner's collaborators</td><td><span class="pill k">Keep</span></td><td>Answers P3 with a deeper bench; a simple list, no graph view</td></tr>
+    <tr><td>Translate and read, with a visible trace</td><td><span class="pill a">Add</span></td><td>The AI does the judging where expertise is invisible</td></tr>
+    <tr><td>"Plain search vs ours" side by side</td><td><span class="pill a">Add</span></td><td>The before-and-after picture above, with real results</td></tr>
+    <tr><td>"Nobody close" message that says what was searched</td><td><span class="pill a">Add</span></td><td>An honest gap is a finding, not a failure</td></tr>
+    <tr><td>Path to yes, "Your circle"</td><td><span class="pill c">Cut</span></td><td>Puts the network proxy back; a judge may read it as formalising the old-boys network</td></tr>
+    <tr><td>Inner-circles view</td><td><span class="pill c">Cut</span></td><td>Graph code, not AI; sparse real data; hours of front-end work</td></tr>
+    <tr><td>Three role modes in the demo</td><td><span class="pill c">Cut</span></td><td>Demo one role; say the others are filters on the same engine</td></tr>
+    <tr><td>Labels on people ("constructive skeptic", their paradigm)</td><td><span class="pill d">Never</span></td><td>We never score or label a person; label the paper instead ("brings a field experiment")</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="band" id="mock">
+ <div class="in">
+  <h2>The mock, honestly</h2>
+  <div class="two">
+   <div>
+    <h3>Keep</h3>
+    <ul>
+     <li>Picture first: coloured aspect chips, fit bars, a detail panel with the evidence papers.</li>
+     <li>The team card: aspects covered, career mix, copy shortlist.</li>
+     <li>The list view: one column per aspect. This becomes the main screen.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Fix before anyone polishes it</h3>
+    <ul>
+     <li><b>Everything is hard-coded.</b> Editing an aspect changes nothing, and "Find people" only plays an animation. The repo has no pipeline code yet. A judge will ask what is computed.</li>
+     <li><b>It promises shapes real data may not give.</b> Thirty candidates rarely co-author, and most people sit near one aspect, not neatly between several. Run real data once before drawing more.</li>
+     <li><b>Too many controls for three minutes:</b> three roles, a chair switch, three views and a decline flow. Judges remember one screen.</li>
+     <li>Small: "via Q · 3 joint papers" does not say who wrote with whom; supervisor mode suggests a three-person team.</li>
+    </ul>
+   </div>
+  </div>
+  <p class="small" style="margin-top:14px">Mock: <a href="https://claude.ai/artifact/Q5kLqhACo5mi7KhowxFxq1">Scholar finder mock</a> (opens only once Shichao shares it). Every name and number in it is made up.</p>
+ </div>
+</section>
+
+<section class="band alt" id="demo">
+ <div class="in">
+  <h2>The three-minute demo</h2>
+  <div class="tl">
+   <div class="row"><span class="tt">0:00–0:30</span><div class="bar"><i style="left:0;width:16.7%"></i><span>Paste the project. Four aspects appear; edit one live.</span></div></div>
+   <div class="row"><span class="tt">0:30–1:15</span><div class="bar"><i style="left:16.7%;width:25%"></i><span>Open one aspect's trace: the queries in other fields' words, the abstracts read, one paper dropped because it only mentions the topic.</span></div></div>
+   <div class="row"><span class="tt">1:15–2:00</span><div class="bar"><i style="left:41.7%;width:25%"></i><span>Plain search vs ours: the usual names on one part, against every part covered, with quoted sentences.</span></div></div>
+   <div class="row"><span class="tt">2:00–2:30</span><div class="bar"><i style="left:66.7%;width:16.7%"></i><span>The reviewer team: career mix, a conflict removed, decline one person and the next fitting one moves up.</span></div></div>
+   <div class="row"><span class="tt">2:30–3:00</span><div class="bar"><i style="left:83.3%;width:16.7%"></i><span>Switch the reader off: the list gets worse. Cached run ready in case the Wi-Fi fails.</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="eval">
+ <div class="in">
+  <h2>Evaluation: show what the AI adds</h2>
+  <p>Freeze the candidate pool, search only work published before each test paper, and compare four arms:</p>
+  <div class="arms"><span>Keyword</span><b>→</b><span>Embedding search on your own words</span><b>→</b><span>+ translated queries</span><b>→</b><span>+ reader</span></div>
+  <table class="stack">
+   <thead><tr><th>Metric</th><th>On what</th><th>Why it matters</th></tr></thead>
+   <tbody>
+    <tr><td>Recall@10 of the real authors</td><td>About 50 recent IS papers, authors hidden</td><td>Main retrieval number. Weak on its own: it rewards the authors' usual circle</td></tr>
+    <tr><td>Precision of the reader</td><td>About 100 paper–aspect pairs, labelled blind by two of us</td><td>Tests the AI step directly; report agreement between the two labellers</td></tr>
+    <tr><td>Concentration</td><td>All recommendations across the test papers</td><td>How many different people we suggest, and the share going to the most-cited 5%, against a citation-ranked list. Tests "fit, not fame"</td></tr>
+    <tr><td>Cost, seconds, stability</td><td>Every run; 3 reruns on 10 papers</td><td>Cost and time per run; top-10 overlap across reruns</td></tr>
+    <tr><td>Failures</td><td>At least one case</td><td>Shown honestly in the brief and on a slide</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="band alt" id="plan">
+ <div class="in">
+  <h2>Plan to Sunday 10:00</h2>
+  <table class="stack">
+   <thead><tr><th>Workstream</th><th>Owner</th><th>Done when</th></tr></thead>
+   <tbody>
+    <tr><td>Pipeline: split, translate, search, read, check, rank; cache every response as a file</td><td>Shichao (proposed)</td><td>The demo project runs end to end from cache</td></tr>
+    <tr><td>Interface: the mock's look, rebuilt as aspect columns, trace, quotes and team, reading cached runs</td><td>Open</td><td>The demo script runs without a click going wrong</td></tr>
+    <tr><td>Evaluation: test papers, four arms, labelling sheet for 100 pairs</td><td>Open</td><td>One table of numbers, with misses</td></tr>
+    <tr><td>Demo project: an interdisciplinary project written with Claude</td><td>Open</td><td>Four clear aspects, at least one thin</td></tr>
+    <tr><td>Story, brief, slides, Q&amp;A</td><td>Jeff (proposed)</td><td>Brief and slides take the numbers by 08:00</td></tr>
+   </tbody>
+  </table>
+  <div class="mile">
+   <div><b>~20:00</b><p>One real run of the demo project, cached. Does real data look like the mock?</p></div>
+   <div><b>~midnight</b><p>Translate, read and check working; the interface reads cached runs.</p></div>
+   <div><b>Before sleep</b><p>The four arms running; labelling sheet ready for two people.</p></div>
+   <div><b>Sun 08:30</b><p>Freeze. Numbers in the brief and slides; rehearse twice.</p></div>
+   <div><b>10:00</b><p>Submit: repo, brief, slides.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="caveats">
+ <div class="in">
+  <h2>Caveats</h2>
+  <ul>
+   <li>Bromham et al. (2016) and Wegner (1987) are cited from memory. Check them before they go into the brief.</li>
+   <li>The quote check proves the sentence exists, not that the model read it right. The labelled pairs measure that.</li>
+   <li>OpenAlex sometimes merges or splits people. The evidence papers beside each name let users catch it.</li>
+   <li>Effort hours, cost and speed of the reader are estimates. The time milestones are a proposal; owners set their own.</li>
+   <li>A technical experiment cannot show that chairs get more acceptances. That needs a field study with editors: future work.</li>
+  </ul>
+ </div>
+</section>
+
+</body>
+</html>
