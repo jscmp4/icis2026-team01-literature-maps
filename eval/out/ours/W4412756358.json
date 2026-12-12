@@ -1,0 +1,2543 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:26:56Z",
+ "settings": {
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+ },
+ "stats": {
+  "searches": 4,
+  "papers_read": 1260,
+  "people_scored": 100,
+  "cost_usd": 0.0082,
+  "seconds": 107.3,
+  "openalex_date": "2026-12-12",
+  "from_cache": false,
+  "network_calls": 46,
+  "cache_hits": 3,
+  "openalex_budget_left_usd": 0.4317,
+  "papers_embedded_now": 1112,
+  "llm_calls": 11,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 10.94,
+   "search": 5.75,
+   "embed_part": 86.35,
+   "works_and_embed": 87.19,
+   "score": 0.01,
+   "entities": 0.58,
+   "seniority": 2.8,
+   "network": 0.01,
+   "why": 0.0
+  },
+  "before_year": 2025,
+  "eval_seconds": 107.31,
+  "pipeline_sha1": "d6346a50e1"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Cryptocurrency Interpretations",
+   "query": "Blockchain-based cryptocurrencies such as Bitcoin are interpreted in divergent ways, as currency, speculative asset, ideological project, or technological novelty. We examine how these competing understandings of their nature and purpose are formed.",
+   "papers_found": 50,
+   "n_close": 21,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 100 of their authors scored on their own 2020-2024 papers; 21 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "Technology Acceptance",
+   "query": "We study how business decision-makers perceive, evaluate, and decide to adopt or reject emerging information technologies in organizations, explaining acceptance in both conceptual and practical terms.",
+   "papers_found": 50,
+   "n_close": 13,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 100 of their authors scored on their own 2020-2024 papers; 13 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "Technological Frames",
+   "query": "Drawing on the social construction of technology and Bijker's concept of technological frames, we theorize how relevant social groups interpret artifacts differently, foregrounding certain facets and producing interpretive flexibility.",
+   "papers_found": 50,
+   "n_close": 26,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 100 of their authors scored on their own 2020-2024 papers; 26 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Interpretive Case Studies",
+   "query": "We use qualitative interpretive case study methods to study digital phenomena with ambivalent or conflicting assessments, building theory from interview data on actors' sensemaking.",
+   "papers_found": 50,
+   "n_close": 19,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 100 of their authors scored on their own 2020-2024 papers; 19 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5078566421",
+   "A5018283802",
+   "A5044214730",
+   "A5049069894",
+   "A5161177577",
+   "A5068014045",
+   "A5089140283",
+   "A5087343749",
+   "A5002576193",
+   "A5006450093"
+  ],
+  "a2": [
+   "A5086846475",
+   "A5037962292",
+   "A5063931696",
+   "A5016210220",
+   "A5021827158",
+   "A5071265554",
+   "A5090807911",
+   "A5041554519",
+   "A5063345382",
+   "A5021757223"
+  ],
+  "a3": [
+   "A5055066812",
+   "A5041554519",
+   "A5048846950",
+   "A5001243859",
+   "A5012015604",
+   "A5085851948",
+   "A5014304261",
+   "A5072975645",
+   "A5073465434",
+   "A5033059473"
+  ],
+  "a4": [
+   "A5060046440",
+   "A5069278405",
+   "A5113456713",
+   "A5060897112",
+   "A5011683514",
+   "A5011273675",
+   "A5041554519",
+   "A5001486787",
+   "A5101214729",
+   "A5036666594"
+  ]
+ },
+ "top_overall": [
+  "A5041554519",
+  "A5060897112",
+  "A5060046440",
+  "A5048846950",
+  "A5069278405",
+  "A5085851948",
+  "A5011683514",
+  "A5076156332",
+  "A5007725683",
+  "A5036666594",
+  "A5090478854",
+  "A5078566421",
+  "A5018283802",
+  "A5044214730",
+  "A5049069894",
+  "A5161177577",
+  "A5068014045",
+  "A5089140283",
+  "A5055066812",
+  "A5087343749"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5041554519"
+   ],
+   "covers": {
+    "a1": "A5041554519",
+    "a2": "A5041554519",
+    "a3": "A5041554519",
+    "a4": "A5041554519"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5041554519",
+    "A5060897112",
+    "A5060046440",
+    "A5007725683"
+   ],
+   "covers": {
+    "a1": "A5041554519",
+    "a2": "A5041554519",
+    "a3": "A5041554519",
+    "a4": "A5060046440"
+   },
+   "missing": [],
+   "early_pick": "A5007725683"
+  },
+  "collaborator": {
+   "members": [
+    "A5041554519"
+   ],
+   "covers": {
+    "a1": "A5041554519",
+    "a2": "A5041554519",
+    "a3": "A5041554519",
+    "a4": "A5041554519"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5011273675",
+    "A5011683514",
+    "A5015475498",
+    "A5049069894",
+    "A5060897112",
+    "A5113456713"
+   ],
+   "label": null
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5018156710",
+    "A5068014045",
+    "A5087535608",
+    "A5089140283"
+   ],
+   "label": "University College Dublin"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5001243859",
+    "A5007725683",
+    "A5033059473",
+    "A5048846950"
+   ],
+   "label": "University of Kassel"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5014304261",
+    "A5072975645",
+    "A5073465434"
+   ],
+   "label": null
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5016210220",
+    "A5021827158",
+    "A5090807911"
+   ],
+   "label": null
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5060046440",
+    "A5069278405"
+   ],
+   "label": null
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5002576193",
+    "A5087343749"
+   ],
+   "label": null
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5012015604",
+    "A5041554519"
+   ],
+   "label": null
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5071265554",
+    "A5086846475"
+   ],
+   "label": "Universidad Rey Juan Carlos"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5024379604",
+    "A5085851948"
+   ],
+   "label": null
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5037962292",
+    "A5063931696"
+   ],
+   "label": "Vaal University of Technology"
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5025692388",
+    "A5062339078"
+   ],
+   "label": "University of Pécs"
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5073475206",
+    "A5082707575"
+   ],
+   "label": null
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5023153027",
+    "A5042073623"
+   ],
+   "label": "Johannes Kepler University of Linz"
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5021757223",
+    "A5063345382"
+   ],
+   "label": null
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5018794750",
+    "A5090478854"
+   ],
+   "label": null
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5050226664",
+    "A5074882994"
+   ],
+   "label": null
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5078566421"
+   ],
+   "label": null
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5018283802"
+   ],
+   "label": null
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5044214730"
+   ],
+   "label": null
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5161177577"
+   ],
+   "label": null
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5055066812"
+   ],
+   "label": null
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5006450093"
+   ],
+   "label": null
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5010048173"
+   ],
+   "label": null
+  },
+  {
+   "id": 25,
+   "members": [
+    "A5076156332"
+   ],
+   "label": null
+  },
+  {
+   "id": 26,
+   "members": [
+    "A5038996211"
+   ],
+   "label": null
+  },
+  {
+   "id": 27,
+   "members": [
+    "A5001486787"
+   ],
+   "label": null
+  },
+  {
+   "id": 28,
+   "members": [
+    "A5067764452"
+   ],
+   "label": null
+  },
+  {
+   "id": 29,
+   "members": [
+    "A5101214729"
+   ],
+   "label": null
+  },
+  {
+   "id": 30,
+   "members": [
+    "A5036666594"
+   ],
+   "label": null
+  },
+  {
+   "id": 31,
+   "members": [
+    "A5002563642"
+   ],
+   "label": null
+  },
+  {
+   "id": 32,
+   "members": [
+    "A5083791802"
+   ],
+   "label": null
+  },
+  {
+   "id": 33,
+   "members": [
+    "A5020581187"
+   ],
+   "label": null
+  },
+  {
+   "id": 34,
+   "members": [
+    "A5088973852"
+   ],
+   "label": null
+  },
+  {
+   "id": 35,
+   "members": [
+    "A5045668081"
+   ],
+   "label": null
+  },
+  {
+   "id": 36,
+   "members": [
+    "A5045901935"
+   ],
+   "label": null
+  },
+  {
+   "id": 37,
+   "members": [
+    "A5101606112"
+   ],
+   "label": null
+  },
+  {
+   "id": 38,
+   "members": [
+    "A5078592870"
+   ],
+   "label": null
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5001243859",
+   "A5007725683",
+   2
+  ],
+  [
+   "A5001243859",
+   "A5033059473",
+   3
+  ],
+  [
+   "A5001243859",
+   "A5048846950",
+   8
+  ],
+  [
+   "A5002576193",
+   "A5087343749",
+   3
+  ],
+  [
+   "A5007725683",
+   "A5033059473",
+   2
+  ],
+  [
+   "A5007725683",
+   "A5048846950",
+   5
+  ],
+  [
+   "A5011273675",
+   "A5011683514",
+   1
+  ],
+  [
+   "A5011273675",
+   "A5060897112",
+   1
+  ],
+  [
+   "A5011273675",
+   "A5113456713",
+   1
+  ],
+  [
+   "A5011683514",
+   "A5060897112",
+   2
+  ],
+  [
+   "A5012015604",
+   "A5041554519",
+   3
+  ],
+  [
+   "A5014304261",
+   "A5072975645",
+   22
+  ],
+  [
+   "A5014304261",
+   "A5073465434",
+   25
+  ],
+  [
+   "A5015475498",
+   "A5049069894",
+   1
+  ],
+  [
+   "A5015475498",
+   "A5060897112",
+   1
+  ],
+  [
+   "A5016210220",
+   "A5021827158",
+   11
+  ],
+  [
+   "A5016210220",
+   "A5090807911",
+   10
+  ],
+  [
+   "A5018156710",
+   "A5068014045",
+   1
+  ],
+  [
+   "A5018156710",
+   "A5087535608",
+   1
+  ],
+  [
+   "A5018156710",
+   "A5089140283",
+   1
+  ],
+  [
+   "A5018794750",
+   "A5090478854",
+   1
+  ],
+  [
+   "A5021757223",
+   "A5063345382",
+   1
+  ],
+  [
+   "A5021827158",
+   "A5090807911",
+   16
+  ],
+  [
+   "A5023153027",
+   "A5042073623",
+   1
+  ],
+  [
+   "A5024379604",
+   "A5085851948",
+   2
+  ],
+  [
+   "A5025692388",
+   "A5062339078",
+   2
+  ],
+  [
+   "A5033059473",
+   "A5048846950",
+   4
+  ],
+  [
+   "A5037962292",
+   "A5063931696",
+   1
+  ],
+  [
+   "A5050226664",
+   "A5074882994",
+   5
+  ],
+  [
+   "A5060046440",
+   "A5069278405",
+   11
+  ],
+  [
+   "A5068014045",
+   "A5087535608",
+   1
+  ],
+  [
+   "A5068014045",
+   "A5089140283",
+   8
+  ],
+  [
+   "A5071265554",
+   "A5086846475",
+   2
+  ],
+  [
+   "A5072975645",
+   "A5073465434",
+   22
+  ],
+  [
+   "A5073475206",
+   "A5082707575",
+   10
+  ],
+  [
+   "A5087535608",
+   "A5089140283",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5078566421",
+   "name": "Petar Radanliev",
+   "institution": "British Library",
+   "fit": {
+    "a1": 0.765
+   },
+   "fit_best": 0.765,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 30,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386058701",
+     "title": "The Rise and Fall of Cryptocurrencies: Defining the Economic and Social Values of Blockchain Technologies, assessing the Opportunities, and defining the Financial and Cybersecurity Risks of the Metaverse",
+     "year": 2023,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392789389",
+     "title": "The rise and fall of cryptocurrencies: defining the economic and social values of blockchain technologies, assessing the opportunities, and defining the financial and cybersecurity risks of the Metaverse",
+     "year": 2024,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385728049",
+     "title": "The Rise and Fall of Cryptocurrencies: Defining the Economic and Social Values of Blockchain Technologies, assessing the Opportunities, and defining the Financial and Cybersecurity Risks of the Metaverse.",
+     "year": 2023,
+     "sim": 0.804
+    }
+   ]
+  },
+  {
+   "id": "A5018283802",
+   "name": "Eduard Meider",
+   "institution": null,
+   "fit": {
+    "a1": 0.742
+   },
+   "fit_best": 0.742,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4323904034",
+     "title": "Crypto Currencies: Speculative Bubble or Disruptive Technology?",
+     "year": 2023,
+     "sim": 0.815
+    }
+   ]
+  },
+  {
+   "id": "A5044214730",
+   "name": "Inês Faria",
+   "institution": "University of Lisbon",
+   "fit": {
+    "a1": 0.721
+   },
+   "fit_best": 0.721,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2006, then none until 2016; career counted from 2016"
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3201850595",
+     "title": "When tales of money fail: the importance of price, trust, and sociality for cryptocurrency users",
+     "year": 2021,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3165664799",
+     "title": "The myths and legends of king Satoshi and the knights of blockchain",
+     "year": 2021,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385459850",
+     "title": "Blockchain in the EU: Transforming imaginaries and the social making of fnancial regulation",
+     "year": 2023,
+     "sim": 0.807
+    }
+   ]
+  },
+  {
+   "id": "A5049069894",
+   "name": "Michael Karlström",
+   "institution": "Copenhagen Business School",
+   "fit": {
+    "a1": 0.716
+   },
+   "fit_best": 0.716,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 0,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3205573623",
+     "title": "The Tales of Alphanumerical Symbols in Media: The Case of Bitcoin",
+     "year": 2021,
+     "sim": 0.809
+    }
+   ]
+  },
+  {
+   "id": "A5161177577",
+   "name": "Fabio Crisci Díaz",
+   "institution": "Universidad de La Laguna",
+   "fit": {
+    "a1": 0.716
+   },
+   "fit_best": 0.716,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 1,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 21,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7225529196",
+     "title": "Criptomonedas",
+     "year": 2022,
+     "sim": 0.809
+    }
+   ]
+  },
+  {
+   "id": "A5060046440",
+   "name": "Trena M. Paulus",
+   "institution": "East Tennessee State University",
+   "fit": {
+    "a3": 0.411,
+    "a4": 0.688
+   },
+   "fit_best": 0.688,
+   "aspects_covered": [
+    "a4",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 14,
+    "last_author_share": 0.32,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3128571943",
+     "title": "Doing Qualitative Research in a Digital World",
+     "year": 2021,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4385303079",
+     "title": "Digital qualitative research workflows: a reflexivity framework for technological consequences",
+     "year": 2023,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4391962920",
+     "title": "Ways That Qualitative Researchers Engage in “Technological Reflexivity”: A Meta-Synthesis",
+     "year": 2024,
+     "sim": 0.787
+    }
+   ]
+  },
+  {
+   "id": "A5068014045",
+   "name": "Paul J. Ennis",
+   "institution": "University College Dublin",
+   "fit": {
+    "a1": 0.673
+   },
+   "fit_best": 0.673,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 17,
+    "last_author_share": 0.4,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3174916348",
+     "title": "BLOCKOCRACIES AND TOKEN ECONOMIES: THE ETHEREUM IMAGINARY",
+     "year": 2021,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3046810682",
+     "title": "Cryptocurrencies and the emergence of blockocracy",
+     "year": 2020,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4310203512",
+     "title": "The dynamic imaginaries of the Ethereum project",
+     "year": 2022,
+     "sim": 0.795
+    }
+   ]
+  },
+  {
+   "id": "A5089140283",
+   "name": "Donncha Kavanagh",
+   "institution": "University College Dublin",
+   "fit": {
+    "a1": 0.673
+   },
+   "fit_best": 0.673,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 30,
+    "recent_papers": 8,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3174916348",
+     "title": "BLOCKOCRACIES AND TOKEN ECONOMIES: THE ETHEREUM IMAGINARY",
+     "year": 2021,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3046810682",
+     "title": "Cryptocurrencies and the emergence of blockocracy",
+     "year": 2020,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4310203512",
+     "title": "The dynamic imaginaries of the Ethereum project",
+     "year": 2022,
+     "sim": 0.795
+    }
+   ]
+  },
+  {
+   "id": "A5055066812",
+   "name": "Cornelius Schubert",
+   "institution": "TU Dortmund University",
+   "fit": {
+    "a3": 0.639
+   },
+   "fit_best": 0.639,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 23,
+    "last_author_share": 0.54,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 22,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4386233179",
+     "title": "Technical and Human Embodiments of the Social",
+     "year": 2023,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4386216540",
+     "title": "Introduction: Berlin Keys to the Sociology of Technology",
+     "year": 2023,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4386216605",
+     "title": "Berlin Keys to the Sociology of Technology",
+     "year": 2023,
+     "sim": 0.759
+    }
+   ]
+  },
+  {
+   "id": "A5087343749",
+   "name": "Jean‐Philippe Serbera",
+   "institution": "éklore-ed School of Management",
+   "fit": {
+    "a1": 0.639
+   },
+   "fit_best": 0.639,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 6,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3003654696",
+     "title": "Quantifying the sustainability of Bitcoin and Blockchain",
+     "year": 2020,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413578988",
+     "title": "Stablecoins: these cryptocurrencies threaten the financial system, but no one is getting to grips with them",
+     "year": 2021,
+     "sim": 0.786
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413521396",
+     "title": "Les faillites bancaires vont-elles relancer le bitcoin ?",
+     "year": 2023,
+     "sim": 0.735
+    }
+   ]
+  },
+  {
+   "id": "A5002576193",
+   "name": "John M. Fry",
+   "institution": "University of Hull",
+   "fit": {
+    "a1": 0.623
+   },
+   "fit_best": 0.623,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 9,
+    "last_author_share": 0.15,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3003654696",
+     "title": "Quantifying the sustainability of Bitcoin and Blockchain",
+     "year": 2020,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4367627453",
+     "title": "Towards a taxonomy for crypto assets",
+     "year": 2023,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283361279",
+     "title": "Attention to Authority: The behavioural finance of Covid-19",
+     "year": 2022,
+     "sim": 0.682
+    }
+   ]
+  },
+  {
+   "id": "A5006450093",
+   "name": "Gina C. Pieters",
+   "institution": "University of Chicago",
+   "fit": {
+    "a1": 0.616
+   },
+   "fit_best": 0.616,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 3,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 23,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4327978593",
+     "title": "Crypto-Currencies and Crypto-Assets: An Introduction",
+     "year": 2023,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3133593517",
+     "title": "Private and Hybrid Blockchains and Applications",
+     "year": 2021,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4395012431",
+     "title": "Blockchain Governance in the Wild",
+     "year": 2024,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5041554519",
+   "name": "Lars Mathiassen",
+   "institution": "Georgia State University",
+   "fit": {
+    "a1": 0.5,
+    "a2": 0.49,
+    "a3": 0.611,
+    "a4": 0.525
+   },
+   "fit_best": 0.611,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1977,
+    "career_years": 47,
+    "recent_papers": 20,
+    "last_author_share": 0.6,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4384153343",
+     "title": "A Cognitive Method for Comparing and Elaborating on Technology Frames",
+     "year": 2023,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4323045351",
+     "title": "Tensions in transfer, translation, and transformation of information: A sociomaterial perspective on heterogeneous work arrangements",
+     "year": 2023,
+     "sim": 0.766
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407074528",
+     "title": "Sustaining the Crypto Commons: A Configurational Systems Perspective on Blockchain and Cryptocurrency Governance",
+     "year": 2024,
+     "sim": 0.832
+    }
+   ]
+  },
+  {
+   "id": "A5069278405",
+   "name": "Jessica Nina Lester",
+   "institution": "Indiana University Bloomington",
+   "fit": {
+    "a3": 0.406,
+    "a4": 0.599
+   },
+   "fit_best": 0.599,
+   "aspects_covered": [
+    "a4",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 30,
+    "last_author_share": 0.45,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4385303079",
+     "title": "Digital qualitative research workflows: a reflexivity framework for technological consequences",
+     "year": 2023,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4328126036",
+     "title": "Introduction to Special Issue—Qualitative Inquiry in the 20/20s: Exploring Methodological Consequences of Digital Research Workflows",
+     "year": 2023,
+     "sim": 0.726
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4390166267",
+     "title": "Creating Digital Workflows for Qualitative Research",
+     "year": 2023,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5113456713",
+   "name": "Guy Fitzgerald",
+   "institution": "Loughborough University",
+   "fit": {
+    "a4": 0.591
+   },
+   "fit_best": 0.591,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 34,
+    "recent_papers": 1,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4379743819",
+     "title": "Case Study Research Revisited",
+     "year": 2023,
+     "sim": 0.778
+    }
+   ]
+  },
+  {
+   "id": "A5048846950",
+   "name": "Patrick Spieth",
+   "institution": "University of Kassel",
+   "fit": {
+    "a3": 0.588,
+    "a4": 0.425
+   },
+   "fit_best": 0.588,
+   "aspects_covered": [
+    "a3",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 11,
+    "last_author_share": 0.52,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3166705281",
+     "title": "Technological Frames in the Digital Age: Theory, Measurement Instrument, and Future Research Areas",
+     "year": 2021,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3096770733",
+     "title": "READY, STEADY, DIGITAL?! How foresight activities do (NOT) affect individual technological frames for managerial SENSEMAKING",
+     "year": 2020,
+     "sim": 0.735
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3204789942",
+     "title": "How industry projects can stimulate academic engagement: an experimental study among U.S. engineering professors",
+     "year": 2021,
+     "sim": 0.715
+    }
+   ]
+  },
+  {
+   "id": "A5086846475",
+   "name": "Arta Artonovica",
+   "institution": "Universidad Rey Juan Carlos",
+   "fit": {
+    "a2": 0.58
+   },
+   "fit_best": 0.58,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4313413168",
+     "title": "Why do users accept the information technology? Description and use of theories and models of their acceptance",
+     "year": 2022,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4410935535",
+     "title": "Why do users accept the information technology? Description and use of theories and models of their acceptance",
+     "year": 2022,
+     "sim": 0.775
+    }
+   ]
+  },
+  {
+   "id": "A5001243859",
+   "name": "Tobias Röth",
+   "institution": "University of Bremen",
+   "fit": {
+    "a3": 0.569
+   },
+   "fit_best": 0.569,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 9,
+    "last_author_share": 0.31,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3166705281",
+     "title": "Technological Frames in the Digital Age: Theory, Measurement Instrument, and Future Research Areas",
+     "year": 2021,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4400441835",
+     "title": "The Interplay Between Cognitive and Emotional Framing in Gaining Support for AI-based Innovations",
+     "year": 2024,
+     "sim": 0.734
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4306929230",
+     "title": "HOW DO TECHNOLOGICAL FRAMES FEEL? BUSINESS MODEL INNOVATION IN PRE-DIGITAL COMPANIES AND THE EMOTIONAL IMPACT OF DIGITAL TECHNOLOGIES",
+     "year": 2022,
+     "sim": 0.713
+    }
+   ]
+  },
+  {
+   "id": "A5012015604",
+   "name": "Shahla Ghobadi",
+   "institution": "University of Leeds",
+   "fit": {
+    "a3": 0.565
+   },
+   "fit_best": 0.565,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 5,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4384153343",
+     "title": "A Cognitive Method for Comparing and Elaborating on Technology Frames",
+     "year": 2023,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3008061754",
+     "title": "A Generational Perspective on the Software Workforce: Precocious Users of Social Networking in Software Development",
+     "year": 2020,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4387053922",
+     "title": "Barriers, Challenges, and Benefits: Gender Diversity in Technology-Based New Venture Team Innovation",
+     "year": 2023,
+     "sim": 0.712
+    }
+   ]
+  },
+  {
+   "id": "A5085851948",
+   "name": "Ignacio Siles",
+   "institution": "Universidad de Costa Rica",
+   "fit": {
+    "a3": 0.557,
+    "a4": 0.422
+   },
+   "fit_best": 0.557,
+   "aspects_covered": [
+    "a3",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 25,
+    "last_author_share": 0.35,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4320919351",
+     "title": "The mutual configuration of affordances and technological frames: Content creators in the Chilean influencer industry",
+     "year": 2023,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4403040016",
+     "title": "Algorithms as facts and fabrications: ethnographic stories of factishes from the Costa Rican Caribbean",
+     "year": 2024,
+     "sim": 0.741
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4280565563",
+     "title": "How using various platforms shapes awareness of algorithms",
+     "year": 2022,
+     "sim": 0.736
+    }
+   ]
+  },
+  {
+   "id": "A5060897112",
+   "name": "Suprateek Sarker",
+   "institution": "University of Virginia",
+   "fit": {
+    "a2": 0.427,
+    "a3": 0.419,
+    "a4": 0.555
+   },
+   "fit_best": 0.555,
+   "aspects_covered": [
+    "a4",
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 29,
+    "recent_papers": 21,
+    "last_author_share": 0.41,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4379739973",
+     "title": "A Philosophical Perspective on Qualitative Research in the Age of Digitalization",
+     "year": 2023,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4383960386",
+     "title": "A Process for Managing Digital Transformation: An Organizational Inertia Perspective",
+     "year": 2023,
+     "sim": 0.716
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4392876926",
+     "title": "Toward a better digital future: Balancing the utopic and dystopic ramifications of digitalization",
+     "year": 2024,
+     "sim": 0.725
+    }
+   ]
+  },
+  {
+   "id": "A5014304261",
+   "name": "Jacqueline Bellon",
+   "institution": "University of Tübingen",
+   "fit": {
+    "a3": 0.554
+   },
+   "fit_best": 0.554,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 25,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4401549962",
+     "title": "Introduction: Technology Socialisation? Social Appropriateness and Artificial Systems",
+     "year": 2024,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4401550203",
+     "title": "Technik sozialisieren? / Technology Socialisation? Soziale Angemessenheit für technische Systeme / Social Appropriateness and Artificial Systems",
+     "year": 2024,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4401550030",
+     "title": "Einleitung: Techniksozialisation? Soziale Angemessenheit und technische Systeme",
+     "year": 2024,
+     "sim": 0.759
+    }
+   ]
+  },
+  {
+   "id": "A5072975645",
+   "name": "Bruno Gransche",
+   "institution": "Karlsruhe Institute of Technology",
+   "fit": {
+    "a3": 0.554
+   },
+   "fit_best": 0.554,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 30,
+    "last_author_share": 0.09,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4401549962",
+     "title": "Introduction: Technology Socialisation? Social Appropriateness and Artificial Systems",
+     "year": 2024,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4401550203",
+     "title": "Technik sozialisieren? / Technology Socialisation? Soziale Angemessenheit für technische Systeme / Social Appropriateness and Artificial Systems",
+     "year": 2024,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4401550030",
+     "title": "Einleitung: Techniksozialisation? Soziale Angemessenheit und technische Systeme",
+     "year": 2024,
+     "sim": 0.759
+    }
+   ]
+  },
+  {
+   "id": "A5073465434",
+   "name": "Sebastian Nähr-Wagener",
+   "institution": "FernUniversität in Hagen",
+   "fit": {
+    "a3": 0.554
+   },
+   "fit_best": 0.554,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 23,
+    "last_author_share": 0.32,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4401549962",
+     "title": "Introduction: Technology Socialisation? Social Appropriateness and Artificial Systems",
+     "year": 2024,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4401550203",
+     "title": "Technik sozialisieren? / Technology Socialisation? Soziale Angemessenheit für technische Systeme / Social Appropriateness and Artificial Systems",
+     "year": 2024,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4401550030",
+     "title": "Einleitung: Techniksozialisation? Soziale Angemessenheit und technische Systeme",
+     "year": 2024,
+     "sim": 0.759
+    }
+   ]
+  },
+  {
+   "id": "A5033059473",
+   "name": "Thomas Clauß",
+   "institution": "Witten/Herdecke University",
+   "fit": {
+    "a3": 0.549
+   },
+   "fit_best": 0.549,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 23,
+    "last_author_share": 0.34,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": "possible merged profile: 5 paper(s) in 1982-2003, then none until 2009; career counted from 2009"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3166705281",
+     "title": "Technological Frames in the Digital Age: Theory, Measurement Instrument, and Future Research Areas",
+     "year": 2021,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4400441835",
+     "title": "The Interplay Between Cognitive and Emotional Framing in Gaining Support for AI-based Innovations",
+     "year": 2024,
+     "sim": 0.734
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4405320789",
+     "title": "Cybersicherheit in Familienunternehmen",
+     "year": 2024,
+     "sim": 0.688
+    }
+   ]
+  },
+  {
+   "id": "A5076156332",
+   "name": "Adam S. Hayes",
+   "institution": "University of Lucerne",
+   "fit": {
+    "a1": 0.549,
+    "a3": 0.415
+   },
+   "fit_best": 0.549,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 9,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 25,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4200592732",
+     "title": "World monies or money-worlds: A new perspective on cryptocurrencies and their moneyness",
+     "year": 2021,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4395685036",
+     "title": "Time, ties, transactions: temporality and relational work in economic exchange",
+     "year": 2024,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385459391",
+     "title": "Competing imaginaries: Crypto‐utopianism and the material forces of Bitcoin mining",
+     "year": 2023,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5007725683",
+   "name": "Christoph Klos",
+   "institution": "University of Kassel",
+   "fit": {
+    "a3": 0.543,
+    "a4": 0.415
+   },
+   "fit_best": 0.543,
+   "aspects_covered": [
+    "a3",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 0,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3166705281",
+     "title": "Technological Frames in the Digital Age: Theory, Measurement Instrument, and Future Research Areas",
+     "year": 2021,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3096770733",
+     "title": "READY, STEADY, DIGITAL?! How foresight activities do (NOT) affect individual technological frames for managerial SENSEMAKING",
+     "year": 2020,
+     "sim": 0.735
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3171354287",
+     "title": "Digital Transformation of Incumbent Firms: A Business Model Innovation Perspective",
+     "year": 2021,
+     "sim": 0.658
+    }
+   ]
+  },
+  {
+   "id": "A5011683514",
+   "name": "Allen S. Lee",
+   "institution": "Virginia Commonwealth University",
+   "fit": {
+    "a3": 0.423,
+    "a4": 0.543
+   },
+   "fit_best": 0.543,
+   "aspects_covered": [
+    "a4",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1982,
+    "career_years": 42,
+    "recent_papers": 5,
+    "last_author_share": 0.67,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4379739973",
+     "title": "A Philosophical Perspective on Qualitative Research in the Age of Digitalization",
+     "year": 2023,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3110724622",
+     "title": "Theory building from the points of view of a native, an anthropologist, and a philosopher: Commentary on Suzanne Rivard’s “Theory building is neither an art nor a science. It is a craft”",
+     "year": 2020,
+     "sim": 0.756
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4379746294",
+     "title": "Cambridge Handbook of Qualitative Digital Research",
+     "year": 2023,
+     "sim": 0.729
+    }
+   ]
+  },
+  {
+   "id": "A5037962292",
+   "name": "Tranos Zuva",
+   "institution": "Vaal University of Technology",
+   "fit": {
+    "a2": 0.529
+   },
+   "fit_best": 0.529,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 30,
+    "last_author_share": 0.87,
+    "supervises": 14,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2004-2005, then none until 2012; career counted from 2012"
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4392194732",
+     "title": "Technology Acceptance: A Critical Review of Technology Adoption Theories and Models",
+     "year": 2024,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4405703234",
+     "title": "Internal organizational factors influencing ICT adoption for sustainable growth",
+     "year": 2024,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4392112986",
+     "title": "Review of Technology Adoption Models and Theories at Organizational Level",
+     "year": 2024,
+     "sim": 0.756
+    }
+   ]
+  },
+  {
+   "id": "A5011273675",
+   "name": "Boyka Simeonova",
+   "institution": "University of Leicester",
+   "fit": {
+    "a4": 0.527
+   },
+   "fit_best": 0.527,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 18,
+    "last_author_share": 0.3,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4379743819",
+     "title": "Case Study Research Revisited",
+     "year": 2023,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4379741099",
+     "title": "Introduction: The Need for Qualitative Research in the Age of Digitalization",
+     "year": 2023,
+     "sim": 0.752
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4379739805",
+     "title": "Social Media Qualitative Research Vignettes",
+     "year": 2023,
+     "sim": 0.735
+    }
+   ]
+  },
+  {
+   "id": "A5001486787",
+   "name": "Rosalind Edwards",
+   "institution": "London South Bank University",
+   "fit": {
+    "a4": 0.517
+   },
+   "fit_best": 0.517,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1989,
+    "career_years": 35,
+    "recent_papers": 30,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1970, then none until 1989; career counted from 1989"
+   },
+   "circle": 27,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4389319372",
+     "title": "The Place and Value of Large-Scale Qualitative Data Analysis",
+     "year": 2023,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4389317758",
+     "title": "Big Qual and the Future of Qualitative Analysis",
+     "year": 2023,
+     "sim": 0.752
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4387129063",
+     "title": "Enhancing the teaching of qualitative methods: teaching the 'breadth and depth' method for analysis of big qual",
+     "year": 2023,
+     "sim": 0.724
+    }
+   ]
+  },
+  {
+   "id": "A5063931696",
+   "name": "Thando Dube",
+   "institution": "Vaal University of Technology",
+   "fit": {
+    "a2": 0.507
+   },
+   "fit_best": 0.507,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3110679347",
+     "title": "Review of Technology Adoption Models and Theories to Measure Readiness and Acceptable Use of Technology in a Business Organization",
+     "year": 2020,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5016210220",
+   "name": "Hamidur Rahaman Shibly",
+   "institution": "Toronto Transit Commission",
+   "fit": {
+    "a2": 0.504
+   },
+   "fit_best": 0.504,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 10,
+    "last_author_share": 0.09,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2014, then none until 2020; career counted from 2020"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4297805155",
+     "title": "ERP Adoption in Organizations: The Factors in Technology Acceptance Among Employees",
+     "year": 2022,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4297805285",
+     "title": "Adoption of Innovative Technology",
+     "year": 2022,
+     "sim": 0.755
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3092517786",
+     "title": "The Relationship Between Organizational Factors And ERP Adoption",
+     "year": 2020,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5021827158",
+   "name": "ABM Abdullah",
+   "institution": "University of South Australia",
+   "fit": {
+    "a2": 0.504
+   },
+   "fit_best": 0.504,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 19,
+    "last_author_share": 0.12,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4297805155",
+     "title": "ERP Adoption in Organizations: The Factors in Technology Acceptance Among Employees",
+     "year": 2022,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4297805285",
+     "title": "Adoption of Innovative Technology",
+     "year": 2022,
+     "sim": 0.755
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3092517786",
+     "title": "The Relationship Between Organizational Factors And ERP Adoption",
+     "year": 2020,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5071265554",
+   "name": "José Ramón Sarmiento Guede",
+   "institution": "Universidad Rey Juan Carlos",
+   "fit": {
+    "a2": 0.494
+   },
+   "fit_best": 0.494,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 16,
+    "last_author_share": 0.43,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4313413168",
+     "title": "Why do users accept the information technology? Description and use of theories and models of their acceptance",
+     "year": 2022,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4410935535",
+     "title": "Why do users accept the information technology? Description and use of theories and models of their acceptance",
+     "year": 2022,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3183329962",
+     "title": "Análisis de las variables significativas en la aceptación y adaptación de las aplicaciones móviles",
+     "year": 2020,
+     "sim": 0.667
+    }
+   ]
+  },
+  {
+   "id": "A5090807911",
+   "name": "Md. Wahid Murad",
+   "institution": "Adelaide University",
+   "fit": {
+    "a2": 0.494
+   },
+   "fit_best": 0.494,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 15,
+    "last_author_share": 0.7,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4297805155",
+     "title": "ERP Adoption in Organizations: The Factors in Technology Acceptance Among Employees",
+     "year": 2022,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4297805285",
+     "title": "Adoption of Innovative Technology",
+     "year": 2022,
+     "sim": 0.755
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4297805269",
+     "title": "Research Framework for Technology Adoption",
+     "year": 2022,
+     "sim": 0.735
+    }
+   ]
+  },
+  {
+   "id": "A5101214729",
+   "name": "Suravi Lahiri",
+   "institution": null,
+   "fit": {
+    "a4": 0.483
+   },
+   "fit_best": 0.483,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 29,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4381284483",
+     "title": "A Qualitative Research Approach is an Inevitable Part of Research Methodology : An Overview",
+     "year": 2023,
+     "sim": 0.751
+    }
+   ]
+  },
+  {
+   "id": "A5036666594",
+   "name": "Klaus Bruhn Jensen",
+   "institution": "University of Copenhagen",
+   "fit": {
+    "a3": 0.476,
+    "a4": 0.473
+   },
+   "fit_best": 0.476,
+   "aspects_covered": [
+    "a3",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1979,
+    "career_years": 45,
+    "recent_papers": 30,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 30,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4412231884",
+     "title": "The life of bits in society:For a semiotics of digital media and communication",
+     "year": 2023,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4403599241",
+     "title": "Methods about media",
+     "year": 2024,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4403599973",
+     "title": "Society in the media",
+     "year": 2024,
+     "sim": 0.727
+    }
+   ]
+  },
+  {
+   "id": "A5063345382",
+   "name": "Jungwook Moon",
+   "institution": "Korea Information Society Development Institute",
+   "fit": {
+    "a2": 0.46
+   },
+   "fit_best": 0.46,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 1,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3180599321",
+     "title": "A Study on the Mechanism of Intention to Use Intelligent Information Technology - Focusing on the Functions of Innovation Resistance and Literacy -",
+     "year": 2021,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4206214927",
+     "title": "Searching for New Technology Acceptance Model under Social Context: Analyzing the Determinants of Acceptance of Intelligent Information Technology in Digital Transformation and Implications for the Requisites of Digital Sustainability",
+     "year": 2022,
+     "sim": 0.744
+    }
+   ]
+  },
+  {
+   "id": "A5021757223",
+   "name": "Sang-Seok Bae",
+   "institution": "Ajou University",
+   "fit": {
+    "a2": 0.457
+   },
+   "fit_best": 0.457,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 1,
+    "last_author_share": 1.0,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4206214927",
+     "title": "Searching for New Technology Acceptance Model under Social Context: Analyzing the Determinants of Acceptance of Intelligent Information Technology in Digital Transformation and Implications for the Requisites of Digital Sustainability",
+     "year": 2022,
+     "sim": 0.744
+    }
+   ]
+  },
+  {
+   "id": "A5090478854",
+   "name": "Daniel D. Suthers",
+   "institution": "University of Hawaiʻi at Mānoa",
+   "fit": {
+    "a3": 0.411,
+    "a4": 0.443
+   },
+   "fit_best": 0.443,
+   "aspects_covered": [
+    "a4",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1988,
+    "career_years": 36,
+    "recent_papers": 7,
+    "last_author_share": 0.62,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4313946031",
+     "title": "The Effects of Representation on Students' Elaborations in Collaborative Inquiry",
+     "year": 2023,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3182184045",
+     "title": "Investigation 4. Technology Affordances for Intersubjective Meaning Making: A Research Agenda for CSCL",
+     "year": 2021,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4285059414",
+     "title": "Understanding Affordances in Short-Form Videos: A Performative Perspective",
+     "year": 2022,
+     "sim": 0.689
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5035618261": null,
+  "A5002480715": null
+ },
+ "n_close": 65
+}

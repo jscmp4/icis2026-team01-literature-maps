@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scholar finder</title>
+<link rel="stylesheet" href="app.css?v=8">
+<script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('sf-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-mode="reviewer" class="no-run">
+<header>
+  <div class="brand"><b>Scholar finder</b><span>working name</span></div>
+  <div class="ctl">
+    <div class="seg" id="modes" role="group" aria-label="Role"><button id="m-supervisor" data-m="supervisor">Supervisor</button><button id="m-reviewer" data-m="reviewer" class="on">Reviewer</button><button id="m-collaborator" data-m="collaborator">Collaborator</button></div>
+    <label class="chair"><input type="checkbox" id="chair"> I'm the chair / AE</label>
+    <button class="icon" id="theme" title="Switch light or dark" aria-label="Switch light or dark">◐</button>
+  </div>
+</header>
+<div class="note" id="sample" hidden>Sample data: every name, paper and number is made up, and nothing is computed.</div>
+
+<div class="wrap">
+  <div class="srcbar">
+    <span id="src">Loading…</span>
+    <span class="srcact">
+      <button class="srv" id="srv" title="Check again">server: checking</button>
+      <select id="saved" hidden aria-label="Saved runs on the server"></select>
+      <button class="linkbtn" id="open">Open run file…</button>
+      <button class="linkbtn needs-run" id="save">Save a copy</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </span>
+  </div>
+
+  <section class="card" id="empty">
+    <h2>No run loaded</h2>
+    <p class="muted" id="emptymsg">Looking for a run…</p>
+    <label class="drop" id="drop" tabindex="0">Drop a saved run (.json) here, or <u>choose a file</u></label>
+  </section>
+
+  <div class="top">
+    <section class="card">
+      <div class="ttl"><h2>Your project</h2></div>
+      <textarea id="project" aria-label="Project description" placeholder="Describe your project in a few sentences: what you study, how, and with which data."></textarea>
+      <div class="runrow"><button class="btn" id="run">Find people</button><span class="muted" id="runhint"></span></div>
+      <ol class="steps" id="steps"><li>Split into aspects</li><li>Search papers</li><li>Score people</li><li>Build team</li></ol>
+      <p class="runmsg" id="runmsg" role="status"></p>
+      <details class="ctx" id="ctx">
+        <summary>Submitting authors and chair <span class="muted" id="ctxsum">optional</span></summary>
+        <div class="pick">
+          <label for="subq">Submitting authors <small>Their co-authors and colleagues are removed from reviewer lists.</small></label>
+          <div class="tokens" id="subs"></div>
+          <input id="subq" autocomplete="off" placeholder="Search a name or ORCID" role="combobox" aria-expanded="false" aria-controls="subsugg">
+          <div class="sugg" id="subsugg" role="listbox"></div>
+        </div>
+        <div class="pick">
+          <label for="chq">Chair / AE (you) <small>Shows the co-authors you share with each reviewer, and alternates after a decline.</small></label>
+          <div class="tokens" id="chtok"></div>
+          <input id="chq" autocomplete="off" placeholder="Search a name or ORCID" role="combobox" aria-expanded="false" aria-controls="chsugg">
+          <div class="sugg" id="chsugg" role="listbox"></div>
+        </div>
+      </details>
+    </section>
+    <section class="card">
+      <div class="ttl"><h2>Aspects</h2><span class="muted">written by the LLM, yours to edit</span></div>
+      <div class="chips" id="chips"></div>
+      <div class="aed" id="aed" hidden>
+        <label for="aedl">Aspect name</label><input id="aedl" maxlength="60">
+        <label for="aedq">Search text <span style="font-weight:400">(what we send to the paper search)</span></label><textarea id="aedq" maxlength="2000"></textarea>
+        <div class="row"><span class="muted" id="aeds"></span><button class="btn small ghost" id="aedx">Done</button></div>
+      </div>
+      <div class="dirty" id="dirty"></div>
+      <div class="stats needs-run" id="stats"></div>
+    </section>
+  </div>
+
+  <div class="main needs-run">
+    <section class="card res" id="res" data-view="aspect">
+      <div class="ttl">
+        <div class="seg" id="views" role="group" aria-label="View"><button id="v-aspect" data-v="aspect" class="on">By aspect</button><button id="v-circle" data-v="circle">Inner circles</button><button id="v-list" data-v="list">List</button></div>
+        <span class="pill" id="hint"></span>
+      </div>
+      <svg id="map" viewBox="0 0 800 525" role="img" aria-label="Map of matching researchers"></svg>
+      <div id="list"></div>
+      <div class="legend">
+        <span class="lg-a"><svg width="30" height="18"><circle cx="7" cy="9" r="5" fill="var(--face)" stroke="var(--line2)"/><circle cx="21" cy="9" r="8" fill="var(--face)" stroke="var(--line2)"/></svg>closer fit</span>
+        <span><svg width="20" height="20"><circle cx="10" cy="10" r="7" fill="none" stroke="#7F77DD" stroke-width="4" stroke-dasharray="20 44"/><circle cx="10" cy="10" r="7" fill="none" stroke="#1D9E75" stroke-width="4" stroke-dasharray="20 44" stroke-dashoffset="-22"/></svg>aspects they cover</span>
+        <span><svg width="20" height="20"><circle cx="10" cy="10" r="8" fill="none" stroke="var(--ink)" stroke-dasharray="3 3"/></svg>suggested team</span>
+        <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#639922"/></svg>early career</span>
+        <span class="lg-r"><svg width="14" height="14"><path d="M2 2L12 12M12 2L2 12" stroke="var(--bad)" stroke-width="2.5"/></svg>conflict</span>
+        <span class="lg-a"><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="var(--line2)"/></svg>other candidates</span>
+        <span class="lg-c"><svg width="26" height="18"><ellipse cx="13" cy="9" rx="11" ry="7" fill="var(--bubble)" stroke="var(--line2)" stroke-dasharray="3 3"/></svg>inner circle: people who publish together</span>
+        <span class="lg-c lg-ch"><svg width="26" height="18"><ellipse cx="13" cy="9" rx="11" ry="7" fill="none" stroke="var(--accent)" stroke-dasharray="3 3"/></svg>your circle</span>
+        <span class="lg-ch"><svg width="20" height="20"><circle cx="10" cy="10" r="7" fill="none" stroke="var(--accent)" stroke-width="3"/></svg>alternate after a decline</span>
+      </div>
+    </section>
+    <section class="card" id="detail" aria-live="polite"></section>
+  </div>
+
+  <section class="card needs-run">
+    <div class="ttl"><h2>Suggested team</h2><button class="btn small ghost" id="copy">Copy shortlist</button></div>
+    <div class="teamrow" id="team"></div>
+  </section>
+
+  <section class="card chair-only needs-run">
+    <div class="ttl"><h2>Path to yes</h2><span class="muted">shared contacts show how to ask; they never change the order</span></div>
+    <div class="paths" id="path"></div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="tip" id="tip" hidden></div>
+<div class="dropov">Drop the run file to open it</div>
+<script src="layout.js?v=8"></script>
+<script src="app.js?v=8"></script>
+</body>
+</html>

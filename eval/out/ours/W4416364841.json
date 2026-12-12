@@ -1,0 +1,3030 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:04:46Z",
+ "settings": {
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.6->0 and 0.85->1, clipped",
+  "fit_scale": {
+   "lo": 0.6,
+   "hi": 0.85
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+ },
+ "stats": {
+  "searches": 4,
+  "papers_read": 1356,
+  "people_scored": 100,
+  "cost_usd": 0.0022,
+  "seconds": 44.8,
+  "openalex_date": "2026-12-12",
+  "from_cache": false,
+  "network_calls": 22,
+  "cache_hits": 20,
+  "openalex_budget_left_usd": 0.912,
+  "papers_embedded_now": 1355,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
+  "timing": {
+   "aspects": 0.01,
+   "search": 0.14,
+   "embed_part": 41.45,
+   "works_and_embed": 43.42,
+   "score": 0.01,
+   "entities": 0.93,
+   "seniority": 0.02,
+   "network": 0.26,
+   "why": 0.0
+  },
+  "before_year": 2025,
+  "eval_seconds": 44.81,
+  "pipeline_sha1": "d310e20a99"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Omnichannel Assortment Planning",
+   "query": "We study assortment optimization for retailers selling through both physical stores and online channels, determining which products to offer in each channel to maximize profit.",
+   "papers_found": 50,
+   "n_close": 56,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 100 of their authors scored on their own 2020-2024 papers; 56 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "Long Tail Demand",
+   "query": "We examine how product popularity and niche products differ in demand distribution, and how online retailing shifts sales from popular hits toward the long tail of niche items.",
+   "papers_found": 50,
+   "n_close": 66,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 100 of their authors scored on their own 2020-2024 papers; 66 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "Channel Choice Heterogeneity",
+   "query": "We model consumer channel choice when customers are heterogeneous in their preference for shopping online versus in physical stores, and analyze how cross-channel price differences shape channel selection.",
+   "papers_found": 50,
+   "n_close": 69,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 100 of their authors scored on their own 2020-2024 papers; 69 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Inventory Service Levels",
+   "query": "We analyze optimal demand fulfillment or service levels for products under uncertain demand, showing how inventory holding, shortage, and channel-specific cost structures determine the optimal stocking decision.",
+   "papers_found": 50,
+   "n_close": 68,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 100 of their authors scored on their own 2020-2024 papers; 68 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5048544465",
+   "A5041224387",
+   "A5042341582",
+   "A5034142159",
+   "A5072892675",
+   "A5036884892",
+   "A5089498762",
+   "A5001366717",
+   "A5076606979",
+   "A5070149920"
+  ],
+  "a2": [
+   "A5082682651",
+   "A5065572995",
+   "A5084748910",
+   "A5011057478",
+   "A5037070870",
+   "A5091233272",
+   "A5066067126",
+   "A5011353168",
+   "A5074554450",
+   "A5053358857"
+  ],
+  "a3": [
+   "A5030637939",
+   "A5042374708",
+   "A5066067126",
+   "A5053358857",
+   "A5011057478",
+   "A5004507897",
+   "A5061618974",
+   "A5079348425",
+   "A5011353168",
+   "A5027887810"
+  ],
+  "a4": [
+   "A5005897555",
+   "A5011499791",
+   "A5073709447",
+   "A5060242440",
+   "A5013114634",
+   "A5018754906",
+   "A5102972035",
+   "A5034142159",
+   "A5100676679",
+   "A5025353446"
+  ]
+ },
+ "top_overall": [
+  "A5041224387",
+  "A5034142159",
+  "A5048544465",
+  "A5011057478",
+  "A5012457625",
+  "A5066067126",
+  "A5076606979",
+  "A5072892675",
+  "A5082682651",
+  "A5027887810",
+  "A5074554450",
+  "A5060242440",
+  "A5037070870",
+  "A5070149920",
+  "A5042341582",
+  "A5053358857",
+  "A5065572995",
+  "A5066867077",
+  "A5036884892",
+  "A5013114634"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5041224387"
+   ],
+   "covers": {
+    "a1": "A5041224387",
+    "a2": "A5041224387",
+    "a3": "A5041224387",
+    "a4": "A5041224387"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5041224387",
+    "A5034142159",
+    "A5048544465",
+    "A5042341582"
+   ],
+   "covers": {
+    "a1": "A5048544465",
+    "a2": "A5034142159",
+    "a3": "A5042341582",
+    "a4": "A5034142159"
+   },
+   "missing": [],
+   "early_pick": "A5042341582"
+  },
+  "collaborator": {
+   "members": [
+    "A5041224387"
+   ],
+   "covers": {
+    "a1": "A5041224387",
+    "a2": "A5041224387",
+    "a3": "A5041224387",
+    "a4": "A5041224387"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5006515111",
+    "A5041224387",
+    "A5048544465",
+    "A5070149920",
+    "A5077201351",
+    "A5078665025",
+    "A5081500389",
+    "A5089498762",
+    "A5100367525"
+   ],
+   "label": null
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5000275238",
+    "A5009908103",
+    "A5013580398",
+    "A5025353446",
+    "A5028916525",
+    "A5072040966",
+    "A5088879919",
+    "A5100659645",
+    "A5100676679"
+   ],
+   "label": null
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5034140725",
+    "A5055850286",
+    "A5061545870",
+    "A5070490056",
+    "A5074725887",
+    "A5079637636",
+    "A5088789396"
+   ],
+   "label": null
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5003890828",
+    "A5012457625",
+    "A5027887810",
+    "A5045435001",
+    "A5076606979",
+    "A5087168410"
+   ],
+   "label": null
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5005897555",
+    "A5008841596",
+    "A5011499791",
+    "A5018754906",
+    "A5073709447"
+   ],
+   "label": null
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5003165441",
+    "A5029794265",
+    "A5091233272",
+    "A5100639631",
+    "A5101708371"
+   ],
+   "label": null
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5013114634",
+    "A5060242440",
+    "A5102972035"
+   ],
+   "label": null
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5030637939",
+    "A5042374708",
+    "A5079348425"
+   ],
+   "label": "Vilnius University"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5011057478",
+    "A5037070870",
+    "A5065572995"
+   ],
+   "label": "The University of Texas at Dallas"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5019098774",
+    "A5034142159",
+    "A5036884892"
+   ],
+   "label": null
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5011353168",
+    "A5055308618",
+    "A5062590365"
+   ],
+   "label": null
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5000477976",
+    "A5007131658",
+    "A5024089057"
+   ],
+   "label": "University of Lisbon"
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5001366717",
+    "A5042341582",
+    "A5058745778"
+   ],
+   "label": "Technical University of Munich"
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5034516992",
+    "A5049441782",
+    "A5102372142"
+   ],
+   "label": null
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5066867077",
+    "A5074554450",
+    "A5118604640"
+   ],
+   "label": null
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5050898563",
+    "A5077004769",
+    "A5085704805"
+   ],
+   "label": null
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5049237677",
+    "A5066067126"
+   ],
+   "label": "Kozminski University"
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5004507897",
+    "A5061618974"
+   ],
+   "label": "Universidad Politécnica de Madrid"
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5041466237",
+    "A5072892675"
+   ],
+   "label": null
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5018521336",
+    "A5107861959"
+   ],
+   "label": null
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5042746088",
+    "A5060331377"
+   ],
+   "label": null
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5030412092",
+    "A5047895717"
+   ],
+   "label": null
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5053358857"
+   ],
+   "label": null
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5082682651"
+   ],
+   "label": null
+  },
+  {
+   "id": 25,
+   "members": [
+    "A5084748910"
+   ],
+   "label": null
+  },
+  {
+   "id": 26,
+   "members": [
+    "A5101398697"
+   ],
+   "label": null
+  },
+  {
+   "id": 27,
+   "members": [
+    "A5098910870"
+   ],
+   "label": null
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5000275238",
+   "A5025353446",
+   2
+  ],
+  [
+   "A5000275238",
+   "A5072040966",
+   4
+  ],
+  [
+   "A5000275238",
+   "A5088879919",
+   6
+  ],
+  [
+   "A5000275238",
+   "A5100676679",
+   1
+  ],
+  [
+   "A5000477976",
+   "A5007131658",
+   17
+  ],
+  [
+   "A5000477976",
+   "A5024089057",
+   3
+  ],
+  [
+   "A5001366717",
+   "A5042341582",
+   3
+  ],
+  [
+   "A5001366717",
+   "A5058745778",
+   4
+  ],
+  [
+   "A5003165441",
+   "A5101708371",
+   2
+  ],
+  [
+   "A5003890828",
+   "A5012457625",
+   3
+  ],
+  [
+   "A5003890828",
+   "A5027887810",
+   1
+  ],
+  [
+   "A5003890828",
+   "A5045435001",
+   2
+  ],
+  [
+   "A5003890828",
+   "A5087168410",
+   2
+  ],
+  [
+   "A5004507897",
+   "A5061618974",
+   12
+  ],
+  [
+   "A5005897555",
+   "A5008841596",
+   2
+  ],
+  [
+   "A5005897555",
+   "A5011499791",
+   17
+  ],
+  [
+   "A5005897555",
+   "A5018754906",
+   6
+  ],
+  [
+   "A5005897555",
+   "A5073709447",
+   1
+  ],
+  [
+   "A5006515111",
+   "A5041224387",
+   2
+  ],
+  [
+   "A5006515111",
+   "A5048544465",
+   3
+  ],
+  [
+   "A5006515111",
+   "A5077201351",
+   1
+  ],
+  [
+   "A5006515111",
+   "A5081500389",
+   1
+  ],
+  [
+   "A5006515111",
+   "A5100367525",
+   1
+  ],
+  [
+   "A5007131658",
+   "A5024089057",
+   3
+  ],
+  [
+   "A5008841596",
+   "A5011499791",
+   2
+  ],
+  [
+   "A5008841596",
+   "A5018754906",
+   1
+  ],
+  [
+   "A5008841596",
+   "A5073709447",
+   6
+  ],
+  [
+   "A5009908103",
+   "A5025353446",
+   3
+  ],
+  [
+   "A5009908103",
+   "A5028916525",
+   2
+  ],
+  [
+   "A5009908103",
+   "A5072040966",
+   1
+  ],
+  [
+   "A5009908103",
+   "A5088879919",
+   1
+  ],
+  [
+   "A5011057478",
+   "A5037070870",
+   3
+  ],
+  [
+   "A5011057478",
+   "A5065572995",
+   2
+  ],
+  [
+   "A5011353168",
+   "A5055308618",
+   3
+  ],
+  [
+   "A5011353168",
+   "A5062590365",
+   2
+  ],
+  [
+   "A5011499791",
+   "A5018754906",
+   4
+  ],
+  [
+   "A5011499791",
+   "A5073709447",
+   1
+  ],
+  [
+   "A5012457625",
+   "A5027887810",
+   1
+  ],
+  [
+   "A5012457625",
+   "A5041224387",
+   1
+  ],
+  [
+   "A5012457625",
+   "A5045435001",
+   3
+  ],
+  [
+   "A5012457625",
+   "A5076606979",
+   4
+  ],
+  [
+   "A5012457625",
+   "A5087168410",
+   2
+  ],
+  [
+   "A5013114634",
+   "A5060242440",
+   19
+  ],
+  [
+   "A5013114634",
+   "A5102972035",
+   7
+  ],
+  [
+   "A5013580398",
+   "A5025353446",
+   2
+  ],
+  [
+   "A5013580398",
+   "A5028916525",
+   1
+  ],
+  [
+   "A5013580398",
+   "A5088879919",
+   1
+  ],
+  [
+   "A5013580398",
+   "A5100659645",
+   4
+  ],
+  [
+   "A5013580398",
+   "A5100676679",
+   1
+  ],
+  [
+   "A5018521336",
+   "A5107861959",
+   1
+  ],
+  [
+   "A5018754906",
+   "A5073709447",
+   1
+  ],
+  [
+   "A5019098774",
+   "A5034142159",
+   3
+  ],
+  [
+   "A5019098774",
+   "A5036884892",
+   1
+  ],
+  [
+   "A5025353446",
+   "A5028916525",
+   24
+  ],
+  [
+   "A5025353446",
+   "A5072040966",
+   5
+  ],
+  [
+   "A5025353446",
+   "A5088879919",
+   8
+  ],
+  [
+   "A5025353446",
+   "A5100676679",
+   24
+  ],
+  [
+   "A5027887810",
+   "A5045435001",
+   1
+  ],
+  [
+   "A5027887810",
+   "A5087168410",
+   1
+  ],
+  [
+   "A5028916525",
+   "A5100659645",
+   1
+  ],
+  [
+   "A5028916525",
+   "A5100676679",
+   4
+  ],
+  [
+   "A5029794265",
+   "A5091233272",
+   1
+  ],
+  [
+   "A5029794265",
+   "A5100639631",
+   1
+  ],
+  [
+   "A5029794265",
+   "A5101708371",
+   2
+  ],
+  [
+   "A5030412092",
+   "A5047895717",
+   27
+  ],
+  [
+   "A5030637939",
+   "A5042374708",
+   4
+  ],
+  [
+   "A5030637939",
+   "A5079348425",
+   2
+  ],
+  [
+   "A5034140725",
+   "A5055850286",
+   1
+  ],
+  [
+   "A5034140725",
+   "A5061545870",
+   1
+  ],
+  [
+   "A5034140725",
+   "A5070490056",
+   1
+  ],
+  [
+   "A5034140725",
+   "A5074725887",
+   1
+  ],
+  [
+   "A5034140725",
+   "A5079637636",
+   1
+  ],
+  [
+   "A5034140725",
+   "A5088789396",
+   1
+  ],
+  [
+   "A5034142159",
+   "A5036884892",
+   2
+  ],
+  [
+   "A5034516992",
+   "A5049441782",
+   6
+  ],
+  [
+   "A5034516992",
+   "A5102372142",
+   1
+  ],
+  [
+   "A5037070870",
+   "A5065572995",
+   2
+  ],
+  [
+   "A5041224387",
+   "A5048544465",
+   12
+  ],
+  [
+   "A5041224387",
+   "A5076606979",
+   2
+  ],
+  [
+   "A5041224387",
+   "A5077201351",
+   1
+  ],
+  [
+   "A5041224387",
+   "A5081500389",
+   1
+  ],
+  [
+   "A5041224387",
+   "A5089498762",
+   4
+  ],
+  [
+   "A5041466237",
+   "A5072892675",
+   2
+  ],
+  [
+   "A5042341582",
+   "A5058745778",
+   1
+  ],
+  [
+   "A5042374708",
+   "A5079348425",
+   2
+  ],
+  [
+   "A5042746088",
+   "A5060331377",
+   1
+  ],
+  [
+   "A5045435001",
+   "A5087168410",
+   1
+  ],
+  [
+   "A5048544465",
+   "A5070149920",
+   1
+  ],
+  [
+   "A5048544465",
+   "A5076606979",
+   1
+  ],
+  [
+   "A5048544465",
+   "A5077201351",
+   1
+  ],
+  [
+   "A5048544465",
+   "A5078665025",
+   1
+  ],
+  [
+   "A5048544465",
+   "A5081500389",
+   1
+  ],
+  [
+   "A5048544465",
+   "A5089498762",
+   5
+  ],
+  [
+   "A5048544465",
+   "A5100367525",
+   1
+  ],
+  [
+   "A5049237677",
+   "A5066067126",
+   2
+  ],
+  [
+   "A5049441782",
+   "A5102372142",
+   2
+  ],
+  [
+   "A5050898563",
+   "A5077004769",
+   4
+  ],
+  [
+   "A5050898563",
+   "A5085704805",
+   2
+  ],
+  [
+   "A5055308618",
+   "A5062590365",
+   1
+  ],
+  [
+   "A5055850286",
+   "A5061545870",
+   2
+  ],
+  [
+   "A5055850286",
+   "A5070490056",
+   1
+  ],
+  [
+   "A5055850286",
+   "A5074725887",
+   2
+  ],
+  [
+   "A5055850286",
+   "A5079637636",
+   1
+  ],
+  [
+   "A5055850286",
+   "A5088789396",
+   1
+  ],
+  [
+   "A5060242440",
+   "A5102972035",
+   7
+  ],
+  [
+   "A5061545870",
+   "A5070490056",
+   3
+  ],
+  [
+   "A5061545870",
+   "A5074725887",
+   26
+  ],
+  [
+   "A5061545870",
+   "A5079637636",
+   4
+  ],
+  [
+   "A5061545870",
+   "A5088789396",
+   7
+  ],
+  [
+   "A5066867077",
+   "A5074554450",
+   2
+  ],
+  [
+   "A5066867077",
+   "A5118604640",
+   1
+  ],
+  [
+   "A5070490056",
+   "A5074725887",
+   3
+  ],
+  [
+   "A5070490056",
+   "A5079637636",
+   1
+  ],
+  [
+   "A5070490056",
+   "A5088789396",
+   1
+  ],
+  [
+   "A5072040966",
+   "A5088879919",
+   22
+  ],
+  [
+   "A5072040966",
+   "A5100676679",
+   1
+  ],
+  [
+   "A5074554450",
+   "A5118604640",
+   1
+  ],
+  [
+   "A5074725887",
+   "A5079637636",
+   2
+  ],
+  [
+   "A5074725887",
+   "A5088789396",
+   5
+  ],
+  [
+   "A5077004769",
+   "A5085704805",
+   2
+  ],
+  [
+   "A5077201351",
+   "A5081500389",
+   3
+  ],
+  [
+   "A5079637636",
+   "A5088789396",
+   5
+  ],
+  [
+   "A5088879919",
+   "A5100676679",
+   4
+  ],
+  [
+   "A5091233272",
+   "A5100639631",
+   2
+  ],
+  [
+   "A5091233272",
+   "A5101708371",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5005897555",
+   "name": "Joaquín Sicilia",
+   "institution": "Universidad de La Laguna",
+   "fit": {
+    "a1": 0.426,
+    "a2": 0.498,
+    "a3": 0.498,
+    "a4": 0.978
+   },
+   "fit_best": 0.978,
+   "aspects_covered": [
+    "a4",
+    "a2",
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1988,
+    "career_years": 36,
+    "recent_papers": 8,
+    "last_author_share": 0.15,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4390532143",
+     "title": "An inventory model with price- and stock-dependent demand and time- and stock quantity-dependent holding cost under profitability maximization",
+     "year": 2024,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4395013738",
+     "title": "Pricing decision in a newsvendor model with partial backorders under normal probability distribution for the demand",
+     "year": 2024,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3111238536",
+     "title": "Optimal policy for an inventory system with demand dependent on price, time and frequency of advertisement",
+     "year": 2020,
+     "sim": 0.729
+    }
+   ]
+  },
+  {
+   "id": "A5011499791",
+   "name": "Luis Augusto San-José",
+   "institution": "Universidad de Valladolid",
+   "fit": {
+    "a1": 0.426,
+    "a2": 0.498,
+    "a3": 0.498,
+    "a4": 0.978
+   },
+   "fit_best": 0.978,
+   "aspects_covered": [
+    "a4",
+    "a2",
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 7,
+    "last_author_share": 0.06,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1988, then none until 2003; career counted from 2003"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4390532143",
+     "title": "An inventory model with price- and stock-dependent demand and time- and stock quantity-dependent holding cost under profitability maximization",
+     "year": 2024,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4395013738",
+     "title": "Pricing decision in a newsvendor model with partial backorders under normal probability distribution for the demand",
+     "year": 2024,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3111238536",
+     "title": "Optimal policy for an inventory system with demand dependent on price, time and frequency of advertisement",
+     "year": 2020,
+     "sim": 0.729
+    }
+   ]
+  },
+  {
+   "id": "A5073709447",
+   "name": "Buddhadev Mandal",
+   "institution": "Sister Nivedita University",
+   "fit": {
+    "a1": 0.44,
+    "a2": 0.485,
+    "a4": 0.936
+   },
+   "fit_best": 0.936,
+   "aspects_covered": [
+    "a4",
+    "a2",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 2,
+    "last_author_share": 0.5,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4200354977",
+     "title": "Optimizing price, lot size and backordering level for products with imperfect quality, different holding costs and non-linear demand",
+     "year": 2021,
+     "sim": 0.842
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3154721438",
+     "title": "An Inventory Model for Perishable Items with Price-, Stock-, and Time-Dependent Demand Rate considering Shelf-Life and Nonlinear Holding Costs",
+     "year": 2021,
+     "sim": 0.711
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3159113699",
+     "title": "Optimizing price, order quantity, and backordering level using a nonlinear holding cost and a power demand pattern",
+     "year": 2021,
+     "sim": 0.704
+    }
+   ]
+  },
+  {
+   "id": "A5060242440",
+   "name": "Ruozhen Qiu",
+   "institution": "Northeastern University",
+   "fit": {
+    "a1": 0.569,
+    "a2": 0.519,
+    "a3": 0.646,
+    "a4": 0.928
+   },
+   "fit_best": 0.928,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 14,
+    "last_author_share": 0.05,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4388581484",
+     "title": "A robust optimization approach for inventory management with limited-time discounts and service-level requirement under demand uncertainty",
+     "year": 2023,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4386102991",
+     "title": "Impacts of consumer virtual showrooming behavior on manufacturer and retailer strategic decisions in a dual-channel supply chain",
+     "year": 2023,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4309339005",
+     "title": "Dynamic pricing and quick response of a retailer in the presence of strategic consumers: A distributionally robust optimization approach",
+     "year": 2022,
+     "sim": 0.744
+    }
+   ]
+  },
+  {
+   "id": "A5030637939",
+   "name": "Indrė Pikturnienė",
+   "institution": "Vilnius University",
+   "fit": {
+    "a1": 0.503,
+    "a2": 0.579,
+    "a3": 0.92
+   },
+   "fit_best": 0.92,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 4,
+    "last_author_share": 0.6,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4394992459",
+     "title": "Product-Specific Channel Preferences and Consumer Channel Switching Behavior",
+     "year": 2024,
+     "sim": 0.87
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7248723774",
+     "title": "Effect of a price discount on retail channel switch from physical to digital and vice versa /",
+     "year": 2022,
+     "sim": 0.748
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4200388610",
+     "title": "Spremnost na kupovinu digitalnih i fizičkih knjiga: utjecaj percepcije cjenovne pravednosti na različite razine cijena i sadržaj knjiga",
+     "year": 2021,
+     "sim": 0.655
+    }
+   ]
+  },
+  {
+   "id": "A5042374708",
+   "name": "Gedas Kučinskas",
+   "institution": "ISM University of Management and Economics",
+   "fit": {
+    "a1": 0.503,
+    "a2": 0.587,
+    "a3": 0.92
+   },
+   "fit_best": 0.92,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 9,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4394992459",
+     "title": "Product-Specific Channel Preferences and Consumer Channel Switching Behavior",
+     "year": 2024,
+     "sim": 0.87
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7248723774",
+     "title": "Effect of a price discount on retail channel switch from physical to digital and vice versa /",
+     "year": 2022,
+     "sim": 0.748
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4200388610",
+     "title": "Spremnost na kupovinu digitalnih i fizičkih knjiga: utjecaj percepcije cjenovne pravednosti na različite razine cijena i sadržaj knjiga",
+     "year": 2021,
+     "sim": 0.655
+    }
+   ]
+  },
+  {
+   "id": "A5066067126",
+   "name": "Paweł de Pourbaix",
+   "institution": "Kozminski University",
+   "fit": {
+    "a1": 0.627,
+    "a2": 0.698,
+    "a3": 0.914,
+    "a4": 0.535
+   },
+   "fit_best": 0.914,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a1",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2003, then none until 2010; career counted from 2010"
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4408413963",
+     "title": "ONLINE, OFFLINE OR NOT AT ALL? CONSUMER CHOICE OF PURCHASE CHANNEL AND DELIVERY SCHEME, GIVEN PRICE DISCRIMINATION ACROSS CHANNELS",
+     "year": 2024,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4383466266",
+     "title": "Price Differentiation in Online and Offline Retail: An Empirical Study of Current Practices",
+     "year": 2023,
+     "sim": 0.781
+    }
+   ]
+  },
+  {
+   "id": "A5053358857",
+   "name": "Thomas Wieland",
+   "institution": "Karlsruhe Institute of Technology",
+   "fit": {
+    "a1": 0.556,
+    "a2": 0.683,
+    "a3": 0.908,
+    "a4": 0.467
+   },
+   "fit_best": 0.908,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a1",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 5,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 23,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3136562796",
+     "title": "Identifying the Determinants of Store Choice in a Multi-Channel Environment: A Hurdle Model Approach",
+     "year": 2021,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3134845847",
+     "title": "Auf dem Weg zur digitalen Nahversorgung? Determinanten des Einkaufsverhaltens im Multi- und Cross-Channel-Kontext am Fallbeispiel des Lebensmitteleinzelhandels",
+     "year": 2021,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3208687399",
+     "title": "A Micro‐Econometric Store Choice Model Incorporating Multi‐ and Omni‐Channel Shopping: The Case of Furniture Retailing in Germany",
+     "year": 2021,
+     "sim": 0.721
+    }
+   ]
+  },
+  {
+   "id": "A5013114634",
+   "name": "Minghe Sun",
+   "institution": "Nankai University",
+   "fit": {
+    "a1": 0.515,
+    "a2": 0.478,
+    "a3": 0.616,
+    "a4": 0.905
+   },
+   "fit_best": 0.905,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1992,
+    "career_years": 32,
+    "recent_papers": 30,
+    "last_author_share": 0.67,
+    "supervises": 8,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4388581484",
+     "title": "A robust optimization approach for inventory management with limited-time discounts and service-level requirement under demand uncertainty",
+     "year": 2023,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4386102991",
+     "title": "Impacts of consumer virtual showrooming behavior on manufacturer and retailer strategic decisions in a dual-channel supply chain",
+     "year": 2023,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401537609",
+     "title": "Optimizing omnichannel retailer inventory replenishment using vehicle capacity-sharing with demand uncertainties and service level requirements",
+     "year": 2024,
+     "sim": 0.715
+    }
+   ]
+  },
+  {
+   "id": "A5011057478",
+   "name": "Brian T. Ratchford",
+   "institution": "The University of Texas at Dallas",
+   "fit": {
+    "a1": 0.596,
+    "a2": 0.75,
+    "a3": 0.897,
+    "a4": 0.661
+   },
+   "fit_best": 0.897,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1974,
+    "career_years": 50,
+    "recent_papers": 5,
+    "last_author_share": 0.33,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W2237515157",
+     "title": "Consumer Choice and Multi-Store Shopping: an Empirical Investigation",
+     "year": 2020,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4212812394",
+     "title": "Online and offline retailing: What we know and directions for future research",
+     "year": 2022,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4220928835",
+     "title": "Alleviating demand uncertainty for seasonal goods: An analysis of attribute-based markdown policy for fashion retailers",
+     "year": 2022,
+     "sim": 0.787
+    }
+   ]
+  },
+  {
+   "id": "A5018754906",
+   "name": "Beatriz Abdul‐Jalbar",
+   "institution": "Universidad de La Laguna",
+   "fit": {
+    "a1": 0.405,
+    "a4": 0.892
+   },
+   "fit_best": 0.892,
+   "aspects_covered": [
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 7,
+    "last_author_share": 0.19,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3159113699",
+     "title": "Optimizing price, order quantity, and backordering level using a nonlinear holding cost and a power demand pattern",
+     "year": 2021,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3111238536",
+     "title": "Optimal policy for an inventory system with demand dependent on price, time and frequency of advertisement",
+     "year": 2020,
+     "sim": 0.712
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4220807811",
+     "title": "Optimal policy for multi-item systems with stochastic demands, backlogged shortages and limited storage capacity",
+     "year": 2022,
+     "sim": 0.792
+    }
+   ]
+  },
+  {
+   "id": "A5048544465",
+   "name": "Hüseyin Topaloğlu",
+   "institution": "Cornell University",
+   "fit": {
+    "a1": 0.889,
+    "a2": 0.547,
+    "a3": 0.672,
+    "a4": 0.801
+   },
+   "fit_best": 0.889,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 11,
+    "last_author_share": 0.6,
+    "supervises": 7,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4200284733",
+     "title": "Omnichannel Assortment Optimization Under the Multinomial Logit Model with a Features Tree",
+     "year": 2021,
+     "sim": 0.842
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3091802468",
+     "title": "Revenue-Utility Tradeoff in Assortment Optimization Under the Multinomial Logit Model with Totally Unimodular Constraints",
+     "year": 2020,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4402987940",
+     "title": "Choice Modeling, Assortment Optimization, and Estimation When Customers are Non-Rational: Multinomial Logit Model with Non-Parametric Dominance",
+     "year": 2024,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5004507897",
+   "name": "Emiliano Acquila-Natale",
+   "institution": "Universidad Politécnica de Madrid",
+   "fit": {
+    "a1": 0.578,
+    "a2": 0.6,
+    "a3": 0.887,
+    "a4": 0.44
+   },
+   "fit_best": 0.887,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a1",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 9,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3094582778",
+     "title": "A matter of value? Predicting channel preference and multichannel behaviors in retail",
+     "year": 2020,
+     "sim": 0.868
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4327742386",
+     "title": "The Future of E-Commerce: Overview and Prospects of Multichannel and Omnichannel Retail",
+     "year": 2023,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3116309285",
+     "title": "Stay or switch? Investigating lock-in effect in multi-channel apparel retailing",
+     "year": 2020,
+     "sim": 0.672
+    }
+   ]
+  },
+  {
+   "id": "A5061618974",
+   "name": "Santiago Iglesías-Pradas",
+   "institution": "Universidad Politécnica de Madrid",
+   "fit": {
+    "a1": 0.578,
+    "a2": 0.6,
+    "a3": 0.887,
+    "a4": 0.44
+   },
+   "fit_best": 0.887,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a1",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 8,
+    "last_author_share": 0.29,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3094582778",
+     "title": "A matter of value? Predicting channel preference and multichannel behaviors in retail",
+     "year": 2020,
+     "sim": 0.868
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4327742386",
+     "title": "The Future of E-Commerce: Overview and Prospects of Multichannel and Omnichannel Retail",
+     "year": 2023,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3116309285",
+     "title": "Stay or switch? Investigating lock-in effect in multi-channel apparel retailing",
+     "year": 2020,
+     "sim": 0.672
+    }
+   ]
+  },
+  {
+   "id": "A5102972035",
+   "name": "Yue Sun",
+   "institution": "Tianjin University",
+   "fit": {
+    "a1": 0.547,
+    "a2": 0.415,
+    "a3": 0.545,
+    "a4": 0.884
+   },
+   "fit_best": 0.884,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 12,
+    "last_author_share": 0.13,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1997, then none until 2006; career counted from 2006"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3208844894",
+     "title": "Optimizing decisions for a dual-channel retailer with service level requirements and demand uncertainties: A Wasserstein metric-based distributionally robust optimization approach",
+     "year": 2021,
+     "sim": 0.826
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4309339005",
+     "title": "Dynamic pricing and quick response of a retailer in the presence of strategic consumers: A distributionally robust optimization approach",
+     "year": 2022,
+     "sim": 0.744
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4402284871",
+     "title": "Robust pricing and inventory decisions in ship‐from‐store omnichannel operations",
+     "year": 2024,
+     "sim": 0.725
+    }
+   ]
+  },
+  {
+   "id": "A5079348425",
+   "name": "Indrė Radavičienė",
+   "institution": "Vilnius University",
+   "fit": {
+    "a1": 0.477,
+    "a2": 0.513,
+    "a3": 0.88
+   },
+   "fit_best": 0.88,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 2,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4394992459",
+     "title": "Product-Specific Channel Preferences and Consumer Channel Switching Behavior",
+     "year": 2024,
+     "sim": 0.87
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7248723774",
+     "title": "Effect of a price discount on retail channel switch from physical to digital and vice versa /",
+     "year": 2022,
+     "sim": 0.748
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7247848030",
+     "title": "Emocinių reakcijų, suvokiamo kainos sąžiningumo ir prekės kokybės suvokimo reikšmė vertinant kainos pokyčio įtaką ketinimui pirkti.",
+     "year": 2021,
+     "sim": 0.621
+    }
+   ]
+  },
+  {
+   "id": "A5034142159",
+   "name": "Stefanus Jasin",
+   "institution": "University of Michigan",
+   "fit": {
+    "a1": 0.744,
+    "a2": 0.658,
+    "a3": 0.65,
+    "a4": 0.871
+   },
+   "fit_best": 0.871,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 17,
+    "last_author_share": 0.45,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3135489276",
+     "title": "On a Deterministic Approximation of Inventory Systems with Sequential Service-Level Constraints",
+     "year": 2021,
+     "sim": 0.828
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4378176446",
+     "title": "On the Performance of Myopic and Stationary Revenue-Ordered Policies for Assortment Optimization with Popularity Effects",
+     "year": 2023,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3184712094",
+     "title": "Introduction of the special issue on Analytics and Operations of Online Retailing",
+     "year": 2021,
+     "sim": 0.766
+    }
+   ]
+  },
+  {
+   "id": "A5100676679",
+   "name": "Anubhav Pratap Singh",
+   "institution": "Shri Guru Ram Rai University",
+   "fit": {
+    "a4": 0.869
+   },
+   "fit_best": 0.869,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 21,
+    "last_author_share": 0.26,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1995, then none until 2011; career counted from 2011"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4386902223",
+     "title": "Fuzzy Optimization for Economic ordered quantity model with stock-dependent demand and Nonlinear holding cost",
+     "year": 2023,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4312519464",
+     "title": "Optimization of inventory model for deteriorating items with time varying holding cost under uncertainty",
+     "year": 2022,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3133920987",
+     "title": "A fuzzy economic order quantity model with credibility induced demand and shortages",
+     "year": 2021,
+     "sim": 0.809
+    }
+   ]
+  },
+  {
+   "id": "A5082682651",
+   "name": "Jake D. Hoskins",
+   "institution": "California State University, Sacramento",
+   "fit": {
+    "a1": 0.604,
+    "a2": 0.866,
+    "a3": 0.643,
+    "a4": 0.58
+   },
+   "fit_best": 0.866,
+   "aspects_covered": [
+    "a2",
+    "a3",
+    "a1",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 8,
+    "last_author_share": 0.18,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 24,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3045500819",
+     "title": "The evolving role of hit and niche products in brick-and-mortar retail category assortment planning: A large-scale empirical investigation of U.S. consumer packaged goods",
+     "year": 2020,
+     "sim": 0.846
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4402423962",
+     "title": "The Female Consumer Response Implications of Male Dominance in a Product's Online Community",
+     "year": 2024,
+     "sim": 0.761
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3039357669",
+     "title": "How a brick-and-mortar retailer’s strategic focus on niche (versus mainstream) brands influences category sales",
+     "year": 2020,
+     "sim": 0.712
+    }
+   ]
+  },
+  {
+   "id": "A5025353446",
+   "name": "Anand Chauhan",
+   "institution": "Graphic Era University",
+   "fit": {
+    "a4": 0.83
+   },
+   "fit_best": 0.83,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 30,
+    "last_author_share": 0.1,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4386902223",
+     "title": "Fuzzy Optimization for Economic ordered quantity model with stock-dependent demand and Nonlinear holding cost",
+     "year": 2023,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4405768885",
+     "title": "A fuzzy inventory model: stock dependent demand considering salvage value with deferred payments",
+     "year": 2024,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4409311398",
+     "title": "Optimization and Comparative Analysis of Inventory Models in Fuzzy Environments with Stock-Dependent Demand and Holding Costs",
+     "year": 2024,
+     "sim": 0.786
+    }
+   ]
+  },
+  {
+   "id": "A5011353168",
+   "name": "Alexander Rossolov",
+   "institution": "Dalhousie University",
+   "fit": {
+    "a1": 0.468,
+    "a2": 0.69,
+    "a3": 0.826,
+    "a4": 0.53
+   },
+   "fit_best": 0.826,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a4",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 7,
+    "last_author_share": 0.12,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3120532026",
+     "title": "Online and in-store purchase behavior: shopping channel choice in a developing economy",
+     "year": 2021,
+     "sim": 0.867
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3190619939",
+     "title": "EXPLORATION OF LATENT DEMAND FOR CRAUDSHIPPING SERVICE USING FACTOR ANALYSIS",
+     "year": 2021,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3214367145",
+     "title": "A last-mile delivery channel choice by E-shoppers: assessing the potential demand for automated parcel lockers",
+     "year": 2021,
+     "sim": 0.741
+    }
+   ]
+  },
+  {
+   "id": "A5041224387",
+   "name": "Paat Rusmevichientong",
+   "institution": "University of Southern California",
+   "fit": {
+    "a1": 0.802,
+    "a2": 0.625,
+    "a3": 0.697,
+    "a4": 0.806
+   },
+   "fit_best": 0.806,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 10,
+    "last_author_share": 0.17,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3091802468",
+     "title": "Revenue-Utility Tradeoff in Assortment Optimization Under the Multinomial Logit Model with Totally Unimodular Constraints",
+     "year": 2020,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3003964569",
+     "title": "Dynamic Assortment Optimization for Reusable Products with Random Usage Durations",
+     "year": 2020,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4402310545",
+     "title": "Optimizing Offline Product Design and Online Assortment Policy: Measuring the Relative Impact of Each Decision",
+     "year": 2024,
+     "sim": 0.784
+    }
+   ]
+  },
+  {
+   "id": "A5070149920",
+   "name": "Will Ma",
+   "institution": "Columbia University",
+   "fit": {
+    "a1": 0.676,
+    "a2": 0.564,
+    "a3": 0.579,
+    "a4": 0.804
+   },
+   "fit_best": 0.804,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 30,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4394863353",
+     "title": "VC Theory for Inventory Policies",
+     "year": 2024,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3165014419",
+     "title": "When Is Assortment Optimization Optimal?",
+     "year": 2022,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4212833358",
+     "title": "Inventory Balancing with Online Learning",
+     "year": 2022,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5027887810",
+   "name": "Jian Chen",
+   "institution": "Southwest Medical University",
+   "fit": {
+    "a1": 0.592,
+    "a2": 0.643,
+    "a3": 0.799,
+    "a4": 0.641
+   },
+   "fit_best": 0.799,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1991,
+    "career_years": 33,
+    "recent_papers": 20,
+    "last_author_share": 0.4,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4399814357",
+     "title": "Return strategies and channel pricing in omni-channel retail considering heterogeneous customer perceptions",
+     "year": 2024,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4393154961",
+     "title": "Selling formats and platform information sharing under manufacturer competition",
+     "year": 2024,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3128792446",
+     "title": "Optimal Grading Policies in the Online Acquisition of Used Products",
+     "year": 2021,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5042341582",
+   "name": "Jonas Hense",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a1": 0.784,
+    "a2": 0.504,
+    "a3": 0.709,
+    "a4": 0.626
+   },
+   "fit_best": 0.784,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3203509388",
+     "title": "Assortment optimization in omni-channel retailing",
+     "year": 2021,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4294804832",
+     "title": "An analytical assessment of demand effects in omni-channel assortment planning",
+     "year": 2022,
+     "sim": 0.776
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4226391430",
+     "title": "The revival of retail stores via omnichannel operations: A literature review and research framework",
+     "year": 2022,
+     "sim": 0.691
+    }
+   ]
+  },
+  {
+   "id": "A5012457625",
+   "name": "Zuo‐Jun Max Shen",
+   "institution": "University of Hong Kong",
+   "fit": {
+    "a1": 0.666,
+    "a2": 0.674,
+    "a3": 0.774,
+    "a4": 0.727
+   },
+   "fit_best": 0.774,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a2",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 30,
+    "last_author_share": 0.67,
+    "supervises": 7,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4404205169",
+     "title": "Strategic interactions between manufacturer channel choice and platform entry in a dual-market system",
+     "year": 2024,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4402310545",
+     "title": "Optimizing Offline Product Design and Online Assortment Policy: Measuring the Relative Impact of Each Decision",
+     "year": 2024,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4399171888",
+     "title": "Pooling and Boosting for Demand Prediction in Retail: A Transfer Learning Approach",
+     "year": 2024,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5072892675",
+   "name": "Ralf W. Seifert",
+   "institution": "International Institute for Management Development",
+   "fit": {
+    "a1": 0.725,
+    "a2": 0.585,
+    "a3": 0.662,
+    "a4": 0.762
+   },
+   "fit_best": 0.762,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1986,
+    "career_years": 38,
+    "recent_papers": 12,
+    "last_author_share": 0.88,
+    "supervises": 7,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4283523546",
+     "title": "Limiting the impact of supply chain disruptions in the face of distributional uncertainty in demand",
+     "year": 2022,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4291002352",
+     "title": "Assortment optimization using an attraction model in an omnichannel environment",
+     "year": 2022,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3007925263",
+     "title": "Product assortment and space allocation strategies to attract loyal and non-loyal customers",
+     "year": 2020,
+     "sim": 0.766
+    }
+   ]
+  },
+  {
+   "id": "A5065572995",
+   "name": "Alejandro Zentner",
+   "institution": "The University of Texas at Dallas",
+   "fit": {
+    "a1": 0.498,
+    "a2": 0.756,
+    "a3": 0.722,
+    "a4": 0.581
+   },
+   "fit_best": 0.756,
+   "aspects_covered": [
+    "a2",
+    "a3",
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 17,
+    "last_author_share": 0.64,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4212812394",
+     "title": "Online and offline retailing: What we know and directions for future research",
+     "year": 2022,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4285601298",
+     "title": "Multichannel customer purchase behavior and long tail effects in the fashion goods market",
+     "year": 2022,
+     "sim": 0.822
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4381849244",
+     "title": "The challenges of using ranks to estimate sales",
+     "year": 2023,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
+   "id": "A5084748910",
+   "name": "Satoshi Nakano",
+   "institution": "Chuo University",
+   "fit": {
+    "a1": 0.45,
+    "a2": 0.753,
+    "a3": 0.708,
+    "a4": 0.446
+   },
+   "fit_best": 0.753,
+   "aspects_covered": [
+    "a2",
+    "a3",
+    "a1",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 8,
+    "last_author_share": 0.17,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 25,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4388752246",
+     "title": "Customer demand concentration in online grocery retailing: Differences between online and physical store shopping baskets",
+     "year": 2023,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7144309139",
+     "title": "Role of Consistency in Omnichannel Integration: Effects on the Continuous Versus Serendipitous Customer Experience",
+     "year": 2024,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4309329099",
+     "title": "Factors Influencing Consumers’ Online Grocery Shopping Under the New Normal",
+     "year": 2022,
+     "sim": 0.679
+    }
+   ]
+  },
+  {
+   "id": "A5037070870",
+   "name": "Gonca Soysal",
+   "institution": "University of Arkansas at Fayetteville",
+   "fit": {
+    "a1": 0.511,
+    "a2": 0.722,
+    "a3": 0.75,
+    "a4": 0.645
+   },
+   "fit_best": 0.75,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4285601298",
+     "title": "Multichannel customer purchase behavior and long tail effects in the fashion goods market",
+     "year": 2022,
+     "sim": 0.822
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4212812394",
+     "title": "Online and offline retailing: What we know and directions for future research",
+     "year": 2022,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4220928835",
+     "title": "Alleviating demand uncertainty for seasonal goods: An analysis of attribute-based markdown policy for fashion retailers",
+     "year": 2022,
+     "sim": 0.787
+    }
+   ]
+  },
+  {
+   "id": "A5074554450",
+   "name": "Tiaojun Xiao",
+   "institution": "Nanjing University",
+   "fit": {
+    "a1": 0.561,
+    "a2": 0.685,
+    "a3": 0.725,
+    "a4": 0.704
+   },
+   "fit_best": 0.725,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a2",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 26,
+    "last_author_share": 0.6,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4379932640",
+     "title": "Quality disclosure and unauthorized channel choice",
+     "year": 2023,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4402795586",
+     "title": "Interaction between rebate strategy and wholesale-ordering contracts under retailer optimism and information asymmetry",
+     "year": 2024,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4387520729",
+     "title": "Sales manipulation strategies of competitive firms on an e‐commerce platform: Beneficial or harmful?",
+     "year": 2023,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5066867077",
+   "name": "Jennifer S. Shang",
+   "institution": "University of Pittsburgh",
+   "fit": {
+    "a1": 0.556,
+    "a2": 0.641,
+    "a3": 0.63,
+    "a4": 0.72
+   },
+   "fit_best": 0.72,
+   "aspects_covered": [
+    "a4",
+    "a2",
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 18,
+    "last_author_share": 0.6,
+    "supervises": 8,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4200371643",
+     "title": "Optimal Green Operation and Information Leakage Decisions under Government Subsidy and Supply Uncertainty",
+     "year": 2021,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4323308575",
+     "title": "Why some products compete and others don't: A competitive attribution model from customer perspective",
+     "year": 2023,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3210952186",
+     "title": "Channel differentiation strategy in a dual-channel supply chain considering free riding behavior",
+     "year": 2021,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5076606979",
+   "name": "Heng Zhang",
+   "institution": "Arizona State University",
+   "fit": {
+    "a1": 0.682,
+    "a2": 0.68,
+    "a3": 0.674,
+    "a4": 0.712
+   },
+   "fit_best": 0.712,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 11,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 3 paper(s) in 2002-2003, then none until 2009; career counted from 2009"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4402310545",
+     "title": "Optimizing Offline Product Design and Online Assortment Policy: Measuring the Relative Impact of Each Decision",
+     "year": 2024,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3019598628",
+     "title": "Assortment Optimization Under the Paired Combinatorial Logit Model",
+     "year": 2020,
+     "sim": 0.752
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W2613958884",
+     "title": "Position Ranking and Auctions for Online Marketplaces",
+     "year": 2020,
+     "sim": 0.766
+    }
+   ]
+  },
+  {
+   "id": "A5091233272",
+   "name": "Youngsok Bang",
+   "institution": "Yonsei University",
+   "fit": {
+    "a2": 0.71,
+    "a3": 0.686,
+    "a4": 0.412
+   },
+   "fit_best": 0.71,
+   "aspects_covered": [
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 14,
+    "last_author_share": 0.71,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3091976066",
+     "title": "How Does the Mobile Channel Reshape the Sales Distribution in E-Commerce?",
+     "year": 2020,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4366124741",
+     "title": "E-market Consumer Responses to Platform Promotions : A Case of Korean E-marketplace",
+     "year": 2023,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4399807289",
+     "title": "Avoiding Imprudent Commitments to Fast Dispatch: The Influence of Platform-Issued Quick-Seller Certificates on Postpurchase Behavior",
+     "year": 2024,
+     "sim": 0.693
+    }
+   ]
+  },
+  {
+   "id": "A5036884892",
+   "name": "Chengyi Lyu",
+   "institution": "University of Science and Technology of China",
+   "fit": {
+    "a1": 0.708,
+    "a2": 0.519,
+    "a3": 0.627,
+    "a4": 0.67
+   },
+   "fit_best": 0.708,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a3",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4376471350",
+     "title": "Assortment and Price Optimization under MNL Model with Price Range Effect",
+     "year": 2023,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4385198049",
+     "title": "Assortment Optimization with Multi-Item Basket Purchase Under Multivariate MNL Model",
+     "year": 2023,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4394730193",
+     "title": "Customer Reward Programs for Two-Sided Markets",
+     "year": 2024,
+     "sim": 0.769
+    }
+   ]
+  },
+  {
+   "id": "A5089498762",
+   "name": "Omar El Housni",
+   "institution": "Cornell University",
+   "fit": {
+    "a1": 0.707,
+    "a2": 0.493,
+    "a3": 0.56,
+    "a4": 0.612
+   },
+   "fit_best": 0.707,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a3",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 8,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4398180164",
+     "title": "Adaptivity Gaps in Two-Sided Assortment Optimization",
+     "year": 2024,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4385698505",
+     "title": "Assortment and Price Optimization under an Endogenous Context-Dependent Multinomial Logit Model",
+     "year": 2023,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4307321332",
+     "title": "Joint Assortment Optimization and Customization Under a Mixture of Multinomial Logit Models: On the Value of Personalized Assortments",
+     "year": 2022,
+     "sim": 0.699
+    }
+   ]
+  },
+  {
+   "id": "A5001366717",
+   "name": "Alexander Hübner",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a1": 0.685,
+    "a2": 0.48,
+    "a3": 0.644,
+    "a4": 0.673
+   },
+   "fit_best": 0.685,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 30,
+    "last_author_share": 0.47,
+    "supervises": 7,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4294804832",
+     "title": "An analytical assessment of demand effects in omni-channel assortment planning",
+     "year": 2022,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4362588184",
+     "title": "Decision support for managing assortments, shelf space, and replenishment in retail",
+     "year": 2023,
+     "sim": 0.761
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4321497296",
+     "title": "Advancing the marketing‐operations interface in omnichannel retail",
+     "year": 2023,
+     "sim": 0.75
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5085300031": null,
+  "A5020635939": null
+ },
+ "n_close": 88
+}

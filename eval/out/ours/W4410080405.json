@@ -1,0 +1,3123 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:41:23Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.5",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 4,
+  "papers_read": 1444,
+  "people_scored": 98,
+  "cost_usd": 0.0,
+  "seconds": 1.5,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 68,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 1,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.74,
+   "embedding_only": 0.58,
+   "search_works_embed": 0.83,
+   "score": 0.02,
+   "entities": 0.02,
+   "seniority": 0.02,
+   "network": 0.64,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 1.54,
+  "pipeline_sha1": "cc39976a95"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Business Analytics Value",
+   "query": "This study examines how business analytics systems are applied in business processes and how they create business value, addressing assumptions about the mechanisms linking analytics use to organizational performance.",
+   "papers_found": 50,
+   "n_close": 46,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 46 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "Machine Learning Systems",
+   "query": "We investigate how the characteristics of machine learning-based systems, such as autonomy, learning from data, and opacity, change how organizations use them and derive value from them.",
+   "papers_found": 50,
+   "n_close": 41,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 41 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "Information Value Chain",
+   "query": "Drawing on the Information Value Chain, we theorize how data are transformed into information, knowledge, decisions, and actions that ultimately generate value at the business process level.",
+   "papers_found": 50,
+   "n_close": 23,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 23 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Theoretical Literature Review",
+   "query": "This theoretical literature review synthesizes research from top information systems journals to develop an integrative model and propose a research agenda.",
+   "papers_found": 50,
+   "n_close": 31,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 31 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5030180114",
+   "A5048919370",
+   "A5162598664",
+   "A5085950992",
+   "A5002275355",
+   "A5003522013",
+   "A5088965664",
+   "A5055057020",
+   "A5034363461",
+   "A5011383009"
+  ],
+  "a2": [
+   "A5057385217",
+   "A5054069581",
+   "A5043636503",
+   "A5024233521",
+   "A5073176401",
+   "A5069946237",
+   "A5087937395",
+   "A5013752973",
+   "A5042260991",
+   "A5036867005"
+  ],
+  "a3": [
+   "A5030180114",
+   "A5088965664",
+   "A5079161259",
+   "A5079952100",
+   "A5088509282",
+   "A5021852257",
+   "A5034103394",
+   "A5162598664",
+   "A5069946237",
+   "A5062653244"
+  ],
+  "a4": [
+   "A5102972862",
+   "A5022815448",
+   "A5075930949",
+   "A5026257919",
+   "A5034486788",
+   "A5004765736",
+   "A5112607131",
+   "A5057037559",
+   "A5035512658",
+   "A5034103394"
+  ]
+ },
+ "top_overall": [
+  "A5088965664",
+  "A5003522013",
+  "A5034103394",
+  "A5076679564",
+  "A5021852257",
+  "A5057037559",
+  "A5079161259",
+  "A5079952100",
+  "A5069946237",
+  "A5036400734",
+  "A5002275355",
+  "A5062653244",
+  "A5030180114",
+  "A5088509282",
+  "A5037324562",
+  "A5023464443",
+  "A5032192522",
+  "A5083528596",
+  "A5062764959",
+  "A5162598664"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5069946237",
+    "A5075930949"
+   ],
+   "covers": {
+    "a1": "A5069946237",
+    "a2": "A5069946237",
+    "a3": "A5069946237",
+    "a4": "A5075930949"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5030180114",
+    "A5057385217",
+    "A5102972862"
+   ],
+   "covers": {
+    "a1": "A5030180114",
+    "a2": "A5057385217",
+    "a3": "A5030180114",
+    "a4": "A5102972862"
+   },
+   "missing": [],
+   "early_pick": "A5030180114"
+  },
+  "collaborator": {
+   "members": [
+    "A5030180114",
+    "A5057385217",
+    "A5102972862"
+   ],
+   "covers": {
+    "a1": "A5030180114",
+    "a2": "A5057385217",
+    "a3": "A5030180114",
+    "a4": "A5102972862"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5011383009",
+    "A5034363461",
+    "A5050924299",
+    "A5057695278",
+    "A5065050260",
+    "A5068269176",
+    "A5076679564",
+    "A5083528596",
+    "A5102972862"
+   ],
+   "label": "Business Analytics Value"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5013752973",
+    "A5024233521",
+    "A5036867005",
+    "A5043636503",
+    "A5052621595",
+    "A5057385217",
+    "A5079213641",
+    "A5103138560"
+   ],
+   "label": "Machine Learning Systems"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5021852257",
+    "A5023464443",
+    "A5035476877",
+    "A5036400734",
+    "A5039112452",
+    "A5040662775",
+    "A5069946237",
+    "A5071993179"
+   ],
+   "label": "Business Analytics Value"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5032192522",
+    "A5034103394",
+    "A5037324562",
+    "A5057037559",
+    "A5062764959",
+    "A5076505082"
+   ],
+   "label": "Business Analytics Value"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5026257919",
+    "A5035512658",
+    "A5075930949",
+    "A5082912598"
+   ],
+   "label": "Theoretical Literature Review"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5030180114",
+    "A5039252960",
+    "A5061170560"
+   ],
+   "label": "Business Analytics Value"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5002275355",
+    "A5003522013",
+    "A5069819524"
+   ],
+   "label": "Business Analytics Value"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5054069581",
+    "A5073176401",
+    "A5103039212"
+   ],
+   "label": "Machine Learning Systems"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5042260991",
+    "A5051801994",
+    "A5087937395"
+   ],
+   "label": "Machine Learning Systems"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5079161259",
+    "A5079952100",
+    "A5088509282"
+   ],
+   "label": "Information Value Chain"
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5003106037",
+    "A5061339578",
+    "A5087621727"
+   ],
+   "label": "Business Analytics Value"
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5028465560",
+    "A5059882053",
+    "A5076810982"
+   ],
+   "label": "Machine Learning Systems"
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5004765736",
+    "A5034486788",
+    "A5112607131"
+   ],
+   "label": "Theoretical Literature Review"
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5065495068",
+    "A5071894546",
+    "A5102967921"
+   ],
+   "label": "Machine Learning Systems"
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5048919370",
+    "A5055057020"
+   ],
+   "label": "Business Analytics Value"
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5061979786",
+    "A5162598664"
+   ],
+   "label": "Business Analytics Value"
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5037604368",
+    "A5064189635"
+   ],
+   "label": "Business Analytics Value"
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5085950992"
+   ],
+   "label": "Business Analytics Value"
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5088965664"
+   ],
+   "label": "Business Analytics Value"
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5062653244"
+   ],
+   "label": "Business Analytics Value"
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5022815448"
+   ],
+   "label": "Theoretical Literature Review"
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5080121059"
+   ],
+   "label": "Business Analytics Value"
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5033089417"
+   ],
+   "label": "Theoretical Literature Review"
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5073360626"
+   ],
+   "label": "Theoretical Literature Review"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5002275355",
+   "A5003522013",
+   11
+  ],
+  [
+   "A5002275355",
+   "A5069819524",
+   14
+  ],
+  [
+   "A5003106037",
+   "A5061339578",
+   2
+  ],
+  [
+   "A5003106037",
+   "A5087621727",
+   4
+  ],
+  [
+   "A5003522013",
+   "A5069819524",
+   18
+  ],
+  [
+   "A5004765736",
+   "A5034486788",
+   9
+  ],
+  [
+   "A5004765736",
+   "A5112607131",
+   7
+  ],
+  [
+   "A5011383009",
+   "A5068269176",
+   2
+  ],
+  [
+   "A5011383009",
+   "A5076679564",
+   1
+  ],
+  [
+   "A5013752973",
+   "A5024233521",
+   4
+  ],
+  [
+   "A5013752973",
+   "A5036867005",
+   2
+  ],
+  [
+   "A5013752973",
+   "A5043636503",
+   10
+  ],
+  [
+   "A5013752973",
+   "A5052621595",
+   1
+  ],
+  [
+   "A5013752973",
+   "A5057385217",
+   2
+  ],
+  [
+   "A5013752973",
+   "A5079213641",
+   1
+  ],
+  [
+   "A5013752973",
+   "A5103138560",
+   1
+  ],
+  [
+   "A5021852257",
+   "A5023464443",
+   7
+  ],
+  [
+   "A5021852257",
+   "A5036400734",
+   1
+  ],
+  [
+   "A5021852257",
+   "A5039112452",
+   1
+  ],
+  [
+   "A5021852257",
+   "A5069946237",
+   1
+  ],
+  [
+   "A5023464443",
+   "A5036400734",
+   1
+  ],
+  [
+   "A5023464443",
+   "A5039112452",
+   1
+  ],
+  [
+   "A5023464443",
+   "A5069946237",
+   1
+  ],
+  [
+   "A5024233521",
+   "A5036867005",
+   1
+  ],
+  [
+   "A5024233521",
+   "A5043636503",
+   5
+  ],
+  [
+   "A5024233521",
+   "A5052621595",
+   1
+  ],
+  [
+   "A5024233521",
+   "A5057385217",
+   2
+  ],
+  [
+   "A5024233521",
+   "A5079213641",
+   1
+  ],
+  [
+   "A5024233521",
+   "A5103138560",
+   1
+  ],
+  [
+   "A5026257919",
+   "A5035512658",
+   11
+  ],
+  [
+   "A5026257919",
+   "A5075930949",
+   6
+  ],
+  [
+   "A5026257919",
+   "A5082912598",
+   3
+  ],
+  [
+   "A5028465560",
+   "A5059882053",
+   8
+  ],
+  [
+   "A5028465560",
+   "A5076810982",
+   6
+  ],
+  [
+   "A5030180114",
+   "A5039252960",
+   1
+  ],
+  [
+   "A5030180114",
+   "A5061170560",
+   1
+  ],
+  [
+   "A5032192522",
+   "A5034103394",
+   7
+  ],
+  [
+   "A5032192522",
+   "A5037324562",
+   1
+  ],
+  [
+   "A5032192522",
+   "A5050924299",
+   3
+  ],
+  [
+   "A5032192522",
+   "A5057037559",
+   21
+  ],
+  [
+   "A5032192522",
+   "A5062764959",
+   20
+  ],
+  [
+   "A5032192522",
+   "A5076505082",
+   2
+  ],
+  [
+   "A5032192522",
+   "A5083528596",
+   1
+  ],
+  [
+   "A5034103394",
+   "A5037324562",
+   1
+  ],
+  [
+   "A5034103394",
+   "A5057037559",
+   8
+  ],
+  [
+   "A5034103394",
+   "A5062764959",
+   14
+  ],
+  [
+   "A5034103394",
+   "A5076505082",
+   1
+  ],
+  [
+   "A5034363461",
+   "A5076679564",
+   5
+  ],
+  [
+   "A5034486788",
+   "A5112607131",
+   6
+  ],
+  [
+   "A5035476877",
+   "A5040662775",
+   2
+  ],
+  [
+   "A5035476877",
+   "A5071993179",
+   2
+  ],
+  [
+   "A5035512658",
+   "A5075930949",
+   2
+  ],
+  [
+   "A5035512658",
+   "A5082912598",
+   2
+  ],
+  [
+   "A5036400734",
+   "A5039112452",
+   2
+  ],
+  [
+   "A5036400734",
+   "A5069946237",
+   2
+  ],
+  [
+   "A5036867005",
+   "A5043636503",
+   2
+  ],
+  [
+   "A5036867005",
+   "A5052621595",
+   1
+  ],
+  [
+   "A5036867005",
+   "A5057385217",
+   2
+  ],
+  [
+   "A5036867005",
+   "A5079213641",
+   1
+  ],
+  [
+   "A5036867005",
+   "A5103138560",
+   1
+  ],
+  [
+   "A5037324562",
+   "A5057037559",
+   1
+  ],
+  [
+   "A5037324562",
+   "A5062764959",
+   1
+  ],
+  [
+   "A5037324562",
+   "A5076505082",
+   3
+  ],
+  [
+   "A5037604368",
+   "A5064189635",
+   4
+  ],
+  [
+   "A5039112452",
+   "A5069946237",
+   1
+  ],
+  [
+   "A5039112452",
+   "A5071993179",
+   1
+  ],
+  [
+   "A5039252960",
+   "A5061170560",
+   8
+  ],
+  [
+   "A5040662775",
+   "A5071993179",
+   3
+  ],
+  [
+   "A5042260991",
+   "A5051801994",
+   2
+  ],
+  [
+   "A5042260991",
+   "A5087937395",
+   3
+  ],
+  [
+   "A5043636503",
+   "A5052621595",
+   4
+  ],
+  [
+   "A5043636503",
+   "A5057385217",
+   4
+  ],
+  [
+   "A5043636503",
+   "A5079213641",
+   6
+  ],
+  [
+   "A5043636503",
+   "A5103138560",
+   1
+  ],
+  [
+   "A5048919370",
+   "A5055057020",
+   2
+  ],
+  [
+   "A5050924299",
+   "A5065050260",
+   1
+  ],
+  [
+   "A5050924299",
+   "A5076679564",
+   8
+  ],
+  [
+   "A5050924299",
+   "A5083528596",
+   12
+  ],
+  [
+   "A5050924299",
+   "A5102972862",
+   1
+  ],
+  [
+   "A5051801994",
+   "A5087937395",
+   2
+  ],
+  [
+   "A5052621595",
+   "A5057385217",
+   1
+  ],
+  [
+   "A5052621595",
+   "A5079213641",
+   4
+  ],
+  [
+   "A5052621595",
+   "A5103138560",
+   1
+  ],
+  [
+   "A5054069581",
+   "A5073176401",
+   2
+  ],
+  [
+   "A5054069581",
+   "A5103039212",
+   1
+  ],
+  [
+   "A5057037559",
+   "A5062764959",
+   20
+  ],
+  [
+   "A5057037559",
+   "A5075930949",
+   2
+  ],
+  [
+   "A5057037559",
+   "A5076505082",
+   1
+  ],
+  [
+   "A5057385217",
+   "A5079213641",
+   1
+  ],
+  [
+   "A5057385217",
+   "A5103138560",
+   1
+  ],
+  [
+   "A5057695278",
+   "A5083528596",
+   1
+  ],
+  [
+   "A5059882053",
+   "A5065495068",
+   1
+  ],
+  [
+   "A5059882053",
+   "A5076810982",
+   13
+  ],
+  [
+   "A5061339578",
+   "A5087621727",
+   2
+  ],
+  [
+   "A5061979786",
+   "A5162598664",
+   1
+  ],
+  [
+   "A5062764959",
+   "A5076505082",
+   1
+  ],
+  [
+   "A5065495068",
+   "A5071894546",
+   2
+  ],
+  [
+   "A5065495068",
+   "A5102967921",
+   6
+  ],
+  [
+   "A5068269176",
+   "A5076679564",
+   1
+  ],
+  [
+   "A5071894546",
+   "A5102967921",
+   2
+  ],
+  [
+   "A5073176401",
+   "A5103039212",
+   1
+  ],
+  [
+   "A5075930949",
+   "A5082912598",
+   3
+  ],
+  [
+   "A5076679564",
+   "A5083528596",
+   3
+  ],
+  [
+   "A5076679564",
+   "A5102972862",
+   1
+  ],
+  [
+   "A5079161259",
+   "A5079952100",
+   4
+  ],
+  [
+   "A5079161259",
+   "A5088509282",
+   3
+  ],
+  [
+   "A5079213641",
+   "A5103138560",
+   1
+  ],
+  [
+   "A5079952100",
+   "A5088509282",
+   8
+  ],
+  [
+   "A5083528596",
+   "A5102972862",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5030180114",
+   "name": "Pascal C. Kunz",
+   "institution": "University of Mannheim",
+   "fit": {
+    "a1": 1.0,
+    "a3": 0.711
+   },
+   "fit_best": 1.0,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3118566864",
+     "title": "The impact of business analytics: A process-level perspective",
+     "year": 2020,
+     "sim": 0.896
+    }
+   ]
+  },
+  {
+   "id": "A5048919370",
+   "name": "Ala’a Hamdi Gharaibeh",
+   "institution": "Universiti Sains Malaysia",
+   "fit": {
+    "a1": 0.968,
+    "a2": 0.44
+   },
+   "fit_best": 0.968,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399571036",
+     "title": "Toward a Theoretical Framework of Business Analytics on Organizational Performance",
+     "year": 2024,
+     "sim": 0.904
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4393305441",
+     "title": "ChatGPT-Artificial Intelligence Studies of Business Analytics Adoption and Usage",
+     "year": 2024,
+     "sim": 0.742
+    }
+   ]
+  },
+  {
+   "id": "A5162598664",
+   "name": "O. Y. Kushlyk",
+   "institution": "Ivano-Frankivsk National Technical University of Oil and Gas",
+   "fit": {
+    "a1": 0.91,
+    "a3": 0.563
+   },
+   "fit_best": 0.91,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7235815808",
+     "title": "The value of business analytics in today’s economic development",
+     "year": 2022,
+     "sim": 0.858
+    }
+   ]
+  },
+  {
+   "id": "A5085950992",
+   "name": "Fraser Beckwith",
+   "institution": "University of Canterbury",
+   "fit": {
+    "a1": 0.892,
+    "a3": 0.486
+   },
+   "fit_best": 0.892,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3175152867",
+     "title": "Business Analytics Revisited: A gap analysis of research and practice",
+     "year": 2020,
+     "sim": 0.86
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3049258808",
+     "title": "How does business analytics contribute to business value in organisations?",
+     "year": 2020,
+     "sim": 0.741
+    }
+   ]
+  },
+  {
+   "id": "A5002275355",
+   "name": "Thuy Duong Oesterreich",
+   "institution": "Osnabrück University",
+   "fit": {
+    "a1": 0.887,
+    "a2": 0.478,
+    "a3": 0.469
+   },
+   "fit_best": 0.887,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 9,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4284899779",
+     "title": "What translates big data into business value? A meta-analysis of the impacts of business analytics on firm performance",
+     "year": 2022,
+     "sim": 0.881
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4292581681",
+     "title": "The role of the social and technical factors in creating business value from big data analytics: A meta-analysis",
+     "year": 2022,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3173502770",
+     "title": "Augmenting the Future: An Exploratory Analysis of the Main Resources, Use Cases and Implications of Augmented Analytics",
+     "year": 2021,
+     "sim": 0.718
+    }
+   ]
+  },
+  {
+   "id": "A5003522013",
+   "name": "Eduard Anton",
+   "institution": "Osnabrück University",
+   "fit": {
+    "a1": 0.887,
+    "a2": 0.478,
+    "a3": 0.469,
+    "a4": 0.438
+   },
+   "fit_best": 0.887,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 13,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Postdoc",
+    "note": "possible merged profile: 1 paper(s) in 2013, then none until 2020; career counted from 2020"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4284899779",
+     "title": "What translates big data into business value? A meta-analysis of the impacts of business analytics on firm performance",
+     "year": 2022,
+     "sim": 0.881
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4292581681",
+     "title": "The role of the social and technical factors in creating business value from big data analytics: A meta-analysis",
+     "year": 2022,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3173502770",
+     "title": "Augmenting the Future: An Exploratory Analysis of the Main Resources, Use Cases and Implications of Augmented Analytics",
+     "year": 2021,
+     "sim": 0.718
+    }
+   ]
+  },
+  {
+   "id": "A5088965664",
+   "name": "Julia Eggers",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a1": 0.845,
+    "a2": 0.483,
+    "a3": 0.691,
+    "a4": 0.446
+   },
+   "fit_best": 0.845,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a2",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1991, then none until 2015; career counted from 2015"
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3024503839",
+     "title": "Turning Big Data into Value: A Literature Review on Business Value Realization from Process Mining",
+     "year": 2020,
+     "sim": 0.858
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7208150416",
+     "title": "Turning Big Data Into Value: A Literature Review On Business Value Realization From Process Mining Research Paper",
+     "year": 2020,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7208402744",
+     "title": "Bridging the Gap: How Firms Use Process Mining to Create and Act on a Shared End-to-End Process Understanding Short Paper",
+     "year": 2023,
+     "sim": 0.724
+    }
+   ]
+  },
+  {
+   "id": "A5055057020",
+   "name": "Normalini Md Kassim",
+   "institution": "Management and Science University",
+   "fit": {
+    "a1": 0.834
+   },
+   "fit_best": 0.834,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 11,
+    "last_author_share": 0.18,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399571036",
+     "title": "Toward a Theoretical Framework of Business Analytics on Organizational Performance",
+     "year": 2024,
+     "sim": 0.904
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393305441",
+     "title": "ChatGPT-Artificial Intelligence Studies of Business Analytics Adoption and Usage",
+     "year": 2024,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402707310",
+     "title": "Ready for RIoT? A Pilot Study on Consumers' Patronage Intention Towards Smart Stores",
+     "year": 2023,
+     "sim": 0.704
+    }
+   ]
+  },
+  {
+   "id": "A5034363461",
+   "name": "Sheshadri Chatterjee",
+   "institution": "Indian Institute of Technology Kharagpur",
+   "fit": {
+    "a1": 0.79,
+    "a4": 0.409
+   },
+   "fit_best": 0.79,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 142,
+    "last_author_share": 0.08,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404270644",
+     "title": "Business Analytics, Organizational Performance, and Business Value--Measurement Model",
+     "year": 2024,
+     "sim": 0.913
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4391438218",
+     "title": "A study of “organizational identification” during 1965–2022: a bibliometric analysis",
+     "year": 2024,
+     "sim": 0.736
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392468776",
+     "title": "Exploring the dynamics of bigdata adoption in the Indian food industry with fuzzy analytical hierarchical process",
+     "year": 2024,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5057385217",
+   "name": "Timo Sturm",
+   "institution": "Technische Universität Darmstadt",
+   "fit": {
+    "a2": 0.778
+   },
+   "fit_best": 0.778,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 4,
+    "last_author_share": 0.11,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2009, then none until 2018; career counted from 2018"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3168414461",
+     "title": "Coordinating Human and Machine Learning for Effective Organizational Learning",
+     "year": 2021,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3210321972",
+     "title": "The Case of Human-Machine Trading as Bilateral Organizational Learning",
+     "year": 2021,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3024911572",
+     "title": "The Impact of Artificial Intelligence on Individual Performance: Exploring the Fit between Task, Data, and Technology",
+     "year": 2020,
+     "sim": 0.805
+    }
+   ]
+  },
+  {
+   "id": "A5011383009",
+   "name": "Jiarui Yin",
+   "institution": "Universitat Politècnica de Catalunya",
+   "fit": {
+    "a1": 0.775
+   },
+   "fit_best": 0.775,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 5,
+    "last_author_share": 0.2,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4382999965",
+     "title": "From Business Analytics to Hr Analytics: A Thematic Comparison and Research Agenda",
+     "year": 2023,
+     "sim": 0.844
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3027897310",
+     "title": "A systematic review on business analytics",
+     "year": 2020,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403464493",
+     "title": "Leveraging HR analytics for employee development: good for employees, organizations, and society",
+     "year": 2024,
+     "sim": 0.796
+    }
+   ]
+  },
+  {
+   "id": "A5054069581",
+   "name": "Natarajan Balasubramanian",
+   "institution": "The Ohio State University",
+   "fit": {
+    "a1": 0.453,
+    "a2": 0.765
+   },
+   "fit_best": 0.765,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 9,
+    "last_author_share": 0.06,
+    "supervises": 0,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3110309411",
+     "title": "Substituting Human Decision-Making with Machine Learning: Implications for Organizational Learning",
+     "year": 2020,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400439250",
+     "title": "Predictive Technologies and Firm Innovation",
+     "year": 2024,
+     "sim": 0.751
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3045530115",
+     "title": "Faster but More Fragile? The Myopia of Organizational Learning in the Presence of Machine Learning",
+     "year": 2020,
+     "sim": 0.825
+    }
+   ]
+  },
+  {
+   "id": "A5062653244",
+   "name": "Olivera Marjanovic",
+   "institution": "Macquarie University",
+   "fit": {
+    "a1": 0.745,
+    "a2": 0.456,
+    "a3": 0.557
+   },
+   "fit_best": 0.745,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 29,
+    "recent_papers": 21,
+    "last_author_share": 0.63,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3170450746",
+     "title": "A novel mechanism for business analytics value creation: improvement of knowledge-intensive business processes",
+     "year": 2021,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4407074679",
+     "title": "Introduction to the Minitrack on Data and Analytics Driven Digital Transformation in Organizations and Society",
+     "year": 2024,
+     "sim": 0.753
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3195464087",
+     "title": "Gender Bias in AI: Implications for Managerial Practices",
+     "year": 2021,
+     "sim": 0.735
+    }
+   ]
+  },
+  {
+   "id": "A5061170560",
+   "name": "Kai Spohrer",
+   "institution": "Frankfurt School of Finance & Management",
+   "fit": {
+    "a1": 0.715,
+    "a3": 0.496
+   },
+   "fit_best": 0.715,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 6,
+    "last_author_share": 0.23,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3118566864",
+     "title": "The impact of business analytics: A process-level perspective",
+     "year": 2020,
+     "sim": 0.896
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4312929009",
+     "title": "The Affordances of Blockchain Platforms: Why Service Providers Use Blockchains",
+     "year": 2022,
+     "sim": 0.706
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3033373881",
+     "title": "Analyzing Usage Data in Enterprise Cloud Software: An Action Design Research Approach",
+     "year": 2020,
+     "sim": 0.734
+    }
+   ]
+  },
+  {
+   "id": "A5043636503",
+   "name": "Peter Buxmann",
+   "institution": "Technische Universität Darmstadt",
+   "fit": {
+    "a2": 0.69
+   },
+   "fit_best": 0.69,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 34,
+    "recent_papers": 19,
+    "last_author_share": 0.57,
+    "supervises": 10,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3168414461",
+     "title": "Coordinating Human and Machine Learning for Effective Organizational Learning",
+     "year": 2021,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4312588997",
+     "title": "Introduction into Artificial Intelligence and Machine Learning",
+     "year": 2022,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4385847683",
+     "title": "Machine learning advice in managerial decision-making: The overlooked role of decision makers’ advice utilization",
+     "year": 2023,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5024233521",
+   "name": "Felix Peters",
+   "institution": "Technische Universität Darmstadt",
+   "fit": {
+    "a2": 0.687
+   },
+   "fit_best": 0.687,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 1,
+    "last_author_share": 0.17,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3168414461",
+     "title": "Coordinating Human and Machine Learning for Effective Organizational Learning",
+     "year": 2021,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3024911572",
+     "title": "The Impact of Artificial Intelligence on Individual Performance: Exploring the Fit between Task, Data, and Technology",
+     "year": 2020,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3024272790",
+     "title": "Opening the Black Box: Consumer's Willingness to Pay for Transparency of Intelligent Systems",
+     "year": 2020,
+     "sim": 0.713
+    }
+   ]
+  },
+  {
+   "id": "A5076679564",
+   "name": "Patrick Mikalef",
+   "institution": "National Taiwan Normal University",
+   "fit": {
+    "a1": 0.683,
+    "a2": 0.597,
+    "a3": 0.463,
+    "a4": 0.457
+   },
+   "fit_best": 0.683,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 55,
+    "last_author_share": 0.31,
+    "supervises": 9,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401076031",
+     "title": "Organizational decision making and analytics: An experimental study on dashboard visualizations",
+     "year": 2024,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4313594144",
+     "title": "Examining how AI capabilities can foster organizational performance in public organizations",
+     "year": 2023,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4398193400",
+     "title": "A relational view of how social capital contributes to effective digital transformation outcomes",
+     "year": 2024,
+     "sim": 0.752
+    }
+   ]
+  },
+  {
+   "id": "A5073176401",
+   "name": "Mingtao Xu",
+   "institution": "Huazhong University of Science and Technology",
+   "fit": {
+    "a2": 0.671
+   },
+   "fit_best": 0.671,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 3,
+    "last_author_share": 0.57,
+    "supervises": 0,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3110309411",
+     "title": "Substituting Human Decision-Making with Machine Learning: Implications for Organizational Learning",
+     "year": 2020,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3045530115",
+     "title": "Faster but More Fragile? The Myopia of Organizational Learning in the Presence of Machine Learning",
+     "year": 2020,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3045553335",
+     "title": "Directions and Perspectives on Interorganizational Relationship and Innovation",
+     "year": 2020,
+     "sim": 0.668
+    }
+   ]
+  },
+  {
+   "id": "A5069946237",
+   "name": "Marleen Huysman",
+   "institution": "Vrije Universiteit Amsterdam",
+   "fit": {
+    "a1": 0.659,
+    "a2": 0.67,
+    "a3": 0.562
+   },
+   "fit_best": 0.67,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1992,
+    "career_years": 32,
+    "recent_papers": 16,
+    "last_author_share": 0.45,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3181262202",
+     "title": "When the Machine Meets the Expert: An Ethnography of Developing AI for Hiring",
+     "year": 2021,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392694883",
+     "title": "Addressing the knowledge gap between business managers and data scientists: the case of data analytics implementation in a sales organization",
+     "year": 2024,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4311031257",
+     "title": "Resourcing with data: Unpacking the process of creating data-driven value propositions",
+     "year": 2022,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
+   "id": "A5034103394",
+   "name": "Bastian Wurm",
+   "institution": "Ludwig-Maximilians-Universität München",
+   "fit": {
+    "a1": 0.668,
+    "a2": 0.43,
+    "a3": 0.575,
+    "a4": 0.539
+   },
+   "fit_best": 0.668,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 11,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4309566818",
+     "title": "Creating business value with process mining",
+     "year": 2022,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3005137168",
+     "title": "Using Process Mining to Support Theorizing About Change in Organizations",
+     "year": 2020,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4298125832",
+     "title": "Keeping pace with the digital age: Envisioning information systems research as a platform",
+     "year": 2022,
+     "sim": 0.774
+    }
+   ]
+  },
+  {
+   "id": "A5079161259",
+   "name": "Aleksi Aaltonen",
+   "institution": "Stevens Institute of Technology",
+   "fit": {
+    "a1": 0.569,
+    "a2": 0.413,
+    "a3": 0.665,
+    "a4": 0.448
+   },
+   "fit_best": 0.665,
+   "aspects_covered": [
+    "a3",
+    "a1",
+    "a4",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 9,
+    "last_author_share": 0.24,
+    "supervises": 0,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3043640413",
+     "title": "Data and value",
+     "year": 2020,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3177315891",
+     "title": "The Making of Data Commodities: Data Analytics as an Embedded Process",
+     "year": 2021,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4376253946",
+     "title": "Strategizing with data: data-based innovations and complementarities",
+     "year": 2023,
+     "sim": 0.746
+    }
+   ]
+  },
+  {
+   "id": "A5087937395",
+   "name": "Lucy Ellen Lwakatare",
+   "institution": "University of Helsinki",
+   "fit": {
+    "a2": 0.665
+   },
+   "fit_best": 0.665,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 2,
+    "last_author_share": 0.22,
+    "supervises": 1,
+    "orcid_title": "PostDoc",
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4281909185",
+     "title": "Practices and Infrastructures for Machine Learning Systems: An Interview Study in Finnish Organizations",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4213291186",
+     "title": "Practices and Infrastructures for ML Systems -- An Interview Study",
+     "year": 2021,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3135013032",
+     "title": "On the Experiences of Adopting Automated Data Validation in an Industrial Machine Learning Project",
+     "year": 2021,
+     "sim": 0.764
+    }
+   ]
+  },
+  {
+   "id": "A5013752973",
+   "name": "Luisa Pumplun",
+   "institution": "Merck KGaA, Darmstadt (Germany)",
+   "fit": {
+    "a2": 0.651
+   },
+   "fit_best": 0.651,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 5,
+    "last_author_share": 0.29,
+    "supervises": 2,
+    "orcid_title": "Go Global - Data & Digital (Data Science)",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3168414461",
+     "title": "Coordinating Human and Machine Learning for Effective Organizational Learning",
+     "year": 2021,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4385847683",
+     "title": "Machine learning advice in managerial decision-making: The overlooked role of decision makers’ advice utilization",
+     "year": 2023,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3127922638",
+     "title": "Machine Learning Systems in Clinics – How Mature Is the Adoption Process in Medical Diagnostics?",
+     "year": 2021,
+     "sim": 0.726
+    }
+   ]
+  },
+  {
+   "id": "A5057037559",
+   "name": "Thomas Grisold",
+   "institution": "Vienna University of Economics and Business",
+   "fit": {
+    "a1": 0.651,
+    "a2": 0.44,
+    "a3": 0.506,
+    "a4": 0.554
+   },
+   "fit_best": 0.651,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a3",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 36,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4402835988",
+     "title": "A Context Framework for Sense-making of Process Mining Results",
+     "year": 2024,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4298125832",
+     "title": "Keeping pace with the digital age: Envisioning information systems research as a platform",
+     "year": 2022,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7137638720",
+     "title": "Supplementary material for “Idea generation in exploitative and explorative business process redesign techniques”",
+     "year": 2024,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
+   "id": "A5079952100",
+   "name": "Cristina Alaimo",
+   "institution": "École Supérieure des Sciences Économiques et Commerciales",
+   "fit": {
+    "a1": 0.565,
+    "a2": 0.432,
+    "a3": 0.651,
+    "a4": 0.408
+   },
+   "fit_best": 0.651,
+   "aspects_covered": [
+    "a3",
+    "a1",
+    "a2",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 9,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": "Full Professor",
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3043640413",
+     "title": "Data and value",
+     "year": 2020,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3177315891",
+     "title": "The Making of Data Commodities: Data Analytics as an Embedded Process",
+     "year": 2021,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4376253946",
+     "title": "Strategizing with data: data-based innovations and complementarities",
+     "year": 2023,
+     "sim": 0.741
+    }
+   ]
+  },
+  {
+   "id": "A5088509282",
+   "name": "Jannis Kallinikos",
+   "institution": "Libera Università Internazionale degli Studi Sociali Guido Carli",
+   "fit": {
+    "a1": 0.537,
+    "a2": 0.414,
+    "a3": 0.646
+   },
+   "fit_best": 0.646,
+   "aspects_covered": [
+    "a3",
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1984,
+    "career_years": 40,
+    "recent_papers": 4,
+    "last_author_share": 0.36,
+    "supervises": 0,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3043640413",
+     "title": "Data and value",
+     "year": 2020,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3177315891",
+     "title": "The Making of Data Commodities: Data Analytics as an Embedded Process",
+     "year": 2021,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3030918247",
+     "title": "Managing by Data: Algorithmic Categories and Organizing",
+     "year": 2020,
+     "sim": 0.74
+    }
+   ]
+  },
+  {
+   "id": "A5102972862",
+   "name": "Christopher Collins",
+   "institution": "Ollscoil na Gaillimhe – University of Galway",
+   "fit": {
+    "a4": 0.634
+   },
+   "fit_best": 0.634,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3178738300",
+     "title": "Artificial intelligence in information systems research: A systematic literature review and research agenda",
+     "year": 2021,
+     "sim": 0.789
+    }
+   ]
+  },
+  {
+   "id": "A5021852257",
+   "name": "Fleur Deken",
+   "institution": "Vrije Universiteit Amsterdam",
+   "fit": {
+    "a1": 0.631,
+    "a2": 0.49,
+    "a3": 0.597,
+    "a4": 0.44
+   },
+   "fit_best": 0.631,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a2",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 13,
+    "last_author_share": 0.09,
+    "supervises": 2,
+    "orcid_title": "Full Professor and University Research Chair",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385211240",
+     "title": "Experimenting with Data: How Data Shape, Direct, and Sustain Attention Across Managerial Levels",
+     "year": 2023,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4311031257",
+     "title": "Resourcing with data: Unpacking the process of creating data-driven value propositions",
+     "year": 2022,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4367399340",
+     "title": "Another pathway to complementarity: How users and intermediaries identify and create new combinations in innovation ecosystems",
+     "year": 2023,
+     "sim": 0.734
+    }
+   ]
+  },
+  {
+   "id": "A5037324562",
+   "name": "Jerome Geyer‐Klingeberg",
+   "institution": "University of Augsburg",
+   "fit": {
+    "a1": 0.631,
+    "a2": 0.418,
+    "a3": 0.515
+   },
+   "fit_best": 0.631,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 3,
+    "last_author_share": 0.12,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4309566818",
+     "title": "Creating business value with process mining",
+     "year": 2022,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3135823317",
+     "title": "Co-innovation in a University-Industry Partnership: A Case Study in the Field of Process Mining.",
+     "year": 2020,
+     "sim": 0.712
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3206644879",
+     "title": "The Potential of Technology-Mediated Learning Processes: A Taxonomy and Research Agenda for Educational Process Mining",
+     "year": 2021,
+     "sim": 0.712
+    }
+   ]
+  },
+  {
+   "id": "A5062764959",
+   "name": "Jan Mendling",
+   "institution": "Vienna University of Economics and Business",
+   "fit": {
+    "a1": 0.63,
+    "a3": 0.482,
+    "a4": 0.402
+   },
+   "fit_best": 0.63,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 50,
+    "last_author_share": 0.39,
+    "supervises": 10,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4402835988",
+     "title": "A Context Framework for Sense-making of Process Mining Results",
+     "year": 2024,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4401335658",
+     "title": "Idea generation in exploitative and explorative business process redesign techniques",
+     "year": 2024,
+     "sim": 0.744
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4387403120",
+     "title": "Generating impactful situated explanations through digital trace data",
+     "year": 2023,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
+   "id": "A5022815448",
+   "name": "Mojtaba Talafidaryani",
+   "institution": "University of Tehran",
+   "fit": {
+    "a1": 0.593,
+    "a4": 0.62
+   },
+   "fit_best": 0.62,
+   "aspects_covered": [
+    "a4",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 6,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 21,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3047702789",
+     "title": "A text mining-based review of the literature on dynamic capabilities perspective in information systems research",
+     "year": 2020,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402750096",
+     "title": "Recognizing the ideal patterns of strategic flexibility, IT strategy and business performance: a cluster analysis approach",
+     "year": 2024,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4317042338",
+     "title": "Tracing the evolution of digitalisation research in business and management fields: Bibliometric analysis, topic modelling and deep learning trend forecasting",
+     "year": 2023,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5042260991",
+   "name": "Jukka K. Nurminen",
+   "institution": "University of Helsinki",
+   "fit": {
+    "a2": 0.614
+   },
+   "fit_best": 0.614,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 29,
+    "last_author_share": 0.49,
+    "supervises": 13,
+    "orcid_title": null,
+    "note": "possible merged profile: 3 paper(s) in 1988-1989, then none until 2001; career counted from 2001"
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4281909185",
+     "title": "Practices and Infrastructures for Machine Learning Systems: An Interview Study in Finnish Organizations",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3120727620",
+     "title": "Is Machine Learning Software Just Software: A Maintainability View",
+     "year": 2021,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4390485977",
+     "title": "Autonomously Adaptive Machine Learning Systems: Experimentation-Driven Open-Source Pipeline",
+     "year": 2023,
+     "sim": 0.725
+    }
+   ]
+  },
+  {
+   "id": "A5036867005",
+   "name": "Jin P. Gerlach",
+   "institution": "University of Passau",
+   "fit": {
+    "a2": 0.612
+   },
+   "fit_best": 0.612,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3168414461",
+     "title": "Coordinating Human and Machine Learning for Effective Organizational Learning",
+     "year": 2021,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4385847683",
+     "title": "Machine learning advice in managerial decision-making: The overlooked role of decision makers’ advice utilization",
+     "year": 2023,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3213325471",
+     "title": "Overcoming the Single-IS Paradigm in Individual-Level IS Research",
+     "year": 2021,
+     "sim": 0.677
+    }
+   ]
+  },
+  {
+   "id": "A5032192522",
+   "name": "Jan vom Brocke",
+   "institution": "University of Liechtenstein",
+   "fit": {
+    "a1": 0.605,
+    "a3": 0.478,
+    "a4": 0.446
+   },
+   "fit_best": 0.605,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 43,
+    "last_author_share": 0.54,
+    "supervises": 18,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4402835988",
+     "title": "A Context Framework for Sense-making of Process Mining Results",
+     "year": 2024,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4403436717",
+     "title": "On the Pivotal Role of Data in Sustainability Transformations: Challenges and Opportunities",
+     "year": 2024,
+     "sim": 0.741
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4318477744",
+     "title": "Clinical research from information systems practice",
+     "year": 2023,
+     "sim": 0.746
+    }
+   ]
+  },
+  {
+   "id": "A5075930949",
+   "name": "Guido Schryen",
+   "institution": "Paderborn University",
+   "fit": {
+    "a1": 0.401,
+    "a4": 0.583
+   },
+   "fit_best": 0.583,
+   "aspects_covered": [
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 26,
+    "recent_papers": 15,
+    "last_author_share": 0.43,
+    "supervises": 4,
+    "orcid_title": "Head of Chair of Management Information Systems and Operations Research",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W2966468537",
+     "title": "A Knowledge Development Perspective on Literature Reviews: Validation of a new Typology in the IS Field",
+     "year": 2021,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W2996953056",
+     "title": "Integrating management science into the HPC research ecosystem",
+     "year": 2020,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3049349282",
+     "title": "Exploring the Scientific Impact of Information Systems Design Science Research",
+     "year": 2021,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5026257919",
+   "name": "Gerit Wagner",
+   "institution": "University of Minnesota",
+   "fit": {
+    "a4": 0.581
+   },
+   "fit_best": 0.581,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 7,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W2966468537",
+     "title": "A Knowledge Development Perspective on Literature Reviews: Validation of a new Typology in the IS Field",
+     "year": 2021,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3049349282",
+     "title": "Exploring the Scientific Impact of Information Systems Design Science Research",
+     "year": 2021,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W2963363694",
+     "title": "Which factors affect the scientific impact of review papers in IS research? A scientometric study",
+     "year": 2021,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5034486788",
+   "name": "Qinjian Yuan",
+   "institution": "Nanjing University",
+   "fit": {
+    "a4": 0.581
+   },
+   "fit_best": 0.581,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 9,
+    "last_author_share": 0.71,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3211754272",
+     "title": "Seven Important Theories in Information Management and Information System Empirical Research: A Systematic Review and Future Directions",
+     "year": 2021,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4223575061",
+     "title": "Seven important theories in information system empirical research: A systematic review and future directions",
+     "year": 2022,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4311492968",
+     "title": "Six important theories in information behaviour research: a systematic review and future directions",
+     "year": 2022,
+     "sim": 0.756
+    }
+   ]
+  },
+  {
+   "id": "A5004765736",
+   "name": "Chuanhui Wu",
+   "institution": "Jilin University",
+   "fit": {
+    "a4": 0.567
+   },
+   "fit_best": 0.567,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 9,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3211754272",
+     "title": "Seven Important Theories in Information Management and Information System Empirical Research: A Systematic Review and Future Directions",
+     "year": 2021,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4223575061",
+     "title": "Seven important theories in information system empirical research: A systematic review and future directions",
+     "year": 2022,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4224935446",
+     "title": "Twenty important theories and applications of empirical research on IS",
+     "year": 2022,
+     "sim": 0.739
+    }
+   ]
+  },
+  {
+   "id": "A5083528596",
+   "name": "Denis Dennehy",
+   "institution": "Swansea University",
+   "fit": {
+    "a1": 0.505,
+    "a2": 0.567,
+    "a4": 0.443
+   },
+   "fit_best": 0.567,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 35,
+    "last_author_share": 0.36,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4294662149",
+     "title": "Artificial Intelligence Ambidexterity, Adaptive Transformation Capability, and Their Impact on Performance Under Tumultuous Times",
+     "year": 2022,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4379531011",
+     "title": "A process framework for big data research: social network analysis using design science",
+     "year": 2023,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4283584734",
+     "title": "Time is of the essence: a systematic literature review of temporality in information systems development research",
+     "year": 2022,
+     "sim": 0.756
+    }
+   ]
+  },
+  {
+   "id": "A5112607131",
+   "name": "Shijing Huang",
+   "institution": "Nanjing University of Posts and Telecommunications",
+   "fit": {
+    "a4": 0.567
+   },
+   "fit_best": 0.567,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 4,
+    "last_author_share": 0.12,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3211754272",
+     "title": "Seven Important Theories in Information Management and Information System Empirical Research: A Systematic Review and Future Directions",
+     "year": 2021,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4223575061",
+     "title": "Seven important theories in information system empirical research: A systematic review and future directions",
+     "year": 2022,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4224935446",
+     "title": "Twenty important theories and applications of empirical research on IS",
+     "year": 2022,
+     "sim": 0.739
+    }
+   ]
+  },
+  {
+   "id": "A5035512658",
+   "name": "Guy Paré",
+   "institution": "HEC Montréal",
+   "fit": {
+    "a1": 0.41,
+    "a4": 0.541
+   },
+   "fit_best": 0.541,
+   "aspects_covered": [
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1992,
+    "career_years": 32,
+    "recent_papers": 27,
+    "last_author_share": 0.39,
+    "supervises": 3,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W2966468537",
+     "title": "A Knowledge Development Perspective on Literature Reviews: Validation of a new Typology in the IS Field",
+     "year": 2021,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389775582",
+     "title": "Richness of IT Use Operationalization: A Conceptual Replication",
+     "year": 2023,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W2963363694",
+     "title": "Which factors affect the scientific impact of review papers in IS research? A scientometric study",
+     "year": 2021,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5023464443",
+   "name": "Frans Feldberg",
+   "institution": "Vrije Universiteit Amsterdam",
+   "fit": {
+    "a1": 0.537,
+    "a2": 0.466,
+    "a3": 0.529
+   },
+   "fit_best": 0.537,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 5,
+    "last_author_share": 0.86,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4311031257",
+     "title": "Resourcing with data: Unpacking the process of creating data-driven value propositions",
+     "year": 2022,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3200069675",
+     "title": "Value Creation through Recombination in Ecosystems: The Role of Users in the Smart Home Industry",
+     "year": 2021,
+     "sim": 0.732
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4367399340",
+     "title": "Another pathway to complementarity: How users and intermediaries identify and create new combinations in innovation ecosystems",
+     "year": 2023,
+     "sim": 0.734
+    }
+   ]
+  },
+  {
+   "id": "A5036400734",
+   "name": "Mohammad Hosein Rezazade Mehrizi",
+   "institution": "Vrije Universiteit Amsterdam",
+   "fit": {
+    "a1": 0.534,
+    "a2": 0.468,
+    "a3": 0.468,
+    "a4": 0.4
+   },
+   "fit_best": 0.534,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 12,
+    "last_author_share": 0.11,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4311031257",
+     "title": "Resourcing with data: Unpacking the process of creating data-driven value propositions",
+     "year": 2022,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3216877984",
+     "title": "How Do Organizations Learn from Information System Incidents? A Synthesis of the Past, Present, and Future",
+     "year": 2022,
+     "sim": 0.748
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3119674190",
+     "title": "Understanding Information Systems Complexity: A systematic Literature Review",
+     "year": 2020,
+     "sim": 0.671
+    }
+   ]
+  },
+  {
+   "id": "A5039252960",
+   "name": "Armin Heinzl",
+   "institution": "University of Mannheim",
+   "fit": {
+    "a1": 0.407,
+    "a2": 0.401
+   },
+   "fit_best": 0.407,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1992,
+    "career_years": 32,
+    "recent_papers": 27,
+    "last_author_share": 0.56,
+    "supervises": 10,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4387097510",
+     "title": "Artificial intelligence: how leading companies define use cases, scale-up utilization, and realize value",
+     "year": 2023,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4399050115",
+     "title": "Theorie und Technologie der Wirtschaftsinformatik",
+     "year": 2024,
+     "sim": 0.711
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399049770",
+     "title": "Wirtschaftsinformatik: Einführung und Grundlegung",
+     "year": 2024,
+     "sim": 0.721
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5030180114": 13,
+  "A5061170560": 27,
+  "A5039252960": 38
+ },
+ "n_close": 75
+}

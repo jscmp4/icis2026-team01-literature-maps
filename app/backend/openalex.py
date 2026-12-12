@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
+import threading
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -26,6 +28,7 @@ from . import config
 
 BASE = "https://api.openalex.org"
 SEMANTIC_INTERVAL_S = 1.05  # semantic search: 1 request per second (measured 12 Dec 2026)
+SEMANTIC_MAX_CHARS = 1500   # search.semantic refuses longer text with HTTP 400 (eval session, 12 Dec)
 OTHER_INTERVAL_S = 0.12
 
 
@@ -35,6 +38,32 @@ class CacheMiss(RuntimeError):
 
 class BudgetError(RuntimeError):
     """OpenAlex refused the request because the daily budget is spent."""
+
+
+class OpenAlexError(RuntimeError):
+    """OpenAlex answered with an error. The message never contains the API key."""
+
+
+_KEY_RE = re.compile(r"(api_key=)[^&\s'\"]+")
+
+
+def scrub(text: str) -> str:
+    """Remove api_key values from a URL or an error message, and any configured key verbatim."""
+    out = _KEY_RE.sub(r"\1***", str(text))
+    for secret in (config.OPENALEX_API_KEY, config.env("OPENROUTER_API_KEY"),
+                   config.ANTHROPIC_API_KEY):
+        if secret and len(secret) >= 8:
+            out = out.replace(secret, "***")
+    return out
+
+
+def cut_text(text: str, limit: int) -> str:
+    """Cut to at most `limit` characters, on a word boundary when one is near."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    space = cut.rfind(" ")
+    return cut[:space] if space > limit * 0.8 else cut
 
 
 @dataclass
@@ -87,6 +116,7 @@ class OpenAlex:
         self._client = httpx.Client(base_url=BASE, timeout=timeout,
                                     headers={"User-Agent": "icis2026-team01-scholar-finder"})
         self._last_call = {"semantic": 0.0, "other": 0.0}
+        self._pace_lock = threading.Lock()   # lets several threads share one client
 
     # ---- low level -------------------------------------------------------------------
     @staticmethod
@@ -118,7 +148,7 @@ class OpenAlex:
         record = {"path": path, "params": {k: v for k, v in params.items()},
                   "fetched": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                   "cost_usd": cost, "body": body}
-        tmp = cp.with_suffix(".tmp")
+        tmp = cp.with_suffix(f".{threading.get_ident()}.tmp")
         tmp.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
         tmp.replace(cp)
         return body
@@ -126,11 +156,12 @@ class OpenAlex:
     def _fetch(self, path: str, params: dict[str, Any], kind: str) -> tuple[dict, float]:
         interval = SEMANTIC_INTERVAL_S if kind == "semantic" else OTHER_INTERVAL_S
         for attempt in range(6):
-            wait = self._last_call[kind] + interval - time.monotonic()
-            if wait > 0:
-                time.sleep(wait)
-                self.ledger.seconds_waiting += wait
-            self._last_call[kind] = time.monotonic()
+            with self._pace_lock:   # reserve the next start slot; requests may then overlap
+                wait = self._last_call[kind] + interval - time.monotonic()
+                if wait > 0:
+                    time.sleep(wait)
+                    self.ledger.seconds_waiting += wait
+                self._last_call[kind] = time.monotonic()
             try:
                 r = self._client.get(path, params=params)
             except httpx.TransportError:
@@ -148,7 +179,9 @@ class OpenAlex:
             if r.status_code >= 500:
                 time.sleep(2 ** attempt)
                 continue
-            r.raise_for_status()
+            if r.status_code >= 400:   # not raise_for_status(): its message holds the key
+                raise OpenAlexError(f"OpenAlex HTTP {r.status_code} on {path}: "
+                                    f"{scrub(r.text[:300])}")
             cost = float(r.headers.get("X-RateLimit-Cost-USD") or 0)
             self.ledger.cost_usd += cost
             return r.json(), cost
@@ -166,9 +199,9 @@ class OpenAlex:
     # ---- endpoints -------------------------------------------------------------------
     def semantic_search(self, text: str, per_page: int = 50, filter: str | None = None,
                         select: str | None = None) -> list[dict]:
-        """Closest works to `text` (embedding search, at most 50 out, text cut to 2,000 chars).
+        """Closest works to `text` (embedding search, at most 50 out, text cut to 1,500 chars).
         Each work carries `relevance_score`. Costs $0.001 per uncached call."""
-        body = self.get("/works", {"search.semantic": text[:2000], "per_page": min(per_page, 50),
+        body = self.get("/works", {"search.semantic": cut_text(text, SEMANTIC_MAX_CHARS), "per_page": min(per_page, 50),
                                    "filter": filter, "select": select}, kind="semantic")
         return body.get("results", [])
 

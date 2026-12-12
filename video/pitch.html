@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch video</title>
+<!--
+  Pitch video: motion graphics for the parts before and after the app demo.
+  Everything is drawn from the clock T, so render.mjs can step it frame by frame.
+  Keys: Space play/pause · → next beat · ← previous beat · M hold each beat until → ·
+        P prompter · C captions · R record voice · S script · Home restart.
+  Narration and timings: SCRIPT below. Product name and evaluation numbers: CFG below.
+-->
+<style>
+:root{
+ --bg:#f6f6f3;--card:#fff;--line:#e4e2da;--line2:#c9c7bd;--ink:#1d1d1b;--muted:#6b6a64;--accent:#0f766e;--accent-s:#e3f1ef;--soft:#eeede8;--bad:#a12c2c;--bad-s:#fbeaea;
+ --a1:#7F77DD;--a1s:#EEEDFE;--a1t:#3C3489;
+ --a2:#1D9E75;--a2s:#E1F5EE;--a2t:#085041;
+ --a3:#D85A30;--a3s:#FAECE7;--a3t:#712B13;
+ --a4:#378ADD;--a4s:#E6F1FB;--a4t:#0C447C;
+ --a5:#D4537E;--a5s:#FBEAF0;--a5t:#72243E;
+ --font:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b1b19;font-family:var(--font);color:var(--ink)}
+body.render{background:var(--bg);cursor:none}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;background:var(--bg);overflow:hidden;transform-origin:0 0}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+.abs{position:absolute}
+svg.full{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+svg *{transform-box:fill-box;transform-origin:center}
+.center{left:0;width:1920px;text-align:center}
+.card{background:var(--card);border:2px solid var(--line);border-radius:28px;box-shadow:0 10px 40px rgba(0,0,0,.05)}
+
+.kicker{font-size:32px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.huge{font-size:190px;font-weight:750;letter-spacing:-.035em;line-height:1}
+.lead{font-size:62px;font-weight:500;line-height:1.2}
+.h1{font-size:78px;font-weight:720;letter-spacing:-.015em;line-height:1.12}
+.sub{font-size:38px;color:var(--muted);line-height:1.35}
+.big{font-size:84px;font-weight:720;line-height:1.1}
+
+/* hook */
+.months{display:flex;gap:12px}
+.m{width:52px;height:52px;border-radius:11px;border:3px solid var(--line2);position:relative}
+.m::after{content:"";position:absolute;inset:-3px;border-radius:11px;background:var(--ink);opacity:var(--p,0)}
+.tag{display:inline-block;font-size:62px;font-weight:650;padding:8px 36px 14px;border-radius:999px;background:var(--s);color:var(--t);border:3px solid var(--c)}
+.and{font-size:62px;color:var(--muted)}
+
+/* search */
+.search{height:100px;background:#fff;border:2px solid var(--line);border-radius:50px;display:flex;align-items:center;gap:24px;padding:0 44px;font-size:42px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.search svg{width:42px;height:42px;flex:none;stroke:var(--muted);fill:none;stroke-width:2.4}
+.vlabel{font-size:44px;font-weight:650}
+.venn{fill-opacity:.08;stroke-width:4}
+.qmark{font-size:150px;font-weight:800;color:var(--ink);line-height:1}
+.qring{fill:none;stroke:var(--ink);stroke-width:4;stroke-dasharray:14 12}
+.verdict{font-size:84px;font-weight:720}
+
+/* everyone */
+.role{width:370px;height:330px;padding:34px 32px;display:flex;flex-direction:column;gap:14px}
+.role .ic{width:104px;height:104px;border-radius:50%;background:var(--accent-s);display:grid;place-items:center;margin-bottom:8px}
+.role .ic svg{width:60px;height:60px;stroke:var(--accent);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.role b{font-size:42px;line-height:1.12}
+.role span{font-size:33px;color:var(--muted);line-height:1.25}
+.ask{left:310px;top:790px;width:1300px;height:150px;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:680;border:4px solid var(--accent);background:#fff;border-radius:26px;box-shadow:0 12px 44px rgba(15,118,110,.14)}
+.lnk0{fill:none;stroke:var(--line2);stroke-width:4;stroke-linecap:round}
+
+/* parts */
+.proj{left:260px;top:160px;width:1400px;padding:44px 56px;font-size:40px;line-height:1.6}
+.hl{background:linear-gradient(var(--c),var(--c)) no-repeat 0 0/calc(var(--p,0)*100%) 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:6px;padding:0 4px;margin:0 -4px}
+.chips{display:flex;flex-wrap:wrap;gap:20px}
+.chip{display:inline-flex;align-items:center;gap:14px;font-size:34px;font-weight:620;padding:10px 28px 13px 22px;border-radius:999px;background:var(--s);color:var(--t);border:2px solid var(--c)}
+.chip i,.achip i{width:18px;height:18px;border-radius:50%;background:var(--c);flex:none}
+
+/* engine */
+.colh{font-size:30px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.colh b{color:var(--accent);margin-right:12px}
+.achip{height:70px;width:420px;display:flex;align-items:center;gap:14px;padding:0 22px;border-radius:999px;font-size:29px;font-weight:620;background:var(--s);color:var(--t);border:2px solid var(--c);white-space:nowrap}
+.editb{font-size:24px;font-weight:700;color:#fff;background:var(--ink);border-radius:10px;padding:4px 12px 6px}
+.micro{font-size:28px;color:var(--muted);line-height:1.3}
+.lnk{fill:none;stroke-width:4;stroke-linecap:round}
+.lnk2{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-opacity:.75}
+.doc{fill:#fff;stroke-width:3}
+.docl{stroke:var(--line2);stroke-width:3;stroke-linecap:round}
+.face{fill:#fff;stroke:var(--line2);stroke-width:3}
+.fh{fill:var(--line2)}
+.ring{fill:none;stroke:var(--accent);stroke-width:6}
+.cell{fill:#fff;stroke:var(--line);stroke-width:2.5}
+.cell.on{stroke:none}
+.sumt{font-size:34px;font-weight:700;color:var(--accent)}
+
+/* line */
+.ul{background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 100%/calc(var(--p,0)*100%) 9px;padding-bottom:8px}
+.demo{font-size:44px;font-weight:650;color:var(--accent)}
+
+/* evidence */
+.blabel{font-size:38px;font-weight:620}
+.track{width:1200px;height:70px;border-radius:14px;background:var(--soft)}
+.fill{height:70px;border-radius:14px;transform-origin:left center}
+.fill.ours{background:var(--accent)}
+.fill.base{background:#a3a19a}
+.fill.tbd{background:repeating-linear-gradient(45deg,var(--bad-s) 0 16px,#fff 16px 32px);border:3px dashed var(--bad)}
+.bval{font-size:52px;font-weight:750;line-height:70px}
+.tbdtag{display:inline-block;font-size:30px;font-weight:800;letter-spacing:.08em;color:var(--bad);border:3px solid var(--bad);border-radius:10px;padding:0 12px;line-height:1.4;vertical-align:middle;background:#fff}
+
+/* rules */
+.rule{display:flex;align-items:center;gap:34px;font-size:50px;font-weight:560}
+.rule i{font-style:normal;width:72px;height:72px;flex:none;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:36px;font-weight:750}
+
+/* close */
+.name{font-size:150px;font-weight:780;letter-spacing:-.03em;line-height:1}
+.foot{font-size:32px;color:var(--muted)}
+
+/* captions burned into the stage (C key, or ?cap=1 when rendering) */
+#cap{position:absolute;left:210px;right:210px;bottom:46px;text-align:center;font-size:38px;line-height:1.35;color:#fff}
+#cap span{background:rgba(20,20,18,.8);padding:6px 18px;border-radius:10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* controls, outside the 1920×1080 stage; never rendered */
+#hud{position:fixed;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#111110;color:#d8d6cf;font:14px system-ui,sans-serif;z-index:10}
+#hud button,#hud select{background:#26261f;color:#e9e7e0;border:1px solid #3a3a33;border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+#hud button.on{background:#0f766e;border-color:#0f766e;color:#fff}
+#hud button.rec{background:#a12c2c;border-color:#a12c2c;color:#fff}
+#bar{flex:1;height:22px;position:relative;cursor:pointer;background:#26261f;border-radius:6px;overflow:hidden}
+#fillbar{position:absolute;left:0;top:0;bottom:0;background:#0f766e66}
+.tick{position:absolute;top:0;bottom:0;width:1px;background:#6b6a64}
+.tick.s{width:2px;background:#d8d6cf}
+.tick span{position:absolute;left:4px;top:3px;font-size:11px;color:#bdbbb3;white-space:nowrap}
+#time{min-width:96px;text-align:right;font-variant-numeric:tabular-nums}
+#prompter{position:fixed;left:0;right:0;bottom:52px;height:230px;background:#0b0b0a;color:#f2f0ea;padding:18px 40px;font:34px/1.35 system-ui,sans-serif;z-index:10;overflow:hidden}
+#prompter #pnow{font-size:40px;font-weight:600}
+#prompter #pnext{margin-top:14px;color:#8c8a83;font-size:28px}
+#prompter #pstat{position:absolute;right:16px;top:10px;font-size:14px;color:#8c8a83}
+.panel{position:fixed;right:16px;top:16px;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;background:#fff;color:#1d1d1b;border-radius:14px;padding:18px 20px;font:15px/1.45 system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.4);z-index:20}
+.panel h3{margin:0 0 8px;font-size:17px}
+.panel .sc{margin:12px 0 4px;font-weight:700;color:#0f766e}
+.panel .bt{display:flex;gap:10px;margin:3px 0}
+.panel .bt em{font-style:normal;color:#6b6a64;min-width:62px;font-variant-numeric:tabular-nums}
+.panel a,.panel button{margin-right:10px}
+body.render #hud,body.render #prompter,body.render .panel{display:none!important}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1. Hook -->
+<section class="scene" data-scene="hook">
+  <div class="abs kicker" style="left:216px;top:250px" data-at="0.1">One of us</div>
+  <div class="abs huge" style="left:204px;top:305px" data-at="0.4" data-d="0.9">Two years.</div>
+  <div class="abs months" id="months" style="left:216px;top:540px"></div>
+  <div class="abs lead" style="left:216px;top:680px" data-b="1" data-at="0">looking for one supervisor who knew</div>
+  <div class="abs" style="left:216px;top:780px;display:flex;gap:30px;align-items:center">
+    <span class="tag" style="--c:var(--a4);--s:var(--a4s);--t:var(--a4t)" data-b="1" data-at="1.3" data-fx="pop">computer science</span>
+    <span class="and" data-b="1" data-at="2.1" data-fx="fade">and</span>
+    <span class="tag" style="--c:var(--a3);--s:var(--a3s);--t:var(--a3t)" data-b="1" data-at="2.4" data-fx="pop">psychology</span>
+  </div>
+</section>
+
+<!-- 2. The search that failed -->
+<section class="scene" data-scene="search">
+  <div class="abs" style="left:0;top:0;width:1920px;height:1080px" data-ob="2" data-oo="0.12">
+    <div class="abs search" style="left:410px;top:90px;width:1100px" data-at="0.1" data-fx="fade">
+      <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+      <span data-at="0.4" data-d="1.4" data-fx="type">supervisor computer science psychology</span>
+    </div>
+    <svg class="full" id="venn">
+      <circle cx="770" cy="620" r="300" class="venn" style="fill:var(--a4);stroke:var(--a4)" data-at="1.5" data-fx="pop" data-d="0.7"/>
+      <circle cx="1150" cy="620" r="300" class="venn" style="fill:var(--a3);stroke:var(--a3)" data-at="1.7" data-fx="pop" data-d="0.7"/>
+      <circle cx="960" cy="620" r="92" class="qring" data-b="1" data-at="0.3" data-fx="pulse"/>
+    </svg>
+    <div class="abs vlabel" style="left:380px;top:270px;color:var(--a4t)" data-at="1.8" data-fx="fade">Computer science</div>
+    <div class="abs vlabel" style="left:1330px;top:270px;color:var(--a3t)" data-at="2.0" data-fx="fade">Psychology</div>
+    <div class="abs qmark" style="left:860px;top:546px;width:200px;text-align:center" data-b="1" data-at="0.1" data-fx="pop">?</div>
+    <div class="abs sub center" style="top:960px;color:var(--ink);font-size:48px;font-weight:600" data-b="1" data-at="1.0">Who works where the two meet?</div>
+  </div>
+  <div class="abs verdict center" style="top:470px" data-b="2" data-at="0.3">So the topic changed instead.</div>
+</section>
+
+<!-- 3. Not only students -->
+<section class="scene" data-scene="everyone">
+  <div class="abs h1" style="left:145px;top:130px" data-at="0.1">It isn't only students.</div>
+  <div class="abs card role" style="left:145px;top:300px" data-at="0.8">
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.2v4.8c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.8"/><path d="M22 9v6"/></svg></div>
+    <b>PhD student</b><span>needs a supervisor</span></div>
+  <div class="abs card role" style="left:565px;top:300px" data-b="1" data-at="0.2">
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="M9 12h8M9 16h8M9 8h3"/></svg></div>
+    <b>Author</b><span>suggests 4–5 reviewers</span></div>
+  <div class="abs card role" style="left:985px;top:300px" data-b="1" data-at="2.5">
+    <div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2"/><path d="M8.5 13l2.5 2.5 5-5"/></svg></div>
+    <b>Track chair or AE</b><span>has to find reviewers</span></div>
+  <div class="abs card role" style="left:1405px;top:300px" data-b="1" data-at="4.5">
+    <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.2c.5-.1 1-.2 1.4-.2 2.8 0 5 2.2 5 5"/></svg></div>
+    <b>Project lead</b><span>needs co-authors</span></div>
+  <svg class="full">
+    <path class="lnk0" d="M330 640 C 330 720, 960 700, 960 784" data-b="2" data-at="0.1" data-fx="draw"/>
+    <path class="lnk0" d="M750 640 C 750 720, 960 700, 960 784" data-b="2" data-at="0.2" data-fx="draw"/>
+    <path class="lnk0" d="M1170 640 C 1170 720, 960 700, 960 784" data-b="2" data-at="0.3" data-fx="draw"/>
+    <path class="lnk0" d="M1590 640 C 1590 720, 960 700, 960 784" data-b="2" data-at="0.4" data-fx="draw"/>
+  </svg>
+  <div class="abs ask" data-b="2" data-at="0.9" data-fx="pop">Who already works on each part of my project?</div>
+</section>
+
+<!-- 4. A project has parts -->
+<section class="scene" data-scene="parts">
+  <div class="abs kicker" style="left:262px;top:92px" data-at="0.1">One project, in a few sentences</div>
+  <div class="abs card proj" data-at="0.5">We study how nurses on hospital wards use a
+    <span class="hl" style="--c:color-mix(in srgb,var(--a1) 30%,#fff)" data-b="1" data-at="1.1" data-d="0.8" data-fx="var">generative-AI assistant that drafts their shift handover notes</span>
+    from the electronic health record. Drawing on
+    <span class="hl" style="--c:color-mix(in srgb,var(--a2) 30%,#fff)" data-b="1" data-at="2.8" data-d="0.7" data-fx="var">algorithm aversion and automation bias</span>,
+    we ask when nurses accept, edit or reject the drafts. We combine log data from three hospitals with a
+    <span class="hl" style="--c:color-mix(in srgb,var(--a3) 30%,#fff)" data-b="1" data-at="4.1" data-d="0.8" data-fx="var">staggered difference-in-differences design</span>
+    to estimate effects on documentation time and
+    <span class="hl" style="--c:color-mix(in srgb,var(--a4) 30%,#fff)" data-b="1" data-at="6.0" data-d="0.5" data-fx="var">handover errors</span>.
+    Interviews then explore how the assistant affects nurses’
+    <span class="hl" style="--c:color-mix(in srgb,var(--a5) 30%,#fff)" data-b="1" data-at="7.3" data-d="0.7" data-fx="var">sense of professional identity</span>.</div>
+  <div class="abs chips" style="left:260px;top:800px;width:1420px">
+    <span class="chip" style="--c:var(--a1);--s:var(--a1s);--t:var(--a1t)" data-b="1" data-at="1.4" data-fx="pop"><i></i>Clinical documentation AI</span>
+    <span class="chip" style="--c:var(--a2);--s:var(--a2s);--t:var(--a2t)" data-b="1" data-at="3.0" data-fx="pop"><i></i>Algorithm aversion</span>
+    <span class="chip" style="--c:var(--a3);--s:var(--a3s);--t:var(--a3t)" data-b="1" data-at="4.4" data-fx="pop"><i></i>Staggered difference-in-differences</span>
+    <span class="chip" style="--c:var(--a4);--s:var(--a4s);--t:var(--a4t)" data-b="1" data-at="6.2" data-fx="pop"><i></i>Patient handover safety</span>
+    <span class="chip" style="--c:var(--a5);--s:var(--a5s);--t:var(--a5t)" data-b="1" data-at="7.6" data-fx="pop"><i></i>Nursing professional identity</span>
+  </div>
+</section>
+
+<!-- 5. The engine: aspects → papers → people → team (built by buildEngine) -->
+<section class="scene" data-scene="engine"></section>
+
+<!-- 6. The one line, then the demo -->
+<section class="scene" data-scene="line">
+  <div class="abs h1 center" style="top:320px" data-at="0.1">Describe your project.</div>
+  <div class="abs h1 center" style="top:440px" data-at="1.4">We show you who already works on each part of it,</div>
+  <div class="abs h1 center" style="top:560px" data-at="3.4">with <span class="ul" data-at="4.3" data-d="0.9" data-fx="var">the papers to prove it.</span></div>
+  <div class="abs demo center" style="top:790px" data-b="1" data-at="0.1">The demo &nbsp;→</div>
+</section>
+
+<!-- 7. Does it work? (built by buildEvidence from CFG.eval) -->
+<section class="scene" data-scene="evidence"></section>
+
+<!-- 8. Rules -->
+<section class="scene" data-scene="rules">
+  <div class="abs h1" style="left:260px;top:120px" data-at="0.1">Rules we hold to</div>
+  <div class="abs rule" style="left:260px;top:290px" data-b="1" data-at="0" data-fx="left"><i>1</i><span>Every name shows its evidence: the papers behind it.</span></div>
+  <div class="abs rule" style="left:260px;top:410px" data-b="2" data-at="0" data-fx="left"><i>2</i><span>Fit decides the order. Citations barely count.</span></div>
+  <div class="abs rule" style="left:260px;top:530px" data-b="3" data-at="0" data-fx="left"><i>3</i><span>Seniority and conflicts filter. They never score.</span></div>
+  <div class="abs rule" style="left:260px;top:650px" data-b="4" data-at="0" data-fx="left"><i>4</i><span>We never rate a person’s quality.</span></div>
+  <div class="abs rule" style="left:260px;top:770px" data-b="5" data-at="0" data-fx="left"><i>5</i><span>Public bibliographic data only. No contact details.</span></div>
+</section>
+
+<!-- 9. Close -->
+<section class="scene" data-scene="close">
+  <div class="abs kicker center" style="top:330px" data-at="0.1" data-ob="1">For AIS</div>
+  <div class="abs h1 center" style="top:400px" data-at="0.5" data-ob="1">Track chairs could assign reviewers</div>
+  <div class="abs h1 center" style="top:500px" data-at="1.6" data-ob="1">to every part of a submission, on open data.</div>
+  <div class="abs name center" style="top:330px" data-b="1" data-at="0.4" data-fx="pop" id="cname"></div>
+  <div class="abs lead center" style="top:530px;color:var(--muted)" data-b="1" data-at="1.2">Describe your project. See who already works on each part of it.</div>
+  <div class="abs foot center" style="top:900px" data-b="1" data-at="2.0" data-fx="fade" id="cfoot"></div>
+</section>
+
+<div id="cap" hidden><span></span></div>
+</div>
+
+<div id="prompter" hidden><div id="pstat"></div><div id="pnow"></div><div id="pnext"></div></div>
+<div id="hud">
+  <select id="part" title="Which part to play">
+    <option value="all">All scenes</option>
+    <option value="intro">Intro (before the demo)</option>
+    <option value="outro">Outro (after the demo)</option>
+  </select>
+  <button id="bprev" title="Previous beat (←)">⏮</button>
+  <button id="bplay" title="Play / pause (Space)">▶</button>
+  <button id="bnext" title="Next beat (→)">⏭</button>
+  <div id="bar"><div id="fillbar"></div><div id="ticks"></div></div>
+  <span id="time">0:00 / 0:00</span>
+  <button id="bman" title="Hold each beat until you press → (M)">Manual</button>
+  <button id="bpr" title="Prompter (P)">Prompter</button>
+  <button id="bcap" title="Captions (C)">CC</button>
+  <button id="bscript" title="Script and timings (S)">Script</button>
+  <button id="brec" title="Record voice: hold each beat until →, save voice + timings (R)">● Record voice</button>
+</div>
+<div class="panel" id="outp" hidden></div>
+<div class="panel" id="scriptp" hidden></div>
+
+<script>
+/* ---------- settings the team fills in ---------- */
+const CFG = {
+  name: 'Scholar finder',                       // product name: still open
+  team: 'Team 01 · Literature maps',
+  event: 'ICIS 2026 Hackathon · Lisbon',
+  repo: '',                                     // e.g. github.com/org/repo, shown in the last frame
+  eval: { n: null, k: 10, ours: null, base: null } // tonight's numbers; null shows a red TBD on screen
+};
+const EV = CFG.eval, ph = (x, p) => x == null ? p : x;
+
+/* ---------- narration: one entry per beat. dur = default seconds (a voice recording replaces them) ---------- */
+const SCRIPT = {
+  hook: [
+    { dur: 4.5, say: 'One of us spent two years looking for a PhD supervisor.' },
+    { dur: 4.8, say: 'Someone who knew both computer science and psychology.' }],
+  search: [
+    { dur: 5.0, say: 'Search tools found plenty of experts in each field.' },
+    { dur: 4.5, say: 'None of them could tell us who works where the two meet.' },
+    { dur: 3.5, say: 'In the end, the topic changed instead.' }],
+  everyone: [
+    { dur: 3.0, say: 'And it isn’t only students.' },
+    { dur: 7.0, say: 'An author has to suggest four or five reviewers. A track chair has to find them. A project lead needs co-authors.' },
+    { dur: 5.5, say: 'They all start from the same question: who already works on each part of my project?' }],
+  parts: [
+    { dur: 5.5, say: 'And a project is rarely just two fields. Even inside one discipline, it has parts that need different experts.' },
+    { dur: 9.5, say: 'This one has five: an AI that drafts clinical notes, algorithm aversion, staggered difference-in-differences, handover safety, and nurses’ professional identity.' }],
+  engine: [
+    { dur: 4.5, say: 'So: describe your project, and we split it into aspects. You can edit them.' },
+    { dur: 4.0, say: 'For each aspect, we find the closest recent papers.' },
+    { dur: 5.0, say: 'Then we rank the people who wrote them, by how close their own recent work is.' },
+    { dur: 4.5, say: 'And we find a small team that covers every aspect.' }],
+  line: [
+    { dur: 6.0, say: 'Describe your project, and we show you who already works on each part of it, with the papers to prove it.' },
+    { dur: 2.5, say: 'Let’s see it.' }],
+  evidence: [
+    { dur: 6.5, say: `Does it work? We took ${ph(EV.n, '[N]')} recent IS papers, searched only the work published before each one, and asked: are the real authors in our top ${EV.k}?` },
+    { dur: 7.0, say: `Our ranking found them ${ph(EV.ours, '[X]')} percent of the time. Counting keyword matches found ${ph(EV.base, '[Y]')} percent. The misses are in our brief.` }],
+  rules: [
+    { dur: 2.5, say: 'A few rules we hold to.' },
+    { dur: 3.0, say: 'Every name comes with the papers behind it.' },
+    { dur: 3.0, say: 'Fit decides the order. Citations barely count.' },
+    { dur: 3.0, say: 'Seniority and conflicts only filter. They never score.' },
+    { dur: 2.5, say: 'We never rate a person.' },
+    { dur: 3.0, say: 'And we use public bibliographic data only.' }],
+  close: [
+    { dur: 6.0, say: 'For AIS, the same engine could help track chairs assign reviewers to every part of a submission, on open data.' },
+    { dur: 5.0, say: `${CFG.name}. Describe your project, and see who already works on each part of it.` }]
+};
+const PARTS = { intro: ['hook', 'search', 'everyone', 'parts', 'engine', 'line'], outro: ['evidence', 'rules', 'close'] };
+PARTS.all = [...PARTS.intro, ...PARTS.outro];
+
+/* ---------- generated scene content ---------- */
+function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const face = r => `<circle r="${r}" class="face"/><circle cy="${(-r * .2).toFixed(1)}" r="${(r * .3).toFixed(1)}" class="fh"/><path d="M${(-r * .56).toFixed(1)} ${(r * .64).toFixed(1)} a${(r * .56).toFixed(1)} ${(r * .5).toFixed(1)} 0 0 1 ${(r * 1.12).toFixed(1)} 0z" class="fh"/>`;
+const ac = i => `--c:var(--a${i + 1});--s:var(--a${i + 1}s);--t:var(--a${i + 1}t)`;
+
+function buildHook() {
+  let h = '';
+  for (let i = 0; i < 24; i++) h += `<div class="m" data-at="${(1.0 + i * 0.12).toFixed(2)}" data-d="0.25" data-fx="var"></div>`;
+  document.getElementById('months').innerHTML = h;
+}
+
+function buildVenn() {
+  const A = { x: 770, y: 620, r: 300 }, B = { x: 1150, y: 620, r: 300 }, R = rng(7), dots = [];
+  const place = (C, O, col, n, t0) => {
+    let k = 0, guard = 0;
+    while (k < n && guard++ < 5000) {
+      const a = R() * Math.PI * 2, d = Math.sqrt(R()) * (C.r - 26), x = C.x + Math.cos(a) * d, y = C.y + Math.sin(a) * d;
+      if (Math.hypot(x - O.x, y - O.y) < O.r + 26) continue;
+      if (dots.some(p => Math.hypot(p.x - x, p.y - y) < 40)) continue;
+      dots.push({ x, y, col, at: t0 + k * 0.045 }); k++;
+    }
+  };
+  place(A, B, 'var(--a4)', 26, 2.1); place(B, A, 'var(--a3)', 26, 2.25);
+  document.getElementById('venn').insertAdjacentHTML('beforeend', dots.map(p =>
+    `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><circle r="12" fill="${p.col}" fill-opacity=".75" data-at="${p.at.toFixed(2)}" data-fx="pop"/></g>`).join(''));
+}
+
+function buildEngine() {
+  const sc = document.querySelector('[data-scene="engine"]');
+  const ROWS = [280, 400, 520, 640, 760];
+  const AS = ['Clinical documentation AI', 'Algorithm aversion', 'Staggered DiD', 'Handover safety', 'Professional identity'];
+  const F = [{ x: 1100, y: 340, r: [0, 1], team: 1 }, { x: 1290, y: 270, r: [0] }, { x: 1290, y: 420, r: [1] },
+             { x: 1100, y: 520, r: [2], team: 1 }, { x: 1290, y: 580, r: [2, 3] }, { x: 1100, y: 700, r: [3, 4], team: 1 }, { x: 1290, y: 775, r: [4] }];
+  let h = '', s = '';
+  [['1', 'Aspects', 120, 0], ['2', 'Papers', 640, 1], ['3', 'People', 1040, 2], ['4', 'Team', 1480, 3]].forEach(([n, t, x, b]) =>
+    h += `<div class="abs colh" style="left:${x}px;top:150px" data-b="${b}" data-at="0" data-fx="fade"><b>${n}</b>${t}</div>`);
+  AS.forEach((t, i) => h += `<div class="abs achip" style="left:120px;top:${ROWS[i] - 35}px;${ac(i)}" data-b="0" data-at="${(0.5 + i * 0.22).toFixed(2)}" data-fx="left"><i></i>${t}</div>`);
+  h += `<div class="abs editb" style="left:466px;top:${ROWS[2] - 62}px" data-b="0" data-at="2.7" data-fx="pop">✎ edit</div>`;
+  ROWS.forEach((y, i) => {
+    s += `<path class="lnk" d="M544 ${y} L634 ${y}" style="stroke:var(--a${i + 1})" data-b="1" data-at="${(0.1 + i * 0.3).toFixed(2)}" data-d="0.4" data-fx="draw"/>`;
+    for (let j = 0; j < 3; j++)
+      s += `<g transform="translate(${640 + j * 66} ${y - 30})"><g data-b="1" data-at="${(0.3 + i * 0.3 + j * 0.1).toFixed(2)}" data-fx="pop"><rect width="46" height="60" rx="6" class="doc" style="stroke:var(--a${i + 1})"/><path d="M10 17h26M10 28h26M10 39h17" class="docl"/></g></g>`;
+  });
+  F.forEach((f, k) => {
+    const dim = f.team ? '' : ' data-ob="3" data-oo="0.3"';
+    f.r.forEach((ri, m) => {
+      const y = ROWS[ri];
+      s += `<path class="lnk2" d="M824 ${y} C 950 ${y}, 960 ${f.y}, ${f.x - 44} ${f.y}" style="stroke:var(--a${ri + 1})" data-b="2" data-at="${(0.2 + k * 0.22 + m * 0.1).toFixed(2)}" data-d="0.5" data-fx="draw"${dim}/>`;
+    });
+    s += `<g transform="translate(${f.x} ${f.y})">${f.team ? `<circle r="50" class="ring" data-b="3" data-at="0.2" data-fx="pop"/>` : ''}<g data-b="2" data-at="${(0.5 + k * 0.22).toFixed(2)}" data-fx="pop"${dim}>${face(38)}${f.r.map((ri, m) => `<circle cx="${(m - (f.r.length - 1) / 2) * 20}" cy="68" r="7" fill="var(--a${ri + 1})"/>`).join('')}</g></g>`;
+  });
+  for (let i = 0; i < 5; i++) s += `<g transform="translate(${1590 + i * 50} 290)"><circle r="12" fill="var(--a${i + 1})" data-b="3" data-at="${(0.3 + i * 0.06).toFixed(2)}" data-fx="pop"/></g>`;
+  F.filter(f => f.team).forEach((f, r) => {
+    const y = 380 + r * 100;
+    s += `<g transform="translate(1515 ${y})"><g data-b="3" data-at="${(0.6 + r * 0.35).toFixed(2)}" data-fx="pop">${face(30)}</g></g>`;
+    for (let i = 0; i < 5; i++) {
+      const on = f.r.includes(i);
+      s += `<g transform="translate(${1590 + i * 50} ${y})"><rect x="-18" y="-18" width="36" height="36" rx="8" class="cell${on ? ' on' : ''}"${on ? ` style="fill:var(--a${i + 1})"` : ''} data-b="3" data-at="${(0.8 + r * 0.35 + i * 0.05).toFixed(2)}" data-fx="pop"/></g>`;
+    }
+  });
+  h += `<div class="abs sumt" style="left:1480px;top:660px" data-b="3" data-at="2.2">3 people · all 5 aspects</div>`;
+  [[120, 'Written by the LLM, yours to edit', 0], [640, 'Closest recent papers, found by meaning', 1],
+   [1040, 'Ranked by how close their recent work is', 2], [1480, 'A small team that covers every aspect', 3]].forEach(([x, t, b]) =>
+    h += `<div class="abs micro" style="left:${x}px;top:880px;width:380px" data-b="${b}" data-at="0.8" data-fx="fade">${t}</div>`);
+  sc.innerHTML = `<svg class="full">${s}</svg>` + h;
+}
+
+function buildEvidence() {
+  const sc = document.querySelector('[data-scene="evidence"]');
+  const tbd = '<span class="tbdtag">TBD</span>';
+  const bar = (y, label, val, cls, at) => {
+    const w = val == null ? 600 : Math.max(8, Math.round(12 * val));
+    return `<div class="abs blabel" style="left:260px;top:${y}px" data-b="1" data-at="${at}" data-fx="fade">${label}</div>
+      <div class="abs track" style="left:260px;top:${y + 62}px" data-b="1" data-at="${at}" data-fx="fade"></div>
+      <div class="abs fill ${cls}${val == null ? ' tbd' : ''}" style="left:260px;top:${y + 62}px;width:${w}px" data-b="1" data-at="${at + 0.2}" data-d="1.2" data-fx="grow"></div>
+      <div class="abs bval" style="left:${260 + w + 26}px;top:${y + 62}px" ${val == null ? `data-b="1" data-at="${at + 0.3}" data-fx="fade">${tbd}` : `data-b="1" data-at="${at + 0.2}" data-d="1.2" data-fx="count" data-to="${val}" data-suffix="%">0%`}</div>`;
+  };
+  sc.innerHTML = `
+    <div class="abs h1" style="left:260px;top:140px" data-at="0.1">Does it find the real experts?</div>
+    <div class="abs sub" style="left:260px;top:258px;width:1400px" data-at="0.8">${EV.n == null ? tbd : EV.n} recent IS papers. We search only earlier work and check whether the real authors are in our top ${EV.k}.</div>
+    ${bar(430, 'Our ranking: aspects, then fit', EV.ours, 'ours', 0.1)}
+    ${bar(620, 'Keyword baseline: matching papers per author', EV.base, 'base', 1.6)}
+    <div class="abs sub" style="left:260px;top:880px" data-b="1" data-at="3.4" data-fx="fade">We report the misses too. They are in the brief.</div>`;
+}
+
+function buildClose() {
+  document.getElementById('cname').textContent = CFG.name;
+  document.getElementById('cfoot').textContent = [CFG.team, CFG.event, 'Data: OpenAlex', CFG.repo].filter(Boolean).join('  ·  ');
+}
+
+buildHook(); buildVenn(); buildEngine(); buildEvidence(); buildClose();
+
+/* ---------- timeline engine ---------- */
+const qs = new URLSearchParams(location.search);
+const RENDER = qs.has('render');
+if (RENDER) document.body.classList.add('render');
+const stage = document.getElementById('stage');
+const FADE = 0.5;
+const clamp = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const easeBack = p => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+
+let PART = PARTS[qs.get('part')] ? qs.get('part') : 'all';
+let scenes = [], cues = [], sceneCues = [], total = 0, T = 0;
+let playing = false, playT0 = 0, playW0 = 0, manual = false, openCue = 0;
+let captions = qs.has('cap'), prompterOn = qs.has('prompter');
+let recState = null;            // null | 'countdown' | 'rec'
+let playback = null;            // <audio> that drives the clock when previewing a take
+
+function prep(el, si) {
+  const d = el.dataset;
+  const a = { el, si, b: +(d.b || 0), at: d.at == null ? null : +d.at, fx: d.fx || 'up',
+    ob: d.ob == null ? null : +d.ob, ot: +(d.ot || 0), oo: +(d.oo || 0), tf: '' };
+  a.d = +(d.d || (a.fx === 'type' ? 1.2 : 0.6));
+  if (a.fx === 'type') { if (el._full == null) el._full = el.textContent; a.full = el._full; }
+  if (a.fx === 'draw') { a.len = el.getTotalLength(); el.style.strokeDasharray = a.len; }
+  if (a.fx === 'count') { a.to = +d.to; a.suffix = d.suffix || ''; }
+  return a;
+}
+
+function setup(part) {
+  PART = part;
+  document.getElementById('part').value = part;
+  document.querySelectorAll('.scene').forEach(s => { s.style.opacity = 0; s.style.visibility = 'hidden'; });
+  scenes = PARTS[part].map((id, si) => {
+    const el = document.querySelector(`.scene[data-scene="${id}"]`);
+    return { id, el, si, anims: [...el.querySelectorAll('[data-at],[data-ob]')].map(a => prep(a, si)) };
+  });
+  cues = []; sceneCues = scenes.map(() => []);
+  scenes.forEach((s, si) => SCRIPT[s.id].forEach((b, bi) => {
+    const c = { id: s.id, si, beat: bi, def: b.dur, dur: b.dur, say: b.say, closed: false };
+    cues.push(c); sceneCues[si].push(c);
+  }));
+  relayout(); T = 0; playing = false; manual = false; openCue = 0;
+  drawTicks(); render();
+}
+function relayout() { let t = 0; for (const c of cues) { c.start = t; t += c.dur; } total = t; }
+const cs = (si, b) => { const c = sceneCues[si][b]; return c ? c.start : Infinity; };
+const cueAt = t => { let i = 0; while (i + 1 < cues.length && cues[i + 1].start <= t + 1e-6) i++; return i; };
+
+function sceneVis(si) {
+  const sc = sceneCues[si], s = sc[0].start, l = sc[sc.length - 1], e = l.start + l.dur;
+  const fi = si === 0 ? clamp(T / FADE) : clamp((T - (s - FADE / 2)) / FADE);
+  const fo = si === scenes.length - 1 ? 1 - clamp((T - (e - FADE)) / FADE) : 1 - clamp((T - (e - FADE / 2)) / FADE);
+  return Math.min(fi, fo);
+}
+
+function apply(a) {
+  let p = 1, t0 = -1e9;
+  if (a.at != null) { t0 = cs(a.si, a.b) + a.at; p = clamp((T - t0) / a.d); }
+  const e = easeOut(p);
+  let op = e, tf = '';
+  switch (a.fx) {
+    case 'up': tf = `translateY(${((1 - e) * 40).toFixed(2)}px)`; break;
+    case 'down': tf = `translateY(${(-(1 - e) * 40).toFixed(2)}px)`; break;
+    case 'left': tf = `translateX(${(-(1 - e) * 60).toFixed(2)}px)`; break;
+    case 'right': tf = `translateX(${((1 - e) * 60).toFixed(2)}px)`; break;
+    case 'fade': break;
+    case 'pop': op = clamp(p * 3); tf = `scale(${(0.6 + 0.4 * easeBack(p)).toFixed(4)})`; break;
+    case 'pulse': op = clamp(p * 3); tf = `scale(${((0.6 + 0.4 * easeBack(p)) * (1 + 0.05 * Math.sin(Math.max(0, T - t0) * Math.PI * 2 / 1.8))).toFixed(4)})`; break;
+    case 'type': { op = 1; const n = Math.round(a.full.length * p); const txt = a.full.slice(0, n) + (p > 0 && p < 1 ? '▍' : '');
+      if (txt !== a.txt) { a.el.textContent = txt; a.txt = txt; } break; }
+    case 'draw': op = p > 0 ? 1 : 0; a.el.style.strokeDashoffset = (a.len * (1 - e)).toFixed(2); break;
+    case 'grow': op = p > 0 ? 1 : 0; tf = `scaleX(${e.toFixed(4)})`; break;
+    case 'count': op = p > 0 ? 1 : 0; { const txt = Math.round(a.to * e) + a.suffix; if (txt !== a.txt) { a.el.textContent = txt; a.txt = txt; } } break;
+    case 'var': op = 1; break;
+  }
+  if (a.ob != null) { const q = clamp((T - (cs(a.si, a.ob) + a.ot)) / 0.45); op *= 1 - q * (1 - a.oo); }
+  a.el.style.opacity = op.toFixed(4);
+  if (tf || a.tf) { a.el.style.transform = tf; a.tf = tf; }
+  a.el.style.setProperty('--p', e.toFixed(4));
+}
+
+function render() {
+  for (const s of scenes) {
+    const v = sceneVis(s.si);
+    s.el.style.opacity = v.toFixed(4);
+    s.el.style.visibility = v > 0 ? 'visible' : 'hidden';
+    if (v > 0) for (const a of s.anims) apply(a);
+  }
+  const ci = manual && playing ? Math.min(openCue, cues.length - 1) : cueAt(T);
+  const capEl = document.getElementById('cap');
+  capEl.hidden = !captions;
+  if (captions) { const t = cues[cueAt(T)].say; if (capEl._t !== t) { capEl.firstChild.textContent = t; capEl._t = t; } }
+  if (!RENDER) hud(ci);
+}
+
+/* ---------- clock ---------- */
+function play() { if (T >= total - 1e-6) T = 0; playT0 = T; playW0 = performance.now(); playing = true; }
+function pause() { playing = false; if (playback) playback.pause(); }
+function seek(t) { T = Math.max(0, Math.min(total, t)); playT0 = T; playW0 = performance.now(); if (playback) playback.currentTime = T; render(); }
+function tick(now) {
+  if (playing) {
+    T = playback && !playback.paused ? playback.currentTime : playT0 + (now - playW0) / 1000;
+    if (manual) {
+      const c = cues[openCue];
+      if (c && !c.closed && c.start + c.dur < T + FADE) { c.dur = T + FADE - c.start; relayout(); }
+    }
+    if (T >= total) { T = total; playing = false; if (recState === 'rec') stopRecording(); if (playback) playback.pause(); }
+  }
+  render();
+  requestAnimationFrame(tick);
+}
+function next() {
+  if (manual && playing) {
+    const c = cues[openCue]; if (!c) return;
+    const lastBeat = c.beat === sceneCues[c.si].length - 1, lastCue = openCue === cues.length - 1;
+    c.dur = Math.max(0.2, T - c.start) + (lastCue ? FADE : lastBeat ? FADE / 2 : 0);
+    c.closed = true; relayout(); openCue++;
+    return;
+  }
+  const i = cueAt(T); seek(i + 1 < cues.length ? cues[i + 1].start : total);
+}
+function prev() { const i = cueAt(T); seek(T - cues[i].start > 0.6 ? cues[i].start : cues[Math.max(0, i - 1)].start); }
+function setManual(on) {
+  manual = on; openCue = cueAt(T);
+  for (let i = openCue; i < cues.length; i++) { cues[i].closed = false; cues[i].dur = cues[i].def; }
+  relayout(); drawTicks();
+}
+
+/* ---------- voice recording: hold each beat until →, then save voice + timings ---------- */
+let mrec = null, chunks = [], stream = null;
+async function startRecording() {
+  if (recState) return;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } }); }
+  catch (e) { alert('No microphone: ' + e.message + '\nOpen this page from http://localhost or file:// in Chrome or Edge, and allow the microphone.'); return; }
+  if (playback) { playback.pause(); playback = null; }
+  document.getElementById('outp').hidden = true;
+  for (const c of cues) { c.dur = c.def; c.closed = false; } relayout(); drawTicks();
+  T = 0; playing = false; manual = true; openCue = 0; prompterOn = true; fit();
+  recState = 'countdown';
+  for (const n of [3, 2, 1]) { document.getElementById('pstat').textContent = ''; document.getElementById('pnow').textContent = `Recording starts in ${n}…  First line:`; await new Promise(r => setTimeout(r, 1000)); if (recState !== 'countdown') return; }
+  chunks = [];
+  const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
+  mrec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+  mrec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  mrec.onstop = finishRecording;
+  mrec.onstart = () => { recState = 'rec'; T = 0; play(); };
+  mrec.start(250);
+}
+function stopRecording() {
+  if (recState === 'countdown') { recState = null; manual = false; stream.getTracks().forEach(t => t.stop()); return; }
+  if (recState !== 'rec') return;
+  playing = false;
+  // beats not reached keep their default length
+  for (let i = openCue; i < cues.length; i++) { if (!cues[i].closed) { cues[i].dur = i === openCue ? Math.max(0.2, T - cues[i].start) : cues[i].def; cues[i].closed = true; } }
+  relayout();
+  mrec.stop();
+}
+function timingJSON() {
+  return { part: PART, total: +total.toFixed(3), recorded: new Date().toISOString(),
+    cues: cues.map(c => ({ scene: c.id, beat: c.beat, dur: +c.dur.toFixed(3) })) };
+}
+function finishRecording() {
+  recState = null; manual = false; stream.getTracks().forEach(t => t.stop());
+  const blob = new Blob(chunks, { type: chunks[0]?.type || 'audio/webm' });
+  const au = URL.createObjectURL(blob);
+  const tj = URL.createObjectURL(new Blob([JSON.stringify(timingJSON(), null, 1)], { type: 'application/json' }));
+  drawTicks(); T = 0; render();
+  const o = document.getElementById('outp');
+  o.innerHTML = `<h3>Take saved in this tab (${PART}, ${fmt(total)})</h3>
+    <p>Download both files into <code>video/takes/</code>, then render:<br><code>node video/render.mjs --part ${PART} --timing video/takes/timing_${PART}.json --audio video/takes/voice_${PART}.webm</code></p>
+    <p><button id="pb">▶ Play back with this voice</button><a href="${au}" download="voice_${PART}.webm">voice_${PART}.webm</a><a href="${tj}" download="timing_${PART}.json">timing_${PART}.json</a></p>
+    <p style="color:#6b6a64">Not happy? Press R to record the part again. Close this box with Esc.</p>`;
+  o.hidden = false;
+  playback = new Audio(au);
+  document.getElementById('pb').onclick = () => { seek(0); playback.currentTime = 0; playback.play(); play(); };
+}
+
+/* ---------- applying a saved take (drop timing json and/or voice file on the page) ---------- */
+function setTiming(obj) {
+  const m = new Map((obj.cues || []).map(c => [c.scene + ':' + c.beat, c.dur]));
+  for (const c of cues) { const d = m.get(c.id + ':' + c.beat); if (d != null) { c.dur = d; c.closed = true; } }
+  relayout(); drawTicks(); render(); return total;
+}
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', async e => {
+  e.preventDefault();
+  for (const f of e.dataTransfer.files) {
+    if (f.name.endsWith('.json')) { const o = JSON.parse(await f.text()); if (o.part && PARTS[o.part] && o.part !== PART) setup(o.part); setTiming(o); }
+    else if (f.type.startsWith('audio') || /\.(webm|m4a|mp3|wav|ogg)$/i.test(f.name)) { playback = new Audio(URL.createObjectURL(f)); }
+  }
+  seek(0);
+});
+
+/* ---------- HUD, prompter, script ---------- */
+const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+function drawTicks() {
+  if (RENDER) return;
+  document.getElementById('ticks').innerHTML = cues.map((c, i) => {
+    const x = (c.start / total * 100).toFixed(3);
+    return c.beat === 0 ? `<div class="tick s" style="left:${x}%"><span>${c.id}</span></div>` : `<div class="tick" style="left:${x}%"></div>`;
+  }).join('');
+}
+function hud(ci) {
+  document.getElementById('fillbar').style.width = (T / total * 100) + '%';
+  document.getElementById('time').textContent = `${fmt(T)} / ${fmt(total)}`;
+  document.getElementById('bplay').textContent = playing ? '❚❚' : '▶';
+  document.getElementById('bman').classList.toggle('on', manual);
+  document.getElementById('bpr').classList.toggle('on', prompterOn);
+  document.getElementById('bcap').classList.toggle('on', captions);
+  const br = document.getElementById('brec');
+  br.classList.toggle('rec', !!recState); br.textContent = recState ? '■ Stop' : '● Record voice';
+  const pr = document.getElementById('prompter');
+  if (pr.hidden === prompterOn) { pr.hidden = !prompterOn; fit(); }
+  if (prompterOn && recState !== 'countdown') {
+    const c = cues[ci], n = cues[ci + 1];
+    if (pr._ci !== ci) {
+      document.getElementById('pnow').textContent = c.say;
+      document.getElementById('pnext').textContent = n ? 'Next: ' + n.say : '(last line: press → to finish)';
+      pr._ci = ci;
+    }
+    document.getElementById('pstat').textContent = `${recState === 'rec' ? '● REC  ' : ''}${c.id} · beat ${c.beat + 1}/${sceneCues[c.si].length}${manual ? '  ·  press → when you have said this line' : ''}`;
+  } else if (recState === 'countdown') { pr._ci = -1; document.getElementById('pnext').textContent = cues[0].say; }
+}
+function showScript() {
+  const p = document.getElementById('scriptp');
+  if (!p.hidden) { p.hidden = true; return; }
+  let h = `<h3>Narration (${PART}, ${fmt(total)})</h3><p style="color:#6b6a64;margin:0">Edit SCRIPT in pitch.html. Times are the current timeline.</p>`, last = '';
+  for (const c of cues) {
+    if (c.id !== last) { h += `<div class="sc">${c.id}</div>`; last = c.id; }
+    h += `<div class="bt"><em>${fmt(c.start)} +${c.dur.toFixed(1)}s</em><span>${c.say}</span></div>`;
+  }
+  p.innerHTML = h; p.hidden = false;
+}
+function fit() {
+  const hudH = RENDER ? 0 : 52, prH = !RENDER && prompterOn ? 230 : 0;
+  const W = innerWidth, H = innerHeight - hudH - prH, s = Math.min(W / 1920, H / 1080);
+  stage.style.transform = `translate(${((W - 1920 * s) / 2).toFixed(1)}px, ${((H - 1080 * s) / 2).toFixed(1)}px) scale(${s})`;
+}
+addEventListener('resize', fit);
+
+document.getElementById('part').onchange = e => { pause(); playback = null; setup(e.target.value); };
+document.getElementById('bplay').onclick = () => playing ? pause() : (playback ? (playback.currentTime = T, playback.play()) : 0, play());
+document.getElementById('bnext').onclick = next;
+document.getElementById('bprev').onclick = prev;
+document.getElementById('bman').onclick = () => setManual(!manual);
+document.getElementById('bpr').onclick = () => { prompterOn = !prompterOn; fit(); };
+document.getElementById('bcap').onclick = () => { captions = !captions; };
+document.getElementById('bscript').onclick = showScript;
+document.getElementById('brec').onclick = () => recState ? stopRecording() : startRecording();
+document.getElementById('bar').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * total); };
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT') return;
+  const k = e.key;
+  if (k === ' ') { e.preventDefault(); document.getElementById('bplay').click(); }
+  else if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); next(); }
+  else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); if (!recState) prev(); }
+  else if (k === 'Home') { seek(0); }
+  else if (k === 'm' || k === 'M') setManual(!manual);
+  else if (k === 'p' || k === 'P') { prompterOn = !prompterOn; fit(); }
+  else if (k === 'c' || k === 'C') captions = !captions;
+  else if (k === 's' || k === 'S') showScript();
+  else if (k === 'r' || k === 'R') recState ? stopRecording() : startRecording();
+  else if (k === 'Escape') { document.getElementById('outp').hidden = true; document.getElementById('scriptp').hidden = true; }
+});
+
+/* ---------- hooks for render.mjs ---------- */
+window.__seek = t => { playing = false; T = t; render(); return T; };
+window.__duration = () => total;
+window.__setTiming = setTiming;
+window.__setPart = p => { setup(p); return total; };
+
+setup(PART);
+fit();
+if (qs.has('t')) seek(+qs.get('t'));
+requestAnimationFrame(tick);
+document.fonts.ready.then(() => { window.__ready = true; });
+</script>
+</body>
+</html>

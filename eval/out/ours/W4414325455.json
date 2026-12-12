@@ -1,0 +1,3471 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:03:55Z",
+ "settings": {
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "mean cosine of the person's 3 closest recent works to the aspect query, scaled linearly 0.6->0 and 0.85->1",
+  "fit_scale": {
+   "lo": 0.6,
+   "hi": 0.85
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+ },
+ "stats": {
+  "searches": 4,
+  "papers_read": 1746,
+  "people_scored": 100,
+  "cost_usd": 0.0031,
+  "seconds": 35.3,
+  "openalex_date": "2026-12-12",
+  "from_cache": false,
+  "network_calls": 31,
+  "cache_hits": 30,
+  "openalex_budget_left_usd": 0.9205,
+  "papers_embedded_now": 1746,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
+  "timing": {
+   "aspects": 0.01,
+   "search": 0.06,
+   "works": 3.96,
+   "embed": 28.95,
+   "score": 0.01,
+   "entities": 1.36,
+   "seniority": 0.09,
+   "network": 0.82,
+   "why": 0.0
+  },
+  "before_year": 2025,
+  "eval_seconds": 35.38,
+  "pipeline_sha1": "58953cdba0"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Wisdom Of Crowds",
+   "query": "We study how crowd characteristics such as crowd size, diversity of backgrounds, and independence of opinions determine the collective accuracy and value of crowd-generated judgments.",
+   "papers_found": 50,
+   "n_close": 26,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 100 of their authors scored on their own 2020-2024 papers; 26 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "Stock Volatility Prediction",
+   "query": "We examine whether investor-generated content from online stock discussion platforms improves the forecasting of stock return volatility for S&P 500 firms.",
+   "papers_found": 50,
+   "n_close": 54,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 100 of their authors scored on their own 2020-2024 papers; 54 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "Natural Experiments",
+   "query": "We exploit a platform-wide policy change as a natural experiment that exogenously shifts user composition on an online community, enabling causal identification of its effects.",
+   "papers_found": 50,
+   "n_close": 39,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 100 of their authors scored on their own 2020-2024 papers; 39 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Machine Learning Robustness",
+   "query": "We compare the predictive performance of machine learning algorithms on user-generated text data, assessing robustness to non-independent observations and nonlinear relationships among features.",
+   "papers_found": 50,
+   "n_close": 52,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 100 of their authors scored on their own 2020-2024 papers; 52 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5058343329",
+   "A5053889441",
+   "A5049607869",
+   "A5050287516",
+   "A5035021472",
+   "A5016248092",
+   "A5028918939",
+   "A5005575421",
+   "A5065613423",
+   "A5050249085"
+  ],
+  "a2": [
+   "A5021138342",
+   "A5108048489",
+   "A5009595453",
+   "A5047114223",
+   "A5041844295",
+   "A5036831103",
+   "A5103266920",
+   "A5089891264",
+   "A5078826764",
+   "A5049751786"
+  ],
+  "a3": [
+   "A5048789742",
+   "A5079497219",
+   "A5031039880",
+   "A5030047353",
+   "A5069919112",
+   "A5064475993",
+   "A5011195481",
+   "A5056754015",
+   "A5073987863",
+   "A5011964869"
+  ],
+  "a4": [
+   "A5110817871",
+   "A5025143675",
+   "A5011545126",
+   "A5085021535",
+   "A5050892661",
+   "A5005575421",
+   "A5050287516",
+   "A5022937525",
+   "A5058343329",
+   "A5079991004"
+  ]
+ },
+ "top_overall": [
+  "A5048789742",
+  "A5058343329",
+  "A5008439962",
+  "A5041513167",
+  "A5035021472",
+  "A5016248092",
+  "A5046126345",
+  "A5072330860",
+  "A5031039880",
+  "A5049607869",
+  "A5024795472",
+  "A5091759851",
+  "A5083881309",
+  "A5005575421",
+  "A5011195481",
+  "A5056754015",
+  "A5084251444",
+  "A5068556395",
+  "A5077175323",
+  "A5082794694"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5048789742"
+   ],
+   "covers": {
+    "a1": "A5048789742",
+    "a2": "A5048789742",
+    "a3": "A5048789742",
+    "a4": "A5048789742"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5048789742",
+    "A5058343329",
+    "A5008439962",
+    "A5031039880"
+   ],
+   "covers": {
+    "a1": "A5058343329",
+    "a2": "A5048789742",
+    "a3": "A5048789742",
+    "a4": "A5058343329"
+   },
+   "missing": [],
+   "early_pick": "A5031039880"
+  },
+  "collaborator": {
+   "members": [
+    "A5048789742"
+   ],
+   "covers": {
+    "a1": "A5048789742",
+    "a2": "A5048789742",
+    "a3": "A5048789742",
+    "a4": "A5048789742"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5011195481",
+    "A5030047353",
+    "A5031039880",
+    "A5048789742",
+    "A5064475993",
+    "A5066803590",
+    "A5075264974",
+    "A5075527094",
+    "A5101446790"
+   ],
+   "label": null
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5011964869",
+    "A5013034703",
+    "A5024795472",
+    "A5029561487",
+    "A5041513167",
+    "A5046126345",
+    "A5069919112",
+    "A5072925582",
+    "A5082595468"
+   ],
+   "label": null
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5008439962",
+    "A5016248092",
+    "A5047919716",
+    "A5068556395",
+    "A5087990460",
+    "A5091759851",
+    "A5113394755"
+   ],
+   "label": null
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5002643603",
+    "A5038039722",
+    "A5078826764",
+    "A5089891264",
+    "A5102002943",
+    "A5103266920"
+   ],
+   "label": null
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5005575421",
+    "A5028918939",
+    "A5050249085",
+    "A5050287516",
+    "A5052565959",
+    "A5083881309"
+   ],
+   "label": "University of Udine"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5013823960",
+    "A5013983785",
+    "A5061069190",
+    "A5100390319",
+    "A5101445617"
+   ],
+   "label": null
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5047114223",
+    "A5100348128",
+    "A5100407145",
+    "A5108048489"
+   ],
+   "label": null
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5014744641",
+    "A5048280715",
+    "A5058343329"
+   ],
+   "label": "University of Pennsylvania"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5015669404",
+    "A5049751786",
+    "A5083748293"
+   ],
+   "label": "University of Pretoria"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5035021472",
+    "A5049607869",
+    "A5053889441"
+   ],
+   "label": null
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5079991004",
+    "A5084251444",
+    "A5110817871"
+   ],
+   "label": null
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5001532842",
+    "A5073987863",
+    "A5079497219"
+   ],
+   "label": "University of Florida"
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5025143675",
+    "A5056087239",
+    "A5082986360"
+   ],
+   "label": "Université du Québec à Montréal"
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5022937525",
+    "A5055231149",
+    "A5082946336"
+   ],
+   "label": "University of Antwerp"
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5043805103",
+    "A5060635481",
+    "A5082252591"
+   ],
+   "label": null
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5004397914",
+    "A5021138342"
+   ],
+   "label": null
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5009595453",
+    "A5041844295"
+   ],
+   "label": null
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5011545126",
+    "A5085021535"
+   ],
+   "label": "Posit Software, PBC (United States)"
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5050892661",
+    "A5081142964"
+   ],
+   "label": "Czech Academy of Sciences"
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5077175323",
+    "A5082794694"
+   ],
+   "label": null
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5036831103"
+   ],
+   "label": null
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5056754015"
+   ],
+   "label": null
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5065613423"
+   ],
+   "label": null
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5072330860"
+   ],
+   "label": null
+  },
+  {
+   "id": 25,
+   "members": [
+    "A5026500302"
+   ],
+   "label": null
+  },
+  {
+   "id": 26,
+   "members": [
+    "A5058403517"
+   ],
+   "label": null
+  },
+  {
+   "id": 27,
+   "members": [
+    "A5034674564"
+   ],
+   "label": null
+  },
+  {
+   "id": 28,
+   "members": [
+    "A5064144631"
+   ],
+   "label": null
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5001532842",
+   "A5073987863",
+   5
+  ],
+  [
+   "A5001532842",
+   "A5079497219",
+   7
+  ],
+  [
+   "A5002643603",
+   "A5089891264",
+   8
+  ],
+  [
+   "A5002643603",
+   "A5102002943",
+   11
+  ],
+  [
+   "A5004397914",
+   "A5021138342",
+   1
+  ],
+  [
+   "A5005575421",
+   "A5028918939",
+   15
+  ],
+  [
+   "A5005575421",
+   "A5050249085",
+   2
+  ],
+  [
+   "A5005575421",
+   "A5050287516",
+   31
+  ],
+  [
+   "A5005575421",
+   "A5052565959",
+   16
+  ],
+  [
+   "A5005575421",
+   "A5083881309",
+   15
+  ],
+  [
+   "A5008439962",
+   "A5016248092",
+   1
+  ],
+  [
+   "A5008439962",
+   "A5035021472",
+   2
+  ],
+  [
+   "A5008439962",
+   "A5047919716",
+   2
+  ],
+  [
+   "A5008439962",
+   "A5049607869",
+   2
+  ],
+  [
+   "A5008439962",
+   "A5068556395",
+   20
+  ],
+  [
+   "A5008439962",
+   "A5087990460",
+   2
+  ],
+  [
+   "A5008439962",
+   "A5091759851",
+   12
+  ],
+  [
+   "A5008439962",
+   "A5113394755",
+   3
+  ],
+  [
+   "A5009595453",
+   "A5041844295",
+   2
+  ],
+  [
+   "A5011195481",
+   "A5029561487",
+   1
+  ],
+  [
+   "A5011195481",
+   "A5030047353",
+   3
+  ],
+  [
+   "A5011195481",
+   "A5031039880",
+   2
+  ],
+  [
+   "A5011195481",
+   "A5048789742",
+   1
+  ],
+  [
+   "A5011195481",
+   "A5064475993",
+   2
+  ],
+  [
+   "A5011195481",
+   "A5069919112",
+   1
+  ],
+  [
+   "A5011195481",
+   "A5072925582",
+   1
+  ],
+  [
+   "A5011195481",
+   "A5075264974",
+   3
+  ],
+  [
+   "A5011195481",
+   "A5075527094",
+   2
+  ],
+  [
+   "A5011195481",
+   "A5101446790",
+   24
+  ],
+  [
+   "A5011545126",
+   "A5085021535",
+   14
+  ],
+  [
+   "A5011964869",
+   "A5013034703",
+   1
+  ],
+  [
+   "A5011964869",
+   "A5041513167",
+   1
+  ],
+  [
+   "A5011964869",
+   "A5046126345",
+   1
+  ],
+  [
+   "A5013034703",
+   "A5041513167",
+   5
+  ],
+  [
+   "A5013034703",
+   "A5046126345",
+   2
+  ],
+  [
+   "A5013823960",
+   "A5013983785",
+   2
+  ],
+  [
+   "A5013823960",
+   "A5061069190",
+   3
+  ],
+  [
+   "A5013823960",
+   "A5100390319",
+   1
+  ],
+  [
+   "A5013823960",
+   "A5101445617",
+   3
+  ],
+  [
+   "A5013983785",
+   "A5061069190",
+   6
+  ],
+  [
+   "A5013983785",
+   "A5100390319",
+   2
+  ],
+  [
+   "A5013983785",
+   "A5101445617",
+   5
+  ],
+  [
+   "A5014744641",
+   "A5048280715",
+   1
+  ],
+  [
+   "A5014744641",
+   "A5058343329",
+   2
+  ],
+  [
+   "A5015669404",
+   "A5049751786",
+   80
+  ],
+  [
+   "A5015669404",
+   "A5083748293",
+   21
+  ],
+  [
+   "A5015669404",
+   "A5089891264",
+   1
+  ],
+  [
+   "A5015669404",
+   "A5103266920",
+   1
+  ],
+  [
+   "A5016248092",
+   "A5068556395",
+   1
+  ],
+  [
+   "A5016248092",
+   "A5091759851",
+   1
+  ],
+  [
+   "A5016248092",
+   "A5113394755",
+   1
+  ],
+  [
+   "A5022937525",
+   "A5055231149",
+   5
+  ],
+  [
+   "A5022937525",
+   "A5082946336",
+   2
+  ],
+  [
+   "A5024795472",
+   "A5030047353",
+   1
+  ],
+  [
+   "A5024795472",
+   "A5046126345",
+   1
+  ],
+  [
+   "A5024795472",
+   "A5069919112",
+   4
+  ],
+  [
+   "A5024795472",
+   "A5072925582",
+   1
+  ],
+  [
+   "A5025143675",
+   "A5056087239",
+   5
+  ],
+  [
+   "A5025143675",
+   "A5082986360",
+   3
+  ],
+  [
+   "A5028918939",
+   "A5050249085",
+   2
+  ],
+  [
+   "A5028918939",
+   "A5050287516",
+   19
+  ],
+  [
+   "A5028918939",
+   "A5052565959",
+   11
+  ],
+  [
+   "A5028918939",
+   "A5083881309",
+   8
+  ],
+  [
+   "A5029561487",
+   "A5069919112",
+   1
+  ],
+  [
+   "A5029561487",
+   "A5072925582",
+   1
+  ],
+  [
+   "A5029561487",
+   "A5082595468",
+   9
+  ],
+  [
+   "A5030047353",
+   "A5069919112",
+   1
+  ],
+  [
+   "A5030047353",
+   "A5072925582",
+   2
+  ],
+  [
+   "A5030047353",
+   "A5101446790",
+   3
+  ],
+  [
+   "A5031039880",
+   "A5048789742",
+   5
+  ],
+  [
+   "A5031039880",
+   "A5066803590",
+   3
+  ],
+  [
+   "A5031039880",
+   "A5101446790",
+   17
+  ],
+  [
+   "A5035021472",
+   "A5049607869",
+   23
+  ],
+  [
+   "A5035021472",
+   "A5053889441",
+   3
+  ],
+  [
+   "A5038039722",
+   "A5078826764",
+   2
+  ],
+  [
+   "A5038039722",
+   "A5089891264",
+   3
+  ],
+  [
+   "A5038039722",
+   "A5103266920",
+   1
+  ],
+  [
+   "A5041513167",
+   "A5046126345",
+   5
+  ],
+  [
+   "A5043805103",
+   "A5060635481",
+   4
+  ],
+  [
+   "A5043805103",
+   "A5082252591",
+   4
+  ],
+  [
+   "A5046126345",
+   "A5069919112",
+   2
+  ],
+  [
+   "A5047114223",
+   "A5100348128",
+   3
+  ],
+  [
+   "A5047114223",
+   "A5100407145",
+   3
+  ],
+  [
+   "A5047114223",
+   "A5108048489",
+   4
+  ],
+  [
+   "A5047919716",
+   "A5068556395",
+   2
+  ],
+  [
+   "A5047919716",
+   "A5091759851",
+   1
+  ],
+  [
+   "A5048280715",
+   "A5058343329",
+   1
+  ],
+  [
+   "A5048789742",
+   "A5066803590",
+   2
+  ],
+  [
+   "A5048789742",
+   "A5101446790",
+   6
+  ],
+  [
+   "A5049607869",
+   "A5053889441",
+   5
+  ],
+  [
+   "A5049607869",
+   "A5091759851",
+   1
+  ],
+  [
+   "A5049751786",
+   "A5083748293",
+   6
+  ],
+  [
+   "A5050249085",
+   "A5050287516",
+   2
+  ],
+  [
+   "A5050249085",
+   "A5052565959",
+   7
+  ],
+  [
+   "A5050249085",
+   "A5083881309",
+   2
+  ],
+  [
+   "A5050287516",
+   "A5052565959",
+   19
+  ],
+  [
+   "A5050287516",
+   "A5083881309",
+   12
+  ],
+  [
+   "A5050892661",
+   "A5081142964",
+   2
+  ],
+  [
+   "A5052565959",
+   "A5083881309",
+   14
+  ],
+  [
+   "A5055231149",
+   "A5082946336",
+   2
+  ],
+  [
+   "A5056087239",
+   "A5082986360",
+   5
+  ],
+  [
+   "A5060635481",
+   "A5082252591",
+   4
+  ],
+  [
+   "A5061069190",
+   "A5100390319",
+   2
+  ],
+  [
+   "A5061069190",
+   "A5101445617",
+   7
+  ],
+  [
+   "A5064475993",
+   "A5075264974",
+   3
+  ],
+  [
+   "A5064475993",
+   "A5075527094",
+   5
+  ],
+  [
+   "A5066803590",
+   "A5101446790",
+   3
+  ],
+  [
+   "A5068556395",
+   "A5087990460",
+   2
+  ],
+  [
+   "A5068556395",
+   "A5091759851",
+   7
+  ],
+  [
+   "A5068556395",
+   "A5113394755",
+   3
+  ],
+  [
+   "A5069919112",
+   "A5072925582",
+   2
+  ],
+  [
+   "A5073987863",
+   "A5079497219",
+   6
+  ],
+  [
+   "A5075264974",
+   "A5075527094",
+   3
+  ],
+  [
+   "A5075264974",
+   "A5101446790",
+   1
+  ],
+  [
+   "A5077175323",
+   "A5082794694",
+   16
+  ],
+  [
+   "A5078826764",
+   "A5089891264",
+   8
+  ],
+  [
+   "A5078826764",
+   "A5103266920",
+   2
+  ],
+  [
+   "A5079991004",
+   "A5084251444",
+   3
+  ],
+  [
+   "A5079991004",
+   "A5110817871",
+   1
+  ],
+  [
+   "A5084251444",
+   "A5110817871",
+   1
+  ],
+  [
+   "A5087990460",
+   "A5091759851",
+   2
+  ],
+  [
+   "A5087990460",
+   "A5113394755",
+   2
+  ],
+  [
+   "A5089891264",
+   "A5103266920",
+   21
+  ],
+  [
+   "A5091759851",
+   "A5113394755",
+   3
+  ],
+  [
+   "A5100348128",
+   "A5100407145",
+   1
+  ],
+  [
+   "A5100348128",
+   "A5108048489",
+   1
+  ],
+  [
+   "A5100390319",
+   "A5101445617",
+   2
+  ],
+  [
+   "A5100407145",
+   "A5108048489",
+   3
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5021138342",
+   "name": "Alya Al Nasseri",
+   "institution": "University of Technology and Applied Sciences, Muscat",
+   "fit": {
+    "a1": 0.402,
+    "a2": 1.0
+   },
+   "fit_best": 1.0,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3201547690",
+     "title": "Investor sentiment and the dispersion of stock returns: Evidence based on the social network of investors",
+     "year": 2021,
+     "sim": 0.866
+    }
+   ]
+  },
+  {
+   "id": "A5108048489",
+   "name": "Weiguo Zhang",
+   "institution": "Shenzhen University",
+   "fit": {
+    "a2": 0.922,
+    "a4": 0.426
+   },
+   "fit_best": 0.922,
+   "aspects_covered": [
+    "a2",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 5,
+    "last_author_share": 0.17,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4207033551",
+     "title": "Investor sentiment and stock volatility: New evidence",
+     "year": 2022,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3042203110",
+     "title": "Credit risk evaluation model with textual features from loan descriptions for P2P lending",
+     "year": 2020,
+     "sim": 0.724
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3156950864",
+     "title": "Predicting stock market volatility based on textual sentiment: A nonlinear analysis",
+     "year": 2021,
+     "sim": 0.834
+    }
+   ]
+  },
+  {
+   "id": "A5009595453",
+   "name": "Ilia D. Dichev",
+   "institution": "Emory University",
+   "fit": {
+    "a2": 0.92
+   },
+   "fit_best": 0.92,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 27,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3131489565",
+     "title": "The Volatility of Stock Investor Returns",
+     "year": 2020,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4399436163",
+     "title": "The volatility of stock investor returns",
+     "year": 2024,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4386195618",
+     "title": "You have a point - but a point is not enough: The case for distributional forecasts of earnings",
+     "year": 2023,
+     "sim": 0.766
+    }
+   ]
+  },
+  {
+   "id": "A5047114223",
+   "name": "Xue Gong",
+   "institution": "Nanjing University of Science and Technology",
+   "fit": {
+    "a2": 0.915,
+    "a4": 0.41
+   },
+   "fit_best": 0.915,
+   "aspects_covered": [
+    "a2",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 30,
+    "recent_papers": 26,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4207033551",
+     "title": "Investor sentiment and stock volatility: New evidence",
+     "year": 2022,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3156950864",
+     "title": "Predicting stock market volatility based on textual sentiment: A nonlinear analysis",
+     "year": 2021,
+     "sim": 0.719
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4320919104",
+     "title": "Forecasting stock volatility with a large set of predictors: A new forecast combination method",
+     "year": 2023,
+     "sim": 0.803
+    }
+   ]
+  },
+  {
+   "id": "A5041844295",
+   "name": "Xin Zheng",
+   "institution": "University of British Columbia",
+   "fit": {
+    "a2": 0.911
+   },
+   "fit_best": 0.911,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 5,
+    "last_author_share": 0.89,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3131489565",
+     "title": "The Volatility of Stock Investor Returns",
+     "year": 2020,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4399436163",
+     "title": "The volatility of stock investor returns",
+     "year": 2024,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4400297986",
+     "title": "The changing nature of financial analysis in the presence of ETFs",
+     "year": 2024,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5036831103",
+   "name": "Xiaojun Chu",
+   "institution": "Nanjing University of Science and Technology",
+   "fit": {
+    "a2": 0.896,
+    "a4": 0.407
+   },
+   "fit_best": 0.896,
+   "aspects_covered": [
+    "a2",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 8,
+    "last_author_share": 0.1,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 21,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4405726597",
+     "title": "Does intraday high-frequency investor sentiment help forecast stock returns? Evidence from the MIDAS models",
+     "year": 2024,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4381620596",
+     "title": "The relative importance of overnight sentiment versus trading-hour sentiment in volatility forecasting",
+     "year": 2023,
+     "sim": 0.712
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4386442422",
+     "title": "Forecasting volatility with investor pessimism index: Exploring the predictive power of search queries",
+     "year": 2023,
+     "sim": 0.82
+    }
+   ]
+  },
+  {
+   "id": "A5103266920",
+   "name": "Jiqian Wang",
+   "institution": "Kunming University of Science and Technology",
+   "fit": {
+    "a2": 0.883,
+    "a4": 0.432
+   },
+   "fit_best": 0.883,
+   "aspects_covered": [
+    "a2",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 14,
+    "last_author_share": 0.16,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3114460812",
+     "title": "Harnessing the decomposed realized measures for volatility forecasting: Evidence from the US stock market",
+     "year": 2020,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4306664945",
+     "title": "Stock market volatility predictability in a data-rich world: A new insight",
+     "year": 2022,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3047671468",
+     "title": "Does high-frequency crude oil futures data contain useful information for predicting volatility in the US stock market? New evidence",
+     "year": 2020,
+     "sim": 0.819
+    }
+   ]
+  },
+  {
+   "id": "A5089891264",
+   "name": "Feng Ma",
+   "institution": "Southwest Jiaotong University",
+   "fit": {
+    "a2": 0.869,
+    "a4": 0.522
+   },
+   "fit_best": 0.869,
+   "aspects_covered": [
+    "a2",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 30,
+    "last_author_share": 0.23,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4385077467",
+     "title": "Less is more? New evidence from stock market volatility predictability",
+     "year": 2023,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4361273038",
+     "title": "Machine learning vs deep learning in stock market investment: an international evidence",
+     "year": 2023,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4402550610",
+     "title": "From text to treasure: the predictive superiority of a FinTech index in stock market returns",
+     "year": 2024,
+     "sim": 0.816
+    }
+   ]
+  },
+  {
+   "id": "A5058343329",
+   "name": "Barbara A. Mellers",
+   "institution": "University of Pennsylvania",
+   "fit": {
+    "a1": 0.867,
+    "a2": 0.603,
+    "a3": 0.409,
+    "a4": 0.613
+   },
+   "fit_best": 0.867,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1978,
+    "career_years": 46,
+    "recent_papers": 10,
+    "last_author_share": 0.3,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391097496",
+     "title": "Crowd prediction systems: Markets, polls, and elite forecasters",
+     "year": 2024,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4313256980",
+     "title": "Predicting the future with humans and AI",
+     "year": 2022,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4285092518",
+     "title": "Crowd Prediction Systems: Markets, Polls, and Elite Forecasters",
+     "year": 2022,
+     "sim": 0.781
+    }
+   ]
+  },
+  {
+   "id": "A5078826764",
+   "name": "Dengshi Huang",
+   "institution": "Southwest Jiaotong University",
+   "fit": {
+    "a2": 0.856,
+    "a4": 0.557
+   },
+   "fit_best": 0.856,
+   "aspects_covered": [
+    "a2",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 22,
+    "last_author_share": 0.42,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3211856774",
+     "title": "Oil futures volatility predictability: Evidence based on Twitter-based uncertainty",
+     "year": 2021,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4281989853",
+     "title": "Natural gas volatility predictability in a data-rich world",
+     "year": 2022,
+     "sim": 0.752
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3174037470",
+     "title": "Is Baidu index really powerful to predict the Chinese stock market volatility? New evidence from the internet information",
+     "year": 2021,
+     "sim": 0.814
+    }
+   ]
+  },
+  {
+   "id": "A5049751786",
+   "name": "Christian Pierdzioch",
+   "institution": "Helmut Schmidt University",
+   "fit": {
+    "a2": 0.854,
+    "a4": 0.487
+   },
+   "fit_best": 0.854,
+   "aspects_covered": [
+    "a2",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 27,
+    "recent_papers": 30,
+    "last_author_share": 0.79,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4402722756",
+     "title": "Realized Stock Market Volatility of the United States: The Role of Employee Sentiment",
+     "year": 2024,
+     "sim": 0.832
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4402747261",
+     "title": "Multi-Task Forecasting of the Realized Volatilities of Agricultural Commodity Prices",
+     "year": 2024,
+     "sim": 0.73
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4401929641",
+     "title": "Realized Stock-Market Volatility: Do Industry Returns Have Predictive Value?",
+     "year": 2024,
+     "sim": 0.811
+    }
+   ]
+  },
+  {
+   "id": "A5053889441",
+   "name": "Joaquín Navajas",
+   "institution": "Mohammed V University",
+   "fit": {
+    "a1": 0.854,
+    "a3": 0.479
+   },
+   "fit_best": 0.854,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 20,
+    "last_author_share": 0.32,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399560921",
+     "title": "Promoting Erroneous Divergent Opinions Increases the Wisdom of Crowds",
+     "year": 2024,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4283385479",
+     "title": "Diversity of opinions promotes herding in uncertain crowds",
+     "year": 2022,
+     "sim": 0.732
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3036726656",
+     "title": "Polarizing crowds: Consensus and bipolarization in a persuasive arguments model",
+     "year": 2020,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5110817871",
+   "name": "Aoife D’Arcy",
+   "institution": null,
+   "fit": {
+    "a4": 0.834
+   },
+   "fit_best": 0.834,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2015, then none until 2021; career counted from 2021; no papers 2022-2024"
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3214997989",
+     "title": "Fundamentals of Machine Learning for Predictive Data Analytics",
+     "year": 2021,
+     "sim": 0.808
+    }
+   ]
+  },
+  {
+   "id": "A5049607869",
+   "name": "Bahador Bahrami",
+   "institution": "Ludwig-Maximilians-Universität München",
+   "fit": {
+    "a1": 0.826,
+    "a2": 0.471,
+    "a3": 0.515
+   },
+   "fit_best": 0.826,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 30,
+    "last_author_share": 0.5,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399560921",
+     "title": "Promoting Erroneous Divergent Opinions Increases the Wisdom of Crowds",
+     "year": 2024,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4392771634",
+     "title": "The roots of polarization in the individual reward system",
+     "year": 2024,
+     "sim": 0.733
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4393335045",
+     "title": "A recommender network perspective on the informational value of critics and crowds",
+     "year": 2024,
+     "sim": 0.737
+    }
+   ]
+  },
+  {
+   "id": "A5048789742",
+   "name": "Ashton Anderson",
+   "institution": "Northeastern University",
+   "fit": {
+    "a1": 0.502,
+    "a2": 0.638,
+    "a3": 0.801,
+    "a4": 0.583
+   },
+   "fit_best": 0.801,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a4",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 19,
+    "last_author_share": 0.7,
+    "supervises": 7,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4393639294",
+     "title": "Anticipated versus Actual Effects of Platform Design Change: A Case Study of Twitter's Character Limit",
+     "year": 2022,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4360804764",
+     "title": "Linguistic effects on news headline success: Evidence from thousands of online field experiments (Registered Report)",
+     "year": 2023,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4402670397",
+     "title": "SPIN: Sparsifying and Integrating Internal Neurons in Large Language Models for Text Classification",
+     "year": 2024,
+     "sim": 0.752
+    }
+   ]
+  },
+  {
+   "id": "A5079497219",
+   "name": "Liangfei Qiu",
+   "institution": "University of Florida",
+   "fit": {
+    "a2": 0.601,
+    "a3": 0.786
+   },
+   "fit_best": 0.786,
+   "aspects_covered": [
+    "a3",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 30,
+    "last_author_share": 0.67,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4386750036",
+     "title": "Consequences of Information Feed Integration on User Engagement and Contribution: A Natural Experiment in an Online Knowledge-Sharing Community",
+     "year": 2023,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4391904236",
+     "title": "Get a Word in Edgewise: Post Character Limit and Social Media-Based Customer Service",
+     "year": 2023,
+     "sim": 0.756
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4399541599",
+     "title": "Time to Stop? An Empirical Investigation on the Consequences of Canceling Monetary Incentives on a Digital Platform",
+     "year": 2024,
+     "sim": 0.793
+    }
+   ]
+  },
+  {
+   "id": "A5050287516",
+   "name": "Kevin Roitero",
+   "institution": "University of Udine",
+   "fit": {
+    "a1": 0.737,
+    "a4": 0.62
+   },
+   "fit_best": 0.737,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 30,
+    "last_author_share": 0.03,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4283170948",
+     "title": "The Effects of Crowd Worker Biases in Fact-Checking Tasks",
+     "year": 2022,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4403582608",
+     "title": "Generative AI for Energy: Multi-Horizon Power Consumption Forecasting using Large Language Models",
+     "year": 2024,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380837998",
+     "title": "Predicting Crowd Workers Performance: An Information Quality Case",
+     "year": 2023,
+     "sim": 0.791
+    }
+   ]
+  },
+  {
+   "id": "A5031039880",
+   "name": "Kristina Gligorić",
+   "institution": "Johns Hopkins University",
+   "fit": {
+    "a2": 0.636,
+    "a3": 0.731,
+    "a4": 0.513
+   },
+   "fit_best": 0.731,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 16,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4393639294",
+     "title": "Anticipated versus Actual Effects of Platform Design Change: A Case Study of Twitter's Character Limit",
+     "year": 2022,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4360804764",
+     "title": "Linguistic effects on news headline success: Evidence from thousands of online field experiments (Registered Report)",
+     "year": 2023,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3199646408",
+     "title": "Linguistic effects on news headline success: Evidence from thousands of online field experiments (Registered Report Protocol)",
+     "year": 2021,
+     "sim": 0.736
+    }
+   ]
+  },
+  {
+   "id": "A5035021472",
+   "name": "Ophelia D. Deroy",
+   "institution": "University of London",
+   "fit": {
+    "a1": 0.731,
+    "a2": 0.471,
+    "a3": 0.448,
+    "a4": 0.406
+   },
+   "fit_best": 0.731,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 30,
+    "last_author_share": 0.41,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4399560921",
+     "title": "Promoting Erroneous Divergent Opinions Increases the Wisdom of Crowds",
+     "year": 2024,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4393335045",
+     "title": "A recommender network perspective on the informational value of critics and crowds",
+     "year": 2024,
+     "sim": 0.737
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4392771634",
+     "title": "The roots of polarization in the individual reward system",
+     "year": 2024,
+     "sim": 0.733
+    }
+   ]
+  },
+  {
+   "id": "A5016248092",
+   "name": "Joshua Aaron Becker",
+   "institution": "University College London",
+   "fit": {
+    "a1": 0.722,
+    "a2": 0.429,
+    "a3": 0.466,
+    "a4": 0.402
+   },
+   "fit_best": 0.722,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a2",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 6,
+    "last_author_share": 0.15,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400267171",
+     "title": "Individuals, Crowds, and the Network Dynamics of Belief Accuracy",
+     "year": 2024,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3175496636",
+     "title": "The Limits of Collective Intelligence: Group Dynamics of Binary Choice and Belief Formation",
+     "year": 2020,
+     "sim": 0.718
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3157126661",
+     "title": "The Crowd Classification Problem: Social Dynamics of Binary-Choice Accuracy",
+     "year": 2021,
+     "sim": 0.72
+    }
+   ]
+  },
+  {
+   "id": "A5028918939",
+   "name": "Michael Soprano",
+   "institution": "University of Udine",
+   "fit": {
+    "a1": 0.717,
+    "a4": 0.437
+   },
+   "fit_best": 0.717,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 14,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4283170948",
+     "title": "The Effects of Crowd Worker Biases in Fact-Checking Tasks",
+     "year": 2022,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4402073862",
+     "title": "Crowdsourcing Statement Classification to Enhance Information Quality Prediction",
+     "year": 2024,
+     "sim": 0.736
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3024423892",
+     "title": "Can The Crowd Identify Misinformation Objectively? The Effects of Judgment Scale and Assessor's Background",
+     "year": 2020,
+     "sim": 0.763
+    }
+   ]
+  },
+  {
+   "id": "A5030047353",
+   "name": "Shagun Jhaver",
+   "institution": "Rutgers, The State University of New Jersey",
+   "fit": {
+    "a3": 0.711
+   },
+   "fit_best": 0.711,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 9,
+    "last_author_share": 0.07,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4396833425",
+     "title": "Bystanders of Online Moderation: Examining the Effects of Witnessing Post-Removal Explanations",
+     "year": 2024,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4389951726",
+     "title": "Do users want platform moderation or individual control? Examining the role of third-person effects and free speech support in shaping moderation preferences",
+     "year": 2023,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3088424418",
+     "title": "Quarantined! Examining the Effects of a Community-Wide Moderation Intervention on Reddit",
+     "year": 2022,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5069919112",
+   "name": "Eshwar Chandrasekharan",
+   "institution": "University of Illinois Urbana-Champaign",
+   "fit": {
+    "a2": 0.456,
+    "a3": 0.71
+   },
+   "fit_best": 0.71,
+   "aspects_covered": [
+    "a3",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 18,
+    "last_author_share": 0.55,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4309617466",
+     "title": "Harmonizing the Cacophony with MIC: An Affordance-aware Framework for Platform Moderation",
+     "year": 2022,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3131261667",
+     "title": "Conversations Gone Alright: Quantifying and Predicting Prosocial Outcomes in Online Conversations",
+     "year": 2021,
+     "sim": 0.721
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3088424418",
+     "title": "Quarantined! Examining the Effects of a Community-Wide Moderation Intervention on Reddit",
+     "year": 2022,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5005575421",
+   "name": "Stefano Mizzaro",
+   "institution": "University of Udine",
+   "fit": {
+    "a1": 0.696,
+    "a2": 0.405,
+    "a4": 0.62
+   },
+   "fit_best": 0.696,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 30,
+    "recent_papers": 24,
+    "last_author_share": 0.47,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4283170948",
+     "title": "The Effects of Crowd Worker Biases in Fact-Checking Tasks",
+     "year": 2022,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4403582608",
+     "title": "Generative AI for Energy: Multi-Horizon Power Consumption Forecasting using Large Language Models",
+     "year": 2024,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7239564755",
+     "title": "Causal Text-to-Text Transformers for Water Pollution Forecasting",
+     "year": 2023,
+     "sim": 0.697
+    }
+   ]
+  },
+  {
+   "id": "A5064475993",
+   "name": "Giona Casiraghi",
+   "institution": "ETH Zurich",
+   "fit": {
+    "a3": 0.695
+   },
+   "fit_best": 0.695,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 14,
+    "last_author_share": 0.19,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4380301697",
+     "title": "Spillover of Antisocial Behavior from Fringe Platforms: The Unintended Consequences of Community Banning",
+     "year": 2023,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3023994168",
+     "title": "Improving the Robustness of Online Social Networks: A Simulation Approach of Network Interventions",
+     "year": 2020,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4281629087",
+     "title": "Comparing Online and Offline Political Support",
+     "year": 2022,
+     "sim": 0.752
+    }
+   ]
+  },
+  {
+   "id": "A5011195481",
+   "name": "Manoel Horta Ribeiro",
+   "institution": "Universidade Federal de Minas Gerais",
+   "fit": {
+    "a2": 0.442,
+    "a3": 0.694,
+    "a4": 0.548
+   },
+   "fit_best": 0.694,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 19,
+    "last_author_share": 0.03,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2010, then none until 2016; career counted from 2016"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4380301697",
+     "title": "Spillover of Antisocial Behavior from Fringe Platforms: The Unintended Consequences of Community Banning",
+     "year": 2023,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4205200154",
+     "title": "Machine Learning na Medicina: Revisão e Aplicabilidade",
+     "year": 2022,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4367046780",
+     "title": "Automated Content Moderation Increases Adherence to Community Guidelines",
+     "year": 2023,
+     "sim": 0.714
+    }
+   ]
+  },
+  {
+   "id": "A5056754015",
+   "name": "Stefano Cresci",
+   "institution": "Institute of Informatics and Telematics",
+   "fit": {
+    "a2": 0.45,
+    "a3": 0.694,
+    "a4": 0.435
+   },
+   "fit_best": 0.694,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 22,
+    "last_author_share": 0.31,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2003, then none until 2013; career counted from 2013"
+   },
+   "circle": 22,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4386555287",
+     "title": "User's Reaction Patterns in Online Social Network Communities",
+     "year": 2023,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3139063204",
+     "title": "Detecting inorganic financial campaigns on Twitter",
+     "year": 2021,
+     "sim": 0.75
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4318185026",
+     "title": "MulBot: Unsupervised Bot Detection Based on Multivariate Time Series",
+     "year": 2022,
+     "sim": 0.717
+    }
+   ]
+  },
+  {
+   "id": "A5025143675",
+   "name": "Philippe Goulet Coulombe",
+   "institution": "Université du Québec à Montréal",
+   "fit": {
+    "a2": 0.506,
+    "a4": 0.692
+   },
+   "fit_best": 0.692,
+   "aspects_covered": [
+    "a4",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 14,
+    "last_author_share": 0.06,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4404634584",
+     "title": "Dual Interpretation of Machine Learning Forecasts",
+     "year": 2024,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4389124909",
+     "title": "The Anatomy of Machine Learning-Based Portfolio Performance",
+     "year": 2023,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3083112951",
+     "title": "Prévision de l’activité économique au Québec et au Canada à l’aide des méthodes Machine Learning",
+     "year": 2020,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
+   "id": "A5065613423",
+   "name": "José F. Fontanari",
+   "institution": "Universidade de São Paulo",
+   "fit": {
+    "a1": 0.684,
+    "a3": 0.419
+   },
+   "fit_best": 0.684,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1986,
+    "career_years": 38,
+    "recent_papers": 21,
+    "last_author_share": 0.71,
+    "supervises": 7,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 23,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3004328661",
+     "title": "Prediction Diversity and Selective Attention in the Wisdom of Crowds",
+     "year": 2020,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4385691310",
+     "title": "Cultural heterogeneity constrains diffusion of innovations",
+     "year": 2023,
+     "sim": 0.72
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4317498738",
+     "title": "On the efficacy of the wisdom of crowds to forecast economic indicators",
+     "year": 2023,
+     "sim": 0.775
+    }
+   ]
+  },
+  {
+   "id": "A5011545126",
+   "name": "Julia D. Silge",
+   "institution": "Posit Software, PBC (United States)",
+   "fit": {
+    "a4": 0.676
+   },
+   "fit_best": 0.676,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 6,
+    "last_author_share": 0.69,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2003-2005, then none until 2016; career counted from 2016"
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3202432263",
+     "title": "Text models in the real world",
+     "year": 2021,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3204938617",
+     "title": "Supervised Machine Learning for Text Analysis in R",
+     "year": 2021,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4213218087",
+     "title": "Overview",
+     "year": 2021,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5085021535",
+   "name": "Emil Hvitfeldt",
+   "institution": "Posit Software, PBC (United States)",
+   "fit": {
+    "a4": 0.676
+   },
+   "fit_best": 0.676,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 7,
+    "last_author_share": 0.05,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3202432263",
+     "title": "Text models in the real world",
+     "year": 2021,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3204938617",
+     "title": "Supervised Machine Learning for Text Analysis in R",
+     "year": 2021,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4213218087",
+     "title": "Overview",
+     "year": 2021,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5050249085",
+   "name": "Shaoyang Fan",
+   "institution": "The University of Queensland",
+   "fit": {
+    "a1": 0.658
+   },
+   "fit_best": 0.658,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4298541566",
+     "title": "Does Evidence from Peers Help Crowd Workers in Assessing Truthfulness?",
+     "year": 2022,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3024423892",
+     "title": "Can The Crowd Identify Misinformation Objectively? The Effects of Judgment Scale and Assessor's Background",
+     "year": 2020,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3098335998",
+     "title": "Can The Crowd Identify Misinformation Objectively? The Effects of Judgment Scale and Assessor's Background",
+     "year": 2020,
+     "sim": 0.763
+    }
+   ]
+  },
+  {
+   "id": "A5050892661",
+   "name": "Patrícia Martinková",
+   "institution": "Czech Academy of Sciences",
+   "fit": {
+    "a4": 0.639
+   },
+   "fit_best": 0.639,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 28,
+    "last_author_share": 0.28,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4387131754",
+     "title": "Item Difficulty Prediction Using Item Text Features: Comparison of Predictive Performance across Machine-Learning Algorithms",
+     "year": 2023,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4383373592",
+     "title": "Supervised Machine Learning for Text Analysis in R Supervised Machine Learning for Text Analysis in R., Emil Hvitfeldt, Julia Silge, Boca Raton, FL, CRC Press., (2022), xix + 381 pp., $64.95(P), ISBN 978-0-367-55419-4.",
+     "year": 2023,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3088005411",
+     "title": "DIF and DDF Detection by Non-Linear Regression Models [R package difNLR version 1.3.7]",
+     "year": 2021,
+     "sim": 0.727
+    }
+   ]
+  },
+  {
+   "id": "A5073987863",
+   "name": "Jingchuan Pu",
+   "institution": "University of Florida",
+   "fit": {
+    "a2": 0.635,
+    "a3": 0.624
+   },
+   "fit_best": 0.635,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 10,
+    "last_author_share": 0.15,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4205940981",
+     "title": "Investors’ Attention Allocation to Stock Analysis: The Role of Rating Deviation",
+     "year": 2022,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3035009139",
+     "title": "Does Identity Disclosure Help or Hurt User Content Generation? Social Presence, Inhibition, and Displacement Effects",
+     "year": 2020,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3156631676",
+     "title": "Uncertainty-reduction or reciprocity? Understanding the effects of a platform-initiated reviewer incentive program on regular review generation",
+     "year": 2021,
+     "sim": 0.749
+    }
+   ]
+  },
+  {
+   "id": "A5072330860",
+   "name": "Hugo Mercier",
+   "institution": "Centre National de la Recherche Scientifique",
+   "fit": {
+    "a1": 0.634,
+    "a2": 0.411,
+    "a3": 0.462,
+    "a4": 0.427
+   },
+   "fit_best": 0.634,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 30,
+    "last_author_share": 0.67,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 24,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404166847",
+     "title": "How wise is the crowd: Can we infer people are accurate and competent merely because they agree with each other?",
+     "year": 2024,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4400028210",
+     "title": "Can Social Information Reduce Bias Based on Political Prejudice? An Experiment Using the Information Cascade Paradigm",
+     "year": 2023,
+     "sim": 0.724
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W7113125155",
+     "title": "Inferring Competence from Convergence",
+     "year": 2024,
+     "sim": 0.731
+    }
+   ]
+  },
+  {
+   "id": "A5091759851",
+   "name": "Ralf H. J. M. Kurvers",
+   "institution": "Leibniz Institute of Freshwater Ecology and Inland Fisheries",
+   "fit": {
+    "a1": 0.621,
+    "a2": 0.546,
+    "a3": 0.594
+   },
+   "fit_best": 0.621,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 23,
+    "last_author_share": 0.47,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4393224598",
+     "title": "Collective incentives reduce over-exploitation of social information in unconstrained human groups",
+     "year": 2024,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3168407451",
+     "title": "Impact of sharing full versus averaged social information on social influence and estimation accuracy",
+     "year": 2021,
+     "sim": 0.744
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4312201978",
+     "title": "Time pressure reduces misinformation discrimination ability but does not alter response bias",
+     "year": 2022,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
+   "id": "A5011964869",
+   "name": "Hardik Vala",
+   "institution": "McGill University",
+   "fit": {
+    "a3": 0.619
+   },
+   "fit_best": 0.619,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W2570325132",
+     "title": "User Migration in Online Social Networks: A Case Study on Reddit During a Period of Community Unrest",
+     "year": 2021,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
+   "id": "A5022937525",
+   "name": "Theodoros Evgeniou",
+   "institution": "INSEAD",
+   "fit": {
+    "a2": 0.608,
+    "a4": 0.618
+   },
+   "fit_best": 0.618,
+   "aspects_covered": [
+    "a4",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 12,
+    "last_author_share": 0.27,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 14,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4220807309",
+     "title": "The non-linear nature of the cost of comprehensibility",
+     "year": 2022,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4297888467",
+     "title": "Uncovering Sparsity and Heterogeneity in Firm-Level Return Predictability Using Machine Learning",
+     "year": 2022,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3011013936",
+     "title": "Can metafeatures help improve explanations of prediction models when using behavioral and textual data?",
+     "year": 2021,
+     "sim": 0.752
+    }
+   ]
+  },
+  {
+   "id": "A5008439962",
+   "name": "Stefan Michael Herzog",
+   "institution": "Max Planck Institute for Human Development",
+   "fit": {
+    "a1": 0.607,
+    "a2": 0.604,
+    "a3": 0.617,
+    "a4": 0.451
+   },
+   "fit_best": 0.617,
+   "aspects_covered": [
+    "a3",
+    "a1",
+    "a2",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 28,
+    "last_author_share": 0.13,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4411287320",
+     "title": "Simple changes to content curation algorithms affect the beliefs people form in a collaborative filtering experiment",
+     "year": 2024,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393335045",
+     "title": "A recommender network perspective on the informational value of critics and crowds",
+     "year": 2024,
+     "sim": 0.756
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4312201978",
+     "title": "Time pressure reduces misinformation discrimination ability but does not alter response bias",
+     "year": 2022,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
+   "id": "A5077175323",
+   "name": "Thomas Schultze",
+   "institution": "Queen's University Belfast",
+   "fit": {
+    "a1": 0.616,
+    "a2": 0.435,
+    "a3": 0.435
+   },
+   "fit_best": 0.616,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 17,
+    "last_author_share": 0.3,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404643636",
+     "title": "The benefit of collaboration: Disentangling the sources of synergy in group judgment",
+     "year": 2024,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4292202333",
+     "title": "How people use information about the number and distribution of judgments when tapping into the wisdom of the crowds.",
+     "year": 2024,
+     "sim": 0.71
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3175455623",
+     "title": "The impact of subthalamic deep brain stimulation on belief revision and social validation",
+     "year": 2021,
+     "sim": 0.703
+    }
+   ]
+  },
+  {
+   "id": "A5082794694",
+   "name": "Stefan Schulz‐Hardt",
+   "institution": "Leibniz ScienceCampus Primate Cognition",
+   "fit": {
+    "a1": 0.616,
+    "a2": 0.41,
+    "a3": 0.43
+   },
+   "fit_best": 0.616,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 22,
+    "last_author_share": 0.45,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404643636",
+     "title": "The benefit of collaboration: Disentangling the sources of synergy in group judgment",
+     "year": 2024,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4362466019",
+     "title": "Fast-Track-Promotionen: Modelle und Chancen für die Psychologie",
+     "year": 2023,
+     "sim": 0.693
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4292202333",
+     "title": "How people use information about the number and distribution of judgments when tapping into the wisdom of the crowds.",
+     "year": 2024,
+     "sim": 0.71
+    }
+   ]
+  },
+  {
+   "id": "A5041513167",
+   "name": "Derek A. Ruths",
+   "institution": "McGill University",
+   "fit": {
+    "a1": 0.426,
+    "a2": 0.601,
+    "a3": 0.524,
+    "a4": 0.531
+   },
+   "fit_best": 0.601,
+   "aspects_covered": [
+    "a2",
+    "a4",
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 15,
+    "last_author_share": 0.8,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4387878650",
+     "title": "Evaluating Event Embeddings on Commodity Future Prices",
+     "year": 2023,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W1014449310",
+     "title": "Homophily and Latent Attribute Inference: Inferring Latent Attributes of Twitter Users from Neighbors",
+     "year": 2021,
+     "sim": 0.739
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W2570325132",
+     "title": "User Migration in Online Social Networks: A Case Study on Reddit During a Period of Community Unrest",
+     "year": 2021,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
+   "id": "A5079991004",
+   "name": "John D. Kelleher",
+   "institution": "Trinity College Dublin",
+   "fit": {
+    "a4": 0.588
+   },
+   "fit_best": 0.588,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1973,
+    "career_years": 51,
+    "recent_papers": 30,
+    "last_author_share": 0.43,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W7131779863",
+     "title": "ReproHum #1018-09: Reproducing Human Evaluations of Redundancy Errors in Data-To-Text Systems",
+     "year": 2024,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4368304241",
+     "title": "Missing Information, Unresponsive Authors, Experimental Flaws: The Impossibility of Assessing the Reproducibility of Previous Human Evaluations in NLP",
+     "year": 2023,
+     "sim": 0.742
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4403843611",
+     "title": "A framework for measuring the training efficiency of a neural architecture",
+     "year": 2024,
+     "sim": 0.729
+    }
+   ]
+  },
+  {
+   "id": "A5084251444",
+   "name": "Brian Mac Namee",
+   "institution": "University College Dublin",
+   "fit": {
+    "a2": 0.582,
+    "a3": 0.434,
+    "a4": 0.509
+   },
+   "fit_best": 0.582,
+   "aspects_covered": [
+    "a2",
+    "a4",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 30,
+    "last_author_share": 0.5,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1995, then none until 2001; career counted from 2001"
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4388468543",
+     "title": "Unveiling the Relationship Between News Recommendation Algorithms and Media Bias: A Simulation-Based Analysis of the Evolution of Bias Prevalence",
+     "year": 2023,
+     "sim": 0.752
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4402916612",
+     "title": "Deploying Machine Learning Anomaly Detection Models to Flight Ready AI Boards",
+     "year": 2024,
+     "sim": 0.742
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4399601492",
+     "title": "The Effects of Media Bias on News Recommendations",
+     "year": 2024,
+     "sim": 0.707
+    }
+   ]
+  },
+  {
+   "id": "A5068556395",
+   "name": "Ralph Hertwig",
+   "institution": "Max Planck Institute for Human Development",
+   "fit": {
+    "a1": 0.572,
+    "a2": 0.456,
+    "a3": 0.476
+   },
+   "fit_best": 0.572,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 34,
+    "recent_papers": 30,
+    "last_author_share": 0.53,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1929, then none until 1990; career counted from 1990"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404297727",
+     "title": "Making the wisdom of crowds efficient — with confidence",
+     "year": 2024,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4319334192",
+     "title": "Resolving content moderation dilemmas between free speech and harmful misinformation",
+     "year": 2023,
+     "sim": 0.73
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4404294113",
+     "title": "Susceptibility to online misinformation: A systematic meta-analysis of demographic and psychological factors",
+     "year": 2024,
+     "sim": 0.734
+    }
+   ]
+  },
+  {
+   "id": "A5046126345",
+   "name": "David Jurgens",
+   "institution": "University of Michigan",
+   "fit": {
+    "a1": 0.462,
+    "a2": 0.492,
+    "a3": 0.52,
+    "a4": 0.472
+   },
+   "fit_best": 0.52,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a4",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 30,
+    "last_author_share": 0.43,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2004, then none until 2011; career counted from 2011"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4385571657",
+     "title": "Exploring Linguistic Style Matching in Online Communities: The Role of Social Context and Conversation Dynamics",
+     "year": 2023,
+     "sim": 0.73
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4380301691",
+     "title": "Bridging Nations: Quantifying the Role of Multilinguals in Communication on Social Media",
+     "year": 2023,
+     "sim": 0.73
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4401043102",
+     "title": "Social Meme-ing: Measuring Linguistic Variation in Memes",
+     "year": 2024,
+     "sim": 0.732
+    }
+   ]
+  },
+  {
+   "id": "A5024795472",
+   "name": "Éric Gilbert",
+   "institution": "University of Michigan",
+   "fit": {
+    "a1": 0.482,
+    "a2": 0.403,
+    "a3": 0.494,
+    "a4": 0.412
+   },
+   "fit_best": 0.494,
+   "aspects_covered": [
+    "a3",
+    "a1",
+    "a4",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1987,
+    "career_years": 37,
+    "recent_papers": 10,
+    "last_author_share": 0.65,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": "possible merged profile: 3 paper(s) in 1953-1968, then none until 1987; career counted from 1987"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3088424418",
+     "title": "Quarantined! Examining the Effects of a Community-Wide Moderation Intervention on Reddit",
+     "year": 2022,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4378418537",
+     "title": "Searching for or reviewing evidence improves crowdworkers’ misinformation judgments and reduces partisan bias",
+     "year": 2023,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W621249151",
+     "title": "CREDBANK: A Large-Scale Social Media Corpus With Associated Credibility Annotations",
+     "year": 2021,
+     "sim": 0.744
+    }
+   ]
+  },
+  {
+   "id": "A5083881309",
+   "name": "Damiano Spina",
+   "institution": "RMIT University",
+   "fit": {
+    "a1": 0.403,
+    "a2": 0.447,
+    "a3": 0.428,
+    "a4": 0.46
+   },
+   "fit_best": 0.46,
+   "aspects_covered": [
+    "a4",
+    "a2",
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 30,
+    "last_author_share": 0.37,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4405761561",
+     "title": "Adapting Generative Information Retrieval Systems to Users, Tasks, and Scenarios",
+     "year": 2024,
+     "sim": 0.736
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4404340883",
+     "title": "Can Users Detect Biases or Factual Errors in Generated Responses in Conversational Information-Seeking?",
+     "year": 2024,
+     "sim": 0.722
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4393090021",
+     "title": "EXIST 2024: sEXism Identification in Social neTworks and Memes",
+     "year": 2024,
+     "sim": 0.72
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5029462628": null,
+  "A5009085358": null
+ },
+ "n_close": 88
+}

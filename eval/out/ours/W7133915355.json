@@ -1,0 +1,2685 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:25:05Z",
+ "settings": {
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+ },
+ "stats": {
+  "searches": 5,
+  "papers_read": 1637,
+  "people_scored": 109,
+  "cost_usd": 0.0085,
+  "seconds": 72.0,
+  "openalex_date": "2026-12-12",
+  "from_cache": false,
+  "network_calls": 41,
+  "cache_hits": 4,
+  "openalex_budget_left_usd": 0.4545,
+  "papers_embedded_now": 1290,
+  "llm_calls": 10,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 10.32,
+   "search": 8.08,
+   "embed_part": 49.64,
+   "works_and_embed": 51.49,
+   "score": 0.02,
+   "entities": 1.0,
+   "seniority": 1.02,
+   "network": 0.05,
+   "why": 0.0
+  },
+  "before_year": 2026,
+  "eval_seconds": 72.05,
+  "pipeline_sha1": "3d4cc54d78"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Online Healthcare Platforms",
+   "query": "Online healthcare platforms enable physicians to provide remote consultations and publish health content, reshaping healthcare delivery and patient-physician interaction in digital settings.",
+   "papers_found": 50,
+   "n_close": 15,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 109 of their authors scored on their own 2021-2025 papers; 15 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "Physician Contribution Motivation",
+   "query": "This study examines what motivates physicians to contribute knowledge online, including reactive answering of patient questions and proactive posting of health articles, given professional status, workload, and legal responsibilities.",
+   "papers_found": 50,
+   "n_close": 15,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 109 of their authors scored on their own 2021-2025 papers; 15 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "Herding Behavior",
+   "query": "Herding occurs when individuals imitate the observed behaviors of similar others; we examine how cues based on gender, affiliation, specialization, and experience shape herd behavior through surface-level and deep-level similarity.",
+   "papers_found": 50,
+   "n_close": 22,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 109 of their authors scored on their own 2021-2025 papers; 22 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Online Feedback Effects",
+   "query": "Online feedback such as user rewards and reviews serves as a non-monetary incentive that shapes content contribution behavior on user-generated content platforms.",
+   "papers_found": 50,
+   "n_close": 8,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 109 of their authors scored on their own 2021-2025 papers; 8 close (fit >= 0.4)"
+  },
+  {
+   "id": "a5",
+   "label": "Platform Panel Data",
+   "query": "Using large-scale longitudinal panel data on user activity from a digital platform, we estimate the effects of social and feedback signals on contribution behavior with econometric models.",
+   "papers_found": 50,
+   "n_close": 50,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 109 of their authors scored on their own 2021-2025 papers; 50 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5087821002",
+   "A5101607515",
+   "A5043098912",
+   "A5053348021",
+   "A5052196347",
+   "A5068385270",
+   "A5002206693",
+   "A5003174453",
+   "A5079497219",
+   "A5100567288"
+  ],
+  "a2": [
+   "A5068385270",
+   "A5100362861",
+   "A5043098912",
+   "A5100567288",
+   "A5101607515",
+   "A5011895175",
+   "A5087821002",
+   "A5052196347",
+   "A5053348021",
+   "A5077286001"
+  ],
+  "a3": [
+   "A5058393008",
+   "A5077317267",
+   "A5045044593",
+   "A5015254262",
+   "A5066252329",
+   "A5055550532",
+   "A5103161412",
+   "A5035691085",
+   "A5059160257",
+   "A5027640522"
+  ],
+  "a4": [
+   "A5075382287",
+   "A5023532960",
+   "A5071490024",
+   "A5091154500",
+   "A5102822898",
+   "A5045420836",
+   "A5081663247",
+   "A5069202559"
+  ],
+  "a5": [
+   "A5091154500",
+   "A5079497219",
+   "A5071490024",
+   "A5007154322",
+   "A5075382287",
+   "A5023532960",
+   "A5100378605",
+   "A5070119796",
+   "A5045420836",
+   "A5077451326"
+  ]
+ },
+ "top_overall": [
+  "A5068385270",
+  "A5043098912",
+  "A5052196347",
+  "A5053348021",
+  "A5079497219",
+  "A5078367709",
+  "A5091154500",
+  "A5087821002",
+  "A5101607515",
+  "A5075382287",
+  "A5023532960",
+  "A5071490024",
+  "A5015254262",
+  "A5055550532",
+  "A5100362861",
+  "A5059160257",
+  "A5100567288",
+  "A5070119796",
+  "A5011895175",
+  "A5045420836"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5068385270",
+    "A5058393008",
+    "A5075382287"
+   ],
+   "covers": {
+    "a1": "A5068385270",
+    "a2": "A5068385270",
+    "a3": "A5058393008",
+    "a4": "A5075382287",
+    "a5": "A5075382287"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5068385270",
+    "A5058393008",
+    "A5075382287",
+    "A5091154500"
+   ],
+   "covers": {
+    "a1": "A5068385270",
+    "a2": "A5068385270",
+    "a3": "A5058393008",
+    "a4": "A5075382287",
+    "a5": "A5091154500"
+   },
+   "missing": [],
+   "early_pick": "A5091154500"
+  },
+  "collaborator": {
+   "members": [
+    "A5068385270",
+    "A5058393008",
+    "A5075382287"
+   ],
+   "covers": {
+    "a1": "A5068385270",
+    "a2": "A5068385270",
+    "a3": "A5058393008",
+    "a4": "A5075382287",
+    "a5": "A5075382287"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5027640522",
+    "A5035691085",
+    "A5045044593",
+    "A5058393008",
+    "A5062709079",
+    "A5066252329",
+    "A5077317267",
+    "A5103161412"
+   ],
+   "label": null
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5049674716",
+    "A5055978204",
+    "A5058377213",
+    "A5068385270",
+    "A5078367709",
+    "A5100362861",
+    "A5100567288"
+   ],
+   "label": null
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5011895175",
+    "A5043098912",
+    "A5077286001",
+    "A5087821002",
+    "A5100535009",
+    "A5101607515",
+    "A5101607517"
+   ],
+   "label": null
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5020635939",
+    "A5041183204",
+    "A5057319034",
+    "A5075964389",
+    "A5079497219",
+    "A5088913516",
+    "A5100339366"
+   ],
+   "label": null
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5002206693",
+    "A5052196347",
+    "A5053348021",
+    "A5078810258",
+    "A5090173699"
+   ],
+   "label": null
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5025145605",
+    "A5026455998",
+    "A5100399325",
+    "A5100440779",
+    "A5102822898"
+   ],
+   "label": null
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5017860576",
+    "A5045531342",
+    "A5066419526",
+    "A5083766273"
+   ],
+   "label": "Ningbo University"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5009616911",
+    "A5015254262",
+    "A5055550532"
+   ],
+   "label": "University of Georgia"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5023532960",
+    "A5075382287",
+    "A5081663247"
+   ],
+   "label": "McGill University"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5007154322",
+    "A5008320530",
+    "A5077451326"
+   ],
+   "label": "Vienna University of Economics and Business"
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5059160257",
+    "A5070119796",
+    "A5083694318"
+   ],
+   "label": null
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5045420836",
+    "A5100378605",
+    "A5158889251"
+   ],
+   "label": "Hong Kong University of Science and Technology"
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5062795564",
+    "A5069202559"
+   ],
+   "label": null
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5023828908",
+    "A5061063673"
+   ],
+   "label": "University of International Business and Economics"
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5009165088",
+    "A5062459216"
+   ],
+   "label": null
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5050972810",
+    "A5112154200"
+   ],
+   "label": null
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5091154500"
+   ],
+   "label": null
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5071490024"
+   ],
+   "label": null
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5044022619"
+   ],
+   "label": null
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5100776825"
+   ],
+   "label": null
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5015731974"
+   ],
+   "label": null
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5003174453"
+   ],
+   "label": null
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5046960479"
+   ],
+   "label": null
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5055255651"
+   ],
+   "label": null
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5002206693",
+   "A5053348021",
+   5
+  ],
+  [
+   "A5002206693",
+   "A5078810258",
+   2
+  ],
+  [
+   "A5007154322",
+   "A5008320530",
+   3
+  ],
+  [
+   "A5007154322",
+   "A5077451326",
+   5
+  ],
+  [
+   "A5008320530",
+   "A5077451326",
+   3
+  ],
+  [
+   "A5009165088",
+   "A5062459216",
+   4
+  ],
+  [
+   "A5009616911",
+   "A5015254262",
+   3
+  ],
+  [
+   "A5009616911",
+   "A5055550532",
+   1
+  ],
+  [
+   "A5011895175",
+   "A5087821002",
+   1
+  ],
+  [
+   "A5011895175",
+   "A5101607517",
+   1
+  ],
+  [
+   "A5015254262",
+   "A5055550532",
+   1
+  ],
+  [
+   "A5017860576",
+   "A5045531342",
+   6
+  ],
+  [
+   "A5017860576",
+   "A5066419526",
+   6
+  ],
+  [
+   "A5017860576",
+   "A5083766273",
+   10
+  ],
+  [
+   "A5020635939",
+   "A5079497219",
+   8
+  ],
+  [
+   "A5023532960",
+   "A5075382287",
+   7
+  ],
+  [
+   "A5023532960",
+   "A5081663247",
+   3
+  ],
+  [
+   "A5023828908",
+   "A5061063673",
+   2
+  ],
+  [
+   "A5025145605",
+   "A5026455998",
+   2
+  ],
+  [
+   "A5025145605",
+   "A5100399325",
+   2
+  ],
+  [
+   "A5025145605",
+   "A5100440779",
+   2
+  ],
+  [
+   "A5025145605",
+   "A5102822898",
+   1
+  ],
+  [
+   "A5026455998",
+   "A5100399325",
+   2
+  ],
+  [
+   "A5026455998",
+   "A5100440779",
+   4
+  ],
+  [
+   "A5026455998",
+   "A5102822898",
+   1
+  ],
+  [
+   "A5027640522",
+   "A5035691085",
+   5
+  ],
+  [
+   "A5027640522",
+   "A5045044593",
+   6
+  ],
+  [
+   "A5027640522",
+   "A5058393008",
+   7
+  ],
+  [
+   "A5027640522",
+   "A5062709079",
+   1
+  ],
+  [
+   "A5027640522",
+   "A5066252329",
+   1
+  ],
+  [
+   "A5027640522",
+   "A5077317267",
+   4
+  ],
+  [
+   "A5027640522",
+   "A5103161412",
+   7
+  ],
+  [
+   "A5035691085",
+   "A5045044593",
+   3
+  ],
+  [
+   "A5035691085",
+   "A5058393008",
+   4
+  ],
+  [
+   "A5035691085",
+   "A5077317267",
+   3
+  ],
+  [
+   "A5035691085",
+   "A5103161412",
+   5
+  ],
+  [
+   "A5041183204",
+   "A5057319034",
+   1
+  ],
+  [
+   "A5041183204",
+   "A5088913516",
+   1
+  ],
+  [
+   "A5041183204",
+   "A5100339366",
+   3
+  ],
+  [
+   "A5043098912",
+   "A5077286001",
+   2
+  ],
+  [
+   "A5043098912",
+   "A5087821002",
+   5
+  ],
+  [
+   "A5043098912",
+   "A5100535009",
+   3
+  ],
+  [
+   "A5045044593",
+   "A5058393008",
+   7
+  ],
+  [
+   "A5045044593",
+   "A5062709079",
+   2
+  ],
+  [
+   "A5045044593",
+   "A5066252329",
+   2
+  ],
+  [
+   "A5045044593",
+   "A5077317267",
+   4
+  ],
+  [
+   "A5045044593",
+   "A5103161412",
+   4
+  ],
+  [
+   "A5045420836",
+   "A5100378605",
+   4
+  ],
+  [
+   "A5045420836",
+   "A5158889251",
+   1
+  ],
+  [
+   "A5045531342",
+   "A5066419526",
+   4
+  ],
+  [
+   "A5045531342",
+   "A5083766273",
+   4
+  ],
+  [
+   "A5049674716",
+   "A5055978204",
+   2
+  ],
+  [
+   "A5050972810",
+   "A5112154200",
+   1
+  ],
+  [
+   "A5052196347",
+   "A5078810258",
+   1
+  ],
+  [
+   "A5052196347",
+   "A5087821002",
+   1
+  ],
+  [
+   "A5052196347",
+   "A5090173699",
+   1
+  ],
+  [
+   "A5053348021",
+   "A5075964389",
+   1
+  ],
+  [
+   "A5055978204",
+   "A5058377213",
+   6
+  ],
+  [
+   "A5057319034",
+   "A5088913516",
+   5
+  ],
+  [
+   "A5057319034",
+   "A5100339366",
+   7
+  ],
+  [
+   "A5058377213",
+   "A5068385270",
+   10
+  ],
+  [
+   "A5058377213",
+   "A5075964389",
+   1
+  ],
+  [
+   "A5058377213",
+   "A5078367709",
+   8
+  ],
+  [
+   "A5058393008",
+   "A5062709079",
+   2
+  ],
+  [
+   "A5058393008",
+   "A5066252329",
+   2
+  ],
+  [
+   "A5058393008",
+   "A5077317267",
+   8
+  ],
+  [
+   "A5058393008",
+   "A5103161412",
+   5
+  ],
+  [
+   "A5059160257",
+   "A5070119796",
+   1
+  ],
+  [
+   "A5059160257",
+   "A5083694318",
+   22
+  ],
+  [
+   "A5062709079",
+   "A5066252329",
+   3
+  ],
+  [
+   "A5062709079",
+   "A5077317267",
+   2
+  ],
+  [
+   "A5062709079",
+   "A5103161412",
+   1
+  ],
+  [
+   "A5062795564",
+   "A5069202559",
+   2
+  ],
+  [
+   "A5066252329",
+   "A5077317267",
+   2
+  ],
+  [
+   "A5066252329",
+   "A5103161412",
+   1
+  ],
+  [
+   "A5066419526",
+   "A5083766273",
+   3
+  ],
+  [
+   "A5068385270",
+   "A5078367709",
+   7
+  ],
+  [
+   "A5068385270",
+   "A5100362861",
+   2
+  ],
+  [
+   "A5068385270",
+   "A5100567288",
+   3
+  ],
+  [
+   "A5070119796",
+   "A5083694318",
+   4
+  ],
+  [
+   "A5075382287",
+   "A5079497219",
+   1
+  ],
+  [
+   "A5075382287",
+   "A5081663247",
+   2
+  ],
+  [
+   "A5075964389",
+   "A5079497219",
+   3
+  ],
+  [
+   "A5075964389",
+   "A5100339366",
+   2
+  ],
+  [
+   "A5077286001",
+   "A5087821002",
+   1
+  ],
+  [
+   "A5077286001",
+   "A5100535009",
+   3
+  ],
+  [
+   "A5077317267",
+   "A5103161412",
+   4
+  ],
+  [
+   "A5078810258",
+   "A5090173699",
+   8
+  ],
+  [
+   "A5079497219",
+   "A5100339366",
+   13
+  ],
+  [
+   "A5079497219",
+   "A5158889251",
+   1
+  ],
+  [
+   "A5087821002",
+   "A5100535009",
+   1
+  ],
+  [
+   "A5087821002",
+   "A5101607515",
+   6
+  ],
+  [
+   "A5087821002",
+   "A5101607517",
+   2
+  ],
+  [
+   "A5088913516",
+   "A5100339366",
+   1
+  ],
+  [
+   "A5100362861",
+   "A5100567288",
+   2
+  ],
+  [
+   "A5100378605",
+   "A5158889251",
+   1
+  ],
+  [
+   "A5100399325",
+   "A5100440779",
+   2
+  ],
+  [
+   "A5100399325",
+   "A5102822898",
+   1
+  ],
+  [
+   "A5100440779",
+   "A5102822898",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5068385270",
+   "name": "Jiahua Jin",
+   "institution": "University of Science and Technology Beijing",
+   "fit": {
+    "a1": 0.528,
+    "a2": 0.836,
+    "a5": 0.528
+   },
+   "fit_best": 0.836,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 17,
+    "last_author_share": 0.04,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4294970242",
+     "title": "Author response for \"Understanding physicians' motivations for community participation and content contribution in online health communities\"",
+     "year": 2022,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4294970246",
+     "title": "Author response for \"Understanding physicians' motivations for community participation and content contribution in online health communities\"",
+     "year": 2022,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4410381446",
+     "title": "Are the quality and quantity of knowledge contributions increasing simultaneously? An empirical study from an online health community",
+     "year": 2025,
+     "sim": 0.778
+    }
+   ]
+  },
+  {
+   "id": "A5091154500",
+   "name": "Xuejing Ma",
+   "institution": "East China Normal University",
+   "fit": {
+    "a4": 0.611,
+    "a5": 0.775
+   },
+   "fit_best": 0.775,
+   "aspects_covered": [
+    "a5",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 14,
+    "last_author_share": 0.2,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4387145772",
+     "title": "Dynamics of Digital Content Contribution, Monetary Incentive, and Social Interaction",
+     "year": 2023,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4387145756",
+     "title": "Social Incentives and Digital Content Contribution",
+     "year": 2023,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4387145755",
+     "title": "Social Influence on Digital Content Contribution and Consumption: Theories, Empirical Analyses, and Practices",
+     "year": 2023,
+     "sim": 0.82
+    }
+   ]
+  },
+  {
+   "id": "A5058393008",
+   "name": "Monamie Ringhofer",
+   "institution": "Teikyo University of Science",
+   "fit": {
+    "a3": 0.765
+   },
+   "fit_best": 0.765,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 12,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4417410637",
+     "title": "Herding as an emergent behaviour in harem groups of feral Garrano ponies",
+     "year": 2025,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3210542158",
+     "title": "Social determinants of affiliation and cohesion in a population of feral horses",
+     "year": 2021,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4383904029",
+     "title": "Examining the effect of sociodemographic factors on feral horses' social networks",
+     "year": 2023,
+     "sim": 0.8
+    }
+   ]
+  },
+  {
+   "id": "A5077317267",
+   "name": "Sota Inoue",
+   "institution": "Asahi Glass (Japan)",
+   "fit": {
+    "a3": 0.765
+   },
+   "fit_best": 0.765,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 7,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4417410637",
+     "title": "Herding as an emergent behaviour in harem groups of feral Garrano ponies",
+     "year": 2025,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3210542158",
+     "title": "Social determinants of affiliation and cohesion in a population of feral horses",
+     "year": 2021,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4383904029",
+     "title": "Examining the effect of sociodemographic factors on feral horses' social networks",
+     "year": 2023,
+     "sim": 0.8
+    }
+   ]
+  },
+  {
+   "id": "A5045044593",
+   "name": "Shinya Yamamoto",
+   "institution": "Kyoto University",
+   "fit": {
+    "a3": 0.757
+   },
+   "fit_best": 0.757,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 24,
+    "last_author_share": 0.64,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4417410637",
+     "title": "Herding as an emergent behaviour in harem groups of feral Garrano ponies",
+     "year": 2025,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4383904029",
+     "title": "Examining the effect of sociodemographic factors on feral horses' social networks",
+     "year": 2023,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3118774311",
+     "title": "Aerial drone observations identified a multilevel society in feral horses",
+     "year": 2021,
+     "sim": 0.79
+    }
+   ]
+  },
+  {
+   "id": "A5015254262",
+   "name": "Elena Karahanna",
+   "institution": "University of Georgia",
+   "fit": {
+    "a3": 0.746,
+    "a5": 0.413
+   },
+   "fit_best": 0.746,
+   "aspects_covered": [
+    "a3",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1993,
+    "career_years": 32,
+    "recent_papers": 9,
+    "last_author_share": 0.31,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3196604358",
+     "title": "A Randomized Field Experiment to Explore the Impact of Herding Cues as Catalysts for Adoption",
+     "year": 2022,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4411527449",
+     "title": "Understanding the Role of Technology in Coordination Through Affordance Configurations",
+     "year": 2025,
+     "sim": 0.722
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4229006528",
+     "title": "Algorithmic Processes of Social Alertness and Social Transmission: How Bots Disseminate Information on Twitter",
+     "year": 2022,
+     "sim": 0.777
+    }
+   ]
+  },
+  {
+   "id": "A5100362861",
+   "name": "Qin Chen",
+   "institution": "Shanghai University",
+   "fit": {
+    "a1": 0.421,
+    "a2": 0.713
+   },
+   "fit_best": 0.713,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 10,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2000-2002, then none until 2011; career counted from 2011"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4294970242",
+     "title": "Author response for \"Understanding physicians' motivations for community participation and content contribution in online health communities\"",
+     "year": 2022,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4294970246",
+     "title": "Author response for \"Understanding physicians' motivations for community participation and content contribution in online health communities\"",
+     "year": 2022,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4413356432",
+     "title": "Constructing a medical humanistic competency framework for medical undergraduate students in China: a grounded theory approach",
+     "year": 2025,
+     "sim": 0.635
+    }
+   ]
+  },
+  {
+   "id": "A5043098912",
+   "name": "Feng Guo",
+   "institution": "Tianjin University",
+   "fit": {
+    "a1": 0.565,
+    "a2": 0.692,
+    "a5": 0.428
+   },
+   "fit_best": 0.692,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 12,
+    "last_author_share": 0.32,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4293770312",
+     "title": "Is physician online information sharing always beneficial to patient education? An attention perspective",
+     "year": 2022,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407137813",
+     "title": "Team Makes You Better: Evidence from Online Medical Consultation Platforms",
+     "year": 2025,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4399154600",
+     "title": "Entrepreneurial Motivations, Entrepreneurial Persistence, and Academic Entrepreneurship Performance: Moderating Effects of Innovation and Entrepreneurship Support Institutions and Female Entrepreneurs",
+     "year": 2024,
+     "sim": 0.744
+    }
+   ]
+  },
+  {
+   "id": "A5087821002",
+   "name": "Xiaofei Zhang",
+   "institution": "Harbin Institute of Technology",
+   "fit": {
+    "a1": 0.68,
+    "a2": 0.628
+   },
+   "fit_best": 0.68,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 30,
+    "last_author_share": 0.27,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4376863661",
+     "title": "What Leads to Effective Online Physician-Patient Communication? the Power of Convergence",
+     "year": 2023,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4377245082",
+     "title": "Achieving popularity to attract more patients via free knowledge sharing in the online health community",
+     "year": 2023,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407137813",
+     "title": "Team Makes You Better: Evidence from Online Medical Consultation Platforms",
+     "year": 2025,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5100567288",
+   "name": "Xiangbin Yan",
+   "institution": "University of Science and Technology Beijing",
+   "fit": {
+    "a1": 0.426,
+    "a2": 0.677
+   },
+   "fit_best": 0.677,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 4,
+    "last_author_share": 0.6,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4294970242",
+     "title": "Author response for \"Understanding physicians' motivations for community participation and content contribution in online health communities\"",
+     "year": 2022,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4294970246",
+     "title": "Author response for \"Understanding physicians' motivations for community participation and content contribution in online health communities\"",
+     "year": 2022,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4409042230",
+     "title": "You are worth my tipping: Why do people voluntarily pay for User-Generated-Content on social media platforms?",
+     "year": 2025,
+     "sim": 0.59
+    }
+   ]
+  },
+  {
+   "id": "A5066252329",
+   "name": "Clark Kendrick Go",
+   "institution": "Ateneo de Manila University",
+   "fit": {
+    "a3": 0.676
+   },
+   "fit_best": 0.676,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 11,
+    "last_author_share": 0.77,
+    "supervises": 7,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4417410637",
+     "title": "Herding as an emergent behaviour in harem groups of feral Garrano ponies",
+     "year": 2025,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3199802843",
+     "title": "Solving the Shepherding Problem: Imitation Learning Can Acquire the Switching Algorithm",
+     "year": 2021,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4392545505",
+     "title": "Topological data analysis of collective behavior in public transportation",
+     "year": 2024,
+     "sim": 0.733
+    }
+   ]
+  },
+  {
+   "id": "A5075382287",
+   "name": "Yinan Yu",
+   "institution": "McGill University",
+   "fit": {
+    "a4": 0.671,
+    "a5": 0.584
+   },
+   "fit_best": 0.671,
+   "aspects_covered": [
+    "a4",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 5,
+    "last_author_share": 0.3,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4229044347",
+     "title": "When Paying for Reviews Pays Off: The Case of Performance-Contingent Monetary Rewards",
+     "year": 2022,
+     "sim": 0.822
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4392731213",
+     "title": "Negative Peer Feedback and User Content Generation: Evidence From a Restaurant Review Platform",
+     "year": 2024,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3183922862",
+     "title": "Any Feedback is Welcome: Peer Feedback and User Behavior in Online Communities",
+     "year": 2021,
+     "sim": 0.771
+    }
+   ]
+  },
+  {
+   "id": "A5055550532",
+   "name": "Yue Feng",
+   "institution": "Hong Kong Polytechnic University",
+   "fit": {
+    "a3": 0.667,
+    "a5": 0.479
+   },
+   "fit_best": 0.667,
+   "aspects_covered": [
+    "a3",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 7,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3196604358",
+     "title": "A Randomized Field Experiment to Explore the Impact of Herding Cues as Catalysts for Adoption",
+     "year": 2022,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4400775900",
+     "title": "Modeling Behavioral Dynamics in Digital Content Consumption: An Attention-Based Neural Point Process Approach with Applications in Video Games",
+     "year": 2024,
+     "sim": 0.756
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4400803132",
+     "title": "Mutual Disclosures and Content Intimacy in User Engagement: Evidence from an Online Chat Group",
+     "year": 2024,
+     "sim": 0.724
+    }
+   ]
+  },
+  {
+   "id": "A5023532960",
+   "name": "Warut Khern-am-nuai",
+   "institution": "Purdue University West Lafayette",
+   "fit": {
+    "a4": 0.666,
+    "a5": 0.581
+   },
+   "fit_best": 0.666,
+   "aspects_covered": [
+    "a4",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 26,
+    "last_author_share": 0.41,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4229044347",
+     "title": "When Paying for Reviews Pays Off: The Case of Performance-Contingent Monetary Rewards",
+     "year": 2022,
+     "sim": 0.822
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4392731213",
+     "title": "Negative Peer Feedback and User Content Generation: Evidence From a Restaurant Review Platform",
+     "year": 2024,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4401702192",
+     "title": "Status Downgrade: The Impact of Losing Status on a User-Generated Content Platform",
+     "year": 2024,
+     "sim": 0.764
+    }
+   ]
+  },
+  {
+   "id": "A5101607515",
+   "name": "Fanbo Meng",
+   "institution": "Jiangnan University",
+   "fit": {
+    "a1": 0.61,
+    "a2": 0.656
+   },
+   "fit_best": 0.656,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 5,
+    "last_author_share": 0.67,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4308449560",
+     "title": "How does physicians' educational knowledge-sharing influence patients' engagement? An empirical examination in online health communities",
+     "year": 2022,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4376863661",
+     "title": "What Leads to Effective Online Physician-Patient Communication? the Power of Convergence",
+     "year": 2023,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4308449548",
+     "title": "Encouraging physicians' continuous knowledge-sharing in online health communities: A motivational perspective",
+     "year": 2022,
+     "sim": 0.782
+    }
+   ]
+  },
+  {
+   "id": "A5103161412",
+   "name": "Renata S. Mendonça",
+   "institution": "Wildlife Research Center, Kyoto University",
+   "fit": {
+    "a3": 0.646
+   },
+   "fit_best": 0.646,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 4,
+    "last_author_share": 0.12,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 1993-2002, then none until 2012; career counted from 2012"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3210542158",
+     "title": "Social determinants of affiliation and cohesion in a population of feral horses",
+     "year": 2021,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4383904029",
+     "title": "Examining the effect of sociodemographic factors on feral horses' social networks",
+     "year": 2023,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4319021939",
+     "title": "Show me your best side: Lateralization of social and resting behaviors in feral horses",
+     "year": 2023,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5035691085",
+   "name": "Pandora Pinto",
+   "institution": "Wildlife Research Center, Kyoto University",
+   "fit": {
+    "a3": 0.643
+   },
+   "fit_best": 0.643,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3210542158",
+     "title": "Social determinants of affiliation and cohesion in a population of feral horses",
+     "year": 2021,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4383904029",
+     "title": "Examining the effect of sociodemographic factors on feral horses' social networks",
+     "year": 2023,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4408557251",
+     "title": "No evidence of kin preferences in a feral horse multilevel society",
+     "year": 2025,
+     "sim": 0.753
+    }
+   ]
+  },
+  {
+   "id": "A5011895175",
+   "name": "Changchang Ren",
+   "institution": "Nankai University",
+   "fit": {
+    "a1": 0.42,
+    "a2": 0.628
+   },
+   "fit_best": 0.628,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 0,
+    "last_author_share": 1.0,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3119131055",
+     "title": "Converting readers to patients? From free to paid knowledge-sharing in online health communities",
+     "year": 2021,
+     "sim": 0.787
+    }
+   ]
+  },
+  {
+   "id": "A5079497219",
+   "name": "Liangfei Qiu",
+   "institution": "University of Florida",
+   "fit": {
+    "a1": 0.43,
+    "a3": 0.443,
+    "a5": 0.62
+   },
+   "fit_best": 0.62,
+   "aspects_covered": [
+    "a5",
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 30,
+    "last_author_share": 0.63,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4414059001",
+     "title": "Social Audience Size as a Reference Point: Evidence from a Field Experiment",
+     "year": 2025,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4402596419",
+     "title": "Win by Hook or Crook? Self-Injecting Favorable Online Reviews to Fight Adjacent Rivals",
+     "year": 2024,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411343013",
+     "title": "When Physicians Go Live: The Effects of Medical Live Streaming on Online Medical Consultation",
+     "year": 2025,
+     "sim": 0.786
+    }
+   ]
+  },
+  {
+   "id": "A5071490024",
+   "name": "Yutaro Usui",
+   "institution": "Waseda University",
+   "fit": {
+    "a4": 0.613,
+    "a5": 0.615
+   },
+   "fit_best": 0.615,
+   "aspects_covered": [
+    "a5",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4205683436",
+     "title": "Impact of Monetary Rewards on Users’ Behavior in Social Media",
+     "year": 2022,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4309080050",
+     "title": "User behaviors in consumer-generated media under monetary reward schemes",
+     "year": 2022,
+     "sim": 0.775
+    }
+   ]
+  },
+  {
+   "id": "A5007154322",
+   "name": "Tom Grad",
+   "institution": "Copenhagen Business School",
+   "fit": {
+    "a3": 0.414,
+    "a5": 0.603
+   },
+   "fit_best": 0.603,
+   "aspects_covered": [
+    "a5",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 5,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4283829320",
+     "title": "The Impact of Symbolic Award Introductions on Contribution Behavior in Online Communities",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4412753652",
+     "title": "When Rivalry Backfires: How Individual Skill and Risk of Status Loss Moderate the Effects of Rivalry on Performance",
+     "year": 2025,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3185053208",
+     "title": "Local News, UGC and Professionals: Evidence from Citizen Journalism",
+     "year": 2021,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5059160257",
+   "name": "Shaobo Wei",
+   "institution": "Hefei University of Technology",
+   "fit": {
+    "a3": 0.602,
+    "a5": 0.508
+   },
+   "fit_best": 0.602,
+   "aspects_covered": [
+    "a3",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 26,
+    "last_author_share": 0.27,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1993, then none until 2002; career counted from 2002"
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4390122218",
+     "title": "Herd behavior in social commerce: understanding the interplay between self-awareness and environment-awareness",
+     "year": 2023,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4385427877",
+     "title": "Understanding and mitigating risks in social commerce: an empirical study from the perspective of signalling theory",
+     "year": 2023,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4399746608",
+     "title": "The Effect of Herd Behavior on Consumer Intention in Live Streaming E-Commerce: The Moderating Role of Interaction",
+     "year": 2024,
+     "sim": 0.785
+    }
+   ]
+  },
+  {
+   "id": "A5052196347",
+   "name": "Doug Vogel",
+   "institution": "Harbin Institute of Technology",
+   "fit": {
+    "a1": 0.536,
+    "a2": 0.595,
+    "a5": 0.538
+   },
+   "fit_best": 0.595,
+   "aspects_covered": [
+    "a2",
+    "a5",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1984,
+    "career_years": 41,
+    "recent_papers": 10,
+    "last_author_share": 0.54,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4399028628",
+     "title": "Formation of professional social networks via physicians’ online engagement: Evidence from Sina Weibo and Sina Health",
+     "year": 2024,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4366174851",
+     "title": "The effects of social media use and consumer engagement on physician online return: evidence from Weibo",
+     "year": 2023,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404503631",
+     "title": "The impact of online medical team participation on physicians’ individual online service",
+     "year": 2024,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5027640522",
+   "name": "Satoshi Hirata",
+   "institution": "Kyoto University",
+   "fit": {
+    "a3": 0.591
+   },
+   "fit_best": 0.591,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 27,
+    "recent_papers": 19,
+    "last_author_share": 0.46,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4383904029",
+     "title": "Examining the effect of sociodemographic factors on feral horses' social networks",
+     "year": 2023,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4319021939",
+     "title": "Show me your best side: Lateralization of social and resting behaviors in feral horses",
+     "year": 2023,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4408557251",
+     "title": "No evidence of kin preferences in a feral horse multilevel society",
+     "year": 2025,
+     "sim": 0.753
+    }
+   ]
+  },
+  {
+   "id": "A5053348021",
+   "name": "Zhaohua Deng",
+   "institution": "Huazhong University of Science and Technology",
+   "fit": {
+    "a1": 0.554,
+    "a2": 0.591,
+    "a5": 0.418
+   },
+   "fit_best": 0.591,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 20,
+    "recent_papers": 30,
+    "last_author_share": 0.23,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4402729640",
+     "title": "Social benefits of online peer information exchange among doctors: an empirical study on an online health community in China",
+     "year": 2024,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4398217654",
+     "title": "Enhancing Doctor Performance on Online Health Platforms: The Role of Service Diversity and Differentiation in Patient Choice",
+     "year": 2024,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4394749711",
+     "title": "Sharing information about medical crowdfunding projects on social networking sites: the integration of attribution-affect model of helping and social capital theory",
+     "year": 2024,
+     "sim": 0.73
+    }
+   ]
+  },
+  {
+   "id": "A5100378605",
+   "name": "Jing Wang",
+   "institution": "Hong Kong University of Science and Technology",
+   "fit": {
+    "a5": 0.571
+   },
+   "fit_best": 0.571,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 6,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4391392402",
+     "title": "How the Gig Economy Influences Individual Labor Participation",
+     "year": 2024,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4402776169",
+     "title": "Knowledge Contribution under Demographic Information Disclosure: Evidence from a Natural Experiment",
+     "year": 2024,
+     "sim": 0.753
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4407330527",
+     "title": "The Role of Intrinsic Interest in the Gig Economy: Field Evidence on Strategic Orientations and Market Outcomes",
+     "year": 2025,
+     "sim": 0.751
+    }
+   ]
+  },
+  {
+   "id": "A5070119796",
+   "name": "Renee Rui Chen",
+   "institution": "Shenzhen University",
+   "fit": {
+    "a3": 0.52,
+    "a5": 0.57
+   },
+   "fit_best": 0.57,
+   "aspects_covered": [
+    "a5",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 11,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4391275361",
+     "title": "Create or Transmit? The Dichotomy of Content Contribution Behavior on Social Media during Social Quarantine",
+     "year": 2024,
+     "sim": 0.78
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4390122218",
+     "title": "Herd behavior in social commerce: understanding the interplay between self-awareness and environment-awareness",
+     "year": 2023,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4400926577",
+     "title": "Exploring the Deteriorating Effect of Social Media Affordances on Employees’ Altruistic Behavior: A Theoretical Lens of Social Comparison",
+     "year": 2024,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5045420836",
+   "name": "Kai-Lung Hui",
+   "institution": "Hong Kong University of Science and Technology",
+   "fit": {
+    "a4": 0.471,
+    "a5": 0.566
+   },
+   "fit_best": 0.566,
+   "aspects_covered": [
+    "a5",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 28,
+    "recent_papers": 13,
+    "last_author_share": 0.46,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4402432940",
+     "title": "Behavior Toward Newcomers and Contributions to Online Communities",
+     "year": 2025,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W7112004814",
+     "title": "Unexpected monetary incentives and user-generated content on digital platforms",
+     "year": 2023,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4402776169",
+     "title": "Knowledge Contribution under Demographic Information Disclosure: Evidence from a Natural Experiment",
+     "year": 2024,
+     "sim": 0.753
+    }
+   ]
+  },
+  {
+   "id": "A5077451326",
+   "name": "Christopher Ulrich Lettl",
+   "institution": "Vienna University of Economics and Business",
+   "fit": {
+    "a5": 0.556
+   },
+   "fit_best": 0.556,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 25,
+    "recent_papers": 6,
+    "last_author_share": 0.5,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4283829320",
+     "title": "The Impact of Symbolic Award Introductions on Contribution Behavior in Online Communities",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3212796530",
+     "title": "Symbolic Awards in Online Communities: Evidence from a Natural Experiment",
+     "year": 2021,
+     "sim": 0.747
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3213720283",
+     "title": "Sabotage and Self-promotion: How Strategic Behaviors Undermine Idea Selection",
+     "year": 2021,
+     "sim": 0.69
+    }
+   ]
+  },
+  {
+   "id": "A5069202559",
+   "name": "Juan Feng",
+   "institution": "Shaoxing University",
+   "fit": {
+    "a4": 0.418,
+    "a5": 0.533
+   },
+   "fit_best": 0.533,
+   "aspects_covered": [
+    "a5",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 14,
+    "last_author_share": 0.48,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W2392595142",
+     "title": "Does Money Talk? The Impact of Monetary Incentives on User-Generated Content Contributions",
+     "year": 2021,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4388600766",
+     "title": "Impact of online information on the pricing and profits of firms with different levels of brand reputation",
+     "year": 2023,
+     "sim": 0.678
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3127265132",
+     "title": "Skill Spanning in the Online Labor Market: A Double-Edged Sword?",
+     "year": 2022,
+     "sim": 0.739
+    }
+   ]
+  },
+  {
+   "id": "A5077286001",
+   "name": "Qihui Fan",
+   "institution": "Tianjin University",
+   "fit": {
+    "a2": 0.532
+   },
+   "fit_best": 0.532,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2025,
+    "career_years": 0,
+    "recent_papers": 5,
+    "last_author_share": 0.4,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4412000721",
+     "title": "Physician professional motivation and online knowledge sharing for patient education: a perspective of motivation theory",
+     "year": 2025,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4410587230",
+     "title": "How to guarantee online service quality of physicians on the health platforms?",
+     "year": 2025,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4408316067",
+     "title": "AI orientation, global value chain collaboration, and the international performance of entrepreneurial firms: a technology affordance theory perspective",
+     "year": 2025,
+     "sim": 0.561
+    }
+   ]
+  },
+  {
+   "id": "A5078367709",
+   "name": "Qin Chen",
+   "institution": "Northwest University",
+   "fit": {
+    "a1": 0.425,
+    "a2": 0.531,
+    "a5": 0.454
+   },
+   "fit_best": 0.531,
+   "aspects_covered": [
+    "a2",
+    "a5",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 28,
+    "recent_papers": 23,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4294926773",
+     "title": "Understanding physicians' motivations for community participation and content contribution in online health communities",
+     "year": 2022,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4384203672",
+     "title": "Investigating physician churn in online health communities from a social influence perspective",
+     "year": 2023,
+     "sim": 0.752
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4309719917",
+     "title": "Understanding Physicians’ Motivation to Provide Healthcare Service Online in the Digital Age",
+     "year": 2022,
+     "sim": 0.752
+    }
+   ]
+  },
+  {
+   "id": "A5102822898",
+   "name": "Yisong Tang",
+   "institution": "Shanghai Jiao Tong University",
+   "fit": {
+    "a4": 0.521,
+    "a5": 0.451
+   },
+   "fit_best": 0.521,
+   "aspects_covered": [
+    "a4",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 2,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4387198761",
+     "title": "Motivating User-Generated Content: The Unintended Consequences of Incentive Thresholds",
+     "year": 2023,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5081663247",
+   "name": "Alain Pinsonneault",
+   "institution": "McGill University",
+   "fit": {
+    "a4": 0.439,
+    "a5": 0.484
+   },
+   "fit_best": 0.484,
+   "aspects_covered": [
+    "a5",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1989,
+    "career_years": 36,
+    "recent_papers": 7,
+    "last_author_share": 0.7,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4229044347",
+     "title": "When Paying for Reviews Pays Off: The Case of Performance-Contingent Monetary Rewards",
+     "year": 2022,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4389549243",
+     "title": "Impacts of Social Interactions and Peer Evaluations on Online Review Platforms",
+     "year": 2023,
+     "sim": 0.696
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4206007871",
+     "title": "Ripples of Change – An AI Job Crafting Model for Human-in-Control",
+     "year": 2022,
+     "sim": 0.71
+    }
+   ]
+  },
+  {
+   "id": "A5002206693",
+   "name": "Hong Yang Wu",
+   "institution": "Hangzhou Center for Disease Control and Prevention",
+   "fit": {
+    "a1": 0.469
+   },
+   "fit_best": 0.469,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 27,
+    "last_author_share": 0.59,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1996, then none until 2004; career counted from 2004"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404011596",
+     "title": "The effects of physician’s brand positioning on diagnostic dispensing continuity and cross-provincial healthcare flow: Evidence from an online traditional Chinese medicine community",
+     "year": 2024,
+     "sim": 0.761
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4395031081",
+     "title": "A study on the cross-platform influence mechanism of physicians’ live streaming behavior on performance",
+     "year": 2024,
+     "sim": 0.739
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4366598791",
+     "title": "Offline to online: The impacts of offline visit experience on online behaviors and service in an Internet hospital",
+     "year": 2023,
+     "sim": 0.726
+    }
+   ]
+  },
+  {
+   "id": "A5003174453",
+   "name": "Jianjun Wang",
+   "institution": "Dalian University of Technology",
+   "fit": {
+    "a1": 0.469
+   },
+   "fit_best": 0.469,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 30,
+    "recent_papers": 30,
+    "last_author_share": 0.39,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 22,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404092529",
+     "title": "Voice or text? The role of physician media choice on patient experience in online medical communities",
+     "year": 2024,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400442707",
+     "title": "Unlocking the Power of Joining a Virtual Team: Heterogeneous Impacts of Team Signaling in Telehealth",
+     "year": 2024,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413386761",
+     "title": "Impacts of competitive and collaborative online channels on dual-channel healthcare supply chain operations: A patient loss aversion perspective",
+     "year": 2025,
+     "sim": 0.708
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5101550738": null,
+  "A5007900794": null,
+  "A5101705997": null,
+  "A5011171941": null
+ },
+ "n_close": 74
+}

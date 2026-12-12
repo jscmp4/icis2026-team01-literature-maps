@@ -1,0 +1,2483 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:21:39Z",
+ "settings": {
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+ },
+ "stats": {
+  "searches": 5,
+  "papers_read": 1504,
+  "people_scored": 120,
+  "cost_usd": 0.0086,
+  "seconds": 66.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": false,
+  "network_calls": 41,
+  "cache_hits": 3,
+  "openalex_budget_left_usd": 0.5412,
+  "papers_embedded_now": 1312,
+  "llm_calls": 8,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 9.62,
+   "search": 6.32,
+   "embed_part": 46.89,
+   "works_and_embed": 48.42,
+   "score": 0.02,
+   "entities": 0.55,
+   "seniority": 1.18,
+   "network": 0.06,
+   "why": 0.0
+  },
+  "before_year": 2025,
+  "eval_seconds": 66.28,
+  "pipeline_sha1": "cfbfe1cc66"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Data-Driven Organisations",
+   "query": "Organisations increasingly seek to become data-driven by embedding data and AI into decisions, interactions and processes, yet many lack the capabilities to meet rising demands for analytics and AI use-cases.",
+   "papers_found": 50,
+   "n_close": 19,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 19 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "Data Products",
+   "query": "Data products combine, package and deliver data as a product to serve a growing base of internal and external users, requiring attention to product management, ownership and portfolio governance beyond purely technical concerns.",
+   "papers_found": 50,
+   "n_close": 0,
+   "thin": true,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 0 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "Visual Design Canvases",
+   "query": "Visual canvas tools, such as the business model canvas, support cross-functional teams in collaboratively designing and assessing artefacts by structuring critical themes like desirability, feasibility and viability.",
+   "papers_found": 50,
+   "n_close": 13,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 13 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Data Democratisation",
+   "query": "Data democratisation initiatives aim to broaden access to and use of data across the enterprise, enabling non-specialist employees to derive value from data and analytics through self-service and shared data assets.",
+   "papers_found": 50,
+   "n_close": 13,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 13 close (fit >= 0.4)"
+  },
+  {
+   "id": "a5",
+   "label": "Enterprise Case Studies",
+   "query": "Practice-oriented case studies of large software enterprises document how information systems methods and tools are applied in real-world settings and derive lessons learned for future adopters.",
+   "papers_found": 50,
+   "n_close": 14,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 14 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5064505709",
+   "A5045752253",
+   "A5037953290",
+   "A5051690548",
+   "A5082453202",
+   "A5062840303",
+   "A5073989066",
+   "A5021927221",
+   "A5045725893",
+   "A5108812954"
+  ],
+  "a2": [],
+  "a3": [
+   "A5064556406",
+   "A5011975893",
+   "A5028341521",
+   "A5039874769",
+   "A5041460306",
+   "A5065240720",
+   "A5076583948",
+   "A5053068761",
+   "A5102712415",
+   "A5051692626"
+  ],
+  "a4": [
+   "A5058714105",
+   "A5086109560",
+   "A5009686600",
+   "A5091107827",
+   "A5059599381",
+   "A5104229834",
+   "A5082453202",
+   "A5037953290",
+   "A5048962966",
+   "A5076861239"
+  ],
+  "a5": [
+   "A5084590488",
+   "A5043683970",
+   "A5049806807",
+   "A5005587026",
+   "A5002667973",
+   "A5064107585",
+   "A5036070725",
+   "A5091356561",
+   "A5003495409",
+   "A5048707771"
+  ]
+ },
+ "top_overall": [
+  "A5059599381",
+  "A5091107827",
+  "A5037953290",
+  "A5082453202",
+  "A5051690548",
+  "A5084829091",
+  "A5064556406",
+  "A5058714105",
+  "A5086109560",
+  "A5084590488",
+  "A5064505709",
+  "A5011975893",
+  "A5028341521",
+  "A5039874769",
+  "A5041460306",
+  "A5065240720",
+  "A5076583948",
+  "A5009686600",
+  "A5043683970",
+  "A5045752253"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5091107827",
+    "A5064556406",
+    "A5043683970"
+   ],
+   "covers": {
+    "a1": "A5091107827",
+    "a3": "A5064556406",
+    "a4": "A5091107827",
+    "a5": "A5043683970"
+   },
+   "missing": [
+    "a2"
+   ]
+  },
+  "reviewer": {
+   "members": [
+    "A5059599381",
+    "A5064556406",
+    "A5084590488"
+   ],
+   "covers": {
+    "a1": "A5059599381",
+    "a3": "A5064556406",
+    "a4": "A5059599381",
+    "a5": "A5084590488"
+   },
+   "missing": [
+    "a2"
+   ],
+   "early_pick": "A5059599381"
+  },
+  "collaborator": {
+   "members": [
+    "A5059599381",
+    "A5064556406",
+    "A5084590488"
+   ],
+   "covers": {
+    "a1": "A5059599381",
+    "a3": "A5064556406",
+    "a4": "A5059599381",
+    "a5": "A5084590488"
+   },
+   "missing": [
+    "a2"
+   ]
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5004386505",
+    "A5011975893",
+    "A5028341521",
+    "A5039874769",
+    "A5064556406"
+   ],
+   "label": "University of Lausanne"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5041460306",
+    "A5051692626",
+    "A5065240720",
+    "A5076583948",
+    "A5102712415"
+   ],
+   "label": "Rose–Hulman Institute of Technology"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5002667973",
+    "A5005587026",
+    "A5043683970",
+    "A5064107585",
+    "A5091356561"
+   ],
+   "label": null
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5037953290",
+    "A5048962966",
+    "A5062152793",
+    "A5076861239",
+    "A5081845390"
+   ],
+   "label": "University of Stuttgart"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5009686600",
+    "A5058181708",
+    "A5059599381",
+    "A5091107827"
+   ],
+   "label": "University of Lausanne"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5021927221",
+    "A5041488891",
+    "A5045725893"
+   ],
+   "label": null
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5036070725",
+    "A5048707771",
+    "A5067655880"
+   ],
+   "label": "KU Leuven"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5074877221",
+    "A5084829091",
+    "A5085358277"
+   ],
+   "label": null
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5058714105",
+    "A5086109560"
+   ],
+   "label": "University of Southern Queensland"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5049806807",
+    "A5084590488"
+   ],
+   "label": "University of Applied Sciences Wedel"
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5000432944",
+    "A5082453202"
+   ],
+   "label": "Massachusetts Institute of Technology"
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5062840303",
+    "A5073989066"
+   ],
+   "label": null
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5003495409",
+    "A5020450595"
+   ],
+   "label": null
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5064505709"
+   ],
+   "label": null
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5045752253"
+   ],
+   "label": null
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5104229834"
+   ],
+   "label": null
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5051690548"
+   ],
+   "label": null
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5108812954"
+   ],
+   "label": null
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5029613848"
+   ],
+   "label": null
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5053068761"
+   ],
+   "label": null
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5063768933"
+   ],
+   "label": null
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5033468759"
+   ],
+   "label": null
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5002411623"
+   ],
+   "label": null
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5000432944",
+   "A5082453202",
+   29
+  ],
+  [
+   "A5002667973",
+   "A5005587026",
+   1
+  ],
+  [
+   "A5002667973",
+   "A5043683970",
+   6
+  ],
+  [
+   "A5002667973",
+   "A5064107585",
+   6
+  ],
+  [
+   "A5002667973",
+   "A5091356561",
+   7
+  ],
+  [
+   "A5003495409",
+   "A5020450595",
+   32
+  ],
+  [
+   "A5004386505",
+   "A5011975893",
+   2
+  ],
+  [
+   "A5004386505",
+   "A5028341521",
+   2
+  ],
+  [
+   "A5004386505",
+   "A5039874769",
+   2
+  ],
+  [
+   "A5005587026",
+   "A5043683970",
+   1
+  ],
+  [
+   "A5005587026",
+   "A5064107585",
+   1
+  ],
+  [
+   "A5005587026",
+   "A5091356561",
+   1
+  ],
+  [
+   "A5009686600",
+   "A5059599381",
+   2
+  ],
+  [
+   "A5009686600",
+   "A5091107827",
+   4
+  ],
+  [
+   "A5011975893",
+   "A5028341521",
+   3
+  ],
+  [
+   "A5011975893",
+   "A5039874769",
+   3
+  ],
+  [
+   "A5011975893",
+   "A5064556406",
+   1
+  ],
+  [
+   "A5021927221",
+   "A5041488891",
+   1
+  ],
+  [
+   "A5021927221",
+   "A5045725893",
+   7
+  ],
+  [
+   "A5028341521",
+   "A5039874769",
+   3
+  ],
+  [
+   "A5028341521",
+   "A5064556406",
+   1
+  ],
+  [
+   "A5036070725",
+   "A5048707771",
+   19
+  ],
+  [
+   "A5036070725",
+   "A5067655880",
+   8
+  ],
+  [
+   "A5037953290",
+   "A5048962966",
+   13
+  ],
+  [
+   "A5037953290",
+   "A5062152793",
+   12
+  ],
+  [
+   "A5037953290",
+   "A5076861239",
+   8
+  ],
+  [
+   "A5037953290",
+   "A5081845390",
+   8
+  ],
+  [
+   "A5039874769",
+   "A5064556406",
+   1
+  ],
+  [
+   "A5041460306",
+   "A5051692626",
+   1
+  ],
+  [
+   "A5041460306",
+   "A5065240720",
+   3
+  ],
+  [
+   "A5041460306",
+   "A5076583948",
+   3
+  ],
+  [
+   "A5041460306",
+   "A5102712415",
+   2
+  ],
+  [
+   "A5041488891",
+   "A5045725893",
+   1
+  ],
+  [
+   "A5043683970",
+   "A5064107585",
+   4
+  ],
+  [
+   "A5043683970",
+   "A5091356561",
+   5
+  ],
+  [
+   "A5048707771",
+   "A5067655880",
+   6
+  ],
+  [
+   "A5048962966",
+   "A5062152793",
+   16
+  ],
+  [
+   "A5048962966",
+   "A5076861239",
+   8
+  ],
+  [
+   "A5048962966",
+   "A5081845390",
+   8
+  ],
+  [
+   "A5049806807",
+   "A5084590488",
+   1
+  ],
+  [
+   "A5051692626",
+   "A5065240720",
+   2
+  ],
+  [
+   "A5051692626",
+   "A5076583948",
+   1
+  ],
+  [
+   "A5051692626",
+   "A5102712415",
+   1
+  ],
+  [
+   "A5058181708",
+   "A5091107827",
+   1
+  ],
+  [
+   "A5058714105",
+   "A5086109560",
+   4
+  ],
+  [
+   "A5059599381",
+   "A5091107827",
+   8
+  ],
+  [
+   "A5062152793",
+   "A5076861239",
+   10
+  ],
+  [
+   "A5062152793",
+   "A5081845390",
+   8
+  ],
+  [
+   "A5062840303",
+   "A5073989066",
+   46
+  ],
+  [
+   "A5064107585",
+   "A5091356561",
+   6
+  ],
+  [
+   "A5065240720",
+   "A5076583948",
+   3
+  ],
+  [
+   "A5065240720",
+   "A5102712415",
+   3
+  ],
+  [
+   "A5074877221",
+   "A5084829091",
+   18
+  ],
+  [
+   "A5074877221",
+   "A5085358277",
+   15
+  ],
+  [
+   "A5076583948",
+   "A5102712415",
+   2
+  ],
+  [
+   "A5076861239",
+   "A5081845390",
+   6
+  ],
+  [
+   "A5084829091",
+   "A5085358277",
+   15
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5064556406",
+   "name": "Dina Elikan",
+   "institution": "University of Lausanne",
+   "fit": {
+    "a3": 0.768
+   },
+   "fit_best": 0.768,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3033699163",
+     "title": "A Design Theory for Visual Inquiry Tools",
+     "year": 2020,
+     "sim": 0.822
+    }
+   ]
+  },
+  {
+   "id": "A5058714105",
+   "name": "Sasari Samarasinghe",
+   "institution": "University of Southern Queensland",
+   "fit": {
+    "a4": 0.747
+   },
+   "fit_best": 0.747,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4283656095",
+     "title": "Exploring Tenets of Data Democratization",
+     "year": 2022,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4310884916",
+     "title": "Exploring the Critical Success Factors for Data Democratization",
+     "year": 2022,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4386649835",
+     "title": "Data Democratization: Empowering Employees for Data-Driven Innovation",
+     "year": 2023,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5086109560",
+   "name": "Sachithra Lokuge",
+   "institution": "University of Southern Queensland",
+   "fit": {
+    "a4": 0.747
+   },
+   "fit_best": 0.747,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 15,
+    "last_author_share": 0.33,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4283656095",
+     "title": "Exploring Tenets of Data Democratization",
+     "year": 2022,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4310884916",
+     "title": "Exploring the Critical Success Factors for Data Democratization",
+     "year": 2022,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4386649835",
+     "title": "Data Democratization: Empowering Employees for Data-Driven Innovation",
+     "year": 2023,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5084590488",
+   "name": "Lennard Trippensee",
+   "institution": "University of Applied Sciences Wedel",
+   "fit": {
+    "a5": 0.707
+   },
+   "fit_best": 0.707,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3185429645",
+     "title": "Practices for Large-Scale Agile Transformations: A Systematic Literature Review.",
+     "year": 2021,
+     "sim": 0.807
+    }
+   ]
+  },
+  {
+   "id": "A5064505709",
+   "name": "Gyeung-Min Kim",
+   "institution": "Ewha Womans University",
+   "fit": {
+    "a1": 0.693
+   },
+   "fit_best": 0.693,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 1,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 14,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7247770400",
+     "title": "Why Data Capability is Important to become an AI Matured Organization?",
+     "year": 2024,
+     "sim": 0.803
+    }
+   ]
+  },
+  {
+   "id": "A5011975893",
+   "name": "Stéphanie Missonier",
+   "institution": "University of Lausanne",
+   "fit": {
+    "a3": 0.595
+   },
+   "fit_best": 0.595,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 3,
+    "last_author_share": 0.54,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3033699163",
+     "title": "A Design Theory for Visual Inquiry Tools",
+     "year": 2020,
+     "sim": 0.822
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3090433962",
+     "title": "Developing Visual Collaborative Tools",
+     "year": 2020,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4242924948",
+     "title": "Introduction to the Minitrack on Developing Visual Collaborative Tools",
+     "year": 2020,
+     "sim": 0.728
+    }
+   ]
+  },
+  {
+   "id": "A5028341521",
+   "name": "Yves Pigneur",
+   "institution": "University of Lausanne",
+   "fit": {
+    "a3": 0.595
+   },
+   "fit_best": 0.595,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 1,
+    "last_author_share": 0.29,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 3 paper(s) in 1984-1986, then none until 1996; career counted from 1996"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3033699163",
+     "title": "A Design Theory for Visual Inquiry Tools",
+     "year": 2020,
+     "sim": 0.822
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3090433962",
+     "title": "Developing Visual Collaborative Tools",
+     "year": 2020,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4242924948",
+     "title": "Introduction to the Minitrack on Developing Visual Collaborative Tools",
+     "year": 2020,
+     "sim": 0.728
+    }
+   ]
+  },
+  {
+   "id": "A5039874769",
+   "name": "Hazbi Avdiji",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a3": 0.595
+   },
+   "fit_best": 0.595,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3033699163",
+     "title": "A Design Theory for Visual Inquiry Tools",
+     "year": 2020,
+     "sim": 0.822
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3090433962",
+     "title": "Developing Visual Collaborative Tools",
+     "year": 2020,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4242924948",
+     "title": "Introduction to the Minitrack on Developing Visual Collaborative Tools",
+     "year": 2020,
+     "sim": 0.728
+    }
+   ]
+  },
+  {
+   "id": "A5041460306",
+   "name": "Robert M. Bunch",
+   "institution": "Rose–Hulman Institute of Technology",
+   "fit": {
+    "a3": 0.586
+   },
+   "fit_best": 0.586,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1984,
+    "career_years": 40,
+    "recent_papers": 0,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W2472043876",
+     "title": "The Innovation Canvas: An Instructor's Guide",
+     "year": 2020,
+     "sim": 0.78
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W2588760519",
+     "title": "The Innovation Canvas as a Teaching Tool in Capstone Design: A Reverse-Engineering Case Study",
+     "year": 2020,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W2602912149",
+     "title": "The Innovation Canvas - A Tool to Develop Integrated Product Designs and Business Models",
+     "year": 2020,
+     "sim": 0.773
+    }
+   ]
+  },
+  {
+   "id": "A5065240720",
+   "name": "William A. Kline",
+   "institution": "Rose–Hulman Institute of Technology",
+   "fit": {
+    "a3": 0.586
+   },
+   "fit_best": 0.586,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1979,
+    "career_years": 45,
+    "recent_papers": 1,
+    "last_author_share": 0.31,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W2472043876",
+     "title": "The Innovation Canvas: An Instructor's Guide",
+     "year": 2020,
+     "sim": 0.78
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W2588760519",
+     "title": "The Innovation Canvas as a Teaching Tool in Capstone Design: A Reverse-Engineering Case Study",
+     "year": 2020,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W2602912149",
+     "title": "The Innovation Canvas - A Tool to Develop Integrated Product Designs and Business Models",
+     "year": 2020,
+     "sim": 0.773
+    }
+   ]
+  },
+  {
+   "id": "A5076583948",
+   "name": "Glen A. Livesay",
+   "institution": "Rose–Hulman Institute of Technology",
+   "fit": {
+    "a3": 0.586
+   },
+   "fit_best": 0.586,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1992,
+    "career_years": 32,
+    "recent_papers": 1,
+    "last_author_share": 0.59,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W2472043876",
+     "title": "The Innovation Canvas: An Instructor's Guide",
+     "year": 2020,
+     "sim": 0.78
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W2588760519",
+     "title": "The Innovation Canvas as a Teaching Tool in Capstone Design: A Reverse-Engineering Case Study",
+     "year": 2020,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W2602912149",
+     "title": "The Innovation Canvas - A Tool to Develop Integrated Product Designs and Business Models",
+     "year": 2020,
+     "sim": 0.773
+    }
+   ]
+  },
+  {
+   "id": "A5009686600",
+   "name": "Hippolyte Lefebvre",
+   "institution": "University College Dublin",
+   "fit": {
+    "a4": 0.573
+   },
+   "fit_best": 0.573,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1838,
+    "career_years": 186,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3209178672",
+     "title": "Data democratization: toward a deeper understanding",
+     "year": 2021,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3174401018",
+     "title": "Data governance: from master data quality to data monetization",
+     "year": 2021,
+     "sim": 0.729
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4377078178",
+     "title": "Toward Cross-Company Value Generation from Data: Design Principles for Developing and Operating Data Sharing Communities",
+     "year": 2023,
+     "sim": 0.716
+    }
+   ]
+  },
+  {
+   "id": "A5091107827",
+   "name": "Christine Legner",
+   "institution": "University of Lausanne",
+   "fit": {
+    "a1": 0.442,
+    "a4": 0.573
+   },
+   "fit_best": 0.573,
+   "aspects_covered": [
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 14,
+    "last_author_share": 0.63,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3209178672",
+     "title": "Data democratization: toward a deeper understanding",
+     "year": 2021,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3024365105",
+     "title": "WHO OWNS DATA IN THE ENTERPRISE? RETHINKING DATA OWNERSHIP IN TIMES OF BIG DATA AND ANALYTICS",
+     "year": 2020,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3174401018",
+     "title": "Data governance: from master data quality to data monetization",
+     "year": 2021,
+     "sim": 0.729
+    }
+   ]
+  },
+  {
+   "id": "A5059599381",
+   "name": "Martin Fadler",
+   "institution": "University of Lausanne",
+   "fit": {
+    "a1": 0.449,
+    "a4": 0.569
+   },
+   "fit_best": 0.569,
+   "aspects_covered": [
+    "a4",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 1,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3209178672",
+     "title": "Data democratization: toward a deeper understanding",
+     "year": 2021,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3024365105",
+     "title": "WHO OWNS DATA IN THE ENTERPRISE? RETHINKING DATA OWNERSHIP IN TIMES OF BIG DATA AND ANALYTICS",
+     "year": 2020,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3174401018",
+     "title": "Data governance: from master data quality to data monetization",
+     "year": 2021,
+     "sim": 0.729
+    }
+   ]
+  },
+  {
+   "id": "A5043683970",
+   "name": "Casper Lassenius",
+   "institution": "Simula Metropolitan Center for Digital Engineering",
+   "fit": {
+    "a5": 0.563
+   },
+   "fit_best": 0.563,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 30,
+    "recent_papers": 7,
+    "last_author_share": 0.29,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3195623649",
+     "title": "Organizational implications of agile adoption: a case study from the public sector",
+     "year": 2021,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4290702465",
+     "title": "Revealing the state of the art of large-scale agile development research: A systematic mapping study",
+     "year": 2022,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4379162692",
+     "title": "Backsourcing of IT with focus on software development—A systematic literature review",
+     "year": 2023,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
+   "id": "A5045752253",
+   "name": "Alain De Maertelaere",
+   "institution": null,
+   "fit": {
+    "a1": 0.561
+   },
+   "fit_best": 0.561,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3082317051",
+     "title": "Data-driven decision making - Guiding organizations towards an ??AI proof? status",
+     "year": 2020,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5049806807",
+   "name": "Gerrit Remané",
+   "institution": "University of Applied Sciences Wedel",
+   "fit": {
+    "a5": 0.539
+   },
+   "fit_best": 0.539,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 1,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3185429645",
+     "title": "Practices for Large-Scale Agile Transformations: A Systematic Literature Review.",
+     "year": 2021,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4292295559",
+     "title": "DIGITAL BUSINESS MODEL TYPES: UNDERSTANDING THEIR MECHANISMS AS RECIPES TO COMMERCIALISE DIGITAL TECHNOLOGIES",
+     "year": 2022,
+     "sim": 0.695
+    }
+   ]
+  },
+  {
+   "id": "A5104229834",
+   "name": "Almir J. Kania",
+   "institution": "Universidade Tecnológica Federal do Paraná",
+   "fit": {
+    "a4": 0.53
+   },
+   "fit_best": 0.53,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4390922565",
+     "title": "Democratização do uso de Big Data: um relato de experiência em empresa de grande porte do ramo varejista",
+     "year": 2023,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W7159749490",
+     "title": "Democratization of the use of big data: an experience report in a large company in the business retailer",
+     "year": 2023,
+     "sim": 0.762
+    }
+   ]
+  },
+  {
+   "id": "A5037953290",
+   "name": "Christoph Gröger",
+   "institution": "Robert Bosch (Germany)",
+   "fit": {
+    "a1": 0.528,
+    "a4": 0.477
+   },
+   "fit_best": 0.528,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 10,
+    "last_author_share": 0.25,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3210933050",
+     "title": "There is no AI without data",
+     "year": 2021,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4285184588",
+     "title": "Data Shopping — How an Enterprise Data Marketplace Supports Data Democratization in Companies",
+     "year": 2022,
+     "sim": 0.776
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4367155888",
+     "title": "Assessing the Lakehouse: Analysis, Requirements and Definition",
+     "year": 2023,
+     "sim": 0.715
+    }
+   ]
+  },
+  {
+   "id": "A5005587026",
+   "name": "Pascal Philipp",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a5": 0.51
+   },
+   "fit_best": 0.51,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4383740435",
+     "title": "Reporting in large-scale agile organizations: insights and recommendations from a case study in software development",
+     "year": 2023,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4290702465",
+     "title": "Revealing the state of the art of large-scale agile development research: A systematic mapping study",
+     "year": 2022,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W7239698282",
+     "title": "A Method for Metric Management at a Large-Scale Agile Software Development Organization",
+     "year": 2023,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5051690548",
+   "name": "Michael Fruhwirth",
+   "institution": "TU Wien",
+   "fit": {
+    "a1": 0.507,
+    "a3": 0.432
+   },
+   "fit_best": 0.507,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3178324966",
+     "title": "Who Else do You Need for a Data-Driven Business Model? Exploring Roles and Exchanged Values",
+     "year": 2021,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3040015129",
+     "title": "The Data Product Canvas - A Visual Collaborative Tool for Designing Data-Driven Business Models",
+     "year": 2020,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389616100",
+     "title": "Towards Principles For a Data-Driven Business Model Innovation Process – A Design Science Case Study",
+     "year": 2023,
+     "sim": 0.746
+    }
+   ]
+  },
+  {
+   "id": "A5002667973",
+   "name": "Maria Paasivaara",
+   "institution": "Lappeenranta-Lahti University of Technology",
+   "fit": {
+    "a5": 0.498
+   },
+   "fit_best": 0.498,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 16,
+    "last_author_share": 0.38,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4290702465",
+     "title": "Revealing the state of the art of large-scale agile development research: A systematic mapping study",
+     "year": 2022,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3158943967",
+     "title": "Agile Processes in Software Engineering and Extreme Programming Workshops, Xp 2020",
+     "year": 2020,
+     "sim": 0.753
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3217013206",
+     "title": "Keeping the Momentum: Driving Continuous Improvement After the Large-Scale Agile Transformation",
+     "year": 2021,
+     "sim": 0.751
+    }
+   ]
+  },
+  {
+   "id": "A5082453202",
+   "name": "Barbara Haley Wixom",
+   "institution": "Massachusetts Institute of Technology",
+   "fit": {
+    "a1": 0.498,
+    "a4": 0.488
+   },
+   "fit_best": 0.498,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 30,
+    "last_author_share": 0.13,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7213715678",
+     "title": "Achieving AI at Scale",
+     "year": 2024,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W7139200594",
+     "title": "Level Up to Strategic Data Sharing",
+     "year": 2023,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4323519788",
+     "title": "Configuring Relationships between Analytics and Business Domain Groups for Knowledge Integration",
+     "year": 2023,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5062840303",
+   "name": "Gary D. Miner",
+   "institution": "University of California, Irvine",
+   "fit": {
+    "a1": 0.495
+   },
+   "fit_best": 0.495,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 28,
+    "last_author_share": 0.68,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 23 paper(s) in 1966-1996, then none until 2002; career counted from 2002"
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385341807",
+     "title": "The Practitioners",
+     "year": 2023,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385350363",
+     "title": "The Explorers",
+     "year": 2023,
+     "sim": 0.742
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4223985798",
+     "title": "The Six Foundations for AI and Analytics Success",
+     "year": 2022,
+     "sim": 0.73
+    }
+   ]
+  },
+  {
+   "id": "A5073989066",
+   "name": "Scott Burk",
+   "institution": "Cincinnati Eye Institute",
+   "fit": {
+    "a1": 0.495
+   },
+   "fit_best": 0.495,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1989,
+    "career_years": 35,
+    "recent_papers": 23,
+    "last_author_share": 0.04,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385341807",
+     "title": "The Practitioners",
+     "year": 2023,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385350363",
+     "title": "The Explorers",
+     "year": 2023,
+     "sim": 0.742
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4223985798",
+     "title": "The Six Foundations for AI and Analytics Success",
+     "year": 2022,
+     "sim": 0.73
+    }
+   ]
+  },
+  {
+   "id": "A5021927221",
+   "name": "Fatma Abdelhédi",
+   "institution": "Institut de Recherche en Informatique de Toulouse",
+   "fit": {
+    "a1": 0.484
+   },
+   "fit_best": 0.484,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 10,
+    "last_author_share": 0.06,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4376136119",
+     "title": "The Difficult Path to Become Data-Driven",
+     "year": 2023,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3216963223",
+     "title": "Relational Databases Ingestion into a NoSQL Data Warehouse",
+     "year": 2022,
+     "sim": 0.682
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4226315059",
+     "title": "Relational Databases Ingestion into a NoSQL Data Warehouse",
+     "year": 2021,
+     "sim": 0.682
+    }
+   ]
+  },
+  {
+   "id": "A5045725893",
+   "name": "Rym Jemmali",
+   "institution": "Centre National de la Recherche Scientifique",
+   "fit": {
+    "a1": 0.484
+   },
+   "fit_best": 0.484,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4376136119",
+     "title": "The Difficult Path to Become Data-Driven",
+     "year": 2023,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3216963223",
+     "title": "Relational Databases Ingestion into a NoSQL Data Warehouse",
+     "year": 2022,
+     "sim": 0.682
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4226315059",
+     "title": "Relational Databases Ingestion into a NoSQL Data Warehouse",
+     "year": 2021,
+     "sim": 0.682
+    }
+   ]
+  },
+  {
+   "id": "A5048962966",
+   "name": "Holger Schwarz",
+   "institution": "University of Stuttgart",
+   "fit": {
+    "a4": 0.477
+   },
+   "fit_best": 0.477,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 11,
+    "last_author_share": 0.26,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4285184588",
+     "title": "Data Shopping — How an Enterprise Data Marketplace Supports Data Democratization in Companies",
+     "year": 2022,
+     "sim": 0.776
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4388970560",
+     "title": "Introducing the enterprise data marketplace: a platform for democratizing company data",
+     "year": 2023,
+     "sim": 0.734
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4313050911",
+     "title": "From Data Asset to Data Product – The Role of the Data Provider in the Enterprise Data Marketplace",
+     "year": 2022,
+     "sim": 0.704
+    }
+   ]
+  },
+  {
+   "id": "A5076861239",
+   "name": "Rebecca Eichler",
+   "institution": "University of Stuttgart",
+   "fit": {
+    "a4": 0.477
+   },
+   "fit_best": 0.477,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4285184588",
+     "title": "Data Shopping — How an Enterprise Data Marketplace Supports Data Democratization in Companies",
+     "year": 2022,
+     "sim": 0.776
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4388970560",
+     "title": "Introducing the enterprise data marketplace: a platform for democratizing company data",
+     "year": 2023,
+     "sim": 0.734
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4313050911",
+     "title": "From Data Asset to Data Product – The Role of the Data Provider in the Enterprise Data Marketplace",
+     "year": 2022,
+     "sim": 0.704
+    }
+   ]
+  },
+  {
+   "id": "A5108812954",
+   "name": "Mark James Findlay",
+   "institution": "British Institute of International and Comparative Law",
+   "fit": {
+    "a1": 0.476
+   },
+   "fit_best": 0.476,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1979,
+    "career_years": 45,
+    "recent_papers": 23,
+    "last_author_share": 0.31,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1936, then none until 1979; career counted from 1979"
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4283368147",
+     "title": "Editors reflections",
+     "year": 2022,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389669919",
+     "title": "Introduction to the Elgar Companion to Regulating AI and Big Data in Emerging Economies",
+     "year": 2023,
+     "sim": 0.752
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3165114725",
+     "title": "Future lawyers or robots with big data?",
+     "year": 2021,
+     "sim": 0.733
+    }
+   ]
+  },
+  {
+   "id": "A5064107585",
+   "name": "Ömer Uludağ",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a5": 0.47
+   },
+   "fit_best": 0.47,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4290702465",
+     "title": "Revealing the state of the art of large-scale agile development research: A systematic mapping study",
+     "year": 2022,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3046741386",
+     "title": "Investigating the Role of Enterprise Architects in Supporting Large-Scale Agile Transformations: A Multiple-Case Study",
+     "year": 2020,
+     "sim": 0.739
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3043895395",
+     "title": "A Tool Supporting Architecture Principles and Guidelines in Large-Scale Agile Development",
+     "year": 2020,
+     "sim": 0.738
+    }
+   ]
+  },
+  {
+   "id": "A5036070725",
+   "name": "Yves Wautelet",
+   "institution": "KU Leuven",
+   "fit": {
+    "a5": 0.464
+   },
+   "fit_best": 0.464,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 19,
+    "last_author_share": 0.33,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4207014983",
+     "title": "Using an ontology for systematic practice adoption in agile methods: Expert system and practitioners-based validation",
+     "year": 2022,
+     "sim": 0.751
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3135787894",
+     "title": "Evaluating the benefits of a computer-aided software engineering tool to develop and document product configuration systems",
+     "year": 2021,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4390474637",
+     "title": "Scaling Agility in Large Software Development Projects: A Systematic Literature Review",
+     "year": 2024,
+     "sim": 0.74
+    }
+   ]
+  },
+  {
+   "id": "A5053068761",
+   "name": "Sonia Chassé",
+   "institution": "Université Laval",
+   "fit": {
+    "a3": 0.461
+   },
+   "fit_best": 0.461,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 1,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 1988-1989, then none until 2003; career counted from 2003"
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4387777044",
+     "title": "The responsible business model canvas: designing and assessing a sustainable business modeling tool for students and start-up entrepreneurs",
+     "year": 2023,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5102712415",
+   "name": "Thomas W. Mason",
+   "institution": "Guy's and St Thomas' NHS Foundation Trust",
+   "fit": {
+    "a3": 0.458
+   },
+   "fit_best": 0.458,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1982,
+    "career_years": 42,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W2472043876",
+     "title": "The Innovation Canvas: An Instructor's Guide",
+     "year": 2020,
+     "sim": 0.78
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W2602912149",
+     "title": "The Innovation Canvas - A Tool to Develop Integrated Product Designs and Business Models",
+     "year": 2020,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W2322118549",
+     "title": "Being Innovative: Lessons Learned from the Practice of Technology Commercialization",
+     "year": 2020,
+     "sim": 0.613
+    }
+   ]
+  },
+  {
+   "id": "A5091356561",
+   "name": "Abheeshta Putta",
+   "institution": "Aalto University",
+   "fit": {
+    "a5": 0.448
+   },
+   "fit_best": 0.448,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 4,
+    "last_author_share": 0.29,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4290702465",
+     "title": "Revealing the state of the art of large-scale agile development research: A systematic mapping study",
+     "year": 2022,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4388483798",
+     "title": "Experienced Challenges of Adopting Agile Scaling Frameworks",
+     "year": 2023,
+     "sim": 0.732
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4389829654",
+     "title": "SAFe transformation in a large financial corporation",
+     "year": 2023,
+     "sim": 0.72
+    }
+   ]
+  },
+  {
+   "id": "A5051692626",
+   "name": "Cory Hixson",
+   "institution": "Colorado Christian University",
+   "fit": {
+    "a3": 0.447
+   },
+   "fit_best": 0.447,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 1,
+    "last_author_share": 0.12,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2006, then none until 2012; career counted from 2012"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W2602912149",
+     "title": "The Innovation Canvas - A Tool to Develop Integrated Product Designs and Business Models",
+     "year": 2020,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W2897111126",
+     "title": "Student-created Canvases as a Way to Inform Decision-making in a Capstone Design Sequence",
+     "year": 2020,
+     "sim": 0.748
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4238576437",
+     "title": "Concept Maps as an Assessment Tool for Evaluating Students' Perception of Entrepreneurial Mind-set",
+     "year": 2020,
+     "sim": 0.654
+    }
+   ]
+  },
+  {
+   "id": "A5003495409",
+   "name": "Markus K. Westner",
+   "institution": "OTH Regensburg",
+   "fit": {
+    "a5": 0.438
+   },
+   "fit_best": 0.438,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 30,
+    "last_author_share": 0.46,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4389366408",
+     "title": "A Systematic Literature Review of DevOps Success Factors and Adoption Models",
+     "year": 2023,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4402359525",
+     "title": "Enhancing Expert Interviews: Insights from IS and Digital Transformation Research",
+     "year": 2024,
+     "sim": 0.737
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3044571875",
+     "title": "Adding experts’ perceptions to complement existing research on information systems backsourcing",
+     "year": 2022,
+     "sim": 0.736
+    }
+   ]
+  },
+  {
+   "id": "A5048707771",
+   "name": "Samedi Heng",
+   "institution": "UCLouvain",
+   "fit": {
+    "a5": 0.435
+   },
+   "fit_best": 0.435,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 11,
+    "last_author_share": 0.35,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": "possible merged profile: 3 paper(s) in 1996-2000, then none until 2006; career counted from 2006"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4207014983",
+     "title": "Using an ontology for systematic practice adoption in agile methods: Expert system and practitioners-based validation",
+     "year": 2022,
+     "sim": 0.751
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3160781704",
+     "title": "Conceptual Modeling Versus User Story Mapping: Which is the Best Approach to Agile Requirements Engineering?",
+     "year": 2021,
+     "sim": 0.734
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3115848254",
+     "title": "Organizational Modeling for Blockchain Oriented Software Engineering with Extended-i* and UML",
+     "year": 2020,
+     "sim": 0.716
+    }
+   ]
+  },
+  {
+   "id": "A5084829091",
+   "name": "Ebru Gökalp",
+   "institution": "Hacettepe University",
+   "fit": {
+    "a1": 0.41,
+    "a5": 0.417
+   },
+   "fit_best": 0.417,
+   "aspects_covered": [
+    "a5",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 19,
+    "last_author_share": 0.24,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2002, then none until 2010; career counted from 2010"
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4402320889",
+     "title": "Data-Driven Software Engineering: A Systematic Literature Review",
+     "year": 2024,
+     "sim": 0.747
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3206627282",
+     "title": "Data science roadmapping: An architectural framework for facilitating transformation towards a data-driven organization",
+     "year": 2021,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3199408698",
+     "title": "The development of the data science capability maturity model: a survey-based research",
+     "year": 2021,
+     "sim": 0.726
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5030202866": null,
+  "A5091107827": 2
+ },
+ "n_close": 53
+}

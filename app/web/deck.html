@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scholar finder: shortlist</title>
+<link rel="stylesheet" href="app.css?v=8">
+<link rel="stylesheet" href="deck.css?v=3">
+<script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('sf-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="dk" data-mode="reviewer" data-view="loading">
+<header>
+  <div class="brand"><b>Scholar finder</b><span>shortlist</span></div>
+  <div class="ctl">
+    <div class="seg" id="modes" role="group" aria-label="Role"><button data-m="supervisor">Supervisor</button><button data-m="reviewer">Reviewer</button><button data-m="collaborator">Collaborator</button></div>
+    <a class="dk-maplink" id="maplink" href="index.html">Map view</a>
+    <button class="icon" id="theme" title="Switch light or dark" aria-label="Switch light or dark">◐</button>
+  </div>
+</header>
+<div class="note" id="sample" hidden>Sample data: every name, paper and number is made up, and nothing is computed.</div>
+
+<main class="dk-wrap">
+  <section class="dk-cov" id="cov" aria-label="Aspects your shortlist covers"></section>
+
+  <section id="deckview" hidden>
+    <div class="dk-sub"><span id="count"></span><span id="filter"></span></div>
+    <div class="dk-stage" id="stage"></div>
+    <div class="dk-actions">
+      <button class="dk-act no" id="no" title="Not for this project (← key)"><span aria-hidden="true">←</span> Not for this project</button>
+      <button class="dk-act undo" id="undo" title="Undo the last choice (Backspace)">Undo</button>
+      <button class="dk-act yes" id="yes" title="Shortlist (→ key)">Shortlist <span aria-hidden="true">→</span></button>
+    </div>
+    <p class="dk-keys">Drag the card, or use ← and →. Backspace undoes. <button class="linkbtn" id="finish">See the shortlist now</button></p>
+  </section>
+
+  <section id="endview" hidden></section>
+  <section id="teaserview" hidden></section>
+
+  <section id="emptyview" class="dk-panel" hidden>
+    <h2>No run loaded</h2>
+    <p id="emptymsg" class="muted">Loading…</p>
+    <label class="btn ghost dk-file">Open a saved run file…<input type="file" id="file" accept=".json,application/json" hidden></label>
+  </section>
+</main>
+<div class="dk-live" id="live" aria-live="polite"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="deck.js?v=3"></script>
+</body>
+</html>

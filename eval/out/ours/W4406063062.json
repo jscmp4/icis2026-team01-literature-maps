@@ -1,0 +1,3718 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:41:29Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.5",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 4,
+  "papers_read": 1841,
+  "people_scored": 107,
+  "cost_usd": 0.0,
+  "seconds": 0.8,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 71,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.55,
+   "embedding_only": 0.47,
+   "search_works_embed": 0.62,
+   "score": 0.05,
+   "entities": 0.01,
+   "seniority": 0.04,
+   "network": 0.05,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.77,
+  "pipeline_sha1": "cc39976a95"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Responsible AI Principles",
+   "query": "This study examines principles of responsible artificial intelligence such as fairness, transparency, accountability, and privacy, and how they can be operationalized in the design, deployment, monitoring, and evaluation of AI applications.",
+   "papers_found": 50,
+   "n_close": 69,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 69 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "AI Policy Regulation",
+   "query": "This paper analyzes national and international policies, regulations, and ethics guidelines for artificial intelligence, comparing how public and organizational frameworks seek to ensure ethical AI deployment.",
+   "papers_found": 50,
+   "n_close": 73,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 73 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "AI Governance Practices",
+   "query": "We conceptualize organizational AI governance as a set of structural, relational, and procedural practices, and examine its antecedents and effects on how firms adopt and manage AI systems.",
+   "papers_found": 50,
+   "n_close": 65,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 65 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Scoping Review Methods",
+   "query": "This scoping review systematically maps and synthesizes a fragmented body of literature, critically reflecting on its conceptual clarity and depth to derive an integrative framework and research agenda.",
+   "papers_found": 50,
+   "n_close": 26,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 25 authors scored on their own 2020-2024 papers; 26 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5114729868",
+   "A5065472011",
+   "A5059367367",
+   "A5054815937",
+   "A5028391851",
+   "A5002531936",
+   "A5050532928",
+   "A5025323426",
+   "A5075412286",
+   "A5085013418"
+  ],
+  "a2": [
+   "A5032951853",
+   "A5025323426",
+   "A5075412286",
+   "A5085013418",
+   "A5086905981",
+   "A5023539329",
+   "A5034024786",
+   "A5075326311",
+   "A5002531936",
+   "A5065472011"
+  ],
+  "a3": [
+   "A5038845399",
+   "A5031794965",
+   "A5066906795",
+   "A5090611350",
+   "A5002531936",
+   "A5065472011",
+   "A5088879914",
+   "A5049811950",
+   "A5075326311",
+   "A5092100116"
+  ],
+  "a4": [
+   "A5068215437",
+   "A5073208432",
+   "A5086456052",
+   "A5026812362",
+   "A5103208712",
+   "A5034540325",
+   "A5063398637",
+   "A5055906076",
+   "A5074901391",
+   "A5057712305"
+  ]
+ },
+ "top_overall": [
+  "A5065472011",
+  "A5002531936",
+  "A5075326311",
+  "A5038845399",
+  "A5088879914",
+  "A5032951853",
+  "A5014782307",
+  "A5092100116",
+  "A5114729868",
+  "A5025323426",
+  "A5075412286",
+  "A5085013418",
+  "A5086905981",
+  "A5115672415",
+  "A5063976706",
+  "A5023539329",
+  "A5059367367",
+  "A5034024786",
+  "A5031794965",
+  "A5049811950"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5065472011",
+    "A5073208432"
+   ],
+   "covers": {
+    "a1": "A5065472011",
+    "a2": "A5065472011",
+    "a3": "A5065472011",
+    "a4": "A5073208432"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5065472011",
+    "A5068215437",
+    "A5002531936"
+   ],
+   "covers": {
+    "a1": "A5065472011",
+    "a2": "A5065472011",
+    "a3": "A5065472011",
+    "a4": "A5068215437"
+   },
+   "missing": [],
+   "early_pick": "A5068215437"
+  },
+  "collaborator": {
+   "members": [
+    "A5065472011",
+    "A5068215437"
+   ],
+   "covers": {
+    "a1": "A5065472011",
+    "a2": "A5065472011",
+    "a3": "A5065472011",
+    "a4": "A5068215437"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5006600606",
+    "A5026812362",
+    "A5032497384",
+    "A5034540325",
+    "A5055760362",
+    "A5055906076",
+    "A5057712305",
+    "A5062560863",
+    "A5063398637",
+    "A5065487003",
+    "A5068215437",
+    "A5068524232",
+    "A5073208432",
+    "A5074901391",
+    "A5081749619",
+    "A5090647031",
+    "A5123251275",
+    "A5124245534"
+   ],
+   "label": "Scoping Review Methods"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5000966744",
+    "A5005364244",
+    "A5017197376",
+    "A5025323426",
+    "A5075412286",
+    "A5076814021",
+    "A5085013418",
+    "A5086905981",
+    "A5089503415",
+    "A5090343823",
+    "A5112991489"
+   ],
+   "label": "AI Policy Regulation"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5002531936",
+    "A5018149211",
+    "A5031794965",
+    "A5065472011",
+    "A5066906795",
+    "A5076591345",
+    "A5076679564",
+    "A5088879914",
+    "A5090611350"
+   ],
+   "label": "AI Governance Practices"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5028391851",
+    "A5030728431",
+    "A5043970031",
+    "A5054815937",
+    "A5059367367",
+    "A5059628670",
+    "A5078248162",
+    "A5084324686",
+    "A5100652461"
+   ],
+   "label": "AI Policy Regulation"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5007469561",
+    "A5014782307",
+    "A5025509228",
+    "A5046574356",
+    "A5050532928",
+    "A5065766538"
+   ],
+   "label": "AI Policy Regulation"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5022262073",
+    "A5041000976",
+    "A5071624510",
+    "A5088374460",
+    "A5114729868"
+   ],
+   "label": "AI Policy Regulation"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5023539329",
+    "A5032951853",
+    "A5034024786",
+    "A5075326311"
+   ],
+   "label": "AI Policy Regulation"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5014640211",
+    "A5032192522",
+    "A5076562855",
+    "A5101711824"
+   ],
+   "label": "AI Governance Practices"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5018481496",
+    "A5056334129",
+    "A5086456052",
+    "A5103208712"
+   ],
+   "label": "Scoping Review Methods"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5019957496",
+    "A5031164279",
+    "A5072909198",
+    "A5074444599"
+   ],
+   "label": "AI Policy Regulation"
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5008734707",
+    "A5013048721",
+    "A5064461433",
+    "A5071125034"
+   ],
+   "label": "Scoping Review Methods"
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5009882421",
+    "A5010707458",
+    "A5049811950"
+   ],
+   "label": "AI Governance Practices"
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5000272258",
+    "A5003721947",
+    "A5060903989"
+   ],
+   "label": "AI Policy Regulation"
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5063976706",
+    "A5092100116"
+   ],
+   "label": "AI Governance Practices"
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5026449465",
+    "A5050889652"
+   ],
+   "label": "AI Governance Practices"
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5017704287",
+    "A5017925086"
+   ],
+   "label": "Responsible AI Principles"
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5030825283",
+    "A5101855592"
+   ],
+   "label": "AI Policy Regulation"
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5038845399"
+   ],
+   "label": "AI Governance Practices"
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5115672415"
+   ],
+   "label": "AI Governance Practices"
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5072005920"
+   ],
+   "label": "AI Policy Regulation"
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5054520530"
+   ],
+   "label": "AI Policy Regulation"
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5047017466"
+   ],
+   "label": "AI Policy Regulation"
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5001086794"
+   ],
+   "label": "Responsible AI Principles"
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5020389791"
+   ],
+   "label": "AI Policy Regulation"
+  },
+  {
+   "id": 25,
+   "members": [
+    "A5082124522"
+   ],
+   "label": "AI Policy Regulation"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5000272258",
+   "A5003721947",
+   1
+  ],
+  [
+   "A5000272258",
+   "A5060903989",
+   2
+  ],
+  [
+   "A5000966744",
+   "A5005364244",
+   1
+  ],
+  [
+   "A5000966744",
+   "A5017197376",
+   4
+  ],
+  [
+   "A5000966744",
+   "A5025323426",
+   1
+  ],
+  [
+   "A5000966744",
+   "A5075412286",
+   1
+  ],
+  [
+   "A5000966744",
+   "A5076814021",
+   5
+  ],
+  [
+   "A5000966744",
+   "A5085013418",
+   1
+  ],
+  [
+   "A5000966744",
+   "A5086905981",
+   1
+  ],
+  [
+   "A5000966744",
+   "A5089503415",
+   3
+  ],
+  [
+   "A5000966744",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5000966744",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5002531936",
+   "A5018149211",
+   1
+  ],
+  [
+   "A5002531936",
+   "A5065472011",
+   13
+  ],
+  [
+   "A5002531936",
+   "A5076591345",
+   2
+  ],
+  [
+   "A5002531936",
+   "A5088879914",
+   5
+  ],
+  [
+   "A5003721947",
+   "A5060903989",
+   1
+  ],
+  [
+   "A5005364244",
+   "A5017197376",
+   1
+  ],
+  [
+   "A5005364244",
+   "A5025323426",
+   1
+  ],
+  [
+   "A5005364244",
+   "A5075412286",
+   1
+  ],
+  [
+   "A5005364244",
+   "A5076814021",
+   3
+  ],
+  [
+   "A5005364244",
+   "A5085013418",
+   1
+  ],
+  [
+   "A5005364244",
+   "A5086905981",
+   1
+  ],
+  [
+   "A5005364244",
+   "A5089503415",
+   3
+  ],
+  [
+   "A5005364244",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5005364244",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5006600606",
+   "A5026812362",
+   6
+  ],
+  [
+   "A5006600606",
+   "A5034540325",
+   5
+  ],
+  [
+   "A5006600606",
+   "A5055760362",
+   6
+  ],
+  [
+   "A5006600606",
+   "A5057712305",
+   6
+  ],
+  [
+   "A5006600606",
+   "A5062560863",
+   5
+  ],
+  [
+   "A5006600606",
+   "A5068215437",
+   7
+  ],
+  [
+   "A5006600606",
+   "A5068524232",
+   6
+  ],
+  [
+   "A5006600606",
+   "A5073208432",
+   7
+  ],
+  [
+   "A5006600606",
+   "A5074901391",
+   20
+  ],
+  [
+   "A5006600606",
+   "A5081749619",
+   2
+  ],
+  [
+   "A5006600606",
+   "A5086456052",
+   4
+  ],
+  [
+   "A5006600606",
+   "A5090647031",
+   6
+  ],
+  [
+   "A5006600606",
+   "A5123251275",
+   1
+  ],
+  [
+   "A5006600606",
+   "A5124245534",
+   1
+  ],
+  [
+   "A5007469561",
+   "A5025509228",
+   1
+  ],
+  [
+   "A5007469561",
+   "A5046574356",
+   1
+  ],
+  [
+   "A5007469561",
+   "A5065766538",
+   1
+  ],
+  [
+   "A5008734707",
+   "A5013048721",
+   1
+  ],
+  [
+   "A5008734707",
+   "A5064461433",
+   1
+  ],
+  [
+   "A5008734707",
+   "A5071125034",
+   6
+  ],
+  [
+   "A5009882421",
+   "A5010707458",
+   2
+  ],
+  [
+   "A5009882421",
+   "A5049811950",
+   2
+  ],
+  [
+   "A5010707458",
+   "A5049811950",
+   2
+  ],
+  [
+   "A5013048721",
+   "A5064461433",
+   1
+  ],
+  [
+   "A5013048721",
+   "A5071125034",
+   4
+  ],
+  [
+   "A5014640211",
+   "A5032192522",
+   2
+  ],
+  [
+   "A5014640211",
+   "A5076562855",
+   2
+  ],
+  [
+   "A5014640211",
+   "A5101711824",
+   3
+  ],
+  [
+   "A5014782307",
+   "A5050532928",
+   9
+  ],
+  [
+   "A5017197376",
+   "A5025323426",
+   1
+  ],
+  [
+   "A5017197376",
+   "A5075412286",
+   1
+  ],
+  [
+   "A5017197376",
+   "A5076814021",
+   4
+  ],
+  [
+   "A5017197376",
+   "A5085013418",
+   1
+  ],
+  [
+   "A5017197376",
+   "A5086905981",
+   1
+  ],
+  [
+   "A5017197376",
+   "A5089503415",
+   3
+  ],
+  [
+   "A5017197376",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5017197376",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5017704287",
+   "A5017925086",
+   12
+  ],
+  [
+   "A5018149211",
+   "A5065472011",
+   11
+  ],
+  [
+   "A5018149211",
+   "A5088879914",
+   1
+  ],
+  [
+   "A5018481496",
+   "A5026812362",
+   2
+  ],
+  [
+   "A5018481496",
+   "A5056334129",
+   2
+  ],
+  [
+   "A5018481496",
+   "A5068215437",
+   2
+  ],
+  [
+   "A5018481496",
+   "A5073208432",
+   2
+  ],
+  [
+   "A5018481496",
+   "A5074901391",
+   2
+  ],
+  [
+   "A5018481496",
+   "A5086456052",
+   2
+  ],
+  [
+   "A5018481496",
+   "A5103208712",
+   16
+  ],
+  [
+   "A5019957496",
+   "A5031164279",
+   1
+  ],
+  [
+   "A5019957496",
+   "A5072909198",
+   14
+  ],
+  [
+   "A5019957496",
+   "A5074444599",
+   11
+  ],
+  [
+   "A5022262073",
+   "A5041000976",
+   1
+  ],
+  [
+   "A5022262073",
+   "A5071624510",
+   2
+  ],
+  [
+   "A5022262073",
+   "A5088374460",
+   1
+  ],
+  [
+   "A5022262073",
+   "A5114729868",
+   1
+  ],
+  [
+   "A5023539329",
+   "A5032951853",
+   3
+  ],
+  [
+   "A5023539329",
+   "A5034024786",
+   4
+  ],
+  [
+   "A5023539329",
+   "A5075326311",
+   8
+  ],
+  [
+   "A5025323426",
+   "A5075412286",
+   1
+  ],
+  [
+   "A5025323426",
+   "A5076814021",
+   1
+  ],
+  [
+   "A5025323426",
+   "A5085013418",
+   1
+  ],
+  [
+   "A5025323426",
+   "A5086905981",
+   1
+  ],
+  [
+   "A5025323426",
+   "A5089503415",
+   1
+  ],
+  [
+   "A5025323426",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5025323426",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5025509228",
+   "A5046574356",
+   15
+  ],
+  [
+   "A5025509228",
+   "A5065766538",
+   4
+  ],
+  [
+   "A5026449465",
+   "A5050889652",
+   5
+  ],
+  [
+   "A5026812362",
+   "A5034540325",
+   13
+  ],
+  [
+   "A5026812362",
+   "A5055760362",
+   13
+  ],
+  [
+   "A5026812362",
+   "A5055906076",
+   3
+  ],
+  [
+   "A5026812362",
+   "A5056334129",
+   3
+  ],
+  [
+   "A5026812362",
+   "A5057712305",
+   5
+  ],
+  [
+   "A5026812362",
+   "A5062560863",
+   4
+  ],
+  [
+   "A5026812362",
+   "A5063398637",
+   1
+  ],
+  [
+   "A5026812362",
+   "A5068215437",
+   18
+  ],
+  [
+   "A5026812362",
+   "A5068524232",
+   15
+  ],
+  [
+   "A5026812362",
+   "A5073208432",
+   20
+  ],
+  [
+   "A5026812362",
+   "A5074901391",
+   21
+  ],
+  [
+   "A5026812362",
+   "A5081749619",
+   1
+  ],
+  [
+   "A5026812362",
+   "A5086456052",
+   6
+  ],
+  [
+   "A5026812362",
+   "A5090647031",
+   10
+  ],
+  [
+   "A5026812362",
+   "A5103208712",
+   4
+  ],
+  [
+   "A5028391851",
+   "A5030728431",
+   2
+  ],
+  [
+   "A5028391851",
+   "A5043970031",
+   1
+  ],
+  [
+   "A5028391851",
+   "A5054815937",
+   3
+  ],
+  [
+   "A5028391851",
+   "A5059367367",
+   3
+  ],
+  [
+   "A5028391851",
+   "A5059628670",
+   1
+  ],
+  [
+   "A5028391851",
+   "A5078248162",
+   1
+  ],
+  [
+   "A5028391851",
+   "A5084324686",
+   1
+  ],
+  [
+   "A5028391851",
+   "A5100652461",
+   11
+  ],
+  [
+   "A5030728431",
+   "A5043970031",
+   1
+  ],
+  [
+   "A5030728431",
+   "A5054815937",
+   4
+  ],
+  [
+   "A5030728431",
+   "A5059367367",
+   1
+  ],
+  [
+   "A5030728431",
+   "A5059628670",
+   1
+  ],
+  [
+   "A5030728431",
+   "A5078248162",
+   5
+  ],
+  [
+   "A5030728431",
+   "A5084324686",
+   1
+  ],
+  [
+   "A5030728431",
+   "A5100652461",
+   1
+  ],
+  [
+   "A5030825283",
+   "A5101855592",
+   5
+  ],
+  [
+   "A5031164279",
+   "A5072909198",
+   1
+  ],
+  [
+   "A5031164279",
+   "A5074444599",
+   3
+  ],
+  [
+   "A5031794965",
+   "A5066906795",
+   2
+  ],
+  [
+   "A5031794965",
+   "A5076679564",
+   2
+  ],
+  [
+   "A5031794965",
+   "A5090611350",
+   2
+  ],
+  [
+   "A5032192522",
+   "A5076562855",
+   1
+  ],
+  [
+   "A5032192522",
+   "A5101711824",
+   22
+  ],
+  [
+   "A5032497384",
+   "A5055760362",
+   1
+  ],
+  [
+   "A5032497384",
+   "A5055906076",
+   1
+  ],
+  [
+   "A5032497384",
+   "A5065487003",
+   5
+  ],
+  [
+   "A5032497384",
+   "A5068524232",
+   3
+  ],
+  [
+   "A5032497384",
+   "A5074901391",
+   11
+  ],
+  [
+   "A5032951853",
+   "A5034024786",
+   3
+  ],
+  [
+   "A5032951853",
+   "A5075326311",
+   3
+  ],
+  [
+   "A5034024786",
+   "A5075326311",
+   3
+  ],
+  [
+   "A5034540325",
+   "A5055760362",
+   13
+  ],
+  [
+   "A5034540325",
+   "A5055906076",
+   3
+  ],
+  [
+   "A5034540325",
+   "A5057712305",
+   5
+  ],
+  [
+   "A5034540325",
+   "A5062560863",
+   4
+  ],
+  [
+   "A5034540325",
+   "A5063398637",
+   1
+  ],
+  [
+   "A5034540325",
+   "A5068215437",
+   12
+  ],
+  [
+   "A5034540325",
+   "A5068524232",
+   13
+  ],
+  [
+   "A5034540325",
+   "A5073208432",
+   13
+  ],
+  [
+   "A5034540325",
+   "A5074901391",
+   13
+  ],
+  [
+   "A5034540325",
+   "A5081749619",
+   1
+  ],
+  [
+   "A5034540325",
+   "A5086456052",
+   3
+  ],
+  [
+   "A5034540325",
+   "A5090647031",
+   10
+  ],
+  [
+   "A5041000976",
+   "A5071624510",
+   3
+  ],
+  [
+   "A5041000976",
+   "A5088374460",
+   3
+  ],
+  [
+   "A5041000976",
+   "A5114729868",
+   1
+  ],
+  [
+   "A5043970031",
+   "A5054815937",
+   1
+  ],
+  [
+   "A5043970031",
+   "A5059367367",
+   1
+  ],
+  [
+   "A5043970031",
+   "A5059628670",
+   1
+  ],
+  [
+   "A5043970031",
+   "A5078248162",
+   1
+  ],
+  [
+   "A5043970031",
+   "A5084324686",
+   1
+  ],
+  [
+   "A5043970031",
+   "A5100652461",
+   1
+  ],
+  [
+   "A5046574356",
+   "A5050532928",
+   1
+  ],
+  [
+   "A5046574356",
+   "A5065766538",
+   4
+  ],
+  [
+   "A5054815937",
+   "A5059367367",
+   5
+  ],
+  [
+   "A5054815937",
+   "A5059628670",
+   1
+  ],
+  [
+   "A5054815937",
+   "A5078248162",
+   4
+  ],
+  [
+   "A5054815937",
+   "A5084324686",
+   1
+  ],
+  [
+   "A5054815937",
+   "A5100652461",
+   2
+  ],
+  [
+   "A5055760362",
+   "A5055906076",
+   23
+  ],
+  [
+   "A5055760362",
+   "A5057712305",
+   6
+  ],
+  [
+   "A5055760362",
+   "A5062560863",
+   5
+  ],
+  [
+   "A5055760362",
+   "A5063398637",
+   1
+  ],
+  [
+   "A5055760362",
+   "A5065487003",
+   1
+  ],
+  [
+   "A5055760362",
+   "A5068215437",
+   16
+  ],
+  [
+   "A5055760362",
+   "A5068524232",
+   18
+  ],
+  [
+   "A5055760362",
+   "A5073208432",
+   13
+  ],
+  [
+   "A5055760362",
+   "A5074901391",
+   19
+  ],
+  [
+   "A5055760362",
+   "A5081749619",
+   2
+  ],
+  [
+   "A5055760362",
+   "A5086456052",
+   4
+  ],
+  [
+   "A5055760362",
+   "A5090647031",
+   13
+  ],
+  [
+   "A5055760362",
+   "A5123251275",
+   4
+  ],
+  [
+   "A5055760362",
+   "A5124245534",
+   1
+  ],
+  [
+   "A5055906076",
+   "A5065487003",
+   1
+  ],
+  [
+   "A5055906076",
+   "A5068215437",
+   4
+  ],
+  [
+   "A5055906076",
+   "A5068524232",
+   4
+  ],
+  [
+   "A5055906076",
+   "A5073208432",
+   3
+  ],
+  [
+   "A5055906076",
+   "A5074901391",
+   5
+  ],
+  [
+   "A5055906076",
+   "A5090647031",
+   2
+  ],
+  [
+   "A5056334129",
+   "A5068215437",
+   2
+  ],
+  [
+   "A5056334129",
+   "A5073208432",
+   2
+  ],
+  [
+   "A5056334129",
+   "A5074901391",
+   2
+  ],
+  [
+   "A5056334129",
+   "A5086456052",
+   28
+  ],
+  [
+   "A5056334129",
+   "A5103208712",
+   3
+  ],
+  [
+   "A5056334129",
+   "A5123251275",
+   1
+  ],
+  [
+   "A5057712305",
+   "A5062560863",
+   5
+  ],
+  [
+   "A5057712305",
+   "A5068215437",
+   6
+  ],
+  [
+   "A5057712305",
+   "A5068524232",
+   6
+  ],
+  [
+   "A5057712305",
+   "A5073208432",
+   6
+  ],
+  [
+   "A5057712305",
+   "A5074901391",
+   6
+  ],
+  [
+   "A5057712305",
+   "A5081749619",
+   2
+  ],
+  [
+   "A5057712305",
+   "A5086456052",
+   4
+  ],
+  [
+   "A5057712305",
+   "A5090647031",
+   6
+  ],
+  [
+   "A5057712305",
+   "A5123251275",
+   1
+  ],
+  [
+   "A5057712305",
+   "A5124245534",
+   1
+  ],
+  [
+   "A5059367367",
+   "A5059628670",
+   1
+  ],
+  [
+   "A5059367367",
+   "A5078248162",
+   2
+  ],
+  [
+   "A5059367367",
+   "A5084324686",
+   5
+  ],
+  [
+   "A5059367367",
+   "A5100652461",
+   2
+  ],
+  [
+   "A5059628670",
+   "A5078248162",
+   1
+  ],
+  [
+   "A5059628670",
+   "A5084324686",
+   2
+  ],
+  [
+   "A5059628670",
+   "A5100652461",
+   1
+  ],
+  [
+   "A5062560863",
+   "A5068215437",
+   5
+  ],
+  [
+   "A5062560863",
+   "A5068524232",
+   5
+  ],
+  [
+   "A5062560863",
+   "A5073208432",
+   4
+  ],
+  [
+   "A5062560863",
+   "A5074901391",
+   5
+  ],
+  [
+   "A5062560863",
+   "A5081749619",
+   2
+  ],
+  [
+   "A5062560863",
+   "A5086456052",
+   4
+  ],
+  [
+   "A5062560863",
+   "A5090647031",
+   5
+  ],
+  [
+   "A5062560863",
+   "A5123251275",
+   1
+  ],
+  [
+   "A5062560863",
+   "A5124245534",
+   1
+  ],
+  [
+   "A5063398637",
+   "A5068215437",
+   3
+  ],
+  [
+   "A5063398637",
+   "A5068524232",
+   1
+  ],
+  [
+   "A5063398637",
+   "A5073208432",
+   1
+  ],
+  [
+   "A5063398637",
+   "A5074901391",
+   1
+  ],
+  [
+   "A5063398637",
+   "A5090647031",
+   1
+  ],
+  [
+   "A5063976706",
+   "A5092100116",
+   6
+  ],
+  [
+   "A5064461433",
+   "A5071125034",
+   9
+  ],
+  [
+   "A5065472011",
+   "A5076591345",
+   2
+  ],
+  [
+   "A5065472011",
+   "A5076679564",
+   2
+  ],
+  [
+   "A5065472011",
+   "A5088879914",
+   8
+  ],
+  [
+   "A5065487003",
+   "A5068524232",
+   3
+  ],
+  [
+   "A5065487003",
+   "A5074901391",
+   8
+  ],
+  [
+   "A5066906795",
+   "A5076679564",
+   7
+  ],
+  [
+   "A5066906795",
+   "A5090611350",
+   5
+  ],
+  [
+   "A5068215437",
+   "A5068524232",
+   20
+  ],
+  [
+   "A5068215437",
+   "A5073208432",
+   33
+  ],
+  [
+   "A5068215437",
+   "A5074901391",
+   26
+  ],
+  [
+   "A5068215437",
+   "A5081749619",
+   2
+  ],
+  [
+   "A5068215437",
+   "A5086456052",
+   7
+  ],
+  [
+   "A5068215437",
+   "A5090647031",
+   13
+  ],
+  [
+   "A5068215437",
+   "A5103208712",
+   4
+  ],
+  [
+   "A5068215437",
+   "A5123251275",
+   3
+  ],
+  [
+   "A5068215437",
+   "A5124245534",
+   1
+  ],
+  [
+   "A5068524232",
+   "A5073208432",
+   16
+  ],
+  [
+   "A5068524232",
+   "A5074901391",
+   29
+  ],
+  [
+   "A5068524232",
+   "A5081749619",
+   2
+  ],
+  [
+   "A5068524232",
+   "A5086456052",
+   4
+  ],
+  [
+   "A5068524232",
+   "A5090647031",
+   13
+  ],
+  [
+   "A5068524232",
+   "A5123251275",
+   4
+  ],
+  [
+   "A5068524232",
+   "A5124245534",
+   1
+  ],
+  [
+   "A5071624510",
+   "A5088374460",
+   10
+  ],
+  [
+   "A5071624510",
+   "A5114729868",
+   1
+  ],
+  [
+   "A5072909198",
+   "A5074444599",
+   15
+  ],
+  [
+   "A5073208432",
+   "A5074901391",
+   21
+  ],
+  [
+   "A5073208432",
+   "A5081749619",
+   1
+  ],
+  [
+   "A5073208432",
+   "A5086456052",
+   6
+  ],
+  [
+   "A5073208432",
+   "A5090647031",
+   10
+  ],
+  [
+   "A5073208432",
+   "A5103208712",
+   4
+  ],
+  [
+   "A5073208432",
+   "A5123251275",
+   1
+  ],
+  [
+   "A5074901391",
+   "A5081749619",
+   2
+  ],
+  [
+   "A5074901391",
+   "A5086456052",
+   7
+  ],
+  [
+   "A5074901391",
+   "A5090647031",
+   13
+  ],
+  [
+   "A5074901391",
+   "A5103208712",
+   3
+  ],
+  [
+   "A5074901391",
+   "A5123251275",
+   4
+  ],
+  [
+   "A5074901391",
+   "A5124245534",
+   1
+  ],
+  [
+   "A5075412286",
+   "A5076814021",
+   1
+  ],
+  [
+   "A5075412286",
+   "A5085013418",
+   1
+  ],
+  [
+   "A5075412286",
+   "A5086905981",
+   1
+  ],
+  [
+   "A5075412286",
+   "A5089503415",
+   1
+  ],
+  [
+   "A5075412286",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5075412286",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5076562855",
+   "A5101711824",
+   8
+  ],
+  [
+   "A5076591345",
+   "A5088879914",
+   2
+  ],
+  [
+   "A5076679564",
+   "A5090611350",
+   5
+  ],
+  [
+   "A5076814021",
+   "A5085013418",
+   1
+  ],
+  [
+   "A5076814021",
+   "A5086905981",
+   1
+  ],
+  [
+   "A5076814021",
+   "A5089503415",
+   12
+  ],
+  [
+   "A5076814021",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5076814021",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5078248162",
+   "A5084324686",
+   1
+  ],
+  [
+   "A5078248162",
+   "A5100652461",
+   2
+  ],
+  [
+   "A5081749619",
+   "A5086456052",
+   2
+  ],
+  [
+   "A5081749619",
+   "A5090647031",
+   2
+  ],
+  [
+   "A5081749619",
+   "A5123251275",
+   1
+  ],
+  [
+   "A5081749619",
+   "A5124245534",
+   1
+  ],
+  [
+   "A5084324686",
+   "A5100652461",
+   1
+  ],
+  [
+   "A5085013418",
+   "A5086905981",
+   1
+  ],
+  [
+   "A5085013418",
+   "A5089503415",
+   1
+  ],
+  [
+   "A5085013418",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5085013418",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5086456052",
+   "A5090647031",
+   4
+  ],
+  [
+   "A5086456052",
+   "A5103208712",
+   3
+  ],
+  [
+   "A5086456052",
+   "A5123251275",
+   1
+  ],
+  [
+   "A5086456052",
+   "A5124245534",
+   1
+  ],
+  [
+   "A5086905981",
+   "A5089503415",
+   1
+  ],
+  [
+   "A5086905981",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5086905981",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5088374460",
+   "A5114729868",
+   1
+  ],
+  [
+   "A5089503415",
+   "A5090343823",
+   1
+  ],
+  [
+   "A5089503415",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5090343823",
+   "A5112991489",
+   1
+  ],
+  [
+   "A5090647031",
+   "A5123251275",
+   3
+  ],
+  [
+   "A5090647031",
+   "A5124245534",
+   1
+  ],
+  [
+   "A5123251275",
+   "A5124245534",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5038845399",
+   "name": "Sabine Wiesmüller",
+   "institution": "Zeppelin Universität gemeinnützige GmbH",
+   "fit": {
+    "a1": 0.619,
+    "a2": 0.778,
+    "a3": 1.0
+   },
+   "fit_best": 1.0,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 8,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4319160197",
+     "title": "Conceptualisation of the Relational Governance of Artificial Intelligence",
+     "year": 2023,
+     "sim": 0.887
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4318768058",
+     "title": "Responsible AI Adoption Through Private-Sector Governance",
+     "year": 2023,
+     "sim": 0.826
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4319993688",
+     "title": "The Relational Governance of Artificial Intelligence: Forms and Interactions",
+     "year": 2023,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5032951853",
+   "name": "Justin B. Biddle",
+   "institution": "Georgia Institute of Technology",
+   "fit": {
+    "a1": 0.748,
+    "a2": 0.997,
+    "a3": 0.563
+   },
+   "fit_best": 0.997,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 7,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4205136807",
+     "title": "Global AI Ethics Documents: What They Reveal About Motivations, Practices, and Policies",
+     "year": 2022,
+     "sim": 0.894
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403709770",
+     "title": "Beyond Algorithmic Fairness: A Guide to Develop and Deploy Ethical AI-Enabled Decision-Support Tools",
+     "year": 2024,
+     "sim": 0.831
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3005136177",
+     "title": "What's Next for AI Ethics, Policy, and Governance? A Global Overview",
+     "year": 2020,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5025323426",
+   "name": "Rodrigo Mambrini",
+   "institution": "Pontifícia Universidade Católica do Rio Grande do Sul",
+   "fit": {
+    "a1": 0.774,
+    "a2": 0.992,
+    "a3": 0.518
+   },
+   "fit_best": 0.992,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4387618732",
+     "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+     "year": 2023,
+     "sim": 0.878
+    }
+   ]
+  },
+  {
+   "id": "A5075412286",
+   "name": "Luiza Galvão",
+   "institution": "Pontifícia Universidade Católica do Rio Grande do Sul",
+   "fit": {
+    "a1": 0.774,
+    "a2": 0.992,
+    "a3": 0.518
+   },
+   "fit_best": 0.992,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4387618732",
+     "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+     "year": 2023,
+     "sim": 0.878
+    }
+   ]
+  },
+  {
+   "id": "A5085013418",
+   "name": "Carolina Del Pino",
+   "institution": "Pontifícia Universidade Católica do Rio Grande do Sul",
+   "fit": {
+    "a1": 0.774,
+    "a2": 0.992,
+    "a3": 0.518
+   },
+   "fit_best": 0.992,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4387618732",
+     "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+     "year": 2023,
+     "sim": 0.878
+    }
+   ]
+  },
+  {
+   "id": "A5086905981",
+   "name": "Edson Pontes Pinto",
+   "institution": "Pontifícia Universidade Católica do Rio Grande do Sul",
+   "fit": {
+    "a1": 0.774,
+    "a2": 0.992,
+    "a3": 0.518
+   },
+   "fit_best": 0.992,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4387618732",
+     "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+     "year": 2023,
+     "sim": 0.878
+    }
+   ]
+  },
+  {
+   "id": "A5023539329",
+   "name": "Jason Borenstein",
+   "institution": "Georgia Institute of Technology",
+   "fit": {
+    "a1": 0.671,
+    "a2": 0.987,
+    "a3": 0.549
+   },
+   "fit_best": 0.987,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 18,
+    "last_author_share": 0.17,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4205136807",
+     "title": "Global AI Ethics Documents: What They Reveal About Motivations, Practices, and Policies",
+     "year": 2022,
+     "sim": 0.894
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3005136177",
+     "title": "What's Next for AI Ethics, Policy, and Governance? A Global Overview",
+     "year": 2020,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4283642182",
+     "title": "A Metaethical Reflection: The Ethics of Embedding Ethics into Robots",
+     "year": 2022,
+     "sim": 0.731
+    }
+   ]
+  },
+  {
+   "id": "A5034024786",
+   "name": "Kelly Laas",
+   "institution": "Illinois Institute of Technology",
+   "fit": {
+    "a1": 0.67,
+    "a2": 0.976,
+    "a3": 0.553
+   },
+   "fit_best": 0.976,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 13,
+    "last_author_share": 0.16,
+    "supervises": 0,
+    "orcid_title": "Research and Instruction Librarian, Medical and Health Sciences",
+    "note": "possible merged profile: 1 paper(s) in 1990, then none until 2006; career counted from 2006"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4205136807",
+     "title": "Global AI Ethics Documents: What They Reveal About Motivations, Practices, and Policies",
+     "year": 2022,
+     "sim": 0.894
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3005136177",
+     "title": "What's Next for AI Ethics, Policy, and Governance? A Global Overview",
+     "year": 2020,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3046980280",
+     "title": "Editorial: Shaping Ethical Futures in Brain-Based and Artificial Intelligence Research",
+     "year": 2020,
+     "sim": 0.736
+    }
+   ]
+  },
+  {
+   "id": "A5075326311",
+   "name": "Daniel S. Schiff",
+   "institution": "Purdue University West Lafayette",
+   "fit": {
+    "a1": 0.71,
+    "a2": 0.963,
+    "a3": 0.847
+   },
+   "fit_best": 0.963,
+   "aspects_covered": [
+    "a2",
+    "a3",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 28,
+    "last_author_share": 0.19,
+    "supervises": 1,
+    "orcid_title": "Assistant Professor",
+    "note": "possible merged profile: 1 paper(s) in 2007, then none until 2015; career counted from 2015"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4205136807",
+     "title": "Global AI Ethics Documents: What They Reveal About Motivations, Practices, and Policies",
+     "year": 2022,
+     "sim": 0.894
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4306160397",
+     "title": "What governs attitudes toward artificial intelligence adoption and governance?",
+     "year": 2022,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404518512",
+     "title": "Introducing the AI Governance and Regulatory Archive (AGORA): An Analytic Infrastructure for Navigating the Emerging AI Governance Landscape",
+     "year": 2024,
+     "sim": 0.813
+    }
+   ]
+  },
+  {
+   "id": "A5031794965",
+   "name": "Chirstian Dremel",
+   "institution": "Norwegian University of Science and Technology",
+   "fit": {
+    "a1": 0.518,
+    "a2": 0.707,
+    "a3": 0.962
+   },
+   "fit_best": 0.962,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3195670169",
+     "title": "Deploying AI Governance Practices: A Revelatory Case Study",
+     "year": 2021,
+     "sim": 0.885
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4224250711",
+     "title": "Toward AI Governance: Identifying Best Practices and Potential Barriers and Outcomes",
+     "year": 2022,
+     "sim": 0.763
+    }
+   ]
+  },
+  {
+   "id": "A5002531936",
+   "name": "Matti Minkkinen",
+   "institution": "University of Turku",
+   "fit": {
+    "a1": 0.802,
+    "a2": 0.929,
+    "a3": 0.862
+   },
+   "fit_best": 0.929,
+   "aspects_covered": [
+    "a2",
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 16,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": "Postdoctoral Researcher",
+    "note": "ORCID title 'Postdoctoral Researcher' does not fit a senior band; the profile may merge two people"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4396536524",
+     "title": "Ethics-based AI auditing: A systematic literature review on conceptualizations of ethical principles and knowledge contributions to stakeholders",
+     "year": 2024,
+     "sim": 0.872
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7239288121",
+     "title": "Designing an AI governance framework: From research-based premises to meta-requirements",
+     "year": 2023,
+     "sim": 0.861
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3195702643",
+     "title": "Towards Ecosystems for Responsible AI: Expectations on Sociotechnical Systems, Agendas, and Networks in EU Documents",
+     "year": 2021,
+     "sim": 0.801
+    }
+   ]
+  },
+  {
+   "id": "A5065472011",
+   "name": "Matti Mäntymäki",
+   "institution": "University of Turku",
+   "fit": {
+    "a1": 0.861,
+    "a2": 0.929,
+    "a3": 0.862
+   },
+   "fit_best": 0.929,
+   "aspects_covered": [
+    "a2",
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 29,
+    "last_author_share": 0.59,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4396536524",
+     "title": "Ethics-based AI auditing: A systematic literature review on conceptualizations of ethical principles and knowledge contributions to stakeholders",
+     "year": 2024,
+     "sim": 0.872
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7239288121",
+     "title": "Designing an AI governance framework: From research-based premises to meta-requirements",
+     "year": 2023,
+     "sim": 0.861
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4312163567",
+     "title": "Artificial Intelligence (AI) and Information Systems: Perspectives to Responsible AI",
+     "year": 2022,
+     "sim": 0.851
+    }
+   ]
+  },
+  {
+   "id": "A5066906795",
+   "name": "Emmanouil Papagiannidis",
+   "institution": "Norwegian University of Science and Technology",
+   "fit": {
+    "a1": 0.538,
+    "a2": 0.683,
+    "a3": 0.926
+   },
+   "fit_best": 0.926,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3195670169",
+     "title": "Deploying AI Governance Practices: A Revelatory Case Study",
+     "year": 2021,
+     "sim": 0.885
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7239141209",
+     "title": "STRUCTURING AI RESOURCES TO BUILD AN AI CAPABILITY: A CONCEPTUAL FRAMEWORK",
+     "year": 2021,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4294662383",
+     "title": "From Responsible AI Governance to Competitive Performance: The Mediating Role of Knowledge Management Capabilities",
+     "year": 2022,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5014782307",
+   "name": "Andreas A. Theodorou",
+   "institution": "Universitat Politècnica de Catalunya",
+   "fit": {
+    "a1": 0.711,
+    "a2": 0.918,
+    "a3": 0.667
+   },
+   "fit_best": 0.918,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1987,
+    "career_years": 37,
+    "recent_papers": 19,
+    "last_author_share": 0.31,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4362513585",
+     "title": "Operationalising AI Ethics: Conducting Socio-technical Assessment",
+     "year": 2023,
+     "sim": 0.874
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W2999909477",
+     "title": "Towards ethical and socio-legal governance in AI",
+     "year": 2020,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4210566925",
+     "title": "A sociotechnical perspective for the future of AI: narratives, inequalities, and human control",
+     "year": 2022,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5090611350",
+   "name": "Ida Merete Enholm",
+   "institution": "Norwegian University of Science and Technology",
+   "fit": {
+    "a1": 0.501,
+    "a2": 0.681,
+    "a3": 0.881
+   },
+   "fit_best": 0.881,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3195670169",
+     "title": "Deploying AI Governance Practices: A Revelatory Case Study",
+     "year": 2021,
+     "sim": 0.885
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7239141209",
+     "title": "STRUCTURING AI RESOURCES TO BUILD AN AI CAPABILITY: A CONCEPTUAL FRAMEWORK",
+     "year": 2021,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4224250711",
+     "title": "Toward AI Governance: Identifying Best Practices and Potential Barriers and Outcomes",
+     "year": 2022,
+     "sim": 0.75
+    }
+   ]
+  },
+  {
+   "id": "A5114729868",
+   "name": "Tomislav Nad",
+   "institution": null,
+   "fit": {
+    "a1": 0.87,
+    "a2": 0.844,
+    "a3": 0.576
+   },
+   "fit_best": 0.87,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 0,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404866590",
+     "title": "Establishing and evaluating trustworthy AI: overview and research challenges",
+     "year": 2024,
+     "sim": 0.848
+    }
+   ]
+  },
+  {
+   "id": "A5088879914",
+   "name": "Teemu Birkstedt",
+   "institution": "University of Turku",
+   "fit": {
+    "a1": 0.663,
+    "a2": 0.867,
+    "a3": 0.862
+   },
+   "fit_best": 0.867,
+   "aspects_covered": [
+    "a2",
+    "a3",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 6,
+    "last_author_share": 0.12,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W7239288121",
+     "title": "Designing an AI governance framework: From research-based premises to meta-requirements",
+     "year": 2023,
+     "sim": 0.864
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4281620660",
+     "title": "Putting AI Ethics into Practice: The Hourglass Model of Organizational AI Governance",
+     "year": 2022,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3209168859",
+     "title": "From Ethical AI Principles to Governed AI",
+     "year": 2021,
+     "sim": 0.8
+    }
+   ]
+  },
+  {
+   "id": "A5049811950",
+   "name": "Yu‐Che Chen",
+   "institution": "University of Nebraska at Omaha",
+   "fit": {
+    "a1": 0.592,
+    "a2": 0.739,
+    "a3": 0.853
+   },
+   "fit_best": 0.853,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1988,
+    "career_years": 36,
+    "recent_papers": 16,
+    "last_author_share": 0.21,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4366466044",
+     "title": "Introduction",
+     "year": 2023,
+     "sim": 0.849
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4399096493",
+     "title": "The brave new world of AI: implications for public sector agents, organisations, and governance",
+     "year": 2024,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4294982923",
+     "title": "Governing AI Systems for Public Values: Design Principles and a Process Framework",
+     "year": 2022,
+     "sim": 0.784
+    }
+   ]
+  },
+  {
+   "id": "A5059367367",
+   "name": "David Douglas",
+   "institution": "Commonwealth Scientific and Industrial Research Organisation",
+   "fit": {
+    "a1": 0.845,
+    "a2": 0.821,
+    "a3": 0.541
+   },
+   "fit_best": 0.845,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 10,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4318147123",
+     "title": "Towards Implementing Responsible AI",
+     "year": 2022,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4387448014",
+     "title": "Whom to Trust, How and Why: Untangling Artificial Intelligence Ethics Principles, Trustworthiness, and Trust",
+     "year": 2023,
+     "sim": 0.839
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3212272930",
+     "title": "Software engineering for Responsible AI: An empirical study and operationalised patterns",
+     "year": 2022,
+     "sim": 0.753
+    }
+   ]
+  },
+  {
+   "id": "A5054815937",
+   "name": "Conrad Sanderson",
+   "institution": "Griffith University",
+   "fit": {
+    "a1": 0.84,
+    "a2": 0.803,
+    "a3": 0.492
+   },
+   "fit_best": 0.84,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 19,
+    "last_author_share": 0.39,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4318147123",
+     "title": "Towards Implementing Responsible AI",
+     "year": 2022,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3212272930",
+     "title": "Software engineering for Responsible AI: An empirical study and operationalised patterns",
+     "year": 2022,
+     "sim": 0.832
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4294631318",
+     "title": "Differentiating artificial intelligence activity clusters in Australia",
+     "year": 2022,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
+   "id": "A5028391851",
+   "name": "Jon Whittle",
+   "institution": "The University of Melbourne",
+   "fit": {
+    "a1": 0.835,
+    "a2": 0.76,
+    "a3": 0.475
+   },
+   "fit_best": 0.835,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 37,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3212272930",
+     "title": "Software engineering for Responsible AI: An empirical study and operationalised patterns",
+     "year": 2022,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4387377782",
+     "title": "Responsible AI Pattern Catalogue: A Collection of Best Practices for AI Governance and Engineering",
+     "year": 2024,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4327521754",
+     "title": "AI Ethics Principles in Practice: Perspectives of Designers and Developers",
+     "year": 2023,
+     "sim": 0.747
+    }
+   ]
+  },
+  {
+   "id": "A5092100116",
+   "name": "Richard Sentinella",
+   "institution": null,
+   "fit": {
+    "a1": 0.699,
+    "a2": 0.768,
+    "a3": 0.824
+   },
+   "fit_best": 0.824,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 8,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 14,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W7208153572",
+     "title": "The Effect of Organizational Innovation Orientation on Responsible AI Governance Use: An Empirical Study in German- speaking Europe",
+     "year": 2023,
+     "sim": 0.849
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7208037555",
+     "title": "Trust, Fairness, and Human Well-Being: Responsible AI Governance’s Effect on AI Use",
+     "year": 2023,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7207926863",
+     "title": "Trust, Fairness, and Human Well-being: Responsible AI’s Effect on AI Aversion",
+     "year": 2024,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
+   "id": "A5115672415",
+   "name": "James Sayles",
+   "institution": null,
+   "fit": {
+    "a1": 0.745,
+    "a2": 0.697,
+    "a3": 0.819
+   },
+   "fit_best": 0.819,
+   "aspects_covered": [
+    "a3",
+    "a1",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 0,
+    "recent_papers": 24,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4405833752",
+     "title": "Aligning AI Strategy and AI Governance",
+     "year": 2024,
+     "sim": 0.874
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405833746",
+     "title": "Principles of AI Governance and Model Risk Management: Master the Techniques for Ethical and Transparent AI Systems",
+     "year": 2024,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4405833843",
+     "title": "Capacity Building for AI Actors",
+     "year": 2024,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
+   "id": "A5050532928",
+   "name": "Virginia Dignum",
+   "institution": "Umeå University",
+   "fit": {
+    "a1": 0.778,
+    "a2": 0.719,
+    "a3": 0.525
+   },
+   "fit_best": 0.778,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 32,
+    "last_author_share": 0.32,
+    "supervises": 4,
+    "orcid_title": "Guest Professor",
+    "note": "possible merged profile: 2 paper(s) in 1989, then none until 1996; career counted from 1996"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4315631995",
+     "title": "Responsible AI: From Principles to Action",
+     "year": 2023,
+     "sim": 0.844
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4396523330",
+     "title": "On the Importance of AI Research Beyond Disciplines: Establishing Guidelines",
+     "year": 2024,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4225476691",
+     "title": "Relational Artificial Intelligence",
+     "year": 2022,
+     "sim": 0.752
+    }
+   ]
+  },
+  {
+   "id": "A5063976706",
+   "name": "Maël Schnegg",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a1": 0.699,
+    "a2": 0.768,
+    "a3": 0.757
+   },
+   "fit_best": 0.768,
+   "aspects_covered": [
+    "a2",
+    "a3",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 11,
+    "last_author_share": 0.4,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 14,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W7208037555",
+     "title": "Trust, Fairness, and Human Well-Being: Responsible AI Governance’s Effect on AI Use",
+     "year": 2023,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4379526898",
+     "title": "A Management Control oriented Governance Framework for Artificial Intelligence",
+     "year": 2023,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7207926863",
+     "title": "Trust, Fairness, and Human Well-being: Responsible AI’s Effect on AI Aversion",
+     "year": 2024,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
+   "id": "A5076679564",
+   "name": "Patrick Mikalef",
+   "institution": "National Taiwan Normal University",
+   "fit": {
+    "a1": 0.508,
+    "a2": 0.602,
+    "a3": 0.73
+   },
+   "fit_best": 0.73,
+   "aspects_covered": [
+    "a3",
+    "a2",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 56,
+    "last_author_share": 0.32,
+    "supervises": 10,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4313594144",
+     "title": "Examining how AI capabilities can foster organizational performance in public organizations",
+     "year": 2023,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4412216342",
+     "title": "Competences and Governance Practices for Artificial Intelligence in the Public Sector",
+     "year": 2024,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392695383",
+     "title": "Responsible AI governance: from ideation to implementation",
+     "year": 2024,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5068215437",
+   "name": "Danielle Pollock",
+   "institution": "University of South Australia",
+   "fit": {
+    "a4": 0.697
+   },
+   "fit_best": 0.697,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 49,
+    "last_author_share": 0.06,
+    "supervises": 1,
+    "orcid_title": "Research Fellow",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4390519786",
+     "title": "Advancing the methodology of mapping reviews: A scoping review",
+     "year": 2024,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4402419317",
+     "title": "Tools, techniques, methods, and processes for the detection and mitigation of fraudulent or erroneous data in evidence synthesis: a scoping review protocol",
+     "year": 2024,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4324309727",
+     "title": "Mapping reviews, scoping reviews, and evidence and gap maps (EGMs): the same but different— the “Big Picture” review family",
+     "year": 2023,
+     "sim": 0.785
+    }
+   ]
+  },
+  {
+   "id": "A5073208432",
+   "name": "Zachary Munn",
+   "institution": "Adelaide University",
+   "fit": {
+    "a4": 0.697
+   },
+   "fit_best": 0.697,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 82,
+    "last_author_share": 0.38,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4390519786",
+     "title": "Advancing the methodology of mapping reviews: A scoping review",
+     "year": 2024,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4402419317",
+     "title": "Tools, techniques, methods, and processes for the detection and mitigation of fraudulent or erroneous data in evidence synthesis: a scoping review protocol",
+     "year": 2024,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4393233458",
+     "title": "Contextual factors related to vector-control interventions for malaria: a scoping review and evidence and gap map protocol",
+     "year": 2024,
+     "sim": 0.784
+    }
+   ]
+  },
+  {
+   "id": "A5086456052",
+   "name": "Ashrita Saran",
+   "institution": "Global Development Network",
+   "fit": {
+    "a4": 0.695
+   },
+   "fit_best": 0.695,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 23,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Director",
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4390519786",
+     "title": "Advancing the methodology of mapping reviews: A scoping review",
+     "year": 2024,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4324309727",
+     "title": "Mapping reviews, scoping reviews, and evidence and gap maps (EGMs): the same but different— the “Big Picture” review family",
+     "year": 2023,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4403532912",
+     "title": "“How-to”: scoping review?",
+     "year": 2024,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5026812362",
+   "name": "Hanan Khalil",
+   "institution": "La Trobe University",
+   "fit": {
+    "a4": 0.689
+   },
+   "fit_best": 0.689,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 45,
+    "last_author_share": 0.38,
+    "supervises": 4,
+    "orcid_title": "Professor",
+    "note": "possible merged profile: 1 paper(s) in 2002, then none until 2009; career counted from 2009"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4390519786",
+     "title": "Advancing the methodology of mapping reviews: A scoping review",
+     "year": 2024,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4324309727",
+     "title": "Mapping reviews, scoping reviews, and evidence and gap maps (EGMs): the same but different— the “Big Picture” review family",
+     "year": 2023,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4405596178",
+     "title": "Meta-epidemiology and reporting characteristics of mapping reviews: a scoping review",
+     "year": 2024,
+     "sim": 0.775
+    }
+   ]
+  },
+  {
+   "id": "A5103208712",
+   "name": "Fiona Campbell",
+   "institution": "University of Birmingham",
+   "fit": {
+    "a4": 0.689
+   },
+   "fit_best": 0.689,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 30,
+    "recent_papers": 58,
+    "last_author_share": 0.11,
+    "supervises": 1,
+    "orcid_title": "Associate Professor of Evidence Synthesis",
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4390519786",
+     "title": "Advancing the methodology of mapping reviews: A scoping review",
+     "year": 2024,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4324309727",
+     "title": "Mapping reviews, scoping reviews, and evidence and gap maps (EGMs): the same but different— the “Big Picture” review family",
+     "year": 2023,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4405596178",
+     "title": "Meta-epidemiology and reporting characteristics of mapping reviews: a scoping review",
+     "year": 2024,
+     "sim": 0.775
+    }
+   ]
+  },
+  {
+   "id": "A5034540325",
+   "name": "Patricia A. McInerney",
+   "institution": "University of the Witwatersrand",
+   "fit": {
+    "a4": 0.672
+   },
+   "fit_best": 0.672,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 14,
+    "last_author_share": 0.24,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1988, then none until 2004; career counted from 2004"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4297371750",
+     "title": "The role of scoping reviews in reducing research waste",
+     "year": 2022,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4210729650",
+     "title": "Best practice guidance and reporting items for the development of scoping review protocols",
+     "year": 2022,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3094722022",
+     "title": "Conducting high quality scoping reviews-challenges and solutions",
+     "year": 2020,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5063398637",
+   "name": "Ellen Davies",
+   "institution": "Adelaide University",
+   "fit": {
+    "a4": 0.667
+   },
+   "fit_best": 0.667,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 10,
+    "last_author_share": 0.24,
+    "supervises": 3,
+    "orcid_title": "Research Program Lead",
+    "note": "possible merged profile: 1 paper(s) in 2011, then none until 2018; career counted from 2018"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3216991682",
+     "title": "Reporting of patient journey mapping in current literature: a scoping review protocol",
+     "year": 2021,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3128074178",
+     "title": "Undertaking a scoping review: A practical guide for nursing and midwifery students, clinicians, researchers, and academics",
+     "year": 2021,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4308185837",
+     "title": "Reporting and conducting patient journey mapping research in healthcare: A scoping review",
+     "year": 2022,
+     "sim": 0.761
+    }
+   ]
+  },
+  {
+   "id": "A5055906076",
+   "name": "Casey Marnie",
+   "institution": "Flinders University",
+   "fit": {
+    "a4": 0.651
+   },
+   "fit_best": 0.651,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 14,
+    "last_author_share": 0.22,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3203243032",
+     "title": "Scoping reviews: reinforcing and advancing the methodology and application",
+     "year": 2021,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4210729650",
+     "title": "Best practice guidance and reporting items for the development of scoping review protocols",
+     "year": 2022,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3092419658",
+     "title": "Updated methodological guidance for the conduct of scoping reviews",
+     "year": 2020,
+     "sim": 0.778
+    }
+   ]
+  },
+  {
+   "id": "A5074901391",
+   "name": "Andrea C. Tricco",
+   "institution": "St. Michael's Hospital",
+   "fit": {
+    "a4": 0.646
+   },
+   "fit_best": 0.646,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 171,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": "Staff Scientist",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4390519786",
+     "title": "Advancing the methodology of mapping reviews: A scoping review",
+     "year": 2024,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4394620875",
+     "title": "Large scoping reviews: managing volume and potential chaos in a pool of evidence sources",
+     "year": 2024,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4395098357",
+     "title": "Scoping reviews",
+     "year": 2024,
+     "sim": 0.747
+    }
+   ]
+  },
+  {
+   "id": "A5057712305",
+   "name": "Catrin Evans",
+   "institution": "Nottingham University Hospitals NHS Trust",
+   "fit": {
+    "a4": 0.645
+   },
+   "fit_best": 0.645,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 26,
+    "last_author_share": 0.19,
+    "supervises": 2,
+    "orcid_title": "Professor of Evidence Based Healthcare, Director of Research & Knowledge Exchange",
+    "note": "possible merged profile: 2 paper(s) in 1997-2000, then none until 2006; career counted from 2006"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4297371750",
+     "title": "The role of scoping reviews in reducing research waste",
+     "year": 2022,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4403532912",
+     "title": "“How-to”: scoping review?",
+     "year": 2024,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4295082022",
+     "title": "Recommendations for the extraction, analysis, and presentation of results in scoping reviews",
+     "year": 2022,
+     "sim": 0.772
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5066906795": 22,
+  "A5076679564": 46,
+  "A5050924299": null
+ },
+ "n_close": 100
+}

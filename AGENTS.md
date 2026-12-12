@@ -4,7 +4,7 @@ You are helping a member of Team 01 "Literature maps" at the ICIS 2026 hackathon
 ("Building AI-Enabled Tools to Empower IS Researchers", Lisbon, 12–13 Dec 2026).
 This repo holds the team's research notes, plans and prototypes. Read this file first.
 
-Last updated: Sat 12 Dec 2026, afternoon (Lisbon time).
+Last updated: Sat 12 Dec 2026, evening (Lisbon time).
 
 ## Ground rules
 
@@ -22,7 +22,11 @@ Last updated: Sat 12 Dec 2026, afternoon (Lisbon time).
 ## The hackathon
 
 - Deliverables, due **Sun 13 Dec 10:00 WET**: a working artifact in a shared GitHub repo,
-  a 2-page insight brief, slides. Demo slot: 5-min pitch + 3-min live demo.
+  a 2-page insight brief, slides. Presentations start 10:15: 5 minutes to present, then
+  3 minutes of feedback from the judges (organiser, Sat afternoon).
+- The organiser described the brief as the research-paper version of the artifact: what it
+  does and why it is valuable for scholarly practice. They advised recording the app in use
+  with a voice-over instead of a live demo, because live demos tend to crash.
 - Judging criteria (organisers' slide): technical quality, storytelling, research potential.
 - Judges: Ahmed Abbasi (Notre Dame), Siau Keng Leng (SMU), Youngjin Yoo (LSE).
   Profiles: `03_SOTA与主题调研/原始检索记录/02_评委与co-chair立场.md` (English).
@@ -73,7 +77,7 @@ leads projects (share of last-author papers; weak in IS and economics), supervis
 15 or more = senior. The team should set these.
 
 **Data: OpenAlex API, measured 12 Dec:**
-- `works?search.semantic=`: up to 2,000 characters in, at most 50 works out,
+- `works?search.semantic=`: up to 1,500 characters in (longer text is refused; the guide says 2,000), at most 50 works out,
   1 request/second, about 1.2 s with a full abstract. Author profile about 0.1 s.
 - Budget: no key = $0.10/day shared by everyone on the same IP (the venue Wi-Fi!);
   free key = $1/day each. Search $0.001, filtered list $0.0001, single entity free.
@@ -96,21 +100,70 @@ leads projects (share of last-author papers; weak in IS and economics), supervis
 - Seniority: about 10 scholars of known rank; does the band match?
 - Report misses as well as hits.
 
-**Demo script (3 min):** paste a Claude-written project → 4 aspects, edit one live →
+**Demo script (3 min, recorded):** paste a Claude-written project → 4 aspects, edit one →
 closest people per aspect with their papers → coverage and a covering team → supervisor
-mode with seniority bands → reviewer mode with co-authors dropped and one early-career pick.
+mode with seniority bands → reviewer mode with co-authors dropped and one early-career pick →
+close on the swipe deck.
 
 **Pitch (5 min):** opens with a team member's own story (two years looking for a supervisor
 who knew both computer science and psychology), told as "one of us", no name.
 
-**Open decisions:** product name ("Who Knows Both" is now too narrow); who owns what.
-Proposal: pipeline and data = Shichao; story, brief and Q&A = Jeff; aspects and people
-ranking, seniority and filters, interface, evaluation and demo project = open.
+**Open decisions:** the name is settled (see the next section). Still open: seniority
+cut-offs, who presents. Ownership proposal: pipeline and data = Shichao; story, brief and
+Q&A = Jeff; the rest is split among the team.
 
 **Main risks:** budget running out on shared Wi-Fi; seniority misread across fields;
 gaming of author-suggested reviewers; fame bias; turning into a people-rating tool;
-OpenAlex identity errors; judges seeing a copy of an existing reviewer finder (we still
-need to check how existing tools handle multi-aspect matching).
+OpenAlex identity errors; judges seeing a copy of an existing reviewer finder. That last one
+is now checked in `notes/shichao/prior_tools.md`: aspect-based reviewer assignment has been
+studied since 2008, and Prophy ranks experts per topic, so never claim "first". Claim the
+combination instead: editable aspects, a coverage grid, a covering team with evidence, used by
+the person who has the project, not only by an editor. Evaluation: the first expert-recovery
+smoke test (3 papers, measured 12 Dec evening) found no real author even in our candidate
+list, while whole-abstract semantic search found one in three. Read `eval/results.md` for the
+latest numbers before quoting any.
+
+## Team discussion, Sat 12 Dec afternoon
+
+From a recorded discussion at the team table (about 2.5 hours, ending with the organiser's
+briefing). The transcript is not in the repo.
+
+**Decided:**
+- Name: **Scholar Finder**. A catchier acronym can come later.
+- Pitch: a recorded demo with a voice-over, as the organiser advised. Slides are an HTML page
+  in the app's look (not PowerPoint), shown fullscreen, with the demo video embedded. The
+  first page is the motivation. Two people speak. The team meets at 8:30 on Sunday to record,
+  rehearse and finish the last slide.
+- Scope: one research question. Finding a supervisor and finding reviewers are the main
+  uses. Collaborators are mentioned but not tested ("don't overdo it"). Venue recommendation
+  (which journal suits an interdisciplinary paper) was raised and stays cut.
+- Design principles follow Gregor, Kruse & Seidel (2020), with the evidence coming from what
+  the professors told us: `notes/shichao/design_principles_draft.md`.
+- Reviewer lists: journals ask for about five names, and many invitees decline, so backups
+  matter (DP3).
+- Contact: reviewers are invited through journal systems and review is blind, so reviewer mode
+  gets no contact and no "match". For collaborators and supervisors, link to the OpenAlex or
+  ORCID profile only. Someone suggested pulling emails from papers; that was not adopted, and
+  the "no contact details" rule stands.
+- An academic "Tinder" closes the demo: `app/web/deck.html`, a swipe deck for building a
+  shortlist. Cards show evidence papers, not photos. Swiping right shortlists. Swiping left
+  means "not for this project", and the next card is a backup for the same aspect. A bar shows
+  which aspects the shortlist covers. Two-sided "match" is a future concept, labelled as one,
+  for collaborators and supervisors only, and never shown with a real person's name. No Tinder
+  name, logo or colours anywhere in the product.
+
+**Ideas raised, not decided:**
+- Run a judge's or mentor's recent paper through the tool on stage. Try it beforehand and
+  use it only if it works.
+- A Q&A backup showing we beat pasting the abstract into a chatbot: `eval/llm_direct/`,
+  still running Sat evening.
+- "Is it AI enough?" The team worried that the LLM only splits the project into aspects and
+  writes the why lines. Proposed fix: the LLM reads each candidate paper against each aspect
+  and gives a verdict, quoting the supporting sentence (`notes/shichao/ai_core_consult/`). As of
+  Sat evening, the aspect split and the why lines were still the pipeline's only LLM calls.
+
+**Still open:** seniority cut-offs (a teammate proposed under 6 years = early, 6–15 = mid,
+15 or more = senior; the contract uses 8 and 15) and who presents.
 
 ## History, so you can tell old from new
 
@@ -121,6 +174,8 @@ need to check how existing tools handle multi-aspect matching).
 3. 12 Dec: Team 01 formed. `05_团队方案/index.html` = Stream Bridge build plan
    (**superseded**). `product_brief_v1.html` = draft 1, "who knows both fields?"
    (**superseded**). `product_brief.html` = draft 2 (**current**).
+4. 12 Dec afternoon: recorded team discussion (decisions above). The build started in the
+   evening.
 
 ## Build (started Sat 12 Dec, evening)
 
@@ -130,13 +185,18 @@ part shares. `app/fixtures/sample_run.json` is the mock's made-up data in that s
 `app/backend/openalex.py` is the shared OpenAlex client: every response is cached as a file in
 `data/cache/` (git-ignored), so reruns are free and work offline. Parts: pipeline
 (`app/backend/`, `prompts/`), web app (`app/web/`), evaluation (`eval/`).
+`app/web/deck.html` is the swipe shortlist that closes the demo. It reads the same
+`RunResult` (`?run=…&mode=…`) and is not linked from `index.html` yet.
 
 ## File map
 
 | Path | Contents | Language |
 |---|---|---|
 | `app/` | **The build.** `CONTRACT.md` first; `backend/`, `web/`, `runs/`, `fixtures/` | English |
-| `eval/` | Evaluation: test set, baselines, results | English |
+| `eval/` | Evaluation: test set, baselines, results; `eval/llm_direct/` = asking an LLM for reviewers directly | English |
+| `notes/shichao/design_principles_draft.md` | Design principles (Gregor et al. format) and how each is evaluated | English |
+| `notes/shichao/ai_core_consult/` | "Is it AI enough?": three models' answers and the proposed reading step | English |
+| `notes/shichao/prior_tools.md` | Existing reviewer finders (TPMS, Prophy, …) compared with ours | English |
 | `05_团队方案/product_brief.html` | **Current plan**, draft 2 | English |
 | `05_团队方案/product_brief_v1.html` | Draft 1 | English |
 | `05_团队方案/index.html` | Stream Bridge build plan, superseded | English |

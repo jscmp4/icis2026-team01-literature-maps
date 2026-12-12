@@ -1,0 +1,1908 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:32:54Z",
+ "settings": {
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+ },
+ "stats": {
+  "searches": 5,
+  "papers_read": 1831,
+  "people_scored": 120,
+  "cost_usd": 0.0096,
+  "seconds": 116.4,
+  "openalex_date": "2026-12-12",
+  "from_cache": false,
+  "network_calls": 51,
+  "cache_hits": 0,
+  "openalex_budget_left_usd": 0.3203,
+  "papers_embedded_now": 1771,
+  "llm_calls": 13,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 8.66,
+   "search": 9.4,
+   "embed_part": 94.05,
+   "works_and_embed": 96.18,
+   "score": 0.04,
+   "entities": 0.5,
+   "seniority": 1.58,
+   "network": 0.09,
+   "why": 0.0
+  },
+  "before_year": 2026,
+  "eval_seconds": 116.56,
+  "pipeline_sha1": "d6346a50e1"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Energy Informatics",
+   "query": "Energy informatics examines how information systems can analyze, design, and implement solutions that improve energy efficiency and sustainable energy use, including transparency through feedback and comparative consumption information.",
+   "papers_found": 50,
+   "n_close": 20,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 20 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "Eco-Equity",
+   "query": "Eco-equity concerns fairness in the use of environmental resources within and across generations, complementing eco-efficiency and eco-effectiveness as goals of corporate and societal sustainability.",
+   "papers_found": 50,
+   "n_close": 6,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 6 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "Equity Theory",
+   "query": "Equity theory explains how individuals judge fairness by comparing their inputs and outcomes with those of referent others, and how perceived inequity motivates attempts to restore balance.",
+   "papers_found": 50,
+   "n_close": 5,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 5 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Demand-Side Management",
+   "query": "Demand-side management programs encourage household electricity consumers to shift or reduce consumption, raising questions about consumer participation, acceptance, and the relationship between consumers and utilities.",
+   "papers_found": 50,
+   "n_close": 2,
+   "thin": true,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 2 close (fit >= 0.4)"
+  },
+  {
+   "id": "a5",
+   "label": "Interpretive Case Studies",
+   "query": "Interpretive case study research in information systems uses qualitative interviews and hermeneutic analysis to understand how participants make sense of technology and their social context.",
+   "papers_found": 50,
+   "n_close": 9,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 9 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5020850598",
+   "A5044636391",
+   "A5042578790",
+   "A5087889711",
+   "A5027992791",
+   "A5064718337",
+   "A5055689444",
+   "A5002405916",
+   "A5101512742",
+   "A5013182874"
+  ],
+  "a2": [
+   "A5081566568",
+   "A5089740226",
+   "A5110881773",
+   "A5007448841",
+   "A5017205619",
+   "A5038168840"
+  ],
+  "a3": [
+   "A5089330955",
+   "A5027640560",
+   "A5113678615",
+   "A5033476774",
+   "A5030819060"
+  ],
+  "a4": [
+   "A5002570936",
+   "A5027992791"
+  ],
+  "a5": [
+   "A5005817886",
+   "A5120593246",
+   "A5120638798",
+   "A5029286539",
+   "A5066731369",
+   "A5064701211",
+   "A5027992791",
+   "A5005758288",
+   "A5027211333"
+  ]
+ },
+ "top_overall": [
+  "A5027992791",
+  "A5005817886",
+  "A5020850598",
+  "A5044636391",
+  "A5042578790",
+  "A5087889711",
+  "A5120593246",
+  "A5120638798",
+  "A5081566568",
+  "A5089740226",
+  "A5064718337",
+  "A5055689444",
+  "A5029286539",
+  "A5002405916",
+  "A5110881773",
+  "A5101512742",
+  "A5066731369",
+  "A5013182874",
+  "A5064701211",
+  "A5101459946"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5027992791",
+    "A5110881773",
+    "A5089330955"
+   ],
+   "covers": {
+    "a1": "A5027992791",
+    "a2": "A5110881773",
+    "a3": "A5089330955",
+    "a4": "A5027992791",
+    "a5": "A5027992791"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5027992791",
+    "A5081566568",
+    "A5089330955"
+   ],
+   "covers": {
+    "a1": "A5027992791",
+    "a2": "A5081566568",
+    "a3": "A5089330955",
+    "a4": "A5027992791",
+    "a5": "A5027992791"
+   },
+   "missing": [],
+   "early_pick": "A5081566568"
+  },
+  "collaborator": {
+   "members": [
+    "A5027992791",
+    "A5081566568",
+    "A5089330955"
+   ],
+   "covers": {
+    "a1": "A5027992791",
+    "a2": "A5081566568",
+    "a3": "A5089330955",
+    "a4": "A5027992791",
+    "a5": "A5027992791"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5014330110",
+    "A5055770576",
+    "A5061187599",
+    "A5084919924"
+   ],
+   "label": "University of Castilla-La Mancha"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5002405916",
+    "A5020850598",
+    "A5101811459"
+   ],
+   "label": null
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5042578790",
+    "A5044636391",
+    "A5087889711"
+   ],
+   "label": "Université de Pau et des Pays de l'Adour"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5013182874",
+    "A5027992791",
+    "A5064718337"
+   ],
+   "label": "Lappeenranta-Lahti University of Technology"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5120593246",
+    "A5120638798"
+   ],
+   "label": null
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5081566568",
+    "A5089740226"
+   ],
+   "label": null
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5055689444",
+    "A5101512742"
+   ],
+   "label": null
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5027211333",
+    "A5029286539"
+   ],
+   "label": "University of Georgia"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5007448841",
+    "A5110881773"
+   ],
+   "label": null
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5027640560",
+    "A5113678615"
+   ],
+   "label": null
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5081333735",
+    "A5088120071"
+   ],
+   "label": "University of Cagliari"
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5005817886"
+   ],
+   "label": null
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5066731369"
+   ],
+   "label": null
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5064701211"
+   ],
+   "label": null
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5101459946"
+   ],
+   "label": null
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5082605480"
+   ],
+   "label": null
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5017205619"
+   ],
+   "label": null
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5005758288"
+   ],
+   "label": null
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5002570936"
+   ],
+   "label": null
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5089330955"
+   ],
+   "label": null
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5045391216"
+   ],
+   "label": null
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5038168840"
+   ],
+   "label": null
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5033476774"
+   ],
+   "label": null
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5030819060"
+   ],
+   "label": null
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5002405916",
+   "A5020850598",
+   2
+  ],
+  [
+   "A5002405916",
+   "A5101811459",
+   2
+  ],
+  [
+   "A5007448841",
+   "A5110881773",
+   49
+  ],
+  [
+   "A5013182874",
+   "A5027992791",
+   3
+  ],
+  [
+   "A5013182874",
+   "A5064718337",
+   4
+  ],
+  [
+   "A5014330110",
+   "A5055770576",
+   2
+  ],
+  [
+   "A5014330110",
+   "A5061187599",
+   3
+  ],
+  [
+   "A5014330110",
+   "A5084919924",
+   3
+  ],
+  [
+   "A5020850598",
+   "A5101811459",
+   2
+  ],
+  [
+   "A5027211333",
+   "A5029286539",
+   5
+  ],
+  [
+   "A5027640560",
+   "A5113678615",
+   1
+  ],
+  [
+   "A5027992791",
+   "A5064718337",
+   4
+  ],
+  [
+   "A5042578790",
+   "A5044636391",
+   4
+  ],
+  [
+   "A5042578790",
+   "A5087889711",
+   4
+  ],
+  [
+   "A5044636391",
+   "A5087889711",
+   8
+  ],
+  [
+   "A5055689444",
+   "A5101512742",
+   1
+  ],
+  [
+   "A5055770576",
+   "A5061187599",
+   2
+  ],
+  [
+   "A5055770576",
+   "A5084919924",
+   6
+  ],
+  [
+   "A5061187599",
+   "A5084919924",
+   24
+  ],
+  [
+   "A5081333735",
+   "A5088120071",
+   10
+  ],
+  [
+   "A5081566568",
+   "A5089740226",
+   1
+  ],
+  [
+   "A5120593246",
+   "A5120638798",
+   12
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5005817886",
+   "name": "Kevin Andrew Bartley",
+   "institution": "University of Alaska Anchorage",
+   "fit": {
+    "a5": 0.72
+   },
+   "fit_best": 0.72,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4200149331",
+     "title": "Fusion of horizons: Realizing a meaningful understanding in qualitative research",
+     "year": 2021,
+     "sim": 0.81
+    }
+   ]
+  },
+  {
+   "id": "A5020850598",
+   "name": "Bo Nørregaard Jôrgensen",
+   "institution": "University of Southern Denmark",
+   "fit": {
+    "a1": 0.709
+   },
+   "fit_best": 0.709,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 27,
+    "recent_papers": 30,
+    "last_author_share": 0.5,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4415720865",
+     "title": "Energy Informatics: First Nordic Energy Informatics Academy Conference, EIA Nordic 2025, Stockholm, Sweden, August 20–22, 2025, Proceedings, Part II",
+     "year": 2025,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4415721361",
+     "title": "Energy Informatics: First Nordic Energy Informatics Academy Conference, EIA Nordic 2025, Stockholm, Sweden, August 20–22, 2025, Proceedings, Part I",
+     "year": 2025,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406233782",
+     "title": "Data-Driven Technologies for Energy Optimization in Smart Buildings: A Scoping Review",
+     "year": 2025,
+     "sim": 0.698
+    }
+   ]
+  },
+  {
+   "id": "A5044636391",
+   "name": "Adel Noureddine",
+   "institution": "Centre National de la Recherche Scientifique",
+   "fit": {
+    "a1": 0.648
+   },
+   "fit_best": 0.648,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 22,
+    "last_author_share": 0.04,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407603876",
+     "title": "A systematic mapping study on software approaches analyzing human behavior in energy efficiency",
+     "year": 2025,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411167966",
+     "title": "A systematic mapping study on software-based feedback for energy consumption",
+     "year": 2025,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405144823",
+     "title": "Digital Sufficiency: One Step Closer to Sustainable Computing",
+     "year": 2024,
+     "sim": 0.779
+    }
+   ]
+  },
+  {
+   "id": "A5042578790",
+   "name": "Thomas Zaragoza",
+   "institution": "Université de Pau et des Pays de l'Adour",
+   "fit": {
+    "a1": 0.639
+   },
+   "fit_best": 0.639,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407603876",
+     "title": "A systematic mapping study on software approaches analyzing human behavior in energy efficiency",
+     "year": 2025,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411167966",
+     "title": "A systematic mapping study on software-based feedback for energy consumption",
+     "year": 2025,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391077181",
+     "title": "Studying the Impact of User Feedback on Software Energy Consumption",
+     "year": 2024,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
+   "id": "A5087889711",
+   "name": "Ernesto Expósito",
+   "institution": "Université de Pau et des Pays de l'Adour",
+   "fit": {
+    "a1": 0.639
+   },
+   "fit_best": 0.639,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 25,
+    "recent_papers": 18,
+    "last_author_share": 0.79,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407603876",
+     "title": "A systematic mapping study on software approaches analyzing human behavior in energy efficiency",
+     "year": 2025,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411167966",
+     "title": "A systematic mapping study on software-based feedback for energy consumption",
+     "year": 2025,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391077181",
+     "title": "Studying the Impact of User Feedback on Software Energy Consumption",
+     "year": 2024,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
+   "id": "A5120593246",
+   "name": "Karim Feroz",
+   "institution": "Georgia College & State University",
+   "fit": {
+    "a5": 0.636
+   },
+   "fit_best": 0.636,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 1,
+    "recent_papers": 14,
+    "last_author_share": 0.07,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4417034347",
+     "title": "Content Analysis and Focus Group in IS Research",
+     "year": 2025,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4417037153",
+     "title": "Interview Research in IS",
+     "year": 2025,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4417070740",
+     "title": "Impact of Emerging Technologies on Qualitative Research in Information Systems Domain",
+     "year": 2025,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5120638798",
+   "name": "Kembley Lingelbach",
+   "institution": "Middle Georgia State University",
+   "fit": {
+    "a5": 0.636
+   },
+   "fit_best": 0.636,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 1,
+    "recent_papers": 12,
+    "last_author_share": 1.0,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2018, then none until 2024; career counted from 2024"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4417034347",
+     "title": "Content Analysis and Focus Group in IS Research",
+     "year": 2025,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4417037153",
+     "title": "Interview Research in IS",
+     "year": 2025,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4417070740",
+     "title": "Impact of Emerging Technologies on Qualitative Research in Information Systems Domain",
+     "year": 2025,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5027992791",
+   "name": "Annika Wolff",
+   "institution": "Lappeenranta-Lahti University of Technology",
+   "fit": {
+    "a1": 0.635,
+    "a4": 0.424,
+    "a5": 0.473
+   },
+   "fit_best": 0.635,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 30,
+    "last_author_share": 0.5,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385481488",
+     "title": "Exploring the energy informatics and energy citizenship domains: a systematic literature review",
+     "year": 2023,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4413918016",
+     "title": "A Qualitative Study of Sensemaking Through Data Exploration",
+     "year": 2025,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4407627713",
+     "title": "Consumer enrollment in residential demand response: Implications across diverse societies",
+     "year": 2024,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5081566568",
+   "name": "Nicolai Abramovich",
+   "institution": "Université Paris Nanterre",
+   "fit": {
+    "a2": 0.611
+   },
+   "fit_best": 0.611,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4309491908",
+     "title": "Sustainability as fairness: A Rawlsian framework linking intergenerational equity and the sustainable development goals (SDGs) with business practices",
+     "year": 2022,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5089740226",
+   "name": "Alexandru Vasiliu",
+   "institution": "University of Bucharest",
+   "fit": {
+    "a2": 0.611
+   },
+   "fit_best": 0.611,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 1.0,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4309491908",
+     "title": "Sustainability as fairness: A Rawlsian framework linking intergenerational equity and the sustainable development goals (SDGs) with business practices",
+     "year": 2022,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5064718337",
+   "name": "Bilal Naqvi",
+   "institution": "Lappeenranta-Lahti University of Technology",
+   "fit": {
+    "a1": 0.574
+   },
+   "fit_best": 0.574,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 24,
+    "last_author_share": 0.25,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385481488",
+     "title": "Exploring the energy informatics and energy citizenship domains: a systematic literature review",
+     "year": 2023,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313909478",
+     "title": "Understanding the role of digitalization and social media on energy citizenship",
+     "year": 2023,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400220909",
+     "title": "GaLaPaGoS: A Design Pattern for Sustainability of ICT Interactive Software and Services",
+     "year": 2024,
+     "sim": 0.708
+    }
+   ]
+  },
+  {
+   "id": "A5055689444",
+   "name": "Frank Eliassen",
+   "institution": "University of Oslo",
+   "fit": {
+    "a1": 0.56
+   },
+   "fit_best": 0.56,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1982,
+    "career_years": 43,
+    "recent_papers": 13,
+    "last_author_share": 0.19,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3171324594",
+     "title": "Educating the energy informatics specialist: opportunities and challenges in light of research and industrial trends",
+     "year": 2021,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390041293",
+     "title": "Privacy-preserving transactive energy systems: Key topics and open research challenges",
+     "year": 2023,
+     "sim": 0.736
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3205190356",
+     "title": "Optimal Energy Trading With Demand Responses in Cloud Computing Enabled Virtual Power Plant in Smart Grids",
+     "year": 2021,
+     "sim": 0.695
+    }
+   ]
+  },
+  {
+   "id": "A5029286539",
+   "name": "Kathryn Roulston",
+   "institution": "University of Georgia",
+   "fit": {
+    "a5": 0.558
+   },
+   "fit_best": 0.558,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1992,
+    "career_years": 33,
+    "recent_papers": 13,
+    "last_author_share": 0.38,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4225905767",
+     "title": "Designing Qualitative Research Using Interview Data",
+     "year": 2022,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W7118396524",
+     "title": "Interpreting and theorizing research interviews",
+     "year": 2025,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4320807513",
+     "title": "Teaching Interviewing in Qualitative Research: Learning from Cinematic Society",
+     "year": 2022,
+     "sim": 0.727
+    }
+   ]
+  },
+  {
+   "id": "A5002405916",
+   "name": "Birte Holst Jørgensen",
+   "institution": "Technical University of Denmark",
+   "fit": {
+    "a1": 0.55
+   },
+   "fit_best": 0.55,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 27,
+    "recent_papers": 4,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4313455413",
+     "title": "Summary of Energy Informatics.Academy Conference 2022",
+     "year": 2022,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3199428366",
+     "title": "Welcome message from the organizers at the 1st Energy Informatics. Academy Conference Asia (EI.A Asia 2021)",
+     "year": 2021,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412220927",
+     "title": "International energy technology cooperation: providing best practices and knowledge for the energy transition",
+     "year": 2024,
+     "sim": 0.726
+    }
+   ]
+  },
+  {
+   "id": "A5110881773",
+   "name": "Tom H. Tietenberg",
+   "institution": "Colby College",
+   "fit": {
+    "a2": 0.547
+   },
+   "fit_best": 0.547,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1973,
+    "career_years": 52,
+    "recent_papers": 30,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4381278015",
+     "title": "Dynamic Efficiency and Sustainable Development",
+     "year": 2023,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4401035114",
+     "title": "Dynamic Efficiency and Sustainable Development",
+     "year": 2024,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4400288294",
+     "title": "Sustainable Development",
+     "year": 2024,
+     "sim": 0.709
+    }
+   ]
+  },
+  {
+   "id": "A5101512742",
+   "name": "Amir Safari",
+   "institution": "University of Tehran",
+   "fit": {
+    "a1": 0.534
+   },
+   "fit_best": 0.534,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 6,
+    "last_author_share": 0.45,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3171324594",
+     "title": "Educating the energy informatics specialist: opportunities and challenges in light of research and industrial trends",
+     "year": 2021,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405935853",
+     "title": "A Hydrogen-Driven Technology Mapping for Future Energy Systems",
+     "year": 2024,
+     "sim": 0.718
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396529328",
+     "title": "Developing a Marketing Strategy for Tomorrow's Hydrogen-Powered Energy Hubs",
+     "year": 2024,
+     "sim": 0.69
+    }
+   ]
+  },
+  {
+   "id": "A5066731369",
+   "name": "Hameed Chughtai",
+   "institution": "Lancaster University",
+   "fit": {
+    "a5": 0.532
+   },
+   "fit_best": 0.532,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 9,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1998, then none until 2011; career counted from 2011"
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4384829902",
+     "title": "Decolonial critical hermeneutics",
+     "year": 2023,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4405821867",
+     "title": "Decoloniality and Information Systems: Making Local Contexts Relevant to IS Research",
+     "year": 2024,
+     "sim": 0.747
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4379739770",
+     "title": "Human Values in a Digital-First World: The Implications for Qualitative Research",
+     "year": 2023,
+     "sim": 0.727
+    }
+   ]
+  },
+  {
+   "id": "A5013182874",
+   "name": "Ajesh Kumar",
+   "institution": "Lappeenranta-Lahti University of Technology",
+   "fit": {
+    "a1": 0.531
+   },
+   "fit_best": 0.531,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 2,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385481488",
+     "title": "Exploring the energy informatics and energy citizenship domains: a systematic literature review",
+     "year": 2023,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313909478",
+     "title": "Understanding the role of digitalization and social media on energy citizenship",
+     "year": 2023,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4382562349",
+     "title": "Co-creating Community-level Indicators: Involving Communities in the Digitalization of Energy for Empowering Energy Citizenship",
+     "year": 2023,
+     "sim": 0.654
+    }
+   ]
+  },
+  {
+   "id": "A5064701211",
+   "name": "Nancy J. Moules",
+   "institution": "University of Calgary",
+   "fit": {
+    "a5": 0.526
+   },
+   "fit_best": 0.526,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 28,
+    "recent_papers": 11,
+    "last_author_share": 0.06,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 14,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W7123486329",
+     "title": "Conducting Hermeneutic Research",
+     "year": 2025,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4310703810",
+     "title": "Interpretive description in applied mixed methods research: Exploring issues of fit, purpose, process, context, and design",
+     "year": 2022,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4402507599",
+     "title": "Editorial: What's At Stake in Emerging Horizons",
+     "year": 2022,
+     "sim": 0.735
+    }
+   ]
+  },
+  {
+   "id": "A5101459946",
+   "name": "Malin Song",
+   "institution": "Anhui University of Finance and Economics",
+   "fit": {
+    "a1": 0.517
+   },
+   "fit_best": 0.517,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 17,
+    "last_author_share": 0.47,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391678806",
+     "title": "Assessing the influence of artificial intelligence on the energy efficiency for sustainable ecological products value",
+     "year": 2024,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4380931209",
+     "title": "Evaluating the energy efficiency-enhancing potential of the digital economy: Evidence from China",
+     "year": 2023,
+     "sim": 0.756
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4409572440",
+     "title": "Assessing energy transition using exponential production technology under different convexity assumptions",
+     "year": 2025,
+     "sim": 0.713
+    }
+   ]
+  },
+  {
+   "id": "A5007448841",
+   "name": "Lynne Y. Lewis",
+   "institution": "Colorado State University",
+   "fit": {
+    "a2": 0.46
+   },
+   "fit_best": 0.46,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 30,
+    "last_author_share": 0.9,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4401035114",
+     "title": "Dynamic Efficiency and Sustainable Development",
+     "year": 2024,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4400288294",
+     "title": "Sustainable Development",
+     "year": 2024,
+     "sim": 0.709
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4401035019",
+     "title": "Sustainable Development",
+     "year": 2024,
+     "sim": 0.709
+    }
+   ]
+  },
+  {
+   "id": "A5017205619",
+   "name": "Richard M. Robinson",
+   "institution": "State University of New York",
+   "fit": {
+    "a2": 0.454
+   },
+   "fit_best": 0.454,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 30,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 4 paper(s) in 1971-1998, then none until 2004; career counted from 2004"
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4415340351",
+     "title": "Some Rhetoric of Environmental Equity and Economic Efficiency",
+     "year": 2025,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4415340394",
+     "title": "The Environment as an Input to Production and as a Provider of Amenities",
+     "year": 2025,
+     "sim": 0.711
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4415340360",
+     "title": "Business Ethics and the Environment: Manifestations of Virtuous Duty in Business and Economics",
+     "year": 2025,
+     "sim": 0.703
+    }
+   ]
+  },
+  {
+   "id": "A5005758288",
+   "name": "Elisabeth Scheibelhofer",
+   "institution": "University of Vienna",
+   "fit": {
+    "a5": 0.437
+   },
+   "fit_best": 0.437,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 27,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4372058584",
+     "title": "The Interpretive Interview. An Interview Form Centring on Research Participants’ Constructions",
+     "year": 2023,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W7119058678",
+     "title": "How interpretive is grounded theory?",
+     "year": 2025,
+     "sim": 0.682
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4361274019",
+     "title": "Confronting Racialised Power Asymmetries in the Interview Setting: Positioning Strategies of Highly Qualified Migrants",
+     "year": 2023,
+     "sim": 0.67
+    }
+   ]
+  },
+  {
+   "id": "A5002570936",
+   "name": "Daniel Sloot",
+   "institution": "Karlsruhe Institute of Technology",
+   "fit": {
+    "a4": 0.428
+   },
+   "fit_best": 0.428,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 8,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4307251023",
+     "title": "A Behavioral Science Perspective on Consumers’ Engagement With Demand Response Programs",
+     "year": 2023,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4200188289",
+     "title": "Explaining and promoting participation in demand response programs: The role of rational and moral motivations among German energy consumers",
+     "year": 2021,
+     "sim": 0.741
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4281630632",
+     "title": "Consumer preferences for the design of a demand response quota scheme – Results of a choice experiment in Germany",
+     "year": 2022,
+     "sim": 0.713
+    }
+   ]
+  },
+  {
+   "id": "A5089330955",
+   "name": "B. Keith Payne",
+   "institution": "University of North Carolina at Chapel Hill",
+   "fit": {
+    "a3": 0.409
+   },
+   "fit_best": 0.409,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 17,
+    "last_author_share": 0.63,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4398139233",
+     "title": "The Inequality Cycle: How Psychology Helps Keep Economic Inequality in Place",
+     "year": 2024,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4391434041",
+     "title": "Can selecting the most qualified candidate be unfair? Learning about socioeconomic advantages and disadvantages reduces the perceived fairness of meritocracy and increases support for socioeconomic diversity initiatives in organizations.",
+     "year": 2024,
+     "sim": 0.731
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4381850120",
+     "title": "People's Preferences for Inequality Respond Instantly to Changes in Status: A Simulated Society Experiment of Conflict Between the Rich and the Poor",
+     "year": 2023,
+     "sim": 0.721
+    }
+   ]
+  },
+  {
+   "id": "A5027211333",
+   "name": "Brigette Adair Herron",
+   "institution": "University of Georgia",
+   "fit": {
+    "a5": 0.408
+   },
+   "fit_best": 0.408,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 16,
+    "last_author_share": 0.64,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4310239710",
+     "title": "40 Years of Qualitative Feminist Interviewing: Conceptual Moments and Cultivating Ecosystems of Care",
+     "year": 2022,
+     "sim": 0.744
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4320807513",
+     "title": "Teaching Interviewing in Qualitative Research: Learning from Cinematic Society",
+     "year": 2022,
+     "sim": 0.727
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3209423175",
+     "title": "The Interview as a Technology for Understanding the Social World: The Case of Interviews About Race",
+     "year": 2021,
+     "sim": 0.709
+    }
+   ]
+  },
+  {
+   "id": "A5027640560",
+   "name": "Joyce McCarl Nielsen",
+   "institution": "University of Colorado Boulder",
+   "fit": {
+    "a3": 0.406
+   },
+   "fit_best": 0.406,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1972,
+    "career_years": 53,
+    "recent_papers": 0,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4200324922",
+     "title": "Distributive Justice and the Balance of Power",
+     "year": 2021,
+     "sim": 0.731
+    }
+   ]
+  },
+  {
+   "id": "A5113678615",
+   "name": "Robert L. Burgess",
+   "institution": "Southwestern Baptist Theological Seminary",
+   "fit": {
+    "a3": 0.406
+   },
+   "fit_best": 0.406,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1964,
+    "career_years": 61,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 1857-1877, then none until 1964; career counted from 1964; no papers 2023-2025"
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4200324922",
+     "title": "Distributive Justice and the Balance of Power",
+     "year": 2021,
+     "sim": 0.731
+    }
+   ]
+  },
+  {
+   "id": "A5038168840",
+   "name": "Valérie Deldrève",
+   "institution": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+   "fit": {
+    "a2": 0.404
+   },
+   "fit_best": 0.404,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 20,
+    "last_author_share": 0.3,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 1995-1996, then none until 2004; career counted from 2004"
+   },
+   "circle": 22,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4285143384",
+     "title": "Constructing an Environmental Justice Framework for the Analysis of Environmental Inequalities",
+     "year": 2022,
+     "sim": 0.742
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7250169728",
+     "title": "Environmental inequality",
+     "year": 2022,
+     "sim": 0.733
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4409414650",
+     "title": "Environnement ou emploi ? Enquête sur l’écologisme ouvrier dans l’usine d’Alteo Gardanne",
+     "year": 2025,
+     "sim": 0.7
+    }
+   ]
+  },
+  {
+   "id": "A5033476774",
+   "name": "Denise M. Polk",
+   "institution": "West Chester University",
+   "fit": {
+    "a3": 0.402
+   },
+   "fit_best": 0.402,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 20,
+    "recent_papers": 0,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 23,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4391498292",
+     "title": "Equity Theory: Evaluating Fairness",
+     "year": 2022,
+     "sim": 0.731
+    }
+   ]
+  },
+  {
+   "id": "A5030819060",
+   "name": "Elad Netanel Sherf",
+   "institution": "University of North Carolina at Chapel Hill",
+   "fit": {
+    "a3": 0.401
+   },
+   "fit_best": 0.401,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 17,
+    "last_author_share": 0.42,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 24,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4391175280",
+     "title": "Fairness Judgments in the Context of Structural Sexism: The Role of Beliefs in Individual and Structural Causes of Success",
+     "year": 2024,
+     "sim": 0.742
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3175309340",
+     "title": "It’s not only what you do, but why you do it: How managerial motives influence employees’ fairness judgments.",
+     "year": 2022,
+     "sim": 0.729
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4379015994",
+     "title": "How Much Inequity Do You See? Structural Power, Perceptions of Gender and Racial Inequity, and Support for Diversity Initiatives",
+     "year": 2023,
+     "sim": 0.704
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5084341551": null,
+  "A5037800531": null,
+  "A5074867048": null
+ },
+ "n_close": 40
+}

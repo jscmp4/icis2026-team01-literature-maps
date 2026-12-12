@@ -1,0 +1,2428 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:41:28Z",
+ "settings": {
+  "pipeline_version": "2026-12-12.5",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 20,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 6,
+  "papers_read": 1972,
+  "people_scored": 128,
+  "cost_usd": 0.0,
+  "seconds": 0.6,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 53,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 0,
+  "llm_cache_hits": 1,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 0.47,
+   "embedding_only": 0.3,
+   "search_works_embed": 0.48,
+   "score": 0.07,
+   "entities": 0.01,
+   "seniority": 0.03,
+   "network": 0.03,
+   "why_wait": 0.0
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {
+   "claude-cli": 1
+  },
+  "eval_seconds": 0.63,
+  "pipeline_sha1": "cc39976a95"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Discourse in IS",
+   "query": "Discourse theory in information systems research examines how organizational and public discourses shape the adoption, framing, and sensemaking of new digital technologies.",
+   "papers_found": 50,
+   "n_close": 48,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 48 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "Foucauldian Discourse Analysis",
+   "query": "Drawing on Foucault's archaeology of knowledge, we analyze how macro- and microdiscourses converge into discursive formations that structure what can be said and done.",
+   "papers_found": 50,
+   "n_close": 12,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 12 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "Digital Infrastructures",
+   "query": "Large-scale digital infrastructures evolve over long time spans through shifting programs, installed-base conditions, and the interplay of heterogeneous actors and technologies.",
+   "papers_found": 50,
+   "n_close": 13,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 13 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "E-Health Infrastructure",
+   "query": "Regional and national e-health infrastructures integrate health information systems across hospitals, primary care, and municipalities, raising challenges of development, governance, and adoption.",
+   "papers_found": 50,
+   "n_close": 1,
+   "thin": true,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 1 close (fit >= 0.4)"
+  },
+  {
+   "id": "a5",
+   "label": "Longitudinal Case Study",
+   "query": "In-depth longitudinal case studies trace organizational and technological change over many years using interviews, archival documents, and process analysis.",
+   "papers_found": 50,
+   "n_close": 0,
+   "thin": true,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 0 close (fit >= 0.4)"
+  },
+  {
+   "id": "a6",
+   "label": "Digital Health Policy",
+   "query": "Policymakers and managers make decisions about public digitalization programs by interpreting public and professional discourse and digitalization trends.",
+   "papers_found": 50,
+   "n_close": 4,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 20 authors scored on their own 2020-2024 papers; 4 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5027623149",
+   "A5088792789",
+   "A5009502121",
+   "A5030129212",
+   "A5032134541",
+   "A5079630051",
+   "A5066548920",
+   "A5061629985",
+   "A5086655365",
+   "A5048454512"
+  ],
+  "a2": [
+   "A5055036378",
+   "A5073401318",
+   "A5078807285",
+   "A5028960524",
+   "A5066717143",
+   "A5089150019",
+   "A5035294712",
+   "A5018969171",
+   "A5024683800",
+   "A5039949038"
+  ],
+  "a3": [
+   "A5086050070",
+   "A5158552131",
+   "A5004526260",
+   "A5036540389",
+   "A5090248730",
+   "A5017918303",
+   "A5086666016",
+   "A5013791553",
+   "A5047701892",
+   "A5045089938"
+  ],
+  "a4": [
+   "A5070169373"
+  ],
+  "a5": [],
+  "a6": [
+   "A5019659250",
+   "A5061629985",
+   "A5086655365",
+   "A5019612132"
+  ]
+ },
+ "top_overall": [
+  "A5004526260",
+  "A5158552131",
+  "A5061629985",
+  "A5086050070",
+  "A5013791553",
+  "A5086655365",
+  "A5045089938",
+  "A5086666016",
+  "A5083288170",
+  "A5019612132",
+  "A5017918303",
+  "A5036540389",
+  "A5090248730",
+  "A5047701892",
+  "A5090908915",
+  "A5027623149",
+  "A5067717932",
+  "A5088792789",
+  "A5009502121",
+  "A5030129212"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5061629985",
+    "A5055036378",
+    "A5086050070",
+    "A5070169373"
+   ],
+   "covers": {
+    "a1": "A5061629985",
+    "a2": "A5055036378",
+    "a3": "A5086050070",
+    "a4": "A5070169373",
+    "a6": "A5061629985"
+   },
+   "missing": [
+    "a5"
+   ]
+  },
+  "reviewer": {
+   "members": [
+    "A5061629985",
+    "A5055036378",
+    "A5086050070",
+    "A5070169373",
+    "A5158552131"
+   ],
+   "covers": {
+    "a1": "A5061629985",
+    "a2": "A5055036378",
+    "a3": "A5086050070",
+    "a4": "A5070169373",
+    "a6": "A5061629985"
+   },
+   "missing": [
+    "a5"
+   ],
+   "early_pick": "A5158552131"
+  },
+  "collaborator": {
+   "members": [
+    "A5061629985",
+    "A5055036378",
+    "A5086050070",
+    "A5070169373"
+   ],
+   "covers": {
+    "a1": "A5061629985",
+    "a2": "A5055036378",
+    "a3": "A5086050070",
+    "a4": "A5070169373",
+    "a6": "A5061629985"
+   },
+   "missing": [
+    "a5"
+   ]
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5022431080",
+    "A5032192522",
+    "A5034103394",
+    "A5057037559",
+    "A5062764959",
+    "A5063729247"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5045089938",
+    "A5053787352",
+    "A5072373487",
+    "A5082596542",
+    "A5082636839"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5004526260",
+    "A5013791553",
+    "A5083288170",
+    "A5158552131"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5019612132",
+    "A5061629985",
+    "A5086655365"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5048454512",
+    "A5070471120",
+    "A5087902291"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5068432604",
+    "A5088840761",
+    "A5088926604"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5009502121",
+    "A5027623149"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5066548920",
+    "A5088792789"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5032134541",
+    "A5079630051"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5047701892",
+    "A5086050070"
+   ],
+   "label": "Digital Infrastructures"
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5036540389",
+    "A5090248730"
+   ],
+   "label": "Digital Infrastructures"
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5017918303",
+    "A5086666016"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5024683800",
+    "A5078807285"
+   ],
+   "label": "Foucauldian Discourse Analysis"
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5019659250",
+    "A5033770733"
+   ],
+   "label": "Digital Health Policy"
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5061364021",
+    "A5082619868"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5067717932",
+    "A5090908915"
+   ],
+   "label": "Digital Infrastructures"
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5035294712",
+    "A5039949038"
+   ],
+   "label": "Foucauldian Discourse Analysis"
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5030129212"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5055036378"
+   ],
+   "label": "Foucauldian Discourse Analysis"
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5006752368"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5073401318"
+   ],
+   "label": "Foucauldian Discourse Analysis"
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5082828713"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5028960524"
+   ],
+   "label": "Foucauldian Discourse Analysis"
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5066717143"
+   ],
+   "label": "Foucauldian Discourse Analysis"
+  },
+  {
+   "id": 25,
+   "members": [
+    "A5069120157"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 26,
+   "members": [
+    "A5024005463"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 27,
+   "members": [
+    "A5005439864"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 28,
+   "members": [
+    "A5089150019"
+   ],
+   "label": "Foucauldian Discourse Analysis"
+  },
+  {
+   "id": 29,
+   "members": [
+    "A5018969171"
+   ],
+   "label": "Foucauldian Discourse Analysis"
+  },
+  {
+   "id": 30,
+   "members": [
+    "A5070169373"
+   ],
+   "label": "E-Health Infrastructure"
+  },
+  {
+   "id": 31,
+   "members": [
+    "A5057623167"
+   ],
+   "label": "Discourse in IS"
+  },
+  {
+   "id": 32,
+   "members": [
+    "A5019903201"
+   ],
+   "label": "Foucauldian Discourse Analysis"
+  },
+  {
+   "id": 33,
+   "members": [
+    "A5035439105"
+   ],
+   "label": "Foucauldian Discourse Analysis"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5004526260",
+   "A5013791553",
+   1
+  ],
+  [
+   "A5004526260",
+   "A5158552131",
+   1
+  ],
+  [
+   "A5009502121",
+   "A5027623149",
+   3
+  ],
+  [
+   "A5013791553",
+   "A5083288170",
+   4
+  ],
+  [
+   "A5017918303",
+   "A5086666016",
+   3
+  ],
+  [
+   "A5019612132",
+   "A5061629985",
+   3
+  ],
+  [
+   "A5019659250",
+   "A5033770733",
+   1
+  ],
+  [
+   "A5022431080",
+   "A5032192522",
+   4
+  ],
+  [
+   "A5022431080",
+   "A5034103394",
+   5
+  ],
+  [
+   "A5022431080",
+   "A5057037559",
+   5
+  ],
+  [
+   "A5022431080",
+   "A5062764959",
+   7
+  ],
+  [
+   "A5022431080",
+   "A5063729247",
+   3
+  ],
+  [
+   "A5024683800",
+   "A5078807285",
+   1
+  ],
+  [
+   "A5032134541",
+   "A5079630051",
+   14
+  ],
+  [
+   "A5032192522",
+   "A5034103394",
+   7
+  ],
+  [
+   "A5032192522",
+   "A5057037559",
+   21
+  ],
+  [
+   "A5032192522",
+   "A5062764959",
+   20
+  ],
+  [
+   "A5032192522",
+   "A5063729247",
+   5
+  ],
+  [
+   "A5034103394",
+   "A5057037559",
+   8
+  ],
+  [
+   "A5034103394",
+   "A5062764959",
+   14
+  ],
+  [
+   "A5034103394",
+   "A5063729247",
+   4
+  ],
+  [
+   "A5035294712",
+   "A5039949038",
+   2
+  ],
+  [
+   "A5036540389",
+   "A5090248730",
+   17
+  ],
+  [
+   "A5045089938",
+   "A5053787352",
+   1
+  ],
+  [
+   "A5045089938",
+   "A5072373487",
+   1
+  ],
+  [
+   "A5045089938",
+   "A5082596542",
+   1
+  ],
+  [
+   "A5045089938",
+   "A5082636839",
+   1
+  ],
+  [
+   "A5047701892",
+   "A5086050070",
+   1
+  ],
+  [
+   "A5048454512",
+   "A5070471120",
+   3
+  ],
+  [
+   "A5048454512",
+   "A5087902291",
+   5
+  ],
+  [
+   "A5053787352",
+   "A5072373487",
+   1
+  ],
+  [
+   "A5053787352",
+   "A5082596542",
+   1
+  ],
+  [
+   "A5053787352",
+   "A5082636839",
+   1
+  ],
+  [
+   "A5057037559",
+   "A5062764959",
+   20
+  ],
+  [
+   "A5057037559",
+   "A5063729247",
+   3
+  ],
+  [
+   "A5061364021",
+   "A5082619868",
+   1
+  ],
+  [
+   "A5061629985",
+   "A5086655365",
+   2
+  ],
+  [
+   "A5062764959",
+   "A5063729247",
+   6
+  ],
+  [
+   "A5066548920",
+   "A5088792789",
+   2
+  ],
+  [
+   "A5067717932",
+   "A5090908915",
+   7
+  ],
+  [
+   "A5068432604",
+   "A5088840761",
+   5
+  ],
+  [
+   "A5068432604",
+   "A5088926604",
+   5
+  ],
+  [
+   "A5070471120",
+   "A5087902291",
+   3
+  ],
+  [
+   "A5072373487",
+   "A5082596542",
+   7
+  ],
+  [
+   "A5072373487",
+   "A5082636839",
+   1
+  ],
+  [
+   "A5082596542",
+   "A5082636839",
+   1
+  ],
+  [
+   "A5088840761",
+   "A5088926604",
+   5
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5027623149",
+   "name": "Nik Rushdi Hassan",
+   "institution": "University of Minnesota, Duluth",
+   "fit": {
+    "a1": 0.892
+   },
+   "fit_best": 0.892,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 8,
+    "last_author_share": 0.17,
+    "supervises": 0,
+    "orcid_title": "Head of Department",
+    "note": "possible merged profile: 1 paper(s) in 1996, then none until 2003; career counted from 2003"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4253376993",
+     "title": "The Process of Information Systems Theorizing as a Discursive Practice*",
+     "year": 2021,
+     "sim": 0.868
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387645513",
+     "title": "Useful Products in Information Systems Theorizing: A Discursive Formation Perspective",
+     "year": 2023,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4251159055",
+     "title": "Advancing Information Systems Theories: Rationale and Processes",
+     "year": 2021,
+     "sim": 0.829
+    }
+   ]
+  },
+  {
+   "id": "A5088792789",
+   "name": "Eero Vaara",
+   "institution": "University of Oxford",
+   "fit": {
+    "a1": 0.757
+   },
+   "fit_best": 0.757,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1992,
+    "career_years": 32,
+    "recent_papers": 21,
+    "last_author_share": 0.55,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": "possible merged profile: 1 paper(s) in 1972, then none until 1992; career counted from 1992"
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3160956570",
+     "title": "From Big Data to Rich Theory: Integrating Critical Discourse Analysis with Structural Topic Modeling",
+     "year": 2021,
+     "sim": 0.831
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3209689497",
+     "title": "Common Sense, New Sense or Non‐Sense? A Critical Discursive Perspective on Power in Collective Sensemaking",
+     "year": 2021,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4319863077",
+     "title": "The Role of Language in Organizational Sensemaking: An Integrative Theoretical Framework and an Agenda for Future Research",
+     "year": 2023,
+     "sim": 0.796
+    }
+   ]
+  },
+  {
+   "id": "A5009502121",
+   "name": "Paul Benjamin Lowry",
+   "institution": "Queensland University of Technology",
+   "fit": {
+    "a1": 0.737
+   },
+   "fit_best": 0.737,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 35,
+    "last_author_share": 0.32,
+    "supervises": 5,
+    "orcid_title": "Suzanne Parker Thornhill Chair Professor and Eminent Scholar in Business Information Technology; and BIT Ph.D. Program D",
+    "note": "possible merged profile: 3 paper(s) in 1982-1992, then none until 2000; career counted from 2000"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4387645513",
+     "title": "Useful Products in Information Systems Theorizing: A Discursive Formation Perspective",
+     "year": 2023,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3186937019",
+     "title": "Useful Products in Information Systems Theorizing: A Discursive Formation Perspective",
+     "year": 2022,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4408881382",
+     "title": "The Role of Dissonant Relational Multiplexity in Information System Implementation Failures: Insights from a Grounded Theory Approach",
+     "year": 2024,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5030129212",
+   "name": "Frida Ivarsson",
+   "institution": "Reykjavík University",
+   "fit": {
+    "a1": 0.718
+   },
+   "fit_best": 0.718,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4205331824",
+     "title": "Applying Framing Theory in Digital Transformation Research: Suggestions for Future Research",
+     "year": 2022,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7216927767",
+     "title": "Frame Shifting and Frame Blending in Digital Transformation",
+     "year": 2023,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3004456639",
+     "title": "Digital and Conventional Matchmaking – Similarities, Differences and Tensions",
+     "year": 2020,
+     "sim": 0.759
+    }
+   ]
+  },
+  {
+   "id": "A5032134541",
+   "name": "Ursula Plesner",
+   "institution": "Copenhagen Business School",
+   "fit": {
+    "a1": 0.711
+   },
+   "fit_best": 0.711,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 13,
+    "last_author_share": 0.35,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4392239532",
+     "title": "From sequence to simultaneity: tonalities and organizational change in digitalized organizations",
+     "year": 2024,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7126297306",
+     "title": "Translation of Digital Organizing:Revisiting Themes in Organization Studies",
+     "year": 2022,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392883145",
+     "title": "Invisible Digi-Work: Compensating, connecting, and cleaning in digitalized organizations",
+     "year": 2024,
+     "sim": 0.804
+    }
+   ]
+  },
+  {
+   "id": "A5055036378",
+   "name": "Estêvão de Carvalho Freixo",
+   "institution": "Universidade do Estado do Rio de Janeiro",
+   "fit": {
+    "a2": 0.709
+   },
+   "fit_best": 0.709,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3211805608",
+     "title": "SYSTEMS OF FORMATION IN FOUCAULT'S ARCHAEOLOGY: INCURSION TO THE SUB-LEVELS OF DISCOURSE",
+     "year": 2021,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7119435529",
+     "title": "On the possibility conditions of Michel Foucault's discursive theory: a threefold investigation",
+     "year": 2021,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3196794243",
+     "title": "L’étiologie de la matérialité dans la théorie discursive de Michel Foucault / The etiology of materiality in Michel Foucault’s discursive theory",
+     "year": 2021,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5086050070",
+   "name": "Joan Rodón",
+   "institution": "Esade",
+   "fit": {
+    "a1": 0.45,
+    "a3": 0.706
+   },
+   "fit_best": 0.706,
+   "aspects_covered": [
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Associate Professor",
+    "note": "no papers 2022-2024"
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3162216096",
+     "title": "Digital infrastructure evolution as generative entrenchment: The formation of a core–periphery structure",
+     "year": 2021,
+     "sim": 0.807
+    }
+   ]
+  },
+  {
+   "id": "A5079630051",
+   "name": "Lise Justesen",
+   "institution": "Copenhagen Business School",
+   "fit": {
+    "a1": 0.695
+   },
+   "fit_best": 0.695,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 9,
+    "last_author_share": 0.39,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4392239532",
+     "title": "From sequence to simultaneity: tonalities and organizational change in digitalized organizations",
+     "year": 2024,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392883145",
+     "title": "Invisible Digi-Work: Compensating, connecting, and cleaning in digitalized organizations",
+     "year": 2024,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412294199",
+     "title": "Digitalize and Deny:Pluralistic Collective Ignorance in an Algorithmic Profiling Project",
+     "year": 2021,
+     "sim": 0.787
+    }
+   ]
+  },
+  {
+   "id": "A5066548920",
+   "name": "Andrea Whittle",
+   "institution": "Newcastle University",
+   "fit": {
+    "a1": 0.687
+   },
+   "fit_best": 0.687,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 10,
+    "last_author_share": 0.29,
+    "supervises": 2,
+    "orcid_title": "Prof of Man & Organization Studies",
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3209689497",
+     "title": "Common Sense, New Sense or Non‐Sense? A Critical Discursive Perspective on Power in Collective Sensemaking",
+     "year": 2021,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4319863077",
+     "title": "The Role of Language in Organizational Sensemaking: An Integrative Theoretical Framework and an Agenda for Future Research",
+     "year": 2023,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399788717",
+     "title": "Making Knowledge Claims from Qualitative Interviews: A Typology of Epistemological Modes",
+     "year": 2024,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5158552131",
+   "name": "Joan Rodon Modol",
+   "institution": "Esade",
+   "fit": {
+    "a1": 0.504,
+    "a3": 0.678
+   },
+   "fit_best": 0.678,
+   "aspects_covered": [
+    "a3",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 0,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3122472946",
+     "title": "The Dynamics of Architecture-Governance Configurations: An Assemblage Theory Approach",
+     "year": 2021,
+     "sim": 0.799
+    }
+   ]
+  },
+  {
+   "id": "A5061629985",
+   "name": "Katarina Lindblad Gidlund",
+   "institution": "Mid Sweden University",
+   "fit": {
+    "a1": 0.673,
+    "a6": 0.507
+   },
+   "fit_best": 0.673,
+   "aspects_covered": [
+    "a1",
+    "a6"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 10,
+    "last_author_share": 0.62,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3202164594",
+     "title": "In conversation with digitalization: Myths, fiction or professional imagining?",
+     "year": 2021,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4296272560",
+     "title": "The making of digitalization: Like nailing jelly to a wall",
+     "year": 2023,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388087794",
+     "title": "Digital cultural policy in Sweden",
+     "year": 2023,
+     "sim": 0.798
+    }
+   ]
+  },
+  {
+   "id": "A5086655365",
+   "name": "Marcus Heidlund",
+   "institution": "Mid Sweden University",
+   "fit": {
+    "a1": 0.66,
+    "a6": 0.467
+   },
+   "fit_best": 0.66,
+   "aspects_covered": [
+    "a1",
+    "a6"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 8,
+    "last_author_share": 0.12,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404335134",
+     "title": "Between continuity and change: A longitudinal analysis of Swedish local government digitalization strategies",
+     "year": 2024,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4296272560",
+     "title": "The making of digitalization: Like nailing jelly to a wall",
+     "year": 2023,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4312197784",
+     "title": "Evaluating e-Government: Themes, trends, and directions for future research",
+     "year": 2022,
+     "sim": 0.778
+    }
+   ]
+  },
+  {
+   "id": "A5048454512",
+   "name": "Mayur Prataprai Joshi",
+   "institution": "University of Ottawa",
+   "fit": {
+    "a1": 0.645
+   },
+   "fit_best": 0.645,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 8,
+    "last_author_share": 0.23,
+    "supervises": 1,
+    "orcid_title": "Assistant Professor of Information Systems",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4388400877",
+     "title": "Organizations as Digital Enactment Systems: A Theory of Replacement of Humans by Digital Technologies in Organizational Scanning, Interpretation, and Learning",
+     "year": 2023,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3166555260",
+     "title": "Organizing for- and in- the Digital Age: A Case of the Indian Banking Industry",
+     "year": 2021,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3045949625",
+     "title": "Custodians of Rationality: Data Science Professionals and the Process of Information Production in Organizations.",
+     "year": 2020,
+     "sim": 0.737
+    }
+   ]
+  },
+  {
+   "id": "A5045089938",
+   "name": "Philip Nebe",
+   "institution": "Alexander von Humboldt Institute for Internet and Society",
+   "fit": {
+    "a1": 0.641,
+    "a3": 0.475
+   },
+   "fit_best": 0.641,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3042965651",
+     "title": "Making a Research Infrastructure: Conditions and Strategies to Transform a Service into an Infrastructure",
+     "year": 2021,
+     "sim": 0.79
+    }
+   ]
+  },
+  {
+   "id": "A5083288170",
+   "name": "Karen S. Osmundsen",
+   "institution": "Norwegian School of Economics",
+   "fit": {
+    "a1": 0.627,
+    "a3": 0.441
+   },
+   "fit_best": 0.627,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 5,
+    "last_author_share": 0.33,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7239334233",
+     "title": "Patterns of Interaction: Making Sense of Digitalization in Incumbent Firms",
+     "year": 2020,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3206294157",
+     "title": "Making sense of continuous development of digital infrastructures",
+     "year": 2021,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3092518658",
+     "title": "PATTERNS OF INTERACTION: MAKING SENSE OF DIGITALIZATION IN INCUMBENT FIRMS",
+     "year": 2020,
+     "sim": 0.786
+    }
+   ]
+  },
+  {
+   "id": "A5013791553",
+   "name": "Bendik Bygstad",
+   "institution": "University of Oslo",
+   "fit": {
+    "a1": 0.625,
+    "a3": 0.516
+   },
+   "fit_best": 0.625,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 18,
+    "last_author_share": 0.5,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3216877917",
+     "title": "The Institutional Logic of Digitalism",
+     "year": 2021,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3007049516",
+     "title": "Architectural alignment of process innovation and digital infrastructure in a high-tech hospital",
+     "year": 2020,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3092518658",
+     "title": "PATTERNS OF INTERACTION: MAKING SENSE OF DIGITALIZATION IN INCUMBENT FIRMS",
+     "year": 2020,
+     "sim": 0.786
+    }
+   ]
+  },
+  {
+   "id": "A5004526260",
+   "name": "Ole Hanseth",
+   "institution": "University of Oslo",
+   "fit": {
+    "a1": 0.57,
+    "a3": 0.615
+   },
+   "fit_best": 0.615,
+   "aspects_covered": [
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 34,
+    "recent_papers": 4,
+    "last_author_share": 0.29,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3122472946",
+     "title": "The Dynamics of Architecture-Governance Configurations: An Assemblage Theory Approach",
+     "year": 2021,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3132114592",
+     "title": "Managing Path Dependency in Digital Transformation Processes: A Longitudinal Case study of an Enterprise Document Management Platform",
+     "year": 2021,
+     "sim": 0.786
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4303616245",
+     "title": "Strategies for Managing Dynamic Complexity in Building the Internet",
+     "year": 2022,
+     "sim": 0.782
+    }
+   ]
+  },
+  {
+   "id": "A5019612132",
+   "name": "Sara Nyhlén",
+   "institution": "Mid Sweden University",
+   "fit": {
+    "a1": 0.598,
+    "a6": 0.432
+   },
+   "fit_best": 0.598,
+   "aspects_covered": [
+    "a1",
+    "a6"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 8,
+    "last_author_share": 0.5,
+    "supervises": 3,
+    "orcid_title": "Senior Lecturer",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3202164594",
+     "title": "In conversation with digitalization: Myths, fiction or professional imagining?",
+     "year": 2021,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4388087794",
+     "title": "Digital cultural policy in Sweden",
+     "year": 2023,
+     "sim": 0.729
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3049212354",
+     "title": "Digitala tjänster : från policy till slutanvändare",
+     "year": 2020,
+     "sim": 0.704
+    }
+   ]
+  },
+  {
+   "id": "A5036540389",
+   "name": "Tony Cornford",
+   "institution": "London School of Economics and Political Science",
+   "fit": {
+    "a1": 0.405,
+    "a3": 0.583
+   },
+   "fit_best": 0.583,
+   "aspects_covered": [
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1980,
+    "career_years": 44,
+    "recent_papers": 17,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4404633634",
+     "title": "Evolving digital infrastructures",
+     "year": 2024,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404633659",
+     "title": "A layered model of digital infrastructures",
+     "year": 2024,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4404633625",
+     "title": "The future of digital infrastructures for business innovation",
+     "year": 2024,
+     "sim": 0.74
+    }
+   ]
+  },
+  {
+   "id": "A5090248730",
+   "name": "Magda David Hercheui",
+   "institution": "University College London",
+   "fit": {
+    "a1": 0.405,
+    "a3": 0.583
+   },
+   "fit_best": 0.583,
+   "aspects_covered": [
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 17,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4404633634",
+     "title": "Evolving digital infrastructures",
+     "year": 2024,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404633659",
+     "title": "A layered model of digital infrastructures",
+     "year": 2024,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4404633625",
+     "title": "The future of digital infrastructures for business innovation",
+     "year": 2024,
+     "sim": 0.74
+    }
+   ]
+  },
+  {
+   "id": "A5073401318",
+   "name": "Tuomo Tiisala",
+   "institution": "University of Vienna",
+   "fit": {
+    "a2": 0.581
+   },
+   "fit_best": 0.581,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 13,
+    "last_author_share": 1.0,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2003, then none until 2011; career counted from 2011"
+   },
+   "circle": 21,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4399892817",
+     "title": "Keeping it implicit",
+     "year": 2024,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4399892844",
+     "title": "Overcoming the present limits of the necessary",
+     "year": 2024,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4399892832",
+     "title": "Replacing the Sovereign Subject with savoir",
+     "year": 2024,
+     "sim": 0.753
+    }
+   ]
+  },
+  {
+   "id": "A5086666016",
+   "name": "Axel Volmar",
+   "institution": "Humboldt-Universität zu Berlin",
+   "fit": {
+    "a1": 0.555,
+    "a3": 0.519
+   },
+   "fit_best": 0.555,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 11,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4306980277",
+     "title": "Interrogating Datafication: Towards a Praxeology of Data",
+     "year": 2022,
+     "sim": 0.78
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3201329131",
+     "title": "Infrastructures of Time: An Introduction to Hardwired Temporalities",
+     "year": 2021,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3197804883",
+     "title": "Media Infrastructures and the Politics of Digital Time: Essays on Hardwired Temporalities",
+     "year": 2021,
+     "sim": 0.773
+    }
+   ]
+  },
+  {
+   "id": "A5078807285",
+   "name": "Ana Carolina Neves Dias",
+   "institution": "Universidade Federal de Juiz de Fora",
+   "fit": {
+    "a2": 0.533
+   },
+   "fit_best": 0.533,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Revisão de Textos",
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W7119292293",
+     "title": "Uma análise discursiva da noção foucaultiana de monumento",
+     "year": 2023,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3209837652",
+     "title": "A monumentalização do discurso na arqueologia do saber, de Michel Foucault",
+     "year": 2021,
+     "sim": 0.776
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3088690136",
+     "title": "O par construcional “acredita nisso/acredita isso”: distinção sintática no uso implica diferença semântico-pragmática",
+     "year": 2020,
+     "sim": 0.684
+    }
+   ]
+  },
+  {
+   "id": "A5019659250",
+   "name": "Svetlana Saharova",
+   "institution": "The Russian Presidential Academy of National Economy and Public Administration",
+   "fit": {
+    "a6": 0.526
+   },
+   "fit_best": 0.526,
+   "aspects_covered": [
+    "a6"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 14,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a6",
+     "work_id": "W4223980634",
+     "title": "DIGITALIZATION OF PUBLIC POLICY IN PUBLIC ADMINISTRATION",
+     "year": 2022,
+     "sim": 0.761
+    }
+   ]
+  },
+  {
+   "id": "A5017918303",
+   "name": "Kyle Stine",
+   "institution": "Johns Hopkins University",
+   "fit": {
+    "a1": 0.492,
+    "a3": 0.519
+   },
+   "fit_best": 0.519,
+   "aspects_covered": [
+    "a3",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 4,
+    "last_author_share": 0.33,
+    "supervises": 0,
+    "orcid_title": "Associate Teaching Professor",
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3201329131",
+     "title": "Infrastructures of Time: An Introduction to Hardwired Temporalities",
+     "year": 2021,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3197804883",
+     "title": "Media Infrastructures and the Politics of Digital Time: Essays on Hardwired Temporalities",
+     "year": 2021,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4225525915",
+     "title": "Infrastructures of Time: An Introduction to Hardwired Temporalities",
+     "year": 2021,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5028960524",
+   "name": "Julian Thomas",
+   "institution": "University of Manchester",
+   "fit": {
+    "a2": 0.504
+   },
+   "fit_best": 0.504,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1986,
+    "career_years": 38,
+    "recent_papers": 11,
+    "last_author_share": 0.31,
+    "supervises": 1,
+    "orcid_title": "Professor of Archaeology",
+    "note": "possible merged profile: 1 paper(s) in 1970, then none until 1986; career counted from 1986"
+   },
+   "circle": 23,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3031712350",
+     "title": "Discourse, Totalization and 'The Neolithic'",
+     "year": 2020,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3211839022",
+     "title": "Events, Narrative, and Data: Why New Chronologies, Big Data, and New Materiality Should Change How We Write Archaeology",
+     "year": 2021,
+     "sim": 0.746
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4320484799",
+     "title": "Events, narrative and data: why new chronologies or ethically Bayesian approaches should change how we write archaeology",
+     "year": 2023,
+     "sim": 0.717
+    }
+   ]
+  },
+  {
+   "id": "A5047701892",
+   "name": "Ben A. Eaton",
+   "institution": "Copenhagen Business School",
+   "fit": {
+    "a1": 0.45,
+    "a3": 0.504
+   },
+   "fit_best": 0.504,
+   "aspects_covered": [
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1965,
+    "career_years": 59,
+    "recent_papers": 4,
+    "last_author_share": 0.22,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3162216096",
+     "title": "Digital infrastructure evolution as generative entrenchment: The formation of a core–periphery structure",
+     "year": 2021,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3127992991",
+     "title": "Mechanisms of power inscription into IT governance: Lessons from two national digital identity systems",
+     "year": 2021,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3026200982",
+     "title": "Cultivating open government data platform ecosystems through governance: Lessons from Buenos Aires, Mexico City and Montevideo",
+     "year": 2020,
+     "sim": 0.714
+    }
+   ]
+  },
+  {
+   "id": "A5066717143",
+   "name": "Elías José Palti",
+   "institution": "National University of Quilmes",
+   "fit": {
+    "a2": 0.503
+   },
+   "fit_best": 0.503,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1989,
+    "career_years": 35,
+    "recent_papers": 33,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 24,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4396595651",
+     "title": "Foucault’s Archaeology of Knowledge",
+     "year": 2024,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4396595607",
+     "title": "The Archaeological Project and the Ignored Epistemic Mutation",
+     "year": 2024,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4396595602",
+     "title": "Introduction: From the “History of Ideas” to the “New Intellectual History,” and Beyond",
+     "year": 2024,
+     "sim": 0.736
+    }
+   ]
+  },
+  {
+   "id": "A5090908915",
+   "name": "Bethan Morgan",
+   "institution": "University College London",
+   "fit": {
+    "a1": 0.436,
+    "a3": 0.472
+   },
+   "fit_best": 0.472,
+   "aspects_covered": [
+    "a3",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 4,
+    "last_author_share": 0.57,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4366158175",
+     "title": "Megaprojects as niches of sociotechnical transitions: The case of digitalization in UK construction",
+     "year": 2023,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3215499955",
+     "title": "Digital Technologies in Built Environment Projects: Review and Future Directions",
+     "year": 2022,
+     "sim": 0.736
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4311657402",
+     "title": "Organising for Digital Transformation: Ecosystems, Platforms, and Future States",
+     "year": 2022,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5089150019",
+   "name": "Vivien Burr",
+   "institution": "University of Huddersfield",
+   "fit": {
+    "a2": 0.466
+   },
+   "fit_best": 0.466,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1992,
+    "career_years": 32,
+    "recent_papers": 21,
+    "last_author_share": 0.16,
+    "supervises": 2,
+    "orcid_title": "Professor of Critical Psychology",
+    "note": null
+   },
+   "circle": 28,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4402514834",
+     "title": "What is a Discourse?",
+     "year": 2024,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4386830133",
+     "title": "Constructing Constructions of Relational Knowledge",
+     "year": 2023,
+     "sim": 0.732
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4402515213",
+     "title": "Identity and Subjectivity in Micro Social Constructionism",
+     "year": 2024,
+     "sim": 0.705
+    }
+   ]
+  },
+  {
+   "id": "A5035294712",
+   "name": "Henning Schmidgen",
+   "institution": "Bauhaus-Universität Weimar",
+   "fit": {
+    "a2": 0.457
+   },
+   "fit_best": 0.457,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 30,
+    "recent_papers": 11,
+    "last_author_share": 0.43,
+    "supervises": 1,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4328051182",
+     "title": "From the Archive to the Computer: Michel Foucault and the Digital Humanities",
+     "year": 2023,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7137573709",
+     "title": "978-3-95796-199-0_Foucault-Digital.pdf",
+     "year": 2022,
+     "sim": 0.728
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4241017294",
+     "title": "Four. Pandora and the History of Modernity",
+     "year": 2020,
+     "sim": 0.693
+    }
+   ]
+  },
+  {
+   "id": "A5018969171",
+   "name": "Pedro Ragusa",
+   "institution": "Universidade Estadual de Londrina",
+   "fit": {
+    "a2": 0.447
+   },
+   "fit_best": 0.447,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2012, then none until 2018; career counted from 2018"
+   },
+   "circle": 29,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W7120521677",
+     "title": "Structuralism in Words and things: a structural history of knowledge",
+     "year": 2020,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3154585838",
+     "title": "O Estruturalismo em As Palavras e as Coisas: uma História Estrutural do Saber.",
+     "year": 2020,
+     "sim": 0.735
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3042870808",
+     "title": "Arqueologia do saber de Michel Foucault em perspectiva: da fenomenologia existencial para a epistemologia conceitual",
+     "year": 2020,
+     "sim": 0.733
+    }
+   ]
+  },
+  {
+   "id": "A5070169373",
+   "name": "Jarmo Reponen",
+   "institution": "Oulu University Hospital",
+   "fit": {
+    "a4": 0.439
+   },
+   "fit_best": 0.439,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 29,
+    "recent_papers": 38,
+    "last_author_share": 0.43,
+    "supervises": 5,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 30,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4362677182",
+     "title": "Bridging the gaps of social and health care with the means of eHealth and telemedicine",
+     "year": 2023,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4391229217",
+     "title": "Citizens Access to Health Information in National Portals in the Nordic Countries",
+     "year": 2024,
+     "sim": 0.716
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4224008594",
+     "title": "Many facets of digitalization in health and social care, eHealth in a lifecycle",
+     "year": 2022,
+     "sim": 0.716
+    }
+   ]
+  },
+  {
+   "id": "A5024683800",
+   "name": "Ana Paula Grillo El-Jaick",
+   "institution": "Universidade Federal de Juiz de Fora",
+   "fit": {
+    "a2": 0.437
+   },
+   "fit_best": 0.437,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 4,
+    "last_author_share": 0.5,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3209837652",
+     "title": "A monumentalização do discurso na arqueologia do saber, de Michel Foucault",
+     "year": 2021,
+     "sim": 0.776
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4406085049",
+     "title": "Da exclusão ao exercício da função autor: Os povos originários ameríndios na ordem do discurso",
+     "year": 2024,
+     "sim": 0.711
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3014411211",
+     "title": "A ideia de linguagem como formas de vida em documentos linguísticos",
+     "year": 2020,
+     "sim": 0.689
+    }
+   ]
+  },
+  {
+   "id": "A5039949038",
+   "name": "Bernhard Dotzler",
+   "institution": "University of Regensburg",
+   "fit": {
+    "a2": 0.425
+   },
+   "fit_best": 0.425,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1985,
+    "career_years": 39,
+    "recent_papers": 9,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4328051182",
+     "title": "From the Archive to the Computer: Michel Foucault and the Digital Humanities",
+     "year": 2023,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7137573709",
+     "title": "978-3-95796-199-0_Foucault-Digital.pdf",
+     "year": 2022,
+     "sim": 0.728
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3201742498",
+     "title": "Kunst und - Mensch? Oder: Vom Paralogismus des Turing-Tests",
+     "year": 2021,
+     "sim": 0.653
+    }
+   ]
+  },
+  {
+   "id": "A5067717932",
+   "name": "Eleni Papadonikolaki",
+   "institution": "Delft University of Technology",
+   "fit": {
+    "a1": 0.423,
+    "a3": 0.414
+   },
+   "fit_best": 0.423,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 40,
+    "last_author_share": 0.41,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4366158175",
+     "title": "Megaprojects as niches of sociotechnical transitions: The case of digitalization in UK construction",
+     "year": 2023,
+     "sim": 0.746
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3215499955",
+     "title": "Digital Technologies in Built Environment Projects: Review and Future Directions",
+     "year": 2022,
+     "sim": 0.711
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4210498993",
+     "title": "Human-Organization-Technology Fit Model for BIM Adoption in Construction Project Organizations: Impact Factor Analysis Using SNA and Comparative Case Study",
+     "year": 2022,
+     "sim": 0.71
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5086955127": null,
+  "A5013791553": 5,
+  "A5004526260": 1
+ },
+ "n_close": 62
+}

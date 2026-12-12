@@ -1,0 +1,3556 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:38:02Z",
+ "settings": {
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+ },
+ "stats": {
+  "searches": 5,
+  "papers_read": 1853,
+  "people_scored": 120,
+  "cost_usd": 0.0111,
+  "seconds": 198.8,
+  "openalex_date": "2026-12-12",
+  "from_cache": false,
+  "network_calls": 66,
+  "cache_hits": 2,
+  "openalex_budget_left_usd": 0.2115,
+  "papers_embedded_now": 1597,
+  "llm_calls": 14,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 10.07,
+   "search": 7.44,
+   "embed_part": 173.86,
+   "works_and_embed": 175.77,
+   "score": 0.06,
+   "entities": 1.1,
+   "seniority": 4.26,
+   "network": 0.09,
+   "why": 0.0
+  },
+  "before_year": 2025,
+  "eval_seconds": 198.98,
+  "pipeline_sha1": "cc39976a95"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Retail Chatbots",
+   "query": "Conversational agents and chatbots are increasingly deployed in online retailing to communicate with customers, and their design and anthropomorphic features shape customer responses and service outcomes.",
+   "papers_found": 50,
+   "n_close": 21,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 21 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "Stereotype Content Model",
+   "query": "The stereotype content model posits warmth and competence as the two fundamental dimensions of social perception that guide judgments of people, brands, and agents.",
+   "papers_found": 50,
+   "n_close": 13,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 13 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "Interpersonal Attraction",
+   "query": "Interpersonal attraction theory explains how perceived similarity between partners in a dyad increases liking and attraction, shaping subsequent relational and behavioral responses.",
+   "papers_found": 50,
+   "n_close": 45,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 45 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Purchase Intention",
+   "query": "Customer purchase intention in online shopping is shaped by perceptions formed during interactions with sellers and service agents, driving conversion in e-commerce.",
+   "papers_found": 50,
+   "n_close": 12,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 12 close (fit >= 0.4)"
+  },
+  {
+   "id": "a5",
+   "label": "Mixed Methods Research",
+   "query": "Mixed methods designs combine qualitative and quantitative approaches, such as interviews and experiments, to identify mechanisms and boundary conditions of consumer behavior.",
+   "papers_found": 50,
+   "n_close": 10,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 10 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5008742206",
+   "A5022739600",
+   "A5007456970",
+   "A5012951554",
+   "A5025609075",
+   "A5068831758",
+   "A5084677772",
+   "A5038811829",
+   "A5083020821",
+   "A5036408180"
+  ],
+  "a2": [
+   "A5038047958",
+   "A5089763609",
+   "A5021657086",
+   "A5042238697",
+   "A5073357990",
+   "A5007830440",
+   "A5080791781",
+   "A5076773956",
+   "A5022560064",
+   "A5007848771"
+  ],
+  "a3": [
+   "A5036511006",
+   "A5108119626",
+   "A5050328911",
+   "A5027003372",
+   "A5021458756",
+   "A5020051440",
+   "A5030640837",
+   "A5027817658",
+   "A5030475326",
+   "A5083504666"
+  ],
+  "a4": [
+   "A5083187610",
+   "A5014050254",
+   "A5103201586",
+   "A5012567718",
+   "A5101778918",
+   "A5071717384",
+   "A5102803942",
+   "A5062770282",
+   "A5075387869",
+   "A5046918081"
+  ],
+  "a5": [
+   "A5032379036",
+   "A5113580354",
+   "A5020035710",
+   "A5046918081",
+   "A5012738765",
+   "A5047069017",
+   "A5112047754",
+   "A5050092110",
+   "A5079674230",
+   "A5044121162"
+  ]
+ },
+ "top_overall": [
+  "A5103201586",
+  "A5038047958",
+  "A5089763609",
+  "A5076773956",
+  "A5083187610",
+  "A5007830440",
+  "A5021657086",
+  "A5025609075",
+  "A5042178101",
+  "A5060726737",
+  "A5046918081",
+  "A5080791781",
+  "A5085649022",
+  "A5011062784",
+  "A5036511006",
+  "A5088201078",
+  "A5075387869",
+  "A5108119626",
+  "A5050328911",
+  "A5027003372"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5103201586",
+    "A5032379036",
+    "A5089763609"
+   ],
+   "covers": {
+    "a1": "A5103201586",
+    "a2": "A5089763609",
+    "a3": "A5089763609",
+    "a4": "A5103201586",
+    "a5": "A5032379036"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5103201586",
+    "A5032379036",
+    "A5038047958"
+   ],
+   "covers": {
+    "a1": "A5103201586",
+    "a2": "A5038047958",
+    "a3": "A5038047958",
+    "a4": "A5103201586",
+    "a5": "A5032379036"
+   },
+   "missing": [],
+   "early_pick": "A5038047958"
+  },
+  "collaborator": {
+   "members": [
+    "A5103201586",
+    "A5032379036",
+    "A5038047958"
+   ],
+   "covers": {
+    "a1": "A5103201586",
+    "a2": "A5038047958",
+    "a3": "A5038047958",
+    "a4": "A5103201586",
+    "a5": "A5032379036"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5007830440",
+    "A5021657086",
+    "A5046786525",
+    "A5067477814",
+    "A5073357990",
+    "A5076845855",
+    "A5080791781",
+    "A5088201078"
+   ],
+   "label": null
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5012230609",
+    "A5022560064",
+    "A5024528868",
+    "A5034066593",
+    "A5034838519",
+    "A5042178101",
+    "A5042238697"
+   ],
+   "label": null
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5027003372",
+    "A5027817658",
+    "A5030640837",
+    "A5050328911",
+    "A5083504666",
+    "A5108119626"
+   ],
+   "label": "University of Münster"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5021458756",
+    "A5053006740",
+    "A5056418657"
+   ],
+   "label": "University of California, Riverside"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5020051440",
+    "A5025052466",
+    "A5043020441"
+   ],
+   "label": "University of North Carolina at Chapel Hill"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5007456970",
+    "A5008742206",
+    "A5011253866"
+   ],
+   "label": "University of Göttingen"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5038047958",
+    "A5076773956",
+    "A5089763609"
+   ],
+   "label": null
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5012951554",
+    "A5022739600",
+    "A5068831758"
+   ],
+   "label": null
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5004442871",
+    "A5030475326",
+    "A5057333766"
+   ],
+   "label": "University of Oregon"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5002596278",
+    "A5075063030",
+    "A5084896543"
+   ],
+   "label": null
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5033750966",
+    "A5057319034",
+    "A5084677772"
+   ],
+   "label": null
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5011062784",
+    "A5036408180",
+    "A5060956545"
+   ],
+   "label": null
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5014162831",
+    "A5015722352",
+    "A5019667474"
+   ],
+   "label": "University of Mannheim"
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5035848261",
+    "A5046309849",
+    "A5088524812"
+   ],
+   "label": "University of Wollongong"
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5062770282",
+    "A5101778918",
+    "A5102803942"
+   ],
+   "label": null
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5024177602",
+    "A5043802705"
+   ],
+   "label": null
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5025609075",
+    "A5060726737"
+   ],
+   "label": "University of Miami"
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5012738765",
+    "A5020035710"
+   ],
+   "label": null
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5075387869",
+    "A5083187610"
+   ],
+   "label": "China University of Geosciences"
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5014050254",
+    "A5071717384"
+   ],
+   "label": "Tilburg University"
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5012567718",
+    "A5054541703"
+   ],
+   "label": null
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5050092110",
+    "A5112047754"
+   ],
+   "label": null
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5044121162",
+    "A5079674230"
+   ],
+   "label": null
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5036511006"
+   ],
+   "label": null
+  },
+  {
+   "id": 25,
+   "members": [
+    "A5032379036"
+   ],
+   "label": null
+  },
+  {
+   "id": 26,
+   "members": [
+    "A5113580354"
+   ],
+   "label": null
+  },
+  {
+   "id": 27,
+   "members": [
+    "A5038811829"
+   ],
+   "label": null
+  },
+  {
+   "id": 28,
+   "members": [
+    "A5083020821"
+   ],
+   "label": null
+  },
+  {
+   "id": 29,
+   "members": [
+    "A5046918081"
+   ],
+   "label": null
+  },
+  {
+   "id": 30,
+   "members": [
+    "A5085649022"
+   ],
+   "label": null
+  },
+  {
+   "id": 31,
+   "members": [
+    "A5103201586"
+   ],
+   "label": null
+  },
+  {
+   "id": 32,
+   "members": [
+    "A5047069017"
+   ],
+   "label": null
+  },
+  {
+   "id": 33,
+   "members": [
+    "A5007848771"
+   ],
+   "label": null
+  },
+  {
+   "id": 34,
+   "members": [
+    "A5009112504"
+   ],
+   "label": null
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5002596278",
+   "A5075063030",
+   6
+  ],
+  [
+   "A5002596278",
+   "A5084896543",
+   4
+  ],
+  [
+   "A5004442871",
+   "A5030475326",
+   1
+  ],
+  [
+   "A5004442871",
+   "A5057333766",
+   1
+  ],
+  [
+   "A5007456970",
+   "A5008742206",
+   7
+  ],
+  [
+   "A5007456970",
+   "A5011253866",
+   19
+  ],
+  [
+   "A5007830440",
+   "A5021657086",
+   3
+  ],
+  [
+   "A5007830440",
+   "A5046786525",
+   4
+  ],
+  [
+   "A5007830440",
+   "A5067477814",
+   4
+  ],
+  [
+   "A5007830440",
+   "A5080791781",
+   6
+  ],
+  [
+   "A5007830440",
+   "A5088201078",
+   6
+  ],
+  [
+   "A5008742206",
+   "A5011253866",
+   9
+  ],
+  [
+   "A5011062784",
+   "A5036408180",
+   14
+  ],
+  [
+   "A5011062784",
+   "A5060956545",
+   19
+  ],
+  [
+   "A5012230609",
+   "A5024528868",
+   2
+  ],
+  [
+   "A5012230609",
+   "A5034066593",
+   4
+  ],
+  [
+   "A5012230609",
+   "A5034838519",
+   6
+  ],
+  [
+   "A5012230609",
+   "A5042238697",
+   1
+  ],
+  [
+   "A5012567718",
+   "A5054541703",
+   5
+  ],
+  [
+   "A5012738765",
+   "A5020035710",
+   1
+  ],
+  [
+   "A5012951554",
+   "A5022739600",
+   2
+  ],
+  [
+   "A5012951554",
+   "A5068831758",
+   2
+  ],
+  [
+   "A5014050254",
+   "A5071717384",
+   2
+  ],
+  [
+   "A5014162831",
+   "A5015722352",
+   3
+  ],
+  [
+   "A5014162831",
+   "A5019667474",
+   3
+  ],
+  [
+   "A5015722352",
+   "A5019667474",
+   3
+  ],
+  [
+   "A5020051440",
+   "A5025052466",
+   4
+  ],
+  [
+   "A5020051440",
+   "A5043020441",
+   8
+  ],
+  [
+   "A5021458756",
+   "A5053006740",
+   1
+  ],
+  [
+   "A5021458756",
+   "A5056418657",
+   1
+  ],
+  [
+   "A5021657086",
+   "A5022560064",
+   2
+  ],
+  [
+   "A5021657086",
+   "A5038047958",
+   3
+  ],
+  [
+   "A5021657086",
+   "A5076773956",
+   3
+  ],
+  [
+   "A5021657086",
+   "A5080791781",
+   9
+  ],
+  [
+   "A5021657086",
+   "A5088201078",
+   5
+  ],
+  [
+   "A5022560064",
+   "A5034066593",
+   10
+  ],
+  [
+   "A5022560064",
+   "A5038047958",
+   2
+  ],
+  [
+   "A5022560064",
+   "A5076773956",
+   2
+  ],
+  [
+   "A5022560064",
+   "A5088201078",
+   2
+  ],
+  [
+   "A5022739600",
+   "A5068831758",
+   2
+  ],
+  [
+   "A5024177602",
+   "A5043802705",
+   1
+  ],
+  [
+   "A5024528868",
+   "A5034066593",
+   3
+  ],
+  [
+   "A5024528868",
+   "A5034838519",
+   2
+  ],
+  [
+   "A5024528868",
+   "A5042238697",
+   2
+  ],
+  [
+   "A5025052466",
+   "A5043020441",
+   1
+  ],
+  [
+   "A5025609075",
+   "A5060726737",
+   14
+  ],
+  [
+   "A5027003372",
+   "A5030640837",
+   1
+  ],
+  [
+   "A5027003372",
+   "A5050328911",
+   2
+  ],
+  [
+   "A5027003372",
+   "A5083504666",
+   1
+  ],
+  [
+   "A5027003372",
+   "A5108119626",
+   1
+  ],
+  [
+   "A5027817658",
+   "A5030640837",
+   1
+  ],
+  [
+   "A5027817658",
+   "A5050328911",
+   7
+  ],
+  [
+   "A5027817658",
+   "A5083504666",
+   1
+  ],
+  [
+   "A5030475326",
+   "A5057333766",
+   5
+  ],
+  [
+   "A5030475326",
+   "A5083504666",
+   1
+  ],
+  [
+   "A5030640837",
+   "A5050328911",
+   2
+  ],
+  [
+   "A5030640837",
+   "A5076773956",
+   1
+  ],
+  [
+   "A5030640837",
+   "A5083504666",
+   8
+  ],
+  [
+   "A5030640837",
+   "A5108119626",
+   4
+  ],
+  [
+   "A5033750966",
+   "A5057319034",
+   3
+  ],
+  [
+   "A5033750966",
+   "A5084677772",
+   4
+  ],
+  [
+   "A5034066593",
+   "A5034838519",
+   3
+  ],
+  [
+   "A5034066593",
+   "A5042178101",
+   3
+  ],
+  [
+   "A5034066593",
+   "A5042238697",
+   3
+  ],
+  [
+   "A5034838519",
+   "A5042238697",
+   1
+  ],
+  [
+   "A5035848261",
+   "A5046309849",
+   3
+  ],
+  [
+   "A5035848261",
+   "A5088524812",
+   3
+  ],
+  [
+   "A5036408180",
+   "A5060956545",
+   18
+  ],
+  [
+   "A5038047958",
+   "A5076773956",
+   17
+  ],
+  [
+   "A5038047958",
+   "A5088201078",
+   3
+  ],
+  [
+   "A5038047958",
+   "A5089763609",
+   9
+  ],
+  [
+   "A5042178101",
+   "A5042238697",
+   2
+  ],
+  [
+   "A5044121162",
+   "A5079674230",
+   5
+  ],
+  [
+   "A5046309849",
+   "A5088524812",
+   4
+  ],
+  [
+   "A5046786525",
+   "A5067477814",
+   4
+  ],
+  [
+   "A5046786525",
+   "A5080791781",
+   4
+  ],
+  [
+   "A5046786525",
+   "A5088201078",
+   6
+  ],
+  [
+   "A5050092110",
+   "A5112047754",
+   4
+  ],
+  [
+   "A5050328911",
+   "A5083504666",
+   5
+  ],
+  [
+   "A5050328911",
+   "A5108119626",
+   2
+  ],
+  [
+   "A5053006740",
+   "A5056418657",
+   14
+  ],
+  [
+   "A5057319034",
+   "A5084677772",
+   3
+  ],
+  [
+   "A5062770282",
+   "A5101778918",
+   2
+  ],
+  [
+   "A5062770282",
+   "A5102803942",
+   7
+  ],
+  [
+   "A5067477814",
+   "A5080791781",
+   5
+  ],
+  [
+   "A5067477814",
+   "A5088201078",
+   4
+  ],
+  [
+   "A5073357990",
+   "A5076845855",
+   1
+  ],
+  [
+   "A5073357990",
+   "A5080791781",
+   1
+  ],
+  [
+   "A5075063030",
+   "A5084896543",
+   1
+  ],
+  [
+   "A5075387869",
+   "A5083187610",
+   1
+  ],
+  [
+   "A5076773956",
+   "A5083504666",
+   2
+  ],
+  [
+   "A5076773956",
+   "A5088201078",
+   3
+  ],
+  [
+   "A5076773956",
+   "A5089763609",
+   10
+  ],
+  [
+   "A5076773956",
+   "A5108119626",
+   1
+  ],
+  [
+   "A5076845855",
+   "A5080791781",
+   1
+  ],
+  [
+   "A5080791781",
+   "A5088201078",
+   6
+  ],
+  [
+   "A5083504666",
+   "A5108119626",
+   29
+  ],
+  [
+   "A5101778918",
+   "A5102803942",
+   8
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5036511006",
+   "name": "Victor N. Karandashev",
+   "institution": "Aquinas College - Tennessee",
+   "fit": {
+    "a3": 0.973
+   },
+   "fit_best": 0.973,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 26,
+    "recent_papers": 30,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 24,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4400877004",
+     "title": "Conceptualizing Love as an Interpersonal Attraction",
+     "year": 2024,
+     "sim": 0.876
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4400877016",
+     "title": "Love as Psychological Interpersonal Attraction",
+     "year": 2024,
+     "sim": 0.873
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4400876955",
+     "title": "Physical and Sexual Interpersonal Attraction in Love",
+     "year": 2024,
+     "sim": 0.866
+    }
+   ]
+  },
+  {
+   "id": "A5108119626",
+   "name": "Katharina Geukes",
+   "institution": "University of Münster",
+   "fit": {
+    "a3": 0.776
+   },
+   "fit_best": 0.776,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 16,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W2965021786",
+     "title": "The codevelopment of extraversion and friendships: Bonding and behavioral interaction mechanisms in friendship networks.",
+     "year": 2020,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W2888081776",
+     "title": "Do accurate personality impressions benefit early relationship development? The bidirectional associations between accuracy and liking.",
+     "year": 2020,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4362671062",
+     "title": "Is (Actual or Perceptual) Personality Similarity Associated With Attraction in Initial Romantic Encounters? A Dyadic Response Surface Analysis",
+     "year": 2023,
+     "sim": 0.815
+    }
+   ]
+  },
+  {
+   "id": "A5050328911",
+   "name": "Tanja M. Gerlach",
+   "institution": "Queen's University Belfast",
+   "fit": {
+    "a3": 0.76
+   },
+   "fit_best": 0.76,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 22,
+    "last_author_share": 0.33,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4304631723",
+     "title": "Similarity in situation perception predicts relationship satisfaction",
+     "year": 2022,
+     "sim": 0.822
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4388909261",
+     "title": "Probing the predictive validity of ideal partner preferences for future partner traits and relationship outcomes across 13 years",
+     "year": 2023,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4362671062",
+     "title": "Is (Actual or Perceptual) Personality Similarity Associated With Attraction in Initial Romantic Encounters? A Dyadic Response Surface Analysis",
+     "year": 2023,
+     "sim": 0.815
+    }
+   ]
+  },
+  {
+   "id": "A5027003372",
+   "name": "Theresa Franke-Prasse",
+   "institution": "University of Münster",
+   "fit": {
+    "a3": 0.734
+   },
+   "fit_best": 0.734,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4362671062",
+     "title": "Is (Actual or Perceptual) Personality Similarity Associated With Attraction in Initial Romantic Encounters? A Dyadic Response Surface Analysis",
+     "year": 2023,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7160579750",
+     "title": "Is (Actual or Perceptual) Personality Similarity Associated With Attraction in Initial Romantic Encounters? A Dyadic Response Surface Analysis",
+     "year": 2024,
+     "sim": 0.812
+    }
+   ]
+  },
+  {
+   "id": "A5021458756",
+   "name": "Harry T. Reis",
+   "institution": "University of Rochester",
+   "fit": {
+    "a3": 0.729
+   },
+   "fit_best": 0.729,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1974,
+    "career_years": 50,
+    "recent_papers": 29,
+    "last_author_share": 0.41,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1951, then none until 1974; career counted from 1974"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4401750197",
+     "title": "When Your Partner is Being Flirted With: The Impact of Unsolicited Attention on Perceived Partner Desirability and Mate Retention Efforts",
+     "year": 2024,
+     "sim": 0.816
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4378348113",
+     "title": "Half Empty and Half Full? Biased Perceptions of Compassionate Love and Effects of Dyadic Complementarity",
+     "year": 2023,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4391359914",
+     "title": "Examining Dyadic Stress Appraisal Processes Within Romantic Relationships from a Challenge and Threat Perspective",
+     "year": 2024,
+     "sim": 0.802
+    }
+   ]
+  },
+  {
+   "id": "A5020051440",
+   "name": "Sara B. Algoe",
+   "institution": "University of North Carolina at Chapel Hill",
+   "fit": {
+    "a3": 0.726
+   },
+   "fit_best": 0.726,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 19,
+    "last_author_share": 0.61,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3110731977",
+     "title": "Enjoying the sweet moments: Does approach motivation upwardly enhance reactivity to positive interpersonal processes?",
+     "year": 2022,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4284964716",
+     "title": "Implementation intentions to express gratitude increase daily time co-present with an intimate partner, and moderate effects of variation in CD38",
+     "year": 2022,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4391099280",
+     "title": "Interparental Positivity Spillover Theory: How Parents’ Positive Relational Interactions Influence Children",
+     "year": 2024,
+     "sim": 0.791
+    }
+   ]
+  },
+  {
+   "id": "A5032379036",
+   "name": "Jen L. Katz-Buonincontro",
+   "institution": "Drexel University",
+   "fit": {
+    "a5": 0.713
+   },
+   "fit_best": 0.713,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 30,
+    "last_author_share": 0.25,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 25,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4396670843",
+     "title": "Experimental mixed methods designs.",
+     "year": 2024,
+     "sim": 0.822
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4396682199",
+     "title": "Mixed methods design essentials.",
+     "year": 2024,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4396670886",
+     "title": "Convergent mixed methods designs.",
+     "year": 2024,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
+   "id": "A5030640837",
+   "name": "Sarah Humberg",
+   "institution": "University of Münster",
+   "fit": {
+    "a3": 0.71
+   },
+   "fit_best": 0.71,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 11,
+    "last_author_share": 0.24,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4362671062",
+     "title": "Is (Actual or Perceptual) Personality Similarity Associated With Attraction in Initial Romantic Encounters? A Dyadic Response Surface Analysis",
+     "year": 2023,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4318052270",
+     "title": "Differing Levels of Gratitude Between Romantic Partners: Concurrent and Longitudinal Links With Satisfaction and Commitment in Six Dyadic Datasets",
+     "year": 2023,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3215104099",
+     "title": "Understanding Loneliness in Adolescence: A Test of Competing Hypotheses on the Interplay of Extraversion and Neuroticism",
+     "year": 2021,
+     "sim": 0.781
+    }
+   ]
+  },
+  {
+   "id": "A5008742206",
+   "name": "Stephan Diederich",
+   "institution": "University of Göttingen",
+   "fit": {
+    "a1": 0.708
+   },
+   "fit_best": 0.708,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3152445296",
+     "title": "Understanding the Impact that Response Failure has on How Users Perceive Anthropomorphic Conversational Service Agents: Insights from an Online Experiment",
+     "year": 2021,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3025773117",
+     "title": "Not Human After All: Exploring the Impact of Response Failure on User Perception of Anthropomorphic Conversational Service Agents",
+     "year": 2020,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3206595707",
+     "title": "‘Let Us Work Together’– Insights from an Experiment with Conversational Agents on the Relation of Anthropomorphic Design, Dialog Support, and Performance",
+     "year": 2021,
+     "sim": 0.799
+    }
+   ]
+  },
+  {
+   "id": "A5038047958",
+   "name": "Maria‐Therese Friehs",
+   "institution": "FernUniversität in Hagen",
+   "fit": {
+    "a2": 0.691,
+    "a3": 0.597
+   },
+   "fit_best": 0.691,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 22,
+    "last_author_share": 0.12,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4210865734",
+     "title": "Examining the Structural Validity of Stereotype Content Scales – A Preregistered Re-Analysis of Published Data and Discussion of Possible Future Directions",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4294612279",
+     "title": "‘When Theories Meet’: Approaching Intergroup Contact from a Self-Determination Theory Perspective",
+     "year": 2022,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4221082341",
+     "title": "Stereotype content of occupational groups in Germany",
+     "year": 2022,
+     "sim": 0.796
+    }
+   ]
+  },
+  {
+   "id": "A5089763609",
+   "name": "Ulrich Wagner",
+   "institution": "Philipps University of Marburg",
+   "fit": {
+    "a2": 0.691,
+    "a3": 0.569
+   },
+   "fit_best": 0.691,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1984,
+    "career_years": 40,
+    "recent_papers": 13,
+    "last_author_share": 0.39,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4210865734",
+     "title": "Examining the Structural Validity of Stereotype Content Scales – A Preregistered Re-Analysis of Published Data and Discussion of Possible Future Directions",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4320916054",
+     "title": "The Between-Person and Within-Person Effects of Intergroup Contact on Outgroup Attitudes: A Multi-Context Examination",
+     "year": 2023,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4221082341",
+     "title": "Stereotype content of occupational groups in Germany",
+     "year": 2022,
+     "sim": 0.796
+    }
+   ]
+  },
+  {
+   "id": "A5022739600",
+   "name": "Michelle M. E. van Pinxteren",
+   "institution": "Radboud University Nijmegen",
+   "fit": {
+    "a1": 0.69
+   },
+   "fit_best": 0.69,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 4,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3036187971",
+     "title": "Human-like communication in conversational agents: a literature review and research agenda",
+     "year": 2020,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4318952665",
+     "title": "Effects of communication style on relational outcomes in interactions between customers and embodied conversational agents",
+     "year": 2023,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4224290490",
+     "title": "Enhancing service interactions with conversational agents",
+     "year": 2022,
+     "sim": 0.773
+    }
+   ]
+  },
+  {
+   "id": "A5027817658",
+   "name": "Katrin Rentzsch",
+   "institution": "Catholic University of Eichstätt-Ingolstadt",
+   "fit": {
+    "a3": 0.681
+   },
+   "fit_best": 0.681,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 22,
+    "last_author_share": 0.27,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1985, then none until 2009; career counted from 2009"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4304631723",
+     "title": "Similarity in situation perception predicts relationship satisfaction",
+     "year": 2022,
+     "sim": 0.822
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3123272730",
+     "title": "Situation Perception Mediates the Link Between Narcissism and Relationship Satisfaction: Evidence From a Daily Diary Study in Romantic Couples",
+     "year": 2021,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4284884284",
+     "title": "One, two, three, sit next to me: Personality and physical distance",
+     "year": 2022,
+     "sim": 0.762
+    }
+   ]
+  },
+  {
+   "id": "A5030475326",
+   "name": "Sanjay Srivastava",
+   "institution": "University of Oregon",
+   "fit": {
+    "a3": 0.673
+   },
+   "fit_best": 0.673,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 5,
+    "last_author_share": 0.54,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3045790706",
+     "title": "Perceiving personality through the grapevine: A network approach to reputations.",
+     "year": 2021,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3094127350",
+     "title": "Is perceived similarity more than assumed similarity? An interpersonal path to seeing similarity between self and others.",
+     "year": 2021,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4226217438",
+     "title": "Perceiver Effects in First Impressions Reflect Generalized Stereotypes: Evidence of Consistency Across Time, Groups, and Contexts",
+     "year": 2021,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5021657086",
+   "name": "Gandalf Nicolás",
+   "institution": "Rutgers, The State University of New Jersey",
+   "fit": {
+    "a2": 0.669,
+    "a3": 0.441
+   },
+   "fit_best": 0.669,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 11,
+    "last_author_share": 0.07,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3026070553",
+     "title": "Groups' warmth is a personal matter: Understanding consensus on stereotype dimensions reconciles adversarial models of social evaluation",
+     "year": 2020,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4401126925",
+     "title": "Unconstrained Descriptions of Facebook Profile Pictures Support High-Dimensional Models of Impression Formation",
+     "year": 2024,
+     "sim": 0.75
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4401777370",
+     "title": "Social Stereotypes: Content and Process",
+     "year": 2024,
+     "sim": 0.79
+    }
+   ]
+  },
+  {
+   "id": "A5007456970",
+   "name": "Benedikt Brendel",
+   "institution": "Indiana University Bloomington",
+   "fit": {
+    "a1": 0.664
+   },
+   "fit_best": 0.664,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 19,
+    "last_author_share": 0.2,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3152445296",
+     "title": "Understanding the Impact that Response Failure has on How Users Perceive Anthropomorphic Conversational Service Agents: Insights from an Online Experiment",
+     "year": 2021,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3153219141",
+     "title": "Do You Feel a Connection? How the Human-Like Design of Conversational Agents Influences Donation Behaviour",
+     "year": 2021,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400979800",
+     "title": "Friend or Foe? Conversational Agents in the Digital Workplace and Their Effect on Users’ Stress",
+     "year": 2024,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5083504666",
+   "name": "Mitja D. Back",
+   "institution": "Bielefeld University",
+   "fit": {
+    "a3": 0.659
+   },
+   "fit_best": 0.659,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 30,
+    "last_author_share": 0.53,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4362671062",
+     "title": "Is (Actual or Perceptual) Personality Similarity Associated With Attraction in Initial Romantic Encounters? A Dyadic Response Surface Analysis",
+     "year": 2023,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4285494727",
+     "title": "Well-being in social interactions: Examining personality-situation dynamics in face-to-face and computer-mediated communication.",
+     "year": 2023,
+     "sim": 0.776
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4403753162",
+     "title": "Can Large Language Models Detect Verbal Indicators of Romantic Attraction?",
+     "year": 2024,
+     "sim": 0.773
+    }
+   ]
+  },
+  {
+   "id": "A5012951554",
+   "name": "Mark Pluymaekers",
+   "institution": "Zuyd University of Applied Sciences",
+   "fit": {
+    "a1": 0.632
+   },
+   "fit_best": 0.632,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 6,
+    "last_author_share": 0.22,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3036187971",
+     "title": "Human-like communication in conversational agents: a literature review and research agenda",
+     "year": 2020,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4318952665",
+     "title": "Effects of communication style on relational outcomes in interactions between customers and embodied conversational agents",
+     "year": 2023,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3161636512",
+     "title": "It’s part of the job: How webcare agents regulate their emotions during service interactions on Facebook and Twitter",
+     "year": 2021,
+     "sim": 0.701
+    }
+   ]
+  },
+  {
+   "id": "A5025609075",
+   "name": "Wan‐Hsiu Sunny Tsai",
+   "institution": "University of Miami",
+   "fit": {
+    "a1": 0.632,
+    "a3": 0.476
+   },
+   "fit_best": 0.632,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 19,
+    "last_author_share": 0.41,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4317914405",
+     "title": "Humanizing Chatbots for Interactive Marketing",
+     "year": 2023,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4282005446",
+     "title": "Decoding Emotional (In)Congruency: A Computational Approach Toward Ad Placement on YouTube",
+     "year": 2022,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4367055466",
+     "title": "The Power of AI-Enabled Chatbots as an Organizational Social Listening Tool",
+     "year": 2023,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5042238697",
+   "name": "Živa Kolbl",
+   "institution": "University of Ljubljana",
+   "fit": {
+    "a2": 0.632
+   },
+   "fit_best": 0.632,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 2,
+    "last_author_share": 0.17,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3042765866",
+     "title": "Do brand warmth and brand competence add value to consumers? A stereotyping perspective",
+     "year": 2020,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3197241523",
+     "title": "The bond between country and brand stereotypes: insights on the role of brand typicality and utilitarian/hedonic nature in enhancing stereotype content transfer",
+     "year": 2021,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3213204339",
+     "title": "Influence of Brand Stereotypes on Perceived Brand Value and Purchase Intentions--Model",
+     "year": 2020,
+     "sim": 0.734
+    }
+   ]
+  },
+  {
+   "id": "A5068831758",
+   "name": "Jos G. A. M. Lemmink",
+   "institution": "Maastricht University",
+   "fit": {
+    "a1": 0.616
+   },
+   "fit_best": 0.616,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1989,
+    "career_years": 35,
+    "recent_papers": 10,
+    "last_author_share": 0.55,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3036187971",
+     "title": "Human-like communication in conversational agents: a literature review and research agenda",
+     "year": 2020,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4318952665",
+     "title": "Effects of communication style on relational outcomes in interactions between customers and embodied conversational agents",
+     "year": 2023,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283163594",
+     "title": "Zooming in on the Effect of Sociometric Signals on Different Stages of the Design Process",
+     "year": 2022,
+     "sim": 0.681
+    }
+   ]
+  },
+  {
+   "id": "A5084677772",
+   "name": "Scott Schanke",
+   "institution": "University of Georgia",
+   "fit": {
+    "a1": 0.611
+   },
+   "fit_best": 0.611,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 5,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3164564970",
+     "title": "Estimating the Impact of “Humanizing” Customer Service Chatbots",
+     "year": 2021,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413158146",
+     "title": "Enhancing Nonprofit Operations with AI Chatbots: The Role of Humanization and Emotion",
+     "year": 2024,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4205110016",
+     "title": "Dynamic Voice Clones Elicit Consumer Trust",
+     "year": 2022,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
+   "id": "A5113580354",
+   "name": "Abbas Tashakkori",
+   "institution": "University of North Texas",
+   "fit": {
+    "a5": 0.61
+   },
+   "fit_best": 0.61,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1979,
+    "career_years": 45,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 26,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W2737006899",
+     "title": "Foundations of mixed methods research",
+     "year": 2022,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W7131779303",
+     "title": "Foundations of Mixed Methods Research",
+     "year": 2021,
+     "sim": 0.782
+    }
+   ]
+  },
+  {
+   "id": "A5073357990",
+   "name": "Chris Malone",
+   "institution": null,
+   "fit": {
+    "a2": 0.609
+   },
+   "fit_best": 0.609,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 0,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3216880446",
+     "title": "Social perception of brands: Warmth and competence define images of both brands and social groups",
+     "year": 2021,
+     "sim": 0.782
+    }
+   ]
+  },
+  {
+   "id": "A5076773956",
+   "name": "Patrick F. Kotzur",
+   "institution": "Durham University",
+   "fit": {
+    "a2": 0.556,
+    "a3": 0.604
+   },
+   "fit_best": 0.604,
+   "aspects_covered": [
+    "a3",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 27,
+    "last_author_share": 0.07,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W7160335800",
+     "title": "The bi-directional effects of interpersonal behavior and attitudes",
+     "year": 2024,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4210865734",
+     "title": "Examining the Structural Validity of Stereotype Content Scales – A Preregistered Re-Analysis of Published Data and Discussion of Possible Future Directions",
+     "year": 2022,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4380270395",
+     "title": "A longitudinal test of secondary transfer effects of negative intergroup contact and mediating processes",
+     "year": 2023,
+     "sim": 0.777
+    }
+   ]
+  },
+  {
+   "id": "A5020035710",
+   "name": "Cheryl Poth",
+   "institution": "University of Alberta",
+   "fit": {
+    "a5": 0.593
+   },
+   "fit_best": 0.593,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 29,
+    "last_author_share": 0.15,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4392917767",
+     "title": "Dilemmas and Opportunities for Mixed Methods Research Design: Handbook Introduction",
+     "year": 2023,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4402741528",
+     "title": "Dilemmas and Opportunities for Mixed Methods Research Design: Handbook Introduction",
+     "year": 2023,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4392912668",
+     "title": "An Emerging and Exciting Future for Mixed Methods Research Design: Handbook Conclusions",
+     "year": 2023,
+     "sim": 0.777
+    }
+   ]
+  },
+  {
+   "id": "A5038811829",
+   "name": "Anna-Maria Seeger",
+   "institution": "University of Mannheim",
+   "fit": {
+    "a1": 0.593
+   },
+   "fit_best": 0.593,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 27,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3199226438",
+     "title": "Anthropomorphic conversational agents and user trust : three essays on the design and effect of anthropomorphism in human-computer interactions",
+     "year": 2021,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3092887305",
+     "title": "Texting with Humanlike Conversational Agents: Designing for Anthropomorphism",
+     "year": 2021,
+     "sim": 0.755
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3174469738",
+     "title": "Chatbots often Fail! Can Anthropomorphic Design Mitigate Trust Loss in Conversational Agents for Customer Service?",
+     "year": 2021,
+     "sim": 0.728
+    }
+   ]
+  },
+  {
+   "id": "A5083020821",
+   "name": "Andreas Janson",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a1": 0.59
+   },
+   "fit_best": 0.59,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 30,
+    "last_author_share": 0.14,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 28,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386844258",
+     "title": "How to leverage anthropomorphism for chatbot service interfaces: The interplay of communication style and personification",
+     "year": 2023,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313503954",
+     "title": "Can you help me scale? A Systematic Analysis of Scaling Capabilities of Conversational Agents for Digital Services",
+     "year": 2023,
+     "sim": 0.78
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391903598",
+     "title": "Mechanisms of Common Ground in Human-Agent Interaction: A Systematic Review of Conversational Agent Research",
+     "year": 2023,
+     "sim": 0.75
+    }
+   ]
+  },
+  {
+   "id": "A5036408180",
+   "name": "Giulio Maggiore",
+   "institution": "Unitelma Sapienza University",
+   "fit": {
+    "a1": 0.588
+   },
+   "fit_best": 0.588,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 9,
+    "last_author_share": 0.17,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3168414734",
+     "title": "The role of the chatbot on customer purchase intention: towards digital relational sales",
+     "year": 2021,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3160545738",
+     "title": "We Are the Champions! The Role of Conversational Marketing on Fan Engagement",
+     "year": 2020,
+     "sim": 0.737
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4226345063",
+     "title": "Special Session SIM-AMS: We Are the Champions! The Role of Conversational Marketing on Fan Engagement: An Abstract",
+     "year": 2022,
+     "sim": 0.731
+    }
+   ]
+  },
+  {
+   "id": "A5007830440",
+   "name": "Alex Stefan Koch",
+   "institution": "University of Chicago",
+   "fit": {
+    "a2": 0.585,
+    "a3": 0.538
+   },
+   "fit_best": 0.585,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 14,
+    "last_author_share": 0.32,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3026070553",
+     "title": "Groups' warmth is a personal matter: Understanding consensus on stereotype dimensions reconciles adversarial models of social evaluation",
+     "year": 2020,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3019050214",
+     "title": "The ABC of society: Perceived similarity in agency/socioeconomic success and conservative-progressive beliefs increases intergroup cooperation",
+     "year": 2020,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4401126925",
+     "title": "Unconstrained Descriptions of Facebook Profile Pictures Support High-Dimensional Models of Impression Formation",
+     "year": 2024,
+     "sim": 0.754
+    }
+   ]
+  },
+  {
+   "id": "A5080791781",
+   "name": "Susan Tufts Fiske",
+   "institution": "Princeton University",
+   "fit": {
+    "a2": 0.584,
+    "a3": 0.401
+   },
+   "fit_best": 0.584,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1975,
+    "career_years": 49,
+    "recent_papers": 22,
+    "last_author_share": 0.64,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4401777370",
+     "title": "Social Stereotypes: Content and Process",
+     "year": 2024,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3125753623",
+     "title": "How Status and Interdependence Explain Different Forms of Dehumanization",
+     "year": 2021,
+     "sim": 0.726
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4229005495",
+     "title": "A spontaneous stereotype content model: Taxonomy, properties, and prediction.",
+     "year": 2022,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5083187610",
+   "name": "Sun Lin-lin",
+   "institution": "China University of Geosciences",
+   "fit": {
+    "a3": 0.576,
+    "a4": 0.558
+   },
+   "fit_best": 0.576,
+   "aspects_covered": [
+    "a3",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3154845681",
+     "title": "How Emotional Interaction Affects Purchase Intention in Social Commerce: The Role of Perceived Usefulness and Product Type",
+     "year": 2021,
+     "sim": 0.774
+    }
+   ]
+  },
+  {
+   "id": "A5046918081",
+   "name": "Amir Manzoor",
+   "institution": "Chadron State College",
+   "fit": {
+    "a4": 0.416,
+    "a5": 0.573
+   },
+   "fit_best": 0.573,
+   "aspects_covered": [
+    "a5",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 12,
+    "last_author_share": 0.36,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 29,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4238477721",
+     "title": "Designs of Mixed Method Research",
+     "year": 2020,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3204976060",
+     "title": "An Empirical Examination of the Impact of eWom Information on Young Consumers’ Online Purchase Intention: Mediating Role of eWom Information Adoption",
+     "year": 2021,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4246319725",
+     "title": "Designs of Mixed Method Research",
+     "year": 2020,
+     "sim": 0.802
+    }
+   ]
+  },
+  {
+   "id": "A5042178101",
+   "name": "Maja Arslanagić-Kalajdžić",
+   "institution": "University of Sarajevo",
+   "fit": {
+    "a2": 0.469,
+    "a3": 0.557
+   },
+   "fit_best": 0.557,
+   "aspects_covered": [
+    "a3",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 20,
+    "last_author_share": 0.45,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4412216354",
+     "title": "Unravelling the Dynamics of Customer Attachment to Service Firms and Frontline Employees",
+     "year": 2024,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3042765866",
+     "title": "Do brand warmth and brand competence add value to consumers? A stereotyping perspective",
+     "year": 2020,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4200400014",
+     "title": "“We Go Together”: Understanding social cause-related purchase intentions of young adults",
+     "year": 2021,
+     "sim": 0.749
+    }
+   ]
+  },
+  {
+   "id": "A5011062784",
+   "name": "Vittoria Marino",
+   "institution": "University of Sannio",
+   "fit": {
+    "a1": 0.555,
+    "a3": 0.42
+   },
+   "fit_best": 0.555,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 30,
+    "recent_papers": 23,
+    "last_author_share": 0.27,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3168414734",
+     "title": "The role of the chatbot on customer purchase intention: towards digital relational sales",
+     "year": 2021,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7216834745",
+     "title": "Enhancing prosocial behavior through influencer marketing. The role of partnership congruity and consumers’ prosocial identity.",
+     "year": 2024,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4226345063",
+     "title": "Special Session SIM-AMS: We Are the Champions! The Role of Conversational Marketing on Fan Engagement: An Abstract",
+     "year": 2022,
+     "sim": 0.731
+    }
+   ]
+  },
+  {
+   "id": "A5060726737",
+   "name": "Ching‐Hua Chuan",
+   "institution": "University of Miami",
+   "fit": {
+    "a1": 0.55,
+    "a3": 0.474
+   },
+   "fit_best": 0.55,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 13,
+    "last_author_share": 0.17,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4317914405",
+     "title": "Humanizing Chatbots for Interactive Marketing",
+     "year": 2023,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4282005446",
+     "title": "Decoding Emotional (In)Congruency: A Computational Approach Toward Ad Placement on YouTube",
+     "year": 2022,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3174303984",
+     "title": "How chatbots' social presence communication enhances consumer engagement: the mediating role of parasocial interaction and dialogue",
+     "year": 2021,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
+   "id": "A5014050254",
+   "name": "Rowena Summerlin",
+   "institution": "Tilburg University",
+   "fit": {
+    "a4": 0.547
+   },
+   "fit_best": 0.547,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4280506932",
+     "title": "Effect of Interactivity Level and Price on Online Purchase Intention",
+     "year": 2022,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4404971842",
+     "title": "To What Extent Do Contextual Image backgrounds affect Purchase Intention for Online Home Décor Products?",
+     "year": 2024,
+     "sim": 0.754
+    }
+   ]
+  },
+  {
+   "id": "A5012738765",
+   "name": "Peggy Shannon‐Baker",
+   "institution": "Georgia Southern University",
+   "fit": {
+    "a5": 0.545
+   },
+   "fit_best": 0.545,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 21,
+    "last_author_share": 0.39,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4285739938",
+     "title": "State of the Methods: Leveraging Design Possibilities of Qualitatively Oriented Mixed Methods Research",
+     "year": 2022,
+     "sim": 0.776
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4214562500",
+     "title": "Virtual Special Issue on “Mixed Methods Designs, Integration, and Visual Practices in Educational Research”",
+     "year": 2022,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4392917758",
+     "title": "Expanding Beyond Typology-Based Mixed Methods Designs: Section 3 Introduction",
+     "year": 2023,
+     "sim": 0.756
+    }
+   ]
+  },
+  {
+   "id": "A5085649022",
+   "name": "Rajat Roy",
+   "institution": "Bond University",
+   "fit": {
+    "a1": 0.443,
+    "a3": 0.535
+   },
+   "fit_best": 0.535,
+   "aspects_covered": [
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 15,
+    "last_author_share": 0.36,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 30,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3049543167",
+     "title": "Enhancing member-institution relationships through social media: The role of other-user engagement behavior and similarity perceptions",
+     "year": 2020,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3116106880",
+     "title": "Enhancing chatbot effectiveness: The role of anthropomorphic conversational styles and time orientation",
+     "year": 2020,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4399503562",
+     "title": "Enhancing consumer evaluation of new products: The role of innovation newness and communication strategy",
+     "year": 2024,
+     "sim": 0.759
+    }
+   ]
+  },
+  {
+   "id": "A5103201586",
+   "name": "Bingjia Shao",
+   "institution": "Chongqing University",
+   "fit": {
+    "a1": 0.461,
+    "a3": 0.425,
+    "a4": 0.524
+   },
+   "fit_best": 0.524,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 13,
+    "last_author_share": 0.12,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 31,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4387629413",
+     "title": "The impact of intelligent customer service agents’ initial response on consumers’ continuous interaction intention",
+     "year": 2023,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393900960",
+     "title": "Avatars in live streaming commerce: The influence of anthropomorphism on consumers' willingness to accept virtual live streamers",
+     "year": 2024,
+     "sim": 0.724
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3179714073",
+     "title": "How do interpersonal interaction factors affect buyers' purchase intention in live stream shopping? The mediating effects of swift guanxi",
+     "year": 2021,
+     "sim": 0.75
+    }
+   ]
+  },
+  {
+   "id": "A5012567718",
+   "name": "Wei Zhu",
+   "institution": "Jiangxi Polytechnic University",
+   "fit": {
+    "a4": 0.503
+   },
+   "fit_best": 0.503,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 14,
+    "last_author_share": 0.06,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 21,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4220707538",
+     "title": "Is Artificial Intelligence Better than Manpower? The Effects of Different Types of Online Customer Services on Customer Purchase Intentions",
+     "year": 2022,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4395689699",
+     "title": "Graphic or short video? The influence mechanism of UGC types on consumers' purchase intention—Take Xiaohongshu as an example",
+     "year": 2024,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4319161082",
+     "title": "Research on the formation mechanism of product contribution in online product communities: content contribution as a mediating variable",
+     "year": 2023,
+     "sim": 0.674
+    }
+   ]
+  },
+  {
+   "id": "A5022560064",
+   "name": "Georgios T. HALKIAS",
+   "institution": "Copenhagen Business School",
+   "fit": {
+    "a2": 0.503
+   },
+   "fit_best": 0.503,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 12,
+    "last_author_share": 0.71,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3008602043",
+     "title": "Universal dimensions of individuals' perception: Revisiting the operationalization of warmth and competence with a mixed-method approach",
+     "year": 2020,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3194579468",
+     "title": "The compensatory influences of country stereotypes and the global/local nature of brands: An extended framework",
+     "year": 2021,
+     "sim": 0.688
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3175755243",
+     "title": "Happy to Have and Happy to Do: The Role of Self-expression (A)symmetry in Material and Experiential Purchases",
+     "year": 2020,
+     "sim": 0.682
+    }
+   ]
+  },
+  {
+   "id": "A5047069017",
+   "name": "Udo Kelle",
+   "institution": "Universität Hamburg",
+   "fit": {
+    "a5": 0.503
+   },
+   "fit_best": 0.503,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1989,
+    "career_years": 35,
+    "recent_papers": 3,
+    "last_author_share": 0.4,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 32,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3130416085",
+     "title": "Mixed-Methods and Multimethod Research",
+     "year": 2021,
+     "sim": 0.766
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3185183358",
+     "title": "Mixed-Methods-Research im Kontext von Gesundheitsförderung und Prävention",
+     "year": 2021,
+     "sim": 0.748
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4293320518",
+     "title": "Mixed Methods",
+     "year": 2022,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
+   "id": "A5088201078",
+   "name": "Vincent Y Yzerbyt",
+   "institution": "UCLouvain",
+   "fit": {
+    "a2": 0.401,
+    "a3": 0.501
+   },
+   "fit_best": 0.501,
+   "aspects_covered": [
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1988,
+    "career_years": 36,
+    "recent_papers": 30,
+    "last_author_share": 0.6,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4393440920",
+     "title": "With whom do people compare at work? The role of regulatory mode and social comparison motives",
+     "year": 2024,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4392093986",
+     "title": "The many faces of compensation: The similarities and differences between social and facial models of perception",
+     "year": 2024,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4387840727",
+     "title": "Category intersections as conceptual combinations: Combining male categories of age and sexual orientation",
+     "year": 2023,
+     "sim": 0.738
+    }
+   ]
+  },
+  {
+   "id": "A5112047754",
+   "name": "Margrit Schreier",
+   "institution": "Constructor University",
+   "fit": {
+    "a5": 0.488
+   },
+   "fit_best": 0.488,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 34,
+    "recent_papers": 11,
+    "last_author_share": 0.24,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 22,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W6887571618",
+     "title": "Innovative Applications and Future Directions in Mixed Methods and Multimethod Social Research",
+     "year": 2023,
+     "sim": 0.761
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4210973778",
+     "title": "Mixed Methods",
+     "year": 2020,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4211259837",
+     "title": "Mixed Methods",
+     "year": 2020,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
+   "id": "A5007848771",
+   "name": "Caroline Meyer",
+   "institution": "Christian-Albrechts-Universität zu Kiel",
+   "fit": {
+    "a2": 0.475
+   },
+   "fit_best": 0.475,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 5,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 33,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4404816003",
+     "title": "Identification with brands having heritage: is morality more important than sociability and competence?",
+     "year": 2024,
+     "sim": 0.766
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4396899460",
+     "title": "Relationship qualities of brand heritage: warmth, competence and the moderating roles of anthropomorphic factors",
+     "year": 2024,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4392134711",
+     "title": "Brand heritage on Twitter: a text-mining stereotype content perspective",
+     "year": 2024,
+     "sim": 0.692
+    }
+   ]
+  },
+  {
+   "id": "A5101778918",
+   "name": "Piyush Gupta",
+   "institution": "Birla Global University",
+   "fit": {
+    "a4": 0.459
+   },
+   "fit_best": 0.459,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 16,
+    "last_author_share": 0.31,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4391904550",
+     "title": "Study on Artificial Intelligence (AI) Initiatives in e-Service Delivery System: A Service Process Perception Model",
+     "year": 2023,
+     "sim": 0.753
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4388504667",
+     "title": "Study on the influence of perceived service process belief on overall customer satisfaction: The role of stage satisfaction",
+     "year": 2023,
+     "sim": 0.738
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3178771453",
+     "title": "Consumer’s Perception in the context of virtual shopping: A Study on Varanasi city",
+     "year": 2021,
+     "sim": 0.734
+    }
+   ]
+  },
+  {
+   "id": "A5071717384",
+   "name": "Wendy A. Powell",
+   "institution": "Tilburg University",
+   "fit": {
+    "a4": 0.448
+   },
+   "fit_best": 0.448,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 8,
+    "last_author_share": 0.39,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4280506932",
+     "title": "Effect of Interactivity Level and Price on Online Purchase Intention",
+     "year": 2022,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4404971842",
+     "title": "To What Extent Do Contextual Image backgrounds affect Purchase Intention for Online Home Décor Products?",
+     "year": 2024,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3097798761",
+     "title": "VR as a Persuasive Technology “in the Wild”. The Effect of Immersive VR on Intent to Change Towards Water Conservation",
+     "year": 2020,
+     "sim": 0.643
+    }
+   ]
+  },
+  {
+   "id": "A5075387869",
+   "name": "Jundong Hou",
+   "institution": "China University of Geosciences",
+   "fit": {
+    "a3": 0.448,
+    "a4": 0.427
+   },
+   "fit_best": 0.448,
+   "aspects_covered": [
+    "a3",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 11,
+    "last_author_share": 0.28,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3154845681",
+     "title": "How Emotional Interaction Affects Purchase Intention in Social Commerce: The Role of Perceived Usefulness and Product Type",
+     "year": 2021,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4376863635",
+     "title": "The Influence of the Thematic Coherency of CSR Activities on Users’ Purchase Intention on E-Commerce Platforms",
+     "year": 2023,
+     "sim": 0.751
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4226063228",
+     "title": "Underlying Mechanism to the Identifiable Victim Effect in Collective Donation Action Intentions: Does Emotional Reactions and Perceived Responsibility Matter?",
+     "year": 2023,
+     "sim": 0.712
+    }
+   ]
+  },
+  {
+   "id": "A5050092110",
+   "name": "Özen Odağ",
+   "institution": "Touro University Berlin",
+   "fit": {
+    "a5": 0.443
+   },
+   "fit_best": 0.443,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 9,
+    "last_author_share": 0.21,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 22,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4210973778",
+     "title": "Mixed Methods",
+     "year": 2020,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4211259837",
+     "title": "Mixed Methods",
+     "year": 2020,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W6906590215",
+     "title": "Mixed Methods in Research on the Psychology of the Internet and Social Media",
+     "year": 2023,
+     "sim": 0.733
+    }
+   ]
+  },
+  {
+   "id": "A5102803942",
+   "name": "Amit Sachan",
+   "institution": "Indian Institute of Management Ranchi",
+   "fit": {
+    "a4": 0.439
+   },
+   "fit_best": 0.439,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 15,
+    "last_author_share": 0.46,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3042889607",
+     "title": "Examining the Impact of e-Retailing Convenience Dimensions on Behavioral Intention: The Mediating Role of Satisfaction",
+     "year": 2020,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W2945297121",
+     "title": "The Impact of Service Delivery System Process and Moderating Effect of Perceived Value in Internet Banking Adoption",
+     "year": 2020,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4388504667",
+     "title": "Study on the influence of perceived service process belief on overall customer satisfaction: The role of stage satisfaction",
+     "year": 2023,
+     "sim": 0.738
+    }
+   ]
+  },
+  {
+   "id": "A5062770282",
+   "name": "Rajiv Kumar",
+   "institution": "Indian Institute of Management Kashipur",
+   "fit": {
+    "a4": 0.429
+   },
+   "fit_best": 0.429,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 7,
+    "last_author_share": 0.31,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3042889607",
+     "title": "Examining the Impact of e-Retailing Convenience Dimensions on Behavioral Intention: The Mediating Role of Satisfaction",
+     "year": 2020,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W2945297121",
+     "title": "The Impact of Service Delivery System Process and Moderating Effect of Perceived Value in Internet Banking Adoption",
+     "year": 2020,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3024371536",
+     "title": "Different stages of the e-service delivery system process: belief–attitude–intention framework",
+     "year": 2020,
+     "sim": 0.725
+    }
+   ]
+  },
+  {
+   "id": "A5079674230",
+   "name": "Gaëlle Pantin‐Sohier",
+   "institution": "Université d'Angers",
+   "fit": {
+    "a5": 0.407
+   },
+   "fit_best": 0.407,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 30,
+    "last_author_share": 0.41,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 23,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4389934024",
+     "title": "Using advanced mixed methods approaches: Combining PLS-SEM and qualitative studies",
+     "year": 2023,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4401488189",
+     "title": "Influence d’écolabels sur la perception d’un produit de luxe : le cas du champagne",
+     "year": 2023,
+     "sim": 0.686
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4402588889",
+     "title": "Marketing and food consumption: Nurturing new possibilities",
+     "year": 2024,
+     "sim": 0.674
+    }
+   ]
+  },
+  {
+   "id": "A5044121162",
+   "name": "Caroline Lancelot Miltgen",
+   "institution": "Audencia Business School",
+   "fit": {
+    "a5": 0.405
+   },
+   "fit_best": 0.405,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 10,
+    "last_author_share": 0.31,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 23,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4389934024",
+     "title": "Using advanced mixed methods approaches: Combining PLS-SEM and qualitative studies",
+     "year": 2023,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4304166069",
+     "title": "Technologies, expériences, services et au-delà ! Plaidoyer pour développer la recherche sur les technologies, les expériences et les services",
+     "year": 2022,
+     "sim": 0.697
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3194821077",
+     "title": "The influence of design on flower personality: the moderating role of human personality",
+     "year": 2021,
+     "sim": 0.655
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5100421558": null,
+  "A5079178505": null,
+  "A5076568562": null
+ },
+ "n_close": 84
+}

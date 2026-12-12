@@ -1,0 +1,1959 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:08:12Z",
+ "settings": {
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+ },
+ "stats": {
+  "searches": 5,
+  "papers_read": 1785,
+  "people_scored": 120,
+  "cost_usd": 0.0093,
+  "seconds": 169.3,
+  "openalex_date": "2026-12-12",
+  "from_cache": false,
+  "network_calls": 48,
+  "cache_hits": 0,
+  "openalex_budget_left_usd": 0.8635,
+  "papers_embedded_now": 1784,
+  "llm_calls": 1,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 7.58,
+   "search": 7.12,
+   "embed_part": 144.82,
+   "works_and_embed": 146.32,
+   "score": 0.01,
+   "entities": 0.64,
+   "seniority": 1.76,
+   "network": 5.83,
+   "why": 0.0
+  },
+  "before_year": 2025,
+  "eval_seconds": 169.36,
+  "pipeline_sha1": "60b0564a98"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Agile Transformation",
+   "query": "Large established organisations increasingly undertake agile transformations to achieve organisational agility, restructuring governance, teams and decision-making to respond quickly to competitive and changing environments.",
+   "papers_found": 50,
+   "n_close": 17,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 17 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "IT Project Selection",
+   "query": "IT project selection and portfolio management determine which information technology investments an organisation funds and delivers, involving prioritisation, decision-making authority and planning cycles in IT governance.",
+   "papers_found": 50,
+   "n_close": 11,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 11 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "IT Funding Models",
+   "query": "Funding approaches for IT work, such as persistent team-based funding versus project-based budgeting, shape how organisations allocate resources and the speed and granularity of investment decisions.",
+   "papers_found": 50,
+   "n_close": 0,
+   "thin": true,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 0 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Digital Subsidiaries",
+   "query": "Incumbent firms launch digital-only subsidiaries in start-up style to pursue digital innovation, operating with different structures and processes than their parent organisations.",
+   "papers_found": 50,
+   "n_close": 0,
+   "thin": true,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 0 close (fit >= 0.4)"
+  },
+  {
+   "id": "a5",
+   "label": "Comparative Case Studies",
+   "query": "Qualitative multiple case studies compare organisational processes across matched firms, using interviews and document analysis to build explanatory frameworks of enabling and inhibiting factors.",
+   "papers_found": 50,
+   "n_close": 12,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 12 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5015723303",
+   "A5018320806",
+   "A5049341740",
+   "A5040645945",
+   "A5002133490",
+   "A5071434028",
+   "A5074979535",
+   "A5087146660",
+   "A5051292012",
+   "A5076436430"
+  ],
+  "a2": [
+   "A5007402927",
+   "A5000249120",
+   "A5054507202",
+   "A5082798123",
+   "A5050156104",
+   "A5109984866",
+   "A5006988411",
+   "A5052579465",
+   "A5063273719",
+   "A5077583908"
+  ],
+  "a3": [],
+  "a4": [],
+  "a5": [
+   "A5021803059",
+   "A5091670616",
+   "A5101516916",
+   "A5036907394",
+   "A5008950629",
+   "A5040115226",
+   "A5112602882",
+   "A5057479350",
+   "A5021674325",
+   "A5002106580"
+  ]
+ },
+ "top_overall": [
+  "A5008950629",
+  "A5021803059",
+  "A5091670616",
+  "A5101516916",
+  "A5036907394",
+  "A5015723303",
+  "A5018320806",
+  "A5040115226",
+  "A5007402927",
+  "A5112602882",
+  "A5049341740",
+  "A5040645945",
+  "A5057479350",
+  "A5002133490",
+  "A5071434028",
+  "A5074979535",
+  "A5000249120",
+  "A5054507202",
+  "A5087146660",
+  "A5051292012"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5008950629",
+    "A5007402927"
+   ],
+   "covers": {
+    "a1": "A5008950629",
+    "a2": "A5007402927",
+    "a5": "A5008950629"
+   },
+   "missing": [
+    "a3",
+    "a4"
+   ]
+  },
+  "reviewer": {
+   "members": [
+    "A5008950629",
+    "A5007402927",
+    "A5021803059",
+    "A5015723303"
+   ],
+   "covers": {
+    "a1": "A5015723303",
+    "a2": "A5007402927",
+    "a5": "A5021803059"
+   },
+   "missing": [
+    "a3",
+    "a4"
+   ],
+   "early_pick": "A5015723303"
+  },
+  "collaborator": {
+   "members": [
+    "A5008950629",
+    "A5007402927"
+   ],
+   "covers": {
+    "a1": "A5008950629",
+    "a2": "A5007402927",
+    "a5": "A5008950629"
+   },
+   "missing": [
+    "a3",
+    "a4"
+   ]
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5002133490",
+    "A5043842266",
+    "A5071434028",
+    "A5074979535",
+    "A5087146660"
+   ],
+   "label": null
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5021803059",
+    "A5036907394",
+    "A5091670616",
+    "A5101516916"
+   ],
+   "label": "EIM - European Institute of Management"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5015723303",
+    "A5018320806",
+    "A5049341740",
+    "A5077195203"
+   ],
+   "label": "Universität Innsbruck"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5050156104",
+    "A5082798123",
+    "A5109984866"
+   ],
+   "label": "Open University of the Netherlands"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5064531344",
+    "A5069633229",
+    "A5104976999"
+   ],
+   "label": "Iscte – Instituto Universitário de Lisboa"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5006988411",
+    "A5052579465",
+    "A5077583908"
+   ],
+   "label": "Mohammed V University"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5008950629",
+    "A5040115226"
+   ],
+   "label": null
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5004475477",
+    "A5007402927"
+   ],
+   "label": "University of Johannesburg"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5057479350",
+    "A5112602882"
+   ],
+   "label": null
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5040645945",
+    "A5076436430"
+   ],
+   "label": null
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5054507202",
+    "A5063273719"
+   ],
+   "label": "Leibniz University Hannover"
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5000249120"
+   ],
+   "label": null
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5051292012"
+   ],
+   "label": null
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5116069825"
+   ],
+   "label": null
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5021674325"
+   ],
+   "label": null
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5002106580"
+   ],
+   "label": null
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5031606872"
+   ],
+   "label": null
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5039234995"
+   ],
+   "label": null
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5002133490",
+   "A5043842266",
+   2
+  ],
+  [
+   "A5002133490",
+   "A5071434028",
+   4
+  ],
+  [
+   "A5002133490",
+   "A5074979535",
+   4
+  ],
+  [
+   "A5002133490",
+   "A5076436430",
+   1
+  ],
+  [
+   "A5002133490",
+   "A5087146660",
+   4
+  ],
+  [
+   "A5004475477",
+   "A5007402927",
+   1
+  ],
+  [
+   "A5006988411",
+   "A5052579465",
+   4
+  ],
+  [
+   "A5006988411",
+   "A5077583908",
+   4
+  ],
+  [
+   "A5008950629",
+   "A5040115226",
+   12
+  ],
+  [
+   "A5015723303",
+   "A5018320806",
+   2
+  ],
+  [
+   "A5015723303",
+   "A5049341740",
+   2
+  ],
+  [
+   "A5015723303",
+   "A5077195203",
+   1
+  ],
+  [
+   "A5018320806",
+   "A5049341740",
+   3
+  ],
+  [
+   "A5018320806",
+   "A5077195203",
+   1
+  ],
+  [
+   "A5021803059",
+   "A5036907394",
+   30
+  ],
+  [
+   "A5021803059",
+   "A5091670616",
+   13
+  ],
+  [
+   "A5021803059",
+   "A5101516916",
+   29
+  ],
+  [
+   "A5036907394",
+   "A5091670616",
+   12
+  ],
+  [
+   "A5036907394",
+   "A5101516916",
+   20
+  ],
+  [
+   "A5040645945",
+   "A5076436430",
+   10
+  ],
+  [
+   "A5043842266",
+   "A5071434028",
+   2
+  ],
+  [
+   "A5043842266",
+   "A5074979535",
+   3
+  ],
+  [
+   "A5043842266",
+   "A5087146660",
+   2
+  ],
+  [
+   "A5049341740",
+   "A5077195203",
+   2
+  ],
+  [
+   "A5050156104",
+   "A5082798123",
+   5
+  ],
+  [
+   "A5050156104",
+   "A5109984866",
+   5
+  ],
+  [
+   "A5052579465",
+   "A5077583908",
+   4
+  ],
+  [
+   "A5054507202",
+   "A5063273719",
+   9
+  ],
+  [
+   "A5057479350",
+   "A5112602882",
+   2
+  ],
+  [
+   "A5064531344",
+   "A5069633229",
+   160
+  ],
+  [
+   "A5064531344",
+   "A5104976999",
+   4
+  ],
+  [
+   "A5069633229",
+   "A5104976999",
+   4
+  ],
+  [
+   "A5071434028",
+   "A5074979535",
+   9
+  ],
+  [
+   "A5071434028",
+   "A5087146660",
+   6
+  ],
+  [
+   "A5074979535",
+   "A5087146660",
+   10
+  ],
+  [
+   "A5082798123",
+   "A5109984866",
+   4
+  ],
+  [
+   "A5091670616",
+   "A5101516916",
+   13
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5021803059",
+   "name": "Daphne Halkias",
+   "institution": "EIM - European Institute of Management",
+   "fit": {
+    "a5": 0.762
+   },
+   "fit_best": 0.762,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 30,
+    "last_author_share": 0.03,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1995, then none until 2001; career counted from 2001"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4212893888",
+     "title": "The Multiple Case Study Design: Methodology and Application for Management Education",
+     "year": 2022,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4212828191",
+     "title": "The Advantage of the Multiple Case Study Design for Management Researchers",
+     "year": 2022,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4367020238",
+     "title": "Multiple Case Study Data Analysis for Doctoral Researchers in Management and Leadership",
+     "year": 2023,
+     "sim": 0.812
+    }
+   ]
+  },
+  {
+   "id": "A5091670616",
+   "name": "Nicholas Harkiolakis",
+   "institution": "Northcentral University",
+   "fit": {
+    "a5": 0.762
+   },
+   "fit_best": 0.762,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 17,
+    "last_author_share": 0.94,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4212893888",
+     "title": "The Multiple Case Study Design: Methodology and Application for Management Education",
+     "year": 2022,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4212828191",
+     "title": "The Advantage of the Multiple Case Study Design for Management Researchers",
+     "year": 2022,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4367020238",
+     "title": "Multiple Case Study Data Analysis for Doctoral Researchers in Management and Leadership",
+     "year": 2023,
+     "sim": 0.812
+    }
+   ]
+  },
+  {
+   "id": "A5101516916",
+   "name": "Michael Neubert",
+   "institution": "EIM - European Institute of Management",
+   "fit": {
+    "a5": 0.762
+   },
+   "fit_best": 0.762,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 23,
+    "last_author_share": 0.35,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2006, then none until 2012; career counted from 2012"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4212893888",
+     "title": "The Multiple Case Study Design: Methodology and Application for Management Education",
+     "year": 2022,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4212828191",
+     "title": "The Advantage of the Multiple Case Study Design for Management Researchers",
+     "year": 2022,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4367020238",
+     "title": "Multiple Case Study Data Analysis for Doctoral Researchers in Management and Leadership",
+     "year": 2023,
+     "sim": 0.812
+    }
+   ]
+  },
+  {
+   "id": "A5036907394",
+   "name": "Paul W. Thurman",
+   "institution": "Columbia University",
+   "fit": {
+    "a5": 0.74
+   },
+   "fit_best": 0.74,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 25,
+    "last_author_share": 0.37,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4212893888",
+     "title": "The Multiple Case Study Design: Methodology and Application for Management Education",
+     "year": 2022,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4212828191",
+     "title": "The Advantage of the Multiple Case Study Design for Management Researchers",
+     "year": 2022,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4213041794",
+     "title": "Writing and Publishing Multiple Case Study Research",
+     "year": 2022,
+     "sim": 0.785
+    }
+   ]
+  },
+  {
+   "id": "A5015723303",
+   "name": "Ferry-Michael Brendgens",
+   "institution": "Universität Innsbruck",
+   "fit": {
+    "a1": 0.694
+   },
+   "fit_best": 0.694,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4323360219",
+     "title": "Scaling organizational agility: key insights from an incumbent firm's agile transformation",
+     "year": 2023,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4286621487",
+     "title": "Accelerating Innovation through Agility: Transforming a Manufacturer’s Product Innovation Department",
+     "year": 2022,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5018320806",
+   "name": "Katja Hutter",
+   "institution": "Universität Innsbruck",
+   "fit": {
+    "a1": 0.658
+   },
+   "fit_best": 0.658,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 15,
+    "last_author_share": 0.52,
+    "supervises": 7,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4323360219",
+     "title": "Scaling organizational agility: key insights from an incumbent firm's agile transformation",
+     "year": 2023,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4286621487",
+     "title": "Accelerating Innovation through Agility: Transforming a Manufacturer’s Product Innovation Department",
+     "year": 2022,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4286667049",
+     "title": "From Transformational to Agile Leadership: What Future Skills it Takes to Act as Agile Leaders",
+     "year": 2022,
+     "sim": 0.758
+    }
+   ]
+  },
+  {
+   "id": "A5008950629",
+   "name": "Anja Danner‐Schröder",
+   "institution": "University of Kaiserslautern",
+   "fit": {
+    "a1": 0.405,
+    "a5": 0.65
+   },
+   "fit_best": 0.65,
+   "aspects_covered": [
+    "a5",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 17,
+    "last_author_share": 0.13,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4367294472",
+     "title": "Qualitative Methoden in der Organisations- und Managementforschung: Ein anwendungsorientierter Leitfaden für Datensammlung und -analyse",
+     "year": 2023,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400112481",
+     "title": "Agile Routines Enabling Efficiency and Flexibility: Demarcating and Integrating Temporal Orientations",
+     "year": 2024,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4367355230",
+     "title": "Literatur",
+     "year": 2023,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
+   "id": "A5040115226",
+   "name": "Gordon Müller‐Seitz",
+   "institution": "Rheinland-Pfälzische Technische Universität Kaiserslautern-Landau",
+   "fit": {
+    "a5": 0.65
+   },
+   "fit_best": 0.65,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 30,
+    "last_author_share": 0.9,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4367294472",
+     "title": "Qualitative Methoden in der Organisations- und Managementforschung: Ein anwendungsorientierter Leitfaden für Datensammlung und -analyse",
+     "year": 2023,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4367355230",
+     "title": "Literatur",
+     "year": 2023,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4367355566",
+     "title": "Glossar",
+     "year": 2023,
+     "sim": 0.778
+    }
+   ]
+  },
+  {
+   "id": "A5007402927",
+   "name": "Wikus Erasmus",
+   "institution": "University of Johannesburg",
+   "fit": {
+    "a2": 0.644
+   },
+   "fit_best": 0.644,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3080661934",
+     "title": "An IT governance framework for IS portfolio management",
+     "year": 2020,
+     "sim": 0.791
+    }
+   ]
+  },
+  {
+   "id": "A5112602882",
+   "name": "Michael J. V. Woolcock",
+   "institution": "World Bank",
+   "fit": {
+    "a5": 0.61
+   },
+   "fit_best": 0.61,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 30,
+    "recent_papers": 26,
+    "last_author_share": 0.93,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4229033008",
+     "title": "Using Case Studies to Enhance the Quality of Explanation and Implementation: Integrating Scholarship and Development Practice",
+     "year": 2022,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4229010476",
+     "title": "Will It Work Here? Using Case Studies to Generate ‘Key Facts’ About Complex Development Programs",
+     "year": 2022,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4229013705",
+     "title": "Using Case Studies for Organizational Learning in Development Agencies",
+     "year": 2022,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5049341740",
+   "name": "Sebastian Peter Gauster",
+   "institution": "Universität Innsbruck",
+   "fit": {
+    "a1": 0.606
+   },
+   "fit_best": 0.606,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 6,
+    "last_author_share": 0.33,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4323360219",
+     "title": "Scaling organizational agility: key insights from an incumbent firm's agile transformation",
+     "year": 2023,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4286621487",
+     "title": "Accelerating Innovation through Agility: Transforming a Manufacturer’s Product Innovation Department",
+     "year": 2022,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385223506",
+     "title": "Hybrid Innovation: Changes in Innovation Amid the Growth of New Work Concepts",
+     "year": 2023,
+     "sim": 0.694
+    }
+   ]
+  },
+  {
+   "id": "A5040645945",
+   "name": "Marius Mikalsen",
+   "institution": "Norwegian University of Science and Technology",
+   "fit": {
+    "a1": 0.578
+   },
+   "fit_best": 0.578,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 12,
+    "last_author_share": 0.26,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3192242932",
+     "title": "Minimum Viable Common Ground: A Case Study of Collaboration Rooms as an Agile Approach to Interdepency Management",
+     "year": 2021,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3032843439",
+     "title": "Large-Scale Agile Transformation: A Case Study of Transforming Business, Development and Operations",
+     "year": 2020,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3196085788",
+     "title": "Using Guilds to Foster Internal Startups in Large Organizations: A Case Study",
+     "year": 2021,
+     "sim": 0.754
+    }
+   ]
+  },
+  {
+   "id": "A5057479350",
+   "name": "Jennifer A. Widner",
+   "institution": "Princeton University",
+   "fit": {
+    "a5": 0.578
+   },
+   "fit_best": 0.578,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1988,
+    "career_years": 36,
+    "recent_papers": 6,
+    "last_author_share": 0.33,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4229033008",
+     "title": "Using Case Studies to Enhance the Quality of Explanation and Implementation: Integrating Scholarship and Development Practice",
+     "year": 2022,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4229075537",
+     "title": "Connecting Case Studies to Policy and Practice: Practical Lessons from Operational Experience",
+     "year": 2022,
+     "sim": 0.761
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4229005268",
+     "title": "The Case for Case Studies: Methods and Applications in International Development",
+     "year": 2022,
+     "sim": 0.735
+    }
+   ]
+  },
+  {
+   "id": "A5002133490",
+   "name": "Diane E. Strode",
+   "institution": "Whitireia New Zealand",
+   "fit": {
+    "a1": 0.566
+   },
+   "fit_best": 0.566,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 8,
+    "last_author_share": 0.38,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4226215923",
+     "title": "Tensions in Organizations Transforming to Agility",
+     "year": 2022,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4398186474",
+     "title": "Challenges to Sustaining Agility: An Exploratory Case Study",
+     "year": 2024,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285814292",
+     "title": "Coordination value in Agile software development: a multiple case study of coordination mechanisms managing dependencies",
+     "year": 2022,
+     "sim": 0.704
+    }
+   ]
+  },
+  {
+   "id": "A5071434028",
+   "name": "Peggy Gregory",
+   "institution": "University of Glasgow",
+   "fit": {
+    "a1": 0.562
+   },
+   "fit_best": 0.562,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 11,
+    "last_author_share": 0.12,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4226215923",
+     "title": "Tensions in Organizations Transforming to Agility",
+     "year": 2022,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4382142199",
+     "title": "Sustaining Agility: Organizational Change, Factors and Theoretical Lenses",
+     "year": 2023,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4226112544",
+     "title": "Roles of Middle Managers in Agile Project Governance",
+     "year": 2022,
+     "sim": 0.716
+    }
+   ]
+  },
+  {
+   "id": "A5074979535",
+   "name": "Helen Sharp",
+   "institution": "University of Liverpool",
+   "fit": {
+    "a1": 0.562
+   },
+   "fit_best": 0.562,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1988,
+    "career_years": 36,
+    "recent_papers": 21,
+    "last_author_share": 0.24,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4226215923",
+     "title": "Tensions in Organizations Transforming to Agility",
+     "year": 2022,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4382142199",
+     "title": "Sustaining Agility: Organizational Change, Factors and Theoretical Lenses",
+     "year": 2023,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4226112544",
+     "title": "Roles of Middle Managers in Agile Project Governance",
+     "year": 2022,
+     "sim": 0.716
+    }
+   ]
+  },
+  {
+   "id": "A5000249120",
+   "name": "Andreas Gadatsch",
+   "institution": "Hochschule Bonn-Rhein-Sieg",
+   "fit": {
+    "a2": 0.561
+   },
+   "fit_best": 0.561,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 30,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4313481879",
+     "title": "IT Portfolio Management: Manage IT Project Selection",
+     "year": 2023,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4313482079",
+     "title": "IT Investment Calculation and Total Cost of Ownership Analysis: IT Standards as a Tool for IT Controlling",
+     "year": 2023,
+     "sim": 0.729
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4313482027",
+     "title": "IT Cost and Activity Accounting (IT-KLR): Numbers for Rational Decisions",
+     "year": 2023,
+     "sim": 0.712
+    }
+   ]
+  },
+  {
+   "id": "A5054507202",
+   "name": "Christin Karrenbauer",
+   "institution": "Leibniz University Hannover",
+   "fit": {
+    "a2": 0.548
+   },
+   "fit_best": 0.548,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3119980950",
+     "title": "Value-Driven IT Project Portfolio Management: Tool-Based Scoring, Selection, and Scheduling",
+     "year": 2020,
+     "sim": 0.78
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4391903389",
+     "title": "IT Project Portfolio Management Tools: Towards Taxonomy-based Archetypes",
+     "year": 2023,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4391151971",
+     "title": "Decision support framework for IT project manager recruitment",
+     "year": 2024,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5087146660",
+   "name": "Leonor Barroca",
+   "institution": "The Open University",
+   "fit": {
+    "a1": 0.546
+   },
+   "fit_best": 0.546,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1992,
+    "career_years": 32,
+    "recent_papers": 6,
+    "last_author_share": 0.4,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4226215923",
+     "title": "Tensions in Organizations Transforming to Agility",
+     "year": 2022,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4382142199",
+     "title": "Sustaining Agility: Organizational Change, Factors and Theoretical Lenses",
+     "year": 2023,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3216292351",
+     "title": "An onboarding model for integrating newcomers into agile project teams",
+     "year": 2021,
+     "sim": 0.696
+    }
+   ]
+  },
+  {
+   "id": "A5051292012",
+   "name": "Dirk Otto Beerbaum",
+   "institution": "Frankfurt School of Finance & Management",
+   "fit": {
+    "a1": 0.542
+   },
+   "fit_best": 0.542,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 23,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4394564217",
+     "title": "Agile Srategy in Non-Holacracy Organisations-the Future Strategic Model?",
+     "year": 2024,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4362500348",
+     "title": "Agile Strategy – Achieving Sustainable Advantage",
+     "year": 2023,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3160944283",
+     "title": "Transforming to Agile Audit: a Case Study Research",
+     "year": 2021,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5082798123",
+   "name": "Ruud Wissenburg",
+   "institution": "Open University of the Netherlands",
+   "fit": {
+    "a2": 0.542
+   },
+   "fit_best": 0.542,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 7,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2015, then none until 2022; career counted from 2022"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W7127222444",
+     "title": "Getting a grip on IT Project Portfolios:Design and validation of an approach for the evaluation of IT project portfolio management",
+     "year": 2024,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4393406222",
+     "title": "Development and Validation of an Approach for Assessing the Risk and Health of IT Project Portfolios",
+     "year": 2023,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4385232313",
+     "title": "Relationships between IT Project Portfolio risk and IT Project Portfolio health",
+     "year": 2023,
+     "sim": 0.762
+    }
+   ]
+  },
+  {
+   "id": "A5076436430",
+   "name": "Nils Brede Moe",
+   "institution": "SINTEF",
+   "fit": {
+    "a1": 0.541
+   },
+   "fit_best": 0.541,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 30,
+    "last_author_share": 0.3,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386251738",
+     "title": "Responding to change over time: A longitudinal case study on changes in coordination mechanisms in large-scale agile",
+     "year": 2023,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4220948412",
+     "title": "A Taxonomy of Inter-Team Coordination Mechanisms in Large-Scale Agile",
+     "year": 2022,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4399152550",
+     "title": "Coordination in Agile Product Areas: A Case Study from a Large FinTech Organization",
+     "year": 2024,
+     "sim": 0.729
+    }
+   ]
+  },
+  {
+   "id": "A5050156104",
+   "name": "RJ Rob Kusters",
+   "institution": "Open University of the Netherlands",
+   "fit": {
+    "a2": 0.516
+   },
+   "fit_best": 0.516,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1983,
+    "career_years": 41,
+    "recent_papers": 14,
+    "last_author_share": 0.62,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4393406222",
+     "title": "Development and Validation of an Approach for Assessing the Risk and Health of IT Project Portfolios",
+     "year": 2023,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4385232313",
+     "title": "Relationships between IT Project Portfolio risk and IT Project Portfolio health",
+     "year": 2023,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4379983870",
+     "title": "IT Project Portfolio Risks: development and validation of a reference model",
+     "year": 2022,
+     "sim": 0.742
+    }
+   ]
+  },
+  {
+   "id": "A5109984866",
+   "name": "Harry Martin",
+   "institution": "Open University of the Netherlands",
+   "fit": {
+    "a2": 0.489
+   },
+   "fit_best": 0.489,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1992,
+    "career_years": 32,
+    "recent_papers": 4,
+    "last_author_share": 0.71,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4393406222",
+     "title": "Development and Validation of an Approach for Assessing the Risk and Health of IT Project Portfolios",
+     "year": 2023,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4379983870",
+     "title": "IT Project Portfolio Risks: development and validation of a reference model",
+     "year": 2022,
+     "sim": 0.742
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4367155880",
+     "title": "IT Project Portfolio Management: Development and Validation of a Reference Model",
+     "year": 2023,
+     "sim": 0.737
+    }
+   ]
+  },
+  {
+   "id": "A5006988411",
+   "name": "Mohammed Abdou Janati Idrissi",
+   "institution": "Mohammed V University",
+   "fit": {
+    "a2": 0.421
+   },
+   "fit_best": 0.421,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 8,
+    "last_author_share": 0.52,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1999, then none until 2010; career counted from 2010"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4403447657",
+     "title": "A Fuzzy AHP-based Methodology for IS/IT Project Portfolio Prioritization: a PMO Case Study",
+     "year": 2024,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4402126617",
+     "title": "Towards a Methodological Approach for Intelligent IS/IT Project Portfolio Dashboard",
+     "year": 2024,
+     "sim": 0.725
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4399621146",
+     "title": "A PRISMA Systematic Review for Intelligent IS/IT Project Portfolio Dashboard from the Value, Prioritization and Risk Perspectives",
+     "year": 2024,
+     "sim": 0.716
+    }
+   ]
+  },
+  {
+   "id": "A5052579465",
+   "name": "Anass Zaidouni",
+   "institution": "Mohammed V University",
+   "fit": {
+    "a2": 0.421
+   },
+   "fit_best": 0.421,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4403447657",
+     "title": "A Fuzzy AHP-based Methodology for IS/IT Project Portfolio Prioritization: a PMO Case Study",
+     "year": 2024,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4402126617",
+     "title": "Towards a Methodological Approach for Intelligent IS/IT Project Portfolio Dashboard",
+     "year": 2024,
+     "sim": 0.725
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4399621146",
+     "title": "A PRISMA Systematic Review for Intelligent IS/IT Project Portfolio Dashboard from the Value, Prioritization and Risk Perspectives",
+     "year": 2024,
+     "sim": 0.716
+    }
+   ]
+  },
+  {
+   "id": "A5063273719",
+   "name": "Michael Hans Breitner",
+   "institution": "Leibniz University Hannover",
+   "fit": {
+    "a2": 0.421
+   },
+   "fit_best": 0.421,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1993,
+    "career_years": 31,
+    "recent_papers": 30,
+    "last_author_share": 0.62,
+    "supervises": 10,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4391903389",
+     "title": "IT Project Portfolio Management Tools: Towards Taxonomy-based Archetypes",
+     "year": 2023,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4391151971",
+     "title": "Decision support framework for IT project manager recruitment",
+     "year": 2024,
+     "sim": 0.748
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4379386929",
+     "title": "Digital Transformation in Back-Offices of German Insurance Companies",
+     "year": 2023,
+     "sim": 0.66
+    }
+   ]
+  },
+  {
+   "id": "A5077583908",
+   "name": "Adil Bellabdaoui",
+   "institution": "Mohammed V University",
+   "fit": {
+    "a2": 0.421
+   },
+   "fit_best": 0.421,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 17,
+    "last_author_share": 0.96,
+    "supervises": 7,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2005, then none until 2013; career counted from 2013"
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4403447657",
+     "title": "A Fuzzy AHP-based Methodology for IS/IT Project Portfolio Prioritization: a PMO Case Study",
+     "year": 2024,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4402126617",
+     "title": "Towards a Methodological Approach for Intelligent IS/IT Project Portfolio Dashboard",
+     "year": 2024,
+     "sim": 0.725
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4399621146",
+     "title": "A PRISMA Systematic Review for Intelligent IS/IT Project Portfolio Dashboard from the Value, Prioritization and Risk Perspectives",
+     "year": 2024,
+     "sim": 0.716
+    }
+   ]
+  },
+  {
+   "id": "A5021674325",
+   "name": "Adil Cherkaoui",
+   "institution": "University of Hassan II Casablanca",
+   "fit": {
+    "a5": 0.414
+   },
+   "fit_best": 0.414,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 13,
+    "last_author_share": 0.23,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4401885923",
+     "title": "Case Study Methodology in Business Management: A Systematic Review",
+     "year": 2024,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W7128591061",
+     "title": "Enablers, Obstacles, and Business Impacts of Responsible Sourcing Practices: A Systematic Literature Review.",
+     "year": 2023,
+     "sim": 0.706
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4288069514",
+     "title": "Contribution à l’étude d’impact des pratiques RSE des entreprises au Maroc : vers une création de valeur durable et partagée – Cas de l’OCP",
+     "year": 2022,
+     "sim": 0.704
+    }
+   ]
+  },
+  {
+   "id": "A5002106580",
+   "name": "Angelo Cavallo",
+   "institution": "ETH Zurich",
+   "fit": {
+    "a5": 0.411
+   },
+   "fit_best": 0.411,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 20,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3112870182",
+     "title": "Opening up to startup collaborations: open business models and value co-creation in SMEs",
+     "year": 2021,
+     "sim": 0.734
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3003589604",
+     "title": "Business Model Adaptation: Evidence of Lean Experimentation in Digital Startups",
+     "year": 2020,
+     "sim": 0.733
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4387053808",
+     "title": "Tapping into Digital Technologies in Corporate Entrepreneurship: an Exploratory Multiple Case Study",
+     "year": 2023,
+     "sim": 0.731
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5117548485": null,
+  "A5101677654": null,
+  "A5062173109": null,
+  "A5060260973": null
+ },
+ "n_close": 39
+}

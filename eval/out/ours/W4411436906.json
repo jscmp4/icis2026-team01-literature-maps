@@ -1,0 +1,3285 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:38:28Z",
+ "settings": {
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+ },
+ "stats": {
+  "searches": 5,
+  "papers_read": 1910,
+  "people_scored": 120,
+  "cost_usd": 0.0107,
+  "seconds": 185.0,
+  "openalex_date": "2026-12-12",
+  "from_cache": false,
+  "network_calls": 62,
+  "cache_hits": 8,
+  "openalex_budget_left_usd": 0.1947,
+  "papers_embedded_now": 1538,
+  "llm_calls": 15,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 9.01,
+   "search": 5.96,
+   "embed_part": 164.21,
+   "works_and_embed": 165.69,
+   "score": 0.05,
+   "entities": 1.28,
+   "seniority": 2.91,
+   "network": 0.05,
+   "why": 0.02
+  },
+  "before_year": 2025,
+  "eval_seconds": 185.05,
+  "pipeline_sha1": "cc39976a95"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "IT Resource Sharing",
+   "query": "This study examines IT resource relatedness in multi-business firms, analyzing how sharing IT infrastructure, applications, and data across business units creates synergies or constraints compared with business-unit-specific IT choices.",
+   "papers_found": 50,
+   "n_close": 63,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 63 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "Business Unit Agility",
+   "query": "Organizational agility reflects a business unit's capacity to sense and respond rapidly to market changes. We investigate the antecedents of business unit agility and how resource deployment choices enable or impede it.",
+   "papers_found": 50,
+   "n_close": 67,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 67 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "IT Governance",
+   "query": "IT governance concerns the allocation of IT decision rights between corporate headquarters and business units, balancing centralization and standardization against local autonomy, IT optionality, and duplication costs.",
+   "papers_found": 50,
+   "n_close": 0,
+   "thin": true,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 0 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Complementarity Theory",
+   "query": "Drawing on the theory of complementarities, we examine systems of complements in which the joint effects of interrelated resources differ from their marginal effects, testing for supermodularity in organizational performance outcomes.",
+   "papers_found": 50,
+   "n_close": 68,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 68 close (fit >= 0.4)"
+  },
+  {
+   "id": "a5",
+   "label": "Mixed Methods Research",
+   "query": "We combine a quantitative survey of organizations with follow-up qualitative interviews with senior IT executives, using sequential mixed-methods design to corroborate and extend statistical findings in information systems research.",
+   "papers_found": 50,
+   "n_close": 57,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 57 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5023121847",
+   "A5009684790",
+   "A5014756779",
+   "A5089265601",
+   "A5060520833",
+   "A5081663247",
+   "A5056614332",
+   "A5110834966",
+   "A5000249120",
+   "A5011253866"
+  ],
+  "a2": [
+   "A5087270942",
+   "A5116837079",
+   "A5097580429",
+   "A5006410439",
+   "A5035278099",
+   "A5076568562",
+   "A5078065670",
+   "A5081663247",
+   "A5103004420",
+   "A5019548704"
+  ],
+  "a3": [],
+  "a4": [
+   "A5013531560",
+   "A5109301691",
+   "A5033488971",
+   "A5052166610",
+   "A5035216827",
+   "A5000413474",
+   "A5049538320",
+   "A5029601966",
+   "A5007221717",
+   "A5015229933"
+  ],
+  "a5": [
+   "A5016523064",
+   "A5021840711",
+   "A5080275748",
+   "A5032379036",
+   "A5113580354",
+   "A5023121847",
+   "A5045871781",
+   "A5047790917",
+   "A5054212736",
+   "A5082199953"
+  ]
+ },
+ "top_overall": [
+  "A5081663247",
+  "A5023121847",
+  "A5060520833",
+  "A5009684790",
+  "A5014756779",
+  "A5089265601",
+  "A5076568562",
+  "A5078065670",
+  "A5110834966",
+  "A5019548704",
+  "A5006410439",
+  "A5067513315",
+  "A5063350276",
+  "A5035216827",
+  "A5056614332",
+  "A5100772793",
+  "A5066980618",
+  "A5011253866",
+  "A5011035488",
+  "A5024381261"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5081663247"
+   ],
+   "covers": {
+    "a1": "A5081663247",
+    "a2": "A5081663247",
+    "a4": "A5081663247",
+    "a5": "A5081663247"
+   },
+   "missing": [
+    "a3"
+   ]
+  },
+  "reviewer": {
+   "members": [
+    "A5081663247",
+    "A5023121847",
+    "A5060520833",
+    "A5006410439"
+   ],
+   "covers": {
+    "a1": "A5023121847",
+    "a2": "A5006410439",
+    "a4": "A5081663247",
+    "a5": "A5023121847"
+   },
+   "missing": [
+    "a3"
+   ],
+   "early_pick": "A5006410439"
+  },
+  "collaborator": {
+   "members": [
+    "A5081663247"
+   ],
+   "covers": {
+    "a1": "A5081663247",
+    "a2": "A5081663247",
+    "a4": "A5081663247",
+    "a5": "A5081663247"
+   },
+   "missing": [
+    "a3"
+   ]
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5008814691",
+    "A5029601966",
+    "A5049538320",
+    "A5100772793",
+    "A5101124135",
+    "A5109192970",
+    "A5110834966"
+   ],
+   "label": null
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5011035488",
+    "A5011253866",
+    "A5023121847",
+    "A5066980618"
+   ],
+   "label": "University of Göttingen"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5009684790",
+    "A5014756779",
+    "A5060520833",
+    "A5089265601"
+   ],
+   "label": null
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5006410439",
+    "A5063350276",
+    "A5076568562",
+    "A5078065670"
+   ],
+   "label": "University of Science and Technology of China"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5061280051",
+    "A5063349066",
+    "A5074347807",
+    "A5089487276"
+   ],
+   "label": null
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5000413474",
+    "A5033488971",
+    "A5037711258",
+    "A5056224127"
+   ],
+   "label": "Binghamton University"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5004626627",
+    "A5007221717",
+    "A5035216827",
+    "A5047360486"
+   ],
+   "label": null
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5035418081",
+    "A5048139020",
+    "A5076056982",
+    "A5084671818"
+   ],
+   "label": null
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5013531560",
+    "A5052166610",
+    "A5109301691"
+   ],
+   "label": null
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5019548704",
+    "A5044511094",
+    "A5065852830"
+   ],
+   "label": null
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5008897549",
+    "A5017873450",
+    "A5109229135"
+   ],
+   "label": "University of Antwerp"
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5016523064",
+    "A5045871781",
+    "A5080275748"
+   ],
+   "label": "University of Bamberg"
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5015229933",
+    "A5019396845",
+    "A5073033406"
+   ],
+   "label": "University of St.Gallen"
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5004260577",
+    "A5034936693",
+    "A5112266815"
+   ],
+   "label": "National Institute of Technology Tiruchirappalli"
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5025043236",
+    "A5050889652",
+    "A5080476317"
+   ],
+   "label": "Universidad de las Américas Puebla"
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5047790917",
+    "A5054212736",
+    "A5060714896"
+   ],
+   "label": "University of Worcester"
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5024381261",
+    "A5055577023",
+    "A5077771456"
+   ],
+   "label": "University of Beira Interior"
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5097580429",
+    "A5103004420"
+   ],
+   "label": null
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5067513315",
+    "A5081663247"
+   ],
+   "label": null
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5010621091",
+    "A5056614332"
+   ],
+   "label": "University of Passau"
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5026460950",
+    "A5067206863"
+   ],
+   "label": "Obuda University"
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5112827815",
+    "A5113580354"
+   ],
+   "label": null
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5030089382",
+    "A5040779638"
+   ],
+   "label": null
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5065356872",
+    "A5101927276"
+   ],
+   "label": null
+  },
+  {
+   "id": 25,
+   "members": [
+    "A5022984247",
+    "A5053528043"
+   ],
+   "label": null
+  },
+  {
+   "id": 26,
+   "members": [
+    "A5007984229",
+    "A5060422217"
+   ],
+   "label": null
+  },
+  {
+   "id": 27,
+   "members": [
+    "A5009706429",
+    "A5076178665"
+   ],
+   "label": null
+  },
+  {
+   "id": 28,
+   "members": [
+    "A5045966932",
+    "A5082199953"
+   ],
+   "label": "HEC Montréal"
+  },
+  {
+   "id": 29,
+   "members": [
+    "A5028201345",
+    "A5072505908"
+   ],
+   "label": "Thammasat University"
+  },
+  {
+   "id": 30,
+   "members": [
+    "A5032949375",
+    "A5066202252"
+   ],
+   "label": null
+  },
+  {
+   "id": 31,
+   "members": [
+    "A5001627003",
+    "A5086322326"
+   ],
+   "label": null
+  },
+  {
+   "id": 32,
+   "members": [
+    "A5087270942"
+   ],
+   "label": null
+  },
+  {
+   "id": 33,
+   "members": [
+    "A5116837079"
+   ],
+   "label": null
+  },
+  {
+   "id": 34,
+   "members": [
+    "A5035278099"
+   ],
+   "label": null
+  },
+  {
+   "id": 35,
+   "members": [
+    "A5021840711"
+   ],
+   "label": null
+  },
+  {
+   "id": 36,
+   "members": [
+    "A5017845977"
+   ],
+   "label": null
+  },
+  {
+   "id": 37,
+   "members": [
+    "A5000249120"
+   ],
+   "label": null
+  },
+  {
+   "id": 38,
+   "members": [
+    "A5032379036"
+   ],
+   "label": null
+  },
+  {
+   "id": 39,
+   "members": [
+    "A5059173371"
+   ],
+   "label": null
+  },
+  {
+   "id": 40,
+   "members": [
+    "A5022537469"
+   ],
+   "label": null
+  },
+  {
+   "id": 41,
+   "members": [
+    "A5071666321"
+   ],
+   "label": null
+  },
+  {
+   "id": 42,
+   "members": [
+    "A5051322349"
+   ],
+   "label": null
+  },
+  {
+   "id": 43,
+   "members": [
+    "A5072117345"
+   ],
+   "label": null
+  },
+  {
+   "id": 44,
+   "members": [
+    "A5018742726"
+   ],
+   "label": null
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5000413474",
+   "A5033488971",
+   9
+  ],
+  [
+   "A5000413474",
+   "A5037711258",
+   8
+  ],
+  [
+   "A5000413474",
+   "A5056224127",
+   3
+  ],
+  [
+   "A5001627003",
+   "A5086322326",
+   1
+  ],
+  [
+   "A5004260577",
+   "A5034936693",
+   4
+  ],
+  [
+   "A5004260577",
+   "A5112266815",
+   5
+  ],
+  [
+   "A5004626627",
+   "A5007221717",
+   4
+  ],
+  [
+   "A5004626627",
+   "A5035216827",
+   3
+  ],
+  [
+   "A5004626627",
+   "A5047360486",
+   4
+  ],
+  [
+   "A5006410439",
+   "A5063350276",
+   1
+  ],
+  [
+   "A5006410439",
+   "A5076568562",
+   3
+  ],
+  [
+   "A5006410439",
+   "A5078065670",
+   4
+  ],
+  [
+   "A5007221717",
+   "A5035216827",
+   3
+  ],
+  [
+   "A5007221717",
+   "A5047360486",
+   6
+  ],
+  [
+   "A5007984229",
+   "A5060422217",
+   1
+  ],
+  [
+   "A5008814691",
+   "A5029601966",
+   1
+  ],
+  [
+   "A5008897549",
+   "A5017873450",
+   15
+  ],
+  [
+   "A5008897549",
+   "A5109229135",
+   3
+  ],
+  [
+   "A5009684790",
+   "A5014756779",
+   6
+  ],
+  [
+   "A5009684790",
+   "A5060520833",
+   3
+  ],
+  [
+   "A5009684790",
+   "A5089265601",
+   6
+  ],
+  [
+   "A5009706429",
+   "A5076178665",
+   5
+  ],
+  [
+   "A5010621091",
+   "A5056614332",
+   6
+  ],
+  [
+   "A5011035488",
+   "A5011253866",
+   4
+  ],
+  [
+   "A5011035488",
+   "A5023121847",
+   1
+  ],
+  [
+   "A5011035488",
+   "A5066980618",
+   2
+  ],
+  [
+   "A5011253866",
+   "A5023121847",
+   2
+  ],
+  [
+   "A5011253866",
+   "A5066980618",
+   8
+  ],
+  [
+   "A5013531560",
+   "A5052166610",
+   4
+  ],
+  [
+   "A5013531560",
+   "A5109301691",
+   5
+  ],
+  [
+   "A5014756779",
+   "A5060520833",
+   3
+  ],
+  [
+   "A5014756779",
+   "A5089265601",
+   6
+  ],
+  [
+   "A5015229933",
+   "A5019396845",
+   2
+  ],
+  [
+   "A5015229933",
+   "A5073033406",
+   2
+  ],
+  [
+   "A5016523064",
+   "A5045871781",
+   16
+  ],
+  [
+   "A5016523064",
+   "A5047360486",
+   1
+  ],
+  [
+   "A5016523064",
+   "A5080275748",
+   51
+  ],
+  [
+   "A5017873450",
+   "A5109229135",
+   5
+  ],
+  [
+   "A5019396845",
+   "A5073033406",
+   5
+  ],
+  [
+   "A5019548704",
+   "A5044511094",
+   1
+  ],
+  [
+   "A5019548704",
+   "A5065852830",
+   1
+  ],
+  [
+   "A5022984247",
+   "A5053528043",
+   3
+  ],
+  [
+   "A5023121847",
+   "A5066980618",
+   2
+  ],
+  [
+   "A5024381261",
+   "A5055577023",
+   1
+  ],
+  [
+   "A5024381261",
+   "A5077771456",
+   43
+  ],
+  [
+   "A5025043236",
+   "A5050889652",
+   5
+  ],
+  [
+   "A5025043236",
+   "A5080476317",
+   8
+  ],
+  [
+   "A5026460950",
+   "A5067206863",
+   47
+  ],
+  [
+   "A5028201345",
+   "A5072505908",
+   3
+  ],
+  [
+   "A5029601966",
+   "A5100772793",
+   1
+  ],
+  [
+   "A5030089382",
+   "A5040779638",
+   1
+  ],
+  [
+   "A5032949375",
+   "A5066202252",
+   6
+  ],
+  [
+   "A5033488971",
+   "A5037711258",
+   8
+  ],
+  [
+   "A5033488971",
+   "A5056224127",
+   3
+  ],
+  [
+   "A5034936693",
+   "A5112266815",
+   2
+  ],
+  [
+   "A5035216827",
+   "A5047360486",
+   5
+  ],
+  [
+   "A5035418081",
+   "A5048139020",
+   11
+  ],
+  [
+   "A5035418081",
+   "A5076056982",
+   3
+  ],
+  [
+   "A5035418081",
+   "A5084671818",
+   10
+  ],
+  [
+   "A5037711258",
+   "A5056224127",
+   1
+  ],
+  [
+   "A5044511094",
+   "A5065852830",
+   1
+  ],
+  [
+   "A5045871781",
+   "A5080275748",
+   13
+  ],
+  [
+   "A5045966932",
+   "A5082199953",
+   1
+  ],
+  [
+   "A5047790917",
+   "A5054212736",
+   5
+  ],
+  [
+   "A5047790917",
+   "A5060714896",
+   2
+  ],
+  [
+   "A5048139020",
+   "A5076056982",
+   11
+  ],
+  [
+   "A5048139020",
+   "A5084671818",
+   10
+  ],
+  [
+   "A5049538320",
+   "A5100772793",
+   2
+  ],
+  [
+   "A5049538320",
+   "A5101124135",
+   1
+  ],
+  [
+   "A5049538320",
+   "A5109192970",
+   3
+  ],
+  [
+   "A5049538320",
+   "A5110834966",
+   1
+  ],
+  [
+   "A5050889652",
+   "A5080476317",
+   5
+  ],
+  [
+   "A5052166610",
+   "A5109301691",
+   11
+  ],
+  [
+   "A5054212736",
+   "A5060714896",
+   2
+  ],
+  [
+   "A5055577023",
+   "A5077771456",
+   1
+  ],
+  [
+   "A5060520833",
+   "A5089265601",
+   3
+  ],
+  [
+   "A5061280051",
+   "A5063349066",
+   1
+  ],
+  [
+   "A5061280051",
+   "A5074347807",
+   1
+  ],
+  [
+   "A5061280051",
+   "A5089487276",
+   1
+  ],
+  [
+   "A5063349066",
+   "A5074347807",
+   1
+  ],
+  [
+   "A5063349066",
+   "A5089487276",
+   4
+  ],
+  [
+   "A5063350276",
+   "A5076568562",
+   5
+  ],
+  [
+   "A5063350276",
+   "A5078065670",
+   5
+  ],
+  [
+   "A5065356872",
+   "A5101927276",
+   1
+  ],
+  [
+   "A5067513315",
+   "A5081663247",
+   1
+  ],
+  [
+   "A5074347807",
+   "A5089487276",
+   1
+  ],
+  [
+   "A5076056982",
+   "A5084671818",
+   2
+  ],
+  [
+   "A5076568562",
+   "A5078065670",
+   15
+  ],
+  [
+   "A5097580429",
+   "A5103004420",
+   1
+  ],
+  [
+   "A5100772793",
+   "A5101124135",
+   1
+  ],
+  [
+   "A5100772793",
+   "A5109192970",
+   1
+  ],
+  [
+   "A5100772793",
+   "A5110834966",
+   1
+  ],
+  [
+   "A5101124135",
+   "A5109192970",
+   1
+  ],
+  [
+   "A5101124135",
+   "A5110834966",
+   1
+  ],
+  [
+   "A5109192970",
+   "A5110834966",
+   1
+  ],
+  [
+   "A5112827815",
+   "A5113580354",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5023121847",
+   "name": "Markus Mandrella",
+   "institution": "University of Göttingen",
+   "fit": {
+    "a1": 0.957,
+    "a2": 0.562,
+    "a4": 0.603,
+    "a5": 0.555
+   },
+   "fit_best": 0.957,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a2",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3021063559",
+     "title": "\"Synthesizing and Integrating Research on IT-Based Value Cocreation: A Meta-Analysis \"",
+     "year": 2020,
+     "sim": 0.88
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3121792700",
+     "title": "Co-creating business value through IT-business operational alignment in inter-organisational relationships: empirical evidence from regional networks",
+     "year": 2021,
+     "sim": 0.771
+    }
+   ]
+  },
+  {
+   "id": "A5087270942",
+   "name": "Anna‐Theresa Walter",
+   "institution": "Technische Universität Dresden",
+   "fit": {
+    "a2": 0.915
+   },
+   "fit_best": 0.915,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 32,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3016293050",
+     "title": "Organizational agility: ill-defined and somewhat confusing? A systematic literature review and conceptualization",
+     "year": 2020,
+     "sim": 0.859
+    }
+   ]
+  },
+  {
+   "id": "A5116837079",
+   "name": "Gerald Draht",
+   "institution": null,
+   "fit": {
+    "a1": 0.47,
+    "a2": 0.881
+   },
+   "fit_best": 0.881,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 0,
+    "recent_papers": 11,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 33,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4408942560",
+     "title": "3.Business Agility als unternehmensweite Transformation",
+     "year": 2024,
+     "sim": 0.863
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4408942685",
+     "title": "2.Lösungsansätze zur Steigerung der Business Agility",
+     "year": 2024,
+     "sim": 0.755
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4408942471",
+     "title": "1. Business Agility",
+     "year": 2024,
+     "sim": 0.826
+    }
+   ]
+  },
+  {
+   "id": "A5097580429",
+   "name": "Aakanksha Katatria",
+   "institution": "Malaviya National Institute of Technology Jaipur",
+   "fit": {
+    "a1": 0.426,
+    "a2": 0.868
+   },
+   "fit_best": 0.868,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 0,
+    "recent_papers": 1,
+    "last_author_share": 1.0,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4392162851",
+     "title": "Organization agility: a literature review and research agenda",
+     "year": 2024,
+     "sim": 0.847
+    }
+   ]
+  },
+  {
+   "id": "A5009684790",
+   "name": "Tim R. Coltman",
+   "institution": "University of Waikato",
+   "fit": {
+    "a1": 0.866,
+    "a2": 0.726,
+    "a4": 0.589,
+    "a5": 0.448
+   },
+   "fit_best": 0.866,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a4",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 6,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3004589344",
+     "title": "Digital Infrastructure, Business Unit Competitiveness, and Firm Performance Growth: The Moderating Effects of Business Unit IT Autonomy",
+     "year": 2020,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4220652549",
+     "title": "Conditional paths to business unit agility: corporate IT platforms and the moderating role of business unit IT autonomy",
+     "year": 2022,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3082289394",
+     "title": "Aligning the IT portfolio with business strategy: Evidence for complementarity of corporate and business unit alignment",
+     "year": 2020,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5014756779",
+   "name": "Paul P. Tallon",
+   "institution": "Loyola University Maryland",
+   "fit": {
+    "a1": 0.866,
+    "a2": 0.726,
+    "a4": 0.589,
+    "a5": 0.448
+   },
+   "fit_best": 0.866,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a4",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 29,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3004589344",
+     "title": "Digital Infrastructure, Business Unit Competitiveness, and Firm Performance Growth: The Moderating Effects of Business Unit IT Autonomy",
+     "year": 2020,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4220652549",
+     "title": "Conditional paths to business unit agility: corporate IT platforms and the moderating role of business unit IT autonomy",
+     "year": 2022,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3082289394",
+     "title": "Aligning the IT portfolio with business strategy: Evidence for complementarity of corporate and business unit alignment",
+     "year": 2020,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5089265601",
+   "name": "Magno Queiroz",
+   "institution": "Florida Atlantic University",
+   "fit": {
+    "a1": 0.866,
+    "a2": 0.726,
+    "a4": 0.589,
+    "a5": 0.448
+   },
+   "fit_best": 0.866,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a4",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3004589344",
+     "title": "Digital Infrastructure, Business Unit Competitiveness, and Firm Performance Growth: The Moderating Effects of Business Unit IT Autonomy",
+     "year": 2020,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4220652549",
+     "title": "Conditional paths to business unit agility: corporate IT platforms and the moderating role of business unit IT autonomy",
+     "year": 2022,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3082289394",
+     "title": "Aligning the IT portfolio with business strategy: Evidence for complementarity of corporate and business unit alignment",
+     "year": 2020,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5006410439",
+   "name": "Mengru Zhang",
+   "institution": "Jiangnan University",
+   "fit": {
+    "a1": 0.543,
+    "a2": 0.854,
+    "a4": 0.54,
+    "a5": 0.426
+   },
+   "fit_best": 0.854,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a4",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 7,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4226454780",
+     "title": "Managerial ties: How much do they matter for organizational agility?",
+     "year": 2022,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4214675581",
+     "title": "Data analytics capability and servitization: the moderated mediation role of bricolage and innovation orientation",
+     "year": 2022,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4321488432",
+     "title": "How Do Goal Orientations Affect Organizational Agility? The Mediating Effects of Ambidextrous Operational Capabilities",
+     "year": 2023,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5035278099",
+   "name": "Janina Weingarth",
+   "institution": "University of Cologne",
+   "fit": {
+    "a1": 0.526,
+    "a2": 0.842,
+    "a5": 0.423
+   },
+   "fit_best": 0.842,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 0,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 34,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3147228407",
+     "title": "A Three-Pronged View on Organizational Agility",
+     "year": 2021,
+     "sim": 0.883
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3026277006",
+     "title": "EXPLORING ALIGNMENT PRACTICES IN DIGITAL TRANSFORMATION: A DYNAMIC CAPABILITIES PERSPECTIVE",
+     "year": 2020,
+     "sim": 0.754
+    }
+   ]
+  },
+  {
+   "id": "A5076568562",
+   "name": "Hefu Liu",
+   "institution": "University of Science and Technology of China",
+   "fit": {
+    "a1": 0.625,
+    "a2": 0.836,
+    "a4": 0.553,
+    "a5": 0.494
+   },
+   "fit_best": 0.836,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a4",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 30,
+    "last_author_share": 0.3,
+    "supervises": 7,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4226454780",
+     "title": "Managerial ties: How much do they matter for organizational agility?",
+     "year": 2022,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396585194",
+     "title": "Linking information technology use with corporate entrepreneurship: The mediation role of openness to external knowledge",
+     "year": 2024,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4388513723",
+     "title": "Influences of omnichannel integration and value congruence on customer patronage: the flow theory perspective",
+     "year": 2023,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5060520833",
+   "name": "Rajeev Sharma",
+   "institution": "Deakin University",
+   "fit": {
+    "a1": 0.832,
+    "a2": 0.716,
+    "a4": 0.613,
+    "a5": 0.484
+   },
+   "fit_best": 0.832,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a4",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 16,
+    "last_author_share": 0.56,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 1983-1986, then none until 1996; career counted from 1996"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3004589344",
+     "title": "Digital Infrastructure, Business Unit Competitiveness, and Firm Performance Growth: The Moderating Effects of Business Unit IT Autonomy",
+     "year": 2020,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4220652549",
+     "title": "Conditional paths to business unit agility: corporate IT platforms and the moderating role of business unit IT autonomy",
+     "year": 2022,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3082289394",
+     "title": "Aligning the IT portfolio with business strategy: Evidence for complementarity of corporate and business unit alignment",
+     "year": 2020,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5078065670",
+   "name": "Meng Chen",
+   "institution": "University of Science and Technology of China",
+   "fit": {
+    "a1": 0.631,
+    "a2": 0.816,
+    "a4": 0.551,
+    "a5": 0.494
+   },
+   "fit_best": 0.816,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a4",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 24,
+    "last_author_share": 0.21,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1995, then none until 2002; career counted from 2002"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4226454780",
+     "title": "Managerial ties: How much do they matter for organizational agility?",
+     "year": 2022,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396585194",
+     "title": "Linking information technology use with corporate entrepreneurship: The mediation role of openness to external knowledge",
+     "year": 2024,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4297121354",
+     "title": "Do more concentrated supplier portfolios benefit firm innovation? The moderating roles of financial slack and growth opportunities",
+     "year": 2022,
+     "sim": 0.769
+    }
+   ]
+  },
+  {
+   "id": "A5081663247",
+   "name": "Alain Pinsonneault",
+   "institution": "McGill University",
+   "fit": {
+    "a1": 0.785,
+    "a2": 0.812,
+    "a4": 0.617,
+    "a5": 0.47
+   },
+   "fit_best": 0.812,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a4",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1989,
+    "career_years": 35,
+    "recent_papers": 14,
+    "last_author_share": 0.7,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4206951197",
+     "title": "Digital-enabled strategic agility: it’s time we examine the sensing of weak signals",
+     "year": 2022,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3045886692",
+     "title": "The Effect of IT Resource Orchestration on Strategic Behaviors",
+     "year": 2020,
+     "sim": 0.838
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4371784807",
+     "title": "Does IT Matter to Acquisitions? The Impacts of IT Distance on Post-Acquisition Performance",
+     "year": 2022,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5103004420",
+   "name": "Jyoti Motwani",
+   "institution": "Manipal University Jaipur",
+   "fit": {
+    "a1": 0.415,
+    "a2": 0.805
+   },
+   "fit_best": 0.805,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2015, then none until 2022; career counted from 2022"
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4321447229",
+     "title": "Organisation agility: a literature review and proposed conceptual framework",
+     "year": 2023,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4392162851",
+     "title": "Organization agility: a literature review and research agenda",
+     "year": 2024,
+     "sim": 0.736
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4309048013",
+     "title": "Innovation Leadership: Understanding Its Potential for Adoption of Big Data Analytics in Healthcare Organizations",
+     "year": 2022,
+     "sim": 0.731
+    }
+   ]
+  },
+  {
+   "id": "A5013531560",
+   "name": "Somayeh Alibakhshi",
+   "institution": "Armed Forces Hospital Southern Region",
+   "fit": {
+    "a1": 0.488,
+    "a2": 0.578,
+    "a4": 0.804
+   },
+   "fit_best": 0.804,
+   "aspects_covered": [
+    "a4",
+    "a2",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 2,
+    "last_author_share": 0.8,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4379389110",
+     "title": "From a rugged to a smooth supply chain performance landscape: a complementarity perspective",
+     "year": 2023,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3133953225",
+     "title": "Examining the synergistic effect of supply chain agility, adaptability and alignment: a complementarity perspective",
+     "year": 2021,
+     "sim": 0.786
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400649057",
+     "title": "Exploring the supply chain ambidexterity: a multilevel micro-foundational perspective",
+     "year": 2024,
+     "sim": 0.738
+    }
+   ]
+  },
+  {
+   "id": "A5109301691",
+   "name": "Javad Feizabadi",
+   "institution": "University of Manitoba",
+   "fit": {
+    "a1": 0.494,
+    "a2": 0.578,
+    "a4": 0.804
+   },
+   "fit_best": 0.804,
+   "aspects_covered": [
+    "a4",
+    "a2",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 7,
+    "last_author_share": 0.08,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4379389110",
+     "title": "From a rugged to a smooth supply chain performance landscape: a complementarity perspective",
+     "year": 2023,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3133953225",
+     "title": "Examining the synergistic effect of supply chain agility, adaptability and alignment: a complementarity perspective",
+     "year": 2021,
+     "sim": 0.786
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3022147621",
+     "title": "The triple-a supply chain and strategic resources: developing competitive advantage",
+     "year": 2020,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5019548704",
+   "name": "Julian Birkinshaw",
+   "institution": "Western University",
+   "fit": {
+    "a1": 0.581,
+    "a2": 0.774,
+    "a4": 0.586,
+    "a5": 0.458
+   },
+   "fit_best": 0.774,
+   "aspects_covered": [
+    "a2",
+    "a4",
+    "a1",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 30,
+    "recent_papers": 19,
+    "last_author_share": 0.3,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1970, then none until 1994; career counted from 1994"
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4395669039",
+     "title": "The effects of a firm’s internationalization, age, and environmental turbulence on the capabilities that comprise strategic agility",
+     "year": 2024,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3046030643",
+     "title": "Knowledge Sourcing by Teams in MNCs: Geographic Dispersion and the Locus of Search",
+     "year": 2020,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3187999777",
+     "title": "Corporate Strategy and the Theory of the Firm in the Digital Age",
+     "year": 2021,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5016523064",
+   "name": "Christian Maier",
+   "institution": "University of Bayreuth",
+   "fit": {
+    "a1": 0.573,
+    "a4": 0.581,
+    "a5": 0.736
+   },
+   "fit_best": 0.736,
+   "aspects_covered": [
+    "a5",
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 30,
+    "last_author_share": 0.23,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4293801470",
+     "title": "Mixed-Methods in Information Systems Research: Status Quo, Core Concepts, and Future Research Implications",
+     "year": 2022,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4391764435",
+     "title": "How Embeddedness Influences IT-Induced Work–Home Boundary Reduction, Work–Home Conflict, and Job Outcomes",
+     "year": 2024,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4317538249",
+     "title": "Cross-sectional research: A critical perspective, use cases, and recommendations for IS research",
+     "year": 2023,
+     "sim": 0.808
+    }
+   ]
+  },
+  {
+   "id": "A5021840711",
+   "name": "Vicki L. Plano Clark",
+   "institution": "University of Cincinnati",
+   "fit": {
+    "a5": 0.73
+   },
+   "fit_best": 0.73,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1993,
+    "career_years": 31,
+    "recent_papers": 19,
+    "last_author_share": 0.32,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 35,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4392912586",
+     "title": "Revisiting Mixed Methods Research Designs Twenty Years Later",
+     "year": 2023,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4402741348",
+     "title": "Revisiting Mixed Methods Research Designs Twenty Years Later",
+     "year": 2023,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4309301502",
+     "title": "Combining mixed methods and case study research",
+     "year": 2022,
+     "sim": 0.8
+    }
+   ]
+  },
+  {
+   "id": "A5063350276",
+   "name": "Xinlin Tang",
+   "institution": "Florida State University",
+   "fit": {
+    "a1": 0.585,
+    "a2": 0.729,
+    "a4": 0.528,
+    "a5": 0.422
+   },
+   "fit_best": 0.729,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a4",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 13,
+    "last_author_share": 0.24,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4226454780",
+     "title": "Managerial ties: How much do they matter for organizational agility?",
+     "year": 2022,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4396585194",
+     "title": "Linking information technology use with corporate entrepreneurship: The mediation role of openness to external knowledge",
+     "year": 2024,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4297121354",
+     "title": "Do more concentrated supplier portfolios benefit firm innovation? The moderating roles of financial slack and growth opportunities",
+     "year": 2022,
+     "sim": 0.769
+    }
+   ]
+  },
+  {
+   "id": "A5110834966",
+   "name": "Michael A. Hitt",
+   "institution": "Texas Tech University",
+   "fit": {
+    "a1": 0.69,
+    "a2": 0.712,
+    "a4": 0.602,
+    "a5": 0.462
+   },
+   "fit_best": 0.712,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a4",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1974,
+    "career_years": 50,
+    "recent_papers": 18,
+    "last_author_share": 0.27,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4384931774",
+     "title": "Agility, Strategies, Dynamic Capabilities, Stakeholders, and Strategic Leadership in the New Normal Environment",
+     "year": 2023,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390441899",
+     "title": "A Resource Orchestration Perspective on \"Who Brings What\" to M&As: Heterogeneous Market Evaluations of Different Capability Configurations",
+     "year": 2023,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4280543344",
+     "title": "Take it from the Top: How Intensity of TMT Joint Problem Solving and Levels of Interdependence Influence Quality of Strategy Implementation Coordination and Firm Performance",
+     "year": 2022,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5056614332",
+   "name": "Robert Obermaier",
+   "institution": "University of Passau",
+   "fit": {
+    "a1": 0.709,
+    "a2": 0.475,
+    "a4": 0.565,
+    "a5": 0.453
+   },
+   "fit_best": 0.709,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a2",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 19,
+    "last_author_share": 0.48,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4286110986",
+     "title": "Lost in translation: IT business value research and resource complementarity—an integrative framework, shortcomings and future research directions",
+     "year": 2022,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3005740621",
+     "title": "Vertical (Dis‑)Integration and Firm Performance: A Management Paradigm Revisited",
+     "year": 2020,
+     "sim": 0.751
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4213016806",
+     "title": "Driving or driven by others? A dynamic perspective on how data-driven start-ups strategize across different network roles in digitalized business networks",
+     "year": 2022,
+     "sim": 0.761
+    }
+   ]
+  },
+  {
+   "id": "A5080275748",
+   "name": "Tim Weitzel",
+   "institution": "University of Bamberg",
+   "fit": {
+    "a1": 0.431,
+    "a4": 0.581,
+    "a5": 0.703
+   },
+   "fit_best": 0.703,
+   "aspects_covered": [
+    "a5",
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 26,
+    "recent_papers": 29,
+    "last_author_share": 0.92,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4293801470",
+     "title": "Mixed-Methods in Information Systems Research: Status Quo, Core Concepts, and Future Research Implications",
+     "year": 2022,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4391764435",
+     "title": "How Embeddedness Influences IT-Induced Work–Home Boundary Reduction, Work–Home Conflict, and Job Outcomes",
+     "year": 2024,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4401175539",
+     "title": "Attracting IT Talent: A Kano Analysis of Employer Attributes",
+     "year": 2024,
+     "sim": 0.74
+    }
+   ]
+  },
+  {
+   "id": "A5033488971",
+   "name": "Rory Eckardt",
+   "institution": "Binghamton University",
+   "fit": {
+    "a2": 0.485,
+    "a4": 0.698,
+    "a5": 0.466
+   },
+   "fit_best": 0.698,
+   "aspects_covered": [
+    "a4",
+    "a2",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 14,
+    "last_author_share": 0.25,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4396999959",
+     "title": "A Diversity Signal Set Perspective: Examining Interactive Effects of Diversity Practices on Women and Racialized Non-Leader and Leader Turnover",
+     "year": 2024,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4385220268",
+     "title": "The Development of Human Capital Resource Emergence and The Effects of Emergence-Enabling State",
+     "year": 2023,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3091627933",
+     "title": "Multilevel Methods and Statistics: The Next Frontier",
+     "year": 2020,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
+   "id": "A5052166610",
+   "name": "David Marius Gligor",
+   "institution": "Florida Gulf Coast University",
+   "fit": {
+    "a1": 0.48,
+    "a2": 0.67,
+    "a4": 0.698
+   },
+   "fit_best": 0.698,
+   "aspects_covered": [
+    "a4",
+    "a2",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 30,
+    "last_author_share": 0.13,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4379389110",
+     "title": "From a rugged to a smooth supply chain performance landscape: a complementarity perspective",
+     "year": 2023,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4388838001",
+     "title": "Strategic Agility and Product Development in Emerging Markets: The Role of Employee Resilience and Self-Efficacy as Microfoundations",
+     "year": 2023,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4393410886",
+     "title": "Exploring the impact of perceived social media agility on co-creation opportunities and brand attachment: the moderating role of technology reflectiveness",
+     "year": 2024,
+     "sim": 0.742
+    }
+   ]
+  },
+  {
+   "id": "A5035216827",
+   "name": "Llewellyn D W Thomas",
+   "institution": "The University of Sydney",
+   "fit": {
+    "a1": 0.521,
+    "a2": 0.567,
+    "a4": 0.685,
+    "a5": 0.452
+   },
+   "fit_best": 0.685,
+   "aspects_covered": [
+    "a4",
+    "a2",
+    "a1",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 20,
+    "last_author_share": 0.45,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4390964082",
+     "title": "Vertical and horizontal complementarities in platform ecosystems",
+     "year": 2024,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4400680789",
+     "title": "Organizational scaling, scalability, and scale-up: Definitional harmonization and a research agenda",
+     "year": 2024,
+     "sim": 0.786
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385197169",
+     "title": "The Limits of Innovation Ecosystem Strategy: A Demand-side View",
+     "year": 2023,
+     "sim": 0.761
+    }
+   ]
+  },
+  {
+   "id": "A5000249120",
+   "name": "Andreas Gadatsch",
+   "institution": "Hochschule Bonn-Rhein-Sieg",
+   "fit": {
+    "a1": 0.68,
+    "a4": 0.403,
+    "a5": 0.46
+   },
+   "fit_best": 0.68,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 30,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 37,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4313482102",
+     "title": "IT Sourcing Controlling: Outsourcing of IT Services",
+     "year": 2023,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4313481782",
+     "title": "Control of the IT Strategy with the Balanced Scorecard: Implementing and Managing IT Strategies and Digital Strategies",
+     "year": 2023,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4403599376",
+     "title": "Wirtschaftsinformatik: Basiswissen für BWL-Studierende",
+     "year": 2024,
+     "sim": 0.742
+    }
+   ]
+  },
+  {
+   "id": "A5000413474",
+   "name": "Chou‐Yu Tsai",
+   "institution": "Binghamton University",
+   "fit": {
+    "a2": 0.525,
+    "a4": 0.679,
+    "a5": 0.456
+   },
+   "fit_best": 0.679,
+   "aspects_covered": [
+    "a4",
+    "a2",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 17,
+    "last_author_share": 0.39,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4385214276",
+     "title": "Measurement Equivalence in Dyadic Research: Implications of Differential Item Functioning",
+     "year": 2023,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4385220268",
+     "title": "The Development of Human Capital Resource Emergence and The Effects of Emergence-Enabling State",
+     "year": 2023,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4385226707",
+     "title": "Beneath the Surface: Theorizing and Testing the Microfoundations of Team-level Constructs",
+     "year": 2023,
+     "sim": 0.741
+    }
+   ]
+  },
+  {
+   "id": "A5049538320",
+   "name": "Han Jiang",
+   "institution": "Chinese University of Hong Kong, Shenzhen",
+   "fit": {
+    "a1": 0.563,
+    "a2": 0.466,
+    "a4": 0.679
+   },
+   "fit_best": 0.679,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 7,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2000, then none until 2008; career counted from 2008"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3045842443",
+     "title": "A Network Embeddedness Model of Interpartner Competition and Alliance Failure",
+     "year": 2020,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4306670927",
+     "title": "Resource dependence theory in international business: Progress and prospects",
+     "year": 2022,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4320182129",
+     "title": "Social embeddedness and supply chains: Doing business with friends versus making friends in business",
+     "year": 2023,
+     "sim": 0.727
+    }
+   ]
+  },
+  {
+   "id": "A5029601966",
+   "name": "Yiyi Su",
+   "institution": "Tongji University",
+   "fit": {
+    "a1": 0.553,
+    "a2": 0.466,
+    "a4": 0.676
+   },
+   "fit_best": 0.676,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 27,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2000, then none until 2008; career counted from 2008"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4312202046",
+     "title": "Leveraging Complementary Resources through Relational Capital to Improve Alliance Performance under an Uncertain Environment: A Moderated Mediation Analysis",
+     "year": 2022,
+     "sim": 0.84
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4320035049",
+     "title": "Cluster linkages in the global production networks: Exploring the impacts on the expansion of emerging market multinationals",
+     "year": 2023,
+     "sim": 0.755
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3154182769",
+     "title": "The Micro-Foundation of Ambidextrous Foreign Direct Investment",
+     "year": 2021,
+     "sim": 0.721
+    }
+   ]
+  },
+  {
+   "id": "A5011253866",
+   "name": "Lutz Maria Kolbe",
+   "institution": "University of Göttingen",
+   "fit": {
+    "a1": 0.674,
+    "a2": 0.459,
+    "a4": 0.441,
+    "a5": 0.479
+   },
+   "fit_best": 0.674,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a2",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 30,
+    "recent_papers": 19,
+    "last_author_share": 0.87,
+    "supervises": 10,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3121792700",
+     "title": "Co-creating business value through IT-business operational alignment in inter-organisational relationships: empirical evidence from regional networks",
+     "year": 2021,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3127364948",
+     "title": "Framing Research Questions Intersecting Information Systems and Health: A New Research Perspective at Micro- and Macro-Level",
+     "year": 2021,
+     "sim": 0.733
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3136894037",
+     "title": "Exploring Strategic Orientations in the Age of Digital Transformation: A Longitudinal Analysis of Digital Business Model Patterns",
+     "year": 2021,
+     "sim": 0.754
+    }
+   ]
+  },
+  {
+   "id": "A5032379036",
+   "name": "Jen L. Katz-Buonincontro",
+   "institution": "Drexel University",
+   "fit": {
+    "a5": 0.67
+   },
+   "fit_best": 0.67,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 30,
+    "last_author_share": 0.25,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 38,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4285742045",
+     "title": "Analyzing qualitative data.",
+     "year": 2022,
+     "sim": 0.817
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4285742791",
+     "title": "Combining interviews and focus groups and mixing methods.",
+     "year": 2022,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4396685311",
+     "title": "Definitions, origins, and practices of mixed methods inquiry.",
+     "year": 2024,
+     "sim": 0.773
+    }
+   ]
+  },
+  {
+   "id": "A5113580354",
+   "name": "Abbas Tashakkori",
+   "institution": "University of North Texas",
+   "fit": {
+    "a5": 0.665
+   },
+   "fit_best": 0.665,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1979,
+    "career_years": 45,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 22,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W2737006899",
+     "title": "Foundations of mixed methods research",
+     "year": 2022,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W7131779303",
+     "title": "Foundations of Mixed Methods Research",
+     "year": 2021,
+     "sim": 0.796
+    }
+   ]
+  },
+  {
+   "id": "A5066980618",
+   "name": "Simon Thanh-Nam Trang",
+   "institution": "Paderborn University",
+   "fit": {
+    "a1": 0.661,
+    "a2": 0.409,
+    "a4": 0.546,
+    "a5": 0.483
+   },
+   "fit_best": 0.661,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a5",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 20,
+    "last_author_share": 0.55,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3121792700",
+     "title": "Co-creating business value through IT-business operational alignment in inter-organisational relationships: empirical evidence from regional networks",
+     "year": 2021,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W7119217326",
+     "title": "Prozess-orientierte wirtschaftliche Bewertung und Auswahl von IT-Sicherheitsmaßnahmen (ProBITS); Teilvorhaben: ProBITS einfach gemacht: Analyse von Adaptionsbarrieren und Entwicklung von Werkzeugen zur effektiven Einführung und Umsetzung",
+     "year": 2024,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4313898235",
+     "title": "Integrating and synthesising technostress research: a meta-analysis on technostress creators, outcomes, and IS usage contexts",
+     "year": 2023,
+     "sim": 0.749
+    }
+   ]
+  },
+  {
+   "id": "A5007221717",
+   "name": "Kimmo Karhu",
+   "institution": "Aalto University",
+   "fit": {
+    "a1": 0.486,
+    "a4": 0.66
+   },
+   "fit_best": 0.66,
+   "aspects_covered": [
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 7,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4390964082",
+     "title": "Vertical and horizontal complementarities in platform ecosystems",
+     "year": 2024,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3011374785",
+     "title": "Slicing the cake without baking it: Opportunistic platform entry strategies in digital markets",
+     "year": 2020,
+     "sim": 0.747
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4230947391",
+     "title": "Beyond the N in Network Effects: Five Type of Network Externality Functions in Platform Markets",
+     "year": 2020,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5015229933",
+   "name": "Veronika Seeholzer",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a1": 0.486,
+    "a2": 0.455,
+    "a4": 0.657
+   },
+   "fit_best": 0.657,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4295630767",
+     "title": "The architecture of innovation: how firms configure different types of complementarities in emerging ecosystems",
+     "year": 2022,
+     "sim": 0.837
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4384283468",
+     "title": "Journey to the Big Bang: How firms define new value propositions in emerging ecosystems",
+     "year": 2023,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5067513315",
+   "name": "John Qi Dong",
+   "institution": "Nanyang Technological University",
+   "fit": {
+    "a1": 0.628,
+    "a2": 0.643,
+    "a4": 0.601,
+    "a5": 0.45
+   },
+   "fit_best": 0.643,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a4",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 12,
+    "last_author_share": 0.48,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3118841065",
+     "title": "When It Takes Three to Tango in the Digital Transformation Age : Synergies between Digital Orientation, Change Commitment and Organizational Agility",
+     "year": 2020,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4382679903",
+     "title": "Business Value of Information Technology Capabilities: An Institutional Governance Perspective",
+     "year": 2023,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3119793889",
+     "title": "The Value of Being Different: Industry Digital Fashion, Firm Digital Skills and Financial Performance.",
+     "year": 2020,
+     "sim": 0.79
+    }
+   ]
+  },
+  {
+   "id": "A5100772793",
+   "name": "Jun Xia",
+   "institution": "The University of Texas at Dallas",
+   "fit": {
+    "a1": 0.611,
+    "a2": 0.55,
+    "a4": 0.626,
+    "a5": 0.403
+   },
+   "fit_best": 0.626,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a2",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 15,
+    "last_author_share": 0.36,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3006526567",
+     "title": "Consequences of homophily: does social status similarity enhance project performance?",
+     "year": 2020,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3215830694",
+     "title": "Polychronicity in New Technological Venture Teams: The Influence of Founder-CEOs’ Tertius Iungens Orientation and the Implications for Venture Growth",
+     "year": 2021,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4306670927",
+     "title": "Resource dependence theory in international business: Progress and prospects",
+     "year": 2022,
+     "sim": 0.766
+    }
+   ]
+  },
+  {
+   "id": "A5011035488",
+   "name": "Mauricio Marrone",
+   "institution": "Macquarie University",
+   "fit": {
+    "a1": 0.623,
+    "a2": 0.435,
+    "a4": 0.464,
+    "a5": 0.464
+   },
+   "fit_best": 0.623,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a5",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 21,
+    "last_author_share": 0.3,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3121792700",
+     "title": "Co-creating business value through IT-business operational alignment in inter-organisational relationships: empirical evidence from regional networks",
+     "year": 2021,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4400445317",
+     "title": "Words That Mean Change: Paradoxical Thinking and Eco-Efficiency in the Automotive",
+     "year": 2024,
+     "sim": 0.728
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4388760497",
+     "title": "It takes two to tango: a multidisciplinary bibliometric review across six decades of dyadic service encounter research",
+     "year": 2023,
+     "sim": 0.728
+    }
+   ]
+  },
+  {
+   "id": "A5082199953",
+   "name": "Suzanne Rivard",
+   "institution": "HEC Montréal",
+   "fit": {
+    "a1": 0.534,
+    "a2": 0.481,
+    "a5": 0.496
+   },
+   "fit_best": 0.534,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1983,
+    "career_years": 41,
+    "recent_papers": 9,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 28,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3033179109",
+     "title": "The Outsourcing of IT Governance",
+     "year": 2020,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4288042510",
+     "title": "Conceptualizing Information Systems Development as an Organizational Routine: Implications and Avenues for Research",
+     "year": 2022,
+     "sim": 0.78
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3008002373",
+     "title": "IT outsourcing success: A dynamic capability-based model",
+     "year": 2020,
+     "sim": 0.761
+    }
+   ]
+  },
+  {
+   "id": "A5045871781",
+   "name": "Lea Reis",
+   "institution": "University of Bamberg",
+   "fit": {
+    "a5": 0.529
+   },
+   "fit_best": 0.529,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 7,
+    "last_author_share": 0.12,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4293801470",
+     "title": "Mixed-Methods in Information Systems Research: Status Quo, Core Concepts, and Future Research Implications",
+     "year": 2022,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3033753837",
+     "title": "Communication Measures to Reduce Techno-Invasion and Techno-Overload: A Qualitative Study Uncovering Positive and Adverse Effects",
+     "year": 2020,
+     "sim": 0.676
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3202989937",
+     "title": "Challenge and Hindrance IS Use Stressors and Appraisals: Explaining Contrarian Associations in Post-Acceptance IS Use Behavior",
+     "year": 2021,
+     "sim": 0.676
+    }
+   ]
+  },
+  {
+   "id": "A5047790917",
+   "name": "Robin Bell",
+   "institution": "University of Worcester",
+   "fit": {
+    "a5": 0.522
+   },
+   "fit_best": 0.522,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 26,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3215850309",
+     "title": "The Application of Concurrent or Sequential Mixed-Methods Research Designs and Their Methodological Implications: Investigating Tacit Knowledge, Its Use, and Application in Automotive Development",
+     "year": 2022,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4313451203",
+     "title": "Illuminating a methodological pathway for doctor of business administration researchers: Utilizing case studies and mixed methods for applied research",
+     "year": 2023,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3123842597",
+     "title": "Keeping the wheels of the automotive industry turning: the use of tacit knowledge by product development workers in a multinational automotive manufacturer",
+     "year": 2021,
+     "sim": 0.715
+    }
+   ]
+  },
+  {
+   "id": "A5054212736",
+   "name": "Vessela V. Warren",
+   "institution": "University of Worcester",
+   "fit": {
+    "a5": 0.522
+   },
+   "fit_best": 0.522,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 6,
+    "last_author_share": 0.33,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3215850309",
+     "title": "The Application of Concurrent or Sequential Mixed-Methods Research Designs and Their Methodological Implications: Investigating Tacit Knowledge, Its Use, and Application in Automotive Development",
+     "year": 2022,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4313451203",
+     "title": "Illuminating a methodological pathway for doctor of business administration researchers: Utilizing case studies and mixed methods for applied research",
+     "year": 2023,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3123842597",
+     "title": "Keeping the wheels of the automotive industry turning: the use of tacit knowledge by product development workers in a multinational automotive manufacturer",
+     "year": 2021,
+     "sim": 0.715
+    }
+   ]
+  },
+  {
+   "id": "A5024381261",
+   "name": "Mário Franco",
+   "institution": "University of Beira Interior",
+   "fit": {
+    "a1": 0.513,
+    "a2": 0.48,
+    "a4": 0.476,
+    "a5": 0.461
+   },
+   "fit_best": 0.513,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a4",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 26,
+    "recent_papers": 30,
+    "last_author_share": 0.47,
+    "supervises": 9,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404884775",
+     "title": "Business alliances, shared resources and environmental uncertainty: A qualitative study",
+     "year": 2024,
+     "sim": 0.761
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4400278130",
+     "title": "The role of inter-organisational communication in the performance of strategic alliances: a relational perspective",
+     "year": 2024,
+     "sim": 0.752
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4378832726",
+     "title": "University-firm cooperation: how do small and medium-sized enterprises become involved with the university?",
+     "year": 2023,
+     "sim": 0.752
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5089265601": 6,
+  "A5014756779": 5,
+  "A5009684790": 4,
+  "A5057951973": null,
+  "A5060520833": 3
+ },
+ "n_close": 103
+}

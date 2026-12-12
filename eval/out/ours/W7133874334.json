@@ -1,0 +1,3401 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:31:48Z",
+ "settings": {
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+ },
+ "stats": {
+  "searches": 5,
+  "papers_read": 1955,
+  "people_scored": 120,
+  "cost_usd": 0.0098,
+  "seconds": 150.2,
+  "openalex_date": "2026-12-12",
+  "from_cache": false,
+  "network_calls": 53,
+  "cache_hits": 7,
+  "openalex_budget_left_usd": 0.3321,
+  "papers_embedded_now": 1704,
+  "llm_calls": 12,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 11.91,
+   "search": 7.58,
+   "embed_part": 125.69,
+   "works_and_embed": 127.52,
+   "score": 0.04,
+   "entities": 1.07,
+   "seniority": 1.95,
+   "network": 0.09,
+   "why": 0.0
+  },
+  "before_year": 2026,
+  "eval_seconds": 150.29,
+  "pipeline_sha1": "d6346a50e1"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Mobile Payment Adoption",
+   "query": "This study examines the adoption and continued use of mobile payment apps, investigating the factors that drive or inhibit consumer usage of digital payment services.",
+   "papers_found": 50,
+   "n_close": 19,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 19 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "Digital Financial Inclusion",
+   "query": "We investigate how digital financial services expand access to formal financial services for underserved and unbanked populations in developing countries.",
+   "papers_found": 50,
+   "n_close": 22,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 22 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "Technology Affordances Theory",
+   "query": "Drawing on technology affordances and constraints theory, we theorize how relations between users and information technology features enable or restrict goal-oriented actions.",
+   "papers_found": 50,
+   "n_close": 31,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 31 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Online Review Mining",
+   "query": "We apply neural networks and natural language processing to large corpora of online user reviews to extract and quantify latent themes and product attributes.",
+   "papers_found": 50,
+   "n_close": 16,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 16 close (fit >= 0.4)"
+  },
+  {
+   "id": "a5",
+   "label": "Cross-Cultural Values",
+   "query": "Using cross-national cultural value data, such as traditional versus secular-rational and survival versus self-expression dimensions, we examine how national culture moderates individual technology and consumer behavior.",
+   "papers_found": 50,
+   "n_close": 16,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 16 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5053315562",
+   "A5028066838",
+   "A5061523463",
+   "A5041529447",
+   "A5001287636",
+   "A5088095124",
+   "A5006038366",
+   "A5101934851",
+   "A5071935045",
+   "A5050412598"
+  ],
+  "a2": [
+   "A5038881190",
+   "A5004137385",
+   "A5007969921",
+   "A5029084188",
+   "A5012250843",
+   "A5018489601",
+   "A5019182070",
+   "A5006553491",
+   "A5004673710",
+   "A5004684958"
+  ],
+  "a3": [
+   "A5081663247",
+   "A5076549103",
+   "A5042492053",
+   "A5055873328",
+   "A5090857609",
+   "A5010981460",
+   "A5001129049",
+   "A5071152702",
+   "A5064867292",
+   "A5020011308"
+  ],
+  "a4": [
+   "A5031948485",
+   "A5030622506",
+   "A5101265486",
+   "A5052745200",
+   "A5100689986",
+   "A5034836970",
+   "A5069213423",
+   "A5040908419",
+   "A5003197693",
+   "A5061323069"
+  ],
+  "a5": [
+   "A5018031751",
+   "A5073836536",
+   "A5067785971",
+   "A5062165453",
+   "A5020901824",
+   "A5009893168",
+   "A5087896526",
+   "A5069213423",
+   "A5003197693",
+   "A5014519024"
+  ]
+ },
+ "top_overall": [
+  "A5069213423",
+  "A5003197693",
+  "A5009893168",
+  "A5067785971",
+  "A5010981460",
+  "A5050412598",
+  "A5090292639",
+  "A5098667151",
+  "A5077999708",
+  "A5053315562",
+  "A5043171814",
+  "A5031948485",
+  "A5038881190",
+  "A5028066838",
+  "A5030622506",
+  "A5101265486",
+  "A5052745200",
+  "A5034248834",
+  "A5004137385",
+  "A5007969921"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5069213423",
+    "A5053315562",
+    "A5038881190"
+   ],
+   "covers": {
+    "a1": "A5053315562",
+    "a2": "A5038881190",
+    "a3": "A5069213423",
+    "a4": "A5069213423",
+    "a5": "A5069213423"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5069213423",
+    "A5098667151",
+    "A5003197693"
+   ],
+   "covers": {
+    "a1": "A5098667151",
+    "a2": "A5098667151",
+    "a3": "A5069213423",
+    "a4": "A5069213423",
+    "a5": "A5069213423"
+   },
+   "missing": [],
+   "early_pick": "A5098667151"
+  },
+  "collaborator": {
+   "members": [
+    "A5069213423",
+    "A5098667151"
+   ],
+   "covers": {
+    "a1": "A5098667151",
+    "a2": "A5098667151",
+    "a3": "A5069213423",
+    "a4": "A5069213423",
+    "a5": "A5069213423"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5001287636",
+    "A5034248834",
+    "A5043171814",
+    "A5061523463",
+    "A5088095124"
+   ],
+   "label": null
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5031948485",
+    "A5034902288",
+    "A5065259115"
+   ],
+   "label": "Universiti Teknologi Petronas"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5012250843",
+    "A5018489601",
+    "A5038881190"
+   ],
+   "label": "World Bank"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5020011308",
+    "A5055873328",
+    "A5081663247"
+   ],
+   "label": "Rensselaer Polytechnic Institute"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5067845505",
+    "A5076549103",
+    "A5087002700"
+   ],
+   "label": "Erasmus University Rotterdam"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5018180640",
+    "A5053020421",
+    "A5073836536"
+   ],
+   "label": null
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5020901824",
+    "A5067785971",
+    "A5087896526"
+   ],
+   "label": "University of Kragujevac"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5000362652",
+    "A5014519024",
+    "A5062165453"
+   ],
+   "label": null
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5003197693",
+    "A5009893168",
+    "A5069213423"
+   ],
+   "label": null
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5064867292",
+    "A5090857609",
+    "A5100435033"
+   ],
+   "label": "Concordia University"
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5004673710",
+    "A5006553491",
+    "A5030110271"
+   ],
+   "label": null
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5009539703",
+    "A5010981460",
+    "A5029526215"
+   ],
+   "label": null
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5003494928",
+    "A5004684958",
+    "A5066238565"
+   ],
+   "label": null
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5040921774",
+    "A5076631844",
+    "A5091987155"
+   ],
+   "label": "Nelson Mandela University"
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5030622506",
+    "A5101265486"
+   ],
+   "label": null
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5007969921",
+    "A5029084188"
+   ],
+   "label": null
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5019501780",
+    "A5041529447"
+   ],
+   "label": null
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5006038366",
+    "A5050412598"
+   ],
+   "label": null
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5071935045",
+    "A5101934851"
+   ],
+   "label": "Indian Institute of Management Lucknow"
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5034836970",
+    "A5100689986"
+   ],
+   "label": null
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5010915935",
+    "A5042492053"
+   ],
+   "label": null
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5088054357",
+    "A5090292639"
+   ],
+   "label": null
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5082000265",
+    "A5098667151"
+   ],
+   "label": null
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5018794750",
+    "A5090478854"
+   ],
+   "label": null
+  },
+  {
+   "id": 25,
+   "members": [
+    "A5065362018",
+    "A5070395102"
+   ],
+   "label": "Indian Institute of Management Bangalore"
+  },
+  {
+   "id": 26,
+   "members": [
+    "A5005439864",
+    "A5112991737"
+   ],
+   "label": null
+  },
+  {
+   "id": 27,
+   "members": [
+    "A5067892422",
+    "A5077999708"
+   ],
+   "label": null
+  },
+  {
+   "id": 28,
+   "members": [
+    "A5057483310",
+    "A5061323069"
+   ],
+   "label": "University of Nicosia"
+  },
+  {
+   "id": 29,
+   "members": [
+    "A5016698427",
+    "A5021051472"
+   ],
+   "label": "University of South Alabama"
+  },
+  {
+   "id": 30,
+   "members": [
+    "A5072447765",
+    "A5103250525"
+   ],
+   "label": null
+  },
+  {
+   "id": 31,
+   "members": [
+    "A5053315562"
+   ],
+   "label": null
+  },
+  {
+   "id": 32,
+   "members": [
+    "A5028066838"
+   ],
+   "label": null
+  },
+  {
+   "id": 33,
+   "members": [
+    "A5052745200"
+   ],
+   "label": null
+  },
+  {
+   "id": 34,
+   "members": [
+    "A5004137385"
+   ],
+   "label": null
+  },
+  {
+   "id": 35,
+   "members": [
+    "A5018031751"
+   ],
+   "label": null
+  },
+  {
+   "id": 36,
+   "members": [
+    "A5019182070"
+   ],
+   "label": null
+  },
+  {
+   "id": 37,
+   "members": [
+    "A5001129049"
+   ],
+   "label": null
+  },
+  {
+   "id": 38,
+   "members": [
+    "A5071152702"
+   ],
+   "label": null
+  },
+  {
+   "id": 39,
+   "members": [
+    "A5082094926"
+   ],
+   "label": null
+  },
+  {
+   "id": 40,
+   "members": [
+    "A5052207009"
+   ],
+   "label": null
+  },
+  {
+   "id": 41,
+   "members": [
+    "A5001423150"
+   ],
+   "label": null
+  },
+  {
+   "id": 42,
+   "members": [
+    "A5086342779"
+   ],
+   "label": null
+  },
+  {
+   "id": 43,
+   "members": [
+    "A5040908419"
+   ],
+   "label": null
+  },
+  {
+   "id": 44,
+   "members": [
+    "A5035054127"
+   ],
+   "label": null
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5000362652",
+   "A5014519024",
+   2
+  ],
+  [
+   "A5000362652",
+   "A5062165453",
+   1
+  ],
+  [
+   "A5001287636",
+   "A5034248834",
+   1
+  ],
+  [
+   "A5001287636",
+   "A5043171814",
+   9
+  ],
+  [
+   "A5001287636",
+   "A5061523463",
+   2
+  ],
+  [
+   "A5001287636",
+   "A5088095124",
+   23
+  ],
+  [
+   "A5003197693",
+   "A5009893168",
+   3
+  ],
+  [
+   "A5003197693",
+   "A5069213423",
+   3
+  ],
+  [
+   "A5003494928",
+   "A5004684958",
+   24
+  ],
+  [
+   "A5003494928",
+   "A5066238565",
+   29
+  ],
+  [
+   "A5004673710",
+   "A5006553491",
+   1
+  ],
+  [
+   "A5004673710",
+   "A5030110271",
+   1
+  ],
+  [
+   "A5004684958",
+   "A5066238565",
+   23
+  ],
+  [
+   "A5005439864",
+   "A5112991737",
+   1
+  ],
+  [
+   "A5006038366",
+   "A5050412598",
+   2
+  ],
+  [
+   "A5006553491",
+   "A5030110271",
+   1
+  ],
+  [
+   "A5007969921",
+   "A5029084188",
+   6
+  ],
+  [
+   "A5009539703",
+   "A5010981460",
+   1
+  ],
+  [
+   "A5009539703",
+   "A5029526215",
+   2
+  ],
+  [
+   "A5009893168",
+   "A5069213423",
+   3
+  ],
+  [
+   "A5010915935",
+   "A5042492053",
+   2
+  ],
+  [
+   "A5010981460",
+   "A5029526215",
+   1
+  ],
+  [
+   "A5012250843",
+   "A5018489601",
+   5
+  ],
+  [
+   "A5012250843",
+   "A5038881190",
+   7
+  ],
+  [
+   "A5014519024",
+   "A5062165453",
+   1
+  ],
+  [
+   "A5016698427",
+   "A5021051472",
+   1
+  ],
+  [
+   "A5018180640",
+   "A5053020421",
+   9
+  ],
+  [
+   "A5018180640",
+   "A5073836536",
+   3
+  ],
+  [
+   "A5018489601",
+   "A5038881190",
+   6
+  ],
+  [
+   "A5018794750",
+   "A5090478854",
+   1
+  ],
+  [
+   "A5019501780",
+   "A5041529447",
+   4
+  ],
+  [
+   "A5020011308",
+   "A5055873328",
+   2
+  ],
+  [
+   "A5020011308",
+   "A5081663247",
+   2
+  ],
+  [
+   "A5020901824",
+   "A5067785971",
+   2
+  ],
+  [
+   "A5020901824",
+   "A5087896526",
+   3
+  ],
+  [
+   "A5030622506",
+   "A5101265486",
+   7
+  ],
+  [
+   "A5031948485",
+   "A5034902288",
+   1
+  ],
+  [
+   "A5031948485",
+   "A5065259115",
+   1
+  ],
+  [
+   "A5034248834",
+   "A5043171814",
+   14
+  ],
+  [
+   "A5034248834",
+   "A5061523463",
+   1
+  ],
+  [
+   "A5034248834",
+   "A5082000265",
+   2
+  ],
+  [
+   "A5034248834",
+   "A5088095124",
+   1
+  ],
+  [
+   "A5034836970",
+   "A5100689986",
+   9
+  ],
+  [
+   "A5034902288",
+   "A5065259115",
+   1
+  ],
+  [
+   "A5040921774",
+   "A5076631844",
+   19
+  ],
+  [
+   "A5040921774",
+   "A5091987155",
+   1
+  ],
+  [
+   "A5043171814",
+   "A5061523463",
+   17
+  ],
+  [
+   "A5043171814",
+   "A5088095124",
+   9
+  ],
+  [
+   "A5053020421",
+   "A5073836536",
+   6
+  ],
+  [
+   "A5055873328",
+   "A5081663247",
+   2
+  ],
+  [
+   "A5057483310",
+   "A5061323069",
+   4
+  ],
+  [
+   "A5061523463",
+   "A5088095124",
+   2
+  ],
+  [
+   "A5064867292",
+   "A5090857609",
+   3
+  ],
+  [
+   "A5064867292",
+   "A5100435033",
+   4
+  ],
+  [
+   "A5065362018",
+   "A5070395102",
+   5
+  ],
+  [
+   "A5067785971",
+   "A5087896526",
+   7
+  ],
+  [
+   "A5067845505",
+   "A5076549103",
+   1
+  ],
+  [
+   "A5067845505",
+   "A5087002700",
+   1
+  ],
+  [
+   "A5067892422",
+   "A5077999708",
+   4
+  ],
+  [
+   "A5071935045",
+   "A5101934851",
+   1
+  ],
+  [
+   "A5072447765",
+   "A5103250525",
+   2
+  ],
+  [
+   "A5076549103",
+   "A5087002700",
+   1
+  ],
+  [
+   "A5076631844",
+   "A5091987155",
+   1
+  ],
+  [
+   "A5082000265",
+   "A5098667151",
+   4
+  ],
+  [
+   "A5088054357",
+   "A5090292639",
+   13
+  ],
+  [
+   "A5090857609",
+   "A5100435033",
+   4
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5053315562",
+   "name": "Manimay Ghosh",
+   "institution": "XIM University",
+   "fit": {
+    "a1": 0.931
+   },
+   "fit_best": 0.931,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 0,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2006, then none until 2012; career counted from 2012; no papers 2023-2025"
+   },
+   "circle": 31,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4285085488",
+     "title": "Empirical study on consumers’ reluctance to mobile payments in a developing economy",
+     "year": 2022,
+     "sim": 0.863
+    }
+   ]
+  },
+  {
+   "id": "A5031948485",
+   "name": "Jaafreezal Jaafar",
+   "institution": "Universiti Teknologi Petronas",
+   "fit": {
+    "a4": 0.871
+   },
+   "fit_best": 0.871,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3163869557",
+     "title": "A Natural Language Processing Approach to Mine Online Reviews Using Topic Modelling",
+     "year": 2021,
+     "sim": 0.848
+    }
+   ]
+  },
+  {
+   "id": "A5038881190",
+   "name": "Leora F. Klapper",
+   "institution": "World Bank",
+   "fit": {
+    "a2": 0.865
+   },
+   "fit_best": 0.865,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 28,
+    "recent_papers": 12,
+    "last_author_share": 0.29,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4367145987",
+     "title": "Digital financial inclusion and development",
+     "year": 2023,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4409434589",
+     "title": "Expanding Financial Inclusion through Digital Financial Services: A Literature Review",
+     "year": 2024,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4378382105",
+     "title": "The importance of financial education for the effective use of formal financial services",
+     "year": 2023,
+     "sim": 0.824
+    }
+   ]
+  },
+  {
+   "id": "A5028066838",
+   "name": "Edwin Pramana",
+   "institution": "Institut Sains dan Teknologi Terpadu Surabaya",
+   "fit": {
+    "a1": 0.849
+   },
+   "fit_best": 0.849,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 20,
+    "last_author_share": 0.28,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 32,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3161720431",
+     "title": "The Mobile Payment Adoption: A Systematic Literature Review",
+     "year": 2021,
+     "sim": 0.866
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4395100860",
+     "title": "ADOPSI MOBILE PAYMENT DENGAN MENGGUNAKAN EXTENDED UNIFIED THEORY OF ACCEPTANCE AND USE OF TECHNOLOGY",
+     "year": 2023,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413230258",
+     "title": "Factors Influencing Mobile Payment Adoption Utilizing Extended UTAUT with a Case Study: Public Transportation Trans Jatim Buses",
+     "year": 2025,
+     "sim": 0.81
+    }
+   ]
+  },
+  {
+   "id": "A5030622506",
+   "name": "Ankur Ratmele",
+   "institution": "Narsee Monjee Institute of Management Studies",
+   "fit": {
+    "a4": 0.825
+   },
+   "fit_best": 0.825,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 9,
+    "last_author_share": 0.25,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4394797686",
+     "title": "Opinion mining from amazon reviews using dual interactive wasserstein namib beetle generative adversarial network",
+     "year": 2024,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3126152693",
+     "title": "Feature Extraction of Unstructured Product Reviews",
+     "year": 2021,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4302023490",
+     "title": "OpExHAN: opinion extraction using hierarchical attention network from unstructured reviews",
+     "year": 2022,
+     "sim": 0.828
+    }
+   ]
+  },
+  {
+   "id": "A5101265486",
+   "name": "Ramesh Thakur",
+   "institution": "Devi Ahilya Vishwavidyalaya",
+   "fit": {
+    "a4": 0.825
+   },
+   "fit_best": 0.825,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 5,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4394797686",
+     "title": "Opinion mining from amazon reviews using dual interactive wasserstein namib beetle generative adversarial network",
+     "year": 2024,
+     "sim": 0.841
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3126152693",
+     "title": "Feature Extraction of Unstructured Product Reviews",
+     "year": 2021,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4302023490",
+     "title": "OpExHAN: opinion extraction using hierarchical attention network from unstructured reviews",
+     "year": 2022,
+     "sim": 0.828
+    }
+   ]
+  },
+  {
+   "id": "A5052745200",
+   "name": "Jihua Cao",
+   "institution": "Guilin University of Electronic Technology",
+   "fit": {
+    "a4": 0.823
+   },
+   "fit_best": 0.823,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 33,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4220823956",
+     "title": "Online Reviews Sentiment Analysis and Product Feature Improvement with Deep Learning",
+     "year": 2023,
+     "sim": 0.836
+    }
+   ]
+  },
+  {
+   "id": "A5004137385",
+   "name": "Ogochukwu Monye",
+   "institution": "University of Cape Town",
+   "fit": {
+    "a2": 0.786
+   },
+   "fit_best": 0.786,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 5,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 34,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3199795154",
+     "title": "Rethinking the legal and institutional framework for digital financial inclusion in Nigeria",
+     "year": 2021,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4397032442",
+     "title": "Strengthening Nigeria’s Digital Money Lending Ecosystem",
+     "year": 2024,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4293755918",
+     "title": "Digital Financial Inclusion and Regulation",
+     "year": 2022,
+     "sim": 0.793
+    }
+   ]
+  },
+  {
+   "id": "A5007969921",
+   "name": "Tendai Douglas Svotwa",
+   "institution": "University of Greenwich",
+   "fit": {
+    "a2": 0.765
+   },
+   "fit_best": 0.765,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 11,
+    "last_author_share": 0.19,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4361771825",
+     "title": "Exploring Digital Financial Inclusion Strategies for Urban and Rural Communities in Botswana, Namibia, South Africa and Zimbabwe",
+     "year": 2023,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4361765487",
+     "title": "Policy and Regulatory Frameworks for Financial Inclusion in South Africa, Botswana, Namibia and Zimbabwe",
+     "year": 2023,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4361765097",
+     "title": "Financial Inclusion Challenges and Prospects During the COVID-19 Pandemic: Insights from Botswana, Namibia, South Africa and Zimbabwe",
+     "year": 2023,
+     "sim": 0.758
+    }
+   ]
+  },
+  {
+   "id": "A5029084188",
+   "name": "Eukeria Wealth",
+   "institution": "National University of Science and Technology",
+   "fit": {
+    "a2": 0.765
+   },
+   "fit_best": 0.765,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 9,
+    "last_author_share": 0.36,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4361771825",
+     "title": "Exploring Digital Financial Inclusion Strategies for Urban and Rural Communities in Botswana, Namibia, South Africa and Zimbabwe",
+     "year": 2023,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4361765487",
+     "title": "Policy and Regulatory Frameworks for Financial Inclusion in South Africa, Botswana, Namibia and Zimbabwe",
+     "year": 2023,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4361765097",
+     "title": "Financial Inclusion Challenges and Prospects During the COVID-19 Pandemic: Insights from Botswana, Namibia, South Africa and Zimbabwe",
+     "year": 2023,
+     "sim": 0.758
+    }
+   ]
+  },
+  {
+   "id": "A5061523463",
+   "name": "Ganesh Dash",
+   "institution": "Saudi Electronic University",
+   "fit": {
+    "a1": 0.734
+   },
+   "fit_best": 0.734,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 21,
+    "last_author_share": 0.32,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4210316348",
+     "title": "Mobile payment apps filling value gaps: Integrating consumption values with initial trust and customer involvement",
+     "year": 2022,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4377100821",
+     "title": "A Study on Adoption of Mobile Learning Apps (MLA) : Development of an Integrated Framework in a Multinational Context",
+     "year": 2023,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387975387",
+     "title": "What Drives Consumers to Adopt Mobile Payment Apps in the Post-COVID-19 Scenario: The Role of Openness to Change and User Involvement",
+     "year": 2023,
+     "sim": 0.775
+    }
+   ]
+  },
+  {
+   "id": "A5041529447",
+   "name": "Hong-Lei Mu",
+   "institution": "Zhejiang University of Science and Technology",
+   "fit": {
+    "a1": 0.733
+   },
+   "fit_best": 0.733,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3138557099",
+     "title": "What Drives Chinese Consumers’ Behavior in Switching between Cash and Proximity Mobile Payment? A Perspective of the PPM Framework",
+     "year": 2021,
+     "sim": 0.833
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3196934971",
+     "title": "How Inclusive Digital Financial Services Impact User Behavior: A Case of Proximity Mobile Payment in Korea",
+     "year": 2021,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4205799496",
+     "title": "Will proximity mobile payments substitute traditional payments? Examining factors influencing customers' switching intention during the COVID-19 pandemic",
+     "year": 2022,
+     "sim": 0.771
+    }
+   ]
+  },
+  {
+   "id": "A5012250843",
+   "name": "Saniya Ansar",
+   "institution": "World Bank",
+   "fit": {
+    "a2": 0.713
+   },
+   "fit_best": 0.713,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 5,
+    "last_author_share": 0.14,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2011, then none until 2017; career counted from 2017"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4378382105",
+     "title": "The importance of financial education for the effective use of formal financial services",
+     "year": 2023,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4362553346",
+     "title": "The Importance of Financial Education for the Effective Use of Formal Financial Services",
+     "year": 2023,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4409434478",
+     "title": "Financial Inclusion and Economic Development: A Review of the Data and Evidence",
+     "year": 2025,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5018489601",
+   "name": "Dorothe Singer",
+   "institution": "World Bank",
+   "fit": {
+    "a2": 0.713
+   },
+   "fit_best": 0.713,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 10,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4378382105",
+     "title": "The importance of financial education for the effective use of formal financial services",
+     "year": 2023,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4362553346",
+     "title": "The Importance of Financial Education for the Effective Use of Formal Financial Services",
+     "year": 2023,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4409434478",
+     "title": "Financial Inclusion and Economic Development: A Review of the Data and Evidence",
+     "year": 2025,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5001287636",
+   "name": "Aaliyah Siddiqui",
+   "institution": "Symbiosis International (Deemed University)",
+   "fit": {
+    "a1": 0.707
+   },
+   "fit_best": 0.707,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 17,
+    "last_author_share": 0.18,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4210316348",
+     "title": "Mobile payment apps filling value gaps: Integrating consumption values with initial trust and customer involvement",
+     "year": 2022,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285356239",
+     "title": "Factors Associated With the Adoption of Health Apps: Evidence From Emerging Economies",
+     "year": 2021,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4297311952",
+     "title": "Citizen's adoption intention toward contact tracing apps: An analysis using innovation resistance theory",
+     "year": 2022,
+     "sim": 0.738
+    }
+   ]
+  },
+  {
+   "id": "A5088095124",
+   "name": "Mujahid Siddiqui",
+   "institution": null,
+   "fit": {
+    "a1": 0.707
+   },
+   "fit_best": 0.707,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 13,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2005, then none until 2015; career counted from 2015"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4210316348",
+     "title": "Mobile payment apps filling value gaps: Integrating consumption values with initial trust and customer involvement",
+     "year": 2022,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285356239",
+     "title": "Factors Associated With the Adoption of Health Apps: Evidence From Emerging Economies",
+     "year": 2021,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4297311952",
+     "title": "Citizen's adoption intention toward contact tracing apps: An analysis using innovation resistance theory",
+     "year": 2022,
+     "sim": 0.738
+    }
+   ]
+  },
+  {
+   "id": "A5018031751",
+   "name": "Stanford A. Westjohn",
+   "institution": "University of Alabama",
+   "fit": {
+    "a5": 0.704
+   },
+   "fit_best": 0.704,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 30,
+    "last_author_share": 0.93,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 35,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4376155399",
+     "title": "References",
+     "year": 2023,
+     "sim": 0.812
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4376155389",
+     "title": "Cross-Cultural Consumer Behavior",
+     "year": 2023,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4376155380",
+     "title": "Consumer behavior in cross-cultural comparison",
+     "year": 2023,
+     "sim": 0.798
+    }
+   ]
+  },
+  {
+   "id": "A5006038366",
+   "name": "Denni I. Arli",
+   "institution": "University of Tasmania",
+   "fit": {
+    "a1": 0.7
+   },
+   "fit_best": 0.7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 24,
+    "last_author_share": 0.27,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385495141",
+     "title": "Exploring the role of innovation attributes on mobile payment adoption",
+     "year": 2023,
+     "sim": 0.872
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386064520",
+     "title": "Exploring the privacy concerns of smartphone app users: a qualitative approach",
+     "year": 2023,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4405375518",
+     "title": "Investigating the responses of bystanding customers to loyalty programs: a moderated-mediation model",
+     "year": 2024,
+     "sim": 0.722
+    }
+   ]
+  },
+  {
+   "id": "A5101934851",
+   "name": "Chandan Kumar Behera",
+   "institution": "Indian Institute of Management Lucknow",
+   "fit": {
+    "a1": 0.696
+   },
+   "fit_best": 0.696,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 2,
+    "recent_papers": 7,
+    "last_author_share": 0.43,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389224598",
+     "title": "Two decades of mobile payment research: A systematic review using the TCCM approach",
+     "year": 2023,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4388205428",
+     "title": "An integrated framework for understanding information disclosure behaviour in mobile payment services",
+     "year": 2023,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402362333",
+     "title": "Beyond credit cards: A TEP perspective on buy-now-pay-later adoption",
+     "year": 2024,
+     "sim": 0.759
+    }
+   ]
+  },
+  {
+   "id": "A5100689986",
+   "name": "Harrison Kim",
+   "institution": "University of Illinois Urbana-Champaign",
+   "fit": {
+    "a4": 0.692
+   },
+   "fit_best": 0.692,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 27,
+    "recent_papers": 16,
+    "last_author_share": 0.66,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4297052810",
+     "title": "Finding Social Networks Among Online Reviewers for Customer Segmentation",
+     "year": 2022,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3096554474",
+     "title": "Automated Keyword Filtering in Latent Dirichlet Allocation for Identifying Product Attributes From Online Reviews",
+     "year": 2021,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4386319767",
+     "title": "Extracting product design guidance from online reviews: An explainable neural network-based approach",
+     "year": 2023,
+     "sim": 0.801
+    }
+   ]
+  },
+  {
+   "id": "A5081663247",
+   "name": "Alain Pinsonneault",
+   "institution": "McGill University",
+   "fit": {
+    "a3": 0.688
+   },
+   "fit_best": 0.688,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1989,
+    "career_years": 36,
+    "recent_papers": 7,
+    "last_author_share": 0.7,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3199957175",
+     "title": "Personal Achievement Goals, Learning Strategies, and Perceived IT Affordances",
+     "year": 2021,
+     "sim": 0.832
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3131516971",
+     "title": "Relating agility and electronic integration: The role of knowledge and process coordination mechanisms",
+     "year": 2021,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4385363772",
+     "title": "Impact of IT Interlocks on IT Innovation Capability: A Resource Dependence Perspective",
+     "year": 2023,
+     "sim": 0.754
+    }
+   ]
+  },
+  {
+   "id": "A5076549103",
+   "name": "Jan Dul",
+   "institution": "Erasmus University Rotterdam",
+   "fit": {
+    "a3": 0.677
+   },
+   "fit_best": 0.677,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1984,
+    "career_years": 41,
+    "recent_papers": 17,
+    "last_author_share": 0.55,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4404026103",
+     "title": "Realizing desired effects from digitized product affordances: A case study of key inhibiting factors",
+     "year": 2024,
+     "sim": 0.846
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4400442475",
+     "title": "Bottleneck or Not? The Ceiling Effect of Network Closure on Individual Innovative Performance",
+     "year": 2024,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4394593958",
+     "title": "Creative Cognition as a Bandit Problem",
+     "year": 2024,
+     "sim": 0.738
+    }
+   ]
+  },
+  {
+   "id": "A5073836536",
+   "name": "Michael Minkov",
+   "institution": "National Research University Higher School of Economics",
+   "fit": {
+    "a5": 0.667
+   },
+   "fit_best": 0.667,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 10,
+    "last_author_share": 0.22,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3163632141",
+     "title": "A Test of the Revised Minkov-Hofstede Model of Culture: Mirror Images of Subjective and Objective Culture across Nations and the 50 US States",
+     "year": 2021,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4291002019",
+     "title": "Do dimensions of culture exist objectively? A validation of the revised Minkov-Hofstede model of culture with World Values Survey items and scores for 102 countries",
+     "year": 2022,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4317521229",
+     "title": "A Transposition of the Minkov-Hofstede Model of Culture to the Individual Level of Analysis: Evidence from Mongolia",
+     "year": 2023,
+     "sim": 0.784
+    }
+   ]
+  },
+  {
+   "id": "A5067785971",
+   "name": "Veljko Marinković",
+   "institution": "University of Belgrade",
+   "fit": {
+    "a1": 0.546,
+    "a5": 0.665
+   },
+   "fit_best": 0.665,
+   "aspects_covered": [
+    "a5",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 12,
+    "last_author_share": 0.46,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4405318850",
+     "title": "The role of national culture and lifestyle in shaping consumer behavior",
+     "year": 2024,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3174943318",
+     "title": "A holistic analysis of Near Field Communication mobile payments: An empirical analysis",
+     "year": 2021,
+     "sim": 0.777
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3192514318",
+     "title": "Consumer Lifestyle Forming Under the Influence of National Culture",
+     "year": 2021,
+     "sim": 0.779
+    }
+   ]
+  },
+  {
+   "id": "A5034836970",
+   "name": "Junegak Joung",
+   "institution": "Hanyang University",
+   "fit": {
+    "a4": 0.654
+   },
+   "fit_best": 0.654,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 13,
+    "last_author_share": 0.3,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3096554474",
+     "title": "Automated Keyword Filtering in Latent Dirichlet Allocation for Identifying Product Attributes From Online Reviews",
+     "year": 2021,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4321767631",
+     "title": "Interpretable machine learning-based approach for customer segmentation for new product development from online product reviews",
+     "year": 2023,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4414041398",
+     "title": "Large Language Model-Based Online Review Classification for Subfeature-Level Customer Opinion Analysis",
+     "year": 2025,
+     "sim": 0.769
+    }
+   ]
+  },
+  {
+   "id": "A5062165453",
+   "name": "Jeffy Jan",
+   "institution": "Carnegie Mellon University Qatar",
+   "fit": {
+    "a5": 0.652
+   },
+   "fit_best": 0.652,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4312063065",
+     "title": "Hofstede’s cultural dimensions in technology acceptance models: a meta-analysis",
+     "year": 2022,
+     "sim": 0.793
+    }
+   ]
+  },
+  {
+   "id": "A5020901824",
+   "name": "Srđan Šapić",
+   "institution": "University of Kragujevac",
+   "fit": {
+    "a5": 0.648
+   },
+   "fit_best": 0.648,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 6,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4405318850",
+     "title": "The role of national culture and lifestyle in shaping consumer behavior",
+     "year": 2024,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3192514318",
+     "title": "Consumer Lifestyle Forming Under the Influence of National Culture",
+     "year": 2021,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4393048101",
+     "title": "THE INFLUENCE OF THE MOTIVATIONAL FACTOR OF CULTURAL INTELLIGENCE ON THE ACCEPTANCE OF FOREIGN BRANDS IN THE REPUBLIC OF SERBIA",
+     "year": 2024,
+     "sim": 0.757
+    }
+   ]
+  },
+  {
+   "id": "A5009893168",
+   "name": "Marie‐Odile Richard",
+   "institution": "SUNY Polytechnic Institute",
+   "fit": {
+    "a1": 0.415,
+    "a3": 0.419,
+    "a5": 0.646
+   },
+   "fit_best": 0.646,
+   "aspects_covered": [
+    "a5",
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 9,
+    "last_author_share": 0.5,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4405928330",
+     "title": "Technology emancipative and traditionalist value in cross-cultural market segmentation",
+     "year": 2024,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4367675421",
+     "title": "Technology within cultures: Segmenting the wired consumers in Canada, France, and the USA",
+     "year": 2023,
+     "sim": 0.737
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4410909141",
+     "title": "Mobile app localization-based advertising: Effects of spatial and social-cultural distances on consumer behavior",
+     "year": 2025,
+     "sim": 0.754
+    }
+   ]
+  },
+  {
+   "id": "A5019182070",
+   "name": "Philip Mader",
+   "institution": "Institute of Development Studies",
+   "fit": {
+    "a2": 0.641
+   },
+   "fit_best": 0.641,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 11,
+    "last_author_share": 0.19,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 36,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4401090528",
+     "title": "What are the Enablers and Impacts of Digital Financial Services? An Updated Evidence Gap Map",
+     "year": 2024,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4293216258",
+     "title": "Fintech and tax in Sub-Saharan Africa: taxation versus financial inclusion",
+     "year": 2022,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4283018825",
+     "title": "Enablers, Barriers and Impacts of Digital Financial Services: Insights from an Evidence Gap Map and Implications for Taxation",
+     "year": 2022,
+     "sim": 0.771
+    }
+   ]
+  },
+  {
+   "id": "A5042492053",
+   "name": "Niklas Alexander Döbler",
+   "institution": "University of Bamberg",
+   "fit": {
+    "a3": 0.636
+   },
+   "fit_best": 0.636,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 10,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 21,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3208675172",
+     "title": "Normative Affordances through Technology: A Postphenomenological Perspective",
+     "year": 2021,
+     "sim": 0.828
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4377990507",
+     "title": "Affordances in outer space: Forms of life, material engagement, and meaning within space exploration and SETI",
+     "year": 2023,
+     "sim": 0.756
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7235289381",
+     "title": "PCC and SETI",
+     "year": 2025,
+     "sim": 0.74
+    }
+   ]
+  },
+  {
+   "id": "A5055873328",
+   "name": "Saggi Nevo",
+   "institution": "Rensselaer Polytechnic Institute",
+   "fit": {
+    "a3": 0.636
+   },
+   "fit_best": 0.636,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 20,
+    "recent_papers": 7,
+    "last_author_share": 0.14,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3199957175",
+     "title": "Personal Achievement Goals, Learning Strategies, and Perceived IT Affordances",
+     "year": 2021,
+     "sim": 0.832
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4417085929",
+     "title": "Idle Yet Engaged: Exploring Need Satisfaction in Challenge-Free Games",
+     "year": 2025,
+     "sim": 0.748
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4404233261",
+     "title": "Technology-Supported Idea Elaboration: A Regulatory Focus Approach",
+     "year": 2024,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
+   "id": "A5087896526",
+   "name": "Jovana Lazarević",
+   "institution": "University of Kragujevac",
+   "fit": {
+    "a5": 0.635
+   },
+   "fit_best": 0.635,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 2,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4405318850",
+     "title": "The role of national culture and lifestyle in shaping consumer behavior",
+     "year": 2024,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3192514318",
+     "title": "Consumer Lifestyle Forming Under the Influence of National Culture",
+     "year": 2021,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3174148629",
+     "title": "The effect of country - of - origin image trough quality, design and attractiveness related to product on consumer loyalty",
+     "year": 2021,
+     "sim": 0.741
+    }
+   ]
+  },
+  {
+   "id": "A5090857609",
+   "name": "Gregory E. Kersten",
+   "institution": "Concordia University",
+   "fit": {
+    "a3": 0.633
+   },
+   "fit_best": 0.633,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1985,
+    "career_years": 40,
+    "recent_papers": 0,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3180876864",
+     "title": "Acceptance of technological agency: Beyond the perception of utilitarian value",
+     "year": 2021,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3207706863",
+     "title": "How Well Agents Represent Their Principals’ Preferences: The Effect of Information Processing, Value Orientation, and Goals",
+     "year": 2021,
+     "sim": 0.783
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3206144383",
+     "title": "Supporting Users’ Utilitarian Needs for Systems in Online Negotiations",
+     "year": 2021,
+     "sim": 0.751
+    }
+   ]
+  },
+  {
+   "id": "A5006553491",
+   "name": "Fabrizio Valenti",
+   "institution": "IFMR Graduate School of Business",
+   "fit": {
+    "a2": 0.632
+   },
+   "fit_best": 0.632,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 2,
+    "last_author_share": 1.0,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3188121358",
+     "title": "Emerging insights from digital solutions in financial inclusion",
+     "year": 2021,
+     "sim": 0.879
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4220841216",
+     "title": "Calling the Shots: Determinants of Financial Decision-making and Behavior in Domestic Migrant Households in India",
+     "year": 2022,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4402931181",
+     "title": "Short-run fluctuations and long-run growth with recursive preferences",
+     "year": 2024,
+     "sim": 0.626
+    }
+   ]
+  },
+  {
+   "id": "A5010981460",
+   "name": "Viswanath Venkatesh",
+   "institution": "Virginia Tech",
+   "fit": {
+    "a1": 0.452,
+    "a3": 0.63
+   },
+   "fit_best": 0.63,
+   "aspects_covered": [
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 31,
+    "recent_papers": 19,
+    "last_author_share": 0.52,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4371784801",
+     "title": "Deviant Affordances: When Tensions, Deadlocks, and Nonconformance Generate Performance",
+     "year": 2022,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3168030364",
+     "title": "Meta-Analysis of the Unified Theory of Acceptance and Use of Technology (UTAUT): Challenging its Validity and Charting a Research Agenda in the Red Ocean",
+     "year": 2022,
+     "sim": 0.751
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4384306324",
+     "title": "Intention in information systems adoption and use: Current state and research directions",
+     "year": 2023,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5001129049",
+   "name": "Ingo Schulz-Schaeffer",
+   "institution": "Technische Universität Berlin",
+   "fit": {
+    "a3": 0.629
+   },
+   "fit_best": 0.629,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 31,
+    "recent_papers": 30,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 37,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4413756337",
+     "title": "Technology and the ‘Gradual Concept of Action’: Review and Re-Conceptualizations (co-author I. Schulz-Schaeffer)",
+     "year": 2025,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4411306701",
+     "title": "Innovation as Social Construction of Technology and Its Use",
+     "year": 2025,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4410033184",
+     "title": "Innovation in Relation to Novelty and Change",
+     "year": 2025,
+     "sim": 0.741
+    }
+   ]
+  },
+  {
+   "id": "A5071152702",
+   "name": "Alexander Koutamanis",
+   "institution": "Delft University of Technology",
+   "fit": {
+    "a3": 0.629
+   },
+   "fit_best": 0.629,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 35,
+    "recent_papers": 20,
+    "last_author_share": 0.16,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 38,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4405978615",
+     "title": "Artefacts and Functions Versus Affordances and Activities",
+     "year": 2025,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4392953054",
+     "title": "Technologies, Inbetweenness and Affordances",
+     "year": 2023,
+     "sim": 0.786
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4414121410",
+     "title": "The Case for Design Affordances",
+     "year": 2025,
+     "sim": 0.765
+    }
+   ]
+  },
+  {
+   "id": "A5069213423",
+   "name": "Maria Petrescu",
+   "institution": "Embry-Riddle Aeronautical University Daytona Beach Florida Campus",
+   "fit": {
+    "a3": 0.437,
+    "a4": 0.523,
+    "a5": 0.621
+   },
+   "fit_best": 0.621,
+   "aspects_covered": [
+    "a5",
+    "a4",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 23,
+    "last_author_share": 0.2,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4405928330",
+     "title": "Technology emancipative and traditionalist value in cross-cultural market segmentation",
+     "year": 2024,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4362570216",
+     "title": "The Role of AI Agents in Spreading and Detecting Fake Online Reviews: A Systematic Review: An Abstract",
+     "year": 2023,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4402135232",
+     "title": "Exploring AI technology and consumer behavior in retail interactions",
+     "year": 2024,
+     "sim": 0.741
+    }
+   ]
+  },
+  {
+   "id": "A5003197693",
+   "name": "Aidin Namin",
+   "institution": "Loyola Marymount University",
+   "fit": {
+    "a3": 0.403,
+    "a4": 0.482,
+    "a5": 0.616
+   },
+   "fit_best": 0.616,
+   "aspects_covered": [
+    "a5",
+    "a4",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 7,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4405928330",
+     "title": "Technology emancipative and traditionalist value in cross-cultural market segmentation",
+     "year": 2024,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4391459930",
+     "title": "The effect of online company responses on app review quality",
+     "year": 2024,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4367675421",
+     "title": "Technology within cultures: Segmenting the wired consumers in Canada, France, and the USA",
+     "year": 2023,
+     "sim": 0.737
+    }
+   ]
+  },
+  {
+   "id": "A5064867292",
+   "name": "Rustam M. Vahidov",
+   "institution": "Concordia University",
+   "fit": {
+    "a3": 0.604
+   },
+   "fit_best": 0.604,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 30,
+    "recent_papers": 5,
+    "last_author_share": 0.21,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3180876864",
+     "title": "Acceptance of technological agency: Beyond the perception of utilitarian value",
+     "year": 2021,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4417080512",
+     "title": "Persuasive or Neutral? A Field Experiment on Generative AI in Online Travel Planning",
+     "year": 2025,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4391904089",
+     "title": "Human-Computer Negotiations: A Systematic Evaluation of the Effects of Timespan, Tactic, and Search Mechanism",
+     "year": 2023,
+     "sim": 0.755
+    }
+   ]
+  },
+  {
+   "id": "A5004673710",
+   "name": "Sharon Buteau",
+   "institution": "Krea University",
+   "fit": {
+    "a2": 0.6
+   },
+   "fit_best": 0.6,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3188121358",
+     "title": "Emerging insights from digital solutions in financial inclusion",
+     "year": 2021,
+     "sim": 0.879
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4200599112",
+     "title": "Roadmap for digital technology to foster India’s MSME ecosystem—opportunities and challenges",
+     "year": 2021,
+     "sim": 0.697
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4411758154",
+     "title": "The Role of Participatory Approach in implementing complex livelihood interventions: Qualitative Evidence from Central India",
+     "year": 2023,
+     "sim": 0.658
+    }
+   ]
+  },
+  {
+   "id": "A5014519024",
+   "name": "Khaled A. Alshare",
+   "institution": "Qatar University",
+   "fit": {
+    "a5": 0.599
+   },
+   "fit_best": 0.599,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 9,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4312063065",
+     "title": "Hofstede’s cultural dimensions in technology acceptance models: a meta-analysis",
+     "year": 2022,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4403077746",
+     "title": "The Impact of Cultural Dimensions and Quality of Life on Smartphone Addiction and Employee Performance: The Moderating Role of Quality of Life",
+     "year": 2024,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3214922373",
+     "title": "DETERMINANTS OF INDIVIDUAL’S INTENTION TO USE THE INTERNET OF THINGS (IoT) FOR SMART HOME TECHNOLOGY: A CULTURAL MODERATING EFFECT",
+     "year": 2021,
+     "sim": 0.749
+    }
+   ]
+  },
+  {
+   "id": "A5020011308",
+   "name": "Dorit Nevo",
+   "institution": "Rensselaer Polytechnic Institute",
+   "fit": {
+    "a3": 0.595
+   },
+   "fit_best": 0.595,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 4,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3199957175",
+     "title": "Personal Achievement Goals, Learning Strategies, and Perceived IT Affordances",
+     "year": 2021,
+     "sim": 0.832
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4404233261",
+     "title": "Technology-Supported Idea Elaboration: A Regulatory Focus Approach",
+     "year": 2024,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3127425722",
+     "title": "A Process Perspective on Emerging Value in Tournament-based and Collaborative Crowdsourcing",
+     "year": 2021,
+     "sim": 0.701
+    }
+   ]
+  },
+  {
+   "id": "A5071935045",
+   "name": "Rajeev Kumra",
+   "institution": "Indian Institute of Management Lucknow",
+   "fit": {
+    "a1": 0.588
+   },
+   "fit_best": 0.588,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 13,
+    "last_author_share": 0.62,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4389224598",
+     "title": "Two decades of mobile payment research: A systematic review using the TCCM approach",
+     "year": 2023,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387707080",
+     "title": "Exploring the antecedents of “deep” eWOM providing behaviour in mobile shopping: a multi-country study",
+     "year": 2023,
+     "sim": 0.734
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400380502",
+     "title": "A Framework for Drivers and Barriers to Augmented Reality Usage in Online Retailing: A Behavioural Reasoning Theory Perspective",
+     "year": 2024,
+     "sim": 0.723
+    }
+   ]
+  },
+  {
+   "id": "A5050412598",
+   "name": "Marat Bakpayev",
+   "institution": "University of Minnesota, Duluth",
+   "fit": {
+    "a1": 0.571,
+    "a3": 0.451
+   },
+   "fit_best": 0.571,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 5,
+    "last_author_share": 0.2,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385495141",
+     "title": "Exploring the role of innovation attributes on mobile payment adoption",
+     "year": 2023,
+     "sim": 0.872
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4283513157",
+     "title": "The role of wisdom in navigating social media paradoxes: Implications for consumers, firms, and public policy",
+     "year": 2022,
+     "sim": 0.761
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407033999",
+     "title": "High hopes, hard falls: consumer expectations and reactions to AI-human collaboration in advertising",
+     "year": 2025,
+     "sim": 0.657
+    }
+   ]
+  },
+  {
+   "id": "A5004684958",
+   "name": "Svitlana Mishchenko",
+   "institution": "State University of Trade and Economics",
+   "fit": {
+    "a2": 0.567
+   },
+   "fit_best": 0.567,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 16,
+    "last_author_share": 0.46,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4387145651",
+     "title": "DIGITAL FINANCIAL INCLUSION TO ACCELERATE THE ACHIEVEMENT OF THE SUSTAINABLE DEVELOPMENT GOALS",
+     "year": 2023,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4295021452",
+     "title": "Theoretical fundamentals and practical aspects of the implementation and use of digital money",
+     "year": 2022,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3146351442",
+     "title": "Central bank digital currency: the future of institutional changes in the banking sector",
+     "year": 2021,
+     "sim": 0.758
+    }
+   ]
+  },
+  {
+   "id": "A5090292639",
+   "name": "Garima Malik",
+   "institution": "Institute of Management Technology",
+   "fit": {
+    "a2": 0.549,
+    "a3": 0.436
+   },
+   "fit_best": 0.549,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 30,
+    "last_author_share": 0.28,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 22,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4391757788",
+     "title": "Exploring the Critical Elements Shaping the Uptake of Mobile Banking and Its Role in Advancing Financial Inclusion in India",
+     "year": 2024,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4411260008",
+     "title": "Addressing Practical Problems Through the Metaverse and Game-Inspired Mechanics",
+     "year": 2025,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4411308789",
+     "title": "Revolutionizing Digital Banking: Understanding Determinants and Barriers of Neo‐Banking Adoption Through the Lens of Behavioral Reasoning Theory",
+     "year": 2025,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5098667151",
+   "name": "Moayad Moharrak",
+   "institution": "Taif University",
+   "fit": {
+    "a1": 0.543,
+    "a2": 0.418
+   },
+   "fit_best": 0.543,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 23,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401786972",
+     "title": "Bridging the digital divide: Consumer engagement with transportation payment apps in emerging economies",
+     "year": 2024,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4411555844",
+     "title": "Exploring the Convergence of Technology Acceptance and Financial Literacy: A Study on Sustainable Credit Card Use in an Emerging Economy",
+     "year": 2025,
+     "sim": 0.739
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4415696793",
+     "title": "Customer-to-customer (C2C) interactions in Islamic banking: a conceptual framework for service co-creation in financial services",
+     "year": 2025,
+     "sim": 0.702
+    }
+   ]
+  },
+  {
+   "id": "A5077999708",
+   "name": "Kok Wei Khong",
+   "institution": "University of Nottingham Ningbo China",
+   "fit": {
+    "a1": 0.491,
+    "a4": 0.469
+   },
+   "fit_best": 0.491,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 6,
+    "last_author_share": 0.69,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 27,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3137868710",
+     "title": "Examining actual consumer usage of E-wallet: A case study of big data analytics",
+     "year": 2021,
+     "sim": 0.78
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3201132028",
+     "title": "Analysing online reviews of restaurants in Malaysia: a novel approach to descriptive and predictive analytic",
+     "year": 2021,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4289518287",
+     "title": "What factors drive the purchase of paid online courses? A systematic literature review",
+     "year": 2022,
+     "sim": 0.749
+    }
+   ]
+  },
+  {
+   "id": "A5040908419",
+   "name": "Fawaz Khaled Alarfaj",
+   "institution": "King Faisal University",
+   "fit": {
+    "a4": 0.488
+   },
+   "fit_best": 0.488,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 30,
+    "last_author_share": 0.28,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 43,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4401707744",
+     "title": "A Sentiment Analyser Method for Authors' Opinions Classification Exploiting Ontology Enrichment",
+     "year": 2024,
+     "sim": 0.765
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4416829108",
+     "title": "A real-time large language model framework with attention and embedding representations for misinformation detection",
+     "year": 2025,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4408941361",
+     "title": "Aspect-Based Sentiment Analysis: A Comprehensive Review and Open Research Challenges",
+     "year": 2025,
+     "sim": 0.717
+    }
+   ]
+  },
+  {
+   "id": "A5043171814",
+   "name": "Debarun Chakraborty",
+   "institution": "Symbiosis International (Deemed University)",
+   "fit": {
+    "a1": 0.401,
+    "a3": 0.485
+   },
+   "fit_best": 0.485,
+   "aspects_covered": [
+    "a3",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 30,
+    "last_author_share": 0.04,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4407407792",
+     "title": "Exploring consumer intentions to continue: Integrating task technology fit and social technology fit in generative AI based shopping platforms",
+     "year": 2025,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4409968430",
+     "title": "Swipe right for baby care: longitudinal insights of prenatal care app adoption",
+     "year": 2025,
+     "sim": 0.735
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4407230316",
+     "title": "Navigating Technological Uncertainty: Sustainable Practices in Digital Knowledge Acquisition and Application",
+     "year": 2025,
+     "sim": 0.74
+    }
+   ]
+  },
+  {
+   "id": "A5061323069",
+   "name": "Ioannis Katakis",
+   "institution": "University of Nicosia",
+   "fit": {
+    "a4": 0.482
+   },
+   "fit_best": 0.482,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 8,
+    "last_author_share": 0.5,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 28,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4214747394",
+     "title": "Balancing between holistic and cumulative sentiment classification",
+     "year": 2022,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W7212118516",
+     "title": "Evaluating Large Language Models as Tools to Navigate Researchers in Rapidly Evolving Research Landscapes",
+     "year": 2025,
+     "sim": 0.726
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4396886561",
+     "title": "Word- and Sentence-Level Representations for Implicit Aspect Extraction",
+     "year": 2024,
+     "sim": 0.725
+    }
+   ]
+  },
+  {
+   "id": "A5034248834",
+   "name": "Nripendra Pratap Rana",
+   "institution": "Queen's University Belfast",
+   "fit": {
+    "a1": 0.412,
+    "a3": 0.406
+   },
+   "fit_best": 0.412,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 30,
+    "last_author_share": 0.6,
+    "supervises": 7,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2001, then none until 2008; career counted from 2008"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407163282",
+     "title": "Unveiling virtual interactive marketplaces: Shopping motivations in the Metaverse through the lens of uses and gratifications theory",
+     "year": 2025,
+     "sim": 0.739
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4407230316",
+     "title": "Navigating Technological Uncertainty: Sustainable Practices in Digital Knowledge Acquisition and Application",
+     "year": 2025,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413355894",
+     "title": "Impulse Buying and Stickiness Using Flow Theory: A Longitudinal Study",
+     "year": 2025,
+     "sim": 0.728
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5027393650": null,
+  "A5071356542": null,
+  "A5021742360": null
+ },
+ "n_close": 90
+}

@@ -21,6 +21,7 @@ Each part writes only inside its own folders. Everything else is read-only to it
 | `app/runs/` | Saved `RunResult` files for the demo (committed, so the demo runs offline) | pipeline |
 | `app/web/` | The web app (static HTML/JS/CSS, no build step) | web |
 | `eval/` | Evaluation: test set, baselines, metrics, results | evaluation |
+| `demo/`, `app/runs/showcase_*.json` | Demo cases: how they were picked, hand checks, the demo script, saved showcase runs | demo cases |
 | `data/cache/` | Raw OpenAlex responses, one file each (git-ignored) | shared, written only through `openalex.py` |
 
 ## Running it
@@ -33,7 +34,8 @@ python -m app.backend.server          # serves app/web/ and the API on http://12
 The web app must also work with no server: opened as `app/web/index.html?run=../runs/demo.json`
 (or with a file picker) it renders a saved run. That is the offline fallback for the live demo.
 
-Keys live in `.env` at the repo root (`OPENALEX_API_KEY`, `ANTHROPIC_API_KEY`), never in code
+Keys live in `.env` at the repo root (`OPENALEX_API_KEY`; for the LLM `OPENROUTER_API_KEY` or
+`ANTHROPIC_API_KEY`, else the local `claude` CLI), never in code
 or git. Without a key the OpenAlex budget is $0.10/day shared by everyone on the same IP.
 
 ## HTTP API
@@ -203,3 +205,65 @@ The pipeline returns no coordinates. The web app places aspect hubs on a ring, e
 the fit-weighted average of the hubs they cover (then spreads overlaps), and packs circles for
 the "Inner circles" view. Vendor any JS library into `app/web/vendor/` so the demo runs
 offline.
+
+## Changes
+
+All backwards compatible: new optional fields and endpoints only.
+
+**Sat 12 Dec, pipeline session**
+
+- `RunRequest` takes an optional `"save": "<name>"`: the server also saves the result as
+  `app/runs/<name>.json`.
+- New `GET /api/health`: LLM model and backend, whether keys are set (never their values),
+  saved runs. The server also serves `/runs/` (app/runs) and `/fixtures/` (app/fixtures), so
+  `?run=../runs/demo.json` works the same from disk and through the server.
+- `people[].kind`: `"candidate"` (scored; has `fit`), `"submitting_author"`, or `"contact"`
+  (a chair's co-author named on a path; empty `fit`).
+- `paths[id]` extra fields: `direct` (joint papers between the chair and this member),
+  `aspects` (the aspects the alternates were picked for), `via[].joint_with_chair`.
+  `via[].joint_papers` counts the papers the contact wrote with the member.
+- `circles[].label`: the label of the aspect with the largest summed fit among the circle's
+  members (null when no member has a fit).
+- `settings` extra fields: `pipeline_version`, `llm_backend`, `llm_effort`, `temperature`
+  (null: the model takes none), `embedding_model`, `embedded_text`, `pool_per_aspect`,
+  `max_pool`, `works_per_person`, `fit`, `fit_scale`, `close_cutoff`, `top_overall_rule`,
+  `team_rule`, `conflict_years`, `chair_years`, `circles`.
+- `stats` extra fields: `network_calls`, `cache_hits`, `openalex_budget_left_usd`,
+  `papers_embedded_now`, `llm_calls`, `llm_cache_hits`, `timing` (seconds per stage), and
+  `before_year` when given.
+- Python: `run()` takes two more optional keyword arguments at the end, `name=` and `llm=`.
+  New helpers `pipeline.save_run`, `list_runs`, `load_run`; `python -m app.backend.validate
+  <file>` checks a RunResult against this contract.
+- Fields the contract left open, as implemented: `seniority.recent_papers` = papers in the
+  last 3 publication years; `supervises` = distinct first authors with at most 20 works on the
+  person's last-author papers in the recent window; the co-authorship conflict window is 5
+  years; `context.chair.contacts` lists only the chair's co-authors (last 10 years) who are
+  named on a path; `aspects[].thin` = fewer than 3 close people before role filters (the web
+  app applies role filters itself); `top_overall` = sum of a person's close fits.
+- `seniority.orcid_title` is filled from the public ORCID record (current employment) for the
+  people shown; a clash with the band adds a `note`. New module `app/backend/orcid.py`.
+- LLM backends (`app/backend/llm.py`): Anthropic API, OpenRouter, or the `claude` CLI, in that
+  order of preference by which key is set; `LLM_BACKEND` forces one. Same model
+  (`claude-opus-5-5`) on all three; answers are cached by model + prompt + input.
+- `openalex.py`: semantic search text is cut to 1,500 characters (OpenAlex now refuses longer
+  text); HTTP errors raise `OpenAlexError` with the API key removed (httpx's own error message
+  contains it); request pacing is thread-safe, so one client can be shared across threads.
+
+**Sat 12 Dec, demo-cases session (proposal; the web app does not need it for the demo to work)**
+
+- Optional top-level `holdout`, written only into showcase runs made from a held-out test paper
+  (`demo/make_showcase.py`); the pipeline never writes it and the page may ignore it:
+
+  ```json
+  "holdout": {
+    "work_id": "W4410080405", "title": "...", "journal": "JSIS", "year": 2025, "doi": "https://doi.org/...",
+    "authors": [{"id": "A5030180114", "name": "Pascal C. Kunz", "has_earlier_work": true}],
+    "before_year": 2025, "excluded_work_ids": ["W4410080405"],
+    "mode": "proof",
+    "note": "Held-out test paper: the tool searched only work published before 2025 ..."
+  }
+  ```
+
+  If the web session wants a "Reveal" step: a button shown only when `holdout` exists, which
+  rings `holdout.authors` ids that are in `people` (say "real author") and lists the others as
+  "not found". Without it the presenter reveals the authors from a slide.

@@ -1,0 +1,4176 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:19:54Z",
+ "settings": {
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+ },
+ "stats": {
+  "searches": 5,
+  "papers_read": 1919,
+  "people_scored": 120,
+  "cost_usd": 0.0115,
+  "seconds": 92.1,
+  "openalex_date": "2026-12-12",
+  "from_cache": false,
+  "network_calls": 70,
+  "cache_hits": 4,
+  "openalex_budget_left_usd": 0.5879,
+  "papers_embedded_now": 1666,
+  "llm_calls": 7,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 9.68,
+   "search": 7.98,
+   "embed_part": 67.31,
+   "works_and_embed": 69.53,
+   "score": 0.03,
+   "entities": 1.2,
+   "seniority": 3.59,
+   "network": 0.12,
+   "why": 0.0
+  },
+  "before_year": 2026,
+  "eval_seconds": 92.28,
+  "pipeline_sha1": "cfbfe1cc66"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Crowdfunding Success",
+   "query": "This study examines the determinants of project success on reward-based crowdfunding platforms such as Kickstarter, including funding goals, backer participation, and disparities in outcomes across creator groups.",
+   "papers_found": 50,
+   "n_close": 21,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 21 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "Platform Promotion Policy",
+   "query": "We study how digital platforms govern visibility through curation and promotion policies, such as featuring or recommending selected projects, and how these platform governance decisions shape participant outcomes and platform performance.",
+   "papers_found": 50,
+   "n_close": 16,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 16 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "Algorithmic Fairness",
+   "query": "This paper examines fairness in machine learning–based decision making, measuring group and individual fairness of algorithmic selections and the trade-offs between fairness and performance objectives.",
+   "papers_found": 50,
+   "n_close": 52,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 52 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Machine Learning Problem Framing",
+   "query": "We investigate how the formulation of a prediction problem, including choice of target variable and labels such as historical human decisions versus outcomes, shapes the behavior and consequences of machine learning models trained on the same data.",
+   "papers_found": 50,
+   "n_close": 59,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 59 close (fit >= 0.4)"
+  },
+  {
+   "id": "a5",
+   "label": "Counterfactual Policy Evaluation",
+   "query": "This study develops methods for offline evaluation of counterfactual decision policies using observational data, comparing alternative selection rules on outcome and performance measures.",
+   "papers_found": 50,
+   "n_close": 50,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 50 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5054321297",
+   "A5057696511",
+   "A5059672710",
+   "A5023597435",
+   "A5082290474",
+   "A5052242185",
+   "A5024605744",
+   "A5081209698",
+   "A5004239745",
+   "A5101942392"
+  ],
+  "a2": [
+   "A5053192762",
+   "A5003992026",
+   "A5062691608",
+   "A5059862266",
+   "A5014474964",
+   "A5020491437",
+   "A5027460637",
+   "A5057696511",
+   "A5059249051",
+   "A5020069785"
+  ],
+  "a3": [
+   "A5036601212",
+   "A5070043019",
+   "A5051693305",
+   "A5043139004",
+   "A5010554523",
+   "A5048176035",
+   "A5029730907",
+   "A5015450677",
+   "A5075956753",
+   "A5011035709"
+  ],
+  "a4": [
+   "A5047380888",
+   "A5081855980",
+   "A5075133788",
+   "A5001401596",
+   "A5071670501",
+   "A5017851680",
+   "A5074825066",
+   "A5077079119",
+   "A5011370470",
+   "A5058539967"
+  ],
+  "a5": [
+   "A5101991694",
+   "A5037008263",
+   "A5000172328",
+   "A5101956300",
+   "A5039620960",
+   "A5015451961",
+   "A5014687727",
+   "A5015454513",
+   "A5080052336",
+   "A5016796406"
+  ]
+ },
+ "top_overall": [
+  "A5039620960",
+  "A5023332197",
+  "A5051693305",
+  "A5081855980",
+  "A5047380888",
+  "A5036601212",
+  "A5015450677",
+  "A5070043019",
+  "A5011035709",
+  "A5075133788",
+  "A5057845767",
+  "A5003520806",
+  "A5046602284",
+  "A5071670501",
+  "A5031869151",
+  "A5074825066",
+  "A5001401596",
+  "A5015451961",
+  "A5017851680",
+  "A5101991694"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5039620960",
+    "A5057696511"
+   ],
+   "covers": {
+    "a1": "A5057696511",
+    "a2": "A5057696511",
+    "a3": "A5039620960",
+    "a4": "A5039620960",
+    "a5": "A5039620960"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5039620960",
+    "A5057696511",
+    "A5023332197",
+    "A5070043019"
+   ],
+   "covers": {
+    "a1": "A5057696511",
+    "a2": "A5057696511",
+    "a3": "A5070043019",
+    "a4": "A5023332197",
+    "a5": "A5039620960"
+   },
+   "missing": [],
+   "early_pick": "A5070043019"
+  },
+  "collaborator": {
+   "members": [
+    "A5039620960",
+    "A5057696511"
+   ],
+   "covers": {
+    "a1": "A5057696511",
+    "a2": "A5057696511",
+    "a3": "A5039620960",
+    "a4": "A5039620960",
+    "a5": "A5039620960"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5001401596",
+    "A5003520806",
+    "A5007305440",
+    "A5011342505",
+    "A5017851680",
+    "A5032612674",
+    "A5038046589",
+    "A5047380888",
+    "A5056368325",
+    "A5071670501",
+    "A5075133788",
+    "A5076757561",
+    "A5077079119",
+    "A5081855980",
+    "A5089888658"
+   ],
+   "label": null
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5001070941",
+    "A5015451961",
+    "A5022664382",
+    "A5023332197",
+    "A5029332467",
+    "A5041268061",
+    "A5057438082",
+    "A5057845767",
+    "A5074825066"
+   ],
+   "label": null
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5009598002",
+    "A5019843700",
+    "A5024434748",
+    "A5035213985",
+    "A5040465124",
+    "A5044448837",
+    "A5165983095",
+    "A5165983096"
+   ],
+   "label": null
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5011035709",
+    "A5015450677",
+    "A5031869151",
+    "A5046602284",
+    "A5055056458",
+    "A5078247861"
+   ],
+   "label": "Intesa Sanpaolo (Italy)"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5002843568",
+    "A5029730907",
+    "A5057693522",
+    "A5080244833",
+    "A5111528669"
+   ],
+   "label": null
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5022347528",
+    "A5036601212",
+    "A5051693305",
+    "A5070043019"
+   ],
+   "label": "University of Zurich"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5003882025",
+    "A5010554523",
+    "A5048176035",
+    "A5069198621"
+   ],
+   "label": null
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5032916918",
+    "A5052242185",
+    "A5059672710",
+    "A5081209698"
+   ],
+   "label": "Chulalongkorn University"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5003992026",
+    "A5004386505",
+    "A5053192762",
+    "A5062691608"
+   ],
+   "label": "University of St.Gallen"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5023755737",
+    "A5048225168",
+    "A5066965261",
+    "A5101942392"
+   ],
+   "label": null
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5032192522",
+    "A5035683251",
+    "A5039054394",
+    "A5040614306"
+   ],
+   "label": "University of Liechtenstein"
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5023597435",
+    "A5057696511",
+    "A5082290474"
+   ],
+   "label": "Copenhagen Business School"
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5039620960",
+    "A5073863021",
+    "A5101956300"
+   ],
+   "label": null
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5007439145",
+    "A5016796406",
+    "A5062212983"
+   ],
+   "label": null
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5020069785",
+    "A5044527289",
+    "A5069809553"
+   ],
+   "label": "Institut d'Etudes Politiques de Paris"
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5043139004",
+    "A5075956753"
+   ],
+   "label": "Tel Aviv University"
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5014687727",
+    "A5101991694"
+   ],
+   "label": "Cornell University"
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5000172328",
+    "A5055037967"
+   ],
+   "label": null
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5014474964",
+    "A5059862266"
+   ],
+   "label": null
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5011370470",
+    "A5058539967"
+   ],
+   "label": null
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5015454513",
+    "A5080052336"
+   ],
+   "label": null
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5008688627",
+    "A5070768111"
+   ],
+   "label": "University of Minnesota"
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5020491437",
+    "A5027460637"
+   ],
+   "label": null
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5032482329",
+    "A5072495084"
+   ],
+   "label": null
+  },
+  {
+   "id": 25,
+   "members": [
+    "A5054321297"
+   ],
+   "label": null
+  },
+  {
+   "id": 26,
+   "members": [
+    "A5037008263"
+   ],
+   "label": null
+  },
+  {
+   "id": 27,
+   "members": [
+    "A5024605744"
+   ],
+   "label": null
+  },
+  {
+   "id": 28,
+   "members": [
+    "A5004239745"
+   ],
+   "label": null
+  },
+  {
+   "id": 29,
+   "members": [
+    "A5059249051"
+   ],
+   "label": null
+  },
+  {
+   "id": 30,
+   "members": [
+    "A5053355398"
+   ],
+   "label": null
+  },
+  {
+   "id": 31,
+   "members": [
+    "A5015323665"
+   ],
+   "label": null
+  },
+  {
+   "id": 32,
+   "members": [
+    "A5071876735"
+   ],
+   "label": null
+  },
+  {
+   "id": 33,
+   "members": [
+    "A5014389194"
+   ],
+   "label": null
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5000172328",
+   "A5055037967",
+   12
+  ],
+  [
+   "A5001070941",
+   "A5022664382",
+   10
+  ],
+  [
+   "A5001070941",
+   "A5029332467",
+   4
+  ],
+  [
+   "A5001070941",
+   "A5029730907",
+   5
+  ],
+  [
+   "A5001070941",
+   "A5057438082",
+   1
+  ],
+  [
+   "A5001070941",
+   "A5057693522",
+   5
+  ],
+  [
+   "A5001070941",
+   "A5057845767",
+   3
+  ],
+  [
+   "A5001401596",
+   "A5003520806",
+   1
+  ],
+  [
+   "A5001401596",
+   "A5007305440",
+   1
+  ],
+  [
+   "A5001401596",
+   "A5017851680",
+   1
+  ],
+  [
+   "A5001401596",
+   "A5032612674",
+   1
+  ],
+  [
+   "A5001401596",
+   "A5038046589",
+   1
+  ],
+  [
+   "A5001401596",
+   "A5047380888",
+   2
+  ],
+  [
+   "A5001401596",
+   "A5056368325",
+   1
+  ],
+  [
+   "A5001401596",
+   "A5071670501",
+   1
+  ],
+  [
+   "A5001401596",
+   "A5075133788",
+   1
+  ],
+  [
+   "A5001401596",
+   "A5077079119",
+   4
+  ],
+  [
+   "A5001401596",
+   "A5081855980",
+   3
+  ],
+  [
+   "A5001401596",
+   "A5089888658",
+   1
+  ],
+  [
+   "A5002843568",
+   "A5029730907",
+   3
+  ],
+  [
+   "A5002843568",
+   "A5057438082",
+   1
+  ],
+  [
+   "A5002843568",
+   "A5057693522",
+   3
+  ],
+  [
+   "A5002843568",
+   "A5080244833",
+   2
+  ],
+  [
+   "A5002843568",
+   "A5111528669",
+   2
+  ],
+  [
+   "A5003520806",
+   "A5007305440",
+   1
+  ],
+  [
+   "A5003520806",
+   "A5017851680",
+   1
+  ],
+  [
+   "A5003520806",
+   "A5038046589",
+   1
+  ],
+  [
+   "A5003520806",
+   "A5047380888",
+   1
+  ],
+  [
+   "A5003520806",
+   "A5056368325",
+   4
+  ],
+  [
+   "A5003520806",
+   "A5071670501",
+   2
+  ],
+  [
+   "A5003520806",
+   "A5075133788",
+   1
+  ],
+  [
+   "A5003520806",
+   "A5077079119",
+   1
+  ],
+  [
+   "A5003520806",
+   "A5081855980",
+   1
+  ],
+  [
+   "A5003520806",
+   "A5089888658",
+   1
+  ],
+  [
+   "A5003882025",
+   "A5010554523",
+   4
+  ],
+  [
+   "A5003882025",
+   "A5048176035",
+   2
+  ],
+  [
+   "A5003882025",
+   "A5069198621",
+   2
+  ],
+  [
+   "A5003992026",
+   "A5004386505",
+   9
+  ],
+  [
+   "A5003992026",
+   "A5053192762",
+   4
+  ],
+  [
+   "A5003992026",
+   "A5062691608",
+   13
+  ],
+  [
+   "A5004386505",
+   "A5032192522",
+   1
+  ],
+  [
+   "A5004386505",
+   "A5053192762",
+   3
+  ],
+  [
+   "A5004386505",
+   "A5062691608",
+   10
+  ],
+  [
+   "A5007305440",
+   "A5017851680",
+   1
+  ],
+  [
+   "A5007305440",
+   "A5038046589",
+   1
+  ],
+  [
+   "A5007305440",
+   "A5047380888",
+   1
+  ],
+  [
+   "A5007305440",
+   "A5056368325",
+   1
+  ],
+  [
+   "A5007305440",
+   "A5071670501",
+   1
+  ],
+  [
+   "A5007305440",
+   "A5075133788",
+   1
+  ],
+  [
+   "A5007305440",
+   "A5076757561",
+   1
+  ],
+  [
+   "A5007305440",
+   "A5077079119",
+   1
+  ],
+  [
+   "A5007305440",
+   "A5081855980",
+   1
+  ],
+  [
+   "A5007305440",
+   "A5089888658",
+   1
+  ],
+  [
+   "A5007439145",
+   "A5016796406",
+   2
+  ],
+  [
+   "A5007439145",
+   "A5041268061",
+   1
+  ],
+  [
+   "A5007439145",
+   "A5062212983",
+   2
+  ],
+  [
+   "A5008688627",
+   "A5070768111",
+   5
+  ],
+  [
+   "A5009598002",
+   "A5019843700",
+   1
+  ],
+  [
+   "A5009598002",
+   "A5035213985",
+   1
+  ],
+  [
+   "A5010554523",
+   "A5048176035",
+   2
+  ],
+  [
+   "A5010554523",
+   "A5069198621",
+   2
+  ],
+  [
+   "A5011035709",
+   "A5015450677",
+   10
+  ],
+  [
+   "A5011035709",
+   "A5031869151",
+   10
+  ],
+  [
+   "A5011035709",
+   "A5046602284",
+   11
+  ],
+  [
+   "A5011035709",
+   "A5055056458",
+   3
+  ],
+  [
+   "A5011035709",
+   "A5078247861",
+   4
+  ],
+  [
+   "A5011342505",
+   "A5022664382",
+   1
+  ],
+  [
+   "A5011342505",
+   "A5076757561",
+   2
+  ],
+  [
+   "A5011370470",
+   "A5058539967",
+   9
+  ],
+  [
+   "A5014474964",
+   "A5059862266",
+   2
+  ],
+  [
+   "A5014687727",
+   "A5101991694",
+   10
+  ],
+  [
+   "A5015450677",
+   "A5031869151",
+   6
+  ],
+  [
+   "A5015450677",
+   "A5046602284",
+   9
+  ],
+  [
+   "A5015450677",
+   "A5055056458",
+   2
+  ],
+  [
+   "A5015450677",
+   "A5078247861",
+   2
+  ],
+  [
+   "A5015451961",
+   "A5023332197",
+   11
+  ],
+  [
+   "A5015451961",
+   "A5029332467",
+   1
+  ],
+  [
+   "A5015451961",
+   "A5041268061",
+   8
+  ],
+  [
+   "A5015451961",
+   "A5057845767",
+   1
+  ],
+  [
+   "A5015451961",
+   "A5074825066",
+   1
+  ],
+  [
+   "A5015454513",
+   "A5080052336",
+   4
+  ],
+  [
+   "A5016796406",
+   "A5062212983",
+   27
+  ],
+  [
+   "A5017851680",
+   "A5038046589",
+   1
+  ],
+  [
+   "A5017851680",
+   "A5047380888",
+   1
+  ],
+  [
+   "A5017851680",
+   "A5056368325",
+   1
+  ],
+  [
+   "A5017851680",
+   "A5071670501",
+   5
+  ],
+  [
+   "A5017851680",
+   "A5075133788",
+   1
+  ],
+  [
+   "A5017851680",
+   "A5077079119",
+   1
+  ],
+  [
+   "A5017851680",
+   "A5081855980",
+   1
+  ],
+  [
+   "A5017851680",
+   "A5089888658",
+   2
+  ],
+  [
+   "A5019843700",
+   "A5024434748",
+   1
+  ],
+  [
+   "A5019843700",
+   "A5035213985",
+   1
+  ],
+  [
+   "A5020069785",
+   "A5044527289",
+   3
+  ],
+  [
+   "A5020069785",
+   "A5069809553",
+   3
+  ],
+  [
+   "A5020491437",
+   "A5027460637",
+   6
+  ],
+  [
+   "A5022347528",
+   "A5036601212",
+   3
+  ],
+  [
+   "A5022347528",
+   "A5051693305",
+   5
+  ],
+  [
+   "A5022347528",
+   "A5070043019",
+   3
+  ],
+  [
+   "A5022664382",
+   "A5029332467",
+   8
+  ],
+  [
+   "A5022664382",
+   "A5057438082",
+   2
+  ],
+  [
+   "A5022664382",
+   "A5057845767",
+   7
+  ],
+  [
+   "A5022664382",
+   "A5074825066",
+   1
+  ],
+  [
+   "A5023332197",
+   "A5041268061",
+   3
+  ],
+  [
+   "A5023597435",
+   "A5057696511",
+   2
+  ],
+  [
+   "A5023597435",
+   "A5082290474",
+   2
+  ],
+  [
+   "A5023755737",
+   "A5048225168",
+   1
+  ],
+  [
+   "A5023755737",
+   "A5066965261",
+   1
+  ],
+  [
+   "A5023755737",
+   "A5101942392",
+   2
+  ],
+  [
+   "A5024434748",
+   "A5040465124",
+   1
+  ],
+  [
+   "A5024434748",
+   "A5044448837",
+   10
+  ],
+  [
+   "A5024434748",
+   "A5165983095",
+   1
+  ],
+  [
+   "A5024434748",
+   "A5165983096",
+   1
+  ],
+  [
+   "A5029332467",
+   "A5041268061",
+   1
+  ],
+  [
+   "A5029332467",
+   "A5057438082",
+   2
+  ],
+  [
+   "A5029332467",
+   "A5057845767",
+   4
+  ],
+  [
+   "A5029332467",
+   "A5074825066",
+   3
+  ],
+  [
+   "A5029730907",
+   "A5057693522",
+   18
+  ],
+  [
+   "A5029730907",
+   "A5080244833",
+   2
+  ],
+  [
+   "A5029730907",
+   "A5111528669",
+   4
+  ],
+  [
+   "A5031869151",
+   "A5046602284",
+   6
+  ],
+  [
+   "A5031869151",
+   "A5055056458",
+   4
+  ],
+  [
+   "A5031869151",
+   "A5078247861",
+   5
+  ],
+  [
+   "A5032192522",
+   "A5035683251",
+   2
+  ],
+  [
+   "A5032192522",
+   "A5039054394",
+   5
+  ],
+  [
+   "A5032192522",
+   "A5040614306",
+   1
+  ],
+  [
+   "A5032482329",
+   "A5072495084",
+   4
+  ],
+  [
+   "A5032612674",
+   "A5047380888",
+   2
+  ],
+  [
+   "A5032612674",
+   "A5077079119",
+   2
+  ],
+  [
+   "A5032612674",
+   "A5081855980",
+   1
+  ],
+  [
+   "A5032916918",
+   "A5052242185",
+   1
+  ],
+  [
+   "A5032916918",
+   "A5059672710",
+   1
+  ],
+  [
+   "A5032916918",
+   "A5081209698",
+   1
+  ],
+  [
+   "A5035683251",
+   "A5039054394",
+   1
+  ],
+  [
+   "A5035683251",
+   "A5040614306",
+   1
+  ],
+  [
+   "A5036601212",
+   "A5051693305",
+   10
+  ],
+  [
+   "A5036601212",
+   "A5070043019",
+   11
+  ],
+  [
+   "A5038046589",
+   "A5047380888",
+   1
+  ],
+  [
+   "A5038046589",
+   "A5056368325",
+   1
+  ],
+  [
+   "A5038046589",
+   "A5071670501",
+   1
+  ],
+  [
+   "A5038046589",
+   "A5075133788",
+   1
+  ],
+  [
+   "A5038046589",
+   "A5077079119",
+   1
+  ],
+  [
+   "A5038046589",
+   "A5081855980",
+   1
+  ],
+  [
+   "A5038046589",
+   "A5089888658",
+   1
+  ],
+  [
+   "A5039054394",
+   "A5040614306",
+   1
+  ],
+  [
+   "A5039620960",
+   "A5073863021",
+   8
+  ],
+  [
+   "A5039620960",
+   "A5101956300",
+   5
+  ],
+  [
+   "A5040465124",
+   "A5044448837",
+   1
+  ],
+  [
+   "A5040465124",
+   "A5165983095",
+   1
+  ],
+  [
+   "A5040465124",
+   "A5165983096",
+   1
+  ],
+  [
+   "A5041268061",
+   "A5057845767",
+   1
+  ],
+  [
+   "A5041268061",
+   "A5074825066",
+   1
+  ],
+  [
+   "A5043139004",
+   "A5075956753",
+   4
+  ],
+  [
+   "A5044448837",
+   "A5165983095",
+   1
+  ],
+  [
+   "A5044448837",
+   "A5165983096",
+   1
+  ],
+  [
+   "A5044527289",
+   "A5069809553",
+   4
+  ],
+  [
+   "A5046602284",
+   "A5055056458",
+   1
+  ],
+  [
+   "A5046602284",
+   "A5078247861",
+   1
+  ],
+  [
+   "A5047380888",
+   "A5056368325",
+   1
+  ],
+  [
+   "A5047380888",
+   "A5071670501",
+   1
+  ],
+  [
+   "A5047380888",
+   "A5075133788",
+   1
+  ],
+  [
+   "A5047380888",
+   "A5077079119",
+   15
+  ],
+  [
+   "A5047380888",
+   "A5081855980",
+   3
+  ],
+  [
+   "A5047380888",
+   "A5089888658",
+   1
+  ],
+  [
+   "A5048176035",
+   "A5069198621",
+   2
+  ],
+  [
+   "A5048225168",
+   "A5066965261",
+   1
+  ],
+  [
+   "A5048225168",
+   "A5101942392",
+   1
+  ],
+  [
+   "A5051693305",
+   "A5070043019",
+   10
+  ],
+  [
+   "A5052242185",
+   "A5059672710",
+   2
+  ],
+  [
+   "A5052242185",
+   "A5081209698",
+   2
+  ],
+  [
+   "A5053192762",
+   "A5062691608",
+   4
+  ],
+  [
+   "A5055056458",
+   "A5078247861",
+   1
+  ],
+  [
+   "A5056368325",
+   "A5071670501",
+   2
+  ],
+  [
+   "A5056368325",
+   "A5075133788",
+   1
+  ],
+  [
+   "A5056368325",
+   "A5077079119",
+   1
+  ],
+  [
+   "A5056368325",
+   "A5081855980",
+   1
+  ],
+  [
+   "A5056368325",
+   "A5089888658",
+   1
+  ],
+  [
+   "A5057438082",
+   "A5057845767",
+   3
+  ],
+  [
+   "A5057438082",
+   "A5074825066",
+   10
+  ],
+  [
+   "A5057693522",
+   "A5080244833",
+   3
+  ],
+  [
+   "A5057693522",
+   "A5111528669",
+   5
+  ],
+  [
+   "A5057696511",
+   "A5082290474",
+   2
+  ],
+  [
+   "A5057845767",
+   "A5074825066",
+   1
+  ],
+  [
+   "A5059672710",
+   "A5081209698",
+   2
+  ],
+  [
+   "A5066965261",
+   "A5101942392",
+   1
+  ],
+  [
+   "A5071670501",
+   "A5075133788",
+   1
+  ],
+  [
+   "A5071670501",
+   "A5077079119",
+   1
+  ],
+  [
+   "A5071670501",
+   "A5081855980",
+   1
+  ],
+  [
+   "A5071670501",
+   "A5089888658",
+   2
+  ],
+  [
+   "A5073863021",
+   "A5101956300",
+   1
+  ],
+  [
+   "A5075133788",
+   "A5077079119",
+   1
+  ],
+  [
+   "A5075133788",
+   "A5081855980",
+   1
+  ],
+  [
+   "A5075133788",
+   "A5089888658",
+   1
+  ],
+  [
+   "A5075956753",
+   "A5077079119",
+   1
+  ],
+  [
+   "A5076757561",
+   "A5077079119",
+   2
+  ],
+  [
+   "A5077079119",
+   "A5081855980",
+   5
+  ],
+  [
+   "A5077079119",
+   "A5089888658",
+   1
+  ],
+  [
+   "A5080244833",
+   "A5111528669",
+   3
+  ],
+  [
+   "A5081855980",
+   "A5089888658",
+   1
+  ],
+  [
+   "A5165983095",
+   "A5165983096",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5036601212",
+   "name": "Christoph Heitz",
+   "institution": "ZHAW Zurich University of Applied Sciences",
+   "fit": {
+    "a3": 1.0,
+    "a4": 0.496,
+    "a5": 0.423
+   },
+   "fit_best": 1.0,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 31,
+    "recent_papers": 10,
+    "last_author_share": 0.77,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3181413434",
+     "title": "A Systematic Approach to Group Fairness in Automated Decision Making",
+     "year": 2021,
+     "sim": 0.927
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4392878157",
+     "title": "On prediction-modelers and decision-makers: why fairness requires more than a fair prediction model",
+     "year": 2024,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4282028562",
+     "title": "A Justice-Based Framework for the Analysis of Algorithmic Fairness-Utility Trade-Offs",
+     "year": 2022,
+     "sim": 0.747
+    }
+   ]
+  },
+  {
+   "id": "A5070043019",
+   "name": "Corinna Hertweck",
+   "institution": "University of Zurich",
+   "fit": {
+    "a3": 1.0,
+    "a4": 0.469,
+    "a5": 0.435
+   },
+   "fit_best": 1.0,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 8,
+    "last_author_share": 0.05,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3181413434",
+     "title": "A Systematic Approach to Group Fairness in Automated Decision Making",
+     "year": 2021,
+     "sim": 0.927
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4282028562",
+     "title": "A Justice-Based Framework for the Analysis of Algorithmic Fairness-Utility Trade-Offs",
+     "year": 2022,
+     "sim": 0.755
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W7108074637",
+     "title": "Utility on the brain: an empirical investigation of fairness perceptions of algorithmic decisions under a utility-based ethical evaluation framework",
+     "year": 2025,
+     "sim": 0.733
+    }
+   ]
+  },
+  {
+   "id": "A5051693305",
+   "name": "Michele Loi",
+   "institution": "University of Milan",
+   "fit": {
+    "a3": 0.978,
+    "a4": 0.54,
+    "a5": 0.52
+   },
+   "fit_best": 0.978,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 20,
+    "last_author_share": 0.48,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4282028562",
+     "title": "A Justice-Based Framework for the Analysis of Algorithmic Fairness-Utility Trade-Offs",
+     "year": 2022,
+     "sim": 0.877
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4408049076",
+     "title": "The representative individuals approach to fair machine learning",
+     "year": 2025,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4289913091",
+     "title": "The Robustness of Counterfactual Explanations Over Time",
+     "year": 2022,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
+   "id": "A5043139004",
+   "name": "Dana Pessach",
+   "institution": "Tel Aviv University",
+   "fit": {
+    "a3": 0.963
+   },
+   "fit_best": 0.963,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3191705604",
+     "title": "Improving fairness of artificial intelligence algorithms in Privileged-Group Selection Bias data settings",
+     "year": 2021,
+     "sim": 0.876
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3001325760",
+     "title": "Algorithmic Fairness",
+     "year": 2023,
+     "sim": 0.873
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4210736086",
+     "title": "A Review on Fairness in Machine Learning",
+     "year": 2022,
+     "sim": 0.854
+    }
+   ]
+  },
+  {
+   "id": "A5010554523",
+   "name": "Mike Horia Teodorescu",
+   "institution": "University of Washington",
+   "fit": {
+    "a3": 0.962,
+    "a4": 0.554
+   },
+   "fit_best": 0.962,
+   "aspects_covered": [
+    "a3",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 20,
+    "recent_papers": 18,
+    "last_author_share": 0.23,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3205037653",
+     "title": "Do the Ends Justify the Means? Variation in the Distributive and Procedural Fairness of Machine Learning Algorithms",
+     "year": 2021,
+     "sim": 0.897
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3198484931",
+     "title": "Failures of Fairness in Automation Require a Deeper Understanding of Human–ML Augmentation",
+     "year": 2021,
+     "sim": 0.768
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4200115528",
+     "title": "Machine Learning Fairness is Computationally Difficult and Algorithmically Unsatisfactorily Solved",
+     "year": 2021,
+     "sim": 0.859
+    }
+   ]
+  },
+  {
+   "id": "A5048176035",
+   "name": "Yazeed Awwad",
+   "institution": "King Abdulaziz City for Science and Technology",
+   "fit": {
+    "a3": 0.956,
+    "a4": 0.603
+   },
+   "fit_best": 0.956,
+   "aspects_covered": [
+    "a3",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3205037653",
+     "title": "Do the Ends Justify the Means? Variation in the Distributive and Procedural Fairness of Machine Learning Algorithms",
+     "year": 2021,
+     "sim": 0.897
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3198484931",
+     "title": "Failures of Fairness in Automation Require a Deeper Understanding of Human–ML Augmentation",
+     "year": 2021,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
+   "id": "A5054321297",
+   "name": "Felix Pinkow",
+   "institution": "Technische Universität Berlin",
+   "fit": {
+    "a1": 0.952
+   },
+   "fit_best": 0.952,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 2,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 25,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4225568677",
+     "title": "The impact of common success factors on overfunding in reward-based crowdfunding: An explorative study and avenues for future research",
+     "year": 2022,
+     "sim": 0.899
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3126327031",
+     "title": "Re-Examining Crowdfunding Success: How the Crowdfunding Goal Moderates the Relationship of Success Factors and Crowdfunding Performance",
+     "year": 2021,
+     "sim": 0.87
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4323980143",
+     "title": "Determinants of overfunding in reward-based crowdfunding",
+     "year": 2023,
+     "sim": 0.787
+    }
+   ]
+  },
+  {
+   "id": "A5029730907",
+   "name": "Michael J. Kearns",
+   "institution": "Amazon (United States)",
+   "fit": {
+    "a3": 0.913
+   },
+   "fit_best": 0.913,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1987,
+    "career_years": 38,
+    "recent_papers": 19,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W7117458642",
+     "title": "Perceptions of Fairness in Algorithmic Decision-Making",
+     "year": 2025,
+     "sim": 0.885
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3134893036",
+     "title": "Minimax Group Fairness: Algorithms and Experiments",
+     "year": 2021,
+     "sim": 0.854
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4386246890",
+     "title": "Multicalibrated Regression for Downstream Fairness",
+     "year": 2023,
+     "sim": 0.798
+    }
+   ]
+  },
+  {
+   "id": "A5015450677",
+   "name": "Alessandro Castelnovo",
+   "institution": "Intesa Sanpaolo (Italy)",
+   "fit": {
+    "a3": 0.911,
+    "a4": 0.55,
+    "a5": 0.446
+   },
+   "fit_best": 0.911,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 13,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4220760463",
+     "title": "A clarification of the nuances in the fairness metrics landscape",
+     "year": 2022,
+     "sim": 0.868
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4385764427",
+     "title": "Bias On Demand: Investigating Bias with a Synthetic Data Generator",
+     "year": 2023,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4295886905",
+     "title": "Investigating Bias with a Synthetic Data Generator: Empirical Evidence and Philosophical Interpretation",
+     "year": 2023,
+     "sim": 0.744
+    }
+   ]
+  },
+  {
+   "id": "A5075956753",
+   "name": "Erez Shmueli",
+   "institution": "Tel Aviv University",
+   "fit": {
+    "a3": 0.902,
+    "a4": 0.41
+   },
+   "fit_best": 0.902,
+   "aspects_covered": [
+    "a3",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 18,
+    "last_author_share": 0.6,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3001325760",
+     "title": "Algorithmic Fairness",
+     "year": 2023,
+     "sim": 0.873
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4385958134",
+     "title": "Machine Learning for Data Science Handbook: Data Mining and Knowledge Discovery Handbook",
+     "year": 2023,
+     "sim": 0.733
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4210736086",
+     "title": "A Review on Fairness in Machine Learning",
+     "year": 2022,
+     "sim": 0.854
+    }
+   ]
+  },
+  {
+   "id": "A5047380888",
+   "name": "Joshua C. Peterson",
+   "institution": "Boston University",
+   "fit": {
+    "a3": 0.649,
+    "a4": 0.887,
+    "a5": 0.42
+   },
+   "fit_best": 0.887,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 11,
+    "last_author_share": 0.06,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3167884978",
+     "title": "Using large-scale experiments and machine learning to discover theories of human decision-making",
+     "year": 2021,
+     "sim": 0.859
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4403718186",
+     "title": "Machine learning for modeling human decisions.",
+     "year": 2024,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4412514961",
+     "title": "Predicting human decisions with behavioural theories and machine learning",
+     "year": 2025,
+     "sim": 0.746
+    }
+   ]
+  },
+  {
+   "id": "A5081855980",
+   "name": "Daniel Reichman",
+   "institution": "Worcester Polytechnic Institute",
+   "fit": {
+    "a3": 0.649,
+    "a4": 0.887,
+    "a5": 0.426
+   },
+   "fit_best": 0.887,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 16,
+    "last_author_share": 0.35,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3167884978",
+     "title": "Using large-scale experiments and machine learning to discover theories of human decision-making",
+     "year": 2021,
+     "sim": 0.859
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4403718186",
+     "title": "Machine learning for modeling human decisions.",
+     "year": 2024,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4412514961",
+     "title": "Predicting human decisions with behavioural theories and machine learning",
+     "year": 2025,
+     "sim": 0.746
+    }
+   ]
+  },
+  {
+   "id": "A5011035709",
+   "name": "Daniele Regoli",
+   "institution": "Intesa Sanpaolo (Italy)",
+   "fit": {
+    "a3": 0.883,
+    "a4": 0.553,
+    "a5": 0.446
+   },
+   "fit_best": 0.883,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 13,
+    "last_author_share": 0.43,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4220760463",
+     "title": "A clarification of the nuances in the fairness metrics landscape",
+     "year": 2022,
+     "sim": 0.868
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4385764427",
+     "title": "Bias On Demand: Investigating Bias with a Synthetic Data Generator",
+     "year": 2023,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4295886905",
+     "title": "Investigating Bias with a Synthetic Data Generator: Empirical Evidence and Philosophical Interpretation",
+     "year": 2023,
+     "sim": 0.744
+    }
+   ]
+  },
+  {
+   "id": "A5046602284",
+   "name": "Riccardo Crupi",
+   "institution": "University of Udine",
+   "fit": {
+    "a3": 0.87,
+    "a4": 0.553,
+    "a5": 0.446
+   },
+   "fit_best": 0.87,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 25,
+    "last_author_share": 0.12,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4220760463",
+     "title": "A clarification of the nuances in the fairness metrics landscape",
+     "year": 2022,
+     "sim": 0.868
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4385764427",
+     "title": "Bias On Demand: Investigating Bias with a Synthetic Data Generator",
+     "year": 2023,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4295886905",
+     "title": "Investigating Bias with a Synthetic Data Generator: Empirical Evidence and Philosophical Interpretation",
+     "year": 2023,
+     "sim": 0.744
+    }
+   ]
+  },
+  {
+   "id": "A5031869151",
+   "name": "Andrea Cosentini",
+   "institution": "Intesa Sanpaolo (Italy)",
+   "fit": {
+    "a3": 0.869,
+    "a4": 0.553,
+    "a5": 0.414
+   },
+   "fit_best": 0.869,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 12,
+    "last_author_share": 0.53,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4220760463",
+     "title": "A clarification of the nuances in the fairness metrics landscape",
+     "year": 2022,
+     "sim": 0.868
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4385764427",
+     "title": "Bias On Demand: Investigating Bias with a Synthetic Data Generator",
+     "year": 2023,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4295886905",
+     "title": "Investigating Bias with a Synthetic Data Generator: Empirical Evidence and Philosophical Interpretation",
+     "year": 2023,
+     "sim": 0.744
+    }
+   ]
+  },
+  {
+   "id": "A5057696511",
+   "name": "Michael Wessel",
+   "institution": "SRI International",
+   "fit": {
+    "a1": 0.866,
+    "a2": 0.517
+   },
+   "fit_best": 0.866,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 26,
+    "recent_papers": 6,
+    "last_author_share": 0.15,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3127090822",
+     "title": "Creators and Backers in Rewards-Based Crowdfunding: Will Incentive Misalignment Affect Kickstarter’s Sustainability?",
+     "year": 2021,
+     "sim": 0.874
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3213261541",
+     "title": "The \"Love Effect\" in Crowdfunding Markets: How Platform Selective Promotion of Projects Affects Value Creation",
+     "year": 2021,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4280515390",
+     "title": "The role of prototype fidelity in technology crowdfunding",
+     "year": 2022,
+     "sim": 0.825
+    }
+   ]
+  },
+  {
+   "id": "A5039620960",
+   "name": "Elias Bareinboim",
+   "institution": "Columbia University",
+   "fit": {
+    "a3": 0.861,
+    "a4": 0.519,
+    "a5": 0.728
+   },
+   "fit_best": 0.861,
+   "aspects_covered": [
+    "a3",
+    "a5",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 30,
+    "last_author_share": 1.0,
+    "supervises": 11,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4391523142",
+     "title": "Causal Fairness Analysis: A Causal Toolkit for Fair Machine Learning",
+     "year": 2024,
+     "sim": 0.859
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W7238649883",
+     "title": "Causal Eligibility Traces for Confounding Robust Off-Policy Evaluation",
+     "year": 2025,
+     "sim": 0.84
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4393160184",
+     "title": "Reconciling Predictive and Statistical Parity: A Causal Approach",
+     "year": 2024,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5023332197",
+   "name": "Zhichao Jiang",
+   "institution": "Harbin Engineering University",
+   "fit": {
+    "a3": 0.848,
+    "a4": 0.639,
+    "a5": 0.6
+   },
+   "fit_best": 0.848,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 17,
+    "last_author_share": 0.23,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2000, then none until 2011; career counted from 2011"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4320006143",
+     "title": "Principal Fairness for Human and Algorithmic Decision-Making",
+     "year": 2023,
+     "sim": 0.868
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4414309870",
+     "title": "Does AI help humans make better decisions? A statistical evaluation framework for experimental and observational studies",
+     "year": 2025,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4399577338",
+     "title": "aihuman: Experimental Evaluation of Algorithm-Assisted Human Decision-Making",
+     "year": 2023,
+     "sim": 0.784
+    }
+   ]
+  },
+  {
+   "id": "A5059672710",
+   "name": "Somboon Prasobpiboon",
+   "institution": "Chulalongkorn University",
+   "fit": {
+    "a1": 0.843
+   },
+   "fit_best": 0.843,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401334861",
+     "title": "Innovative Reward-Based Crowdfunding Decision Model",
+     "year": 2024,
+     "sim": 0.854
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3127035598",
+     "title": "Success Factors in Project Fundraising Under Reward-Based Crowdfunding Platform",
+     "year": 2021,
+     "sim": 0.819
+    }
+   ]
+  },
+  {
+   "id": "A5101991694",
+   "name": "Yuta Saito",
+   "institution": "Cornell University",
+   "fit": {
+    "a3": 0.475,
+    "a4": 0.417,
+    "a5": 0.834
+   },
+   "fit_best": 0.834,
+   "aspects_covered": [
+    "a5",
+    "a3",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 21,
+    "last_author_share": 0.37,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4401023789",
+     "title": "Hyperparameter Optimization Can Even Be Harmful in Off-Policy Learning and How to Deal with It",
+     "year": 2024,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4283022819",
+     "title": "Fair Ranking as Fair Division: Impact-Based Individual Fairness in Ranking",
+     "year": 2022,
+     "sim": 0.763
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4403220091",
+     "title": "CONSEQUENCES --- The 3rd Workshop on Causality, Counterfactuals and Sequential Decision-Making for Recommender Systems",
+     "year": 2024,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
+   "id": "A5023597435",
+   "name": "Rob Gleasure",
+   "institution": "Copenhagen Business School",
+   "fit": {
+    "a1": 0.83
+   },
+   "fit_best": 0.83,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 18,
+    "last_author_share": 0.34,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3127090822",
+     "title": "Creators and Backers in Rewards-Based Crowdfunding: Will Incentive Misalignment Affect Kickstarter’s Sustainability?",
+     "year": 2021,
+     "sim": 0.874
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387648747",
+     "title": "When Crowds Play God: A Promethean Perspective on Crowdfunding",
+     "year": 2023,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4389921325",
+     "title": "Contrasting the response to past and future oriented appeals for help on donation-based crowdfunding platforms",
+     "year": 2023,
+     "sim": 0.775
+    }
+   ]
+  },
+  {
+   "id": "A5075133788",
+   "name": "Even C Carter",
+   "institution": "DEVCOM Army Research Laboratory",
+   "fit": {
+    "a3": 0.594,
+    "a4": 0.819,
+    "a5": 0.463
+   },
+   "fit_best": 0.819,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2025,
+    "career_years": 0,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4412514961",
+     "title": "Predicting human decisions with behavioural theories and machine learning",
+     "year": 2025,
+     "sim": 0.835
+    }
+   ]
+  },
+  {
+   "id": "A5001401596",
+   "name": "David Bourgin",
+   "institution": "Adobe Systems (United States)",
+   "fit": {
+    "a3": 0.574,
+    "a4": 0.804,
+    "a5": 0.426
+   },
+   "fit_best": 0.804,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3167884978",
+     "title": "Using large-scale experiments and machine learning to discover theories of human decision-making",
+     "year": 2021,
+     "sim": 0.859
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4412514961",
+     "title": "Predicting human decisions with behavioural theories and machine learning",
+     "year": 2025,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4386257945",
+     "title": "The Computational Challenges of Means Selection Problems: Network Structure of Goal Systems Predicts Human Performance",
+     "year": 2023,
+     "sim": 0.718
+    }
+   ]
+  },
+  {
+   "id": "A5071670501",
+   "name": "Ido Erev",
+   "institution": "Technion – Israel Institute of Technology",
+   "fit": {
+    "a3": 0.591,
+    "a4": 0.791,
+    "a5": 0.466
+   },
+   "fit_best": 0.791,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1984,
+    "career_years": 41,
+    "recent_papers": 14,
+    "last_author_share": 0.36,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4412514961",
+     "title": "Predicting human decisions with behavioural theories and machine learning",
+     "year": 2025,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4403718144",
+     "title": "The interface between machine learning, artificial intelligence, and decision research.",
+     "year": 2024,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4401930089",
+     "title": "The Relative Importance of the Contrast and Assimilation Effects in Decisions Under Risk",
+     "year": 2024,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5017851680",
+   "name": "Ori Plonsky",
+   "institution": "Technion – Israel Institute of Technology",
+   "fit": {
+    "a3": 0.519,
+    "a4": 0.784,
+    "a5": 0.443
+   },
+   "fit_best": 0.784,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 12,
+    "last_author_share": 0.4,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4412514961",
+     "title": "Predicting human decisions with behavioural theories and machine learning",
+     "year": 2025,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7154577152",
+     "title": "Predicting Human Choice Between Textually Described Lotteries",
+     "year": 2025,
+     "sim": 0.747
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4404765172",
+     "title": "Beyond analytic bounds: Re-evaluating predictive power in risky decision models",
+     "year": 2024,
+     "sim": 0.739
+    }
+   ]
+  },
+  {
+   "id": "A5037008263",
+   "name": "Houssam Zenati",
+   "institution": "Institut national de recherche en sciences et technologies du numérique",
+   "fit": {
+    "a5": 0.759
+   },
+   "fit_best": 0.759,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 7,
+    "last_author_share": 0.12,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 26,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4415134884",
+     "title": "Doubly-Robust Estimation of Counterfactual Policy Mean Embeddings",
+     "year": 2025,
+     "sim": 0.826
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W7151356681",
+     "title": "Efficient methods in counterfactual policy learning and sequential decision making",
+     "year": 2023,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3037700572",
+     "title": "Counterfactual Learning of Stochastic Policies with Continuous Actions",
+     "year": 2025,
+     "sim": 0.806
+    }
+   ]
+  },
+  {
+   "id": "A5003520806",
+   "name": "Moshe Tennenholtz",
+   "institution": "Technion – Israel Institute of Technology",
+   "fit": {
+    "a3": 0.75,
+    "a4": 0.639,
+    "a5": 0.483
+   },
+   "fit_best": 0.75,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1989,
+    "career_years": 36,
+    "recent_papers": 30,
+    "last_author_share": 0.5,
+    "supervises": 8,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4416450594",
+     "title": "Fairness under Competition",
+     "year": 2025,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4412514961",
+     "title": "Predicting human decisions with behavioural theories and machine learning",
+     "year": 2025,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4413776142",
+     "title": "Human Choice Prediction in Language-based Persuasion Games: Simulation-based Off-Policy Evaluation",
+     "year": 2025,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
+   "id": "A5000172328",
+   "name": "Shengpu Tang",
+   "institution": "Emory University",
+   "fit": {
+    "a4": 0.445,
+    "a5": 0.743
+   },
+   "fit_best": 0.743,
+   "aspects_covered": [
+    "a5",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 14,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4387995145",
+     "title": "Counterfactual-Augmented Importance Sampling for Semi-Offline Policy Evaluation",
+     "year": 2023,
+     "sim": 0.818
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W7238559434",
+     "title": "Machine Learning for Health (ML4H) 2023",
+     "year": 2023,
+     "sim": 0.747
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W7133251250",
+     "title": "Counterfactual-Augmented Importance Sampling for Semi-Offline Policy Evaluation",
+     "year": 2023,
+     "sim": 0.818
+    }
+   ]
+  },
+  {
+   "id": "A5082290474",
+   "name": "Robert J. Kauffman",
+   "institution": "Copenhagen Business School",
+   "fit": {
+    "a1": 0.743
+   },
+   "fit_best": 0.743,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1972,
+    "career_years": 53,
+    "recent_papers": 10,
+    "last_author_share": 0.36,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3127090822",
+     "title": "Creators and Backers in Rewards-Based Crowdfunding: Will Incentive Misalignment Affect Kickstarter’s Sustainability?",
+     "year": 2021,
+     "sim": 0.874
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3217209304",
+     "title": "Sustainability of Rewards-Based Crowdfunding: A Quasi-Experimental Analysis of Funding Targets and Backer Satisfaction",
+     "year": 2021,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4412207141",
+     "title": "What Fuels Growth? A Comparative Analysis of the Scaling Intensity of AI Start-ups",
+     "year": 2022,
+     "sim": 0.713
+    }
+   ]
+  },
+  {
+   "id": "A5074825066",
+   "name": "Solon Barocas",
+   "institution": "Microsoft (United States)",
+   "fit": {
+    "a3": 0.621,
+    "a4": 0.735,
+    "a5": 0.479
+   },
+   "fit_best": 0.735,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 29,
+    "last_author_share": 0.17,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4389676498",
+     "title": "Against Predictive Optimization: On the Legitimacy of Decision-making Algorithms That Optimize Predictive Accuracy",
+     "year": 2024,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4380319022",
+     "title": "Against Predictive Optimization: On the Legitimacy of Decision-Making Algorithms that Optimize Predictive Accuracy",
+     "year": 2023,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3134994861",
+     "title": "On modeling human perceptions of allocation policies with uncertain outcomes",
+     "year": 2022,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5101956300",
+   "name": "Junzhe Zhang",
+   "institution": "Nanyang Technological University",
+   "fit": {
+    "a5": 0.733
+   },
+   "fit_best": 0.733,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 19,
+    "last_author_share": 0.08,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W7238649883",
+     "title": "Causal Eligibility Traces for Confounding Robust Off-Policy Evaluation",
+     "year": 2025,
+     "sim": 0.84
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3207255786",
+     "title": "Partial Counterfactual Identification from Observational and Experimental Data",
+     "year": 2022,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4393147404",
+     "title": "Towards Safe Policy Learning under Partial Identifiability: A Causal Approach",
+     "year": 2024,
+     "sim": 0.78
+    }
+   ]
+  },
+  {
+   "id": "A5052242185",
+   "name": "Roongkiat Ratanabanchuen",
+   "institution": "Chulalongkorn University",
+   "fit": {
+    "a1": 0.732
+   },
+   "fit_best": 0.732,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401334861",
+     "title": "Innovative Reward-Based Crowdfunding Decision Model",
+     "year": 2024,
+     "sim": 0.854
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3127035598",
+     "title": "Success Factors in Project Fundraising Under Reward-Based Crowdfunding Platform",
+     "year": 2021,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3194502507",
+     "title": "Factors Influencing Tech-Focused Government Agency in Funding Tech Start-ups: The Evidence from Thailand",
+     "year": 2021,
+     "sim": 0.701
+    }
+   ]
+  },
+  {
+   "id": "A5077079119",
+   "name": "Thomas L. Griffiths",
+   "institution": "Princeton University",
+   "fit": {
+    "a3": 0.537,
+    "a4": 0.727,
+    "a5": 0.408
+   },
+   "fit_best": 0.727,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 25,
+    "recent_papers": 30,
+    "last_author_share": 0.6,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4412514961",
+     "title": "Predicting human decisions with behavioural theories and machine learning",
+     "year": 2025,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4411620164",
+     "title": "Capturing the complexity of human strategic decision-making with machine learning",
+     "year": 2025,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4412083443",
+     "title": "Considering What We Know and What We Don’t Know: Expectations and Confidence Guide Value Integration in Value-Based Decision-Making",
+     "year": 2025,
+     "sim": 0.72
+    }
+   ]
+  },
+  {
+   "id": "A5053192762",
+   "name": "Nicola Staub",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a2": 0.718
+   },
+   "fit_best": 0.718,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4313010718",
+     "title": "Governance Mechanisms in Digital Platform Ecosystems: Addressing the Generativity-Control Tension",
+     "year": 2022,
+     "sim": 0.84
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4309750494",
+     "title": "Implementation of Platform Governance Mechanisms: Insights From a B2B Platform Ecosystem",
+     "year": 2022,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4293999905",
+     "title": "Acquisition of Complementors as a Strategy for Evolving Digital Platform Ecosystems",
+     "year": 2021,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
+   "id": "A5003992026",
+   "name": "Kazem Haki",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a2": 0.714
+   },
+   "fit_best": 0.714,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 14,
+    "last_author_share": 0.17,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4313010718",
+     "title": "Governance Mechanisms in Digital Platform Ecosystems: Addressing the Generativity-Control Tension",
+     "year": 2022,
+     "sim": 0.84
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3196433340",
+     "title": "A Research Agenda for Studying Platform Ecosystems",
+     "year": 2021,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3176018477",
+     "title": "PLATFORM OVER MARKET – WHEN IS JOINING A PLATFORM BENEFICIAL?",
+     "year": 2021,
+     "sim": 0.75
+    }
+   ]
+  },
+  {
+   "id": "A5062691608",
+   "name": "Stephan Aier",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a1": 0.409,
+    "a2": 0.708
+   },
+   "fit_best": 0.708,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 7,
+    "last_author_share": 0.23,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1970, then none until 2002; career counted from 2002"
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4313010718",
+     "title": "Governance Mechanisms in Digital Platform Ecosystems: Addressing the Generativity-Control Tension",
+     "year": 2022,
+     "sim": 0.84
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7208442852",
+     "title": "Innovation at Risk? Regulatory Interventions and the Fragility of Digital Platform Ecosystem Performance",
+     "year": 2025,
+     "sim": 0.741
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3176018477",
+     "title": "PLATFORM OVER MARKET – WHEN IS JOINING A PLATFORM BENEFICIAL?",
+     "year": 2021,
+     "sim": 0.75
+    }
+   ]
+  },
+  {
+   "id": "A5015451961",
+   "name": "Kosuke Imai",
+   "institution": "Tufts University",
+   "fit": {
+    "a3": 0.504,
+    "a4": 0.594,
+    "a5": 0.704
+   },
+   "fit_best": 0.704,
+   "aspects_covered": [
+    "a5",
+    "a4",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 25,
+    "recent_papers": 30,
+    "last_author_share": 0.37,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4414937970",
+     "title": "Statistical Decision Theory with Counterfactual Loss",
+     "year": 2025,
+     "sim": 0.826
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4414309870",
+     "title": "Does AI help humans make better decisions? A statistical evaluation framework for experimental and observational studies",
+     "year": 2025,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3204471946",
+     "title": "Safe Policy Learning through Extrapolation: Application to Pre-trial Risk Assessment",
+     "year": 2025,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5059862266",
+   "name": "Pawel Popiel",
+   "institution": "Washington State University",
+   "fit": {
+    "a2": 0.7
+   },
+   "fit_best": 0.7,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 10,
+    "last_author_share": 0.11,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3129840980",
+     "title": "Platforms’ Governance: Analyzing Digital Platforms’ Policy Preferences",
+     "year": 2021,
+     "sim": 0.816
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4220920027",
+     "title": "Regulating datafication and platformization: Policy silos and tradeoffs in international platform inquiries",
+     "year": 2022,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4312091789",
+     "title": "The Push to Regulate Digital Markets and Services",
+     "year": 2022,
+     "sim": 0.789
+    }
+   ]
+  },
+  {
+   "id": "A5011370470",
+   "name": "Philip Marx",
+   "institution": "Louisiana State University",
+   "fit": {
+    "a3": 0.504,
+    "a4": 0.691,
+    "a5": 0.45
+   },
+   "fit_best": 0.691,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 11,
+    "last_author_share": 0.64,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4406361964",
+     "title": "Modeling machine learning: A cognitive economic approach",
+     "year": 2025,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4416189479",
+     "title": "Misaligned by Design: Incentive Failures in Machine Learning",
+     "year": 2025,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4385810853",
+     "title": "Parallel Trends and Dynamic Choices",
+     "year": 2023,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5058539967",
+   "name": "Andrew Caplin",
+   "institution": "National Bureau of Economic Research",
+   "fit": {
+    "a3": 0.478,
+    "a4": 0.686,
+    "a5": 0.438
+   },
+   "fit_best": 0.686,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1985,
+    "career_years": 40,
+    "recent_papers": 30,
+    "last_author_share": 0.06,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1800, then none until 1985; career counted from 1985"
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4406361964",
+     "title": "Modeling machine learning: A cognitive economic approach",
+     "year": 2025,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4416189479",
+     "title": "Misaligned by Design: Incentive Failures in Machine Learning",
+     "year": 2025,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4400989313",
+     "title": "A Comment on: “Presidential Address: Economics and Measurement: New Measures to Model Decision Making” by Ingvild Almås, Orazio Attanasio, and Pamela Jervis",
+     "year": 2024,
+     "sim": 0.747
+    }
+   ]
+  },
+  {
+   "id": "A5014687727",
+   "name": "Thorsten Joachims",
+   "institution": "Cornell University",
+   "fit": {
+    "a3": 0.637,
+    "a5": 0.675
+   },
+   "fit_best": 0.675,
+   "aspects_covered": [
+    "a5",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 30,
+    "recent_papers": 30,
+    "last_author_share": 0.77,
+    "supervises": 8,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4321479963",
+     "title": "Variance-Minimizing Augmentation Logging for Counterfactual Evaluation in Contextual Bandits",
+     "year": 2023,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4321479992",
+     "title": "Uncertainty Quantification for Fairness in Two-Stage Recommender Systems",
+     "year": 2023,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4400527733",
+     "title": "Counterfactual Ranking Evaluation with Flexible Click Models",
+     "year": 2024,
+     "sim": 0.79
+    }
+   ]
+  },
+  {
+   "id": "A5024605744",
+   "name": "Subhash Karmakar",
+   "institution": "National Institute of Technology Durgapur",
+   "fit": {
+    "a1": 0.674
+   },
+   "fit_best": 0.674,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 4,
+    "last_author_share": 0.33,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 27,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407802957",
+     "title": "Reward based Crowdfunding success-A new perspective",
+     "year": 2025,
+     "sim": 0.877
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4415324294",
+     "title": "Measuring the Success of Reward-Based Crowdfunding Campaigns: A New Approach",
+     "year": 2025,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387738341",
+     "title": "Systemic Risk in Indian Financial Institutions: A Probabilistic Approach",
+     "year": 2023,
+     "sim": 0.548
+    }
+   ]
+  },
+  {
+   "id": "A5057845767",
+   "name": "Amanda Coston",
+   "institution": "University of California, Berkeley",
+   "fit": {
+    "a3": 0.672,
+    "a4": 0.593,
+    "a5": 0.609
+   },
+   "fit_best": 0.672,
+   "aspects_covered": [
+    "a3",
+    "a5",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 10,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3118727656",
+     "title": "Characterizing Fairness Over the Set of Good Models Under Selective Labels",
+     "year": 2021,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4393726952",
+     "title": "Predictive Performance Comparison of Decision Policies Under Confounding",
+     "year": 2024,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4378966551",
+     "title": "A Validity Perspective on Evaluating the Justified Use of Data-driven Decision-making Algorithms",
+     "year": 2023,
+     "sim": 0.782
+    }
+   ]
+  },
+  {
+   "id": "A5081209698",
+   "name": "Sipat Triukose",
+   "institution": "Chulalongkorn University",
+   "fit": {
+    "a1": 0.668
+   },
+   "fit_best": 0.668,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 1,
+    "last_author_share": 0.6,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401334861",
+     "title": "Innovative Reward-Based Crowdfunding Decision Model",
+     "year": 2024,
+     "sim": 0.854
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3127035598",
+     "title": "Success Factors in Project Fundraising Under Reward-Based Crowdfunding Platform",
+     "year": 2021,
+     "sim": 0.819
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3204190703",
+     "title": "Development of Evaluation Tool for Traditional Retail Businesses via Mobile Web Application",
+     "year": 2021,
+     "sim": 0.622
+    }
+   ]
+  },
+  {
+   "id": "A5004239745",
+   "name": "Arvind Malhotra",
+   "institution": "University of North Carolina at Chapel Hill",
+   "fit": {
+    "a1": 0.654,
+    "a2": 0.401
+   },
+   "fit_best": 0.654,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 28,
+    "recent_papers": 11,
+    "last_author_share": 0.42,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 28,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4396809572",
+     "title": "Knowledge sharing between project creators and backers in rewards-based crowdfunding",
+     "year": 2024,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4392022481",
+     "title": "Open Innovation Theories",
+     "year": 2024,
+     "sim": 0.741
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3184409009",
+     "title": "Crowdsourcing for Innovative Knowledge: Effects of Knowledge Integration and Social Network Position",
+     "year": 2021,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5015454513",
+   "name": "James Hebden",
+   "institution": "Federal Reserve Board of Governors",
+   "fit": {
+    "a5": 0.652
+   },
+   "fit_best": 0.652,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2010-2012, then none until 2018; career counted from 2018"
+   },
+   "circle": 21,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4402434611",
+     "title": "Computation of Policy Counterfactuals in Sequence Space",
+     "year": 2024,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4416683128",
+     "title": "Computation of policy counterfactuals in sequence space",
+     "year": 2025,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3186381838",
+     "title": "Impulse-Based Computation of Policy Counterfactuals",
+     "year": 2021,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5080052336",
+   "name": "Fabian Winkler",
+   "institution": "Purdue University West Lafayette",
+   "fit": {
+    "a5": 0.652
+   },
+   "fit_best": 0.652,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 8,
+    "last_author_share": 0.93,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2007, then none until 2015; career counted from 2015"
+   },
+   "circle": 21,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4402434611",
+     "title": "Computation of Policy Counterfactuals in Sequence Space",
+     "year": 2024,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4416683128",
+     "title": "Computation of policy counterfactuals in sequence space",
+     "year": 2025,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3186381838",
+     "title": "Impulse-Based Computation of Policy Counterfactuals",
+     "year": 2021,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5016796406",
+   "name": "Issa J Dahabreh",
+   "institution": "Beth Israel Deaconess Medical Center",
+   "fit": {
+    "a4": 0.458,
+    "a5": 0.642
+   },
+   "fit_best": 0.642,
+   "aspects_covered": [
+    "a5",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 30,
+    "last_author_share": 0.36,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 14,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4414780377",
+     "title": "Counterfactual prediction from machine learning models: transportability and joint analysis for model development and evaluation using multi-source data",
+     "year": 2025,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4407247612",
+     "title": "Efficient Randomized Experiments Using Foundation Models",
+     "year": 2025,
+     "sim": 0.706
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4414934211",
+     "title": "Estimating and Evaluating Counterfactual Prediction Models",
+     "year": 2025,
+     "sim": 0.793
+    }
+   ]
+  },
+  {
+   "id": "A5014474964",
+   "name": "Yoonmo Sang",
+   "institution": "Yonsei University",
+   "fit": {
+    "a2": 0.639
+   },
+   "fit_best": 0.639,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 12,
+    "last_author_share": 0.38,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3129840980",
+     "title": "Platforms’ Governance: Analyzing Digital Platforms’ Policy Preferences",
+     "year": 2021,
+     "sim": 0.816
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4416813049",
+     "title": "Theorizing platform governance as a communicative process",
+     "year": 2025,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4376149197",
+     "title": "The changing role of nation states in online content governance: A case of Google's handling of government removal requests",
+     "year": 2023,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
+   "id": "A5101942392",
+   "name": "Wenqi Shen",
+   "institution": "Shanghai Jiao Tong University",
+   "fit": {
+    "a1": 0.621
+   },
+   "fit_best": 0.621,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 20,
+    "recent_papers": 16,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3121122144",
+     "title": "Love cannot buy you money: Resource exchange on reward‐based crowdfunding platforms",
+     "year": 2021,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4404523269",
+     "title": "Penalty or Reward? The Effect of Social Disincentives on Online Users’ Contributions",
+     "year": 2024,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407208701",
+     "title": "Fundraiser Magic: The Impact of Personalized Solicitation on Online Donation Campaigns",
+     "year": 2025,
+     "sim": 0.761
+    }
+   ]
+  },
+  {
+   "id": "A5020491437",
+   "name": "Joel Waldfogel",
+   "institution": "University of Minnesota",
+   "fit": {
+    "a1": 0.458,
+    "a2": 0.567
+   },
+   "fit_best": 0.567,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1991,
+    "career_years": 34,
+    "recent_papers": 12,
+    "last_author_share": 0.75,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 23,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4353080967",
+     "title": "Platforms and the transformation of the content industries",
+     "year": 2023,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3008027311",
+     "title": "Digitization and Pre-Purchase Information: The Causal and Welfare Impacts of Reviews and Crowd Ratings",
+     "year": 2021,
+     "sim": 0.747
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4200231586",
+     "title": "Platforms, Power, and Promotion: Evidence from Spotify Playlists*",
+     "year": 2021,
+     "sim": 0.756
+    }
+   ]
+  },
+  {
+   "id": "A5027460637",
+   "name": "Imke Reimers",
+   "institution": "Centre for European Economic Research",
+   "fit": {
+    "a1": 0.458,
+    "a2": 0.524
+   },
+   "fit_best": 0.524,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 6,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 23,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4353080967",
+     "title": "Platforms and the transformation of the content industries",
+     "year": 2023,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3008027311",
+     "title": "Digitization and Pre-Purchase Information: The Causal and Welfare Impacts of Reviews and Crowd Ratings",
+     "year": 2021,
+     "sim": 0.747
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4387444373",
+     "title": "A Framework for Detection, Measurement, and Welfare Analysis of Platform Bias",
+     "year": 2023,
+     "sim": 0.741
+    }
+   ]
+  },
+  {
+   "id": "A5059249051",
+   "name": "Michael L. Siciliano",
+   "institution": "University of California San Diego",
+   "fit": {
+    "a2": 0.511
+   },
+   "fit_best": 0.511,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 29,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4309328429",
+     "title": "How gatekeeping became digital: infrastructural barriers to participation in conventional and platformized cultural production",
+     "year": 2022,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4309193282",
+     "title": "Intermediaries in the age of platformized gatekeeping: The case of YouTube “creators” and MCNs in the U.S.",
+     "year": 2022,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4313024520",
+     "title": "Digital Nomads: In Search of Freedom, Community, and Meaningful Work in the New Economy. By Rachael A. Woldoff and Robert C. Litchfield. New York: Oxford University Press, 2021. Pp. xi+225. $29.95",
+     "year": 2022,
+     "sim": 0.7
+    }
+   ]
+  },
+  {
+   "id": "A5020069785",
+   "name": "Shaden Shabayek",
+   "institution": "Pôle d’Expertise de la Régulation Numérique",
+   "fit": {
+    "a2": 0.474
+   },
+   "fit_best": 0.474,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 2,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4286474237",
+     "title": "Digital Platforms’ Governance: missing data & information to monitor, audit & investigate platforms’ misinformation interventions",
+     "year": 2022,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4280506856",
+     "title": "Monitoring misinformation related interventions by Facebook, Twitter and YouTube: methods and illustration",
+     "year": 2022,
+     "sim": 0.691
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3207202695",
+     "title": "Behavior, opinion formation and cultural identity in social networks",
+     "year": 2021,
+     "sim": 0.687
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5007286511": null,
+  "A5102808849": null
+ },
+ "n_close": 106
+}

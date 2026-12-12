@@ -1,0 +1,138 @@
+/* Scholar finder shortlist deck (deck.html). Uses the colour variables and base controls of
+   app.css (header, .seg, .btn, .icon, .band, .pp, .toast); everything here is prefixed dk-. */
+.dk-wrap{max-width:660px;margin:0 auto;padding:14px 16px 56px}
+.dk-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.dk-panel h2{font-size:18px}
+.dk-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dk-maplink{color:var(--accent);font-size:14px;text-underline-offset:3px;padding:8px 4px}
+.dk-file{display:inline-block;margin-top:6px}
+body[data-view=teaser] .dk-cov,body[data-view=loading] .dk-cov,body[data-view=empty] .dk-cov{display:none}
+
+/* coverage bar */
+.dk-cov{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.dk-covhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;margin-bottom:8px}
+.dk-proj{font-weight:650;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.dk-covn{font-size:13px;color:var(--muted);white-space:nowrap}
+.dk-covn b{color:var(--ink);font-size:15px}
+.dk-meter{display:flex;gap:3px;margin-bottom:8px}
+.dk-meter i{flex:1;height:7px;border-radius:4px;background:var(--soft);transition:background .3s}
+.dk-meter i.on{background:var(--c)}
+.dk-meter i.would{background:repeating-linear-gradient(-45deg,var(--c) 0 3px,transparent 3px 6px);opacity:.6}
+.dk-segs{display:flex;flex-wrap:wrap;gap:6px}
+.dk-seg{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px 3px 7px;font-size:13px;border:1.5px dashed var(--line2);color:var(--muted);max-width:100%}
+.dk-seg>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dk-seg i{flex:none;width:13px;height:13px;border-radius:50%;border:2px solid var(--c);box-sizing:border-box}
+.dk-seg.on{border:1.5px solid var(--c);background:var(--s);color:var(--t);font-weight:600}
+.dk-seg.on i{background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3L12.5 5' fill='none' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E") center/100% no-repeat}
+.dk-seg.would{border-color:var(--c);border-style:dashed;color:var(--t)}
+.dk-seg em{font-style:normal;font-size:11px;font-weight:500;background:var(--warn-bg);color:var(--warn);border-radius:999px;padding:0 6px;white-space:nowrap}
+.dk-would{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.dk-would:empty{display:none}
+.dk-would b{color:var(--ink);font-weight:600}
+
+/* deck */
+.dk-sub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:13px;color:var(--muted);margin:14px 2px 0}
+.dk-stage{position:relative;margin:10px 0 14px}
+.dk-card{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px 14px;box-shadow:0 10px 30px rgb(0 0 0/.09);touch-action:pan-y;cursor:grab;transition:transform .3s ease,opacity .3s ease}
+.dk-card.peek{position:absolute;inset:0;z-index:0;overflow:hidden;transform-origin:50% 100%;transform:translateY(10px) scale(.955);border-color:var(--line2);box-shadow:0 4px 12px rgb(0 0 0/.06);pointer-events:none}
+.dk-card.drag{transition:none;cursor:grabbing;user-select:none}
+.dk-card.out-yes{transform:translateX(125%) rotate(9deg);opacity:0}
+.dk-card.out-no{transform:translateX(-125%) rotate(-9deg);opacity:0}
+.dk-card.in{animation:dk-in .28s ease}
+@keyframes dk-in{from{transform:translateY(10px) scale(.98);opacity:.4}}
+.dk-stamp{position:absolute;top:12px;left:50%;transform:translateX(-50%);padding:3px 12px;border-radius:999px;font-size:14px;font-weight:650;white-space:nowrap;pointer-events:none;opacity:0;z-index:2}
+.dk-stamp.yes{background:var(--accent);color:#fff;opacity:var(--py,0)}
+.dk-stamp.no{background:var(--ink);color:var(--bg);opacity:var(--pn,0)}
+.dk-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.dk-tags:empty{display:none}
+.dk-tag{font-size:12px;border-radius:9px;padding:2px 9px;background:var(--soft);color:var(--muted)}
+.dk-tag.acc{color:var(--accent)}
+.dk-tag.early{background:var(--early-s);color:var(--early)}
+.dk-backup{border-left:4px solid var(--c);background:var(--s);color:var(--t);border-radius:10px;padding:7px 11px;margin-bottom:10px;font-size:13px}
+.dk-backup b{display:block;font-size:14px}
+.dk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dk-name{font-size:22px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.dk-inst{color:var(--muted);font-size:14px;margin-top:3px;overflow-wrap:anywhere}
+.dk-bandbtn{border:0;cursor:pointer;flex:none;margin-top:4px;font-size:12px;line-height:1.5}
+.dk-bandbtn:focus-visible,.dk-act:focus-visible,.dk-maplink:focus-visible,.dk-ev a:focus-visible,.dk-links a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dk-sen{margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;cursor:auto}
+.dk-sen dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}
+.dk-sen dt{color:var(--muted)}
+.dk-sen dd{margin:0;overflow-wrap:anywhere}
+.dk-sen p{margin:8px 0 0;color:var(--muted);font-size:12px}
+.dk-sen .wnbox{margin-top:8px}
+.dk-asp{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.dk-chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px 3px 8px;font-size:13px;font-weight:600;background:var(--s);color:var(--t);max-width:100%}
+.dk-chip i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
+.dk-why{font-style:italic;margin:10px 0 4px;font-size:15px}
+.dk-card h3,.dk-sl h3{margin:12px 0 6px}
+.dk-ev{list-style:none;margin:0;padding:0}
+.dk-ev .pp{font-size:14px;margin-bottom:8px}
+.dk-ev .pp i{margin-top:1px}
+.dk-ev .ppt small{font-size:12px}
+.dk-ev a{color:var(--accent);text-underline-offset:3px;white-space:nowrap}
+.dk-links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:6px}
+.dk-links a{color:var(--accent);text-underline-offset:3px}
+.dk-actions{display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+.dk-act{min-height:50px;border-radius:12px;font-weight:600;font-size:15px;cursor:pointer;padding:8px 12px}
+.dk-act.no{background:var(--card);border:1px solid var(--line2);color:var(--ink)}
+.dk-act.yes{background:var(--accent);border:1px solid var(--accent);color:#fff}
+.dk-act.undo{background:none;border:1px solid var(--line);color:var(--muted);font-weight:500}
+.dk-act:disabled{opacity:.45;cursor:default}
+.dk-act:not(:disabled):hover{filter:brightness(1.06)}
+.dk-keys{text-align:center;font-size:13px;color:var(--muted);margin:10px 0 0}
+
+/* end screen */
+.dk-endhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}
+.dk-endhead h2{margin:0}
+.dk-list{list-style:none;margin:10px 0 0;padding:0}
+.dk-sl{border-top:1px solid var(--line);padding:12px 0}
+.dk-slh{display:flex;align-items:flex-start;gap:10px}
+.dk-slh>div{flex:1}
+.dk-slh b{font-size:16px}
+.dk-num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--muted);font-size:13px;display:grid;place-items:center;margin-top:1px}
+.dk-sl .dk-asp{margin:8px 0 2px 34px}
+.dk-sl .dk-why,.dk-sl .dk-ev{margin-left:34px}
+.dk-sl .dk-why{font-size:14px;margin-top:6px}
+.dk-sl .dk-ev .pp{font-size:13px;margin-bottom:5px}
+.dk-note{display:flex;gap:9px;align-items:flex-start;font-size:13px;border-radius:10px;padding:8px 11px;margin-top:8px;background:var(--soft)}
+.dk-note>i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c);margin-top:4px}
+.dk-note.thin{background:var(--warn-bg);color:var(--warn)}
+.dk-note small{display:block;margin-top:3px;opacity:.9}
+.dk-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dk-copybox{width:100%;margin-top:10px;font:12px/1.45 ui-monospace,Consolas,monospace;min-height:160px}
+.dk-passed{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+.dk-passed summary{cursor:pointer;font-weight:600;font-size:14px;padding:4px 0}
+.dk-passed ul{list-style:none;margin:6px 0 0;padding:0}
+.dk-passed li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:14px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.dk-passed li .muted{flex:1}
+.dk-empty{color:var(--muted);margin:12px 0 0}
+
+/* future teaser */
+.dk-tz{text-align:center;padding:22px 18px 18px}
+.dk-tz h2{font-size:22px;margin:10px 0 6px}
+.dk-tz>p{max-width:520px;margin:0 auto}
+.dk-tzpair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:22px 0 18px}
+.dk-tzcard{border:1px solid var(--line);border-radius:16px;padding:14px 12px;background:var(--bg);display:grid;gap:6px;justify-items:center}
+.dk-tzcard.them{border:2px dashed var(--accent)}
+.dk-tzcard small{color:var(--muted);font-size:12px}
+.dk-tzcard b{font-size:16px}
+.dk-tzcard .dk-asp{justify-content:center;margin:2px 0}
+.dk-tzcard .dk-chip{font-size:12px}
+.dk-tzq{width:46px;height:46px;border-radius:50%;border:2px dashed var(--line2);display:grid;place-items:center;color:var(--muted);font-size:20px;font-weight:600}
+.dk-yes{font-size:13px;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:999px;padding:2px 10px}
+.dk-tzlink{display:grid;justify-items:center;gap:2px;color:var(--accent);font-size:12px;font-weight:600}
+.dk-tzlink span:first-child{font-size:24px;line-height:1}
+.dk-tzsteps{text-align:left;max-width:520px;margin:0 auto;padding-left:22px;font-size:14px}
+.dk-tzsteps li{margin-bottom:6px}
+.dk-tznote{font-size:13px;color:var(--muted);margin:14px auto 0;max-width:520px}
+.dk-tz .dk-row{justify-content:center}
+
+@media (max-width:560px){
+  .dk-actions{grid-template-columns:1fr 1fr}
+  .dk-act.undo{grid-column:1/-1;grid-row:2;min-height:40px}
+  .dk-name{font-size:19px}
+  .dk-tzpair{grid-template-columns:minmax(0,1fr)}
+  .dk-tzlink span:first-child{transform:rotate(90deg)}
+}
+@media (prefers-reduced-motion:reduce){.dk-card,.dk-meter i{transition:none}.dk-card.in{animation:none}}

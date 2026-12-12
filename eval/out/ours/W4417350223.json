@@ -1,0 +1,3383 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:26:48Z",
+ "settings": {
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+ },
+ "stats": {
+  "searches": 5,
+  "papers_read": 1579,
+  "people_scored": 119,
+  "cost_usd": 0.0103,
+  "seconds": 134.4,
+  "openalex_date": "2026-12-12",
+  "from_cache": false,
+  "network_calls": 58,
+  "cache_hits": 1,
+  "openalex_budget_left_usd": 0.4392,
+  "papers_embedded_now": 1451,
+  "llm_calls": 10,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 9.64,
+   "search": 6.47,
+   "embed_part": 113.64,
+   "works_and_embed": 114.76,
+   "score": 0.04,
+   "entities": 0.71,
+   "seniority": 2.74,
+   "network": 0.07,
+   "why": 0.0
+  },
+  "before_year": 2025,
+  "eval_seconds": 134.51,
+  "pipeline_sha1": "d6346a50e1"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Organisational Cyber Resilience",
+   "query": "This study examines cyber resilience in organisations, shifting from preventive security controls toward proactive response, recovery and business continuity strategies that integrate people, technology and processes.",
+   "papers_found": 50,
+   "n_close": 71,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 119 of their authors scored on their own 2020-2024 papers; 71 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "Financial Sector Cybersecurity",
+   "query": "Financial institutions are prominent targets of cyber-attacks; we analyse how banks and financial firms manage cyber risk to limit financial losses and reputational damage.",
+   "papers_found": 50,
+   "n_close": 34,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 119 of their authors scored on their own 2020-2024 papers; 34 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "Cybersecurity Regulation",
+   "query": "We analyse legal frameworks and regulatory oversight of cyber risk, including compliance requirements, mandated information sharing and collective defence models among regulated entities.",
+   "papers_found": 50,
+   "n_close": 27,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 119 of their authors scored on their own 2020-2024 papers; 27 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Security Governance",
+   "query": "This paper investigates cybersecurity governance, including board engagement, crisis communication and third-party risk management as drivers of organisational security practice.",
+   "papers_found": 50,
+   "n_close": 61,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 119 of their authors scored on their own 2020-2024 papers; 61 close (fit >= 0.4)"
+  },
+  {
+   "id": "a5",
+   "label": "Expert Qualitative Interviews",
+   "query": "We use qualitative semi-structured interviews and expert consultations with cybersecurity practitioners to explore organisational security practices and their perceived effectiveness.",
+   "papers_found": 50,
+   "n_close": 2,
+   "thin": true,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 119 of their authors scored on their own 2020-2024 papers; 2 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5088413523",
+   "A5019366553",
+   "A5071538323",
+   "A5034113628",
+   "A5058114364",
+   "A5076289195",
+   "A5047368587",
+   "A5026535623",
+   "A5064411864",
+   "A5066226402"
+  ],
+  "a2": [
+   "A5020992680",
+   "A5047509840",
+   "A5069269485",
+   "A5017345211",
+   "A5020029182",
+   "A5051152009",
+   "A5042556505",
+   "A5003012090",
+   "A5034536902",
+   "A5052062369"
+  ],
+  "a3": [
+   "A5017345211",
+   "A5048627497",
+   "A5009530620",
+   "A5102791806",
+   "A5056507861",
+   "A5011031616",
+   "A5090584923",
+   "A5027276494",
+   "A5088812527",
+   "A5039292903"
+  ],
+  "a4": [
+   "A5086569903",
+   "A5027276494",
+   "A5107058309",
+   "A5062295913",
+   "A5102791806",
+   "A5028365359",
+   "A5017345211",
+   "A5017845977",
+   "A5056897880",
+   "A5013752113"
+  ],
+  "a5": [
+   "A5060980732",
+   "A5062374906"
+  ]
+ },
+ "top_overall": [
+  "A5017345211",
+  "A5027276494",
+  "A5086569903",
+  "A5062295913",
+  "A5076289195",
+  "A5026535623",
+  "A5107058309",
+  "A5037374855",
+  "A5102791806",
+  "A5034113628",
+  "A5071538323",
+  "A5020960678",
+  "A5051152009",
+  "A5056897880",
+  "A5017751670",
+  "A5002573450",
+  "A5073078455",
+  "A5041055715",
+  "A5021345712",
+  "A5088413523"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5017345211",
+    "A5062374906"
+   ],
+   "covers": {
+    "a1": "A5017345211",
+    "a2": "A5017345211",
+    "a3": "A5017345211",
+    "a4": "A5017345211",
+    "a5": "A5062374906"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5017345211",
+    "A5060980732",
+    "A5027276494"
+   ],
+   "covers": {
+    "a1": "A5027276494",
+    "a2": "A5017345211",
+    "a3": "A5017345211",
+    "a4": "A5027276494",
+    "a5": "A5060980732"
+   },
+   "missing": [],
+   "early_pick": "A5060980732"
+  },
+  "collaborator": {
+   "members": [
+    "A5017345211",
+    "A5060980732"
+   ],
+   "covers": {
+    "a1": "A5017345211",
+    "a2": "A5017345211",
+    "a3": "A5017345211",
+    "a4": "A5017345211",
+    "a5": "A5060980732"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5012128171",
+    "A5020029182",
+    "A5020992680",
+    "A5042556505",
+    "A5047509840",
+    "A5048817674",
+    "A5052062369",
+    "A5069269485",
+    "A5113962986"
+   ],
+   "label": "International Monetary Fund"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5002573450",
+    "A5013752113",
+    "A5028365359",
+    "A5056897880",
+    "A5092197574"
+   ],
+   "label": "The University of Melbourne"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5004620923",
+    "A5018831887",
+    "A5089812758",
+    "A5100451368",
+    "A5101933261"
+   ],
+   "label": null
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5010292743",
+    "A5073078455",
+    "A5076289195",
+    "A5088413523"
+   ],
+   "label": "International Centre for Comparative Criminology"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5019366553",
+    "A5027276494",
+    "A5047816029",
+    "A5086569903"
+   ],
+   "label": "The University of Queensland"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5066226402",
+    "A5071538323",
+    "A5092944496",
+    "A5103119721"
+   ],
+   "label": null
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5017345211",
+    "A5021345712",
+    "A5047608770",
+    "A5107058309"
+   ],
+   "label": null
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5056507861",
+    "A5080316396",
+    "A5088812527",
+    "A5090584923"
+   ],
+   "label": "Politecnico di Torino"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5019213654",
+    "A5051683887",
+    "A5060443005",
+    "A5070487769"
+   ],
+   "label": "University College Cork"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5008354350",
+    "A5034113628",
+    "A5038899097"
+   ],
+   "label": null
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5047368587",
+    "A5058114364",
+    "A5064411864"
+   ],
+   "label": "Sapienza University of Rome"
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5018198991",
+    "A5075836660",
+    "A5102791806"
+   ],
+   "label": "University of Pisa"
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5011031616",
+    "A5048627497",
+    "A5064198599"
+   ],
+   "label": null
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5041055715",
+    "A5072275010",
+    "A5077694971"
+   ],
+   "label": "University of Southampton"
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5046223281",
+    "A5077488637",
+    "A5101787571"
+   ],
+   "label": "RMIT Vietnam"
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5017751670",
+    "A5037374855",
+    "A5051919182"
+   ],
+   "label": null
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5001289650",
+    "A5066037009",
+    "A5069988304"
+   ],
+   "label": null
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5017559931",
+    "A5044193006"
+   ],
+   "label": "University of Tasmania"
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5014120892",
+    "A5017845977"
+   ],
+   "label": null
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5047191177",
+    "A5051152009"
+   ],
+   "label": null
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5003012090",
+    "A5034536902"
+   ],
+   "label": null
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5068644491",
+    "A5081966059"
+   ],
+   "label": "EM Strasbourg Business School"
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5009502121",
+    "A5024695245"
+   ],
+   "label": null
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5060356994",
+    "A5079848582"
+   ],
+   "label": "National Institute of Standards and Technology"
+  },
+  {
+   "id": 25,
+   "members": [
+    "A5062295913"
+   ],
+   "label": null
+  },
+  {
+   "id": 26,
+   "members": [
+    "A5026535623"
+   ],
+   "label": null
+  },
+  {
+   "id": 27,
+   "members": [
+    "A5020960678"
+   ],
+   "label": null
+  },
+  {
+   "id": 28,
+   "members": [
+    "A5024770606"
+   ],
+   "label": null
+  },
+  {
+   "id": 29,
+   "members": [
+    "A5009530620"
+   ],
+   "label": null
+  },
+  {
+   "id": 30,
+   "members": [
+    "A5108912776"
+   ],
+   "label": null
+  },
+  {
+   "id": 31,
+   "members": [
+    "A5039292903"
+   ],
+   "label": null
+  },
+  {
+   "id": 32,
+   "members": [
+    "A5109418696"
+   ],
+   "label": null
+  },
+  {
+   "id": 33,
+   "members": [
+    "A5111142489"
+   ],
+   "label": null
+  },
+  {
+   "id": 34,
+   "members": [
+    "A5068959399"
+   ],
+   "label": null
+  },
+  {
+   "id": 35,
+   "members": [
+    "A5060980732"
+   ],
+   "label": null
+  },
+  {
+   "id": 36,
+   "members": [
+    "A5023108676"
+   ],
+   "label": null
+  },
+  {
+   "id": 37,
+   "members": [
+    "A5015630600"
+   ],
+   "label": null
+  },
+  {
+   "id": 38,
+   "members": [
+    "A5053984864"
+   ],
+   "label": null
+  },
+  {
+   "id": 39,
+   "members": [
+    "A5010597854"
+   ],
+   "label": null
+  },
+  {
+   "id": 40,
+   "members": [
+    "A5062374906"
+   ],
+   "label": null
+  },
+  {
+   "id": 41,
+   "members": [
+    "A5082295184"
+   ],
+   "label": null
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5001289650",
+   "A5066037009",
+   2
+  ],
+  [
+   "A5001289650",
+   "A5069988304",
+   1
+  ],
+  [
+   "A5002573450",
+   "A5013752113",
+   7
+  ],
+  [
+   "A5002573450",
+   "A5028365359",
+   1
+  ],
+  [
+   "A5002573450",
+   "A5056897880",
+   26
+  ],
+  [
+   "A5002573450",
+   "A5092197574",
+   1
+  ],
+  [
+   "A5003012090",
+   "A5034536902",
+   5
+  ],
+  [
+   "A5004620923",
+   "A5018831887",
+   1
+  ],
+  [
+   "A5004620923",
+   "A5089812758",
+   1
+  ],
+  [
+   "A5004620923",
+   "A5100451368",
+   1
+  ],
+  [
+   "A5004620923",
+   "A5101933261",
+   1
+  ],
+  [
+   "A5008354350",
+   "A5034113628",
+   4
+  ],
+  [
+   "A5008354350",
+   "A5038899097",
+   1
+  ],
+  [
+   "A5009502121",
+   "A5024695245",
+   1
+  ],
+  [
+   "A5010292743",
+   "A5073078455",
+   1
+  ],
+  [
+   "A5010292743",
+   "A5076289195",
+   7
+  ],
+  [
+   "A5010292743",
+   "A5088413523",
+   1
+  ],
+  [
+   "A5011031616",
+   "A5048627497",
+   2
+  ],
+  [
+   "A5011031616",
+   "A5064198599",
+   1
+  ],
+  [
+   "A5012128171",
+   "A5020029182",
+   2
+  ],
+  [
+   "A5012128171",
+   "A5020992680",
+   2
+  ],
+  [
+   "A5012128171",
+   "A5042556505",
+   2
+  ],
+  [
+   "A5012128171",
+   "A5047509840",
+   2
+  ],
+  [
+   "A5012128171",
+   "A5048817674",
+   2
+  ],
+  [
+   "A5012128171",
+   "A5052062369",
+   2
+  ],
+  [
+   "A5012128171",
+   "A5069269485",
+   2
+  ],
+  [
+   "A5012128171",
+   "A5113962986",
+   2
+  ],
+  [
+   "A5013752113",
+   "A5028365359",
+   2
+  ],
+  [
+   "A5013752113",
+   "A5056897880",
+   12
+  ],
+  [
+   "A5014120892",
+   "A5017845977",
+   28
+  ],
+  [
+   "A5017345211",
+   "A5021345712",
+   2
+  ],
+  [
+   "A5017345211",
+   "A5047608770",
+   2
+  ],
+  [
+   "A5017345211",
+   "A5107058309",
+   1
+  ],
+  [
+   "A5017559931",
+   "A5044193006",
+   1
+  ],
+  [
+   "A5017751670",
+   "A5037374855",
+   2
+  ],
+  [
+   "A5017751670",
+   "A5051919182",
+   4
+  ],
+  [
+   "A5018198991",
+   "A5075836660",
+   3
+  ],
+  [
+   "A5018198991",
+   "A5102791806",
+   1
+  ],
+  [
+   "A5018831887",
+   "A5089812758",
+   2
+  ],
+  [
+   "A5018831887",
+   "A5100451368",
+   1
+  ],
+  [
+   "A5018831887",
+   "A5101933261",
+   1
+  ],
+  [
+   "A5019213654",
+   "A5051683887",
+   4
+  ],
+  [
+   "A5019213654",
+   "A5060443005",
+   4
+  ],
+  [
+   "A5019213654",
+   "A5070487769",
+   7
+  ],
+  [
+   "A5019366553",
+   "A5027276494",
+   4
+  ],
+  [
+   "A5019366553",
+   "A5047816029",
+   5
+  ],
+  [
+   "A5020029182",
+   "A5020992680",
+   2
+  ],
+  [
+   "A5020029182",
+   "A5042556505",
+   2
+  ],
+  [
+   "A5020029182",
+   "A5047509840",
+   2
+  ],
+  [
+   "A5020029182",
+   "A5048817674",
+   2
+  ],
+  [
+   "A5020029182",
+   "A5052062369",
+   2
+  ],
+  [
+   "A5020029182",
+   "A5069269485",
+   2
+  ],
+  [
+   "A5020029182",
+   "A5113962986",
+   2
+  ],
+  [
+   "A5020992680",
+   "A5042556505",
+   2
+  ],
+  [
+   "A5020992680",
+   "A5047509840",
+   2
+  ],
+  [
+   "A5020992680",
+   "A5048817674",
+   2
+  ],
+  [
+   "A5020992680",
+   "A5052062369",
+   2
+  ],
+  [
+   "A5020992680",
+   "A5069269485",
+   2
+  ],
+  [
+   "A5020992680",
+   "A5113962986",
+   2
+  ],
+  [
+   "A5021345712",
+   "A5047608770",
+   4
+  ],
+  [
+   "A5021345712",
+   "A5107058309",
+   1
+  ],
+  [
+   "A5027276494",
+   "A5047816029",
+   4
+  ],
+  [
+   "A5027276494",
+   "A5086569903",
+   4
+  ],
+  [
+   "A5028365359",
+   "A5056897880",
+   2
+  ],
+  [
+   "A5034113628",
+   "A5038899097",
+   1
+  ],
+  [
+   "A5037374855",
+   "A5051919182",
+   5
+  ],
+  [
+   "A5041055715",
+   "A5072275010",
+   9
+  ],
+  [
+   "A5041055715",
+   "A5077694971",
+   6
+  ],
+  [
+   "A5042556505",
+   "A5047509840",
+   2
+  ],
+  [
+   "A5042556505",
+   "A5048817674",
+   2
+  ],
+  [
+   "A5042556505",
+   "A5052062369",
+   2
+  ],
+  [
+   "A5042556505",
+   "A5069269485",
+   2
+  ],
+  [
+   "A5042556505",
+   "A5113962986",
+   2
+  ],
+  [
+   "A5046223281",
+   "A5077488637",
+   4
+  ],
+  [
+   "A5046223281",
+   "A5101787571",
+   2
+  ],
+  [
+   "A5047191177",
+   "A5051152009",
+   5
+  ],
+  [
+   "A5047368587",
+   "A5058114364",
+   7
+  ],
+  [
+   "A5047368587",
+   "A5064411864",
+   5
+  ],
+  [
+   "A5047509840",
+   "A5048817674",
+   2
+  ],
+  [
+   "A5047509840",
+   "A5052062369",
+   2
+  ],
+  [
+   "A5047509840",
+   "A5069269485",
+   2
+  ],
+  [
+   "A5047509840",
+   "A5113962986",
+   2
+  ],
+  [
+   "A5047608770",
+   "A5107058309",
+   1
+  ],
+  [
+   "A5047816029",
+   "A5086569903",
+   1
+  ],
+  [
+   "A5048627497",
+   "A5064198599",
+   1
+  ],
+  [
+   "A5048817674",
+   "A5052062369",
+   2
+  ],
+  [
+   "A5048817674",
+   "A5069269485",
+   2
+  ],
+  [
+   "A5048817674",
+   "A5113962986",
+   2
+  ],
+  [
+   "A5051683887",
+   "A5060443005",
+   4
+  ],
+  [
+   "A5051683887",
+   "A5070487769",
+   4
+  ],
+  [
+   "A5052062369",
+   "A5069269485",
+   2
+  ],
+  [
+   "A5052062369",
+   "A5113962986",
+   2
+  ],
+  [
+   "A5056507861",
+   "A5080316396",
+   2
+  ],
+  [
+   "A5056507861",
+   "A5088812527",
+   2
+  ],
+  [
+   "A5056507861",
+   "A5090584923",
+   2
+  ],
+  [
+   "A5056897880",
+   "A5092197574",
+   1
+  ],
+  [
+   "A5058114364",
+   "A5064411864",
+   8
+  ],
+  [
+   "A5060356994",
+   "A5079848582",
+   16
+  ],
+  [
+   "A5060443005",
+   "A5070487769",
+   4
+  ],
+  [
+   "A5066037009",
+   "A5069988304",
+   1
+  ],
+  [
+   "A5066226402",
+   "A5071538323",
+   4
+  ],
+  [
+   "A5066226402",
+   "A5092944496",
+   1
+  ],
+  [
+   "A5066226402",
+   "A5103119721",
+   3
+  ],
+  [
+   "A5068644491",
+   "A5081966059",
+   1
+  ],
+  [
+   "A5069269485",
+   "A5113962986",
+   2
+  ],
+  [
+   "A5071538323",
+   "A5092944496",
+   1
+  ],
+  [
+   "A5071538323",
+   "A5103119721",
+   3
+  ],
+  [
+   "A5072275010",
+   "A5077694971",
+   4
+  ],
+  [
+   "A5073078455",
+   "A5076289195",
+   2
+  ],
+  [
+   "A5073078455",
+   "A5088413523",
+   1
+  ],
+  [
+   "A5075836660",
+   "A5102791806",
+   1
+  ],
+  [
+   "A5076289195",
+   "A5088413523",
+   1
+  ],
+  [
+   "A5077488637",
+   "A5101787571",
+   5
+  ],
+  [
+   "A5080316396",
+   "A5088812527",
+   2
+  ],
+  [
+   "A5080316396",
+   "A5090584923",
+   3
+  ],
+  [
+   "A5088812527",
+   "A5090584923",
+   3
+  ],
+  [
+   "A5089812758",
+   "A5100451368",
+   1
+  ],
+  [
+   "A5089812758",
+   "A5101933261",
+   1
+  ],
+  [
+   "A5092944496",
+   "A5103119721",
+   1
+  ],
+  [
+   "A5100451368",
+   "A5101933261",
+   5
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5088413523",
+   "name": "Marilyne Bernier",
+   "institution": "International Centre for Comparative Criminology",
+   "fit": {
+    "a1": 1.0,
+    "a4": 0.65
+   },
+   "fit_best": 1.0,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4382602104",
+     "title": "The tensions of cyber-resilience: From sensemaking to practice",
+     "year": 2023,
+     "sim": 0.886
+    }
+   ]
+  },
+  {
+   "id": "A5019366553",
+   "name": "Elinor Tsen",
+   "institution": "University of Auckland",
+   "fit": {
+    "a1": 0.911,
+    "a4": 0.602
+   },
+   "fit_best": 0.911,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386278127",
+     "title": "Investigating the components of a contextual cyber resilience for organisations",
+     "year": 2023,
+     "sim": 0.899
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4225422860",
+     "title": "An exploratory study of organizational cyber resilience, its precursors and outcomes",
+     "year": 2022,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402101076",
+     "title": "Scp-bp Framework: Situational Crime Prevention for Managing Data Breaches in Business Processes",
+     "year": 2024,
+     "sim": 0.751
+    }
+   ]
+  },
+  {
+   "id": "A5071538323",
+   "name": "Ahmad Mtair Al-Hawamleh",
+   "institution": "Institute of Public Administration",
+   "fit": {
+    "a1": 0.899,
+    "a2": 0.451,
+    "a4": 0.63
+   },
+   "fit_best": 0.899,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 19,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4405517079",
+     "title": "Fortifying Organizational Cyber Resilience: An Integrated Framework for Business Continuity and Growth amidst Escalating Threat Landscapes",
+     "year": 2024,
+     "sim": 0.912
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4385316814",
+     "title": "Exploring the Impact of Organizational and Human Factors on Cybersecurity Behavior in Jordanian Banks: A Structural Equation Modeling Approach",
+     "year": 2023,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4226279181",
+     "title": "Moderating the role of the perceived security and endorsement on the relationship between per-ceived risk and intention to use the artificial intelligence in financial services",
+     "year": 2022,
+     "sim": 0.732
+    }
+   ]
+  },
+  {
+   "id": "A5034113628",
+   "name": "Mark Paul Sallos",
+   "institution": "American University of Sharjah",
+   "fit": {
+    "a1": 0.879,
+    "a2": 0.464,
+    "a4": 0.679
+   },
+   "fit_best": 0.879,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 4,
+    "last_author_share": 0.4,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4403192510",
+     "title": "Organisational cyber resilience: a heuristic for bridging foundations and applications",
+     "year": 2024,
+     "sim": 0.886
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4403841499",
+     "title": "Navigating Cybersecurity Challenges in FinTech: Strategic Approaches for SMEs in the GCC Region",
+     "year": 2024,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3216484011",
+     "title": "Dimensions of cybersecurity performance and crisis response in critical infrastructure organisations: an intellectual capital perspective",
+     "year": 2021,
+     "sim": 0.718
+    }
+   ]
+  },
+  {
+   "id": "A5086569903",
+   "name": "Ivano Bongiovanni",
+   "institution": "The University of Queensland",
+   "fit": {
+    "a1": 0.646,
+    "a2": 0.577,
+    "a3": 0.522,
+    "a4": 0.873
+   },
+   "fit_best": 0.873,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 20,
+    "last_author_share": 0.19,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4286509932",
+     "title": "Governing cybersecurity from the boardroom: Challenges, drivers, and ways ahead",
+     "year": 2022,
+     "sim": 0.886
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4390965642",
+     "title": "Unravelling the three lines model in cybersecurity: a systematic literature review",
+     "year": 2024,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4310243217",
+     "title": "Designing a financial quantification model for cyber risk: A case study in a bank",
+     "year": 2022,
+     "sim": 0.802
+    }
+   ]
+  },
+  {
+   "id": "A5058114364",
+   "name": "Fabio Nonino",
+   "institution": "Sapienza University of Rome",
+   "fit": {
+    "a1": 0.864,
+    "a4": 0.618
+   },
+   "fit_best": 0.864,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 9,
+    "last_author_share": 0.11,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3084169849",
+     "title": "Understanding the management of cyber resilient systems",
+     "year": 2020,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3209799589",
+     "title": "The Effectiveness of Outsourcing Cybersecurity Practices: A Study of the Italian Context",
+     "year": 2021,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3180236906",
+     "title": "Discussing resilience in the context of cyber physical systems",
+     "year": 2021,
+     "sim": 0.845
+    }
+   ]
+  },
+  {
+   "id": "A5027276494",
+   "name": "Sergeja Slapničar",
+   "institution": "The University of Queensland",
+   "fit": {
+    "a1": 0.745,
+    "a2": 0.574,
+    "a3": 0.537,
+    "a4": 0.862
+   },
+   "fit_best": 0.862,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 15,
+    "last_author_share": 0.46,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4286509932",
+     "title": "Governing cybersecurity from the boardroom: Challenges, drivers, and ways ahead",
+     "year": 2022,
+     "sim": 0.886
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4225422860",
+     "title": "An exploratory study of organizational cyber resilience, its precursors and outcomes",
+     "year": 2022,
+     "sim": 0.861
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4310243217",
+     "title": "Designing a financial quantification model for cyber risk: A case study in a bank",
+     "year": 2022,
+     "sim": 0.802
+    }
+   ]
+  },
+  {
+   "id": "A5107058309",
+   "name": "Michael Coden",
+   "institution": null,
+   "fit": {
+    "a1": 0.412,
+    "a2": 0.411,
+    "a3": 0.471,
+    "a4": 0.859
+   },
+   "fit_best": 0.859,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a1",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4402333184",
+     "title": "The Importance of Board Member Actions for Cybersecurity Governance and Risk Management",
+     "year": 2023,
+     "sim": 0.845
+    }
+   ]
+  },
+  {
+   "id": "A5076289195",
+   "name": "Benoît Dupont",
+   "institution": "International Centre for Comparative Criminology",
+   "fit": {
+    "a1": 0.847,
+    "a2": 0.406,
+    "a3": 0.524,
+    "a4": 0.598
+   },
+   "fit_best": 0.847,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 30,
+    "last_author_share": 0.19,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4382602104",
+     "title": "The tensions of cyber-resilience: From sensemaking to practice",
+     "year": 2023,
+     "sim": 0.886
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W7137717038",
+     "title": "Chapitre 3. Les composantes de l’écosystème du cybercrime",
+     "year": 2024,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7137443438",
+     "title": "Chapitre 10. La régulation polycentrique du cybercrime",
+     "year": 2024,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5062295913",
+   "name": "Jeimy J. Cano M.",
+   "institution": "Universidad de Los Andes",
+   "fit": {
+    "a1": 0.691,
+    "a2": 0.451,
+    "a3": 0.491,
+    "a4": 0.839
+   },
+   "fit_best": 0.839,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 30,
+    "last_author_share": 0.11,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 25,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4323027291",
+     "title": "Maturity Model for Boards of Directors in Cyber Risk Governance. A Conceptual and Practical Proposal",
+     "year": 2023,
+     "sim": 0.855
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391926795",
+     "title": "RAFA Model. Rethinking Cyber Risk Management in Organizations",
+     "year": 2024,
+     "sim": 0.812
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4401638928",
+     "title": "Assessing the Effectiveness of Cyber Domain Controls When Conducting Cybersecurity Audits: Insights from Higher Education Institutions in Canada",
+     "year": 2024,
+     "sim": 0.747
+    }
+   ]
+  },
+  {
+   "id": "A5047368587",
+   "name": "Alessandro Annarelli",
+   "institution": "Sapienza University of Rome",
+   "fit": {
+    "a1": 0.835,
+    "a4": 0.618
+   },
+   "fit_best": 0.835,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3084169849",
+     "title": "Understanding the management of cyber resilient systems",
+     "year": 2020,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3209799589",
+     "title": "The Effectiveness of Outsourcing Cybersecurity Practices: A Study of the Italian Context",
+     "year": 2021,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3183344050",
+     "title": "Effectiveness and Adoption of NIST Managerial Practices for Cyber Resilience in Italy",
+     "year": 2021,
+     "sim": 0.843
+    }
+   ]
+  },
+  {
+   "id": "A5102791806",
+   "name": "Luigi Martino",
+   "institution": "Khalifa University of Science and Technology",
+   "fit": {
+    "a1": 0.685,
+    "a3": 0.587,
+    "a4": 0.825
+   },
+   "fit_best": 0.825,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 13,
+    "last_author_share": 0.6,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4402601935",
+     "title": "Evolution of Italy’s National Cybersecurity Governance",
+     "year": 2024,
+     "sim": 0.843
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4384697762",
+     "title": "Organizational cybersecurity readiness in the ICT sector: a quanti-qualitative assessment",
+     "year": 2023,
+     "sim": 0.822
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4402584377",
+     "title": "The National Cybersecurity Perimeter: Regulatory Scope and Limitations",
+     "year": 2024,
+     "sim": 0.793
+    }
+   ]
+  },
+  {
+   "id": "A5026535623",
+   "name": "Sharon L. Burton",
+   "institution": "Embry-Riddle Aeronautical University Daytona Beach Florida Campus",
+   "fit": {
+    "a1": 0.818,
+    "a2": 0.472,
+    "a3": 0.449,
+    "a4": 0.53
+   },
+   "fit_best": 0.818,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 30,
+    "last_author_share": 0.11,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 3 paper(s) in 1986-1992, then none until 2005; career counted from 2005"
+   },
+   "circle": 26,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4391811693",
+     "title": "Business Resilience in a Cyber World: Protect Against Attacks",
+     "year": 2024,
+     "sim": 0.858
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4399726753",
+     "title": "Cross-Sector Collaboration and Information Sharing: Intelligent Cybersecurity Markets",
+     "year": 2024,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4390891709",
+     "title": "Business Resilience in a Cyber World: Protect Against Attacks Part 2",
+     "year": 2024,
+     "sim": 0.734
+    }
+   ]
+  },
+  {
+   "id": "A5064411864",
+   "name": "Giulia Palombi",
+   "institution": "Mercatorum University",
+   "fit": {
+    "a1": 0.806,
+    "a4": 0.618
+   },
+   "fit_best": 0.806,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 4,
+    "last_author_share": 0.67,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3084169849",
+     "title": "Understanding the management of cyber resilient systems",
+     "year": 2020,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3209799589",
+     "title": "The Effectiveness of Outsourcing Cybersecurity Practices: A Study of the Italian Context",
+     "year": 2021,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3183344050",
+     "title": "Effectiveness and Adoption of NIST Managerial Practices for Cyber Resilience in Italy",
+     "year": 2021,
+     "sim": 0.843
+    }
+   ]
+  },
+  {
+   "id": "A5066226402",
+   "name": "Almuhannad Sulaiman Alorfi",
+   "institution": "University of Electronic Science and Technology of China",
+   "fit": {
+    "a1": 0.79,
+    "a4": 0.439
+   },
+   "fit_best": 0.79,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 8,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4405517079",
+     "title": "Fortifying Organizational Cyber Resilience: An Integrated Framework for Business Continuity and Growth amidst Escalating Threat Landscapes",
+     "year": 2024,
+     "sim": 0.912
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4398198545",
+     "title": "Cybersecurity Resilience for Business: A Comprehensive Model for Proactive Defense and Swift Recovery",
+     "year": 2024,
+     "sim": 0.689
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4226279181",
+     "title": "Moderating the role of the perceived security and endorsement on the relationship between per-ceived risk and intention to use the artificial intelligence in financial services",
+     "year": 2022,
+     "sim": 0.685
+    }
+   ]
+  },
+  {
+   "id": "A5028365359",
+   "name": "Chee Kong Wong",
+   "institution": "The University of Melbourne",
+   "fit": {
+    "a1": 0.491,
+    "a4": 0.785
+   },
+   "fit_best": 0.785,
+   "aspects_covered": [
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1998, then none until 2004; career counted from 2004"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4402051392",
+     "title": "Implementing Information Security Governance: An Empirical Process Model Based on Case Studies of Practice",
+     "year": 2024,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7198906737",
+     "title": "A Process Model to Improve Information Security Governance in Organisations",
+     "year": 2022,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3118980996",
+     "title": "Information security governance: A process model and pilot case study",
+     "year": 2020,
+     "sim": 0.814
+    }
+   ]
+  },
+  {
+   "id": "A5017345211",
+   "name": "Stuart Madnick",
+   "institution": "Massachusetts Institute of Technology",
+   "fit": {
+    "a1": 0.612,
+    "a2": 0.677,
+    "a3": 0.742,
+    "a4": 0.769
+   },
+   "fit_best": 0.769,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a2",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1967,
+    "career_years": 57,
+    "recent_papers": 10,
+    "last_author_share": 0.72,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4402333184",
+     "title": "The Importance of Board Member Actions for Cybersecurity Governance and Risk Management",
+     "year": 2023,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3094414628",
+     "title": "Analyzing the Interplay Between Regulatory Compliance and Cybersecurity",
+     "year": 2020,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3120570322",
+     "title": "Cyber Securing Cross-Border Financial Services: Calling for a Financial Cybersecurity Action Task Force",
+     "year": 2020,
+     "sim": 0.808
+    }
+   ]
+  },
+  {
+   "id": "A5073078455",
+   "name": "Rutger Leukfeldt",
+   "institution": "Leiden University",
+   "fit": {
+    "a1": 0.753,
+    "a2": 0.461,
+    "a4": 0.55
+   },
+   "fit_best": 0.753,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 30,
+    "last_author_share": 0.77,
+    "supervises": 8,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4382602104",
+     "title": "The tensions of cyber-resilience: From sensemaking to practice",
+     "year": 2023,
+     "sim": 0.886
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4392285667",
+     "title": "Broadening our understanding of cybercrime and its evolution",
+     "year": 2024,
+     "sim": 0.746
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4388789935",
+     "title": "A systematic narrative review of pathways into, desistance from, and risk factors of financial-economic cyber-enabled crime",
+     "year": 2023,
+     "sim": 0.75
+    }
+   ]
+  },
+  {
+   "id": "A5017845977",
+   "name": "Abdelkebir Sahid",
+   "institution": "Université Hassan 1er",
+   "fit": {
+    "a1": 0.647,
+    "a4": 0.741
+   },
+   "fit_best": 0.741,
+   "aspects_covered": [
+    "a4",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 7,
+    "last_author_share": 0.04,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4243147614",
+     "title": "Building a Maturity Framework for Information Security Governance Through an Empirical Study in Organizations",
+     "year": 2020,
+     "sim": 0.826
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400678655",
+     "title": "Navigating IT Governance for Resilient Organizations",
+     "year": 2024,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3162303083",
+     "title": "A MATURITY FRAMEWORK FOR CYBERSECURITY GOVERNANCE IN ORGANIZATIONS",
+     "year": 2021,
+     "sim": 0.805
+    }
+   ]
+  },
+  {
+   "id": "A5056897880",
+   "name": "Sean B. Maynard",
+   "institution": "The University of Melbourne",
+   "fit": {
+    "a1": 0.696,
+    "a2": 0.403,
+    "a4": 0.727
+   },
+   "fit_best": 0.727,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 12,
+    "last_author_share": 0.13,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4402051392",
+     "title": "Implementing Information Security Governance: An Empirical Process Model Based on Case Studies of Practice",
+     "year": 2024,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3033326119",
+     "title": "Enhancing Strategic Information Security Management in Organizations through Information Warfare Practices",
+     "year": 2021,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3117707406",
+     "title": "Situation-Awareness in Incident Response: An In-depth Case Study and Process Model.",
+     "year": 2020,
+     "sim": 0.738
+    }
+   ]
+  },
+  {
+   "id": "A5013752113",
+   "name": "Humza Naseer",
+   "institution": "Deakin University",
+   "fit": {
+    "a1": 0.649,
+    "a4": 0.725
+   },
+   "fit_best": 0.725,
+   "aspects_covered": [
+    "a4",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 6,
+    "last_author_share": 0.38,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4402051392",
+     "title": "Implementing Information Security Governance: An Empirical Process Model Based on Case Studies of Practice",
+     "year": 2024,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3033326119",
+     "title": "Enhancing Strategic Information Security Management in Organizations through Information Warfare Practices",
+     "year": 2021,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3118980996",
+     "title": "Information security governance: A process model and pilot case study",
+     "year": 2020,
+     "sim": 0.814
+    }
+   ]
+  },
+  {
+   "id": "A5020992680",
+   "name": "Nigel Jenkinson",
+   "institution": "International Monetary Fund",
+   "fit": {
+    "a2": 0.717
+   },
+   "fit_best": 0.717,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3165237340",
+     "title": "Cyber Risk and Financial Stability: It’s a Small World After All",
+     "year": 2020,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3200605348",
+     "title": "Cyber Risk and Financial Stability: It’s a Small World After All",
+     "year": 2020,
+     "sim": 0.809
+    }
+   ]
+  },
+  {
+   "id": "A5021345712",
+   "name": "W. Alec Cram",
+   "institution": "University of Waterloo",
+   "fit": {
+    "a1": 0.596,
+    "a2": 0.402,
+    "a4": 0.717
+   },
+   "fit_best": 0.717,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 20,
+    "last_author_share": 0.1,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4402333184",
+     "title": "The Importance of Board Member Actions for Cybersecurity Governance and Risk Management",
+     "year": 2023,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4407075416",
+     "title": "Conceal or Communicate? Organizational Notifications to Stakeholders Following Ransomware Attacks",
+     "year": 2024,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4306748266",
+     "title": "Data security and quality",
+     "year": 2022,
+     "sim": 0.737
+    }
+   ]
+  },
+  {
+   "id": "A5047509840",
+   "name": "Nadine Schwarz",
+   "institution": null,
+   "fit": {
+    "a2": 0.717
+   },
+   "fit_best": 0.717,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3165237340",
+     "title": "Cyber Risk and Financial Stability: It’s a Small World After All",
+     "year": 2020,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3200605348",
+     "title": "Cyber Risk and Financial Stability: It’s a Small World After All",
+     "year": 2020,
+     "sim": 0.809
+    }
+   ]
+  },
+  {
+   "id": "A5069269485",
+   "name": "Frank Adelmann",
+   "institution": null,
+   "fit": {
+    "a2": 0.717
+   },
+   "fit_best": 0.717,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3165237340",
+     "title": "Cyber Risk and Financial Stability: It’s a Small World After All",
+     "year": 2020,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3200605348",
+     "title": "Cyber Risk and Financial Stability: It’s a Small World After All",
+     "year": 2020,
+     "sim": 0.809
+    }
+   ]
+  },
+  {
+   "id": "A5002573450",
+   "name": "Atif Ahmad",
+   "institution": "The University of Melbourne",
+   "fit": {
+    "a1": 0.696,
+    "a3": 0.436,
+    "a4": 0.647
+   },
+   "fit_best": 0.696,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 17,
+    "last_author_share": 0.37,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3033326119",
+     "title": "Enhancing Strategic Information Security Management in Organizations through Information Warfare Practices",
+     "year": 2021,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4290237511",
+     "title": "Embedding information security management in organisations: improving participation and engagement through intra-organisational Liaison",
+     "year": 2022,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3215753637",
+     "title": "Strengthening Australia’s cybersecurity regulations and incentives",
+     "year": 2021,
+     "sim": 0.775
+    }
+   ]
+  },
+  {
+   "id": "A5020960678",
+   "name": "Elizabeth A. Sheedy",
+   "institution": "The University of Queensland",
+   "fit": {
+    "a1": 0.486,
+    "a2": 0.402,
+    "a3": 0.411,
+    "a4": 0.675
+   },
+   "fit_best": 0.675,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 27,
+    "recent_papers": 5,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 27,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3217328685",
+     "title": "Governance of Cyber Security: State of Play",
+     "year": 2021,
+     "sim": 0.871
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4240977153",
+     "title": "Cyber Risk",
+     "year": 2021,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3156919893",
+     "title": "Structures of Risk Governance",
+     "year": 2021,
+     "sim": 0.705
+    }
+   ]
+  },
+  {
+   "id": "A5048627497",
+   "name": "Sviatoslav Kavyn",
+   "institution": "Lviv Polytechnic National University",
+   "fit": {
+    "a3": 0.642
+   },
+   "fit_best": 0.642,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 5,
+    "last_author_share": 0.4,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4200336017",
+     "title": "Regulatory and Legal Enforcement of Cyber Security in Countries of the European Union: The Experience of Germany and France",
+     "year": 2021,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3120857733",
+     "title": "Regulatory mechanisms for guaranteeing cybersecurity in the Baltic States",
+     "year": 2020,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3097646161",
+     "title": "Правові засади забезпечення кібербезпеки в державах – членах Європейського Союзу",
+     "year": 2020,
+     "sim": 0.762
+    }
+   ]
+  },
+  {
+   "id": "A5041055715",
+   "name": "Brian Pickering",
+   "institution": "University of Southampton",
+   "fit": {
+    "a1": 0.598,
+    "a3": 0.517,
+    "a4": 0.641
+   },
+   "fit_best": 0.641,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 15,
+    "last_author_share": 0.15,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 14,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4383649102",
+     "title": "I Just Want to Help: SMEs Engaging with Cybersecurity Technology",
+     "year": 2023,
+     "sim": 0.801
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3185939950",
+     "title": "It’s Not My Problem: How Healthcare Models Relate to SME Cybersecurity Awareness",
+     "year": 2021,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3176627314",
+     "title": "Regulatory Compliance Modelling Using Risk Management Techniques",
+     "year": 2021,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
+   "id": "A5020029182",
+   "name": "Tanai Khiaonarong",
+   "institution": "International Monetary Fund",
+   "fit": {
+    "a1": 0.433,
+    "a2": 0.639
+   },
+   "fit_best": 0.639,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 27,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3165237340",
+     "title": "Cyber Risk and Financial Stability: It’s a Small World After All",
+     "year": 2020,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400990470",
+     "title": "Payment outages: Experiences and issues",
+     "year": 2022,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3200605348",
+     "title": "Cyber Risk and Financial Stability: It’s a Small World After All",
+     "year": 2020,
+     "sim": 0.809
+    }
+   ]
+  },
+  {
+   "id": "A5051152009",
+   "name": "Iñaki Aldasoro",
+   "institution": "Harvard University",
+   "fit": {
+    "a1": 0.422,
+    "a2": 0.638,
+    "a3": 0.411,
+    "a4": 0.416
+   },
+   "fit_best": 0.638,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a4",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 9,
+    "last_author_share": 0.04,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3006425937",
+     "title": "Operational and Cyber Risks in the Financial Sector",
+     "year": 2020,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3027798630",
+     "title": "The drivers of cyber risk",
+     "year": 2022,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3122155391",
+     "title": "Covid-19 and cyber risk in the financial sector",
+     "year": 2021,
+     "sim": 0.663
+    }
+   ]
+  },
+  {
+   "id": "A5042556505",
+   "name": "Anastasiia Morozova",
+   "institution": "International Monetary Fund",
+   "fit": {
+    "a2": 0.624
+   },
+   "fit_best": 0.624,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 1,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3165237340",
+     "title": "Cyber Risk and Financial Stability: It’s a Small World After All",
+     "year": 2020,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3200605348",
+     "title": "Cyber Risk and Financial Stability: It’s a Small World After All",
+     "year": 2020,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4312272303",
+     "title": "Regulation of Crypto Assets",
+     "year": 2020,
+     "sim": 0.693
+    }
+   ]
+  },
+  {
+   "id": "A5003012090",
+   "name": "Md Hamid Uddin",
+   "institution": "University of Bradford",
+   "fit": {
+    "a1": 0.479,
+    "a2": 0.619,
+    "a4": 0.491
+   },
+   "fit_best": 0.619,
+   "aspects_covered": [
+    "a2",
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 26,
+    "recent_papers": 9,
+    "last_author_share": 0.13,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 21,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3061562950",
+     "title": "Cybersecurity hazards and financial system vulnerability: a synthesis of literature",
+     "year": 2020,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4399431602",
+     "title": "Does governance quality matter in financial intermediation? A comparison between bank and insurance companies",
+     "year": 2024,
+     "sim": 0.706
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387591913",
+     "title": "Does digital transformation matter for operational risk exposure?",
+     "year": 2023,
+     "sim": 0.722
+    }
+   ]
+  },
+  {
+   "id": "A5034536902",
+   "name": "Md Hakim Ali",
+   "institution": "Manchester Metropolitan University",
+   "fit": {
+    "a1": 0.479,
+    "a2": 0.619,
+    "a4": 0.465
+   },
+   "fit_best": 0.619,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 5,
+    "last_author_share": 0.36,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 21,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3061562950",
+     "title": "Cybersecurity hazards and financial system vulnerability: a synthesis of literature",
+     "year": 2020,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387591913",
+     "title": "Does digital transformation matter for operational risk exposure?",
+     "year": 2023,
+     "sim": 0.722
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3086109599",
+     "title": "Does cyber tech spending matter for bank stability?",
+     "year": 2020,
+     "sim": 0.679
+    }
+   ]
+  },
+  {
+   "id": "A5009530620",
+   "name": "Gabi Siboni",
+   "institution": "Ariel University",
+   "fit": {
+    "a1": 0.44,
+    "a3": 0.605,
+    "a4": 0.413
+   },
+   "fit_best": 0.605,
+   "aspects_covered": [
+    "a3",
+    "a1",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 17,
+    "last_author_share": 0.83,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 1991-1994, then none until 2013; career counted from 2013"
+   },
+   "circle": 29,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4296191197",
+     "title": "Regulation in Cyberspace",
+     "year": 2022,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4381853788",
+     "title": "Understanding the Global Cyber Threat",
+     "year": 2023,
+     "sim": 0.746
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3121118076",
+     "title": "Cyber Crisis Management and Regulation",
+     "year": 2021,
+     "sim": 0.735
+    }
+   ]
+  },
+  {
+   "id": "A5052062369",
+   "name": "Tamas Gaidosch",
+   "institution": "International Monetary Fund",
+   "fit": {
+    "a2": 0.604
+   },
+   "fit_best": 0.604,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1999, then none until 2018; career counted from 2018"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3165237340",
+     "title": "Cyber Risk and Financial Stability: It’s a Small World After All",
+     "year": 2020,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3200605348",
+     "title": "Cyber Risk and Financial Stability: It’s a Small World After All",
+     "year": 2020,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4366338329",
+     "title": "Trinidad and Tobago",
+     "year": 2023,
+     "sim": 0.668
+    }
+   ]
+  },
+  {
+   "id": "A5037374855",
+   "name": "Ulrik Franke",
+   "institution": "Swedish Defence University",
+   "fit": {
+    "a1": 0.562,
+    "a2": 0.555,
+    "a3": 0.467,
+    "a4": 0.569
+   },
+   "fit_best": 0.569,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 16,
+    "recent_papers": 17,
+    "last_author_share": 0.32,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3132822841",
+     "title": "Cyber-threat perception and risk management in the Swedish financial sector",
+     "year": 2021,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3042726346",
+     "title": "A survey of cyber security in the Swedish manufacturing industry",
+     "year": 2020,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4376253657",
+     "title": "Duopoly insurers’ incentives for data quality under a mandatory cyber data sharing regime",
+     "year": 2023,
+     "sim": 0.732
+    }
+   ]
+  },
+  {
+   "id": "A5056507861",
+   "name": "Nicole Monte",
+   "institution": "Politecnico di Torino",
+   "fit": {
+    "a3": 0.558
+   },
+   "fit_best": 0.558,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3124374929",
+     "title": "The common EU approach to personal data and cybersecurity regulation",
+     "year": 2020,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3179642033",
+     "title": "Fostering cybersecurity in Europe through regulation",
+     "year": 2020,
+     "sim": 0.718
+    }
+   ]
+  },
+  {
+   "id": "A5011031616",
+   "name": "Ivan Bratsuk",
+   "institution": "Lviv University",
+   "fit": {
+    "a3": 0.546
+   },
+   "fit_best": 0.546,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 8,
+    "last_author_share": 0.15,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4200336017",
+     "title": "Regulatory and Legal Enforcement of Cyber Security in Countries of the European Union: The Experience of Germany and France",
+     "year": 2021,
+     "sim": 0.798
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7164686027",
+     "title": "REGULATORY AND LEGAL IMPLEMANTATION OF CYBER SECURITY AS A COMPONENT OF INFORMATION SECURITY IN THE COUNTRIES OF CENTRAL AND EASTERN EUROPE",
+     "year": 2021,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3128343848",
+     "title": "Legislative principles of information security provision in the European Union member states",
+     "year": 2020,
+     "sim": 0.722
+    }
+   ]
+  },
+  {
+   "id": "A5090584923",
+   "name": "Alessandro Mantelero",
+   "institution": "Politecnico di Torino",
+   "fit": {
+    "a1": 0.472,
+    "a3": 0.544,
+    "a4": 0.471
+   },
+   "fit_best": 0.544,
+   "aspects_covered": [
+    "a3",
+    "a1",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 20,
+    "last_author_share": 0.14,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3124374929",
+     "title": "The common EU approach to personal data and cybersecurity regulation",
+     "year": 2020,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3190543952",
+     "title": "Reconciling Data Protection and Cybersecurity: An Operational Approach for Business Sector",
+     "year": 2021,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3101710782",
+     "title": "The future of data protection: Gold standard vs. global standard",
+     "year": 2020,
+     "sim": 0.667
+    }
+   ]
+  },
+  {
+   "id": "A5088812527",
+   "name": "Giuseppe Vaciago",
+   "institution": "University of Insubria",
+   "fit": {
+    "a1": 0.417,
+    "a3": 0.536,
+    "a4": 0.434
+   },
+   "fit_best": 0.536,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 1,
+    "last_author_share": 0.4,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3124374929",
+     "title": "The common EU approach to personal data and cybersecurity regulation",
+     "year": 2020,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3190543952",
+     "title": "Reconciling Data Protection and Cybersecurity: An Operational Approach for Business Sector",
+     "year": 2021,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3179642033",
+     "title": "Fostering cybersecurity in Europe through regulation",
+     "year": 2020,
+     "sim": 0.611
+    }
+   ]
+  },
+  {
+   "id": "A5039292903",
+   "name": "Larisa Saveleva Dovgal",
+   "institution": "Stockholm International Peace Research Institute",
+   "fit": {
+    "a3": 0.528
+   },
+   "fit_best": 0.528,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 6,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 31,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4404597796",
+     "title": "Enhancing Cyber Risk Reduction and the Role of the European Union",
+     "year": 2024,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4387019617",
+     "title": "Cyber Crossover and Its Escalatory Risks for Europe",
+     "year": 2023,
+     "sim": 0.73
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4399780620",
+     "title": "Cyber risk reduction in China, Russia, the United States and the European Union",
+     "year": 2024,
+     "sim": 0.715
+    }
+   ]
+  },
+  {
+   "id": "A5017751670",
+   "name": "Stefan Varga",
+   "institution": "Swedish Armed Forces",
+   "fit": {
+    "a1": 0.486,
+    "a2": 0.44,
+    "a3": 0.4,
+    "a4": 0.495
+   },
+   "fit_best": 0.495,
+   "aspects_covered": [
+    "a4",
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3132822841",
+     "title": "Cyber-threat perception and risk management in the Swedish financial sector",
+     "year": 2021,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285180042",
+     "title": "Cyber situational awareness issues and challenges",
+     "year": 2022,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3094061892",
+     "title": "Evaluation of Information Elements in a Cyber Incident Report",
+     "year": 2020,
+     "sim": 0.681
+    }
+   ]
+  },
+  {
+   "id": "A5060980732",
+   "name": "Jason Johnstone",
+   "institution": "University of Leicester",
+   "fit": {
+    "a1": 0.484,
+    "a4": 0.418,
+    "a5": 0.408
+   },
+   "fit_best": 0.484,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 1,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 35,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4387418314",
+     "title": "A qualitative study of penetration testers and what they can tell us about information security in organisations",
+     "year": 2023,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3046050204",
+     "title": "A Qualitative Exploratory Study of the Knowledge, Forensic, and Legal Challenges from the Perspective of Police Cybercrime Specialists",
+     "year": 2020,
+     "sim": 0.716
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W7140247844",
+     "title": "The socio-organisational factors that shape guardianship experience of information security management in organisations",
+     "year": 2020,
+     "sim": 0.712
+    }
+   ]
+  },
+  {
+   "id": "A5062374906",
+   "name": "John B. Nicholas",
+   "institution": "University of Akron",
+   "fit": {
+    "a5": 0.405
+   },
+   "fit_best": 0.405,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 0,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 40,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3140779277",
+     "title": "The human factor: assessing individuals’ perceptions related to cybersecurity",
+     "year": 2021,
+     "sim": 0.761
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3003113777",
+     "title": "Divergent student views of cybersecurity",
+     "year": 2020,
+     "sim": 0.682
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5006596423": null,
+  "A5040165558": null,
+  "A5082760302": null
+ },
+ "n_close": 98
+}

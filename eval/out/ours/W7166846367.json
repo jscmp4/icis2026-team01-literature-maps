@@ -1,0 +1,2692 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:34:38Z",
+ "settings": {
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+ },
+ "stats": {
+  "searches": 4,
+  "papers_read": 1419,
+  "people_scored": 100,
+  "cost_usd": 0.0076,
+  "seconds": 82.7,
+  "openalex_date": "2026-12-12",
+  "from_cache": false,
+  "network_calls": 40,
+  "cache_hits": 2,
+  "openalex_budget_left_usd": 0.2687,
+  "papers_embedded_now": 1222,
+  "llm_calls": 13,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 6.49,
+   "search": 4.42,
+   "embed_part": 68.45,
+   "works_and_embed": 69.14,
+   "score": 0.04,
+   "entities": 0.87,
+   "seniority": 1.69,
+   "network": 0.09,
+   "why": 0.0
+  },
+  "before_year": 2026,
+  "eval_seconds": 82.9,
+  "pipeline_sha1": "cc39976a95"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Recommender Systems",
+   "query": "We examine how item-based collaborative filtering recommender systems shape consumer search and purchase behavior, including substitution between recommended and non-recommended products in online retail.",
+   "papers_found": 50,
+   "n_close": 40,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 100 of their authors scored on their own 2021-2025 papers; 40 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "Customer Loyalty",
+   "query": "We study the drivers of customer loyalty and retention, including repeat visits, defection, and how shopping experience shapes long-run customer value.",
+   "papers_found": 50,
+   "n_close": 11,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 100 of their authors scored on their own 2021-2025 papers; 11 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "Field Experiments",
+   "query": "We conduct randomized field experiments in collaboration with online retailers to identify the causal effects of website features on consumer behavior and sales.",
+   "papers_found": 50,
+   "n_close": 69,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 100 of their authors scored on their own 2021-2025 papers; 69 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Online Retail Sales",
+   "query": "We analyze the short-run and long-run sales dynamics of online retailers, measuring how changes in store design affect total revenue and product-level demand.",
+   "papers_found": 50,
+   "n_close": 24,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 100 of their authors scored on their own 2021-2025 papers; 24 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5084405003",
+   "A5100606535",
+   "A5041251316",
+   "A5021039761",
+   "A5057204515",
+   "A5033781856",
+   "A5084545067",
+   "A5074505899",
+   "A5012687475",
+   "A5101720397"
+  ],
+  "a2": [
+   "A5014964764",
+   "A5050720967",
+   "A5058590491",
+   "A5025749143",
+   "A5079923577",
+   "A5085820559",
+   "A5036465219",
+   "A5126136902",
+   "A5057088283",
+   "A5027135622"
+  ],
+  "a3": [
+   "A5046622698",
+   "A5009924116",
+   "A5011057478",
+   "A5021039761",
+   "A5032615368",
+   "A5084405003",
+   "A5018834080",
+   "A5065572995",
+   "A5037070870",
+   "A5060638146"
+  ],
+  "a4": [
+   "A5065572995",
+   "A5011057478",
+   "A5037070870",
+   "A5046622698",
+   "A5084405003",
+   "A5033891210",
+   "A5060638146",
+   "A5011353681",
+   "A5047397362",
+   "A5006037233"
+  ]
+ },
+ "top_overall": [
+  "A5084405003",
+  "A5014964764",
+  "A5046622698",
+  "A5011057478",
+  "A5065572995",
+  "A5037070870",
+  "A5018834080",
+  "A5009924116",
+  "A5101720397",
+  "A5060638146",
+  "A5006037233",
+  "A5033891210",
+  "A5068712650",
+  "A5011353681",
+  "A5047397362",
+  "A5084900205",
+  "A5021039761",
+  "A5083473826",
+  "A5027135622",
+  "A5085809887"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5084405003",
+    "A5058590491"
+   ],
+   "covers": {
+    "a1": "A5084405003",
+    "a2": "A5058590491",
+    "a3": "A5084405003",
+    "a4": "A5084405003"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5084405003",
+    "A5014964764",
+    "A5046622698"
+   ],
+   "covers": {
+    "a1": "A5084405003",
+    "a2": "A5014964764",
+    "a3": "A5046622698",
+    "a4": "A5046622698"
+   },
+   "missing": [],
+   "early_pick": "A5014964764"
+  },
+  "collaborator": {
+   "members": [
+    "A5084405003",
+    "A5014964764"
+   ],
+   "covers": {
+    "a1": "A5084405003",
+    "a2": "A5014964764",
+    "a3": "A5084405003",
+    "a4": "A5084405003"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5006037233",
+    "A5012687475",
+    "A5018834080",
+    "A5064866746",
+    "A5084405003",
+    "A5101720397"
+   ],
+   "label": null
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5021039761",
+    "A5032615368",
+    "A5053984864",
+    "A5057204515",
+    "A5100606535"
+   ],
+   "label": null
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5036789442",
+    "A5040192808",
+    "A5041344406",
+    "A5066675534",
+    "A5103966754"
+   ],
+   "label": null
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5009924116",
+    "A5021107087",
+    "A5082431945",
+    "A5083473826"
+   ],
+   "label": null
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5060638146",
+    "A5065568454",
+    "A5072651226",
+    "A5085809887"
+   ],
+   "label": null
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5007090144",
+    "A5024909945",
+    "A5026852147",
+    "A5053397417"
+   ],
+   "label": "University of Cologne"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5025749143",
+    "A5027135622",
+    "A5036465219",
+    "A5079923577"
+   ],
+   "label": "Universidad de Zaragoza"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5014964764",
+    "A5058590491",
+    "A5088339527",
+    "A5126136902"
+   ],
+   "label": "Old Dominion University"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5011057478",
+    "A5037070870",
+    "A5065572995"
+   ],
+   "label": "The University of Texas at Dallas"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5011353681",
+    "A5033891210",
+    "A5047397362"
+   ],
+   "label": "Stockholm University"
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5019759956",
+    "A5051197475",
+    "A5075910943"
+   ],
+   "label": "University of British Columbia"
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5034699102",
+    "A5044815693",
+    "A5059859447"
+   ],
+   "label": "Saudi Electronic University"
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5033781856",
+    "A5041251316"
+   ],
+   "label": null
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5068712650",
+    "A5084900205"
+   ],
+   "label": null
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5057739909",
+    "A5108873196"
+   ],
+   "label": "Universitas Widya Mataram Yogyakarta"
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5004189944",
+    "A5061206322"
+   ],
+   "label": null
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5091285853",
+    "A5100646614"
+   ],
+   "label": null
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5022810061",
+    "A5057088283"
+   ],
+   "label": null
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5039395606",
+    "A5100459275"
+   ],
+   "label": null
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5013603758",
+    "A5072631950"
+   ],
+   "label": null
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5088317188",
+    "A5093408577"
+   ],
+   "label": null
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5021027220",
+    "A5025026600"
+   ],
+   "label": null
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5046622698"
+   ],
+   "label": null
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5084545067"
+   ],
+   "label": null
+  },
+  {
+   "id": 25,
+   "members": [
+    "A5074505899"
+   ],
+   "label": null
+  },
+  {
+   "id": 26,
+   "members": [
+    "A5057802135"
+   ],
+   "label": null
+  },
+  {
+   "id": 27,
+   "members": [
+    "A5089211655"
+   ],
+   "label": null
+  },
+  {
+   "id": 28,
+   "members": [
+    "A5050720967"
+   ],
+   "label": null
+  },
+  {
+   "id": 29,
+   "members": [
+    "A5007785644"
+   ],
+   "label": null
+  },
+  {
+   "id": 30,
+   "members": [
+    "A5085820559"
+   ],
+   "label": null
+  },
+  {
+   "id": 31,
+   "members": [
+    "A5000752833"
+   ],
+   "label": null
+  },
+  {
+   "id": 32,
+   "members": [
+    "A5101090065"
+   ],
+   "label": null
+  },
+  {
+   "id": 33,
+   "members": [
+    "A5040976319"
+   ],
+   "label": null
+  },
+  {
+   "id": 34,
+   "members": [
+    "A5065382242"
+   ],
+   "label": null
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5004189944",
+   "A5061206322",
+   1
+  ],
+  [
+   "A5006037233",
+   "A5012687475",
+   1
+  ],
+  [
+   "A5006037233",
+   "A5018834080",
+   3
+  ],
+  [
+   "A5006037233",
+   "A5064866746",
+   1
+  ],
+  [
+   "A5006037233",
+   "A5084405003",
+   4
+  ],
+  [
+   "A5006037233",
+   "A5101720397",
+   2
+  ],
+  [
+   "A5007090144",
+   "A5024909945",
+   3
+  ],
+  [
+   "A5007090144",
+   "A5026852147",
+   2
+  ],
+  [
+   "A5007090144",
+   "A5053397417",
+   3
+  ],
+  [
+   "A5009924116",
+   "A5021107087",
+   1
+  ],
+  [
+   "A5009924116",
+   "A5082431945",
+   1
+  ],
+  [
+   "A5009924116",
+   "A5083473826",
+   2
+  ],
+  [
+   "A5011057478",
+   "A5037070870",
+   3
+  ],
+  [
+   "A5011057478",
+   "A5065572995",
+   2
+  ],
+  [
+   "A5011353681",
+   "A5033891210",
+   2
+  ],
+  [
+   "A5011353681",
+   "A5047397362",
+   3
+  ],
+  [
+   "A5012687475",
+   "A5018834080",
+   1
+  ],
+  [
+   "A5012687475",
+   "A5064866746",
+   1
+  ],
+  [
+   "A5012687475",
+   "A5084405003",
+   1
+  ],
+  [
+   "A5012687475",
+   "A5101720397",
+   1
+  ],
+  [
+   "A5013603758",
+   "A5072631950",
+   1
+  ],
+  [
+   "A5014964764",
+   "A5058590491",
+   1
+  ],
+  [
+   "A5014964764",
+   "A5088339527",
+   1
+  ],
+  [
+   "A5014964764",
+   "A5126136902",
+   1
+  ],
+  [
+   "A5018834080",
+   "A5064866746",
+   1
+  ],
+  [
+   "A5018834080",
+   "A5084405003",
+   7
+  ],
+  [
+   "A5018834080",
+   "A5101720397",
+   1
+  ],
+  [
+   "A5019759956",
+   "A5051197475",
+   1
+  ],
+  [
+   "A5019759956",
+   "A5075910943",
+   1
+  ],
+  [
+   "A5021027220",
+   "A5025026600",
+   1
+  ],
+  [
+   "A5021039761",
+   "A5032615368",
+   1
+  ],
+  [
+   "A5021039761",
+   "A5053984864",
+   2
+  ],
+  [
+   "A5021039761",
+   "A5057204515",
+   3
+  ],
+  [
+   "A5021039761",
+   "A5100606535",
+   3
+  ],
+  [
+   "A5021107087",
+   "A5082431945",
+   1
+  ],
+  [
+   "A5021107087",
+   "A5083473826",
+   1
+  ],
+  [
+   "A5022810061",
+   "A5057088283",
+   1
+  ],
+  [
+   "A5024909945",
+   "A5026852147",
+   2
+  ],
+  [
+   "A5024909945",
+   "A5053397417",
+   3
+  ],
+  [
+   "A5025749143",
+   "A5027135622",
+   1
+  ],
+  [
+   "A5025749143",
+   "A5036465219",
+   2
+  ],
+  [
+   "A5025749143",
+   "A5079923577",
+   12
+  ],
+  [
+   "A5026852147",
+   "A5053397417",
+   2
+  ],
+  [
+   "A5027135622",
+   "A5036465219",
+   2
+  ],
+  [
+   "A5027135622",
+   "A5079923577",
+   1
+  ],
+  [
+   "A5032615368",
+   "A5053984864",
+   2
+  ],
+  [
+   "A5033781856",
+   "A5041251316",
+   7
+  ],
+  [
+   "A5033891210",
+   "A5047397362",
+   2
+  ],
+  [
+   "A5034699102",
+   "A5044815693",
+   2
+  ],
+  [
+   "A5034699102",
+   "A5059859447",
+   7
+  ],
+  [
+   "A5036465219",
+   "A5079923577",
+   2
+  ],
+  [
+   "A5036789442",
+   "A5040192808",
+   22
+  ],
+  [
+   "A5036789442",
+   "A5041344406",
+   6
+  ],
+  [
+   "A5036789442",
+   "A5066675534",
+   8
+  ],
+  [
+   "A5036789442",
+   "A5103966754",
+   3
+  ],
+  [
+   "A5037070870",
+   "A5065572995",
+   2
+  ],
+  [
+   "A5039395606",
+   "A5100459275",
+   2
+  ],
+  [
+   "A5040192808",
+   "A5041344406",
+   8
+  ],
+  [
+   "A5040192808",
+   "A5066675534",
+   7
+  ],
+  [
+   "A5040192808",
+   "A5103966754",
+   3
+  ],
+  [
+   "A5041344406",
+   "A5066675534",
+   11
+  ],
+  [
+   "A5041344406",
+   "A5103966754",
+   2
+  ],
+  [
+   "A5044815693",
+   "A5059859447",
+   3
+  ],
+  [
+   "A5051197475",
+   "A5075910943",
+   1
+  ],
+  [
+   "A5057204515",
+   "A5100606535",
+   3
+  ],
+  [
+   "A5057739909",
+   "A5108873196",
+   32
+  ],
+  [
+   "A5058590491",
+   "A5088339527",
+   1
+  ],
+  [
+   "A5058590491",
+   "A5126136902",
+   1
+  ],
+  [
+   "A5060638146",
+   "A5065568454",
+   4
+  ],
+  [
+   "A5060638146",
+   "A5072651226",
+   1
+  ],
+  [
+   "A5060638146",
+   "A5085809887",
+   1
+  ],
+  [
+   "A5064866746",
+   "A5084405003",
+   1
+  ],
+  [
+   "A5064866746",
+   "A5101720397",
+   1
+  ],
+  [
+   "A5065568454",
+   "A5072651226",
+   1
+  ],
+  [
+   "A5065568454",
+   "A5085809887",
+   2
+  ],
+  [
+   "A5066675534",
+   "A5103966754",
+   2
+  ],
+  [
+   "A5068712650",
+   "A5084900205",
+   6
+  ],
+  [
+   "A5072651226",
+   "A5085809887",
+   1
+  ],
+  [
+   "A5082431945",
+   "A5083473826",
+   1
+  ],
+  [
+   "A5084405003",
+   "A5101720397",
+   3
+  ],
+  [
+   "A5088317188",
+   "A5093408577",
+   68
+  ],
+  [
+   "A5088339527",
+   "A5126136902",
+   1
+  ],
+  [
+   "A5091285853",
+   "A5100646614",
+   2
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5084405003",
+   "name": "Dennis Zhang",
+   "institution": "Washington University in St. Louis",
+   "fit": {
+    "a1": 0.929,
+    "a3": 0.664,
+    "a4": 0.564
+   },
+   "fit_best": 0.929,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 10,
+    "recent_papers": 19,
+    "last_author_share": 0.4,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4402154982",
+     "title": "The Impact of Recommender Systems on Content Consumption and Production: Evidence from Field Experiments and Structural Modeling",
+     "year": 2024,
+     "sim": 0.869
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4403889913",
+     "title": "The Choice Overload Effect in Online Recommender Systems",
+     "year": 2024,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4400812053",
+     "title": "A High-Dimensional Choice Model for Online Retailing",
+     "year": 2024,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5100606535",
+   "name": "Anuj Kumar",
+   "institution": "University of Florida",
+   "fit": {
+    "a1": 0.826,
+    "a3": 0.589
+   },
+   "fit_best": 0.826,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 17,
+    "last_author_share": 0.2,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4387704920",
+     "title": "How Do Product Recommendations Help Consumers Search? Evidence from a Field Experiment",
+     "year": 2023,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4387668391",
+     "title": "Retargeted vs. Generic Product Recommendations: When is it Valuable to Present Retargeted Recommendations?",
+     "year": 2023,
+     "sim": 0.753
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4225893118",
+     "title": "Estimating Optimal Recommendation Policy Under Heterogeneous Treatment Effect of Product Recommendation",
+     "year": 2022,
+     "sim": 0.826
+    }
+   ]
+  },
+  {
+   "id": "A5041251316",
+   "name": "Christie I. Ezeife",
+   "institution": "University of Windsor",
+   "fit": {
+    "a1": 0.807
+   },
+   "fit_best": 0.807,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 31,
+    "recent_papers": 10,
+    "last_author_share": 0.39,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386791067",
+     "title": "A Survey and Taxonomy of Sequential Recommender Systems for E-commerce Product Recommendation",
+     "year": 2023,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387310124",
+     "title": "A Survey of Sequential Pattern Based E-Commerce Recommendation Systems",
+     "year": 2023,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3198016176",
+     "title": "Improving e-commerce product recommendation using semantic context and sequential historical purchases",
+     "year": 2021,
+     "sim": 0.814
+    }
+   ]
+  },
+  {
+   "id": "A5021039761",
+   "name": "Xitong Li",
+   "institution": "Shenzhen MSU-BIT University",
+   "fit": {
+    "a1": 0.801,
+    "a3": 0.67
+   },
+   "fit_best": 0.801,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 21,
+    "last_author_share": 0.52,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4387704920",
+     "title": "How Do Product Recommendations Help Consumers Search? Evidence from a Field Experiment",
+     "year": 2023,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4200245424",
+     "title": "How Do Recommender Systems Lead to Consumer Purchases? A Causal Mediation Analysis of a Field Experiment",
+     "year": 2021,
+     "sim": 0.789
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387668391",
+     "title": "Retargeted vs. Generic Product Recommendations: When is it Valuable to Present Retargeted Recommendations?",
+     "year": 2023,
+     "sim": 0.819
+    }
+   ]
+  },
+  {
+   "id": "A5057204515",
+   "name": "Xiang Wan",
+   "institution": "Santa Clara University",
+   "fit": {
+    "a1": 0.79,
+    "a3": 0.589
+   },
+   "fit_best": 0.79,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 2,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4387704920",
+     "title": "How Do Product Recommendations Help Consumers Search? Evidence from a Field Experiment",
+     "year": 2023,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4387668391",
+     "title": "Retargeted vs. Generic Product Recommendations: When is it Valuable to Present Retargeted Recommendations?",
+     "year": 2023,
+     "sim": 0.753
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4415411781",
+     "title": "Is It Beneficial to Recommend Differently Priced Products? Experimental Evidence From Online Recommender Systems",
+     "year": 2025,
+     "sim": 0.785
+    }
+   ]
+  },
+  {
+   "id": "A5033781856",
+   "name": "Mahreen Nasir",
+   "institution": "Algoma University",
+   "fit": {
+    "a1": 0.756
+   },
+   "fit_best": 0.756,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 15,
+    "last_author_share": 0.1,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4386791067",
+     "title": "A Survey and Taxonomy of Sequential Recommender Systems for E-commerce Product Recommendation",
+     "year": 2023,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3198016176",
+     "title": "Improving e-commerce product recommendation using semantic context and sequential historical purchases",
+     "year": 2021,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4286817176",
+     "title": "Semantic enhanced Markov model for sequential E-commerce product recommendation",
+     "year": 2022,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5046622698",
+   "name": "Xin Tian",
+   "institution": "Chinese Academy of Sciences",
+   "fit": {
+    "a1": 0.58,
+    "a3": 0.742,
+    "a4": 0.597
+   },
+   "fit_best": 0.742,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 21,
+    "last_author_share": 0.33,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2001-2002, then none until 2009; career counted from 2009"
+   },
+   "circle": 23,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4391920961",
+     "title": "When Persuasion Is Too Persuasive: An Empirical Analysis of Product Returns in Livestream e-Commerce",
+     "year": 2024,
+     "sim": 0.822
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4394745903",
+     "title": "Product assortment and online sales in community group-buying channel: Evidence from a convenience store chain",
+     "year": 2024,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4398206672",
+     "title": "Impact of Text and Image Information on Community Group Buying Performance: Empirical Evidence from Convenience Chain Stores",
+     "year": 2024,
+     "sim": 0.761
+    }
+   ]
+  },
+  {
+   "id": "A5084545067",
+   "name": "SunAh Kim",
+   "institution": "UNSW Sydney",
+   "fit": {
+    "a1": 0.736,
+    "a3": 0.529
+   },
+   "fit_best": 0.736,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 3,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2009, then none until 2017; career counted from 2017"
+   },
+   "circle": 24,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4319866752",
+     "title": "Prices and Reviews as Information Cues in E-Commerce Recommender Systems",
+     "year": 2023,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4408395497",
+     "title": "Too Many or Too Few? Information Cues in Recommender Systems and Consequences for Search and Purchase Behavior",
+     "year": 2025,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4319984382",
+     "title": "The competing roles of variety seeking in new brand adoption",
+     "year": 2023,
+     "sim": 0.762
+    }
+   ]
+  },
+  {
+   "id": "A5074505899",
+   "name": "Mengqi Liao",
+   "institution": "University of Georgia",
+   "fit": {
+    "a1": 0.729,
+    "a3": 0.477
+   },
+   "fit_best": 0.729,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 15,
+    "last_author_share": 0.05,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 25,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3135005606",
+     "title": "When E-Commerce Personalization Systems Show and Tell: Investigating the Relative Persuasive Appeal of Content-Based versus Collaborative Filtering",
+     "year": 2021,
+     "sim": 0.838
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4389195198",
+     "title": "Less vigilant in the mobile era? A comparison of information processing on mobile phones and personal computers",
+     "year": 2023,
+     "sim": 0.721
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4368365237",
+     "title": "Understanding the Effects of Personalized Recommender Systems on Political News Perceptions: A Comparison of Content-Based, Collaborative, and Editorial Choice-Based News Recommender System",
+     "year": 2023,
+     "sim": 0.789
+    }
+   ]
+  },
+  {
+   "id": "A5009924116",
+   "name": "Xueming Luo",
+   "institution": "Hunan University of Technology",
+   "fit": {
+    "a1": 0.52,
+    "a3": 0.716,
+    "a4": 0.487
+   },
+   "fit_best": 0.716,
+   "aspects_covered": [
+    "a3",
+    "a1",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 24,
+    "recent_papers": 14,
+    "last_author_share": 0.21,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4383908615",
+     "title": "Estimating assortment size effects on platforms: Leveraging imperfect geographic targeting for causal inference",
+     "year": 2023,
+     "sim": 0.838
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4214609180",
+     "title": "When More is Less: Quality and Variety Trade‐off in Sharing Economy Platforms",
+     "year": 2022,
+     "sim": 0.769
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4410552128",
+     "title": "From Stopping to Shopping: A Field Experiment on Free Return and Free Shipping Retargeting Policies in Online Retail Operations",
+     "year": 2025,
+     "sim": 0.746
+    }
+   ]
+  },
+  {
+   "id": "A5011057478",
+   "name": "Brian T. Ratchford",
+   "institution": "The University of Texas at Dallas",
+   "fit": {
+    "a1": 0.557,
+    "a3": 0.698,
+    "a4": 0.638
+   },
+   "fit_best": 0.698,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1974,
+    "career_years": 51,
+    "recent_papers": 2,
+    "last_author_share": 0.29,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4212812394",
+     "title": "Online and offline retailing: What we know and directions for future research",
+     "year": 2022,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4285601298",
+     "title": "Multichannel customer purchase behavior and long tail effects in the fashion goods market",
+     "year": 2022,
+     "sim": 0.78
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413816803",
+     "title": "Estimating Position and Social Influence Effects in Online Search",
+     "year": 2025,
+     "sim": 0.753
+    }
+   ]
+  },
+  {
+   "id": "A5012687475",
+   "name": "Binqiang Zhao",
+   "institution": "01.AI (China)",
+   "fit": {
+    "a1": 0.69,
+    "a3": 0.432
+   },
+   "fit_best": 0.69,
+   "aspects_covered": [
+    "a1",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 7,
+    "recent_papers": 3,
+    "last_author_share": 0.32,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4403889913",
+     "title": "The Choice Overload Effect in Online Recommender Systems",
+     "year": 2024,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3117800719",
+     "title": "Relation-aware Meta-learning for E-commerce Market Segment Demand Prediction with Limited Records",
+     "year": 2021,
+     "sim": 0.69
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4306317750",
+     "title": "UDM: A Unified Deep Matching Framework in Recommender Systems",
+     "year": 2022,
+     "sim": 0.774
+    }
+   ]
+  },
+  {
+   "id": "A5032615368",
+   "name": "Jörn Grahl",
+   "institution": "University of Cologne",
+   "fit": {
+    "a1": 0.489,
+    "a3": 0.669
+   },
+   "fit_best": 0.669,
+   "aspects_covered": [
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1995, then none until 2004; career counted from 2004"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4383653246",
+     "title": "How do likes influence revenue? A randomized controlled field experiment",
+     "year": 2023,
+     "sim": 0.844
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4200245424",
+     "title": "How Do Recommender Systems Lead to Consumer Purchases? A Causal Mediation Analysis of a Field Experiment",
+     "year": 2021,
+     "sim": 0.799
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7233532740",
+     "title": "Exploring User Heterogeneity in Human Delegation Behavior towards AI",
+     "year": 2021,
+     "sim": 0.693
+    }
+   ]
+  },
+  {
+   "id": "A5018834080",
+   "name": "Hengchen Dai",
+   "institution": "University of California, Los Angeles",
+   "fit": {
+    "a1": 0.596,
+    "a3": 0.661,
+    "a4": 0.475
+   },
+   "fit_best": 0.661,
+   "aspects_covered": [
+    "a3",
+    "a1",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 16,
+    "last_author_share": 0.03,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4403889913",
+     "title": "The Choice Overload Effect in Online Recommender Systems",
+     "year": 2024,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4205194382",
+     "title": "Scaling Nudges: Who Moves and How",
+     "year": 2022,
+     "sim": 0.703
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4415260236",
+     "title": "The Impact of Customer Information on Service Supply and Demand: Evidence from a Large Live-Streaming Experiment",
+     "year": 2025,
+     "sim": 0.753
+    }
+   ]
+  },
+  {
+   "id": "A5065572995",
+   "name": "Alejandro Zentner",
+   "institution": "The University of Texas at Dallas",
+   "fit": {
+    "a1": 0.547,
+    "a3": 0.646,
+    "a4": 0.65
+   },
+   "fit_best": 0.65,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 26,
+    "recent_papers": 17,
+    "last_author_share": 0.74,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4212812394",
+     "title": "Online and offline retailing: What we know and directions for future research",
+     "year": 2022,
+     "sim": 0.807
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4285601298",
+     "title": "Multichannel customer purchase behavior and long tail effects in the fashion goods market",
+     "year": 2022,
+     "sim": 0.786
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4381849244",
+     "title": "The challenges of using ranks to estimate sales",
+     "year": 2023,
+     "sim": 0.74
+    }
+   ]
+  },
+  {
+   "id": "A5037070870",
+   "name": "Gonca Soysal",
+   "institution": "University of Arkansas at Fayetteville",
+   "fit": {
+    "a1": 0.555,
+    "a3": 0.635,
+    "a4": 0.613
+   },
+   "fit_best": 0.635,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4212812394",
+     "title": "Online and offline retailing: What we know and directions for future research",
+     "year": 2022,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4285601298",
+     "title": "Multichannel customer purchase behavior and long tail effects in the fashion goods market",
+     "year": 2022,
+     "sim": 0.78
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4220928835",
+     "title": "Alleviating demand uncertainty for seasonal goods: An analysis of attribute-based markdown policy for fashion retailers",
+     "year": 2022,
+     "sim": 0.751
+    }
+   ]
+  },
+  {
+   "id": "A5101720397",
+   "name": "J Sun",
+   "institution": "Imperial College London",
+   "fit": {
+    "a1": 0.634,
+    "a3": 0.585,
+    "a4": 0.498
+   },
+   "fit_best": 0.634,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4403889913",
+     "title": "The Choice Overload Effect in Online Recommender Systems",
+     "year": 2024,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4394871239",
+     "title": "The Behavioral, Operational and Sustainability Effects of Fast Delivery in E-Commerce",
+     "year": 2024,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3198953741",
+     "title": "Predicting Human Discretion to Adjust Algorithmic Prescription: A Large-Scale Field Experiment in Warehouse Operations",
+     "year": 2021,
+     "sim": 0.708
+    }
+   ]
+  },
+  {
+   "id": "A5060638146",
+   "name": "Gopal Das",
+   "institution": "Indian Institute of Management Bangalore",
+   "fit": {
+    "a1": 0.539,
+    "a3": 0.628,
+    "a4": 0.541
+   },
+   "fit_best": 0.628,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 15,
+    "last_author_share": 0.54,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3119182282",
+     "title": "Social selling cues: The dynamics of posting numbers viewed and bought on customers' purchase intentions",
+     "year": 2021,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3170612876",
+     "title": "Retailing and emergent technologies",
+     "year": 2021,
+     "sim": 0.761
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4406128226",
+     "title": "Unveiling coping mechanisms in marketplace discrimination: The allure of artificial intelligence recommendations",
+     "year": 2025,
+     "sim": 0.772
+    }
+   ]
+  },
+  {
+   "id": "A5006037233",
+   "name": "Xiaoyang Long",
+   "institution": "University of Wisconsin–Madison",
+   "fit": {
+    "a1": 0.607,
+    "a3": 0.596,
+    "a4": 0.499
+   },
+   "fit_best": 0.607,
+   "aspects_covered": [
+    "a1",
+    "a3",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 7,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4403889913",
+     "title": "The Choice Overload Effect in Online Recommender Systems",
+     "year": 2024,
+     "sim": 0.857
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4394871239",
+     "title": "The Behavioral, Operational and Sustainability Effects of Fast Delivery in E-Commerce",
+     "year": 2024,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4206350156",
+     "title": "Sustainability in the Fast Fashion Industry",
+     "year": 2022,
+     "sim": 0.708
+    }
+   ]
+  },
+  {
+   "id": "A5033891210",
+   "name": "Christoph Baldauf",
+   "institution": "Stockholm School of Economics",
+   "fit": {
+    "a1": 0.481,
+    "a3": 0.605,
+    "a4": 0.56
+   },
+   "fit_best": 0.605,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 4,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3135825624",
+     "title": "The impact of free returns on online purchase behavior: Evidence from an intervention at an online retailer",
+     "year": 2021,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4402402148",
+     "title": "Stray Inventory: The Detrimental Effect of In-store Returns of Online Purchases",
+     "year": 2024,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394698852",
+     "title": "Logistics and Customer Behavior in Online and Omnichannel Retail: A Systematic Review",
+     "year": 2024,
+     "sim": 0.729
+    }
+   ]
+  },
+  {
+   "id": "A5068712650",
+   "name": "Rosy Boardman",
+   "institution": "University of Manchester",
+   "fit": {
+    "a1": 0.482,
+    "a3": 0.592,
+    "a4": 0.499
+   },
+   "fit_best": 0.592,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 22,
+    "last_author_share": 0.13,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 14,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3209589405",
+     "title": "Attention and behaviour on fashion retail websites: an eye-tracking study",
+     "year": 2021,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4368351135",
+     "title": "Exploring how different ages of consumers shop on women's fashion retail websites",
+     "year": 2023,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4317914548",
+     "title": "Optimising the Effect of Influencer Marketing: Exploring Consumers’ Interaction with Different Influencer Types on Instagram",
+     "year": 2023,
+     "sim": 0.746
+    }
+   ]
+  },
+  {
+   "id": "A5083473826",
+   "name": "Takeshi Moriguchi",
+   "institution": "Waseda University",
+   "fit": {
+    "a1": 0.441,
+    "a3": 0.576,
+    "a4": 0.441
+   },
+   "fit_best": 0.576,
+   "aspects_covered": [
+    "a3",
+    "a1",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1994,
+    "career_years": 31,
+    "recent_papers": 5,
+    "last_author_share": 0.67,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3209382737",
+     "title": "Immediate and Continued Effects of App Real-Time Targeting along Customer Shopping Journey: A Field Experiment",
+     "year": 2021,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3173226748",
+     "title": "The Effect of Multidimensional Values of Luxury Brands on Consumers’ Purchase Intentions: Verification of the Effects of the Visibility of Products and Identifying Important Dimensions of Values",
+     "year": 2021,
+     "sim": 0.741
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4410552128",
+     "title": "From Stopping to Shopping: A Field Experiment on Free Return and Free Shipping Retargeting Policies in Online Retail Operations",
+     "year": 2025,
+     "sim": 0.746
+    }
+   ]
+  },
+  {
+   "id": "A5084900205",
+   "name": "Helen McCormick",
+   "institution": "Manchester Metropolitan University",
+   "fit": {
+    "a1": 0.447,
+    "a3": 0.574,
+    "a4": 0.475
+   },
+   "fit_best": 0.574,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 7,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 14,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3209589405",
+     "title": "Attention and behaviour on fashion retail websites: an eye-tracking study",
+     "year": 2021,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4368351135",
+     "title": "Exploring how different ages of consumers shop on women's fashion retail websites",
+     "year": 2023,
+     "sim": 0.749
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4224100119",
+     "title": "Exploring attention on a retailer’s homepage: an eye-tracking & qualitative research study",
+     "year": 2022,
+     "sim": 0.703
+    }
+   ]
+  },
+  {
+   "id": "A5027135622",
+   "name": "Evert de Haan",
+   "institution": "University of Groningen",
+   "fit": {
+    "a2": 0.412,
+    "a3": 0.567,
+    "a4": 0.467
+   },
+   "fit_best": 0.567,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 14,
+    "recent_papers": 8,
+    "last_author_share": 0.2,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W7117137214",
+     "title": "Location still matters: How geographic proximity between customers shapes repeat purchase behavior in online food delivery services",
+     "year": 2025,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4389038626",
+     "title": "The combined effect of regulators’ and retailers’ actions to stimulate consumer participation in retail energy markets",
+     "year": 2023,
+     "sim": 0.748
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4302425203",
+     "title": "Winning your customers’ minds and hearts: Disentangling the effects of lock-in and affective customer experience on retention",
+     "year": 2022,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5085809887",
+   "name": "Laura Grazzini",
+   "institution": "University of Florence",
+   "fit": {
+    "a1": 0.437,
+    "a3": 0.564,
+    "a4": 0.441
+   },
+   "fit_best": 0.564,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 10,
+    "last_author_share": 0.14,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4403659894",
+     "title": "A comprehensive examination of digital retailing: A text-mining review and research agenda",
+     "year": 2024,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4379646853",
+     "title": "Guest editorial: Favoring fieldwork makes marketing more meaningful",
+     "year": 2023,
+     "sim": 0.702
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4387188320",
+     "title": "Social Exclusion: A Bibliometric Analysis and Future Research Directions in Advertising",
+     "year": 2023,
+     "sim": 0.699
+    }
+   ]
+  },
+  {
+   "id": "A5014964764",
+   "name": "Saeed Zal",
+   "institution": "Old Dominion University",
+   "fit": {
+    "a1": 0.432,
+    "a2": 0.559,
+    "a3": 0.512,
+    "a4": 0.478
+   },
+   "fit_best": 0.559,
+   "aspects_covered": [
+    "a2",
+    "a3",
+    "a4",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4214479416",
+     "title": "What drives retailer loyalty? A meta-analysis of the role of cognitive, affective, and social factors across five decades",
+     "year": 2022,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5050720967",
+   "name": "Pratik Pal Bariha",
+   "institution": null,
+   "fit": {
+    "a2": 0.551
+   },
+   "fit_best": 0.551,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 28,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3129319537",
+     "title": "Customer Loyalty Program and Retention Relationship",
+     "year": 2021,
+     "sim": 0.768
+    }
+   ]
+  },
+  {
+   "id": "A5011353681",
+   "name": "Fredrik Eng‐Larsson",
+   "institution": "Stockholm University",
+   "fit": {
+    "a1": 0.474,
+    "a3": 0.544,
+    "a4": 0.528
+   },
+   "fit_best": 0.544,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 9,
+    "last_author_share": 0.1,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4402402148",
+     "title": "Stray Inventory: The Detrimental Effect of In-store Returns of Online Purchases",
+     "year": 2024,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4368364996",
+     "title": "Where to Cut the Long Tail? The Value of Carrying Inventory in Online Retail",
+     "year": 2023,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411639300",
+     "title": "Getting your ducks in a row: The value of accurate in-store availability data in omnichannel retail",
+     "year": 2025,
+     "sim": 0.729
+    }
+   ]
+  },
+  {
+   "id": "A5047397362",
+   "name": "Olov H.D. Isaksson",
+   "institution": "Stockholm University",
+   "fit": {
+    "a1": 0.474,
+    "a3": 0.523,
+    "a4": 0.523
+   },
+   "fit_best": 0.523,
+   "aspects_covered": [
+    "a3",
+    "a4",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 3,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4402402148",
+     "title": "Stray Inventory: The Detrimental Effect of In-store Returns of Online Purchases",
+     "year": 2024,
+     "sim": 0.788
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4368364996",
+     "title": "Where to Cut the Long Tail? The Value of Carrying Inventory in Online Retail",
+     "year": 2023,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411639300",
+     "title": "Getting your ducks in a row: The value of accurate in-store availability data in omnichannel retail",
+     "year": 2025,
+     "sim": 0.729
+    }
+   ]
+  },
+  {
+   "id": "A5057088283",
+   "name": "Fayaz Ahmad Nika",
+   "institution": "Central University of Kashmir",
+   "fit": {
+    "a2": 0.433,
+    "a3": 0.511
+   },
+   "fit_best": 0.511,
+   "aspects_covered": [
+    "a3",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 8,
+    "last_author_share": 0.62,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2007, then none until 2013; career counted from 2013"
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4323528393",
+     "title": "Impact of Online Brand Experience on Customer Brand Engagement: An Empirical Study in Online Retail Shopping",
+     "year": 2023,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3217029247",
+     "title": "Impact of Service Encounter Elements on Experiential Value and Customer Loyalty: An Empirical Investigation in the Coffee Shop Context",
+     "year": 2021,
+     "sim": 0.759
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4412824613",
+     "title": "The Impact of Influencer Credibility on Consumer Purchase Intention of Apparel Products",
+     "year": 2025,
+     "sim": 0.728
+    }
+   ]
+  },
+  {
+   "id": "A5058590491",
+   "name": "Yuping Liu–Thompkins",
+   "institution": "Old Dominion University",
+   "fit": {
+    "a1": 0.42,
+    "a2": 0.502,
+    "a3": 0.492
+   },
+   "fit_best": 0.502,
+   "aspects_covered": [
+    "a2",
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 3,
+    "last_author_share": 0.57,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2002, then none until 2009; career counted from 2009"
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4214479416",
+     "title": "What drives retailer loyalty? A meta-analysis of the role of cognitive, affective, and social factors across five decades",
+     "year": 2022,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4404104809",
+     "title": "Harnessing the Strengths of Computational Advertising and Experimental Methods to Enhance Research Design",
+     "year": 2024,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4220683395",
+     "title": "Coordinating supply-related scarcity appeals with online reviews",
+     "year": 2022,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
+   "id": "A5025749143",
+   "name": "Lily Xuehui Gao",
+   "institution": "Stockholm School of Economics",
+   "fit": {
+    "a2": 0.496,
+    "a3": 0.461
+   },
+   "fit_best": 0.496,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2007, then none until 2017; career counted from 2017"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3161499187",
+     "title": "How do firms handle variability in customer experience? A dynamic approach to better understanding customer retention",
+     "year": 2021,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4200445891",
+     "title": "Exploring the role of service touchpoints on the path to financial, behavioral and relational customer outcomes: insights from a B2B service context",
+     "year": 2021,
+     "sim": 0.75
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4302425203",
+     "title": "Winning your customers’ minds and hearts: Disentangling the effects of lock-in and affective customer experience on retention",
+     "year": 2022,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5079923577",
+   "name": "Iguácel Melero‐Polo",
+   "institution": "Universidad de Zaragoza",
+   "fit": {
+    "a2": 0.496,
+    "a3": 0.461
+   },
+   "fit_best": 0.496,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 13,
+    "recent_papers": 6,
+    "last_author_share": 0.4,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3161499187",
+     "title": "How do firms handle variability in customer experience? A dynamic approach to better understanding customer retention",
+     "year": 2021,
+     "sim": 0.782
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4200445891",
+     "title": "Exploring the role of service touchpoints on the path to financial, behavioral and relational customer outcomes: insights from a B2B service context",
+     "year": 2021,
+     "sim": 0.75
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4302425203",
+     "title": "Winning your customers’ minds and hearts: Disentangling the effects of lock-in and affective customer experience on retention",
+     "year": 2022,
+     "sim": 0.748
+    }
+   ]
+  },
+  {
+   "id": "A5085820559",
+   "name": "Fatima Lahcen Yachou Aityassine",
+   "institution": "Al-Balqa Applied University",
+   "fit": {
+    "a2": 0.491,
+    "a3": 0.415
+   },
+   "fit_best": 0.491,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 15,
+    "last_author_share": 0.05,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2012, then none until 2022; career counted from 2022"
+   },
+   "circle": 30,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4285205212",
+     "title": "Customer satisfaction, customer delight, customer retention and customer loyalty: Borderlines and insights",
+     "year": 2022,
+     "sim": 0.774
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4320082663",
+     "title": "The Effect of Digital Marketing Strategy on Customer and Organizational Outcomes",
+     "year": 2022,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4399260446",
+     "title": "The Impact of Relationship Marketing on the Customer Loyalty",
+     "year": 2024,
+     "sim": 0.762
+    }
+   ]
+  },
+  {
+   "id": "A5036465219",
+   "name": "F. Javier Sesé",
+   "institution": "Universidad de Zaragoza",
+   "fit": {
+    "a2": 0.48,
+    "a3": 0.487
+   },
+   "fit_best": 0.487,
+   "aspects_covered": [
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 3,
+    "last_author_share": 0.92,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3134241956",
+     "title": "The Impact of Mobile App Adoption on Cross-buying: The Moderating Roles of Product Category Characteristics and Adoption Timing",
+     "year": 2021,
+     "sim": 0.754
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4281558307",
+     "title": "Quantifying the effect of status in a multi-tier loyalty program",
+     "year": 2022,
+     "sim": 0.761
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4302425203",
+     "title": "Winning your customers’ minds and hearts: Disentangling the effects of lock-in and affective customer experience on retention",
+     "year": 2022,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
+   "id": "A5126136902",
+   "name": "Arjang Attar Shoushtar",
+   "institution": "Old Dominion University",
+   "fit": {
+    "a2": 0.443
+   },
+   "fit_best": 0.443,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 3,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4214479416",
+     "title": "What drives retailer loyalty? A meta-analysis of the role of cognitive, affective, and social factors across five decades",
+     "year": 2022,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7129102091",
+     "title": "Two Essays on Customer Loyalty",
+     "year": 2025,
+     "sim": 0.693
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5043477090": null,
+  "A5100416079": null,
+  "A5101746946": null,
+  "A5073842707": null
+ },
+ "n_close": 80
+}

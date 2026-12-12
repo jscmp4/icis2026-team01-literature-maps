@@ -1,0 +1,4385 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:10:47Z",
+ "settings": {
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+ },
+ "stats": {
+  "searches": 6,
+  "papers_read": 2193,
+  "people_scored": 120,
+  "cost_usd": 0.0137,
+  "seconds": 147.6,
+  "openalex_date": "2026-12-12",
+  "from_cache": false,
+  "network_calls": 84,
+  "cache_hits": 2,
+  "openalex_budget_left_usd": 0.8051,
+  "papers_embedded_now": 2130,
+  "llm_calls": 2,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 8.51,
+   "search": 8.09,
+   "embed_part": 122.86,
+   "works_and_embed": 125.03,
+   "score": 0.05,
+   "entities": 1.71,
+   "seniority": 3.94,
+   "network": 0.23,
+   "why": 0.0
+  },
+  "before_year": 2025,
+  "eval_seconds": 147.87,
+  "pipeline_sha1": "60b0564a98"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Hate Speech Detection",
+   "query": "Automatic detection of hate speech and abusive language on social media platforms using machine learning classifiers trained on labeled posts.",
+   "papers_found": 50,
+   "n_close": 49,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 49 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "Annotation Bias",
+   "query": "Systematic bias in crowdsourced and non-expert annotations of offensive language datasets, and how annotator judgments that ignore speaker dialect and identity propagate unfairness into trained models.",
+   "papers_found": 50,
+   "n_close": 57,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 57 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "Weak Supervision",
+   "query": "Weakly supervised and label-efficient learning methods that train accurate classifiers from a small number of high-quality expert labels combined with large amounts of noisy or unlabeled data.",
+   "papers_found": 50,
+   "n_close": 42,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 42 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Contrastive Prompt Learning",
+   "query": "Contrastive learning and prompt-based learning with large language models, including pair generation and knowledge injection, to adapt pretrained models for text classification tasks.",
+   "papers_found": 50,
+   "n_close": 43,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 43 close (fit >= 0.4)"
+  },
+  {
+   "id": "a5",
+   "label": "African American English",
+   "query": "Sociolinguistic study of African American English and dialectal language variation on Twitter, including how racial dialect differences affect natural language processing systems.",
+   "papers_found": 50,
+   "n_close": 51,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 51 close (fit >= 0.4)"
+  },
+  {
+   "id": "a6",
+   "label": "LGBTQ+ Online Communities",
+   "query": "Language use and online discourse in LGBTQ+ communities on social media, including reclaimed slurs and in-group speech that is misclassified as toxic.",
+   "papers_found": 50,
+   "n_close": 37,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; 120 of their authors scored on their own 2020-2024 papers; 37 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5016317886",
+   "A5080155616",
+   "A5112644094",
+   "A5009912122",
+   "A5003371719",
+   "A5067301751",
+   "A5041956633",
+   "A5077385373",
+   "A5002048732",
+   "A5000967986"
+  ],
+  "a2": [
+   "A5003371719",
+   "A5044586461",
+   "A5048359140",
+   "A5041956633",
+   "A5016125456",
+   "A5041704286",
+   "A5047542282",
+   "A5067301751",
+   "A5000967986",
+   "A5031313032"
+  ],
+  "a3": [
+   "A5002044887",
+   "A5088795873",
+   "A5082827599",
+   "A5059273291",
+   "A5109801600",
+   "A5100676458",
+   "A5127816075",
+   "A5045152490",
+   "A5057716290",
+   "A5082444691"
+  ],
+  "a4": [
+   "A5000666025",
+   "A5041990548",
+   "A5101851065",
+   "A5102941860",
+   "A5054621636",
+   "A5030566556",
+   "A5100363220",
+   "A5012792921",
+   "A5100373451",
+   "A5046448314"
+  ],
+  "a5": [
+   "A5024974029",
+   "A5087215613",
+   "A5112421995",
+   "A5009211375",
+   "A5002709735",
+   "A5065590661",
+   "A5067702238",
+   "A5021129244",
+   "A5001387525",
+   "A5048520735"
+  ],
+  "a6": [
+   "A5049634383",
+   "A5053643424",
+   "A5002709735",
+   "A5003371719",
+   "A5000967986",
+   "A5039864091",
+   "A5031470842",
+   "A5031313032",
+   "A5068765348",
+   "A5076880940"
+  ]
+ },
+ "top_overall": [
+  "A5002709735",
+  "A5076880940",
+  "A5004398345",
+  "A5067301751",
+  "A5003371719",
+  "A5047182137",
+  "A5049634383",
+  "A5086381528",
+  "A5077385373",
+  "A5000967986",
+  "A5111452036",
+  "A5054997292",
+  "A5044586461",
+  "A5035107313",
+  "A5102924560",
+  "A5053643424",
+  "A5031313032",
+  "A5009912122",
+  "A5041513167",
+  "A5070783596"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5002709735"
+   ],
+   "covers": {
+    "a1": "A5002709735",
+    "a2": "A5002709735",
+    "a3": "A5002709735",
+    "a4": "A5002709735",
+    "a5": "A5002709735",
+    "a6": "A5002709735"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5002709735",
+    "A5076880940",
+    "A5004398345",
+    "A5000967986"
+   ],
+   "covers": {
+    "a1": "A5000967986",
+    "a2": "A5000967986",
+    "a3": "A5002709735",
+    "a4": "A5076880940",
+    "a5": "A5002709735",
+    "a6": "A5002709735"
+   },
+   "missing": [],
+   "early_pick": "A5000967986"
+  },
+  "collaborator": {
+   "members": [
+    "A5002709735"
+   ],
+   "covers": {
+    "a1": "A5002709735",
+    "a2": "A5002709735",
+    "a3": "A5002709735",
+    "a4": "A5002709735",
+    "a5": "A5002709735",
+    "a6": "A5002709735"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5002709735",
+    "A5038825611",
+    "A5049634383",
+    "A5053643424",
+    "A5065590661",
+    "A5067702238",
+    "A5068765348",
+    "A5072925582",
+    "A5089413311"
+   ],
+   "label": null
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5015128745",
+    "A5024974029",
+    "A5031313032",
+    "A5076880940",
+    "A5087215613",
+    "A5088517824",
+    "A5102992157",
+    "A5112421995"
+   ],
+   "label": null
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5054621636",
+    "A5100337987",
+    "A5100373451",
+    "A5100622590",
+    "A5101472135",
+    "A5101851065"
+   ],
+   "label": null
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5009547049",
+    "A5021827617",
+    "A5037154494",
+    "A5057716290",
+    "A5073310637",
+    "A5102941860"
+   ],
+   "label": null
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5011455956",
+    "A5045152490",
+    "A5082444691",
+    "A5082827599",
+    "A5100460272",
+    "A5100676458"
+   ],
+   "label": null
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5047182137",
+    "A5057409392",
+    "A5070783596",
+    "A5086381528",
+    "A5102924560",
+    "A5111452036"
+   ],
+   "label": null
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5003371719",
+    "A5004398345",
+    "A5041956633",
+    "A5048359140",
+    "A5054997292"
+   ],
+   "label": "Technical University of Munich"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5003324011",
+    "A5010557815",
+    "A5046448314",
+    "A5100320723",
+    "A5120314022"
+   ],
+   "label": null
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5016125456",
+    "A5041704286",
+    "A5047542282",
+    "A5058837356"
+   ],
+   "label": "University of Konstanz"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5018977183",
+    "A5025631695",
+    "A5030566556",
+    "A5100363220"
+   ],
+   "label": "Renmin University of China"
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5035107313",
+    "A5035455593",
+    "A5070850590",
+    "A5071165387"
+   ],
+   "label": "University of Vermont"
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5016317886",
+    "A5080155616",
+    "A5112644094"
+   ],
+   "label": "South Eastern University of Sri Lanka"
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5009300859",
+    "A5048495248",
+    "A5077385373"
+   ],
+   "label": null
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5007100156",
+    "A5025394983",
+    "A5041513167"
+   ],
+   "label": "McGill University"
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5001483226",
+    "A5019263367",
+    "A5059273291"
+   ],
+   "label": "Institut national de recherche en sciences et technologies du numérique"
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5109801600",
+    "A5127816075",
+    "A5127821623"
+   ],
+   "label": null
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5001387525",
+    "A5038253928",
+    "A5048520735"
+   ],
+   "label": "University of Washington"
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5009912122",
+    "A5026015679"
+   ],
+   "label": null
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5044586461",
+    "A5067301751"
+   ],
+   "label": "University of Pisa"
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5002044887",
+    "A5088795873"
+   ],
+   "label": null
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5000666025",
+    "A5041990548"
+   ],
+   "label": "Hebei University"
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5021129244",
+    "A5073144250"
+   ],
+   "label": null
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5071975256",
+    "A5078734260"
+   ],
+   "label": null
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5000967986"
+   ],
+   "label": null
+  },
+  {
+   "id": 25,
+   "members": [
+    "A5002048732"
+   ],
+   "label": null
+  },
+  {
+   "id": 26,
+   "members": [
+    "A5009211375"
+   ],
+   "label": null
+  },
+  {
+   "id": 27,
+   "members": [
+    "A5031470842"
+   ],
+   "label": null
+  },
+  {
+   "id": 28,
+   "members": [
+    "A5012792921"
+   ],
+   "label": null
+  },
+  {
+   "id": 29,
+   "members": [
+    "A5028764929"
+   ],
+   "label": null
+  },
+  {
+   "id": 30,
+   "members": [
+    "A5029581572"
+   ],
+   "label": null
+  },
+  {
+   "id": 31,
+   "members": [
+    "A5039864091"
+   ],
+   "label": null
+  },
+  {
+   "id": 32,
+   "members": [
+    "A5049031277"
+   ],
+   "label": null
+  },
+  {
+   "id": 33,
+   "members": [
+    "A5018773113"
+   ],
+   "label": null
+  },
+  {
+   "id": 34,
+   "members": [
+    "A5069884464"
+   ],
+   "label": null
+  },
+  {
+   "id": 35,
+   "members": [
+    "A5014247599"
+   ],
+   "label": null
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5000666025",
+   "A5041990548",
+   3
+  ],
+  [
+   "A5001387525",
+   "A5038253928",
+   1
+  ],
+  [
+   "A5001387525",
+   "A5048520735",
+   1
+  ],
+  [
+   "A5001483226",
+   "A5019263367",
+   22
+  ],
+  [
+   "A5001483226",
+   "A5059273291",
+   8
+  ],
+  [
+   "A5002044887",
+   "A5088795873",
+   6
+  ],
+  [
+   "A5002709735",
+   "A5049634383",
+   15
+  ],
+  [
+   "A5002709735",
+   "A5053643424",
+   2
+  ],
+  [
+   "A5002709735",
+   "A5068765348",
+   2
+  ],
+  [
+   "A5002709735",
+   "A5089413311",
+   2
+  ],
+  [
+   "A5003324011",
+   "A5010557815",
+   6
+  ],
+  [
+   "A5003324011",
+   "A5046448314",
+   11
+  ],
+  [
+   "A5003324011",
+   "A5100320723",
+   30
+  ],
+  [
+   "A5003324011",
+   "A5120314022",
+   4
+  ],
+  [
+   "A5003371719",
+   "A5004398345",
+   13
+  ],
+  [
+   "A5003371719",
+   "A5041956633",
+   3
+  ],
+  [
+   "A5003371719",
+   "A5048359140",
+   2
+  ],
+  [
+   "A5003371719",
+   "A5054997292",
+   2
+  ],
+  [
+   "A5004398345",
+   "A5041956633",
+   3
+  ],
+  [
+   "A5004398345",
+   "A5048359140",
+   2
+  ],
+  [
+   "A5004398345",
+   "A5054997292",
+   11
+  ],
+  [
+   "A5007100156",
+   "A5025394983",
+   2
+  ],
+  [
+   "A5007100156",
+   "A5041513167",
+   4
+  ],
+  [
+   "A5009300859",
+   "A5048495248",
+   2
+  ],
+  [
+   "A5009300859",
+   "A5077385373",
+   2
+  ],
+  [
+   "A5009547049",
+   "A5021827617",
+   1
+  ],
+  [
+   "A5009547049",
+   "A5037154494",
+   1
+  ],
+  [
+   "A5009547049",
+   "A5057716290",
+   1
+  ],
+  [
+   "A5009547049",
+   "A5073310637",
+   9
+  ],
+  [
+   "A5009912122",
+   "A5026015679",
+   5
+  ],
+  [
+   "A5010557815",
+   "A5046448314",
+   27
+  ],
+  [
+   "A5010557815",
+   "A5100320723",
+   27
+  ],
+  [
+   "A5010557815",
+   "A5120314022",
+   3
+  ],
+  [
+   "A5011455956",
+   "A5045152490",
+   9
+  ],
+  [
+   "A5011455956",
+   "A5082444691",
+   1
+  ],
+  [
+   "A5011455956",
+   "A5082827599",
+   2
+  ],
+  [
+   "A5011455956",
+   "A5100460272",
+   2
+  ],
+  [
+   "A5011455956",
+   "A5100676458",
+   1
+  ],
+  [
+   "A5015128745",
+   "A5031313032",
+   3
+  ],
+  [
+   "A5015128745",
+   "A5035107313",
+   1
+  ],
+  [
+   "A5015128745",
+   "A5076880940",
+   5
+  ],
+  [
+   "A5015128745",
+   "A5088517824",
+   9
+  ],
+  [
+   "A5015128745",
+   "A5102992157",
+   26
+  ],
+  [
+   "A5016125456",
+   "A5041704286",
+   3
+  ],
+  [
+   "A5016125456",
+   "A5047542282",
+   3
+  ],
+  [
+   "A5016125456",
+   "A5058837356",
+   3
+  ],
+  [
+   "A5016317886",
+   "A5080155616",
+   8
+  ],
+  [
+   "A5016317886",
+   "A5112644094",
+   9
+  ],
+  [
+   "A5018977183",
+   "A5025631695",
+   15
+  ],
+  [
+   "A5018977183",
+   "A5030566556",
+   7
+  ],
+  [
+   "A5018977183",
+   "A5100363220",
+   9
+  ],
+  [
+   "A5018977183",
+   "A5100373451",
+   1
+  ],
+  [
+   "A5019263367",
+   "A5059273291",
+   7
+  ],
+  [
+   "A5021129244",
+   "A5073144250",
+   3
+  ],
+  [
+   "A5021827617",
+   "A5025631695",
+   1
+  ],
+  [
+   "A5021827617",
+   "A5100337987",
+   2
+  ],
+  [
+   "A5021827617",
+   "A5102941860",
+   18
+  ],
+  [
+   "A5024974029",
+   "A5087215613",
+   3
+  ],
+  [
+   "A5024974029",
+   "A5112421995",
+   9
+  ],
+  [
+   "A5025394983",
+   "A5041513167",
+   2
+  ],
+  [
+   "A5025631695",
+   "A5030566556",
+   20
+  ],
+  [
+   "A5025631695",
+   "A5082444691",
+   1
+  ],
+  [
+   "A5025631695",
+   "A5100320723",
+   2
+  ],
+  [
+   "A5025631695",
+   "A5100363220",
+   18
+  ],
+  [
+   "A5030566556",
+   "A5100363220",
+   15
+  ],
+  [
+   "A5031313032",
+   "A5076880940",
+   2
+  ],
+  [
+   "A5031313032",
+   "A5088517824",
+   2
+  ],
+  [
+   "A5031313032",
+   "A5102992157",
+   2
+  ],
+  [
+   "A5035107313",
+   "A5035455593",
+   4
+  ],
+  [
+   "A5035107313",
+   "A5070850590",
+   5
+  ],
+  [
+   "A5035107313",
+   "A5071165387",
+   3
+  ],
+  [
+   "A5035455593",
+   "A5070850590",
+   15
+  ],
+  [
+   "A5035455593",
+   "A5071165387",
+   3
+  ],
+  [
+   "A5037154494",
+   "A5057716290",
+   7
+  ],
+  [
+   "A5037154494",
+   "A5073310637",
+   2
+  ],
+  [
+   "A5038253928",
+   "A5048520735",
+   1
+  ],
+  [
+   "A5038825611",
+   "A5065590661",
+   2
+  ],
+  [
+   "A5038825611",
+   "A5067702238",
+   2
+  ],
+  [
+   "A5038825611",
+   "A5072925582",
+   2
+  ],
+  [
+   "A5038825611",
+   "A5089413311",
+   2
+  ],
+  [
+   "A5041704286",
+   "A5047542282",
+   5
+  ],
+  [
+   "A5041704286",
+   "A5058837356",
+   24
+  ],
+  [
+   "A5044586461",
+   "A5067301751",
+   9
+  ],
+  [
+   "A5045152490",
+   "A5082444691",
+   1
+  ],
+  [
+   "A5045152490",
+   "A5082827599",
+   2
+  ],
+  [
+   "A5045152490",
+   "A5100460272",
+   2
+  ],
+  [
+   "A5045152490",
+   "A5100676458",
+   1
+  ],
+  [
+   "A5046448314",
+   "A5100320723",
+   192
+  ],
+  [
+   "A5046448314",
+   "A5120314022",
+   10
+  ],
+  [
+   "A5047182137",
+   "A5086381528",
+   8
+  ],
+  [
+   "A5047182137",
+   "A5102924560",
+   25
+  ],
+  [
+   "A5047182137",
+   "A5111452036",
+   17
+  ],
+  [
+   "A5047542282",
+   "A5058837356",
+   5
+  ],
+  [
+   "A5048359140",
+   "A5054997292",
+   2
+  ],
+  [
+   "A5048495248",
+   "A5077385373",
+   8
+  ],
+  [
+   "A5049634383",
+   "A5053643424",
+   3
+  ],
+  [
+   "A5049634383",
+   "A5068765348",
+   2
+  ],
+  [
+   "A5053643424",
+   "A5068765348",
+   1
+  ],
+  [
+   "A5053643424",
+   "A5076880940",
+   1
+  ],
+  [
+   "A5054621636",
+   "A5100337987",
+   2
+  ],
+  [
+   "A5054621636",
+   "A5100373451",
+   25
+  ],
+  [
+   "A5054621636",
+   "A5100622590",
+   1
+  ],
+  [
+   "A5054621636",
+   "A5101472135",
+   1
+  ],
+  [
+   "A5054621636",
+   "A5101851065",
+   14
+  ],
+  [
+   "A5057409392",
+   "A5070783596",
+   6
+  ],
+  [
+   "A5057716290",
+   "A5073310637",
+   2
+  ],
+  [
+   "A5065590661",
+   "A5067702238",
+   2
+  ],
+  [
+   "A5065590661",
+   "A5072925582",
+   3
+  ],
+  [
+   "A5065590661",
+   "A5089413311",
+   6
+  ],
+  [
+   "A5067702238",
+   "A5072925582",
+   2
+  ],
+  [
+   "A5067702238",
+   "A5089413311",
+   2
+  ],
+  [
+   "A5070783596",
+   "A5102924560",
+   1
+  ],
+  [
+   "A5070783596",
+   "A5111452036",
+   2
+  ],
+  [
+   "A5070850590",
+   "A5071165387",
+   3
+  ],
+  [
+   "A5071975256",
+   "A5078734260",
+   4
+  ],
+  [
+   "A5072925582",
+   "A5089413311",
+   6
+  ],
+  [
+   "A5073310637",
+   "A5076880940",
+   1
+  ],
+  [
+   "A5076880940",
+   "A5088517824",
+   9
+  ],
+  [
+   "A5076880940",
+   "A5102992157",
+   18
+  ],
+  [
+   "A5080155616",
+   "A5112644094",
+   8
+  ],
+  [
+   "A5082444691",
+   "A5082827599",
+   1
+  ],
+  [
+   "A5082444691",
+   "A5100460272",
+   1
+  ],
+  [
+   "A5082444691",
+   "A5100676458",
+   1
+  ],
+  [
+   "A5082827599",
+   "A5100460272",
+   3
+  ],
+  [
+   "A5082827599",
+   "A5100676458",
+   1
+  ],
+  [
+   "A5086381528",
+   "A5102924560",
+   9
+  ],
+  [
+   "A5086381528",
+   "A5111452036",
+   7
+  ],
+  [
+   "A5087215613",
+   "A5088517824",
+   10
+  ],
+  [
+   "A5087215613",
+   "A5112421995",
+   5
+  ],
+  [
+   "A5088517824",
+   "A5102992157",
+   28
+  ],
+  [
+   "A5100320723",
+   "A5120314022",
+   10
+  ],
+  [
+   "A5100337987",
+   "A5100373451",
+   13
+  ],
+  [
+   "A5100337987",
+   "A5100622590",
+   3
+  ],
+  [
+   "A5100337987",
+   "A5101472135",
+   4
+  ],
+  [
+   "A5100337987",
+   "A5101851065",
+   6
+  ],
+  [
+   "A5100373451",
+   "A5100622590",
+   8
+  ],
+  [
+   "A5100373451",
+   "A5101472135",
+   6
+  ],
+  [
+   "A5100373451",
+   "A5101851065",
+   31
+  ],
+  [
+   "A5100460272",
+   "A5100676458",
+   7
+  ],
+  [
+   "A5100622590",
+   "A5101472135",
+   2
+  ],
+  [
+   "A5100622590",
+   "A5101851065",
+   8
+  ],
+  [
+   "A5101472135",
+   "A5101851065",
+   3
+  ],
+  [
+   "A5102924560",
+   "A5111452036",
+   19
+  ],
+  [
+   "A5109801600",
+   "A5127816075",
+   1
+  ],
+  [
+   "A5109801600",
+   "A5127821623",
+   2
+  ],
+  [
+   "A5127816075",
+   "A5127821623",
+   1
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5003371719",
+   "name": "Maximilian Wich",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a1": 0.944,
+    "a2": 1.0,
+    "a5": 0.525,
+    "a6": 0.672
+   },
+   "fit_best": 1.0,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a6",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 5,
+    "last_author_share": 0.12,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3212536292",
+     "title": "Investigating Annotator Bias in Abusive Language Datasets",
+     "year": 2021,
+     "sim": 0.896
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3101905815",
+     "title": "Investigating Annotator Bias with a Graph-Based Approach",
+     "year": 2020,
+     "sim": 0.875
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W7160727768",
+     "title": "Assessing the Extent and Types of Hate Speech in Fringe Communities",
+     "year": 2023,
+     "sim": 0.806
+    }
+   ]
+  },
+  {
+   "id": "A5016317886",
+   "name": "H. M. M. Naleer",
+   "institution": "South Eastern University of Sri Lanka",
+   "fit": {
+    "a1": 1.0,
+    "a2": 0.588
+   },
+   "fit_best": 1.0,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 10,
+    "last_author_share": 1.0,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4297311598",
+     "title": "Automatic Detection of Online Hate Speech Against Women Using Voting Classifier",
+     "year": 2022,
+     "sim": 0.902
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4297311574",
+     "title": "Performance Comparison of Machine Learning and Deep Learning Algorithms in Detecting Online Hate Speech",
+     "year": 2022,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4200316630",
+     "title": "Detecting Hate Speech through Machine Learning",
+     "year": 2021,
+     "sim": 0.891
+    }
+   ]
+  },
+  {
+   "id": "A5080155616",
+   "name": "Uzzal Sharma",
+   "institution": "Central Muga Eri Research and Training Institute",
+   "fit": {
+    "a1": 1.0,
+    "a2": 0.588
+   },
+   "fit_best": 1.0,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 24,
+    "last_author_share": 0.63,
+    "supervises": 8,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4297311598",
+     "title": "Automatic Detection of Online Hate Speech Against Women Using Voting Classifier",
+     "year": 2022,
+     "sim": 0.902
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4297311574",
+     "title": "Performance Comparison of Machine Learning and Deep Learning Algorithms in Detecting Online Hate Speech",
+     "year": 2022,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4200316630",
+     "title": "Detecting Hate Speech through Machine Learning",
+     "year": 2021,
+     "sim": 0.891
+    }
+   ]
+  },
+  {
+   "id": "A5112644094",
+   "name": "F. H. A. Shibly",
+   "institution": "South Eastern University of Sri Lanka",
+   "fit": {
+    "a1": 1.0,
+    "a2": 0.588
+   },
+   "fit_best": 1.0,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 6,
+    "last_author_share": 0.35,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4297311598",
+     "title": "Automatic Detection of Online Hate Speech Against Women Using Voting Classifier",
+     "year": 2022,
+     "sim": 0.902
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4297311574",
+     "title": "Performance Comparison of Machine Learning and Deep Learning Algorithms in Detecting Online Hate Speech",
+     "year": 2022,
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4200316630",
+     "title": "Detecting Hate Speech through Machine Learning",
+     "year": 2021,
+     "sim": 0.891
+    }
+   ]
+  },
+  {
+   "id": "A5009912122",
+   "name": "Safa Alsafari",
+   "institution": "University of Jeddah",
+   "fit": {
+    "a1": 0.972,
+    "a2": 0.643,
+    "a3": 0.499,
+    "a6": 0.417
+   },
+   "fit_best": 0.972,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a3",
+    "a6"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3162322285",
+     "title": "Ensemble-based Semi-Supervised Learning for Hate Speech Detection",
+     "year": 2021,
+     "sim": 0.878
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3209074625",
+     "title": "Semi-Supervised Self-Training of Hate and Offensive Speech from Social Media",
+     "year": 2021,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4206166506",
+     "title": "Semi-Supervised Self-Learning for Arabic Hate Speech Detection",
+     "year": 2021,
+     "sim": 0.743
+    }
+   ]
+  },
+  {
+   "id": "A5044586461",
+   "name": "Elisa Leonardelli",
+   "institution": "University of Pisa",
+   "fit": {
+    "a1": 0.788,
+    "a2": 0.95,
+    "a5": 0.574,
+    "a6": 0.51
+   },
+   "fit_best": 0.95,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5",
+    "a6"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 11,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3204854750",
+     "title": "Agreeing to Disagree: Annotating Offensive Language Datasets with Annotators’ Disagreement",
+     "year": 2021,
+     "sim": 0.889
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4402670139",
+     "title": "Don’t Augment, Rewrite? Assessing Abusive Language Detection with Synthetic Data",
+     "year": 2024,
+     "sim": 0.849
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4386566656",
+     "title": "Why Don’t You Do It Right? Analysing Annotators’ Disagreement in Subjective Tasks",
+     "year": 2023,
+     "sim": 0.785
+    }
+   ]
+  },
+  {
+   "id": "A5002044887",
+   "name": "Bert Huang",
+   "institution": "Tufts University",
+   "fit": {
+    "a3": 0.945
+   },
+   "fit_best": 0.945,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 2,
+    "last_author_share": 0.83,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4225899850",
+     "title": "Data Consistency for Weakly Supervised Learning",
+     "year": 2022,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3185104690",
+     "title": "Constrained Labeling for Weakly Supervised Learning",
+     "year": 2020,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4404212699",
+     "title": "Weakly supervised label learning flows",
+     "year": 2024,
+     "sim": 0.849
+    }
+   ]
+  },
+  {
+   "id": "A5088795873",
+   "name": "Chidubem Arachie",
+   "institution": "Google (United States)",
+   "fit": {
+    "a3": 0.945
+   },
+   "fit_best": 0.945,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4225899850",
+     "title": "Data Consistency for Weakly Supervised Learning",
+     "year": 2022,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3185104690",
+     "title": "Constrained Labeling for Weakly Supervised Learning",
+     "year": 2020,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4404212699",
+     "title": "Weakly supervised label learning flows",
+     "year": 2024,
+     "sim": 0.849
+    }
+   ]
+  },
+  {
+   "id": "A5048359140",
+   "name": "Christian Widmer",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a1": 0.708,
+    "a2": 0.932,
+    "a5": 0.414
+   },
+   "fit_best": 0.932,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1995, then none until 2007; career counted from 2007; no papers 2022-2024"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3212536292",
+     "title": "Investigating Annotator Bias in Abusive Language Datasets",
+     "year": 2021,
+     "sim": 0.896
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3210959241",
+     "title": "End-to-End Annotator Bias Approximation on Crowdsourced Single-Label Sentiment Analysis",
+     "year": 2021,
+     "sim": 0.717
+    }
+   ]
+  },
+  {
+   "id": "A5041956633",
+   "name": "Hala Al Kuwatly",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a1": 0.867,
+    "a2": 0.919,
+    "a6": 0.419
+   },
+   "fit_best": 0.919,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a6"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3102641573",
+     "title": "Identifying and Measuring Annotator Bias Based on Annotators’ Demographic Characteristics",
+     "year": 2020,
+     "sim": 0.874
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3101905815",
+     "title": "Investigating Annotator Bias with a Graph-Based Approach",
+     "year": 2020,
+     "sim": 0.875
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W3186955206",
+     "title": "Bias and comparison framework for abusive language datasets",
+     "year": 2021,
+     "sim": 0.736
+    }
+   ]
+  },
+  {
+   "id": "A5067301751",
+   "name": "Sara Tonelli",
+   "institution": "University of Pisa",
+   "fit": {
+    "a1": 0.919,
+    "a2": 0.897,
+    "a4": 0.422,
+    "a5": 0.581,
+    "a6": 0.585
+   },
+   "fit_best": 0.919,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a6",
+    "a5",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 25,
+    "last_author_share": 0.67,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4287888706",
+     "title": "Features or Spurious Artifacts? Data-centric Baselines for Fair and Robust Hate Speech Detection",
+     "year": 2022,
+     "sim": 0.867
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4386566656",
+     "title": "Why Don’t You Do It Right? Analysing Annotators’ Disagreement in Subjective Tasks",
+     "year": 2023,
+     "sim": 0.87
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4311783867",
+     "title": "Addressing religious hate online: from taxonomy creation to automated detection",
+     "year": 2022,
+     "sim": 0.79
+    }
+   ]
+  },
+  {
+   "id": "A5016125456",
+   "name": "David Krieger",
+   "institution": "University of Konstanz",
+   "fit": {
+    "a1": 0.518,
+    "a2": 0.917,
+    "a5": 0.443
+   },
+   "fit_best": 0.917,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4394049367",
+     "title": "Towards A Reliable Ground-Truth For Biased Language Detection",
+     "year": 2021,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4200373081",
+     "title": "Towards A Reliable Ground-Truth For Biased Language Detection",
+     "year": 2021,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4200634145",
+     "title": "Towards A Reliable Ground-Truth For Biased Language Detection",
+     "year": 2021,
+     "sim": 0.734
+    }
+   ]
+  },
+  {
+   "id": "A5041704286",
+   "name": "Timo Spinde",
+   "institution": "National Institute of Informatics",
+   "fit": {
+    "a1": 0.524,
+    "a2": 0.917,
+    "a5": 0.517
+   },
+   "fit_best": 0.917,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 10,
+    "last_author_share": 0.14,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4394049367",
+     "title": "Towards A Reliable Ground-Truth For Biased Language Detection",
+     "year": 2021,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4281492236",
+     "title": "A domain-adaptive pre-training approach for language bias detection in news",
+     "year": 2022,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4205331174",
+     "title": "An Interdisciplinary Approach for the Automated Detection and Visualization of Media Bias in News Articles",
+     "year": 2021,
+     "sim": 0.751
+    }
+   ]
+  },
+  {
+   "id": "A5047542282",
+   "name": "Manuel Plank",
+   "institution": "University of Konstanz",
+   "fit": {
+    "a1": 0.519,
+    "a2": 0.917,
+    "a5": 0.443
+   },
+   "fit_best": 0.917,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 9,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4394049367",
+     "title": "Towards A Reliable Ground-Truth For Biased Language Detection",
+     "year": 2021,
+     "sim": 0.862
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4200373081",
+     "title": "Towards A Reliable Ground-Truth For Biased Language Detection",
+     "year": 2021,
+     "sim": 0.76
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4226194870",
+     "title": "Towards A Reliable Ground-Truth For Biased Language Detection",
+     "year": 2021,
+     "sim": 0.734
+    }
+   ]
+  },
+  {
+   "id": "A5000666025",
+   "name": "Ning Ran",
+   "institution": "Hebei University",
+   "fit": {
+    "a3": 0.434,
+    "a4": 0.907
+   },
+   "fit_best": 0.907,
+   "aspects_covered": [
+    "a4",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 12,
+    "last_author_share": 0.36,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 21,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4400156412",
+     "title": "Contrastive learning based on linguistic knowledge and adaptive augmentation for text classification",
+     "year": 2024,
+     "sim": 0.886
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4399914009",
+     "title": "Fine-grained and coarse-grained contrastive learning for text classification",
+     "year": 2024,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4402769725",
+     "title": "Contrastive Knowledge Distillation with Dynamic Prompting for Aspect Sentiment Quad Prediction",
+     "year": 2024,
+     "sim": 0.779
+    }
+   ]
+  },
+  {
+   "id": "A5041990548",
+   "name": "Shaokang Zhang",
+   "institution": "Hebei University",
+   "fit": {
+    "a3": 0.494,
+    "a4": 0.907
+   },
+   "fit_best": 0.907,
+   "aspects_covered": [
+    "a4",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 11,
+    "last_author_share": 0.05,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 21,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4400156412",
+     "title": "Contrastive learning based on linguistic knowledge and adaptive augmentation for text classification",
+     "year": 2024,
+     "sim": 0.886
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4399914009",
+     "title": "Fine-grained and coarse-grained contrastive learning for text classification",
+     "year": 2024,
+     "sim": 0.767
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4402769725",
+     "title": "Contrastive Knowledge Distillation with Dynamic Prompting for Aspect Sentiment Quad Prediction",
+     "year": 2024,
+     "sim": 0.779
+    }
+   ]
+  },
+  {
+   "id": "A5077385373",
+   "name": "Nikiforos Pittaras",
+   "institution": "UL Research Institutes",
+   "fit": {
+    "a1": 0.851,
+    "a2": 0.495,
+    "a3": 0.535,
+    "a4": 0.609,
+    "a5": 0.436
+   },
+   "fit_best": 0.851,
+   "aspects_covered": [
+    "a1",
+    "a4",
+    "a3",
+    "a2",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 7,
+    "last_author_share": 0.31,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4321851879",
+     "title": "A study of text representations in Hate Speech Detection",
+     "year": 2021,
+     "sim": 0.875
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3015607244",
+     "title": "Text classification with semantically enriched word embeddings",
+     "year": 2020,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4320491077",
+     "title": "Content-based and Knowledge-enriched Representations for Classification Across Modalities: A Survey",
+     "year": 2023,
+     "sim": 0.782
+    }
+   ]
+  },
+  {
+   "id": "A5000967986",
+   "name": "Aida Mostafazadeh Davani",
+   "institution": "Google (United States)",
+   "fit": {
+    "a1": 0.799,
+    "a2": 0.842,
+    "a5": 0.585,
+    "a6": 0.657
+   },
+   "fit_best": 0.842,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a6",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 14,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 24,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3034282334",
+     "title": "Contextualizing Hate Speech Classifiers with Post-hoc Explanation",
+     "year": 2020,
+     "sim": 0.846
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4205216562",
+     "title": "Introducing the Gab Hate Corpus: defining and applying hate-based rhetoric to social media posts at scale",
+     "year": 2022,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4328051875",
+     "title": "Hate Speech Classifiers Learn Normative Social Stereotypes",
+     "year": 2023,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5002048732",
+   "name": "Tapan Kumar Das",
+   "institution": "Vellore Institute of Technology University",
+   "fit": {
+    "a1": 0.842,
+    "a2": 0.402,
+    "a6": 0.435
+   },
+   "fit_best": 0.842,
+   "aspects_covered": [
+    "a1",
+    "a6",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 19,
+    "last_author_share": 0.36,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 25,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3200170420",
+     "title": "Automatic Hate Speech Detection in English-Odia Code Mixed Social Media Data Using Machine Learning Techniques",
+     "year": 2021,
+     "sim": 0.858
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W3098252703",
+     "title": "A Framework for Hate Speech Detection Using Deep Convolutional Neural Network",
+     "year": 2020,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4206716170",
+     "title": "Identifying Cyberbullying Post on Social Networking Platform Using Machine Learning Technique",
+     "year": 2022,
+     "sim": 0.724
+    }
+   ]
+  },
+  {
+   "id": "A5101851065",
+   "name": "Minghui Qiu",
+   "institution": "Guangzhou College of Commerce",
+   "fit": {
+    "a3": 0.435,
+    "a4": 0.839
+   },
+   "fit_best": 0.839,
+   "aspects_covered": [
+    "a4",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 23,
+    "last_author_share": 0.03,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2004, then none until 2010; career counted from 2010"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4385573618",
+     "title": "Towards Unified Prompt Tuning for Few-shot Text Classification",
+     "year": 2022,
+     "sim": 0.851
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4287778665",
+     "title": "SueNes: A Weakly Supervised Approach to Evaluating Single-Document Summarization via Negative Sampling",
+     "year": 2022,
+     "sim": 0.744
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4375869196",
+     "title": "Prompt-Distiller: Few-Shot Knowledge Distillation for Prompt-Based Language Learners with Dual Contrastive Learning",
+     "year": 2023,
+     "sim": 0.838
+    }
+   ]
+  },
+  {
+   "id": "A5049634383",
+   "name": "Kristina Lerman",
+   "institution": "University of Southern California",
+   "fit": {
+    "a1": 0.575,
+    "a2": 0.697,
+    "a4": 0.423,
+    "a5": 0.579,
+    "a6": 0.834
+   },
+   "fit_best": 0.834,
+   "aspects_covered": [
+    "a6",
+    "a2",
+    "a5",
+    "a1",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 34,
+    "recent_papers": 30,
+    "last_author_share": 0.5,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a6",
+     "work_id": "W4403681490",
+     "title": "Harmful Speech Detection by Language Models Exhibits Gender-Queer Dialect Bias",
+     "year": 2024,
+     "sim": 0.896
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4396786687",
+     "title": "Large Language Models Reveal Information Operation Goals, Tactics, and Narrative Frames",
+     "year": 2024,
+     "sim": 0.81
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4388092566",
+     "title": "Affective Polarization and Dynamics of Information Spread in Online Networks",
+     "year": 2024,
+     "sim": 0.754
+    }
+   ]
+  },
+  {
+   "id": "A5053643424",
+   "name": "Rebecca Dorn",
+   "institution": "University of Southern California",
+   "fit": {
+    "a1": 0.547,
+    "a2": 0.635,
+    "a5": 0.617,
+    "a6": 0.827
+   },
+   "fit_best": 0.827,
+   "aspects_covered": [
+    "a6",
+    "a2",
+    "a5",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a6",
+     "work_id": "W4403681490",
+     "title": "Harmful Speech Detection by Language Models Exhibits Gender-Queer Dialect Bias",
+     "year": 2024,
+     "sim": 0.896
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4404782505",
+     "title": "Community-Cross-Instruct: Unsupervised Instruction Generation for Aligning Large Language Models to Online Communities",
+     "year": 2024,
+     "sim": 0.771
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4404782784",
+     "title": "OATH-Frames: Characterizing Online Attitudes Towards Homelessness with LLM Assistants",
+     "year": 2024,
+     "sim": 0.75
+    }
+   ]
+  },
+  {
+   "id": "A5102941860",
+   "name": "Canwen Xu",
+   "institution": "University of Waterloo",
+   "fit": {
+    "a2": 0.569,
+    "a3": 0.587,
+    "a4": 0.819,
+    "a5": 0.482
+   },
+   "fit_best": 0.819,
+   "aspects_covered": [
+    "a4",
+    "a3",
+    "a2",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 17,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2010-2011, then none until 2019; career counted from 2019"
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4401044137",
+     "title": "Automatic Pair Construction for Contrastive Post-training",
+     "year": 2024,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4287887247",
+     "title": "Automatic Multi-Label Prompting: Simple and Interpretable Few-Shot Classification",
+     "year": 2022,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4225929875",
+     "title": "Leashing the Inner Demons: Self-Detoxification for Language Models",
+     "year": 2022,
+     "sim": 0.789
+    }
+   ]
+  },
+  {
+   "id": "A5082827599",
+   "name": "Wendi Ren",
+   "institution": "Chinese University of Hong Kong, Shenzhen",
+   "fit": {
+    "a3": 0.81,
+    "a4": 0.571
+   },
+   "fit_best": 0.81,
+   "aspects_covered": [
+    "a3",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3092571094",
+     "title": "Denoising Multi-Source Weak Supervision for Neural Text Classification",
+     "year": 2020,
+     "sim": 0.871
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3172399575",
+     "title": "Fine-Tuning Pre-trained Language Model with Weak Supervision: A Contrastive-Regularized Self-Training Approach",
+     "year": 2021,
+     "sim": 0.795
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4220951451",
+     "title": "Rule-Enhanced Active Learning for Semi-Automated Weak Supervision",
+     "year": 2022,
+     "sim": 0.795
+    }
+   ]
+  },
+  {
+   "id": "A5054621636",
+   "name": "Jun Huang",
+   "institution": "Alibaba Group (China)",
+   "fit": {
+    "a4": 0.809
+   },
+   "fit_best": 0.809,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1984,
+    "career_years": 40,
+    "recent_papers": 18,
+    "last_author_share": 0.5,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4375869196",
+     "title": "Prompt-Distiller: Few-Shot Knowledge Distillation for Prompt-Based Language Learners with Dual Contrastive Learning",
+     "year": 2023,
+     "sim": 0.838
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3213415226",
+     "title": "TransPrompt: Towards an Automatic Transferable Prompting Framework for Few-shot Text Classification",
+     "year": 2021,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4372342708",
+     "title": "Boosting Prompt-Based Few-Shot Learners Through Out-of-Domain Knowledge Distillation",
+     "year": 2023,
+     "sim": 0.814
+    }
+   ]
+  },
+  {
+   "id": "A5031313032",
+   "name": "Laura Vianna",
+   "institution": "Princeton University",
+   "fit": {
+    "a1": 0.569,
+    "a2": 0.803,
+    "a5": 0.551,
+    "a6": 0.629
+   },
+   "fit_best": 0.803,
+   "aspects_covered": [
+    "a2",
+    "a6",
+    "a1",
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4226092640",
+     "title": "Annotators with Attitudes: How Annotator Beliefs And Identities Bias Toxic Language Detection",
+     "year": 2021,
+     "sim": 0.85
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4389520435",
+     "title": "Beyond Denouncing Hate: Strategies for Countering Implied Biases and Stereotypes in Language",
+     "year": 2023,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3212327893",
+     "title": "Annotators with Attitudes: How Annotator Beliefs And Identities Bias Toxic Language Detection",
+     "year": 2022,
+     "sim": 0.771
+    }
+   ]
+  },
+  {
+   "id": "A5054997292",
+   "name": "Gerhard Hagerer",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a1": 0.641,
+    "a2": 0.801,
+    "a3": 0.448,
+    "a4": 0.474,
+    "a5": 0.464
+   },
+   "fit_best": 0.801,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a4",
+    "a5",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3212536292",
+     "title": "Investigating Annotator Bias in Abusive Language Datasets",
+     "year": 2021,
+     "sim": 0.896
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3176758015",
+     "title": "Classification of Consumer Belief Statements From Social Media",
+     "year": 2021,
+     "sim": 0.721
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3028826537",
+     "title": "An Evaluation of Progressive Neural Networksfor Transfer Learning in Natural Language Processing",
+     "year": 2020,
+     "sim": 0.788
+    }
+   ]
+  },
+  {
+   "id": "A5030566556",
+   "name": "Tianyi Tang",
+   "institution": "Agency for Science, Technology and Research",
+   "fit": {
+    "a3": 0.423,
+    "a4": 0.798,
+    "a5": 0.465
+   },
+   "fit_best": 0.798,
+   "aspects_covered": [
+    "a4",
+    "a5",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 20,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4229005744",
+     "title": "Learning to Transfer Prompts for Text Generation",
+     "year": 2022,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4402667009",
+     "title": "LLMBox: A Comprehensive Library for Large Language Models",
+     "year": 2024,
+     "sim": 0.753
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4385570792",
+     "title": "MVP: Multi-task Supervised Pre-training for Natural Language Generation",
+     "year": 2023,
+     "sim": 0.749
+    }
+   ]
+  },
+  {
+   "id": "A5100363220",
+   "name": "Junyi Li",
+   "institution": "Renmin University of China",
+   "fit": {
+    "a1": 0.496,
+    "a2": 0.561,
+    "a3": 0.418,
+    "a4": 0.798
+   },
+   "fit_best": 0.798,
+   "aspects_covered": [
+    "a4",
+    "a2",
+    "a1",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 18,
+    "last_author_share": 0.04,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4229005744",
+     "title": "Learning to Transfer Prompts for Text Generation",
+     "year": 2022,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3146026705",
+     "title": "Lee@HASOC2020: ALBERT-based Max Ensemble with Self-training for Identifying Hate Speech and Offensive Content in Indo-European Languages.",
+     "year": 2020,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385570792",
+     "title": "MVP: Multi-task Supervised Pre-training for Natural Language Generation",
+     "year": 2023,
+     "sim": 0.673
+    }
+   ]
+  },
+  {
+   "id": "A5041513167",
+   "name": "Derek A. Ruths",
+   "institution": "McGill University",
+   "fit": {
+    "a1": 0.793,
+    "a2": 0.614,
+    "a5": 0.483,
+    "a6": 0.596
+   },
+   "fit_best": 0.793,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a6",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 15,
+    "last_author_share": 0.8,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 14,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4287887319",
+     "title": "Enriching Abusive Language Detection with Community Context",
+     "year": 2022,
+     "sim": 0.835
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3153628376",
+     "title": "“Are you kidding me?”: Detecting Unpalatable Questions on Reddit",
+     "year": 2021,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4322421454",
+     "title": "Is hate speech detection the solution the world wants?",
+     "year": 2023,
+     "sim": 0.718
+    }
+   ]
+  },
+  {
+   "id": "A5004398345",
+   "name": "Georg Groh",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a1": 0.782,
+    "a2": 0.66,
+    "a3": 0.406,
+    "a4": 0.54,
+    "a5": 0.549,
+    "a6": 0.548
+   },
+   "fit_best": 0.782,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a5",
+    "a6",
+    "a4",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 30,
+    "last_author_share": 0.73,
+    "supervises": 11,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4226268180",
+     "title": "Mediale Hasssprache und technologische Entscheidbarkeit: Zur ethischen Bedeutung subjektiv-perzeptiver Datenannotationen in der Hate Speech Detection",
+     "year": 2022,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4404987852",
+     "title": "Profiling Bias in LLMs: Stereotype Dimensions in Contextual Word Embeddings",
+     "year": 2024,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4323655724",
+     "title": "ChatGPT for good? On opportunities and challenges of large language models for education",
+     "year": 2023,
+     "sim": 0.758
+    }
+   ]
+  },
+  {
+   "id": "A5002709735",
+   "name": "Fred Morstatter",
+   "institution": "University of Southern California",
+   "fit": {
+    "a1": 0.65,
+    "a2": 0.772,
+    "a3": 0.514,
+    "a4": 0.462,
+    "a5": 0.665,
+    "a6": 0.726
+   },
+   "fit_best": 0.772,
+   "aspects_covered": [
+    "a2",
+    "a6",
+    "a5",
+    "a1",
+    "a3",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 30,
+    "last_author_share": 0.37,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4387687112",
+     "title": "\"Im not Racist but...\": Discovering Bias in the Internal Knowledge of Large Language Models",
+     "year": 2023,
+     "sim": 0.832
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4403681490",
+     "title": "Harmful Speech Detection by Language Models Exhibits Gender-Queer Dialect Bias",
+     "year": 2024,
+     "sim": 0.896
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4388161840",
+     "title": "The Unequal Opportunities of Large Language Models: Examining Demographic Biases in Job Recommendations by ChatGPT and LLaMA",
+     "year": 2023,
+     "sim": 0.783
+    }
+   ]
+  },
+  {
+   "id": "A5059273291",
+   "name": "Vivien Cabannes",
+   "institution": "Meta (United States)",
+   "fit": {
+    "a3": 0.765
+   },
+   "fit_best": 0.765,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 21,
+    "last_author_share": 0.09,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3126328176",
+     "title": "Disambiguation of weak supervision with exponential convergence rates",
+     "year": 2021,
+     "sim": 0.825
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4287073384",
+     "title": "Disambiguation of Weak Supervision leading to Exponential Convergence rates",
+     "year": 2021,
+     "sim": 0.822
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7151598529",
+     "title": "From weakly supervised learning to active labeling",
+     "year": 2022,
+     "sim": 0.811
+    }
+   ]
+  },
+  {
+   "id": "A5024974029",
+   "name": "Alexander Johnson",
+   "institution": "University of California, Los Angeles",
+   "fit": {
+    "a2": 0.443,
+    "a5": 0.755
+   },
+   "fit_best": 0.755,
+   "aspects_covered": [
+    "a5",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 10,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4375869264",
+     "title": "Leveraging Multiple Sources in Automatic African American English Dialect Detection for Adults and Children",
+     "year": 2023,
+     "sim": 0.842
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4396231630",
+     "title": "An exploratory study on dialect density estimation for children and adult's African American English",
+     "year": 2024,
+     "sim": 0.737
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4297841688",
+     "title": "Automatic Dialect Density Estimation for African American English",
+     "year": 2022,
+     "sim": 0.795
+    }
+   ]
+  },
+  {
+   "id": "A5087215613",
+   "name": "Mari Ostendorf",
+   "institution": "SRI International",
+   "fit": {
+    "a2": 0.465,
+    "a4": 0.602,
+    "a5": 0.755
+   },
+   "fit_best": 0.755,
+   "aspects_covered": [
+    "a5",
+    "a4",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1988,
+    "career_years": 36,
+    "recent_papers": 23,
+    "last_author_share": 0.47,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4375869264",
+     "title": "Leveraging Multiple Sources in Automatic African American English Dialect Detection for Adults and Children",
+     "year": 2023,
+     "sim": 0.842
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4385570594",
+     "title": "One Embedder, Any Task: Instruction-Finetuned Text Embeddings",
+     "year": 2023,
+     "sim": 0.792
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3166387577",
+     "title": "Assessing the Use of Prosody in Constituency Parsing of Imperfect Transcripts",
+     "year": 2021,
+     "sim": 0.747
+    }
+   ]
+  },
+  {
+   "id": "A5112421995",
+   "name": "Abeer A. Alwan",
+   "institution": "University of California, Los Angeles",
+   "fit": {
+    "a2": 0.443,
+    "a3": 0.452,
+    "a5": 0.754
+   },
+   "fit_best": 0.754,
+   "aspects_covered": [
+    "a5",
+    "a3",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1985,
+    "career_years": 39,
+    "recent_papers": 30,
+    "last_author_share": 0.87,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1958, then none until 1985; career counted from 1985"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4375869264",
+     "title": "Leveraging Multiple Sources in Automatic African American English Dialect Detection for Adults and Children",
+     "year": 2023,
+     "sim": 0.842
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4283704665",
+     "title": "Unsupervised Instance Discriminative Learning for Depression Detection from Speech Signals",
+     "year": 2022,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4396231630",
+     "title": "An exploratory study on dialect density estimation for children and adult's African American English",
+     "year": 2024,
+     "sim": 0.737
+    }
+   ]
+  },
+  {
+   "id": "A5109801600",
+   "name": "Clayton D. Scott",
+   "institution": "Northwestern University",
+   "fit": {
+    "a3": 0.746
+   },
+   "fit_best": 0.746,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 16,
+    "last_author_share": 0.57,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4415795704",
+     "title": "Label Noise: Ignorance Is Bliss",
+     "year": 2024,
+     "sim": 0.826
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7133232116",
+     "title": "Learning from Label Proportions by Learning with Label Noise",
+     "year": 2022,
+     "sim": 0.813
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3104799891",
+     "title": "Learning from Label Proportions: A Mutual Contamination Framework",
+     "year": 2020,
+     "sim": 0.798
+    }
+   ]
+  },
+  {
+   "id": "A5076880940",
+   "name": "Swabha Swayamdipta",
+   "institution": "University of Southern California",
+   "fit": {
+    "a1": 0.632,
+    "a2": 0.744,
+    "a3": 0.45,
+    "a4": 0.579,
+    "a5": 0.594,
+    "a6": 0.609
+   },
+   "fit_best": 0.744,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a6",
+    "a5",
+    "a4",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 26,
+    "last_author_share": 0.37,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3212327893",
+     "title": "Annotators with Attitudes: How Annotator Beliefs And Identities Bias Toxic Language Detection",
+     "year": 2022,
+     "sim": 0.824
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3155742828",
+     "title": "Challenges in Automated Debiasing for Toxic Language Detection",
+     "year": 2021,
+     "sim": 0.827
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W4404782784",
+     "title": "OATH-Frames: Characterizing Online Attitudes Towards Homelessness with LLM Assistants",
+     "year": 2024,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5009211375",
+   "name": "Axel Bohmann",
+   "institution": "University of Freiburg",
+   "fit": {
+    "a5": 0.739
+   },
+   "fit_best": 0.739,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 7,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 26,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4389966261",
+     "title": "Diatopic variation in digital space: What Twitter can tell us about Texis English dialect areas",
+     "year": 2023,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3099853061",
+     "title": "Situating Twitter Discourse in Relation to Spoken and Written Texts",
+     "year": 2020,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4377942325",
+     "title": "Paula Rautionaho, Hanna Parviainen, Mark Kaunisto and Arja Nurmi (eds.), Social and regional variation in World Englishes: Local and global perspectives (Routledge Studies in Sociolinguistics). New York and London: Routledge, 2023. Pp. xiii + 219. ISBN 9781032130361.",
+     "year": 2023,
+     "sim": 0.794
+    }
+   ]
+  },
+  {
+   "id": "A5100676458",
+   "name": "Yinghao Li",
+   "institution": "Xidian University",
+   "fit": {
+    "a3": 0.737,
+    "a4": 0.567
+   },
+   "fit_best": 0.737,
+   "aspects_covered": [
+    "a3",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 20,
+    "last_author_share": 0.07,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3092571094",
+     "title": "Denoising Multi-Source Weak Supervision for Neural Text Classification",
+     "year": 2020,
+     "sim": 0.871
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4387946782",
+     "title": "MindLLM: Lightweight Large Language Model Pre-Training, Evaluation and Domain Application",
+     "year": 2024,
+     "sim": 0.776
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4292947814",
+     "title": "SciAnnotate: A Tool for Integrating Weak Labeling Sources for Sequence Labeling",
+     "year": 2022,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5035107313",
+   "name": "Joshua Garland",
+   "institution": "Santa Fe Institute",
+   "fit": {
+    "a1": 0.736,
+    "a2": 0.572,
+    "a3": 0.425,
+    "a4": 0.487,
+    "a6": 0.551
+   },
+   "fit_best": 0.736,
+   "aspects_covered": [
+    "a1",
+    "a2",
+    "a6",
+    "a4",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 18,
+    "last_author_share": 0.2,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4392822166",
+     "title": "Harnessing Artificial Intelligence to Combat Online Hate: Exploring the Challenges and Opportunities of Large Language Models in Hate Speech Detection",
+     "year": 2024,
+     "sim": 0.866
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4396832850",
+     "title": "Counterspeakers’ Perspectives: Unveiling Barriers and AI Needs in the Fight against Online Hate",
+     "year": 2024,
+     "sim": 0.762
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W3085267552",
+     "title": "Impact and dynamics of hate and counter speech online",
+     "year": 2022,
+     "sim": 0.774
+    }
+   ]
+  },
+  {
+   "id": "A5047182137",
+   "name": "Ahmed Abdelalí",
+   "institution": "University of Bisha",
+   "fit": {
+    "a1": 0.721,
+    "a2": 0.735,
+    "a4": 0.557,
+    "a5": 0.596,
+    "a6": 0.51
+   },
+   "fit_best": 0.735,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5",
+    "a4",
+    "a6"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 12,
+    "last_author_share": 0.33,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3014459433",
+     "title": "Arabic Offensive Language on Twitter: Analysis and Experiments",
+     "year": 2020,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3030257662",
+     "title": "A Multi-Platform Arabic News Comment Dataset for Offensive Language Detection",
+     "year": 2020,
+     "sim": 0.809
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3133440961",
+     "title": "Pre-Training BERT on Arabic Tweets: Practical Considerations",
+     "year": 2021,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5086381528",
+   "name": "Younes Samih",
+   "institution": "IBM (United States)",
+   "fit": {
+    "a1": 0.709,
+    "a2": 0.732,
+    "a4": 0.471,
+    "a5": 0.596,
+    "a6": 0.495
+   },
+   "fit_best": 0.732,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5",
+    "a6",
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 4,
+    "last_author_share": 0.13,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3014459433",
+     "title": "Arabic Offensive Language on Twitter: Analysis and Experiments",
+     "year": 2020,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3213412969",
+     "title": "Automatic Expansion and Retargeting of Arabic Offensive Language Training",
+     "year": 2021,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3133440961",
+     "title": "Pre-Training BERT on Arabic Tweets: Practical Considerations",
+     "year": 2021,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5127816075",
+   "name": "Jianxin Zhang",
+   "institution": null,
+   "fit": {
+    "a3": 0.731
+   },
+   "fit_best": 0.731,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W7133232116",
+     "title": "Learning from Label Proportions by Learning with Label Noise",
+     "year": 2022,
+     "sim": 0.813
+    }
+   ]
+  },
+  {
+   "id": "A5045152490",
+   "name": "David Kartchner",
+   "institution": "Georgia Institute of Technology",
+   "fit": {
+    "a3": 0.708,
+    "a4": 0.436
+   },
+   "fit_best": 0.708,
+   "aspects_covered": [
+    "a3",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 8,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3092571094",
+     "title": "Denoising Multi-Source Weak Supervision for Neural Text Classification",
+     "year": 2020,
+     "sim": 0.871
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4220951451",
+     "title": "Rule-Enhanced Active Learning for Semi-Automated Weak Supervision",
+     "year": 2022,
+     "sim": 0.733
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4385571728",
+     "title": "Zero-Shot Information Extraction for Clinical Meta-Analysis using Large Language Models",
+     "year": 2023,
+     "sim": 0.667
+    }
+   ]
+  },
+  {
+   "id": "A5031470842",
+   "name": "Lisa Kaati",
+   "institution": "Stockholm University",
+   "fit": {
+    "a1": 0.703,
+    "a2": 0.585,
+    "a5": 0.496,
+    "a6": 0.643
+   },
+   "fit_best": 0.703,
+   "aspects_covered": [
+    "a1",
+    "a6",
+    "a2",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 8,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 27,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4360765133",
+     "title": "A Machine Learning Approach to Identify Toxic Language in the Online Space",
+     "year": 2022,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a6",
+     "work_id": "W3191815831",
+     "title": "Toxic language in online incel communities",
+     "year": 2021,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4392846537",
+     "title": "Harmful Communication: Detection of Toxic Language and Threats on Swedish",
+     "year": 2023,
+     "sim": 0.76
+    }
+   ]
+  },
+  {
+   "id": "A5057716290",
+   "name": "Benedikt Boecking",
+   "institution": "Carnegie Mellon University",
+   "fit": {
+    "a3": 0.698
+   },
+   "fit_best": 0.698,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4382318487",
+     "title": "Ordinal Programmatic Weak Supervision and Crowdsourcing for Estimating Cognitive States (Student Abstract)",
+     "year": 2023,
+     "sim": 0.821
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4225716885",
+     "title": "Generative Modeling Helps Weak Supervision (and Vice Versa)",
+     "year": 2023,
+     "sim": 0.805
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4283373685",
+     "title": "Constrained clustering and multiple kernel learning without pairwise constraint relaxation",
+     "year": 2022,
+     "sim": 0.762
+    }
+   ]
+  },
+  {
+   "id": "A5111452036",
+   "name": "Kareem Mohamed Darwish",
+   "institution": "Hamad bin Khalifa University",
+   "fit": {
+    "a1": 0.668,
+    "a2": 0.697,
+    "a4": 0.419,
+    "a5": 0.596,
+    "a6": 0.474
+   },
+   "fit_best": 0.697,
+   "aspects_covered": [
+    "a2",
+    "a1",
+    "a5",
+    "a6",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 9,
+    "last_author_share": 0.21,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3014459433",
+     "title": "Arabic Offensive Language on Twitter: Analysis and Experiments",
+     "year": 2020,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3213412969",
+     "title": "Automatic Expansion and Retargeting of Arabic Offensive Language Training",
+     "year": 2021,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3133440961",
+     "title": "Pre-Training BERT on Arabic Tweets: Practical Considerations",
+     "year": 2021,
+     "sim": 0.776
+    }
+   ]
+  },
+  {
+   "id": "A5082444691",
+   "name": "Hanting Su",
+   "institution": "Renmin University of China",
+   "fit": {
+    "a3": 0.683,
+    "a4": 0.427
+   },
+   "fit_best": 0.683,
+   "aspects_covered": [
+    "a3",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3092571094",
+     "title": "Denoising Multi-Source Weak Supervision for Neural Text Classification",
+     "year": 2020,
+     "sim": 0.871
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3010283557",
+     "title": "Learning Semantic Representations from Directed Social Links to Tag Microblog Users at Scale",
+     "year": 2020,
+     "sim": 0.696
+    }
+   ]
+  },
+  {
+   "id": "A5012792921",
+   "name": "Aleksandra Edwards",
+   "institution": "Cardiff University",
+   "fit": {
+    "a3": 0.519,
+    "a4": 0.678
+   },
+   "fit_best": 0.678,
+   "aspects_covered": [
+    "a4",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 28,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3212218375",
+     "title": "Guiding Generative Language Models for Data Augmentation in Few-Shot Text Classification",
+     "year": 2022,
+     "sim": 0.811
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3095900071",
+     "title": "Predicting Themes within Complex Unstructured Texts: A Case Study on Safeguarding Reports",
+     "year": 2020,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3117527017",
+     "title": "Go Simple and Pre-Train on Domain-Specific Corpora: On the Role of Training Data for Text Classification",
+     "year": 2020,
+     "sim": 0.777
+    }
+   ]
+  },
+  {
+   "id": "A5065590661",
+   "name": "Camille Harris",
+   "institution": "Georgia Institute of Technology",
+   "fit": {
+    "a1": 0.528,
+    "a2": 0.663,
+    "a5": 0.664,
+    "a6": 0.409
+   },
+   "fit_best": 0.664,
+   "aspects_covered": [
+    "a5",
+    "a2",
+    "a1",
+    "a6"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 7,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3202038256",
+     "title": "Mitigating Racial Biases in Toxic Language Detection with an Equity-Based Ensemble Framework",
+     "year": 2021,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4404781065",
+     "title": "Modeling Gender and Dialect Bias in Automatic Speech Recognition",
+     "year": 2024,
+     "sim": 0.791
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283165820",
+     "title": "Exploring the Role of Grammar and Word Choice in Bias Toward African American English (AAE) in Hate Speech Classification",
+     "year": 2022,
+     "sim": 0.693
+    }
+   ]
+  },
+  {
+   "id": "A5067702238",
+   "name": "Matan Halevy",
+   "institution": "Georgia Institute of Technology",
+   "fit": {
+    "a1": 0.553,
+    "a2": 0.605,
+    "a5": 0.659,
+    "a6": 0.419
+   },
+   "fit_best": 0.659,
+   "aspects_covered": [
+    "a5",
+    "a2",
+    "a1",
+    "a6"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3202038256",
+     "title": "Mitigating Racial Biases in Toxic Language Detection with an Equity-Based Ensemble Framework",
+     "year": 2021,
+     "sim": 0.802
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4283165820",
+     "title": "Exploring the Role of Grammar and Word Choice in Bias Toward African American English (AAE) in Hate Speech Classification",
+     "year": 2022,
+     "sim": 0.686
+    }
+   ]
+  },
+  {
+   "id": "A5021129244",
+   "name": "Nickvash Kani",
+   "institution": "Amazon (United States)",
+   "fit": {
+    "a5": 0.648
+   },
+   "fit_best": 0.648,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 6,
+    "last_author_share": 1.0,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 22,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4285198830",
+     "title": "The Anatomy of the Language Identification Problem Applied to African-American Vernacular",
+     "year": 2022,
+     "sim": 0.836
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4388486510",
+     "title": "Factors That Influence Automatic Recognition of African-American Vernacular English in Machine-Learning Models",
+     "year": 2023,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4404340670",
+     "title": "Mathematical Derivation Graphs: A Relation Extraction Task in STEM Manuscripts",
+     "year": 2024,
+     "sim": 0.678
+    }
+   ]
+  },
+  {
+   "id": "A5039864091",
+   "name": "Bianca Cepollaro",
+   "institution": "Vita-Salute San Raffaele University",
+   "fit": {
+    "a1": 0.569,
+    "a2": 0.575,
+    "a5": 0.455,
+    "a6": 0.647
+   },
+   "fit_best": 0.647,
+   "aspects_covered": [
+    "a6",
+    "a2",
+    "a1",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 18,
+    "last_author_share": 0.32,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 31,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a6",
+     "work_id": "W4210738944",
+     "title": "Who Reclaims Slurs?",
+     "year": 2022,
+     "sim": 0.808
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4380899246",
+     "title": "Experimentally-Informed Philosophy of Hate Speech",
+     "year": 2023,
+     "sim": 0.803
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4287888518",
+     "title": "Counter-TWIT: An Italian Corpus for Online Counterspeech in Ecological Contexts",
+     "year": 2022,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5001387525",
+   "name": "Isabel Bartholomew",
+   "institution": "University of Washington",
+   "fit": {
+    "a2": 0.451,
+    "a5": 0.637
+   },
+   "fit_best": 0.637,
+   "aspects_covered": [
+    "a5",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 1,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4220768506",
+     "title": "Uneven success: automatic speech recognition and ethnicity-related dialects",
+     "year": 2022,
+     "sim": 0.789
+    }
+   ]
+  },
+  {
+   "id": "A5048520735",
+   "name": "Cady Gansen",
+   "institution": "University of Washington",
+   "fit": {
+    "a2": 0.451,
+    "a5": 0.637
+   },
+   "fit_best": 0.637,
+   "aspects_covered": [
+    "a5",
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4220768506",
+     "title": "Uneven success: automatic speech recognition and ethnicity-related dialects",
+     "year": 2022,
+     "sim": 0.789
+    }
+   ]
+  },
+  {
+   "id": "A5100373451",
+   "name": "Chengyu Wang",
+   "institution": "Alibaba Group (China)",
+   "fit": {
+    "a4": 0.625
+   },
+   "fit_best": 0.625,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 30,
+    "last_author_share": 0.1,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1994, then none until 2002; career counted from 2002"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4392384347",
+     "title": "Making Small Language Models Better Multi-task Learners with Mixture-of-Task-Adapters",
+     "year": 2024,
+     "sim": 0.814
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4402670341",
+     "title": "DiffChat: Learning to Chat with Text-to-Image Synthesis Models for Interactive Image Creation",
+     "year": 2024,
+     "sim": 0.764
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4404781383",
+     "title": "Distilling Instruction-following Abilities of Large Language Models with Task-aware Curriculum Planning",
+     "year": 2024,
+     "sim": 0.75
+    }
+   ]
+  },
+  {
+   "id": "A5102924560",
+   "name": "Hamdy Mubarak",
+   "institution": "Hamad bin Khalifa University",
+   "fit": {
+    "a1": 0.62,
+    "a2": 0.557,
+    "a4": 0.451,
+    "a5": 0.617,
+    "a6": 0.407
+   },
+   "fit_best": 0.62,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a2",
+    "a4",
+    "a6"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 25,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4385723172",
+     "title": "Emojis as anchors to detect Arabic offensive language and hate speech",
+     "year": 2023,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4226021494",
+     "title": "ArabGend: Gender Analysis and Inference on Arabic Twitter",
+     "year": 2022,
+     "sim": 0.794
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4319862283",
+     "title": "Benchmarking Evaluation Metrics for Code-Switching Automatic Speech Recognition",
+     "year": 2023,
+     "sim": 0.754
+    }
+   ]
+  },
+  {
+   "id": "A5068765348",
+   "name": "Lee Kezar",
+   "institution": "Gallaudet University",
+   "fit": {
+    "a1": 0.473,
+    "a2": 0.514,
+    "a5": 0.537,
+    "a6": 0.614
+   },
+   "fit_best": 0.614,
+   "aspects_covered": [
+    "a6",
+    "a5",
+    "a2",
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 8,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a6",
+     "work_id": "W4403681490",
+     "title": "Harmful Speech Detection by Language Models Exhibits Gender-Queer Dialect Bias",
+     "year": 2024,
+     "sim": 0.896
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4226414145",
+     "title": "Evaluating Machine Common Sense via Cloze Testing",
+     "year": 2022,
+     "sim": 0.741
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4387323292",
+     "title": "The Sem-Lex Benchmark: Modeling ASL Signs and their Phonemes",
+     "year": 2023,
+     "sim": 0.696
+    }
+   ]
+  },
+  {
+   "id": "A5046448314",
+   "name": "Maosong Sun",
+   "institution": "Jiangsu Normal University",
+   "fit": {
+    "a3": 0.518,
+    "a4": 0.609
+   },
+   "fit_best": 0.609,
+   "aspects_covered": [
+    "a4",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 29,
+    "recent_papers": 30,
+    "last_author_share": 0.77,
+    "supervises": 12,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4400770808",
+     "title": "Exploring Universal Intrinsic Task Subspace for Few-Shot Learning via Prompt Tuning",
+     "year": 2024,
+     "sim": 0.8
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4392909535",
+     "title": "Label Dependencies-Aware Set Prediction Networks for Multi-Label Text Classification",
+     "year": 2024,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4391451889",
+     "title": "CPT: Colorful Prompt Tuning for pre-trained vision-language models",
+     "year": 2024,
+     "sim": 0.767
+    }
+   ]
+  },
+  {
+   "id": "A5070783596",
+   "name": "Walid Magdy",
+   "institution": "University of Edinburgh",
+   "fit": {
+    "a1": 0.472,
+    "a2": 0.52,
+    "a3": 0.5,
+    "a5": 0.57,
+    "a6": 0.411
+   },
+   "fit_best": 0.57,
+   "aspects_covered": [
+    "a5",
+    "a2",
+    "a3",
+    "a1",
+    "a6"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 23,
+    "last_author_share": 0.7,
+    "supervises": 7,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4385573029",
+     "title": "The Effect of Arabic Dialect Familiarity on Data Annotation",
+     "year": 2022,
+     "sim": 0.781
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4385573238",
+     "title": "Sarcasm Detection is Way Too Easy! An Empirical Comparison of Human and Machine Sarcasm Detection",
+     "year": 2022,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W2231459735",
+     "title": "Distant Supervision for Tweet Classification Using YouTube Labels",
+     "year": 2021,
+     "sim": 0.791
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5062321833": null,
+  "A5088908386": null,
+  "A5033173718": null
+ },
+ "n_close": 105
+}

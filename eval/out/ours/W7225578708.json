@@ -1,0 +1,2327 @@
+{
+ "schema": "runresult/1",
+ "created": "2026-12-12T18:36:37Z",
+ "settings": {
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "claude-cli",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 25,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
+  "team_rule": "greedy set cover over the best 15 per aspect: add the person with the largest sum of fit on still-uncovered aspects",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works"
+ },
+ "stats": {
+  "searches": 5,
+  "papers_read": 1971,
+  "people_scored": 120,
+  "cost_usd": 0.0092,
+  "seconds": 162.3,
+  "openalex_date": "2026-12-12",
+  "from_cache": false,
+  "network_calls": 47,
+  "cache_hits": 10,
+  "openalex_budget_left_usd": 0.2305,
+  "papers_embedded_now": 1518,
+  "llm_calls": 15,
+  "llm_cache_hits": 0,
+  "timing": {
+   "aspects": 7.68,
+   "search": 6.59,
+   "embed_part": 144.25,
+   "works_and_embed": 145.85,
+   "score": 0.05,
+   "entities": 0.8,
+   "seniority": 1.12,
+   "network": 0.17,
+   "why": 0.0
+  },
+  "before_year": 2026,
+  "eval_seconds": 162.5,
+  "pipeline_sha1": "cc39976a95"
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Hybrid Fintech Organizations",
+   "query": "Fintech ventures in developing economies increasingly pursue both commercial and social goals, such as financial inclusion, creating hybrid organizations that balance dual motives and trust-based value orientations.",
+   "papers_found": 50,
+   "n_close": 2,
+   "thin": true,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 2 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "Platform Ecosystem Governance",
+   "query": "Digital platform ecosystem governance examines how orchestrators balance generativity and control over complementors through boundary resources, rules, and coordination mechanisms.",
+   "papers_found": 50,
+   "n_close": 29,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 29 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "Information Ecology Theory",
+   "query": "Information ecology theory conceptualizes sociotechnical systems as nested holons exhibiting part-whole behaviour, explaining how autonomous units integrate into larger wholes.",
+   "papers_found": 50,
+   "n_close": 15,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 15 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Reflexive Thematic Analysis",
+   "query": "Deductive reflexive thematic analysis of qualitative interview data enables theory-guided identification of patterns, corroborated through secondary documentary sources.",
+   "papers_found": 50,
+   "n_close": 18,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 18 close (fit >= 0.4)"
+  },
+  {
+   "id": "a5",
+   "label": "Indian Fintech Policy",
+   "query": "India's fintech ecosystem is shaped by digital public infrastructure such as UPI and Aadhaar, regulatory sandboxes, and the roles of regulators, incubators, and financial institutions.",
+   "papers_found": 50,
+   "n_close": 1,
+   "thin": true,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2021-2025; 120 of their authors scored on their own 2021-2025 papers; 1 close (fit >= 0.4)"
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5013714229",
+   "A5075852580"
+  ],
+  "a2": [
+   "A5034801924",
+   "A5076881880",
+   "A5043661837",
+   "A5089278100",
+   "A5005344304",
+   "A5077586272",
+   "A5053192762",
+   "A5027368787",
+   "A5003992026",
+   "A5103111704"
+  ],
+  "a3": [
+   "A5005344304",
+   "A5077586272",
+   "A5001244804",
+   "A5106105634",
+   "A5004474203",
+   "A5009303710",
+   "A5032097529",
+   "A5034801924",
+   "A5043661837",
+   "A5089278100"
+  ],
+  "a4": [
+   "A5091136496",
+   "A5054729605",
+   "A5045921227",
+   "A5035827020",
+   "A5148289798",
+   "A5016289994",
+   "A5058231379",
+   "A5019509178",
+   "A5062038720",
+   "A5073746580"
+  ],
+  "a5": [
+   "A5155477638"
+  ]
+ },
+ "top_overall": [
+  "A5005344304",
+  "A5077586272",
+  "A5034801924",
+  "A5043661837",
+  "A5089278100",
+  "A5009303710",
+  "A5003992026",
+  "A5061265515",
+  "A5076881880",
+  "A5004474203",
+  "A5053192762",
+  "A5027368787",
+  "A5103111704",
+  "A5062691608",
+  "A5083801235",
+  "A5053800383",
+  "A5010564871",
+  "A5103155487",
+  "A5077958375",
+  "A5091136496"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5005344304",
+    "A5091136496",
+    "A5013714229"
+   ],
+   "covers": {
+    "a1": "A5013714229",
+    "a2": "A5005344304",
+    "a3": "A5005344304",
+    "a4": "A5091136496"
+   },
+   "missing": [
+    "a5"
+   ]
+  },
+  "reviewer": {
+   "members": [
+    "A5005344304",
+    "A5091136496",
+    "A5155477638",
+    "A5013714229"
+   ],
+   "covers": {
+    "a1": "A5013714229",
+    "a2": "A5005344304",
+    "a3": "A5005344304",
+    "a4": "A5091136496",
+    "a5": "A5155477638"
+   },
+   "missing": [],
+   "early_pick": "A5155477638"
+  },
+  "collaborator": {
+   "members": [
+    "A5005344304",
+    "A5091136496",
+    "A5155477638",
+    "A5013714229"
+   ],
+   "covers": {
+    "a1": "A5013714229",
+    "a2": "A5005344304",
+    "a3": "A5005344304",
+    "a4": "A5091136496",
+    "a5": "A5155477638"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5010564871",
+    "A5027368787",
+    "A5034801924",
+    "A5058010478",
+    "A5061265515",
+    "A5077958375",
+    "A5100334639",
+    "A5103111704"
+   ],
+   "label": null
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5045921227",
+    "A5054729605",
+    "A5073746580",
+    "A5091136496",
+    "A5148289798"
+   ],
+   "label": null
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5003992026",
+    "A5004386505",
+    "A5053192762",
+    "A5062691608"
+   ],
+   "label": "University of St.Gallen"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5015259285",
+    "A5036372331",
+    "A5090368483",
+    "A5103155487"
+   ],
+   "label": "Umeå University"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5005344304",
+    "A5009303710",
+    "A5077586272"
+   ],
+   "label": "Technical University of Munich"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5004474203",
+    "A5006120288",
+    "A5064620160"
+   ],
+   "label": null
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5043661837",
+    "A5089278100"
+   ],
+   "label": null
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5016289994",
+    "A5062038720"
+   ],
+   "label": null
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5065909983",
+    "A5087058715"
+   ],
+   "label": "UNSW Sydney"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5025782892",
+    "A5040103722"
+   ],
+   "label": null
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5014389098",
+    "A5033094127"
+   ],
+   "label": null
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5061572914",
+    "A5066308766"
+   ],
+   "label": "Australian National University"
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5013714229",
+    "A5075852580"
+   ],
+   "label": null
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5076881880"
+   ],
+   "label": null
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5083801235"
+   ],
+   "label": null
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5053800383"
+   ],
+   "label": null
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5035827020"
+   ],
+   "label": null
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5112201045"
+   ],
+   "label": null
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5058231379"
+   ],
+   "label": null
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5019509178"
+   ],
+   "label": null
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5001244804"
+   ],
+   "label": null
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5106105634"
+   ],
+   "label": null
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5155477638"
+   ],
+   "label": null
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5033668190"
+   ],
+   "label": null
+  },
+  {
+   "id": 25,
+   "members": [
+    "A5032097529"
+   ],
+   "label": null
+  },
+  {
+   "id": 26,
+   "members": [
+    "A5122329586"
+   ],
+   "label": null
+  },
+  {
+   "id": 27,
+   "members": [
+    "A5041551313"
+   ],
+   "label": null
+  },
+  {
+   "id": 28,
+   "members": [
+    "A5045609877"
+   ],
+   "label": null
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5003992026",
+   "A5004386505",
+   9
+  ],
+  [
+   "A5003992026",
+   "A5053192762",
+   4
+  ],
+  [
+   "A5003992026",
+   "A5062691608",
+   13
+  ],
+  [
+   "A5004386505",
+   "A5053192762",
+   3
+  ],
+  [
+   "A5004386505",
+   "A5062691608",
+   10
+  ],
+  [
+   "A5004474203",
+   "A5006120288",
+   1
+  ],
+  [
+   "A5004474203",
+   "A5064620160",
+   1
+  ],
+  [
+   "A5005344304",
+   "A5009303710",
+   8
+  ],
+  [
+   "A5005344304",
+   "A5077586272",
+   47
+  ],
+  [
+   "A5006120288",
+   "A5064620160",
+   3
+  ],
+  [
+   "A5009303710",
+   "A5077586272",
+   12
+  ],
+  [
+   "A5010564871",
+   "A5058010478",
+   1
+  ],
+  [
+   "A5010564871",
+   "A5077958375",
+   1
+  ],
+  [
+   "A5010564871",
+   "A5100334639",
+   4
+  ],
+  [
+   "A5013714229",
+   "A5075852580",
+   6
+  ],
+  [
+   "A5014389098",
+   "A5033094127",
+   2
+  ],
+  [
+   "A5015259285",
+   "A5036372331",
+   2
+  ],
+  [
+   "A5015259285",
+   "A5090368483",
+   12
+  ],
+  [
+   "A5015259285",
+   "A5103155487",
+   2
+  ],
+  [
+   "A5016289994",
+   "A5062038720",
+   3
+  ],
+  [
+   "A5025782892",
+   "A5040103722",
+   1
+  ],
+  [
+   "A5027368787",
+   "A5034801924",
+   2
+  ],
+  [
+   "A5027368787",
+   "A5103111704",
+   1
+  ],
+  [
+   "A5034801924",
+   "A5061265515",
+   5
+  ],
+  [
+   "A5034801924",
+   "A5077958375",
+   1
+  ],
+  [
+   "A5034801924",
+   "A5100334639",
+   1
+  ],
+  [
+   "A5036372331",
+   "A5090368483",
+   2
+  ],
+  [
+   "A5036372331",
+   "A5103155487",
+   9
+  ],
+  [
+   "A5043661837",
+   "A5089278100",
+   7
+  ],
+  [
+   "A5045921227",
+   "A5054729605",
+   23
+  ],
+  [
+   "A5045921227",
+   "A5073746580",
+   1
+  ],
+  [
+   "A5045921227",
+   "A5091136496",
+   4
+  ],
+  [
+   "A5053192762",
+   "A5062691608",
+   4
+  ],
+  [
+   "A5054729605",
+   "A5073746580",
+   3
+  ],
+  [
+   "A5054729605",
+   "A5091136496",
+   4
+  ],
+  [
+   "A5054729605",
+   "A5148289798",
+   12
+  ],
+  [
+   "A5058010478",
+   "A5077958375",
+   6
+  ],
+  [
+   "A5058010478",
+   "A5100334639",
+   5
+  ],
+  [
+   "A5061572914",
+   "A5066308766",
+   14
+  ],
+  [
+   "A5065909983",
+   "A5087058715",
+   2
+  ],
+  [
+   "A5073746580",
+   "A5091136496",
+   11
+  ],
+  [
+   "A5073746580",
+   "A5148289798",
+   2
+  ],
+  [
+   "A5077958375",
+   "A5100334639",
+   11
+  ],
+  [
+   "A5090368483",
+   "A5103155487",
+   2
+  ]
+ ],
+ "paths": {},
+ "people": [
+  {
+   "id": "A5034801924",
+   "name": "Annabelle Gawer",
+   "institution": "University of Surrey",
+   "fit": {
+    "a2": 1.0,
+    "a3": 0.448
+   },
+   "fit_best": 1.0,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 28,
+    "recent_papers": 26,
+    "last_author_share": 0.28,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4381058803",
+     "title": "Two-Faced Governance in Platform Ecosystems",
+     "year": 2023,
+     "sim": 0.895
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4327593028",
+     "title": "How Digital Platforms Organize Immaturity: A Sociosymbolic Framework of Platform Power",
+     "year": 2023,
+     "sim": 0.751
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4283834709",
+     "title": "Governing Ecosystems to Generate Digital Innovation",
+     "year": 2022,
+     "sim": 0.882
+    }
+   ]
+  },
+  {
+   "id": "A5076881880",
+   "name": "Carolina Costabile",
+   "institution": "Norwegian School of Economics",
+   "fit": {
+    "a2": 1.0
+   },
+   "fit_best": 1.0,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 14,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3215971489",
+     "title": "Digital Platform Ecosystem Governance: Preliminary Findings and Research Agenda",
+     "year": 2021,
+     "sim": 0.891
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4387582284",
+     "title": "Digital platform ecosystem governance of private companies: Building blocks and a research agenda based on a multidisciplinary, systematic literature review",
+     "year": 2023,
+     "sim": 0.89
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7239166369",
+     "title": "Identifying governance mechanisms for data sharing in collaborative platform ecosystems",
+     "year": 2023,
+     "sim": 0.864
+    }
+   ]
+  },
+  {
+   "id": "A5043661837",
+   "name": "Anoop Madhok",
+   "institution": "York University",
+   "fit": {
+    "a2": 0.962,
+    "a3": 0.447
+   },
+   "fit_best": 0.962,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1993,
+    "career_years": 32,
+    "recent_papers": 6,
+    "last_author_share": 0.69,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4385226078",
+     "title": "Organizing for Generativity: From Platforms to Ecosystems",
+     "year": 2023,
+     "sim": 0.886
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4283833032",
+     "title": "Firms, Markets and Platform Ecosystems: Economic Organizing in the 21st Century",
+     "year": 2022,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4385819217",
+     "title": "Digital Platform Firms and Generativity: Extending Resource Analysis to the Ecosystem Context",
+     "year": 2023,
+     "sim": 0.853
+    }
+   ]
+  },
+  {
+   "id": "A5089278100",
+   "name": "Nudrat Mahmood",
+   "institution": "Wilfrid Laurier University",
+   "fit": {
+    "a2": 0.962,
+    "a3": 0.441
+   },
+   "fit_best": 0.962,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 4,
+    "recent_papers": 6,
+    "last_author_share": 0.38,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4385226078",
+     "title": "Organizing for Generativity: From Platforms to Ecosystems",
+     "year": 2023,
+     "sim": 0.886
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4283833032",
+     "title": "Firms, Markets and Platform Ecosystems: Economic Organizing in the 21st Century",
+     "year": 2022,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4385819217",
+     "title": "Digital Platform Firms and Generativity: Extending Resource Analysis to the Ecosystem Context",
+     "year": 2023,
+     "sim": 0.853
+    }
+   ]
+  },
+  {
+   "id": "A5005344304",
+   "name": "Andreas Hein",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a2": 0.934,
+    "a3": 0.564
+   },
+   "fit_best": 0.934,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 30,
+    "last_author_share": 0.03,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4402442816",
+     "title": "Self-Organization and Governance in Digital Platform Ecosystems: An Information Ecology Approach",
+     "year": 2025,
+     "sim": 0.885
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4407208000",
+     "title": "A Configurational Approach to Understanding Data Ecosystems",
+     "year": 2025,
+     "sim": 0.739
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4412510202",
+     "title": "Establishing and governing data ecosystems at the crossroads of centralization and decentralization",
+     "year": 2025,
+     "sim": 0.854
+    }
+   ]
+  },
+  {
+   "id": "A5077586272",
+   "name": "Helmut Krcmar",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a2": 0.926,
+    "a3": 0.563
+   },
+   "fit_best": 0.926,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1978,
+    "career_years": 47,
+    "recent_papers": 30,
+    "last_author_share": 0.77,
+    "supervises": 11,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4402442816",
+     "title": "Self-Organization and Governance in Digital Platform Ecosystems: An Information Ecology Approach",
+     "year": 2025,
+     "sim": 0.885
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4407208000",
+     "title": "A Configurational Approach to Understanding Data Ecosystems",
+     "year": 2025,
+     "sim": 0.739
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4412510202",
+     "title": "Establishing and governing data ecosystems at the crossroads of centralization and decentralization",
+     "year": 2025,
+     "sim": 0.854
+    }
+   ]
+  },
+  {
+   "id": "A5053192762",
+   "name": "Nicola Staub",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a2": 0.92
+   },
+   "fit_best": 0.92,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2023-2025"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4313010718",
+     "title": "Governance Mechanisms in Digital Platform Ecosystems: Addressing the Generativity-Control Tension",
+     "year": 2022,
+     "sim": 0.89
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4309750494",
+     "title": "Implementation of Platform Governance Mechanisms: Insights From a B2B Platform Ecosystem",
+     "year": 2022,
+     "sim": 0.849
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3173096645",
+     "title": "Evolution of B2B Platform Ecosystems: What Can Be Learned from Salesforce?",
+     "year": 2021,
+     "sim": 0.801
+    }
+   ]
+  },
+  {
+   "id": "A5027368787",
+   "name": "Carmelo Cennamo",
+   "institution": "Copenhagen Business School",
+   "fit": {
+    "a2": 0.912
+   },
+   "fit_best": 0.912,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 24,
+    "last_author_share": 0.27,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W7208684415",
+     "title": "Governance and Coopetition in Platform Ecosystems: Swings of a Pendulum",
+     "year": 2025,
+     "sim": 0.877
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4286621297",
+     "title": "Data Governance in Digital Ecosystems",
+     "year": 2022,
+     "sim": 0.839
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4286622401",
+     "title": "Gaining Influence within Ecosystems and Platforms",
+     "year": 2022,
+     "sim": 0.839
+    }
+   ]
+  },
+  {
+   "id": "A5003992026",
+   "name": "Kazem Haki",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a2": 0.911,
+    "a3": 0.418
+   },
+   "fit_best": 0.911,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 14,
+    "last_author_share": 0.17,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4313010718",
+     "title": "Governance Mechanisms in Digital Platform Ecosystems: Addressing the Generativity-Control Tension",
+     "year": 2022,
+     "sim": 0.89
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4399077057",
+     "title": "Artificial Intelligence in Information Systems Research: A Socio-technical Perspective",
+     "year": 2024,
+     "sim": 0.74
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3196433340",
+     "title": "A Research Agenda for Studying Platform Ecosystems",
+     "year": 2021,
+     "sim": 0.832
+    }
+   ]
+  },
+  {
+   "id": "A5103111704",
+   "name": "Christoph F. Lechner",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a2": 0.909
+   },
+   "fit_best": 0.909,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 29,
+    "recent_papers": 21,
+    "last_author_share": 0.19,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W7208684415",
+     "title": "Governance and Coopetition in Platform Ecosystems: Swings of a Pendulum",
+     "year": 2025,
+     "sim": 0.877
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4384296035",
+     "title": "Obstacles and strategies in ecosystem governance: a view from the orchestrator side",
+     "year": 2023,
+     "sim": 0.852
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7207972674",
+     "title": "HOW DO ORCHESTRATORS ORCHESTRATE? THE EVOLUTION OF INTER-FIRM MODULARITY AND IMPLICATIONS ON THE ARCHITECTURAL SETUP OF ECOSYSTEMS",
+     "year": 2025,
+     "sim": 0.816
+    }
+   ]
+  },
+  {
+   "id": "A5009303710",
+   "name": "Martin Engert",
+   "institution": "Technical University of Munich",
+   "fit": {
+    "a2": 0.892,
+    "a3": 0.477
+   },
+   "fit_best": 0.892,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2010, then none until 2016; career counted from 2016"
+   },
+   "circle": 5,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4402442816",
+     "title": "Self-Organization and Governance in Digital Platform Ecosystems: An Information Ecology Approach",
+     "year": 2025,
+     "sim": 0.885
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4366769154",
+     "title": "Sustaining complementor engagement in digital platform ecosystems: Antecedents, behaviours and engagement trajectories",
+     "year": 2023,
+     "sim": 0.695
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3193537908",
+     "title": "Enabling Partner Management in Enterprise Platform Ecosystems - A Design Science Research Study",
+     "year": 2021,
+     "sim": 0.814
+    }
+   ]
+  },
+  {
+   "id": "A5062691608",
+   "name": "Stephan Aier",
+   "institution": "University of St.Gallen",
+   "fit": {
+    "a2": 0.89
+   },
+   "fit_best": 0.89,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 23,
+    "recent_papers": 7,
+    "last_author_share": 0.23,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1970, then none until 2002; career counted from 2002"
+   },
+   "circle": 3,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4313010718",
+     "title": "Governance Mechanisms in Digital Platform Ecosystems: Addressing the Generativity-Control Tension",
+     "year": 2022,
+     "sim": 0.89
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3208205481",
+     "title": "Taming Complexity in Business Ecosystems: Investigating theRole of Platforms",
+     "year": 2021,
+     "sim": 0.815
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7208442852",
+     "title": "Innovation at Risk? Regulatory Interventions and the Fragility of Digital Platform Ecosystem Performance",
+     "year": 2025,
+     "sim": 0.814
+    }
+   ]
+  },
+  {
+   "id": "A5061265515",
+   "name": "Georg Reischauer",
+   "institution": "Vienna University of Economics and Business",
+   "fit": {
+    "a2": 0.858,
+    "a3": 0.403
+   },
+   "fit_best": 0.858,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 15,
+    "recent_papers": 24,
+    "last_author_share": 0.17,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4283834709",
+     "title": "Governing Ecosystems to Generate Digital Innovation",
+     "year": 2022,
+     "sim": 0.882
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4385197000",
+     "title": "Strengthening the Identity of Incumbent Ecosystems After New Rival Entry",
+     "year": 2023,
+     "sim": 0.726
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4400439994",
+     "title": "The Relational and Informal Side of Platform Strategy",
+     "year": 2024,
+     "sim": 0.811
+    }
+   ]
+  },
+  {
+   "id": "A5083801235",
+   "name": "Tobias Wulfert",
+   "institution": "University of Duisburg-Essen",
+   "fit": {
+    "a2": 0.811
+   },
+   "fit_best": 0.811,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 6,
+    "recent_papers": 19,
+    "last_author_share": 0.47,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4401251725",
+     "title": "Selected Perspectives on Platforms in E-Commerce Ecosystems: Recommendations for the Design and Management of Boundary Resources and Guidance on the Orchestration of Ecosystem Participants",
+     "year": 2024,
+     "sim": 0.847
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4401254164",
+     "title": "Platforms as Orchestrators in E-Commerce Ecosystems",
+     "year": 2024,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4378714004",
+     "title": "Boundary resource management in innovation ecosystems: The case of e-commerce",
+     "year": 2023,
+     "sim": 0.811
+    }
+   ]
+  },
+  {
+   "id": "A5053800383",
+   "name": "Mark de Reuver",
+   "institution": "Delft University of Technology",
+   "fit": {
+    "a2": 0.81
+   },
+   "fit_best": 0.81,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 20,
+    "recent_papers": 25,
+    "last_author_share": 0.33,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W7116751124",
+     "title": "The Paradox of Delegated Autonomy: Complementor-Designed Boundary Resources in Sustainability Platforms",
+     "year": 2025,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4407074495",
+     "title": "Co-designing ESG Platform Functionality: A Digital Platform Ecosystem Approach",
+     "year": 2024,
+     "sim": 0.82
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7250565188",
+     "title": "Co-designing ESG Platform Functionality: A Digital Platform Ecosystem Approach",
+     "year": 2024,
+     "sim": 0.82
+    }
+   ]
+  },
+  {
+   "id": "A5010564871",
+   "name": "Tony W. Tong",
+   "institution": "University of Colorado Boulder",
+   "fit": {
+    "a2": 0.763
+   },
+   "fit_best": 0.763,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 22,
+    "recent_papers": 17,
+    "last_author_share": 0.59,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1985, then none until 2003; career counted from 2003"
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3194056670",
+     "title": "Governance and Design of Digital Platforms: A Review and Future Research Directions on a Meta-Organization",
+     "year": 2021,
+     "sim": 0.845
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3114481013",
+     "title": "Platform Governance Design in Platform Ecosystems: Implications for Complementors’ Multihoming Decision",
+     "year": 2021,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4385218423",
+     "title": "Knowledge Governance in Open Source Contributions: The Role of Gatekeepers",
+     "year": 2023,
+     "sim": 0.74
+    }
+   ]
+  },
+  {
+   "id": "A5103155487",
+   "name": "Jonny Holmström",
+   "institution": "Umeå University",
+   "fit": {
+    "a2": 0.742
+   },
+   "fit_best": 0.742,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1993,
+    "career_years": 32,
+    "recent_papers": 26,
+    "last_author_share": 0.62,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4410099689",
+     "title": "Shifting Dynamics: How Generative AI as a Boundary Resource Reshapes Digital Platform Governance",
+     "year": 2025,
+     "sim": 0.848
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4400183462",
+     "title": "Tracing the evolutionary leaps and boundaries of digital platforms: a case study of Facebook",
+     "year": 2024,
+     "sim": 0.785
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4311526005",
+     "title": "Managing unbounded digital transformation: exploring the role of tensions in a digital transformation initiative in the forestry industry",
+     "year": 2022,
+     "sim": 0.78
+    }
+   ]
+  },
+  {
+   "id": "A5077958375",
+   "name": "Sali Li",
+   "institution": "University of South Carolina",
+   "fit": {
+    "a2": 0.729
+   },
+   "fit_best": 0.729,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 21,
+    "recent_papers": 14,
+    "last_author_share": 0.6,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3114481013",
+     "title": "Platform Governance Design in Platform Ecosystems: Implications for Complementors’ Multihoming Decision",
+     "year": 2021,
+     "sim": 0.834
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4414996460",
+     "title": "Marching to the Beat: The Role of Complementor Alignment in the Architectural Evolution of Ecosystems",
+     "year": 2025,
+     "sim": 0.79
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4385218310",
+     "title": "Ecosystem Structure and Institutional Restrictions: A Study of Zero Waste Certificate Adoption",
+     "year": 2023,
+     "sim": 0.79
+    }
+   ]
+  },
+  {
+   "id": "A5091136496",
+   "name": "Nikki Hayfield",
+   "institution": "University of the West of England",
+   "fit": {
+    "a4": 0.727
+   },
+   "fit_best": 0.727,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 11,
+    "last_author_share": 0.52,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4317823576",
+     "title": "Doing Reflexive Thematic Analysis",
+     "year": 2022,
+     "sim": 0.829
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4415325935",
+     "title": "Thematic Analysis: A Reflexive Approach",
+     "year": 2024,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3173789925",
+     "title": "Conceptual foundations of thematic analysis.",
+     "year": 2021,
+     "sim": 0.791
+    }
+   ]
+  },
+  {
+   "id": "A5054729605",
+   "name": "Virginia Braun",
+   "institution": "University of Auckland",
+   "fit": {
+    "a4": 0.665
+   },
+   "fit_best": 0.665,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 28,
+    "recent_papers": 26,
+    "last_author_share": 0.31,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4415325935",
+     "title": "Thematic Analysis: A Reflexive Approach",
+     "year": 2024,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W7204419390",
+     "title": "Doing reflexive thematic analysis: A reflexive account",
+     "year": 2023,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4381415190",
+     "title": "Thematic analysis.",
+     "year": 2023,
+     "sim": 0.793
+    }
+   ]
+  },
+  {
+   "id": "A5045921227",
+   "name": "Victoria Clarke",
+   "institution": "University of the West of England",
+   "fit": {
+    "a4": 0.646
+   },
+   "fit_best": 0.646,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 26,
+    "recent_papers": 27,
+    "last_author_share": 0.4,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4415325935",
+     "title": "Thematic Analysis: A Reflexive Approach",
+     "year": 2024,
+     "sim": 0.797
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4381415190",
+     "title": "Thematic analysis.",
+     "year": 2023,
+     "sim": 0.793
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4399071817",
+     "title": "A critical review of the reporting of reflexive thematic analysis in Health Promotion International",
+     "year": 2024,
+     "sim": 0.774
+    }
+   ]
+  },
+  {
+   "id": "A5035827020",
+   "name": "Andrea J. Bingham",
+   "institution": "California State University, Channel Islands",
+   "fit": {
+    "a4": 0.619
+   },
+   "fit_best": 0.619,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 9,
+    "recent_papers": 18,
+    "last_author_share": 0.06,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2010, then none until 2016; career counted from 2016"
+   },
+   "circle": 17,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4296866885",
+     "title": "Deductive and Inductive Approaches to Qualitative Data Analysis: The Five-Cycle Process",
+     "year": 2021,
+     "sim": 0.83
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4385770659",
+     "title": "From Data Management to Actionable Findings: A Five-Phase Process of Qualitative Data Analysis",
+     "year": 2023,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4398786657",
+     "title": "A Practical Guide to Theoretical Frameworks for Social Science Research",
+     "year": 2024,
+     "sim": 0.687
+    }
+   ]
+  },
+  {
+   "id": "A5148289798",
+   "name": "Victoria Clarke",
+   "institution": null,
+   "fit": {
+    "a4": 0.613
+   },
+   "fit_best": 0.613,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 11,
+    "recent_papers": 7,
+    "last_author_share": 0.08,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2008, then none until 2014; career counted from 2014"
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W7204419390",
+     "title": "Doing reflexive thematic analysis: A reflexive account",
+     "year": 2023,
+     "sim": 0.796
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W7139995036",
+     "title": "Thematic Analysis",
+     "year": 2025,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W7165805879",
+     "title": "Thematic Analysis",
+     "year": 2021,
+     "sim": 0.77
+    }
+   ]
+  },
+  {
+   "id": "A5016289994",
+   "name": "Iddo Tavory",
+   "institution": "University of Toronto",
+   "fit": {
+    "a4": 0.592
+   },
+   "fit_best": 0.592,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 18,
+    "recent_papers": 9,
+    "last_author_share": 0.33,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4226296509",
+     "title": "Data Analysis in Qualitative Research: Theorizing with Abductive Analysis",
+     "year": 2022,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4319158020",
+     "title": "Deceptively Approachable: Translating Standards in Qualitative Research",
+     "year": 2023,
+     "sim": 0.743
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4296691017",
+     "title": "Entanglements of experience: sketch for a sociological phenomenology of nature",
+     "year": 2022,
+     "sim": 0.717
+    }
+   ]
+  },
+  {
+   "id": "A5058231379",
+   "name": "Johnny Saldaña",
+   "institution": "Arizona State University",
+   "fit": {
+    "a4": 0.571
+   },
+   "fit_best": 0.571,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1987,
+    "career_years": 38,
+    "recent_papers": 7,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4398183430",
+     "title": "An Introduction to Themeing the Data",
+     "year": 2024,
+     "sim": 0.787
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W1803273808",
+     "title": "The Coding Manual for Qualitative Researchers",
+     "year": 2025,
+     "sim": 0.775
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3175161131",
+     "title": "Coding Techniques for Quantitative and Mixed Data",
+     "year": 2021,
+     "sim": 0.735
+    }
+   ]
+  },
+  {
+   "id": "A5019509178",
+   "name": "Chad R. Lochmiller",
+   "institution": "Indiana University Bloomington",
+   "fit": {
+    "a4": 0.569
+   },
+   "fit_best": 0.569,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 19,
+    "recent_papers": 8,
+    "last_author_share": 0.17,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3184992248",
+     "title": "Conducting Thematic Analysis with Qualitative Data",
+     "year": 2021,
+     "sim": 0.806
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4306922011",
+     "title": "Using Empathy Interviews and Qualitative Evidence to Improve Human Resource Development Practice and Theory",
+     "year": 2022,
+     "sim": 0.753
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4365504567",
+     "title": "A New Design Framework for Innovative Qualitative Research in HRD",
+     "year": 2023,
+     "sim": 0.717
+    }
+   ]
+  },
+  {
+   "id": "A5001244804",
+   "name": "David Blockley",
+   "institution": "University of Bristol",
+   "fit": {
+    "a3": 0.552
+   },
+   "fit_best": 0.552,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1970,
+    "career_years": 55,
+    "recent_papers": 12,
+    "last_author_share": 0.14,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 21,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4413400135",
+     "title": "Relational holon systems science and information theory in engineering practice and beyond",
+     "year": 2025,
+     "sim": 0.804
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4295941808",
+     "title": "Relational holon science and Popper's 3 worlds in engineering practice",
+     "year": 2022,
+     "sim": 0.779
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4200533419",
+     "title": "Author’s reply to David Elms’ discussion of ‘Practical wisdom in an age of computerization'",
+     "year": 2021,
+     "sim": 0.663
+    }
+   ]
+  },
+  {
+   "id": "A5106105634",
+   "name": "Daniel Boyd",
+   "institution": null,
+   "fit": {
+    "a3": 0.528
+   },
+   "fit_best": 0.528,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 5,
+    "recent_papers": 13,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 22,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4401103575",
+     "title": "Existing in the Information Dimension: An Introduction to Emergent Information Theory",
+     "year": 2024,
+     "sim": 0.778
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4224215229",
+     "title": "Hybrid Information Systems: Who Is in Control?",
+     "year": 2022,
+     "sim": 0.753
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4401103898",
+     "title": "Systems theory",
+     "year": 2024,
+     "sim": 0.737
+    }
+   ]
+  },
+  {
+   "id": "A5155477638",
+   "name": "Manisha Goel Rakesh Verma",
+   "institution": null,
+   "fit": {
+    "a5": 0.528
+   },
+   "fit_best": 0.528,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 1,
+    "recent_papers": 2,
+    "last_author_share": null,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 23,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W7216887695",
+     "title": "Regulatory Sandboxes as Catalysts for Fintech Innovation: Evidence from India’s Emerging Digital Financial Ecosystem",
+     "year": 2025,
+     "sim": 0.772
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W7220156891",
+     "title": "Financial Inclusion through Policy-Enabled Fintech Innovation: Lessons from India’s Digital Payment and Lending Ecosystem",
+     "year": 2024,
+     "sim": 0.745
+    }
+   ]
+  },
+  {
+   "id": "A5062038720",
+   "name": "Stefan Timmermans",
+   "institution": "University of California, Los Angeles",
+   "fit": {
+    "a4": 0.524
+   },
+   "fit_best": 0.524,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1991,
+    "career_years": 34,
+    "recent_papers": 13,
+    "last_author_share": 0.32,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1972, then none until 1991; career counted from 1991"
+   },
+   "circle": 8,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4226296509",
+     "title": "Data Analysis in Qualitative Research: Theorizing with Abductive Analysis",
+     "year": 2022,
+     "sim": 0.823
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3168607149",
+     "title": "Abductive Logic of Inquiry for Quantitative Research in the Digital Age",
+     "year": 2021,
+     "sim": 0.725
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4395457635",
+     "title": "29 THANK YOU, REVIEWER 2 Revising as an Underappreciated Process of Data Analysis",
+     "year": 2024,
+     "sim": 0.66
+    }
+   ]
+  },
+  {
+   "id": "A5073746580",
+   "name": "Gareth Terry",
+   "institution": "Auckland University of Technology",
+   "fit": {
+    "a4": 0.524
+   },
+   "fit_best": 0.524,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 16,
+    "recent_papers": 30,
+    "last_author_share": 0.17,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W7139995036",
+     "title": "Thematic Analysis",
+     "year": 2025,
+     "sim": 0.77
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4410873744",
+     "title": "Reflexive thematic analysis and men's embodiment following injury or illness: A worked example",
+     "year": 2025,
+     "sim": 0.758
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4400344644",
+     "title": "Thematic Analysis",
+     "year": 2024,
+     "sim": 0.742
+    }
+   ]
+  },
+  {
+   "id": "A5004474203",
+   "name": "Richard Baskerville",
+   "institution": "Georgia State University",
+   "fit": {
+    "a2": 0.493,
+    "a3": 0.489
+   },
+   "fit_best": 0.493,
+   "aspects_covered": [
+    "a2",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1988,
+    "career_years": 37,
+    "recent_papers": 26,
+    "last_author_share": 0.55,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4210354484",
+     "title": "Explaining sociotechnical change: an unstable equilibrium perspective",
+     "year": 2022,
+     "sim": 0.755
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4391903443",
+     "title": "Artificial Intelligence and Digital Work: The Sociotechnical Reversal",
+     "year": 2023,
+     "sim": 0.757
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7112336196",
+     "title": "Continuous Digital Transformation: A Confluence Between a Malleable Organization and Constantly Emerging Digitalization",
+     "year": 2025,
+     "sim": 0.752
+    }
+   ]
+  },
+  {
+   "id": "A5032097529",
+   "name": "Alexander Gorbunov",
+   "institution": "National Research University Higher School of Economics",
+   "fit": {
+    "a3": 0.477
+   },
+   "fit_best": 0.477,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 8,
+    "recent_papers": 0,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2008, then none until 2017; career counted from 2017; no papers 2023-2025"
+   },
+   "circle": 25,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4221094703",
+     "title": "Self‐Organization in Network Sociotechnical Systems",
+     "year": 2022,
+     "sim": 0.749
+    }
+   ]
+  },
+  {
+   "id": "A5013714229",
+   "name": "Rosella Carè",
+   "institution": "University of Waterloo",
+   "fit": {
+    "a1": 0.42
+   },
+   "fit_best": 0.42,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 12,
+    "recent_papers": 26,
+    "last_author_share": 0.12,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404645712",
+     "title": "Exploring the landscape of financial inclusion through the lens of financial technologies: A review",
+     "year": 2024,
+     "sim": 0.746
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386248205",
+     "title": "How do FinTech companies contribute to the achievement of SDGs? Insights from case studies",
+     "year": 2023,
+     "sim": 0.732
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4414326244",
+     "title": "Social and Sustainable Finance for Social Innovation and Sustainable Development Goals (SDGs)",
+     "year": 2025,
+     "sim": 0.712
+    }
+   ]
+  },
+  {
+   "id": "A5075852580",
+   "name": "Iustina Alina Boitan",
+   "institution": "Poznań University of Economics and Business",
+   "fit": {
+    "a1": 0.41
+   },
+   "fit_best": 0.41,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2008,
+    "career_years": 17,
+    "recent_papers": 14,
+    "last_author_share": 0.12,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4404645712",
+     "title": "Exploring the landscape of financial inclusion through the lens of financial technologies: A review",
+     "year": 2024,
+     "sim": 0.746
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4386248205",
+     "title": "How do FinTech companies contribute to the achievement of SDGs? Insights from case studies",
+     "year": 2023,
+     "sim": 0.732
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4297939170",
+     "title": "Fintech Companies and Sustainable Development Goals (SDGs) - A Multiple-case Study",
+     "year": 2022,
+     "sim": 0.699
+    }
+   ]
+  }
+ ],
+ "truth_ranks": {
+  "A5070395102": null,
+  "A5071490400": null,
+  "A5027750236": null
+ },
+ "n_close": 56
+}
