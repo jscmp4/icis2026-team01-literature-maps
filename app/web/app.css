@@ -12,7 +12,8 @@
 --a6c:#BA7517;--a6t:light-dark(#633806,#FAC775);--a6s:light-dark(#FAEEDA,#3a2a10);
 --early:light-dark(#27500a,#c0dd97);--early-s:light-dark(#eaf3de,#24351a);--early-c:#639922;
 --mid:light-dark(#633806,#fac775);--mid-s:light-dark(#faeeda,#3a2a10);
---senior:light-dark(#3c3489,#cecbf6);--senior-s:light-dark(#eeedfe,#2b2850)}
+--senior:light-dark(#3c3489,#cecbf6);--senior-s:light-dark(#eeedfe,#2b2850);
+--real:light-dark(#f2b200,#f5c542);--real-k:light-dark(#f2b200,#6b4b00);--real-s:light-dark(#fff4cc,#3b3010)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -41,6 +42,11 @@ header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-cont
 .paths>p{grid-column:1/-1;margin:0}
 .srv::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line2)}
 .srv.up::before{background:var(--accent)}
+/* Public copy with live search off: a neutral pill, not the grey "not running" */
+.srv.ex{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:2px 10px}
+.srv.ex::before{background:none;border:2px solid var(--muted);width:6px;height:6px}
+.privacy{margin:6px 2px 0;font-size:12.5px;line-height:1.4;color:var(--muted)}
+#runhint.offnote{color:var(--ink)}
 .linkbtn{border:0;background:none;padding:4px 2px;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:13px}
 .srcbar select{font-size:13px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:3px 6px;max-width:260px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
@@ -219,6 +225,51 @@ body[data-mode=reviewer].is-chair .chair-only{display:block}
 .tip small{display:block;color:var(--muted)}
 /* empty state and file drop */
 body.no-run .needs-run{display:none!important}
+/* Reveal: the real authors of a held-out paper (runs with a `holdout` block). Gold halo, ink ring
+   and an ink name tag, so it reads on a projector in either theme. */
+.ttlr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn.reveal{font-weight:650;background:var(--ink);color:var(--card);box-shadow:0 0 0 3px var(--real)}
+.btn.reveal.ghost{background:none;color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+.rvnote{border:2px solid var(--ink);border-left:10px solid var(--real);border-radius:12px;background:var(--real-s);padding:8px 12px;margin-bottom:10px;font-size:15px}
+.rvh1{display:flex;align-items:center;gap:8px;min-width:0}
+.rvt{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.rvk2{flex:none;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--card);border-radius:6px;padding:1px 7px}
+.rvrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:6px}
+.rvsum{font-size:16px}.rvsum b{font-size:21px}
+.rva{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);padding:1px 10px 1px 2px;font:inherit;font-size:14.5px;cursor:pointer;min-height:34px}
+.rva span{font-weight:700;color:#1d1d1b;background:var(--real);border-radius:999px;padding:0 8px;font-size:13.5px;white-space:nowrap}
+.rva.on{box-shadow:0 0 0 3px var(--real)}
+.rva:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rvmiss{font-size:15px}
+.rvfoot{margin-top:4px;font-size:12.5px;color:var(--muted)}
+.pn .rv{display:none}
+.pn.real .rv{display:inline}
+.pn.real{opacity:1!important}
+.pn.real.gone{opacity:0!important}
+.res:not([data-view=circle]) .pn.minor.real .dotv{display:none}
+.res:not([data-view=circle]) .pn.minor.real .facev{display:inline}
+.res[data-view=circle] .rvl-a,.res:not([data-view=circle]) .rvl-c{display:none}
+.rvh{fill:var(--real);fill-opacity:.45;stroke:var(--real);stroke-width:2}
+.rvr{fill:none;stroke:var(--ink);stroke-width:4}
+.rvp rect{fill:var(--ink)}
+.rvp text{fill:var(--card);text-anchor:middle;pointer-events:none}
+.rvk{font:700 11px system-ui,sans-serif;letter-spacing:.08em;fill:var(--real-k)!important}
+.rvn{font:700 15px system-ui,sans-serif}
+.lrow.real{border:2px solid var(--ink);box-shadow:0 0 0 3px var(--real);background:var(--real-s)}
+.rtag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:var(--card);border-radius:5px;padding:0 6px;margin:2px 0}
+.lrow.struck .rtag{margin-top:3px}
+.tag.real{background:var(--ink);color:var(--card);font-weight:650}
+@media (prefers-reduced-motion:no-preference){
+  .pn.real .rvh{animation:rvpulse 1.6s ease-in-out infinite}
+  .pn.real .rvb{animation:rvpop .55s ease-out both;transform-box:fill-box;transform-origin:center}
+  .pn.real .rvf{animation:rvfade .4s .3s ease-out both}
+}
+@keyframes rvfade{from{opacity:0}}
+@keyframes rvpulse{50%{fill-opacity:.15}}
+@keyframes rvpop{from{opacity:0;transform:scale(1.8)}to{opacity:1;transform:scale(1)}}
+/* While a live run is working, the results on screen still belong to the previous run. */
+#stats,.main,#team,#path{transition:opacity .3s}
+body.busy :is(#stats,.main,#team,#path){opacity:.45}
 body:not(.no-run) #empty{display:none}
 .drop{display:block;border:2px dashed var(--line2);border-radius:14px;padding:28px 16px;text-align:center;color:var(--muted);cursor:pointer;margin-top:10px}
 .drop u{color:var(--accent)}

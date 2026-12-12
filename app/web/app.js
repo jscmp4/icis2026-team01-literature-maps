@@ -17,8 +17,8 @@ const svg = $('map'), res = $('res'), root = document.documentElement;
 
 const S = {
   run: null, src: '', mode: 'reviewer', chair: false, view: 'aspect', sel: null,
-  declined: {}, picked: [], server: null, savedRuns: [], busy: false, edit: null,
-  draft: { split: '', aspects: [], subs: [], chair: null, ctxBase: '' },
+  declined: {}, picked: [], server: null, savedRuns: [], busy: false, edit: null, reveal: false, health: null,
+  draft: { split: '', aspects: [], subs: [], chair: null, ctxBase: '', runSubs: [] },
 };
 let D = null; // index of the loaded run
 
@@ -113,8 +113,23 @@ function index(run) {
   const yr = s => { const m = /^(\d{4})/.exec(String(s || '')); return m ? +m[1] : null; };
   d.year = yr((run.stats || {}).openalex_date) || yr(run.created) || new Date().getFullYear();
   d.cut = Object.assign({ early_below_years: 8, senior_from_years: 15 }, (run.settings || {}).band_cutoffs || {});
+  d.holdout = readHoldout(run, d);
+  d.real = new Set(d.holdout ? d.holdout.authors.filter(a => a.found).map(a => a.id) : []);
   layoutRun(d);
   return d;
+}
+// Optional `holdout` block (showcase runs made from a held-out test paper): the paper and its real
+// authors, revealed on demand. The pipeline never writes it.
+function readHoldout(run, d) {
+  const h = run.holdout;
+  if (!h || typeof h !== 'object' || !Array.isArray(h.authors)) return null;
+  const overall = Array.isArray(run.top_overall) ? run.top_overall : [];
+  const authors = h.authors.filter(a => a && (a.id || a.name)).map(a => {
+    const id = String(a.id || ''), found = !!(id && d.P[id]);
+    return { id, name: a.name || (found ? d.P[id].name : id), found, earlier: a.has_earlier_work, overall: found ? overall.indexOf(id) + 1 || null : null };
+  });
+  if (!authors.length) return null;
+  return { title: h.title || 'Untitled', venue: h.journal || h.venue || '', year: h.year || '', doi: h.doi || '', before: h.before_year || null, note: h.note || '', authors };
 }
 
 /* Positions for both views. The pipeline sends no coordinates: this is the web app's job. */
@@ -142,7 +157,7 @@ function layoutRun(d) {
   // contact or alternate, a submitting author); count the rest so the view can say so.
   d.hidden = { circles: 0, people: 0 };
   if (d.onMap.size > 40) {
-    const keep = new Set(d.majors);
+    const keep = new Set([...d.majors, ...d.real]);
     Object.values(d.paths).forEach(pt => [...(pt.alternates_same_circle || []), ...(pt.alternates_other_circle || []), ...(pt.via || []).map(v => v.id)].forEach(id => keep.add(id)));
     for (let i = groups.length - 1; i >= 0; i--) {
       const g = groups[i];
@@ -277,6 +292,42 @@ function xnode(id, x, y, r, o) {
   return `<g class="xn" data-p="${esc(id)}" tabindex="0" role="button" aria-label="${esc(nameOf(id))}"><circle class="altr" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r + 8)}" fill="none" stroke="var(--accent)" stroke-width="3"/>${face(id, x, y, r, o)}</g>`;
 }
 const isChairSide = id => !!D.chair && (id === D.chair.id || D.groupOf[id] === 'chair');
+// Name tags for revealed real authors, placed per view: below, above, right or left of the node,
+// whichever stays inside the map and clear of the other real authors' rings and tags. Offsets are
+// in screen units relative to the node's centre; the tag is drawn at full size in both views.
+const RV_H = 44;
+const rvName = id => trunc(D.P[id].name, 30);
+const rvW = id => Math.max(104, Math.min(280, Array.from(rvName(id)).length * 8.9 + 26));
+const rvR = id => D.majors.has(id) ? D.R(id) : 11;
+function placeTags(view) {
+  const s = view === 'c' ? D.k : 1, out = {}, boxes = [];
+  const at = id => { const q = D.pos[id]; return view === 'c' ? (q.cx == null ? null : [q.cx, q.cy]) : [q.ax, q.ay]; };
+  const ids = [...D.real].filter(id => D.onMap.has(id) && at(id)).sort((a, b) => (D.holdout.authors.find(x => x.id === a).overall || 999) - (D.holdout.authors.find(x => x.id === b).overall || 999));
+  for (const id of ids) { const [x, y] = at(id), r = (rvR(id) + 19) * s; boxes.push([x - r, y - r, x + r, y + r]); }
+  const hit = (b, c) => b[0] < c[2] && c[0] < b[2] && b[1] < c[3] && c[1] < b[3];
+  for (const id of ids) {
+    const [x, y] = at(id), w = rvW(id), r = (rvR(id) + 19) * s;
+    const cands = [[0, r + 4 + RV_H / 2], [0, -(r + 4 + RV_H / 2)], [r + 6 + w / 2, 0], [-(r + 6 + w / 2), 0]];
+    let best = null;
+    for (const [ox, oy] of cands) {
+      const cx = Math.min(W - 4 - w / 2, Math.max(4 + w / 2, x + ox)), cy = y + oy;
+      if (cy - RV_H / 2 < 4 || cy + RV_H / 2 > D.H - 4) continue;
+      const b = [cx - w / 2, cy - RV_H / 2, cx + w / 2, cy + RV_H / 2];
+      const t = { dx: cx - x, top: cy - RV_H / 2 - y, b };
+      if (!best) best = t;
+      if (!boxes.some(c => hit(b, c))) { best = t; break; }
+    }
+    if (!best) best = { dx: 0, top: r + 4, b: [x, y, x, y] };
+    boxes.push(best.b);
+    out[id] = best;
+  }
+  return out;
+}
+function rvLabel(id, t, s, cls) {
+  if (!t) return '';
+  const w = rvW(id);
+  return `<g class="rvp ${cls}" transform="scale(${(1 / s).toFixed(4)})"><rect x="${f1(t.dx - w / 2)}" y="${f1(t.top)}" width="${f1(w)}" height="${RV_H}" rx="9"/><text class="rvk" x="${f1(t.dx)}" y="${f1(t.top + 16)}">REAL AUTHOR</text><text class="rvn" x="${f1(t.dx)}" y="${f1(t.top + 35)}">${esc(rvName(id))}</text></g>`;
+}
 
 function buildMap() {
   const H = D.H, k = D.k;
@@ -338,16 +389,20 @@ function buildMap() {
   h += '<g class="lay-circle">';
   for (const g of D.groups) if (!g.chair) for (const id of g.ids) if (!D.onMap.has(id)) { const q = D.pos[id]; h += xnode(id, q.cx, q.cy, 12 * k); }
   h += '</g><g id="people">';
+  const tagsA = D.real.size ? placeTags('a') : {}, tagsC = D.real.size ? placeTags('c') : {};
   const ids = [...D.onMap].sort((a, b) => (D.majors.has(a) ? D.R(a) : 0) - (D.majors.has(b) ? D.R(b) : 0));
   for (const id of ids) {
     const p = D.P[id], q = D.pos[id], major = D.majors.has(id);
     h += `<g class="pn${major ? '' : ' minor'}" data-p="${esc(id)}" tabindex="0" role="button" aria-label="${esc(p.name)}" style="transform:translate(${f1(q.ax)}px,${f1(q.ay)}px) scale(1)">`;
     const deco = R => `<circle class="halo" r="${f1(R + 13)}" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="4 4"/><circle class="altr" r="${f1(R + 9)}" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
+    const rv = D.real.has(id), rR = rvR(id);
+    if (rv) h += `<g class="rv rvb"><circle class="rvh" r="${f1(rR + 19)}"/><circle class="rvr" r="${f1(rR + 11)}"/></g>`;
     if (major) { const R = D.R(id); h += deco(R) + face(id, 0, 0, R) + cross(0, 0, R, 'x'); }
     else {
       h += `<g class="dotv">${deco(4.5)}<circle r="9" fill="transparent"/><circle class="face" r="4.5" fill="var(--line2)"/>${cross(0, 0, 6, 'x')}</g>`;
       h += `<g class="facev">${deco(11)}${face(id, 0, 0, 11)}${cross(0, 0, 11, 'x')}</g>`;
     }
+    if (rv) h += `<g class="rv rvf">${rvLabel(id, tagsA[id], 1, 'rvl-a')}${rvLabel(id, tagsC[id], k, 'rvl-c')}</g>`;
     h += '</g>';
   }
   svg.innerHTML = h + '</g>';
@@ -366,7 +421,10 @@ function updateMap() {
     g.classList.toggle('sel', S.sel === id);
     g.classList.toggle('dec', ch && !!S.declined[id]);
     g.classList.toggle('alt', al.has(id));
+    g.classList.toggle('real', S.reveal && D.real.has(id));
   }
+  // Revealed authors are drawn last, so their rings and tags sit on top of everyone else.
+  if (S.reveal) for (const g of svg.querySelectorAll('.pn.real')) if (g.nextElementSibling) g.parentNode.appendChild(g);
   for (const l of svg.querySelectorAll('.al')) l.classList.toggle('dim', faded(l.dataset.p, m));
   for (const g of svg.querySelectorAll('.xn')) { g.classList.toggle('alt', al.has(g.dataset.p)); g.classList.toggle('sel', S.sel === g.dataset.p); }
   for (const g of svg.querySelectorAll('.hubg')) {
@@ -385,15 +443,68 @@ function drawList() {
     let h = `<div><div class="lh"><i style="background:${cc(a.id)}"></i><span title="${esc(a.label)}">${esc(a.label)}</span></div>`;
     const ids = D.top[a.id];
     h += ids.map(id => {
-      const p = D.P[id], f = p.fit[a.id] || 0;
-      if (m === 'reviewer' && p.conflict) return `<div class="lrow struck" title="${esc(p.name)}">${avatar(id, 12)}<div><b>${esc(p.name)}</b><small>removed: ${esc(p.conflict)}</small></div></div>`;
-      return `<button class="lrow${faded(id, m) ? ' dim' : ''}${S.sel === id ? ' on' : ''}" data-p="${esc(id)}" title="${esc(p.name)}${p.institution ? ' · ' + esc(p.institution) : ''}">${avatar(id, 12)}<div><b>${esc(p.name)}</b><span class="lbar"><span class="trk"><i style="width:${f1((100 * f) / D.fmax)}%;background:${cc(a.id)}"></i></span>${bandPill(p)}</span></div></button>`;
+      const p = D.P[id], f = p.fit[a.id] || 0, rv = S.reveal && D.real.has(id);
+      const rt = rv ? '<span class="rtag">real author</span>' : '';
+      if (m === 'reviewer' && p.conflict) return `<div class="lrow struck${rv ? ' real' : ''}" title="${esc(p.name)}">${avatar(id, 12)}<div><b>${esc(p.name)}</b><small>removed: ${esc(p.conflict)}</small>${rt}</div></div>`;
+      return `<button class="lrow${faded(id, m) && !rv ? ' dim' : ''}${S.sel === id ? ' on' : ''}${rv ? ' real' : ''}" data-p="${esc(id)}" title="${esc(p.name)}${p.institution ? ' · ' + esc(p.institution) : ''}">${avatar(id, 12)}<div><b>${esc(p.name)}</b>${rt}<span class="lbar"><span class="trk"><i style="width:${f1((100 * f) / D.fmax)}%;background:${cc(a.id)}"></i></span>${bandPill(p)}</span></div></button>`;
     }).join('');
     const t = thinInfo(a, m);
     if (t) h += `<div class="thinbox">${esc(t.msg)}${t.searched ? `<small>Searched: ${esc(t.searched)}</small>` : ''}</div>`;
     else if (!ids.length) h += '<div class="lempty">Nobody close.</div>';
     return h + '</div>';
   }).join('');
+}
+
+/* ---------- reveal (runs with a held-out paper) ---------- */
+// Where a found author stands: rank in top_overall and in each aspect's top list.
+function realPlace(a) {
+  if (!D.onMap.has(a.id)) return 'in the results, but not close on any aspect';
+  const rk = D.aspects.map(x => ({ x, r: D.top[x.id].indexOf(a.id) + 1 })).filter(v => v.r).sort((u, v) => u.r - v.r);
+  const parts = [];
+  if (a.overall) parts.push(`<b>#${a.overall} overall</b>`);
+  rk.slice(0, 2).forEach(v => parts.push(`<b>#${v.r}</b> for <span style="color:${ct(v.x.id)}">${esc(v.x.label)}</span>`));
+  if (rk.length > 2) parts.push(`${rk.length - 2} more aspect${rk.length > 3 ? 's' : ''}`);
+  return parts.length ? parts.join(' · ') : 'on the map, outside the 10 closest for every aspect';
+}
+// Found authors, best placed first: overall rank, then best aspect rank, then fit.
+function foundReal() {
+  const key = a => D.onMap.has(a.id) ? [a.overall || 999, Math.min(999, ...D.aspects.map(x => D.top[x.id].indexOf(a.id) + 1 || 999)), -D.fbest(D.P[a.id])] : [1e4, 1e4, 0];
+  const f = D.holdout ? D.holdout.authors.filter(a => a.found) : [];
+  return f.sort((u, v) => { const x = key(u), y = key(v); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
+}
+function bestReal() { const f = foundReal().filter(a => D.onMap.has(a.id)); return f.length ? f[0].id : null; }
+function drawReveal() {
+  const ho = D.holdout, b = $('reveal'), el = $('rvnote');
+  b.hidden = !ho;
+  b.textContent = S.reveal ? 'Hide the real authors' : 'Reveal the real authors';
+  b.classList.toggle('ghost', !!S.reveal);
+  b.setAttribute('aria-pressed', !!S.reveal);
+  el.hidden = !ho || !S.reveal;
+  if (el.hidden) { el.innerHTML = ''; return; }
+  const doi = safeUrl(/^10\./.test(ho.doi) ? 'https://doi.org/' + ho.doi : ho.doi);
+  const cite = `“${esc(ho.title)}”${ho.venue ? `, <i>${esc(ho.venue)}</i>` : ''}${ho.year ? `, ${esc(ho.year)}` : ''}`;
+  const full = `${ho.title}${ho.venue ? ', ' + ho.venue : ''}${ho.year ? ', ' + ho.year : ''}`;
+  let h = `<div class="rvh1"><span class="rvk2">Held-out paper</span>${doi ? `<a class="rvt" href="${esc(doi)}" target="_blank" rel="noopener" title="${esc(full)}">${cite}</a>` : `<span class="rvt" title="${esc(full)}">${cite}</span>`}</div>`;
+  const found = foundReal(), miss = ho.authors.filter(a => !a.found);
+  h += `<div class="rvrow"><span class="rvsum">Found <b>${found.length}</b> of ${plural(ho.authors.length, 'real author')}${found.length ? ':' : '.'}</span>`;
+  h += found.map(a => `<button class="rva${S.sel === a.id ? ' on' : ''}" data-p="${esc(a.id)}" title="${esc(a.name)}: ${esc(realPlace(a).replace(/<[^>]+>/g, ''))}">${avatar(a.id, 11)}<b>${esc(a.name)}</b><span>${realRank(a)}</span></button>`).join('');
+  if (miss.length) h += `<span class="rvmiss">Not found: ${miss.map(a => esc(a.name) + (a.earlier === false ? ' (no earlier work to find)' : '')).join(', ')}.</span>`;
+  h += '</div>';
+  // Say what the tool was given in this run: a reviewer showcase may enter the real authors as
+  // submitting authors (they are then crossed out as reviewers), so never claim they were hidden.
+  const given = ho.authors.filter(a => D.subs.has(a.id));
+  const saw = ho.before ? `The tool saw only work published before ${esc(ho.before)}, without this paper` : 'The tool did not see this paper';
+  h += given.length
+    ? `<div class="rvfoot">${saw}. Its authors were entered as submitting authors, so reviewer mode crosses them out.</div>`
+    : `<div class="rvfoot" title="${esc(ho.note)}">${saw}, and was not told the authors.</div>`;
+  el.innerHTML = h;
+}
+// Short rank for the author chip: overall rank, else the best aspect rank.
+function realRank(a) {
+  if (!D.onMap.has(a.id)) return 'not close on any aspect';
+  if (a.overall) return `#${a.overall} overall`;
+  const rk = D.aspects.map(x => ({ x, r: D.top[x.id].indexOf(a.id) + 1 })).filter(v => v.r).sort((u, v) => u.r - v.r)[0];
+  return rk ? `#${rk.r} for ${esc(rk.x.label)}` : 'on the map, outside the top 10';
 }
 
 /* ---------- detail panel ---------- */
@@ -442,6 +553,7 @@ function drawDetail() {
   h += '</div></div></div>';
   if (p.institution) h += `<div class="inst muted">${esc(p.institution)}</div>`;
   const tags = [];
+  if (S.reveal && D.real.has(id)) tags.push('<span class="tag real">real author of the held-out paper</span>');
   if (D.subs.has(id)) tags.push('<span class="tag bad">submitting author</span>');
   if (D.contacts.has(id)) tags.push('<span class="tag acc">your co-author</span>');
   if (teamOf(m).members.includes(id)) tags.push(`<span class="tag">in the ${m} team</span>`);
@@ -534,7 +646,19 @@ function draftState() {
   const run = D ? D.aspects : [], asp = S.draft.aspects;
   const aspChanged = asp.length !== run.length || asp.some((a, i) => !run[i] || a.src !== run[i].id || a.label.trim() !== run[i].label || (a.query || '').trim() !== (run[i].query || '').trim());
   const ctxChanged = ctxKey(S.draft) !== S.draft.ctxBase;
-  return { proj, projChanged, aspChanged, ctxChanged };
+  // A different project (not a reworded one) should not inherit the loaded run's submitting authors.
+  const newProject = !!D && projChanged && !!S.draft.split && !sameProject(proj, S.draft.split);
+  const staleSubs = newProject ? S.draft.subs.filter(x => (S.draft.runSubs || []).includes(x.id)) : [];
+  return { proj, projChanged, aspChanged, ctxChanged, newProject, staleSubs };
+}
+// Word overlap of two project texts: fixing a typo keeps the project, pasting a new one does not.
+function sameProject(a, b) {
+  const words = t => new Set(String(t).toLowerCase().match(/\p{L}{4,}/gu) || []);
+  const A = words(a), B = words(b);
+  if (!A.size || !B.size) return false;
+  let n = 0;
+  A.forEach(w => { if (B.has(w)) n++; });
+  return n / (A.size + B.size - n) >= 0.5;
 }
 const ctxKey = dr => JSON.stringify([dr.subs.map(x => x.id), dr.chair ? dr.chair.id : null]);
 function drawChips() {
@@ -569,11 +693,15 @@ function openEditor(i) {
 function drawDirty() {
   const st = draftState();
   let label = 'Find people', hint = '';
-  if (!D || st.projChanged || !S.draft.aspects.length) hint = D && st.projChanged ? 'Project changed: it will be split into aspects again.' : '';
+  if (!D || st.projChanged || !S.draft.aspects.length) hint = D && st.projChanged ? 'Project changed: it will be split into aspects again.' + (st.staleSubs.length ? ` The previous project's ${st.staleSubs.length > 1 ? 'submitting authors are' : 'submitting author is'} dropped.` : '') : '';
   else if (st.aspChanged || st.ctxChanged) { label = 'Run again'; hint = st.aspChanged ? 'Searches the edited aspects; unchanged ones come from the cache.' : 'Uses the new submitting authors and chair.'; }
+  const ex = examplesOnly();
+  if (ex) { label = 'Find people'; hint = offMsg(); }
   $('run').textContent = S.busy ? 'Working…' : label;
+  $('run').disabled = S.busy || ex;
   $('runhint').textContent = S.busy ? '' : hint;
-  $('dirty').textContent = D && !S.busy && !st.projChanged && st.aspChanged ? 'Aspects edited: press Run again to update the people.' : '';
+  $('runhint').classList.toggle('offnote', ex && !S.busy);
+  $('dirty').textContent = D && !S.busy && !ex && !st.projChanged && st.aspChanged ? 'Aspects edited: press Run again to update the people.' : '';
 }
 
 /* ---------- submitting authors and chair ---------- */
@@ -601,6 +729,7 @@ function picker(inp, box, onPick) {
     clearTimeout(timer);
     const q = inp.value.trim();
     if (q.length < 2) { close(); return; }
+    if (examplesOnly()) { render([], offMsg()); return; }
     const direct = /^A\d{3,}$/i.test(q) ? [{ id: q.toUpperCase(), name: q.toUpperCase(), institution: 'OpenAlex author id, as typed' }] : [];
     timer = setTimeout(async () => {
       const my = ++seq;
@@ -647,13 +776,26 @@ function drawSrc() {
   $('src').innerHTML = `Showing <b>${esc(r.name || 'run')}</b>${when ? ' · ' + esc(when) : ''} · ${esc(S.src)}`;
 }
 function drawServer() {
-  const el = $('srv');
-  el.classList.toggle('up', !!S.server);
-  el.textContent = S.server === null ? 'server: checking' : S.server ? 'server: connected' : 'server: not running';
-  el.title = (S.server ? `API at ${API || location.origin}` : 'Saved runs still work. Live search needs the server.') + ' Click to check again.';
+  const el = $('srv'), ex = examplesOnly(), pub = !!(S.server && S.health && S.health.public);
+  el.classList.toggle('up', !!S.server && !ex);
+  el.classList.toggle('ex', ex);
+  el.textContent = S.server === null ? 'server: checking' : ex ? 'examples only' : S.server ? 'server: connected' : 'server: not running';
+  el.title = (ex ? offMsg() : S.server ? `API at ${API || location.origin}` : 'Saved runs still work. Live search needs the server.') + ' Click to check again.';
   const sel = $('saved');
   sel.hidden = !S.server || !S.savedRuns.length;
-  sel.innerHTML = '<option value="">Saved runs…</option>' + S.savedRuns.map(r => `<option value="${esc(r.name)}">${esc(r.name)}${r.project ? ' – ' + esc(trunc(r.project, 40)) : ''}</option>`).join('');
+  sel.setAttribute('aria-label', pub ? 'Example runs' : 'Saved runs');
+  sel.innerHTML = `<option value="">${pub ? 'Examples…' : 'Saved runs…'}</option>` + S.savedRuns.map(r => `<option value="${esc(r.name)}">${esc(r.name)}${r.project ? ' – ' + esc(trunc(r.project, 40)) : ''}</option>`).join('');
+  drawLive();
+}
+// Live public copy: the privacy note shows before anyone types, and the project box takes at most
+// the server's limit. Examples only: Find people is off (drawDirty) and the pickers do not search.
+function drawLive() {
+  const h = S.health, pl = publicLive(), note = pl ? String(h.privacy_note || '') : '';
+  $('privacy').hidden = !note;
+  $('privacy').textContent = note;
+  const mx = pl ? Math.floor(Number(h.max_project_chars)) : 0;
+  if (mx > 0) $('project').maxLength = mx; else $('project').removeAttribute('maxlength');
+  drawDirty();
 }
 
 /* ---------- drawing everything ---------- */
@@ -662,7 +804,7 @@ function drawAll() {
   $('hint').textContent = HINT[S.mode];
   res.dataset.view = S.view;
   document.querySelectorAll('#views button').forEach(b => { b.classList.toggle('on', b.dataset.v === S.view); b.setAttribute('aria-pressed', b.dataset.v === S.view); });
-  updateMap(); drawList(); drawDetail(); drawTeam(); drawPath();
+  updateMap(); drawList(); drawDetail(); drawTeam(); drawPath(); drawReveal();
   if (!$('chips').contains(document.activeElement)) drawChips();
 }
 function applyMode() {
@@ -676,7 +818,7 @@ function setMode(m) { S.mode = m; if (m !== 'reviewer') S.chair = false; applyMo
 function pick(id, scroll) {
   if (!D || !D.P[id]) return;
   S.sel = id;
-  updateMap(); drawList(); drawDetail(); drawTeam();
+  updateMap(); drawList(); drawDetail(); drawTeam(); drawReveal();
   if (scroll && matchMedia('(max-width:860px)').matches) $('detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 let tt;
@@ -700,6 +842,7 @@ function loadRun(run, src) {
     chair: !run.sample && D.chair ? { id: D.chair.id, name: D.chair.name } : null,
   };
   S.draft.ctxBase = ctxKey(S.draft);
+  S.draft.runSubs = S.draft.subs.map(x => x.id);
   $('project').value = run.project || '';
   if (first) {
     const qm = Q.get('mode'), qv = Q.get('view');
@@ -709,6 +852,9 @@ function loadRun(run, src) {
   }
   const t = teamOf(S.mode).members;
   S.sel = t[0] || (run.top_overall || []).find(id => D.P[id]) || [...D.onMap][0] || null;
+  // A held-out paper's authors stay hidden until "Reveal" (or ?reveal=1 on the first load).
+  S.reveal = first && Q.get('reveal') === '1' && !!D.holdout;
+  if (S.reveal) S.sel = bestReal() || S.sel;
   document.body.classList.remove('no-run');
   $('sample').hidden = !run.sample;
   setSteps(['done', 'done', 'done', 'done']);
@@ -721,7 +867,10 @@ async function getJSON(url) {
   if (!r.ok) throw new Error(`${r.status} ${r.statusText || 'error'}`);
   try { return await r.json(); } catch (e) { throw new Error('not valid JSON'); }
 }
-async function api(path, { method = 'GET', body, timeout = 15000 } = {}) {
+// A call that finds no server updates the header status too (the server may stop while the page is open).
+function wentOffline() { if (S.server) { S.server = false; S.savedRuns = []; S.health = null; drawServer(); } }
+async function api(path, { method = 'GET', body, timeout = 15000, quiet = false } = {}) {
+  const gone = () => { if (!quiet) wentOffline(); };
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), timeout);
   let r;
   try {
@@ -729,6 +878,7 @@ async function api(path, { method = 'GET', body, timeout = 15000 } = {}) {
   } catch (e) {
     const err = new Error(e.name === 'AbortError' ? `No answer from the server after ${Math.round(timeout / 1000)} s.` : 'The server is not reachable.');
     err.offline = e.name !== 'AbortError';
+    if (err.offline) gone();
     throw err;
   } finally { clearTimeout(timer); }
   const txt = await r.text();
@@ -738,16 +888,34 @@ async function api(path, { method = 'GET', body, timeout = 15000 } = {}) {
     const err = new Error((j && (j.error || j.detail || j.message)) || `The server answered ${r.status} ${r.statusText || ''}`.trim());
     err.status = r.status;
     err.offline = !j && [404, 405, 501].includes(r.status); // a plain file server, not our API
+    if (err.offline) gone();
     throw err;
   }
-  if (j === null) { const err = new Error('The server sent something that is not JSON.'); err.offline = true; throw err; }
+  if (j === null) { const err = new Error('The server sent something that is not JSON.'); err.offline = true; gone(); throw err; }
+  // The public copy streams a long run: HTTP 200 at once, spaces while it works, then the JSON. A
+  // run that fails after that point arrives as {"error", "status"} with HTTP 200. It is an error,
+  // not a missing server, so there is no fallback and the header stays as it is.
+  if (j && typeof j === 'object' && !Array.isArray(j) && typeof j.error === 'string' && !j.schema) {
+    const err = new Error(j.error);
+    err.status = j.status;
+    throw err;
+  }
   return j;
 }
 async function probeServer() {
-  try { const r = await api('/api/runs', { timeout: 2500 }); S.server = true; S.savedRuns = Array.isArray(r) ? r.filter(x => x && x.name) : []; }
-  catch (e) { S.server = !e.offline && e.status != null; S.savedRuns = []; }
+  try {
+    const r = await api('/api/runs', { timeout: 2500 });
+    S.server = true; S.savedRuns = Array.isArray(r) ? r.filter(x => x && x.name) : [];
+    // The team's server has no public/live fields, so nothing below changes there.
+    try { const h = await api('/api/health', { timeout: 2500, quiet: true }); S.health = h && typeof h === 'object' && !Array.isArray(h) ? h : null; }
+    catch (e) { S.health = null; }
+  } catch (e) { S.server = !e.offline && e.status != null; S.savedRuns = []; S.health = null; }
   drawServer();
 }
+// Public copy (deploy/public_server.py): live search off ("examples only"), or on with a privacy note.
+const examplesOnly = () => !!(S.server && S.health && S.health.live === false);
+const publicLive = () => !!(S.server && S.health && S.health.public && S.health.live === true);
+const offMsg = () => String((S.health && S.health.message) || 'Live search is off on this server: pick an example from the menu.');
 function showEmpty(msg) {
   document.body.classList.add('no-run');
   $('emptymsg').textContent = msg;
@@ -756,14 +924,16 @@ function showEmpty(msg) {
 async function boot() {
   const probe = probeServer();
   const runParam = Q.get('run');
-  const tries = runParam ? [['url', runParam]] : [['api', 'demo'], ['url', '../runs/demo.json'], ['url', '../fixtures/sample_run.json']];
+  const tries = runParam ? [['url', runParam]] : [['api', 'demo'], ['api', null], ['url', '../runs/demo.json'], ['url', '../fixtures/sample_run.json']];
   let last = null;
   for (const [kind, where] of tries) {
     try {
       if (kind === 'api') {
         await probe;
         if (!S.server) continue;
-        loadRun(await api('/api/runs/' + encodeURIComponent(where), { timeout: 10000 }), `saved run "${where}" from the server`);
+        const name = where || (S.savedRuns.find(r => r.name !== 'demo') || {}).name;
+        if (!name) continue;
+        loadRun(await api('/api/runs/' + encodeURIComponent(name), { timeout: 10000 }), `saved run "${name}" from the server`);
       } else loadRun(await getJSON(where), 'from ' + where);
       break;
     } catch (e) { last = { where, e }; }
@@ -804,14 +974,20 @@ function errHtml(e) {
   return esc(e.message || String(e));
 }
 async function findPeople() {
-  if (S.busy) return;
+  if (S.busy || examplesOnly()) return;
   const st = draftState();
   if (!st.proj) { runMsg('Describe your project first: a few sentences are enough.', true); return; }
   const split = !D || st.projChanged || !S.draft.aspects.length;
   const prev = stepsNow(), t0 = performance.now();
-  S.busy = true; $('run').disabled = true; runMsg(''); drawDirty();
+  const prevSubs = S.draft.subs.slice(), dropped = st.staleSubs;
+  S.busy = true; runMsg(''); drawDirty();
+  document.body.classList.add('busy');
   let timer = null;
   try {
+    if (dropped.length) {
+      S.draft.subs = S.draft.subs.filter(x => !dropped.includes(x));
+      drawCtx();
+    }
     if (split) {
       setSteps(['run', '', '', '']);
       runMsg('Splitting the project into aspects…');
@@ -822,7 +998,10 @@ async function findPeople() {
       drawChips();
     }
     setSteps(['done', 'run', '', '']);
-    const tick = () => runMsg(`Searching papers and scoring people… ${Math.round((performance.now() - t0) / 1000)} s`);
+    const tick = () => {
+      const s = Math.round((performance.now() - t0) / 1000);
+      runMsg(`Searching papers and scoring people… ${s} s` + (s >= 8 ? ' (new searches take about 30 s; repeated ones come from the cache)' : ''));
+    };
     tick(); timer = setInterval(tick, 1000);
     const run = await api('/api/run', { method: 'POST', body: request(st.proj), timeout: 300000 });
     clearInterval(timer); timer = null;
@@ -832,13 +1011,16 @@ async function findPeople() {
     loadRun(run, 'live run');
     if (!S.server) probeServer();
     const secs = Math.round((performance.now() - t0) / 1000), c = (run.stats || {}).cost_usd;
-    runMsg(`Done in ${secs} s${c != null ? `, OpenAlex cost $${Number(c).toFixed(3)}` : ''}.`);
+    const gone = dropped.length ? ` Dropped the previous project's submitting ${dropped.length > 1 ? 'authors' : 'author'} (${esc(dropped.map(x => x.name || x.id).join(', '))}): add this project's under "Submitting authors and chair".` : '';
+    runMsg(`Done in ${secs} s${c != null ? `, OpenAlex cost $${Number(c).toFixed(3)}` : ''}.${gone}`);
   } catch (e) {
     setSteps(prev);
+    if (dropped.length && S.draft.split !== st.proj) { S.draft.subs = prevSubs; drawCtx(); } // the split failed: nothing changed
     runMsg(errHtml(e), true);
   } finally {
     if (timer) clearInterval(timer);
-    S.busy = false; $('run').disabled = false; drawDirty();
+    document.body.classList.remove('busy');
+    S.busy = false; drawDirty();
   }
 }
 
@@ -912,6 +1094,19 @@ svg.addEventListener('keydown', e => { const g = e.target.closest('.pn,.xn'); if
 $('list').addEventListener('click', e => { const b = e.target.closest('.lrow[data-p]'); if (b) pick(b.dataset.p, true); });
 $('team').addEventListener('click', e => { const b = e.target.closest('.mem'); if (b) pick(b.dataset.p, true); });
 $('detail').addEventListener('click', e => { const b = e.target.closest('.mate'); if (b) pick(b.dataset.p); });
+$('reveal').addEventListener('click', () => {
+  if (!D || !D.holdout) return;
+  S.reveal = !S.reveal;
+  if (S.reveal) S.sel = bestReal() || S.sel;
+  tip.hidden = true;
+  drawAll();
+  // Bring the note and the map into view together, just under the sticky header.
+  if (S.reveal) {
+    const top = res.getBoundingClientRect().top - document.querySelector('header').offsetHeight - 8;
+    if (Math.abs(top) > 40) window.scrollBy({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+});
+$('rvnote').addEventListener('click', e => { const b = e.target.closest('.rva'); if (b) pick(b.dataset.p, true); });
 function addAlt(id) {
   if (!S.picked.includes(id)) S.picked.push(id);
   toast(`${nameOf(id)} added to alternates`);
@@ -996,7 +1191,7 @@ picker($('chq'), $('chsugg'), x => { S.draft.chair = x; drawCtx(); });
 $('subs').addEventListener('click', e => { const b = e.target.closest('[data-si]'); if (b) { S.draft.subs.splice(+b.dataset.si, 1); drawCtx(); } });
 $('chtok').addEventListener('click', e => { if (e.target.closest('[data-ci]')) { S.draft.chair = null; drawCtx(); } });
 // files, saved runs, theme
-$('srv').addEventListener('click', async () => { S.server = null; drawServer(); await probeServer(); toast(S.server ? 'Server connected' : 'Server still not running'); });
+$('srv').addEventListener('click', async () => { S.server = null; drawServer(); await probeServer(); toast(examplesOnly() ? 'Examples only: live search is off on this server' : S.server ? 'Server connected' : 'Server still not running'); });
 $('open').addEventListener('click', () => $('file').click());
 $('drop').addEventListener('click', e => { e.preventDefault(); $('file').click(); });
 $('drop').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });

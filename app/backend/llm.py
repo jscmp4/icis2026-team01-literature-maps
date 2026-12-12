@@ -58,6 +58,16 @@ class LLMError(RuntimeError):
     pass
 
 
+def openrouter_cost(usage: dict) -> float:
+    """USD one OpenRouter call cost, from its `usage` block. With BYOK (the request runs on the
+    user's own Anthropic key) `cost` is only OpenRouter's fee, often 0, and the model's price is
+    billed by the provider: it is in cost_details.upstream_inference_cost (measured 12 Dec)."""
+    cost = float(usage.get("cost") or 0)
+    if usage.get("is_byok"):
+        cost += float((usage.get("cost_details") or {}).get("upstream_inference_cost") or 0)
+    return cost
+
+
 def load_prompt(name: str) -> str:
     """System prompt text between the <!-- SYSTEM --> markers of prompts/<name>.md."""
     text = (PROMPTS_DIR / f"{name}.md").read_text(encoding="utf-8")
@@ -203,7 +213,7 @@ class LLM:
             if choice.get("finish_reason") == "length":
                 raise LLMError("LLM answer was cut off at max_tokens")
             text = (choice.get("message") or {}).get("content") or ""
-            return text, float((d.get("usage") or {}).get("cost") or 0)
+            return text, openrouter_cost(d.get("usage") or {})
         raise LLMError("OpenRouter kept failing")
 
     def _claude_cli(self, system: str, user: str) -> tuple[str, float]:

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scholar finder</title>
-<link rel="stylesheet" href="app.css?v=8">
+<link rel="stylesheet" href="app.css?v=18">
 <script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('sf-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body data-mode="reviewer" class="no-run">
@@ -40,6 +40,7 @@
     <section class="card">
       <div class="ttl"><h2>Your project</h2></div>
       <textarea id="project" aria-label="Project description" placeholder="Describe your project in a few sentences: what you study, how, and with which data."></textarea>
+      <p class="privacy" id="privacy" hidden></p>
       <div class="runrow"><button class="btn" id="run">Find people</button><span class="muted" id="runhint"></span></div>
       <ol class="steps" id="steps"><li>Split into aspects</li><li>Search papers</li><li>Score people</li><li>Build team</li></ol>
       <p class="runmsg" id="runmsg" role="status"></p>
@@ -76,8 +77,9 @@
     <section class="card res" id="res" data-view="aspect">
       <div class="ttl">
         <div class="seg" id="views" role="group" aria-label="View"><button id="v-aspect" data-v="aspect" class="on">By aspect</button><button id="v-circle" data-v="circle">Inner circles</button><button id="v-list" data-v="list">List</button></div>
-        <span class="pill" id="hint"></span>
+        <span class="ttlr"><button class="btn reveal" id="reveal" hidden aria-pressed="false">Reveal the real authors</button><span class="pill" id="hint"></span></span>
       </div>
+      <div class="rvnote" id="rvnote" hidden aria-live="polite"></div>
       <svg id="map" viewBox="0 0 800 525" role="img" aria-label="Map of matching researchers"></svg>
       <div id="list"></div>
       <div class="legend">
@@ -108,7 +110,7 @@
 <div class="toast" id="toast" role="status"></div>
 <div class="tip" id="tip" hidden></div>
 <div class="dropov">Drop the run file to open it</div>
-<script src="layout.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="layout.js?v=18"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

@@ -32,6 +32,7 @@ Without `?run=`, the page tries `/api/runs/demo`, then `../runs/demo.json`, then
 | `theme=light\|dark` | Colour scheme (the ◐ button switches it and remembers the choice) |
 | `api=http://host:port` | API on another origin (the server must then allow CORS) |
 | `cache=1` | Live runs send `use_cache_only: true` |
+| `reveal=1` | Open a run with a `holdout` block already revealed |
 
 `window.ScholarFinder.load(runResult)` shows a run from the console or a test script.
 
@@ -47,4 +48,27 @@ Without `?run=`, the page tries `/api/runs/demo`, then `../runs/demo.json`, then
   removed in reviewer mode) and quotes `aspects[].searched`.
 - Sample runs never send their made-up submitting-author or chair ids to the API, and get no
   OpenAlex links built from their ids.
+- A different project (under half of its words shared with the loaded run's project) drops the
+  loaded run's submitting authors before it runs, and says so; the chair stays. A reworded
+  project keeps them.
+- Runs with a `holdout` block (showcase runs made from a held-out paper) get a "Reveal the real
+  authors" button. It gives the real authors a gold halo, an ink ring and a "real author" name tag on
+  the map (a small dot becomes a face), marks their rows in the list, and shows a note: the paper
+  (title, venue, year), "Found n of m real authors" with each found author's rank, and "Not found"
+  for the rest. The best-ranked found author is selected. Real authors are never hidden in the
+  circle view. If the real authors were entered as submitting authors, the note says so rather than
+  claiming they were hidden. Loading another run hides the reveal again.
+- Public copy (`deploy/public_server.py`): after `/api/runs` answers, the page also reads
+  `/api/health` (a failure there is ignored). With `"live": false` the header pill says "examples
+  only" (the server's `message` is its tooltip), Find people is off with that message beside it,
+  the author pickers show the message instead of searching, and the menu reads "Examples…" when
+  `"public": true`. With `"public": true, "live": true` the `privacy_note` shows under the project
+  box before anyone types, and the box takes at most `max_project_chars`. The team's own server
+  sends none of these fields, so nothing changes there. Refusals (429, 503) show the server's
+  `error` text and leave the header as it is. The public copy streams long runs (HTTP 200 at once,
+  spaces, then the JSON), so a body `{"error": …}` without `schema` that arrives with HTTP 200 is
+  shown as an error too, with no fallback. Without a `demo` run, the page opens the server's
+  first saved run.
+- While a live run works, the results still on screen (stats, map, team, paths) are dimmed.
+  If any API call finds no server, the header switches to "server: not running" at once.
 - After changing a CSS or JS file, bump `?v=` in `index.html` so browsers do not keep the old one.
