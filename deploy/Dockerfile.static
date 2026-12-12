@@ -1,0 +1,21 @@
+# Examples only (fly.static.toml), or the front (fly.front.toml): the web app, the sample fixture
+# and the runs listed in deploy/public_runs.txt; no pipeline, no pip packages, no keys. As the
+# front, live calls go to the worker named by the WORKER_URL secret.
+# Build context = repo root, with deploy/Dockerfile.dockerignore (see deploy/README.md).
+FROM python:3.12-slim AS runs
+WORKDIR /stage
+COPY app/runs/ runs/
+COPY deploy/public_runs.txt deploy/pick_runs.py ./
+RUN python pick_runs.py public_runs.txt runs out
+
+FROM python:3.12-slim
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PUBLIC_MODE=1 PORT=8080
+WORKDIR /srv
+COPY app/web/ app/web/
+COPY app/fixtures/sample_run.json app/fixtures/sample_run.json
+COPY --from=runs /stage/out/ app/runs/
+COPY deploy/public_server.py deploy/public_runs.txt deploy/
+RUN useradd --system --uid 10001 --no-create-home web
+USER web
+EXPOSE 8080
+CMD ["python", "deploy/public_server.py", "--host", "0.0.0.0", "--port", "8080"]

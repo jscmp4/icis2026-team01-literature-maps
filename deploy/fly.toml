@@ -1,0 +1,43 @@
+# Scholar finder, public copy with live runs (milestone 2). Separate from the personal site
+# (app "shichaojia"). Deploy from the repo root; the exact commands are in deploy/README.md.
+# Keys are Fly secrets (OPENALEX_API_KEY, OPENROUTER_API_KEY), never in this file or the image.
+# This is the deployed config. A fresh run takes about 250 s here (measured 12 Dec).
+app = "scholar-finder-icis"
+primary_region = "lhr"            # closest Fly region to Lisbon (mad and cdg are deprecated)
+
+[env]
+  PUBLIC_MODE = "1"
+  PORT = "8080"
+  # Limits for live runs (deploy/public_server.py). Change here and redeploy, or override one
+  # with `fly secrets set NAME=value` (that restarts the machine and wins over [env]).
+  MAX_PROJECT_CHARS = "2000"
+  IP_RUNS_PER_HOUR = "10"         # per client network (Fly-Client-IP; IPv6 grouped by /64)
+  IP_RUNS_PER_DAY = "25"
+  DAILY_RUNS = "60"               # all visitors, per UTC day (~$0.24 each: LLM $0.23, OpenAlex $0.014)
+  DAILY_LLM_USD = "15"            # stop live calls after this much LLM spend in a UTC day
+  OPENALEX_FLOOR_USD = "0.05"     # stop when the key's daily OpenAlex budget falls below this
+  MAX_WAITING = "4"               # runs waiting behind the one that is working
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"      # keep the one machine running during the event: no cold starts
+  auto_start_machines = true
+  min_machines_running = 1
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 40
+    hard_limit = 80
+
+[[http_service.checks]]
+  grace_period = "30s"
+  interval = "30s"
+  timeout = "5s"
+  method = "GET"
+  path = "/api/health"
+
+# A dedicated core: embedding ~1,350 papers per new project is CPU-bound, and shared CPUs are
+# throttled after a short burst. 2 GB holds the model and a run comfortably.
+[[vm]]
+  size = "performance-1x"
+  memory = "2gb"

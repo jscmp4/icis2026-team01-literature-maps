@@ -1,0 +1,17 @@
+# Build context for both Dockerfiles: the repo root, minus everything not listed here.
+# Allowlist: nothing else (no .env, no data/cache, no notes) is sent to the builder.
+# fly deploy uses it through --ignorefile; `docker build -f deploy/Dockerfile` finds it by name.
+*
+!app/__init__.py
+!app/backend
+!app/web
+!app/fixtures/sample_run.json
+!app/runs/*.json
+!prompts
+!deploy/public_server.py
+!deploy/public_runs.txt
+!deploy/pick_runs.py
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*

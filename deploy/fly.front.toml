@@ -1,0 +1,43 @@
+# Scholar finder, public copy: the front. NOT IN USE (12 Dec): it needs Tailscale Funnel on the
+# gpubox, which the tailnet does not allow yet. Separate from the personal site (app "shichaojia").
+# Serves the web app and the example runs, applies the limits below, and forwards live calls to
+# the worker on the team's gpubox (deploy/README.md). It holds no API keys and runs no pipeline.
+# Fly secrets: WORKER_URL (the worker's https address) and WORKER_TOKEN (shared with the worker).
+# Without them, or with LIVE_RUNS=0, or while the worker is unreachable, the site shows examples
+# only. Build from the repo root with Dockerfile.static; the exact commands are in deploy/README.md.
+app = "scholar-finder-icis"
+primary_region = "lhr"            # closest Fly region to Lisbon (mad and cdg are deprecated)
+
+[env]
+  PUBLIC_MODE = "1"
+  PORT = "8080"
+  # Limits on live calls, applied here before anything reaches the worker (the worker applies the
+  # same ones again, plus the OpenAlex and OpenRouter budget checks). Change here and redeploy.
+  MAX_PROJECT_CHARS = "2000"
+  IP_RUNS_PER_HOUR = "10"         # per client network (Fly-Client-IP; IPv6 grouped by /64)
+  IP_RUNS_PER_DAY = "25"
+  DAILY_RUNS = "60"               # all visitors, per UTC day (~$0.24 each: LLM $0.23, OpenAlex $0.014)
+  MAX_WAITING = "4"               # runs waiting behind the one that is working
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"      # keep the one machine running during the event: no cold starts
+  auto_start_machines = true
+  min_machines_running = 1
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 40
+    hard_limit = 80
+
+[[http_service.checks]]
+  grace_period = "15s"
+  interval = "30s"
+  timeout = "5s"
+  method = "GET"
+  path = "/api/health"
+
+# The front only serves files and forwards: the smallest machine is enough.
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
