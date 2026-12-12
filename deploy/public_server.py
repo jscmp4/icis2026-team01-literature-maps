@@ -281,8 +281,10 @@ class RunQueue:
     def _refuse_if_full(self) -> int:
         in_system = self._next - self._serving
         if in_system > self.max_waiting:               # one running + max_waiting waiting
-            raise Refused(503, f"{in_system} searches are already running or waiting. "
-                               f"Try again in a minute. {EXAMPLES_NOTE}", retry_after=60)
+            busy = ("Another search is running right now." if in_system == 1 else
+                    f"{in_system} searches are already running or waiting.")
+            raise Refused(503, f"{busy} A new project takes a few minutes; try again then. "
+                               f"{EXAMPLES_NOTE}", retry_after=120)
         return in_system
 
     def check(self) -> None:

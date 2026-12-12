@@ -9,8 +9,11 @@ Two modes, one server (`public_server.py`):
 | Mode | Image | What visitors get |
 |---|---|---|
 | Examples only (milestone 1, live since Sat 12 Dec ~19:53 UTC) | `Dockerfile.static`, `fly.static.toml` | The web app and the example runs in `public_runs.txt`. The header says "examples only"; Find people is off. No pipeline, no keys, 37 MB. |
-| Live (milestone 2, **deployed**) | `Dockerfile`, `fly.toml` | The same, plus live runs: paste a project, get aspects and people. Needs the two keys as Fly secrets. A fresh run takes about 250 s (measured 12 Dec). |
+| Live (milestone 2, deployed; **live runs switched off** night of 12 Dec with `LIVE_RUNS=0`) | `Dockerfile`, `fly.toml` | The same, plus live runs: paste a project, get aspects and people. Needs the two keys as Fly secrets. A fresh run takes about 250 s (measured 12 Dec), and the page gives up at 300 s, so the public copy now shows examples only. |
 | Front + gpubox worker (prepared, **not in use**) | `Dockerfile.static`, `fly.front.toml` | The same as live, but the searches run on the team's gpubox (72 s a fresh run). Needs Tailscale Funnel; see below. |
+
+Live search for the demo runs on the gpubox and is reachable from our own devices only, over
+Tailscale: see "Live search for our own devices" below.
 
 All commands below run in PowerShell **from the repo root** (`H:\stevens\ICIS Hackathon`).
 
@@ -149,6 +152,9 @@ The embedding is CPU-bound, and the first runs also fill an empty cache.
 
 ## Optional: run the searches on the gpubox (prepared, not in use)
 
+> Port 8443 on the gpubox is now taken by the tailnet-only live search (next section). If you
+> ever use this option, give Funnel port 10000 instead of 8443 in the commands below.
+
 Measured 12 Dec with the same project: a fresh run took 250 s on the Fly machine
 (performance-1x) and 72 s on the team's gpubox (Ryzen 5 5600, CPU embedding). Embedding about
 2,400 papers per new project is the slow part, and the page gives up after 300 s, so on Fly a
@@ -200,6 +206,38 @@ To switch over:
 To go back: run `fly secrets unset WORKER_URL WORKER_TOKEN -a scholar-finder-icis --stage`,
 then do milestone 2 again. On the gpubox, run `tmux kill-session -t scholar-finder` and
 `tailscale funnel --https=8443 off`.
+
+## Live search for our own devices: gpubox over Tailscale (in use since 12 Dec night)
+
+The public copy shows examples only. For the demo and Q&A, the full local app runs on the
+gpubox, and only devices logged in to our tailnet can open it. No Funnel, nothing public, no
+load on the presenting laptop.
+
+- **What runs:** `app.backend.server` (the same web page, all 16 saved runs in `app/runs/`,
+  live search) from `~/side-project/scholar-finder-worker/` on the gpubox, the frozen pipeline
+  `2026-12-12.7` (commit 7de5208), keys from that folder's `.env`, LLM through OpenRouter. It
+  listens on 127.0.0.1:8820 only.
+- **The way in:** `tailscale serve` on https port 8443, tailnet only. Port 443 (voice-lens) is
+  untouched. `tailscale serve status` on the gpubox prints the address,
+  `https://<gpubox>.<tailnet>.ts.net:8443/`.
+- **Speed, measured 12 Dec night:** a new project through that address took 42 s; saved runs
+  open at once.
+
+**On another device:** start Tailscale and log in to the same account, then open
+`https://<gpubox>.<tailnet>.ts.net:8443/` in a browser. If it does not load, check that
+Tailscale says Connected and that the gpubox shows as online in `tailscale status`.
+
+**On the gpubox** (`ssh gpubox`):
+
+| To | Run |
+|---|---|
+| Check it | `tmux ls` (session `scholar-tailnet`), `curl -s http://127.0.0.1:8820/api/health`, `tailscale serve status` |
+| Start it | `tmux new -d -s scholar-tailnet ~/side-project/scholar-finder-worker/run_tailnet.sh`, then `tailscale serve --bg --https=8443 http://127.0.0.1:8820` |
+| Stop it | `tmux kill-session -t scholar-tailnet` and `tailscale serve --https=8443 off` |
+| Update the page or runs | from this PC, Git Bash, repo root: `git ls-files app/web app/runs app/fixtures \| tar -cf - -T - \| ssh gpubox 'cd ~/side-project/scholar-finder-worker && tar -xf -'` (the page reloads files; restart only after a backend change) |
+| Read the log | `tail -f ~/side-project/scholar-finder-worker/logs/tailnet-*.log` |
+
+After the event, stop it, and set `OPENALEX_ALLOW_PREPAID` back to 0 in `run_tailnet.sh`.
 
 ## Optional: your own domain (for example scholar.shichaojia.com)
 
