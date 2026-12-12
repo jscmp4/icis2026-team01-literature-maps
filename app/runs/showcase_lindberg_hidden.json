@@ -1,0 +1,6535 @@
+{
+ "schema": "runresult/1",
+ "sample": false,
+ "name": "showcase_lindberg_hidden",
+ "created": "2026-12-12T19:54:49Z",
+ "project": "Task allocation in peer production is critical for the creation of high-quality knowledge artifacts. Literature suggests that task allocation is self-organized, emerging from human interactions. As bots are increasingly used in peer production to perform tasks and interact with humans, they may also influence how tasks are allocated. To understand how bots may shape task allocation, we conduct a social network analysis using relational event modeling to examine activities of bots and humans on Wikipedia. We find that while bot activity is related to an overall increase in human contribution, it negatively moderates existing task allocation mechanisms, including contributor-artifact inertia and artifact popularity. The findings suggest that bot contributions may constitute a new task allocation mechanism, weakening the selforganized processes that emerged from human interactions. This means bots do not just perform assigned tasks or influence individuals but may generate ripple effects and redefine fundamental organizing processes in peer production.",
+ "settings": {
+  "pipeline_version": "2026-12-12.7",
+  "llm_model": "claude-opus-5-5",
+  "llm_backend": "openrouter",
+  "llm_effort": "low",
+  "temperature": null,
+  "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed, ONNX, CPU, max 256 tokens)",
+  "embedded_text": "title + first 80 words of the abstract",
+  "recent_years": 5,
+  "papers_per_aspect": 50,
+  "pool_per_aspect": 24,
+  "max_pool": 120,
+  "works_per_person": 30,
+  "fit": "weighted mean (weights [0.5, 0.3, 0.2]) of the cosine similarity of the person's 3 closest recent works to the aspect query, scaled linearly 0.63->0 and 0.88->1, clipped",
+  "fit_scale": {
+   "lo": 0.63,
+   "hi": 0.88
+  },
+  "close_cutoff": 0.4,
+  "evidence_per_person": 3,
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "band_cutoffs": {
+   "early_below_years": 8,
+   "senior_from_years": 15
+  },
+  "orcid_titles": "role title of the current employment in the public ORCID record, for the people shown; evidence only, a clash with the band adds a note",
+  "conflict_years": 5,
+  "chair_years": 10,
+  "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
+ },
+ "stats": {
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 2323,
+  "people_scored": 142,
+  "cost_usd": 0.0,
+  "seconds": 5.5,
+  "openalex_date": "2026-12-12",
+  "from_cache": true,
+  "network_calls": 0,
+  "cache_hits": 715,
+  "openalex_budget_left_usd": null,
+  "papers_embedded_now": 0,
+  "llm_calls": 2,
+  "llm_cache_hits": 6,
+  "timing": {
+   "aspects": 0.0,
+   "search_done_at": 1.18,
+   "embedding_only": 0.02,
+   "search_works_embed": 1.28,
+   "score": 0.01,
+   "entities": 0.05,
+   "seniority": 0.02,
+   "network": 0.27,
+   "why_wait": 3.89
+  },
+  "before_year": 2025,
+  "llm_answers_by_backend": {
+   "openrouter": 8
+  }
+ },
+ "aspects": [
+  {
+   "id": "a1",
+   "label": "Peer Production",
+   "query": "Commons-based peer production communities such as open source projects and online encyclopedias create knowledge artifacts through voluntary, decentralized contributions, raising questions about how quality emerges without formal hierarchy.",
+   "papers_found": 50,
+   "n_close": 17,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 17 close (fit >= 0.4)"
+  },
+  {
+   "id": "a2",
+   "label": "Self-Organized Task Allocation",
+   "query": "In organizations without formal assignment, task allocation emerges through self-organizing processes such as contributor inertia, preferential attachment to popular artifacts, and coordination arising from member interactions.",
+   "papers_found": 50,
+   "n_close": 20,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 20 close (fit >= 0.4)"
+  },
+  {
+   "id": "a3",
+   "label": "Bots and Automation",
+   "query": "Software bots increasingly perform tasks and interact with human contributors in online communities, shaping participation, coordination, and governance in sociotechnical systems.",
+   "papers_found": 50,
+   "n_close": 20,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 20 close (fit >= 0.4)"
+  },
+  {
+   "id": "a4",
+   "label": "Relational Event Modeling",
+   "query": "Relational event models analyze time-stamped sequences of interactions between actors and objects, estimating how network mechanisms such as inertia, reciprocity, and popularity drive the occurrence of future events.",
+   "papers_found": 50,
+   "n_close": 24,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 24 close (fit >= 0.4)"
+  },
+  {
+   "id": "a5",
+   "label": "Wikipedia Editing",
+   "query": "Analyses of Wikipedia edit histories examine how editors choose articles, collaborate, and sustain contribution, using large-scale behavioral trace data from the online encyclopedia.",
+   "papers_found": 50,
+   "n_close": 23,
+   "thin": false,
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2020-2024; their top 24 authors scored on their own 2020-2024 papers; 23 close (fit >= 0.4)"
+  }
+ ],
+ "people": [
+  {
+   "id": "A5019873373",
+   "name": "Roger Leenders",
+   "orcid": "0000-0002-0556-2550",
+   "institution": "Tilburg University",
+   "openalex_url": "https://openalex.org/A5019873373",
+   "fit": {
+    "a4": 0.868
+   },
+   "fit_best": 0.868,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 29,
+    "recent_papers": 26,
+    "last_author_share": 0.39,
+    "supervises": 3,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "why": "Develops relational event models for time-ordered social interactions, extending them to dynamic effects and event duration.",
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4390952880",
+     "title": "A relational event approach for jointly modeling event rates and event duration",
+     "year": 2024,
+     "venue": "PsyArXiv (OSF Preprints)",
+     "doi": "https://doi.org/10.31234/osf.io/k7d8w",
+     "sim": 0.851
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4229448441",
+     "title": "Discovering trends of social interaction behavior over time: An introduction to relational event modeling",
+     "year": 2022,
+     "venue": "Behavior Research Methods",
+     "doi": "https://doi.org/10.3758/s13428-022-01821-8",
+     "sim": 0.844
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4289261806",
+     "title": "Dynamic relational event modeling: Testing, exploring, and applying",
+     "year": 2022,
+     "venue": "PLoS ONE",
+     "doi": "https://doi.org/10.1371/journal.pone.0272309",
+     "sim": 0.841
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5025801659",
+   "name": "Joris Mulder",
+   "orcid": "0000-0001-7007-3086",
+   "institution": "Tilburg University",
+   "openalex_url": "https://openalex.org/A5025801659",
+   "fit": {
+    "a4": 0.868
+   },
+   "fit_best": 0.868,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 29,
+    "last_author_share": 0.42,
+    "supervises": 7,
+    "orcid_title": "Associate professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "why": "Develops relational event models for time-ordered social interaction sequences, including time-varying effects and joint modeling of event rates and duration.",
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4390952880",
+     "title": "A relational event approach for jointly modeling event rates and event duration",
+     "year": 2024,
+     "venue": "PsyArXiv (OSF Preprints)",
+     "doi": "https://doi.org/10.31234/osf.io/k7d8w",
+     "sim": 0.851
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4229448441",
+     "title": "Discovering trends of social interaction behavior over time: An introduction to relational event modeling",
+     "year": 2022,
+     "venue": "Behavior Research Methods",
+     "doi": "https://doi.org/10.3758/s13428-022-01821-8",
+     "sim": 0.844
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4289261806",
+     "title": "Dynamic relational event modeling: Testing, exploring, and applying",
+     "year": 2022,
+     "venue": "PLoS ONE",
+     "doi": "https://doi.org/10.1371/journal.pone.0272309",
+     "sim": 0.841
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5076820344",
+   "name": "Marlyne Meijerink-Bosman",
+   "orcid": "0000-0002-7910-5002",
+   "institution": "Tilburg University",
+   "openalex_url": "https://openalex.org/A5076820344",
+   "fit": {
+    "a4": 0.868
+   },
+   "fit_best": 0.868,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "why": "Develops relational event models for time-ordered social interaction data, including time-varying network effects and joint modeling of event duration.",
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4390952880",
+     "title": "A relational event approach for jointly modeling event rates and event duration",
+     "year": 2024,
+     "venue": "PsyArXiv (OSF Preprints)",
+     "doi": "https://doi.org/10.31234/osf.io/k7d8w",
+     "sim": 0.851
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4229448441",
+     "title": "Discovering trends of social interaction behavior over time: An introduction to relational event modeling",
+     "year": 2022,
+     "venue": "Behavior Research Methods",
+     "doi": "https://doi.org/10.3758/s13428-022-01821-8",
+     "sim": 0.844
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4289261806",
+     "title": "Dynamic relational event modeling: Testing, exploring, and applying",
+     "year": 2022,
+     "venue": "PLoS ONE",
+     "doi": "https://doi.org/10.1371/journal.pone.0272309",
+     "sim": 0.841
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5018108132",
+   "name": "Alessandro Lomi",
+   "orcid": "0000-0002-2858-0022",
+   "institution": "Università della Svizzera italiana",
+   "openalex_url": "https://openalex.org/A5018108132",
+   "fit": {
+    "a2": 0.57,
+    "a4": 0.818
+   },
+   "fit_best": 0.818,
+   "aspects_covered": [
+    "a4",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1993,
+    "career_years": 31,
+    "recent_papers": 14,
+    "last_author_share": 0.56,
+    "supervises": 1,
+    "orcid_title": "Full Professor",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": "Develops relational event model methods, including goodness-of-fit testing, and applies dynamic network analysis to attention networks and contact diaries.",
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4392864984",
+     "title": "A goodness of fit framework for relational event models",
+     "year": 2024,
+     "venue": "Journal of the Royal Statistical Society Series A (Statistics in Society)",
+     "doi": "https://doi.org/10.1093/jrsssa/qnae016",
+     "sim": 0.837
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4376640371",
+     "title": "A Microstructural Approach to Self-Organizing: The Emergence of Attention Networks",
+     "year": 2023,
+     "venue": "Organization Science",
+     "doi": "https://doi.org/10.1287/orsc.2023.1674",
+     "sim": 0.821
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3157826358",
+     "title": "Dynamic network analysis of contact diaries",
+     "year": 2021,
+     "venue": "Social Networks",
+     "doi": "https://doi.org/10.1016/j.socnet.2021.04.001",
+     "sim": 0.833
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5112135278",
+   "name": "Jürgen Lerner",
+   "orcid": "0000-0001-6565-1873",
+   "institution": "University of Konstanz",
+   "openalex_url": "https://openalex.org/A5112135278",
+   "fit": {
+    "a2": 0.523,
+    "a4": 0.766
+   },
+   "fit_best": 0.766,
+   "aspects_covered": [
+    "a4",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 13,
+    "last_author_share": 0.22,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": "Develops relational hyperevent models for polyadic interaction networks and studies self-organizing attention networks linking participants to organizational problems.",
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3157826358",
+     "title": "Dynamic network analysis of contact diaries",
+     "year": 2021,
+     "venue": "Social Networks",
+     "doi": "https://doi.org/10.1016/j.socnet.2021.04.001",
+     "sim": 0.833
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4376640371",
+     "title": "A Microstructural Approach to Self-Organizing: The Emergence of Attention Networks",
+     "year": 2023,
+     "venue": "Organization Science",
+     "doi": "https://doi.org/10.1287/orsc.2023.1674",
+     "sim": 0.821
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4317788237",
+     "title": "Relational hyperevent models for polyadic interaction networks",
+     "year": 2023,
+     "venue": "Journal of the Royal Statistical Society Series A (Statistics in Society)",
+     "doi": "https://doi.org/10.1093/jrsssa/qnac012",
+     "sim": 0.81
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5039435334",
+   "name": "Federica Bianchi",
+   "orcid": "0000-0002-4887-8424",
+   "institution": "Università della Svizzera italiana",
+   "openalex_url": "https://openalex.org/A5039435334",
+   "fit": {
+    "a4": 0.758
+   },
+   "fit_best": 0.758,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 6,
+    "last_author_share": 0.22,
+    "supervises": 0,
+    "orcid_title": "Postdoctoral Fellow",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": "Develops relational event models for time-stamped interaction data, including interorganizational exchange and multiple clocks in network evolution.",
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4220744867",
+     "title": "From Ties to Events in the Analysis of Interorganizational Exchange Relations",
+     "year": 2022,
+     "venue": "Organizational Research Methods",
+     "doi": "https://doi.org/10.1177/10944281211058469",
+     "sim": 0.83
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4220676455",
+     "title": "Multiple clocks in network evolution",
+     "year": 2022,
+     "venue": "Methodological Innovations",
+     "doi": "https://doi.org/10.1177/20597991221077877",
+     "sim": 0.811
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4389068213",
+     "title": "Relational Event Modeling",
+     "year": 2023,
+     "venue": "Annual Review of Statistics and Its Application",
+     "doi": "https://doi.org/10.1146/annurev-statistics-040722-060248",
+     "sim": 0.807
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5084821293",
+   "name": "Tom A. B. Snijders",
+   "orcid": "0000-0003-3157-4157",
+   "institution": "University of Groningen",
+   "openalex_url": "https://openalex.org/A5084821293",
+   "fit": {
+    "a4": 0.752
+   },
+   "fit_best": 0.752,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1975,
+    "career_years": 49,
+    "recent_papers": 14,
+    "last_author_share": 0.52,
+    "supervises": 1,
+    "orcid_title": "Emeritus Fellow",
+    "note": "possible merged profile: 1 paper(s) in 1960, then none until 1975; career counted from 1975; ORCID title 'Emeritus Fellow' does not fit a senior band; the profile may merge two people"
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": "Develops goodness-of-fit methods for relational event models and teaches longitudinal network analysis with stochastic actor-oriented models.",
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4392864984",
+     "title": "A goodness of fit framework for relational event models",
+     "year": 2024,
+     "venue": "Journal of the Royal Statistical Society Series A (Statistics in Society)",
+     "doi": "https://doi.org/10.1093/jrsssa/qnae016",
+     "sim": 0.837
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4376862950",
+     "title": "Relational event models in network science",
+     "year": 2023,
+     "venue": "Network Science",
+     "doi": "https://doi.org/10.1017/nws.2023.9",
+     "sim": 0.826
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4405318594",
+     "title": "Longitudinal Social Network Analysis",
+     "year": 2024,
+     "venue": null,
+     "doi": "https://doi.org/10.61700/zimra7qjrsnu11850",
+     "sim": 0.759
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5085572693",
+   "name": "Rūta Juozaitienė",
+   "orcid": "0000-0001-6175-0583",
+   "institution": "Vytautas Magnus University",
+   "openalex_url": "https://openalex.org/A5085572693",
+   "fit": {
+    "a4": 0.749
+   },
+   "fit_best": 0.749,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 10,
+    "last_author_share": 0.09,
+    "supervises": 0,
+    "orcid_title": "Research Fellow",
+    "note": "possible merged profile: 1 paper(s) in 2015, then none until 2021; career counted from 2021"
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": "Models reciprocity and triadic effects in relational event networks and applies relational event models to biological invasion data.",
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3198703692",
+     "title": "Non-parametric estimation of reciprocity and triadic effects in relational event networks",
+     "year": 2021,
+     "venue": "Social Networks",
+     "doi": "https://doi.org/10.1016/j.socnet.2021.08.004",
+     "sim": 0.838
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4405230185",
+     "title": "It’s about time: revisiting reciprocity and triadicity in relational event analysis",
+     "year": 2024,
+     "venue": "Journal of the Royal Statistical Society Series A (Statistics in Society)",
+     "doi": "https://doi.org/10.1093/jrsssa/qnae132",
+     "sim": 0.805
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W7133165845",
+     "title": "Detecting drivers of first invasions using relational event models",
+     "year": 2022,
+     "venue": "Vytautas Magnus University",
+     "doi": null,
+     "sim": 0.783
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5060808879",
+   "name": "Fumiko Ogushi",
+   "orcid": "0000-0002-5055-4023",
+   "institution": "Center for Mathematical Modeling and Data Science, The University of Osaka",
+   "openalex_url": "https://openalex.org/A5060808879",
+   "fit": {
+    "a5": 0.747
+   },
+   "fit_best": 0.747,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "why": "Models Wikipedia edit activity and measures editor scatteredness and article complexity with self-consistent network metrics.",
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4387096143",
+     "title": "A simple model of edit activity in Wikipedia",
+     "year": 2023,
+     "venue": "Physica A Statistical Mechanics and its Applications",
+     "doi": "https://doi.org/10.1016/j.physa.2023.129253",
+     "sim": 0.827
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3200326838",
+     "title": "Ecology of the digital world of Wikipedia",
+     "year": 2021,
+     "venue": "Scientific Reports",
+     "doi": "https://doi.org/10.1038/s41598-021-97755-w",
+     "sim": 0.823
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4309082770",
+     "title": "Comparison of metrics for measuring Wikipedia ecology: characteristics of self-consistent metrics for editor scatteredness and article complexity",
+     "year": 2022,
+     "venue": "Artificial Life and Robotics",
+     "doi": "https://doi.org/10.1007/s10015-022-00819-x",
+     "sim": 0.783
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5101557062",
+   "name": "Takashi Shimada",
+   "orcid": "0000-0003-3299-1630",
+   "institution": "Mathematics and Informatics Center, The University of Tokyo",
+   "openalex_url": "https://openalex.org/A5101557062",
+   "fit": {
+    "a5": 0.747
+   },
+   "fit_best": 0.747,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 7,
+    "last_author_share": 0.36,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "why": "Models Wikipedia edit activity and ecology, using self-consistent network metrics for editor scatteredness and article complexity.",
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4387096143",
+     "title": "A simple model of edit activity in Wikipedia",
+     "year": 2023,
+     "venue": "Physica A Statistical Mechanics and its Applications",
+     "doi": "https://doi.org/10.1016/j.physa.2023.129253",
+     "sim": 0.827
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3200326838",
+     "title": "Ecology of the digital world of Wikipedia",
+     "year": 2021,
+     "venue": "Scientific Reports",
+     "doi": "https://doi.org/10.1038/s41598-021-97755-w",
+     "sim": 0.823
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4309082770",
+     "title": "Comparison of metrics for measuring Wikipedia ecology: characteristics of self-consistent metrics for editor scatteredness and article complexity",
+     "year": 2022,
+     "venue": "Artificial Life and Robotics",
+     "doi": "https://doi.org/10.1007/s10015-022-00819-x",
+     "sim": 0.783
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5084649058",
+   "name": "Robert E. Kraut",
+   "orcid": "0000-0002-8554-2137",
+   "institution": "Carnegie Mellon University",
+   "openalex_url": "https://openalex.org/A5084649058",
+   "fit": {
+    "a5": 0.738
+   },
+   "fit_best": 0.738,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1972,
+    "career_years": 52,
+    "recent_papers": 20,
+    "last_author_share": 0.31,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "why": "Studies Wikipedia editor collaboration through a literature review, machine-learning editor role identification, and temporal patterns in article quality.",
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4386307638",
+     "title": "How Did They Build the Free Encyclopedia? A Literature Review of Collaboration and Coordination among Wikipedia Editors",
+     "year": 2023,
+     "venue": "ACM Transactions on Computer-Human Interaction",
+     "doi": "https://doi.org/10.1145/3617369",
+     "sim": 0.831
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W2574455437",
+     "title": "Who Did What: Editor Role Identification in Wikipedia",
+     "year": 2021,
+     "venue": "Proceedings of the International AAAI Conference on Web and Social Media",
+     "doi": "https://doi.org/10.1609/icwsm.v10i1.14732",
+     "sim": 0.809
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3005131205",
+     "title": "Mining and Predicting Temporal Patterns in the Quality Evolution of Wikipedia Articles",
+     "year": 2020,
+     "venue": "Hawaii International Conference on System Sciences (HICSS)",
+     "doi": "https://doi.org/10.24251/hicss.2020.485",
+     "sim": 0.782
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5062746868",
+   "name": "Aaron Schecter",
+   "orcid": "0000-0002-3186-7788",
+   "institution": "University of Georgia",
+   "openalex_url": "https://openalex.org/A5062746868",
+   "fit": {
+    "a2": 0.519,
+    "a4": 0.736
+   },
+   "fit_best": 0.736,
+   "aspects_covered": [
+    "a4",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 16,
+    "last_author_share": 0.22,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": "Develops relational event models and applies them to self-organized task allocation around open source software release cycles.",
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4392917496",
+     "title": "Relational Event Models",
+     "year": 2024,
+     "venue": "SAGE Publications Ltd eBooks",
+     "doi": "https://doi.org/10.4135/9781529614695.n35",
+     "sim": 0.849
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4396851415",
+     "title": "The Entrainment of Task Allocation and Release Cycles in Open Source Software Development",
+     "year": 2024,
+     "venue": "MIS Quarterly",
+     "doi": "https://doi.org/10.25300/misq/2023/16789",
+     "sim": 0.778
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3097297586",
+     "title": "The Power, Accuracy, and Precision of the Relational Event Model",
+     "year": 2020,
+     "venue": "Organizational Research Methods",
+     "doi": "https://doi.org/10.1177/1094428120963830",
+     "sim": 0.796
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5102804848",
+   "name": "Fábio Vieira",
+   "orcid": "0000-0003-4253-1953",
+   "institution": "Tilburg University",
+   "openalex_url": "https://openalex.org/A5102804848",
+   "fit": {
+    "a4": 0.72
+   },
+   "fit_best": 0.72,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 1,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "why": "Develops relational event models, including state-space, Bayesian multilevel, and fast meta-analytic approaches for temporal social interaction networks.",
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4402409075",
+     "title": "A state-space relational event modeling approach for learning dynamic social interaction behavior",
+     "year": 2024,
+     "venue": "Methodological Innovations",
+     "doi": "https://doi.org/10.1177/20597991241270299",
+     "sim": 0.835
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4384523777",
+     "title": "A Bayesian actor-oriented multilevel relational event model with hypothesis testing procedures",
+     "year": 2023,
+     "venue": "Behaviormetrika",
+     "doi": "https://doi.org/10.1007/s41237-023-00203-4",
+     "sim": 0.808
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4399459310",
+     "title": "Fast meta-analytic approximations for relational event models: applications to data streams and multilevel data",
+     "year": 2024,
+     "venue": "Journal of Computational Social Science",
+     "doi": "https://doi.org/10.1007/s42001-024-00290-7",
+     "sim": 0.749
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5058284930",
+   "name": "Fabian Flöck",
+   "orcid": "0000-0002-0727-1319",
+   "institution": "GESIS - Leibniz Institute for the Social Sciences",
+   "openalex_url": "https://openalex.org/A5058284930",
+   "fit": {
+    "a5": 0.689
+   },
+   "fit_best": 0.689,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 7,
+    "last_author_share": 0.22,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "why": "Builds visual analytics tools for exploring Wikipedia revision histories, word authorship, and editor conflict dynamics.",
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4403763620",
+     "title": "Live exploration of Wikipedia editing dynamics with visual analytics: WhoColor and Interactive Wikipedia Article Analysis Notebooks",
+     "year": 2024,
+     "venue": "Studies in corpus linguistics",
+     "doi": "https://doi.org/10.1075/scl.121.07flo",
+     "sim": 0.834
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W2549443296",
+     "title": "Towards Better Visual Tools for Exploring Wikipedia Article Development — The Use Case of \"Gamergate Controversy\"",
+     "year": 2021,
+     "venue": "Proceedings of the International AAAI Conference on Web and Social Media",
+     "doi": "https://doi.org/10.1609/icwsm.v9i5.14701",
+     "sim": 0.79
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4200409953",
+     "title": "Author response for \"‘I Updated the <ref>’: The Evolution of References in the English Wikipedia and the Implications for Altmetrics\"",
+     "year": 2021,
+     "venue": "Publons reviews and discussion",
+     "doi": "https://doi.org/10.1162/qss_a_00171/v3/response1",
+     "sim": 0.742
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5080507324",
+   "name": "S. R. S. Iyengar",
+   "orcid": "0000-0003-4451-5949",
+   "institution": "Indian Institute of Technology Ropar",
+   "openalex_url": "https://openalex.org/A5080507324",
+   "fit": {
+    "a5": 0.688
+   },
+   "fit_best": 0.688,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 7,
+    "last_author_share": 0.44,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "why": "Analyzes Wikipedia revision histories to study edit wars, reorganization of factual content, and network-based estimation of article quality.",
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3171598330",
+     "title": "Tracing the Factoids: the Anatomy of Information Re-organization in Wikipedia Articles",
+     "year": 2021,
+     "venue": "International World Wide Web Conference (WWW)",
+     "doi": "https://doi.org/10.1145/3442442.3452342",
+     "sim": 0.829
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3096394165",
+     "title": "Dynamics of Edit War Sequences in Wikipedia",
+     "year": 2020,
+     "venue": "International Symposium on Open Collaboration",
+     "doi": "https://doi.org/10.1145/3412569.3412585",
+     "sim": 0.776
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3169871905",
+     "title": "Structural Analysis of Wikigraph to Investigate Quality Grades of Wikipedia Articles",
+     "year": 2021,
+     "venue": "International World Wide Web Conference (WWW)",
+     "doi": "https://doi.org/10.1145/3442442.3452345",
+     "sim": 0.774
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5086283388",
+   "name": "Giuseppe Arena",
+   "orcid": "0000-0001-5204-3326",
+   "institution": "Tilburg University",
+   "openalex_url": "https://openalex.org/A5086283388",
+   "fit": {
+    "a4": 0.687
+   },
+   "fit_best": 0.687,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 6,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3196497559",
+     "title": "A Bayesian Semi-Parametric Approach for Modeling Memory Decay in Dynamic Social Networks",
+     "year": 2022,
+     "venue": "Sociological Methods & Research",
+     "doi": "https://doi.org/10.1177/00491241221113875",
+     "sim": 0.822
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4399636601",
+     "title": "remstats: Computes Statistics for Relational Event History Data",
+     "year": 2023,
+     "venue": null,
+     "doi": "https://doi.org/10.32614/cran.package.remstats",
+     "sim": 0.79
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4362600999",
+     "title": "How fast do we forget our past social interactions? Understanding memory retention with parametric decays in relational event models",
+     "year": 2023,
+     "venue": "Network Science",
+     "doi": "https://doi.org/10.1017/nws.2023.5",
+     "sim": 0.769
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5010455304",
+   "name": "Viviana Amati",
+   "orcid": "0000-0003-1190-1237",
+   "institution": "University of Milano-Bicocca",
+   "openalex_url": "https://openalex.org/A5010455304",
+   "fit": {
+    "a4": 0.68
+   },
+   "fit_best": 0.68,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 7,
+    "last_author_share": 0.38,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4392864984",
+     "title": "A goodness of fit framework for relational event models",
+     "year": 2024,
+     "venue": "Journal of the Royal Statistical Society Series A (Statistics in Society)",
+     "doi": "https://doi.org/10.1093/jrsssa/qnae016",
+     "sim": 0.837
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4319319726",
+     "title": "Random effects in dynamic network actor models",
+     "year": 2023,
+     "venue": "Network Science",
+     "doi": "https://doi.org/10.1017/nws.2022.37",
+     "sim": 0.774
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4205495760",
+     "title": "Network mechanisms and network models",
+     "year": 2021,
+     "venue": "Edward Elgar Publishing eBooks",
+     "doi": "https://doi.org/10.4337/9781789906851.00032",
+     "sim": 0.746
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5052475139",
+   "name": "Stephan Leitner",
+   "orcid": "0000-0001-6790-4651",
+   "institution": "University of Klagenfurt",
+   "openalex_url": "https://openalex.org/A5052475139",
+   "fit": {
+    "a2": 0.675
+   },
+   "fit_best": 0.675,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 23,
+    "last_author_share": 0.12,
+    "supervises": 0,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 25,
+   "conflict": null,
+   "why": "Models bottom-up task allocation, incentives, learning and group formation in organizations using agent-based simulations.",
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4400012014",
+     "title": "Emergent task allocation and incentives: an agent-based model",
+     "year": 2024,
+     "venue": "Central European Journal of Operations Research",
+     "doi": "https://doi.org/10.1007/s10100-024-00921-4",
+     "sim": 0.808
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4313484031",
+     "title": "Designing organizations for bottom-up task allocation: The role of incentives",
+     "year": 2023,
+     "venue": "RePEc: Research Papers in Economics",
+     "doi": "https://doi.org/10.48550/arxiv.2301.00410",
+     "sim": 0.801
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4323315866",
+     "title": "Interactions between the individual and the group level in organizations: The case of learning and group turnover",
+     "year": 2023,
+     "venue": "Central European Journal of Operations Research",
+     "doi": "https://doi.org/10.1007/s10100-023-00843-7",
+     "sim": 0.772
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5032291051",
+   "name": "Mairieli Santos Wessel",
+   "orcid": "0000-0001-8619-726X",
+   "institution": "Radboud University Nijmegen",
+   "openalex_url": "https://openalex.org/A5032291051",
+   "fit": {
+    "a3": 0.67
+   },
+   "fit_best": 0.67,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 24,
+    "last_author_share": 0.25,
+    "supervises": 5,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "why": "Studies software bots on pull requests in social coding platforms, using developer interviews and Design Fiction with practitioners.",
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4308270452",
+     "title": "Perception of Software Bots on Pull Requests on Social Coding Environments",
+     "year": 2022,
+     "venue": "Congresso Brasileiro de Software: Teoria e Prática (CBSoft)",
+     "doi": "https://doi.org/10.5753/cbsoft_estendido.2022.225620",
+     "sim": 0.81
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4283831891",
+     "title": "The Present and Future of Bots in Software Engineering",
+     "year": 2022,
+     "venue": "IEEE Software",
+     "doi": "https://doi.org/10.1109/ms.2022.3176864",
+     "sim": 0.789
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4312615339",
+     "title": "Software bots in software engineering: benefits and challenges",
+     "year": 2022,
+     "venue": "International Conference on Mining Software Repositories (MSR)",
+     "doi": "https://doi.org/10.1145/3524842.3528533",
+     "sim": 0.78
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 3
+  },
+  {
+   "id": "A5081614562",
+   "name": "Christoph Stadtfeld",
+   "orcid": "0000-0002-2704-2134",
+   "institution": "ETH Zurich",
+   "openalex_url": "https://openalex.org/A5081614562",
+   "fit": {
+    "a4": 0.662
+   },
+   "fit_best": 0.662,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 10,
+    "last_author_share": 0.59,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4376862950",
+     "title": "Relational event models in network science",
+     "year": 2023,
+     "venue": "Network Science",
+     "doi": "https://doi.org/10.1017/nws.2023.9",
+     "sim": 0.826
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4319319726",
+     "title": "Random effects in dynamic network actor models",
+     "year": 2023,
+     "venue": "Network Science",
+     "doi": "https://doi.org/10.1017/nws.2022.37",
+     "sim": 0.774
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3009777316",
+     "title": "A model for the dynamics of face-to-face interactions in social groups",
+     "year": 2020,
+     "venue": "Network Science",
+     "doi": "https://doi.org/10.1017/nws.2020.3",
+     "sim": 0.753
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5044033087",
+   "name": "János Kertész",
+   "orcid": "0000-0003-4957-5406",
+   "institution": "Central European University",
+   "openalex_url": "https://openalex.org/A5044033087",
+   "fit": {
+    "a3": 0.488,
+    "a5": 0.657
+   },
+   "fit_best": 0.657,
+   "aspects_covered": [
+    "a5",
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1979,
+    "career_years": 45,
+    "recent_papers": 22,
+    "last_author_share": 0.26,
+    "supervises": 5,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "why": "Models Wikipedia edit activity and edit-network metrics, and deploys AI-driven Twitter bots to study emergent human-bot network structures.",
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4387096143",
+     "title": "A simple model of edit activity in Wikipedia",
+     "year": 2023,
+     "venue": "Physica A Statistical Mechanics and its Applications",
+     "doi": "https://doi.org/10.1016/j.physa.2023.129253",
+     "sim": 0.827
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4386967954",
+     "title": "Emergent local structures in an ecosystem of social bots and humans on Twitter",
+     "year": 2023,
+     "venue": "EPJ Data Science",
+     "doi": "https://doi.org/10.1140/epjds/s13688-023-00406-5",
+     "sim": 0.763
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3200326838",
+     "title": "Ecology of the digital world of Wikipedia",
+     "year": 2021,
+     "venue": "Scientific Reports",
+     "doi": "https://doi.org/10.1038/s41598-021-97755-w",
+     "sim": 0.823
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5039651585",
+   "name": "Carter T. Butts",
+   "orcid": "0000-0002-7911-9834",
+   "institution": "University of California, Irvine",
+   "openalex_url": "https://openalex.org/A5039651585",
+   "fit": {
+    "a4": 0.654
+   },
+   "fit_best": 0.654,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 26,
+    "recent_papers": 45,
+    "last_author_share": 0.63,
+    "supervises": 7,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4376862950",
+     "title": "Relational event models in network science",
+     "year": 2023,
+     "venue": "Network Science",
+     "doi": "https://doi.org/10.1017/nws.2023.9",
+     "sim": 0.826
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4375866253",
+     "title": "Rivalries, reputation, retaliation, and repetition: Testing plausible mechanisms for the contagion of violence between street gangs using relational event models",
+     "year": 2023,
+     "venue": "Network Science",
+     "doi": "https://doi.org/10.21428/cb6ab371.07e9579f",
+     "sim": 0.776
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4366283417",
+     "title": "Modeling complex interactions in a disrupted environment: Relational events in the WTC response",
+     "year": 2023,
+     "venue": "Network Science",
+     "doi": "https://doi.org/10.1017/nws.2023.4",
+     "sim": 0.74
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5068403840",
+   "name": "Ernst C. Wit",
+   "orcid": "0000-0002-3671-9610",
+   "institution": "Università della Svizzera italiana",
+   "openalex_url": "https://openalex.org/A5068403840",
+   "fit": {
+    "a4": 0.65
+   },
+   "fit_best": 0.65,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 64,
+    "last_author_share": 0.73,
+    "supervises": 13,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4405230185",
+     "title": "It’s about time: revisiting reciprocity and triadicity in relational event analysis",
+     "year": 2024,
+     "venue": "Journal of the Royal Statistical Society Series A (Statistics in Society)",
+     "doi": "https://doi.org/10.1093/jrsssa/qnae132",
+     "sim": 0.805
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4366087611",
+     "title": "Dynamic latent space relational event model",
+     "year": 2023,
+     "venue": "Journal of the Royal Statistical Society Series A (Statistics in Society)",
+     "doi": "https://doi.org/10.1093/jrsssa/qnad042",
+     "sim": 0.78
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4361865973",
+     "title": "Fast inference of latent space dynamics in huge relational event networks",
+     "year": 2023,
+     "venue": "arXiv",
+     "doi": "https://doi.org/10.48550/arxiv.2303.17460",
+     "sim": 0.779
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5051442967",
+   "name": "Aaron Halfaker",
+   "orcid": "0000-0001-8907-6367",
+   "institution": "Microsoft (United States)",
+   "openalex_url": "https://openalex.org/A5051442967",
+   "fit": {
+    "a5": 0.629
+   },
+   "fit_best": 0.629,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 4,
+    "last_author_share": 0.15,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "why": "Builds machine-learning models of Wikipedia edits to identify editor roles, label low-quality content, and study community values.",
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W2574455437",
+     "title": "Who Did What: Editor Role Identification in Wikipedia",
+     "year": 2021,
+     "venue": "Proceedings of the International AAAI Conference on Web and Social Media",
+     "doi": "https://doi.org/10.1609/icwsm.v10i1.14732",
+     "sim": 0.809
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W2998862821",
+     "title": "Keeping Community in the Loop: Understanding Wikipedia Stakeholder Values for Machine Learning-Based Systems",
+     "year": 2020,
+     "venue": "CHI Conference on Human Factors in Computing Systems",
+     "doi": "https://doi.org/10.1145/3313831.3376783",
+     "sim": 0.777
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3193233216",
+     "title": "Automatically Labeling Low Quality Content on Wikipedia By Leveraging Patterns in Editing Behaviors",
+     "year": 2021,
+     "venue": "Proceedings of the ACM on Human-Computer Interaction",
+     "doi": "https://doi.org/10.1145/3479503",
+     "sim": 0.748
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5031526995",
+   "name": "David Laniado",
+   "orcid": "0000-0003-4574-0881",
+   "institution": "EURECAT Centre Tecnològic de Catalunya",
+   "openalex_url": "https://openalex.org/A5031526995",
+   "fit": {
+    "a5": 0.625
+   },
+   "fit_best": 0.625,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 5,
+    "last_author_share": 0.22,
+    "supervises": 1,
+    "orcid_title": "Research Scientist",
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "why": "Builds visual tools for exploring Wikipedia article revision histories and analyzes reader and editor engagement with local content.",
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W2549443296",
+     "title": "Towards Better Visual Tools for Exploring Wikipedia Article Development — The Use Case of \"Gamergate Controversy\"",
+     "year": 2021,
+     "venue": "Proceedings of the International AAAI Conference on Web and Social Media",
+     "doi": "https://doi.org/10.1609/icwsm.v9i5.14701",
+     "sim": 0.79
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3179007895",
+     "title": "The Role of Local Content in Wikipedia: A Study on Reader and Editor Engagement",
+     "year": 2021,
+     "venue": "Área Abierta",
+     "doi": "https://doi.org/10.5209/arab.72801",
+     "sim": 0.786
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W2224076601",
+     "title": "A Platform for Visually Exploring the Development of Wikipedia Articles",
+     "year": 2021,
+     "venue": "Proceedings of the International AAAI Conference on Web and Social Media",
+     "doi": "https://doi.org/10.1609/icwsm.v9i1.14581",
+     "sim": 0.777
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5100678332",
+   "name": "Toru Ishida",
+   "orcid": "0000-0002-0479-4990",
+   "institution": "Waseda University",
+   "openalex_url": "https://openalex.org/A5100678332",
+   "fit": {
+    "a5": 0.621
+   },
+   "fit_best": 0.621,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1983,
+    "career_years": 41,
+    "recent_papers": 8,
+    "last_author_share": 0.58,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1961, then none until 1983; career counted from 1983"
+   },
+   "circle": 14,
+   "conflict": null,
+   "why": "Studies open collaboration on Wikipedia Good Articles, using factor analysis to identify editing abilities and sequences of editors.",
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4280545023",
+     "title": "Understanding Open Collaboration of Wikipedia Good Articles with Factor Analysis",
+     "year": 2022,
+     "venue": "Journal of Information & Knowledge Management",
+     "doi": "https://doi.org/10.1142/s0219649222500307",
+     "sim": 0.835
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3041853323",
+     "title": "Understanding Open Collaboration of Wikipedia Good Articles",
+     "year": 2020,
+     "venue": "Lecture notes in computer science",
+     "doi": "https://doi.org/10.1007/978-3-030-49576-3_3",
+     "sim": 0.792
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4412170131",
+     "title": "Foundational Research on the Metaverse(2): About the Differences Between the Personality Impressions of SNS Icons and the Personalities of Their Users",
+     "year": 2024,
+     "venue": "The Proceedings of the Annual Convention of the Japanese Psychological Association",
+     "doi": "https://doi.org/10.4992/pacjpa.88.0_1a-028-pc",
+     "sim": 0.649
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5089660405",
+   "name": "Huichen Chou",
+   "orcid": "0000-0002-8689-8207",
+   "institution": "Kyoto University",
+   "openalex_url": "https://openalex.org/A5089660405",
+   "fit": {
+    "a5": 0.616
+   },
+   "fit_best": 0.616,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2020,
+    "career_years": 4,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 14,
+   "conflict": null,
+   "why": "Uses factor analysis of editing abilities to study collaboration on Wikipedia Good Articles; also proposes blockchain-based educational material sharing.",
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4280545023",
+     "title": "Understanding Open Collaboration of Wikipedia Good Articles with Factor Analysis",
+     "year": 2022,
+     "venue": "Journal of Information & Knowledge Management",
+     "doi": "https://doi.org/10.1142/s0219649222500307",
+     "sim": 0.835
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3041853323",
+     "title": "Understanding Open Collaboration of Wikipedia Good Articles",
+     "year": 2020,
+     "venue": "Lecture notes in computer science",
+     "doi": "https://doi.org/10.1007/978-3-030-49576-3_3",
+     "sim": 0.792
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3131083077",
+     "title": "A Blockchain-based Collaboration Framework for Educational Material Sharing",
+     "year": 2020,
+     "venue": "IEEE Region Humanitarian Technology Conference",
+     "doi": "https://doi.org/10.1109/r10-htc49770.2020.9356955",
+     "sim": 0.643
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5050375725",
+   "name": "Costas Papastathis",
+   "orcid": null,
+   "institution": "University of Peloponnese",
+   "openalex_url": "https://openalex.org/A5050375725",
+   "fit": {
+    "a2": 0.613
+   },
+   "fit_best": 0.613,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 6,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "why": "Studies how online crowd workers self-organize into teams, as an alternative to top-down team formation algorithms.",
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4295027156",
+     "title": "Self-organization in online collaborative work settings",
+     "year": 2022,
+     "venue": "Collective Intelligence",
+     "doi": "https://doi.org/10.1177/26339137221078005",
+     "sim": 0.802
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3171311920",
+     "title": "Exploring Self-organisation in Crowd Teams",
+     "year": 2020,
+     "venue": "RIT Scholar Works (Rochester Institute of Technology)",
+     "doi": null,
+     "sim": 0.78
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5025936057",
+   "name": "Anze Gao",
+   "orcid": null,
+   "institution": "National University of Defense Technology",
+   "openalex_url": "https://openalex.org/A5025936057",
+   "fit": {
+    "a3": 0.608
+   },
+   "fit_best": 0.608,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 26,
+   "conflict": null,
+   "why": "Examines bot usage in open source projects and its effects on developer sentiment and progress using GitHub issues and pull requests.",
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4295953444",
+     "title": "A Preliminary Study of Bots Usage in Open Source Community",
+     "year": 2022,
+     "venue": "Asia-Pacific Symposium on Internetware",
+     "doi": "https://doi.org/10.1145/3545258.3545284",
+     "sim": 0.81
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4308079010",
+     "title": "Understanding the Impact of Bots on Developers Sentiment and Project Progress",
+     "year": 2022,
+     "venue": "IEEE International Conference on Software Engineering and Service Science (ICSESS)",
+     "doi": "https://doi.org/10.1109/icsess54813.2022.9930282",
+     "sim": 0.782
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4385301341",
+     "title": "How Does Bot Affect Developer’s Sentiment: An Empirical Study on GitHub Issues and PRs",
+     "year": 2022,
+     "venue": "IEEE Smart World Congress (SWC)",
+     "doi": "https://doi.org/10.1109/smartworld-uic-atc-scalcom-digitaltwin-pricomp-metaverse56740.2022.00268",
+     "sim": 0.712
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5091892854",
+   "name": "Maribel Acosta",
+   "orcid": "0000-0002-1209-2868",
+   "institution": "Technical University of Munich",
+   "openalex_url": "https://openalex.org/A5091892854",
+   "fit": {
+    "a5": 0.606
+   },
+   "fit_best": 0.606,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 21,
+    "last_author_share": 0.56,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 7,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4403763620",
+     "title": "Live exploration of Wikipedia editing dynamics with visual analytics: WhoColor and Interactive Wikipedia Article Analysis Notebooks",
+     "year": 2024,
+     "venue": "Studies in corpus linguistics",
+     "doi": "https://doi.org/10.1075/scl.121.07flo",
+     "sim": 0.834
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W2549443296",
+     "title": "Towards Better Visual Tools for Exploring Wikipedia Article Development — The Use Case of \"Gamergate Controversy\"",
+     "year": 2021,
+     "venue": "Proceedings of the International AAAI Conference on Web and Social Media",
+     "doi": "https://doi.org/10.1609/icwsm.v9i5.14701",
+     "sim": 0.79
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4397029680",
+     "title": "The Semantic Web: 21st International Conference, ESWC 2024, Hersonissos, Crete, Greece, May 26–30, 2024, Proceedings, Part I",
+     "year": 2024,
+     "venue": "Lecture notes in computer science",
+     "doi": "https://doi.org/10.1007/978-3-031-60626-7",
+     "sim": 0.638
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5052577312",
+   "name": "Edoardo Filippi-Mazzola",
+   "orcid": "0000-0002-1623-7294",
+   "institution": "Università della Svizzera italiana",
+   "openalex_url": "https://openalex.org/A5052577312",
+   "fit": {
+    "a4": 0.593
+   },
+   "fit_best": 0.593,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 7,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4389068213",
+     "title": "Relational Event Modeling",
+     "year": 2023,
+     "venue": "Annual Review of Statistics and Its Application",
+     "doi": "https://doi.org/10.1146/annurev-statistics-040722-060248",
+     "sim": 0.807
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4399420402",
+     "title": "Modeling non-linear effects with neural networks in Relational Event Models",
+     "year": 2024,
+     "venue": "Social Networks",
+     "doi": "https://doi.org/10.1016/j.socnet.2024.05.004",
+     "sim": 0.753
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4396659421",
+     "title": "A stochastic gradient relational event additive model for modelling US patent citations from 1976 to 2022",
+     "year": 2024,
+     "venue": "Journal of the Royal Statistical Society Series C (Applied Statistics)",
+     "doi": "https://doi.org/10.1093/jrsssc/qlae023",
+     "sim": 0.747
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5002809454",
+   "name": "Daniel A. McFarland",
+   "orcid": "0000-0002-6805-0798",
+   "institution": "Stanford University",
+   "openalex_url": "https://openalex.org/A5002809454",
+   "fit": {
+    "a4": 0.589
+   },
+   "fit_best": 0.589,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 46,
+    "last_author_share": 0.67,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4384523777",
+     "title": "A Bayesian actor-oriented multilevel relational event model with hypothesis testing procedures",
+     "year": 2023,
+     "venue": "Behaviormetrika",
+     "doi": "https://doi.org/10.1007/s41237-023-00203-4",
+     "sim": 0.808
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4399725637",
+     "title": "Coming into relations: How communication reveals and persuades relational decisions",
+     "year": 2024,
+     "venue": "Social Networks",
+     "doi": "https://doi.org/10.1016/j.socnet.2024.05.003",
+     "sim": 0.756
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4386906570",
+     "title": "Conclusion: Network Analysis Tomorrow",
+     "year": 2023,
+     "venue": "Cambridge University Press eBooks",
+     "doi": "https://doi.org/10.1017/9781139794985.019",
+     "sim": 0.731
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5028553503",
+   "name": "Stefano Tasselli",
+   "orcid": "0000-0002-2100-1817",
+   "institution": "University of Exeter",
+   "openalex_url": "https://openalex.org/A5028553503",
+   "fit": {
+    "a2": 0.586
+   },
+   "fit_best": 0.586,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 17,
+    "last_author_share": 0.4,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": "Theorizes self-organizing attention networks and agency in organizational social networks, linking participants to problems through microstructural mechanisms.",
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4376640371",
+     "title": "A Microstructural Approach to Self-Organizing: The Emergence of Attention Networks",
+     "year": 2023,
+     "venue": "Organization Science",
+     "doi": "https://doi.org/10.1287/orsc.2023.1674",
+     "sim": 0.821
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3185921947",
+     "title": "Occupying brokerage position that endangers performance? The perspective of interpretive agency",
+     "year": 2021,
+     "venue": "Academy of Management Proceedings",
+     "doi": "https://doi.org/10.5465/ambpp.2021.199",
+     "sim": 0.732
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4400441261",
+     "title": "Advancing Theory and Research on Network Agency",
+     "year": 2024,
+     "venue": "Academy of Management Proceedings",
+     "doi": "https://doi.org/10.5465/amproc.2024.14745symposium",
+     "sim": 0.732
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5050527920",
+   "name": "Samaneh Saadat",
+   "orcid": null,
+   "institution": "University of Central Florida",
+   "openalex_url": "https://openalex.org/A5050527920",
+   "fit": {
+    "a3": 0.574
+   },
+   "fit_best": 0.574,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "why": "Analyzes productivity and workflow of GitHub software teams, comparing human-only teams with teams that include bots.",
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4229035116",
+     "title": "EveryBOTy Counts: Examining Human–Machine Teams in Open Source Software Development",
+     "year": 2022,
+     "venue": "Topics in Cognitive Science",
+     "doi": "https://doi.org/10.1111/tops.12613",
+     "sim": 0.8
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3137540309",
+     "title": "Do Bots Modify the Workflow of GitHub Teams?",
+     "year": 2021,
+     "venue": "IEEE/ACM International Workshop on Bots in Software Engineering (BotSE)",
+     "doi": "https://doi.org/10.1109/botse52550.2021.00008",
+     "sim": 0.778
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3099809182",
+     "title": "Analyzing the Productivity of GitHub Teams based on Formation Phase Activity",
+     "year": 2020,
+     "venue": "IEEE/WIC/ACM International Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT)",
+     "doi": "https://doi.org/10.1109/wiiat50758.2020.00027",
+     "sim": 0.7
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5025542785",
+   "name": "Gita Sukthankar",
+   "orcid": "0000-0002-6863-6609",
+   "institution": "University of Central Florida",
+   "openalex_url": "https://openalex.org/A5025542785",
+   "fit": {
+    "a3": 0.563
+   },
+   "fit_best": 0.563,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 25,
+    "recent_papers": 27,
+    "last_author_share": 0.82,
+    "supervises": 9,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 15,
+   "conflict": null,
+   "why": "Studies human–machine teams in open source development and how popularity shapes discourse on GitHub, Reddit and Stack Overflow.",
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4229035116",
+     "title": "EveryBOTy Counts: Examining Human–Machine Teams in Open Source Software Development",
+     "year": 2022,
+     "venue": "Topics in Cognitive Science",
+     "doi": "https://doi.org/10.1111/tops.12613",
+     "sim": 0.8
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4392845874",
+     "title": "How Popularity Shapes User Interactions in Tech-Related Online Communities",
+     "year": 2023,
+     "venue": "IEEE/ACM International Conference on Advances in Social Networks Analysis and Mining (ASONAM)",
+     "doi": "https://doi.org/10.1145/3625007.3627296",
+     "sim": 0.746
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4401182165",
+     "title": "Popularity and discourse in tech-related online communities",
+     "year": 2024,
+     "venue": "Social Network Analysis and Mining",
+     "doi": "https://doi.org/10.1007/s13278-024-01312-y",
+     "sim": 0.736
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5033125725",
+   "name": "John Patrick Lalor",
+   "orcid": "0000-0003-0848-4786",
+   "institution": "University of Notre Dame",
+   "openalex_url": "https://openalex.org/A5033125725",
+   "fit": {
+    "a3": 0.561
+   },
+   "fit_best": 0.561,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 16,
+    "last_author_share": 0.14,
+    "supervises": 3,
+    "orcid_title": "Assistant Professor",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "why": "Analyzes how bots affect human interaction on Reddit and develops a cognitive-complexity framework for measuring algorithmic interpretability.",
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3208876354",
+     "title": "The Effect of Bots on Human Interaction in Online Communities",
+     "year": 2024,
+     "venue": "MIS Quarterly",
+     "doi": "https://doi.org/10.25300/misq/2023/17901",
+     "sim": 0.812
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3103584251",
+     "title": "An Empirical Analysis of Human-Bot Interaction on Reddit",
+     "year": 2020,
+     "venue": "Workshop on Noisy User-generated Text (W-NUT)",
+     "doi": "https://doi.org/10.18653/v1/2020.wnut-1.14",
+     "sim": 0.781
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4281398722",
+     "title": "Measuring algorithmic interpretability: A human-learning-based framework and the corresponding cognitive complexity score",
+     "year": 2022,
+     "venue": "arXiv",
+     "doi": "https://doi.org/10.48550/arxiv.2205.10207",
+     "sim": 0.649
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 2
+  },
+  {
+   "id": "A5071278289",
+   "name": "Thorsten Ruprechter",
+   "orcid": "0000-0002-7552-6256",
+   "institution": "Graz University of Technology",
+   "openalex_url": "https://openalex.org/A5071278289",
+   "fit": {
+    "a5": 0.561
+   },
+   "fit_best": 0.561,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3085747564",
+     "title": "Relating Wikipedia article quality to edit behavior and link structure",
+     "year": 2020,
+     "venue": "Applied Network Science",
+     "doi": "https://doi.org/10.1007/s41109-020-00305-y",
+     "sim": 0.813
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4388489118",
+     "title": "Poor attention: The wealth and regional gaps in event attention and coverage on Wikipedia",
+     "year": 2023,
+     "venue": "PLoS ONE",
+     "doi": "https://doi.org/10.1371/journal.pone.0289325",
+     "sim": 0.697
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3129701920",
+     "title": "Volunteer contributions to Wikipedia increased during COVID-19 mobility restrictions",
+     "year": 2021,
+     "venue": "Scientific Reports",
+     "doi": "https://doi.org/10.1038/s41598-021-00789-3",
+     "sim": 0.675
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5108119626",
+   "name": "Katharina Geukes",
+   "orcid": null,
+   "institution": "University of Münster",
+   "openalex_url": "https://openalex.org/A5108119626",
+   "fit": {
+    "a4": 0.561
+   },
+   "fit_best": 0.561,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 16,
+    "last_author_share": 0.06,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4229448441",
+     "title": "Discovering trends of social interaction behavior over time: An introduction to relational event modeling",
+     "year": 2022,
+     "venue": "Behavior Research Methods",
+     "doi": "https://doi.org/10.3758/s13428-022-01821-8",
+     "sim": 0.844
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4322096783",
+     "title": "Person, Situation, and Person-Situation Interaction in Sports",
+     "year": 2023,
+     "venue": "Springer eBooks",
+     "doi": "https://doi.org/10.1007/978-3-031-03921-8_13",
+     "sim": 0.715
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W2965021786",
+     "title": "The codevelopment of extraversion and friendships: Bonding and behavioral interaction mechanisms in friendship networks.",
+     "year": 2020,
+     "venue": "Journal of Personality and Social Psychology",
+     "doi": "https://doi.org/10.1037/pspp0000253",
+     "sim": 0.669
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5006716626",
+   "name": "Marco Tonellato",
+   "orcid": "0000-0003-3641-8620",
+   "institution": "University of Trento",
+   "openalex_url": "https://openalex.org/A5006716626",
+   "fit": {
+    "a2": 0.556
+   },
+   "fit_best": 0.556,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 14,
+    "recent_papers": 5,
+    "last_author_share": 0.38,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": "Studies self-organizing resource allocation, idea support on crowdsourcing platforms, and team partner selection in robot-assisted surgery.",
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4376640371",
+     "title": "A Microstructural Approach to Self-Organizing: The Emergence of Attention Networks",
+     "year": 2023,
+     "venue": "Organization Science",
+     "doi": "https://doi.org/10.1287/orsc.2023.1674",
+     "sim": 0.821
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3188035522",
+     "title": "Getting on board with new ideas: An analysis of idea commitments on a crowdsourcing platform",
+     "year": 2021,
+     "venue": "Research Policy",
+     "doi": "https://doi.org/10.1016/j.respol.2021.104320",
+     "sim": 0.719
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3045708388",
+     "title": "Assembling the Team: An Analysis of Partner Selection and Performance in Robot-Assisted Surgery",
+     "year": 2020,
+     "venue": "Academy of Management Proceedings",
+     "doi": "https://doi.org/10.5465/ambpp.2020.18727abstract",
+     "sim": 0.715
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5069167370",
+   "name": "Bernd Heidergott",
+   "orcid": "0000-0002-3389-2311",
+   "institution": "Vrije Universiteit Amsterdam",
+   "openalex_url": "https://openalex.org/A5069167370",
+   "fit": {
+    "a3": 0.556
+   },
+   "fit_best": 0.556,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1993,
+    "career_years": 31,
+    "recent_papers": 9,
+    "last_author_share": 0.21,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "why": "Models how even very few fake-news-spreading bots shift naive social learning and consensus formation in networks.",
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4399255249",
+     "title": "The Impact of Bots on Social Learning and Consensus Formation: Why Even an “Infinitesimal” Number of Bots Matters",
+     "year": 2024,
+     "venue": "SSRN Electronic Journal",
+     "doi": "https://doi.org/10.2139/ssrn.5248291",
+     "sim": 0.809
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4404101253",
+     "title": "Infinitesimal Interference Has Substantial Impact: Quantifying the Influence of Minimal Bot Presence on Consensus Formation in Social Networks",
+     "year": 2024,
+     "venue": "SSRN Electronic Journal",
+     "doi": "https://doi.org/10.2139/ssrn.5012196",
+     "sim": 0.73
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7110672615",
+     "title": "Na?ve Learning in Social Networks with Fake News: Bots as a Singularity",
+     "year": 2022,
+     "venue": "RePEc: Research Papers in Economics",
+     "doi": null,
+     "sim": 0.728
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 14
+  },
+  {
+   "id": "A5072377119",
+   "name": "Ines Lindner",
+   "orcid": "0000-0003-4072-3820",
+   "institution": "Vrije Universiteit Amsterdam",
+   "openalex_url": "https://openalex.org/A5072377119",
+   "fit": {
+    "a3": 0.556
+   },
+   "fit_best": 0.556,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1989,
+    "career_years": 35,
+    "recent_papers": 3,
+    "last_author_share": 0.25,
+    "supervises": 1,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "why": "Models how even very few fake-news-spreading bots shift naive social learning and consensus formation in networks.",
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4399255249",
+     "title": "The Impact of Bots on Social Learning and Consensus Formation: Why Even an “Infinitesimal” Number of Bots Matters",
+     "year": 2024,
+     "venue": "SSRN Electronic Journal",
+     "doi": "https://doi.org/10.2139/ssrn.5248291",
+     "sim": 0.809
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4404101253",
+     "title": "Infinitesimal Interference Has Substantial Impact: Quantifying the Influence of Minimal Bot Presence on Consensus Formation in Social Networks",
+     "year": 2024,
+     "venue": "SSRN Electronic Journal",
+     "doi": "https://doi.org/10.2139/ssrn.5012196",
+     "sim": 0.73
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7110672615",
+     "title": "Na?ve Learning in Social Networks with Fake News: Bots as a Singularity",
+     "year": 2022,
+     "venue": "RePEc: Research Papers in Economics",
+     "doi": null,
+     "sim": 0.728
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 14
+  },
+  {
+   "id": "A5104317910",
+   "name": "Saeed Badri",
+   "orcid": null,
+   "institution": "Vrije Universiteit Amsterdam",
+   "openalex_url": "https://openalex.org/A5104317910",
+   "fit": {
+    "a3": 0.556
+   },
+   "fit_best": 0.556,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 9,
+   "conflict": null,
+   "why": "Models how bots spreading biased information affect naive social learning and consensus formation in social networks.",
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4399255249",
+     "title": "The Impact of Bots on Social Learning and Consensus Formation: Why Even an “Infinitesimal” Number of Bots Matters",
+     "year": 2024,
+     "venue": "SSRN Electronic Journal",
+     "doi": "https://doi.org/10.2139/ssrn.5248291",
+     "sim": 0.809
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4404101253",
+     "title": "Infinitesimal Interference Has Substantial Impact: Quantifying the Influence of Minimal Bot Presence on Consensus Formation in Social Networks",
+     "year": 2024,
+     "venue": "SSRN Electronic Journal",
+     "doi": "https://doi.org/10.2139/ssrn.5012196",
+     "sim": 0.73
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7110672615",
+     "title": "Na?ve Learning in Social Networks with Fake News: Bots as a Singularity",
+     "year": 2022,
+     "venue": "RePEc: Research Papers in Economics",
+     "doi": null,
+     "sim": 0.728
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 14
+  },
+  {
+   "id": "A5021977992",
+   "name": "Mélanie Dulong de Rosnay",
+   "orcid": "0000-0002-0297-7603",
+   "institution": "Centre Internet et Société",
+   "openalex_url": "https://openalex.org/A5021977992",
+   "fit": {
+    "a1": 0.554
+   },
+   "fit_best": 0.554,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 21,
+    "recent_papers": 4,
+    "last_author_share": 0.31,
+    "supervises": 0,
+    "orcid_title": "Research Director",
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "why": "Traces the evolution of copyleft and open licensing that supports commons-based peer production of software, cultural works and open data.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3135465058",
+     "title": "Openness and Licensing Peer Production",
+     "year": 2021,
+     "venue": null,
+     "doi": null,
+     "sim": 0.78
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3133337509",
+     "title": "Openness and Licensing",
+     "year": 2021,
+     "venue": null,
+     "doi": null,
+     "sim": 0.773
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3127479729",
+     "title": "Open Licensing Peer Production",
+     "year": 2020,
+     "venue": "Wiley eBooks",
+     "doi": "https://doi.org/10.1002/9781119537151.ch9",
+     "sim": 0.733
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5034011439",
+   "name": "Tiago Santos",
+   "orcid": "0000-0001-6030-774X",
+   "institution": "Graz University of Technology",
+   "openalex_url": "https://openalex.org/A5034011439",
+   "fit": {
+    "a5": 0.551
+   },
+   "fit_best": 0.551,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 3,
+    "last_author_share": 0.07,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 16,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3085747564",
+     "title": "Relating Wikipedia article quality to edit behavior and link structure",
+     "year": 2020,
+     "venue": "Applied Network Science",
+     "doi": "https://doi.org/10.1007/s41109-020-00305-y",
+     "sim": 0.813
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3147732729",
+     "title": "Limiting Tags Fosters Efficiency",
+     "year": 2021,
+     "venue": "ACM Web Science Conference (WebSci)",
+     "doi": "https://doi.org/10.1145/3447535.3462483",
+     "sim": 0.685
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3129701920",
+     "title": "Volunteer contributions to Wikipedia increased during COVID-19 mobility restrictions",
+     "year": 2021,
+     "venue": "Scientific Reports",
+     "doi": "https://doi.org/10.1038/s41598-021-00789-3",
+     "sim": 0.675
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5042333468",
+   "name": "Ioanna Lykourentzou",
+   "orcid": "0000-0002-4243-4128",
+   "institution": "Utrecht University",
+   "openalex_url": "https://openalex.org/A5042333468",
+   "fit": {
+    "a2": 0.548
+   },
+   "fit_best": 0.548,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 17,
+    "last_author_share": 0.08,
+    "supervises": 1,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "why": "Studies self-organized team formation in online crowd work, including experiments on digital nudges about team diversity.",
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4295027156",
+     "title": "Self-organization in online collaborative work settings",
+     "year": 2022,
+     "venue": "Collective Intelligence",
+     "doi": "https://doi.org/10.1177/26339137221078005",
+     "sim": 0.802
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3001630907",
+     "title": "Exploring Self-organisation in Crowd Teams",
+     "year": 2020,
+     "venue": "IFIP advances in information and communication technology",
+     "doi": "https://doi.org/10.1007/978-3-030-39634-3_15",
+     "sim": 0.741
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4283770573",
+     "title": "The Impact of Digital Nudging Techniques on the Formation of Self-Assembled Crowd Project Teams",
+     "year": 2022,
+     "venue": "ACM Conference on User Modeling, Adaptation and Personalization (UMAP)",
+     "doi": "https://doi.org/10.1145/3503252.3531298",
+     "sim": 0.718
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5071871123",
+   "name": "Anamika Chhabra",
+   "orcid": "0000-0003-4046-5470",
+   "institution": "Indian Institute of Technology Ropar",
+   "openalex_url": "https://openalex.org/A5071871123",
+   "fit": {
+    "a5": 0.539
+   },
+   "fit_best": 0.539,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 12,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W3096394165",
+     "title": "Dynamics of Edit War Sequences in Wikipedia",
+     "year": 2020,
+     "venue": "International Symposium on Open Collaboration",
+     "doi": "https://doi.org/10.1145/3412569.3412585",
+     "sim": 0.776
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3169871905",
+     "title": "Structural Analysis of Wikigraph to Investigate Quality Grades of Wikipedia Articles",
+     "year": 2021,
+     "venue": "International World Wide Web Conference (WWW)",
+     "doi": "https://doi.org/10.1145/3442442.3452345",
+     "sim": 0.774
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3021507518",
+     "title": "Activity-selection Behavior of Users in StackExchange Websites",
+     "year": 2020,
+     "venue": "International World Wide Web Conference (WWW)",
+     "doi": "https://doi.org/10.1145/3366424.3382720",
+     "sim": 0.723
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5034273194",
+   "name": "Abdullah Alrhmoun",
+   "orcid": "0000-0002-5600-6482",
+   "institution": "Central European University",
+   "openalex_url": "https://openalex.org/A5034273194",
+   "fit": {
+    "a3": 0.538,
+    "a4": 0.447
+   },
+   "fit_best": 0.538,
+   "aspects_covered": [
+    "a3",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 2,
+    "recent_papers": 5,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "why": "Uses network science and motif analysis to study bot-human interaction structures on Twitter and Islamic State bots on Telegram.",
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W7170158631",
+     "title": "Automating social interactions : a network perspective of the role of bots on social media",
+     "year": 2023,
+     "venue": null,
+     "doi": "https://doi.org/10.60644/2592",
+     "sim": 0.77
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4398967444",
+     "title": "Emergent local structures in an ecosystem of social bots and humans on Twitter",
+     "year": 2023,
+     "venue": "Harvard Dataverse",
+     "doi": "https://doi.org/10.7910/dvn/zsi5mh",
+     "sim": 0.736
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4319789496",
+     "title": "Automating Terror: The Role and Impact of Telegram Bots in the Islamic State’s Online Ecosystem",
+     "year": 2023,
+     "venue": "Terrorism and Political Violence",
+     "doi": "https://doi.org/10.1080/09546553.2023.2169141",
+     "sim": 0.752
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 1
+  },
+  {
+   "id": "A5100399693",
+   "name": "Haifeng Zhang",
+   "orcid": "0000-0003-4206-7505",
+   "institution": "Carnegie Mellon University",
+   "openalex_url": "https://openalex.org/A5100399693",
+   "fit": {
+    "a5": 0.534
+   },
+   "fit_best": 0.534,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 4,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4386307638",
+     "title": "How Did They Build the Free Encyclopedia? A Literature Review of Collaboration and Coordination among Wikipedia Editors",
+     "year": 2023,
+     "venue": "ACM Transactions on Computer-Human Interaction",
+     "doi": "https://doi.org/10.1145/3617369",
+     "sim": 0.831
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3005131205",
+     "title": "Mining and Predicting Temporal Patterns in the Quality Evolution of Wikipedia Articles",
+     "year": 2020,
+     "venue": "Hawaii International Conference on System Sciences (HICSS)",
+     "doi": "https://doi.org/10.24251/hicss.2020.485",
+     "sim": 0.782
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4382515443",
+     "title": "Imitation Learning for Mean Field Games with Correlated Equilibria",
+     "year": 2023,
+     "venue": "Research Square",
+     "doi": "https://doi.org/10.21203/rs.3.rs-3108515/v1",
+     "sim": 0.567
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5060903936",
+   "name": "Igor Wiese",
+   "orcid": "0000-0001-9943-5570",
+   "institution": "Universidade Tecnológica Federal do Paraná",
+   "openalex_url": "https://openalex.org/A5060903936",
+   "fit": {
+    "a3": 0.528
+   },
+   "fit_best": 0.528,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 40,
+    "last_author_share": 0.14,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 13,
+   "conflict": null,
+   "why": "Studies how code review bots and AI-based tools affect open source developer activity and teams, using regression discontinuity designs.",
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4281700903",
+     "title": "Quality gatekeepers: investigating the effects of code review bots on pull request activities",
+     "year": 2022,
+     "venue": "Empirical Software Engineering",
+     "doi": "https://doi.org/10.1007/s10664-022-10130-9",
+     "sim": 0.779
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4399572220",
+     "title": "Exploring potential implications of intelligent tools for human aspects of software engineering",
+     "year": 2024,
+     "venue": "International Workshop on Cooperative and Human Aspects of Software Engineering (CHASE)",
+     "doi": "https://doi.org/10.1145/3641822.3641877",
+     "sim": 0.751
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4393681228",
+     "title": "Supplemental package of a study on the implications of AI-based tools for the human aspects of software engineering",
+     "year": 2023,
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "doi": "https://doi.org/10.5281/zenodo.10108270",
+     "sim": 0.736
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5042103524",
+   "name": "Charles Kiene",
+   "orcid": "0000-0002-7327-8391",
+   "institution": "University of Washington",
+   "openalex_url": "https://openalex.org/A5042103524",
+   "fit": {
+    "a3": 0.527
+   },
+   "fit_best": 0.527,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3032645997",
+     "title": "Who Uses Bots? A Statistical Analysis of Bot Usage in Moderation Teams",
+     "year": 2020,
+     "venue": "CHI Conference Extended Abstracts on Human Factors in Computing Systems (CHI EA)",
+     "doi": "https://doi.org/10.1145/3334480.3382960",
+     "sim": 0.774
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4396230941",
+     "title": "Adopting Third-party Bots for Managing Online Communities",
+     "year": 2024,
+     "venue": "Proceedings of the ACM on Human-Computer Interaction",
+     "doi": "https://doi.org/10.1145/3653707",
+     "sim": 0.769
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3092888013",
+     "title": "Challenges and Adaptations to Technological Change in Online Communities",
+     "year": 2020,
+     "venue": "ResearchWorks at the University of Washington (University of Washington)",
+     "doi": null,
+     "sim": 0.722
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5069474434",
+   "name": "Aron Lindberg",
+   "orcid": "0000-0001-6920-6603",
+   "institution": "Stevens Institute of Technology",
+   "openalex_url": "https://openalex.org/A5069474434",
+   "fit": {
+    "a1": 0.453,
+    "a2": 0.524
+   },
+   "fit_best": 0.524,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 8,
+    "last_author_share": 0.33,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "why": "Studies self-organized task allocation and emergent work routines in open source software and Wikipedia peer production.",
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4396851415",
+     "title": "The Entrainment of Task Allocation and Release Cycles in Open Source Software Development",
+     "year": 2024,
+     "venue": "MIS Quarterly",
+     "doi": "https://doi.org/10.25300/misq/2023/16789",
+     "sim": 0.778
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3004453351",
+     "title": "Emergent Routines in Peer-Production: Examining the Temporal Evolution of Wikipedia's Work Sequences",
+     "year": 2020,
+     "venue": "ACM Transactions on Social Computing",
+     "doi": "https://doi.org/10.1145/3366711",
+     "sim": 0.744
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3193327074",
+     "title": "AI, organizing, and management",
+     "year": 2021,
+     "venue": "Hawaii International Conference on System Sciences (HICSS)",
+     "doi": null,
+     "sim": 0.746
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5062199049",
+   "name": "Konstantinos Papangelis",
+   "orcid": "0000-0002-7184-2753",
+   "institution": "Rochester Institute of Technology",
+   "openalex_url": "https://openalex.org/A5062199049",
+   "fit": {
+    "a2": 0.523
+   },
+   "fit_best": 0.523,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 15,
+    "last_author_share": 0.09,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "why": "Studies self-organization in online crowd teams and collaborative work, including crowdfarms that turn crowdwork into formal business.",
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4295027156",
+     "title": "Self-organization in online collaborative work settings",
+     "year": 2022,
+     "venue": "Collective Intelligence",
+     "doi": "https://doi.org/10.1177/26339137221078005",
+     "sim": 0.802
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3001630907",
+     "title": "Exploring Self-organisation in Crowd Teams",
+     "year": 2020,
+     "venue": "IFIP advances in information and communication technology",
+     "doi": "https://doi.org/10.1007/978-3-030-39634-3_15",
+     "sim": 0.741
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4286432942",
+     "title": "The dawn of crowdfarms",
+     "year": 2022,
+     "venue": "Communications of the ACM",
+     "doi": "https://doi.org/10.1145/3490698",
+     "sim": 0.688
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5056329576",
+   "name": "Mathieu O’Neil",
+   "orcid": "0000-0002-3537-9036",
+   "institution": "University of Canberra",
+   "openalex_url": "https://openalex.org/A5056329576",
+   "fit": {
+    "a1": 0.52
+   },
+   "fit_best": 0.52,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 9,
+    "last_author_share": 0.09,
+    "supervises": 1,
+    "orcid_title": "Professor of Communication",
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "why": "Studies peer production and how firms and volunteers co-produce open source software, using GitHub commit networks.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3126672011",
+     "title": "What's Next?",
+     "year": 2020,
+     "venue": "Wiley eBooks",
+     "doi": "https://doi.org/10.1002/9781119537151.ch29",
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3175807225",
+     "title": "The coproduction of open source software by volunteers and big tech firms",
+     "year": 2021,
+     "venue": "Analysis & Policy Observatory",
+     "doi": "https://doi.org/10.25916/r8vg-hd09",
+     "sim": 0.736
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4224943981",
+     "title": "Co-producing industrial public goods on GitHub: Selective firm cooperation, volunteer-employee labour and participation inequality",
+     "year": 2022,
+     "venue": "New Media & Society",
+     "doi": "https://doi.org/10.1177/14614448221090474",
+     "sim": 0.736
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5023671017",
+   "name": "Ofer Arazy",
+   "orcid": "0000-0001-8254-0569",
+   "institution": "University of Haifa",
+   "openalex_url": "https://openalex.org/A5023671017",
+   "fit": {
+    "a1": 0.49,
+    "a5": 0.509
+   },
+   "fit_best": 0.509,
+   "aspects_covered": [
+    "a5",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 7,
+    "last_author_share": 0.2,
+    "supervises": 2,
+    "orcid_title": "Department of Information Systems",
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "why": "Studies Wikipedia peer production through game-theoretic modeling, emergent work sequences and motivation-linked participation trajectories of new contributors.",
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4367598377",
+     "title": "A game-theoretic analysis of Wikipedia’s peer production: The interplay between community’s governance and contributors’ interactions",
+     "year": 2023,
+     "venue": "PLoS ONE",
+     "doi": "https://doi.org/10.1371/journal.pone.0281725",
+     "sim": 0.759
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3004453351",
+     "title": "Emergent Routines in Peer-Production: Examining the Temporal Evolution of Wikipedia's Work Sequences",
+     "year": 2020,
+     "venue": "ACM Transactions on Social Computing",
+     "doi": "https://doi.org/10.1145/3366711",
+     "sim": 0.744
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W2574735275",
+     "title": "Motivational Determinants of Participation Trajectories in Wikipedia",
+     "year": 2021,
+     "venue": "Proceedings of the International AAAI Conference on Web and Social Media",
+     "doi": "https://doi.org/10.1609/icwsm.v10i1.14790",
+     "sim": 0.758
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5049980988",
+   "name": "Hani Safadi",
+   "orcid": "0000-0003-0609-8005",
+   "institution": "University of Georgia",
+   "openalex_url": "https://openalex.org/A5049980988",
+   "fit": {
+    "a1": 0.455,
+    "a3": 0.508
+   },
+   "fit_best": 0.508,
+   "aspects_covered": [
+    "a3",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 18,
+    "recent_papers": 9,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "why": "Studies online community governance, bot effects on Reddit interaction, and relationships between open communities and formal organizations.",
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W3208876354",
+     "title": "The Effect of Bots on Human Interaction in Online Communities",
+     "year": 2024,
+     "venue": "MIS Quarterly",
+     "doi": "https://doi.org/10.25300/misq/2023/17901",
+     "sim": 0.812
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3120168033",
+     "title": "Open Communities and Formal Organizations: A Symbiosis View",
+     "year": 2020,
+     "venue": "ScholarsArchive  (Brigham Young University)",
+     "doi": null,
+     "sim": 0.745
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4399170696",
+     "title": "Firm-Sponsored Online Communities: Building Alignment Capabilities for Participatory Governance",
+     "year": 2024,
+     "venue": "Information Systems Research",
+     "doi": "https://doi.org/10.1287/isre.2021.0578",
+     "sim": 0.705
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5080304748",
+   "name": "Mark Tranmer",
+   "orcid": "0000-0002-4779-1570",
+   "institution": "University of Glasgow",
+   "openalex_url": "https://openalex.org/A5080304748",
+   "fit": {
+    "a4": 0.508
+   },
+   "fit_best": 0.508,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1990,
+    "career_years": 34,
+    "recent_papers": 4,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3157826358",
+     "title": "Dynamic network analysis of contact diaries",
+     "year": 2021,
+     "venue": "Social Networks",
+     "doi": "https://doi.org/10.1016/j.socnet.2021.04.001",
+     "sim": 0.833
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3203053269",
+     "title": "A Bayesian Spatio-Network Model for Multiple Adolescent Adverse Health Behaviours",
+     "year": 2022,
+     "venue": "Journal of the Royal Statistical Society Series C (Applied Statistics)",
+     "doi": "https://doi.org/10.1111/rssc.12531",
+     "sim": 0.681
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4324330061",
+     "title": "The Effects of Omitting Components in a Multilevel Model With Social Network Effects",
+     "year": 2023,
+     "venue": "Sociological Methods & Research",
+     "doi": "https://doi.org/10.1177/00491241231156972",
+     "sim": 0.681
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5073684612",
+   "name": "T. S. Raghu",
+   "orcid": "0000-0003-1071-6339",
+   "institution": "Arizona State University",
+   "openalex_url": "https://openalex.org/A5073684612",
+   "fit": {
+    "a3": 0.506
+   },
+   "fit_best": 0.506,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1993,
+    "career_years": 31,
+    "recent_papers": 5,
+    "last_author_share": 0.69,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4280619990",
+     "title": "Augmenting Social Bot Detection with Crowd-Generated Labels",
+     "year": 2022,
+     "venue": "Information Systems Research",
+     "doi": "https://doi.org/10.1287/isre.2022.1136",
+     "sim": 0.76
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4220692906",
+     "title": "The Effects of Machine-powered Platform Governance: An Empirical Study of Content Moderation",
+     "year": 2022,
+     "venue": "Hawaii International Conference on System Sciences (HICSS)",
+     "doi": "https://doi.org/10.24251/hicss.2022.724",
+     "sim": 0.758
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4401718507",
+     "title": "Platform Governance with Algorithm-Based Content Moderation: An Empirical Study on Reddit",
+     "year": 2024,
+     "venue": "Information Systems Research",
+     "doi": "https://doi.org/10.1287/isre.2021.0036",
+     "sim": 0.746
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5070711999",
+   "name": "Eric Quintane",
+   "orcid": "0000-0002-9204-059X",
+   "institution": "European School of Management and Technology",
+   "openalex_url": "https://openalex.org/A5070711999",
+   "fit": {
+    "a4": 0.503
+   },
+   "fit_best": 0.503,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 11,
+    "last_author_share": 0.38,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3097297586",
+     "title": "The Power, Accuracy, and Precision of the Relational Event Model",
+     "year": 2020,
+     "venue": "Organizational Research Methods",
+     "doi": "https://doi.org/10.1177/1094428120963830",
+     "sim": 0.796
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3117934007",
+     "title": "Rethinking Social Networks in the Era of Computational Social Science",
+     "year": 2020,
+     "venue": "Oxford University Press eBooks",
+     "doi": "https://doi.org/10.1093/oxfordhb/9780190251765.013.24",
+     "sim": 0.722
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3153570059",
+     "title": "Temporal Brokering: A Measure of Brokerage as a Behavioral Process",
+     "year": 2021,
+     "venue": "Organizational Research Methods",
+     "doi": "https://doi.org/10.1177/10944281211002911",
+     "sim": 0.707
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5021439178",
+   "name": "David Rozas",
+   "orcid": "0000-0001-6371-0964",
+   "institution": "Universidad Complutense de Madrid",
+   "openalex_url": "https://openalex.org/A5021439178",
+   "fit": {
+    "a1": 0.5
+   },
+   "fit_best": 0.5,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 6,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": "Tenured Scientist (R4)",
+    "note": null
+   },
+   "circle": 20,
+   "conflict": null,
+   "why": "Studies organization, governance and non-code contributions in commons-based peer production, using qualitative case studies of the Drupal free software community.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3136116058",
+     "title": "Talk Is Silver, Code Is Gold? Beyond Traditional Notions of Contribution in Peer Production: The Case of Drupal",
+     "year": 2021,
+     "venue": "Frontiers in Human Dynamics",
+     "doi": "https://doi.org/10.3389/fhumd.2021.618207",
+     "sim": 0.77
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3035977168",
+     "title": "Loosen control without losing control: Formalization and decentralization within commons‐based peer production",
+     "year": 2020,
+     "venue": "Journal of the Association for Information Science and Technology",
+     "doi": "https://doi.org/10.1002/asi.24393",
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3123965566",
+     "title": "Affordances of decentralised technologies for commons-based governance of shared technical infrastructure",
+     "year": 2020,
+     "venue": "Library Open Repository (Universidad Complutense Madrid)",
+     "doi": null,
+     "sim": 0.702
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5012778268",
+   "name": "Andreas Strotmann",
+   "orcid": "0000-0002-0679-6498",
+   "institution": "University of Alberta",
+   "openalex_url": "https://openalex.org/A5012778268",
+   "fit": {
+    "a5": 0.493
+   },
+   "fit_best": 0.493,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1989,
+    "career_years": 35,
+    "recent_papers": 2,
+    "last_author_share": 0.67,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 21,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4307169356",
+     "title": "The colonization of Wikipedia: evidence from characteristic editing behaviors of warring camps",
+     "year": 2022,
+     "venue": "Journal of Documentation",
+     "doi": "https://doi.org/10.1108/jd-04-2022-0090",
+     "sim": 0.783
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3158340182",
+     "title": "Mapping knowledge domains on Wikipedia: an author bibliographic coupling analysis of traditional Chinese medicine",
+     "year": 2021,
+     "venue": "Journal of Documentation",
+     "doi": "https://doi.org/10.1108/jd-02-2021-0039",
+     "sim": 0.727
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4306175619",
+     "title": "Editorial Behaviors for Biasing Wikipedia Articles",
+     "year": 2022,
+     "venue": "Proceedings of the Association for Information Science and Technology",
+     "doi": "https://doi.org/10.1002/pra2.618",
+     "sim": 0.719
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5013703339",
+   "name": "Dangzhi Zhao",
+   "orcid": "0000-0003-2530-5065",
+   "institution": "University of Alberta",
+   "openalex_url": "https://openalex.org/A5013703339",
+   "fit": {
+    "a5": 0.493
+   },
+   "fit_best": 0.493,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 2,
+    "last_author_share": 0.29,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 21,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4307169356",
+     "title": "The colonization of Wikipedia: evidence from characteristic editing behaviors of warring camps",
+     "year": 2022,
+     "venue": "Journal of Documentation",
+     "doi": "https://doi.org/10.1108/jd-04-2022-0090",
+     "sim": 0.783
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3158340182",
+     "title": "Mapping knowledge domains on Wikipedia: an author bibliographic coupling analysis of traditional Chinese medicine",
+     "year": 2021,
+     "venue": "Journal of Documentation",
+     "doi": "https://doi.org/10.1108/jd-02-2021-0039",
+     "sim": 0.727
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4306175619",
+     "title": "Editorial Behaviors for Biasing Wikipedia Articles",
+     "year": 2022,
+     "venue": "Proceedings of the Association for Information Science and Technology",
+     "doi": "https://doi.org/10.1002/pra2.618",
+     "sim": 0.719
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5081429931",
+   "name": "Yochai Roberts Benkler",
+   "orcid": "0000-0001-9593-9173",
+   "institution": "Harvard University",
+   "openalex_url": "https://openalex.org/A5081429931",
+   "fit": {
+    "a1": 0.489
+   },
+   "fit_best": 0.489,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1995,
+    "career_years": 29,
+    "recent_papers": 7,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 27,
+   "conflict": null,
+   "why": "Studies commons-based peer production and sharing, including a lab-in-the-field study linking Wikipedia editors' social preferences to contribution.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3126829306",
+     "title": "Commons‐Based Peer Production and Virtue (reprint)",
+     "year": 2020,
+     "venue": "Wiley eBooks",
+     "doi": "https://doi.org/10.1002/9781119537151.ch6",
+     "sim": 0.795
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4403655485",
+     "title": "Public Good Superstars: A Lab-in-the-Field Study of Wikipedia",
+     "year": 2024,
+     "venue": "The Economic Journal",
+     "doi": "https://doi.org/10.1093/ej/ueae093",
+     "sim": 0.713
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4285559516",
+     "title": "2. Sharing Nicel: On Shareable Goods and the Emergence of Sharing as a Modality of Economic Production",
+     "year": 2020,
+     "venue": "New York University Press eBooks",
+     "doi": "https://doi.org/10.18574/nyu/9780814763025.003.0006",
+     "sim": 0.706
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5011205760",
+   "name": "Sophie Toupin",
+   "orcid": "0000-0001-7639-8180",
+   "institution": "McGill University",
+   "openalex_url": "https://openalex.org/A5011205760",
+   "fit": {
+    "a1": 0.477
+   },
+   "fit_best": 0.477,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 6,
+    "last_author_share": 0.2,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 18,
+   "conflict": null,
+   "why": "Examines peer production as commons-based voluntary labor, its tensions and infrastructure, through theory and practitioner interviews.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3126672011",
+     "title": "What's Next?",
+     "year": 2020,
+     "venue": "Wiley eBooks",
+     "doi": "https://doi.org/10.1002/9781119537151.ch29",
+     "sim": 0.784
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3092218848",
+     "title": "The Duality of Peer Production",
+     "year": 2020,
+     "venue": "Wiley eBooks",
+     "doi": "https://doi.org/10.1002/9781119537151.ch1",
+     "sim": 0.723
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4239311187",
+     "title": "Making a Case for Peer Production",
+     "year": 2020,
+     "venue": "Wiley eBooks",
+     "doi": "https://doi.org/10.1002/9781119537151.ch28",
+     "sim": 0.703
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5023663122",
+   "name": "Samer A Faraj",
+   "orcid": "0000-0002-6585-0351",
+   "institution": "McGill University",
+   "openalex_url": "https://openalex.org/A5023663122",
+   "fit": {
+    "a2": 0.477
+   },
+   "fit_best": 0.477,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1998,
+    "career_years": 26,
+    "recent_papers": 11,
+    "last_author_share": 0.24,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3183783484",
+     "title": "Putting People in Little Boxes: How Scripting Processes Perform New Organizations",
+     "year": 2021,
+     "venue": "Academy of Management Proceedings",
+     "doi": "https://doi.org/10.5465/ambpp.2021.13715abstract",
+     "sim": 0.763
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3136121542",
+     "title": "Beyond Uberization: The co-constitution of technology and organizing",
+     "year": 2021,
+     "venue": "Organization Theory",
+     "doi": "https://doi.org/10.1177/2631787721995205",
+     "sim": 0.749
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3023242059",
+     "title": "Make Way for the Algorithms: Symbolic Actions and Change in a Regime of Knowing",
+     "year": 2020,
+     "venue": "Organization Science",
+     "doi": "https://doi.org/10.1287/orsc.2020.1377",
+     "sim": 0.716
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5040878482",
+   "name": "Alvaro Uzaheta",
+   "orcid": "0000-0003-4367-3670",
+   "institution": "ETH Zurich",
+   "openalex_url": "https://openalex.org/A5040878482",
+   "fit": {
+    "a4": 0.474
+   },
+   "fit_best": 0.474,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2021,
+    "career_years": 3,
+    "recent_papers": 7,
+    "last_author_share": 0.43,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4319319726",
+     "title": "Random effects in dynamic network actor models",
+     "year": 2023,
+     "venue": "Network Science",
+     "doi": "https://doi.org/10.1017/nws.2022.37",
+     "sim": 0.774
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4399639178",
+     "title": "goldfish: Statistical Network Models for Dynamic Network Data",
+     "year": 2022,
+     "venue": null,
+     "doi": "https://doi.org/10.32614/cran.package.goldfish",
+     "sim": 0.733
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4313824767",
+     "title": "Modelos estocásticos orientados en el actor utilizando RSiena (VI): Coevolución de redes sociales y comportamientos individuales",
+     "year": 2023,
+     "venue": "Redes Revista hispana para el análisis de redes sociales",
+     "doi": "https://doi.org/10.5565/rev/redes.988",
+     "sim": 0.708
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5042312735",
+   "name": "Natalya I. Legostaeva",
+   "orcid": "0000-0002-8726-8784",
+   "institution": "St Petersburg University",
+   "openalex_url": "https://openalex.org/A5042312735",
+   "fit": {
+    "a3": 0.472
+   },
+   "fit_best": 0.472,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 5,
+    "recent_papers": 2,
+    "last_author_share": 0.62,
+    "supervises": 3,
+    "orcid_title": "researcher",
+    "note": null
+   },
+   "circle": 22,
+   "conflict": null,
+   "why": "Examines social bots as tools of informational influence in social networks and maps digital-transformation discussions on VKontakte.",
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4200193177",
+     "title": "Bots in Public Arenas of Social Networks",
+     "year": 2021,
+     "venue": "Sociological Journal",
+     "doi": "https://doi.org/10.19181/socjour.2021.27.4.8647",
+     "sim": 0.775
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3126142065",
+     "title": "Social Bots As an Instrument of Influence in Social Networks: Typologization Problems",
+     "year": 2021,
+     "venue": "KnE Social Sciences",
+     "doi": "https://doi.org/10.18502/kss.v5i2.8433",
+     "sim": 0.751
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3216783110",
+     "title": "Digital Transformation in the Russian Federation: Thematic Landscape of Online Communities",
+     "year": 2021,
+     "venue": "Conference of Open Innovations Association (FRUCT)",
+     "doi": "https://doi.org/10.23919/fruct53335.2021.9599983",
+     "sim": 0.676
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 5
+  },
+  {
+   "id": "A5088289444",
+   "name": "Hao Sha",
+   "orcid": "0000-0003-0279-7829",
+   "institution": "Indiana University Indianapolis",
+   "openalex_url": "https://openalex.org/A5088289444",
+   "fit": {
+    "a4": 0.47
+   },
+   "fit_best": 0.47,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 28,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3191315325",
+     "title": "SOLVING PREDICTION PROBLEMS FROM TEMPORAL EVENT DATA ON NETWORKS",
+     "year": 2021,
+     "venue": "Purdue e-Pubs (Purdue University System)",
+     "doi": "https://doi.org/10.25394/pgs.14880048",
+     "sim": 0.777
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3098587857",
+     "title": "Learning network event sequences using long short‐term memory and second‐order statistic loss",
+     "year": 2020,
+     "venue": "Statistical Analysis and Data Mining The ASA Data Science Journal",
+     "doi": "https://doi.org/10.1002/sam.11489",
+     "sim": 0.74
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3139323679",
+     "title": "Interpretable Hawkes Process Spatial Crime Forecasting with TV-Regularization",
+     "year": 2020,
+     "venue": "IEEE International Conference on Big Data (BigData)",
+     "doi": "https://doi.org/10.1109/bigdata50022.2020.9377984",
+     "sim": 0.685
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5025738425",
+   "name": "Zainab Masood",
+   "orcid": "0000-0002-3592-8250",
+   "institution": "University of Auckland",
+   "openalex_url": "https://openalex.org/A5025738425",
+   "fit": {
+    "a2": 0.466
+   },
+   "fit_best": 0.466,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 4,
+    "last_author_share": 0.22,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 29,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3189196923",
+     "title": "What Drives and Sustains Self-Assignment in Agile Teams",
+     "year": 2021,
+     "venue": "IEEE Transactions on Software Engineering",
+     "doi": "https://doi.org/10.1109/tse.2021.3101732",
+     "sim": 0.769
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3083744622",
+     "title": "How agile teams make self-assignment work: a grounded theory study",
+     "year": 2020,
+     "venue": "Empirical Software Engineering",
+     "doi": "https://doi.org/10.1007/s10664-020-09876-x",
+     "sim": 0.761
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4281729201",
+     "title": "Like, dislike, or just do it? How developers approach software development tasks",
+     "year": 2022,
+     "venue": "Information and Software Technology",
+     "doi": "https://doi.org/10.1016/j.infsof.2022.106963",
+     "sim": 0.668
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5041183204",
+   "name": "Qinglai He",
+   "orcid": "0000-0002-4967-6453",
+   "institution": "University of Wisconsin–Madison",
+   "openalex_url": "https://openalex.org/A5041183204",
+   "fit": {
+    "a3": 0.461
+   },
+   "fit_best": 0.461,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 19,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4220692906",
+     "title": "The Effects of Machine-powered Platform Governance: An Empirical Study of Content Moderation",
+     "year": 2022,
+     "venue": "Hawaii International Conference on System Sciences (HICSS)",
+     "doi": "https://doi.org/10.24251/hicss.2022.724",
+     "sim": 0.758
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4401718507",
+     "title": "Platform Governance with Algorithm-Based Content Moderation: An Empirical Study on Reddit",
+     "year": 2024,
+     "venue": "Information Systems Research",
+     "doi": "https://doi.org/10.1287/isre.2021.0036",
+     "sim": 0.746
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3118767796",
+     "title": "Machine-assisted Regulation, Online Participation and Human Moderation",
+     "year": 2020,
+     "venue": "AIS Electronic Library (AISeL)",
+     "doi": null,
+     "sim": 0.711
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5055551410",
+   "name": "Shakked Lev",
+   "orcid": null,
+   "institution": "University of Haifa",
+   "openalex_url": "https://openalex.org/A5055551410",
+   "fit": {
+    "a1": 0.457,
+    "a2": 0.441
+   },
+   "fit_best": 0.457,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1995, then none until 2016; career counted from 2016; no papers 2022-2024"
+   },
+   "circle": 5,
+   "conflict": null,
+   "why": "Examines how ordered work sequences emerge and evolve over time in Wikipedia peer production without formal task assignment.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3004453351",
+     "title": "Emergent Routines in Peer-Production: Examining the Temporal Evolution of Wikipedia's Work Sequences",
+     "year": 2020,
+     "venue": "ACM Transactions on Social Computing",
+     "doi": "https://doi.org/10.1145/3366711",
+     "sim": 0.744
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5091238108",
+   "name": "David Grandadam",
+   "orcid": "0000-0002-8117-7718",
+   "institution": "HEC Montréal",
+   "openalex_url": "https://openalex.org/A5091238108",
+   "fit": {
+    "a1": 0.456
+   },
+   "fit_best": 0.456,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 19,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 10,
+   "conflict": null,
+   "why": "Studies local knowledge creation and grassroots innovation through local commons, using FabLabs as a case, with policy frameworks.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3155984036",
+     "title": "Reconsidering the dynamics of local knowledge creation: Middlegrounds and local innovation commons in the case of FabLabs",
+     "year": 2021,
+     "venue": "ZFW – Advances in Economic Geography",
+     "doi": "https://doi.org/10.1515/zfw-2020-0042",
+     "sim": 0.756
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3214098769",
+     "title": "Building and nurturing grassroots innovation: A policy framework based on the local commons",
+     "year": 2021,
+     "venue": "European Planning Studies",
+     "doi": "https://doi.org/10.1080/09654313.2021.1998385",
+     "sim": 0.724
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5002440488",
+   "name": "Benjamin Mako Hill",
+   "orcid": "0000-0001-8588-7429",
+   "institution": "University of Washington",
+   "openalex_url": "https://openalex.org/A5002440488",
+   "fit": {
+    "a1": 0.455
+   },
+   "fit_best": 0.455,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 25,
+    "last_author_share": 0.57,
+    "supervises": 4,
+    "orcid_title": "Associate Professor",
+    "note": "possible merged profile: 1 paper(s) in 1998, then none until 2004; career counted from 2004"
+   },
+   "circle": 3,
+   "conflict": null,
+   "why": "Studies underproduction, contributor engagement, and taboo topics in peer production using longitudinal Wikipedia data and qualitative comparisons of Indian-language editions.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4396959161",
+     "title": "Countering underproduction of peer produced goods",
+     "year": 2024,
+     "venue": "New Media & Society",
+     "doi": "https://doi.org/10.1177/14614448241248139",
+     "sim": 0.757
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4224993390",
+     "title": "The social embeddedness of peer production: A comparative qualitative analysis of three Indian language Wikipedia editions",
+     "year": 2022,
+     "venue": "CHI Conference on Human Factors in Computing Systems",
+     "doi": "https://doi.org/10.1145/3491102.3501832",
+     "sim": 0.742
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385848450",
+     "title": "Taboo and Collaborative Knowledge Production: Evidence from Wikipedia",
+     "year": 2023,
+     "venue": "Proceedings of the ACM on Human-Computer Interaction",
+     "doi": "https://doi.org/10.1145/3610090",
+     "sim": 0.714
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5079158384",
+   "name": "Patrick Serge Cohendet",
+   "orcid": "0000-0002-2697-6963",
+   "institution": "HEC Montréal",
+   "openalex_url": "https://openalex.org/A5079158384",
+   "fit": {
+    "a1": 0.454
+   },
+   "fit_best": 0.454,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1979,
+    "career_years": 45,
+    "recent_papers": 35,
+    "last_author_share": 0.51,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4283743126",
+     "title": "La dynamique des « communs » de connaissances : le rôle d’un living lab comme intermédiaire d’innovation ouverte dans l’écosystème de santé",
+     "year": 2022,
+     "venue": "Finance Contrôle Stratégie",
+     "doi": "https://doi.org/10.4000/fcs.9212",
+     "sim": 0.754
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4229019944",
+     "title": "Architectures of the commons: collaborative spaces and innovation",
+     "year": 2022,
+     "venue": "ZFW – Advances in Economic Geography",
+     "doi": "https://doi.org/10.1515/zfw-2022-0008",
+     "sim": 0.748
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4323666201",
+     "title": "The mechanisms underlying the emergence of innovation ecosystems: the case of the AI ecosystem in Montreal",
+     "year": 2023,
+     "venue": "European Planning Studies",
+     "doi": "https://doi.org/10.1080/09654313.2023.2185502",
+     "sim": 0.712
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5015167951",
+   "name": "Phanish Puranam",
+   "orcid": "0000-0002-0032-8538",
+   "institution": "INSEAD",
+   "openalex_url": "https://openalex.org/A5015167951",
+   "fit": {
+    "a2": 0.453
+   },
+   "fit_best": 0.453,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2001,
+    "career_years": 23,
+    "recent_papers": 32,
+    "last_author_share": 0.67,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 23,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4385421385",
+     "title": "Scaling nonhierarchically: A theory of conflict‐free organizational growth with limited hierarchical growth",
+     "year": 2023,
+     "venue": "Strategic Management Journal",
+     "doi": "https://doi.org/10.1002/smj.3541",
+     "sim": 0.747
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4385221914",
+     "title": "Hierarchy and the Changing Nature of Organizations",
+     "year": 2023,
+     "venue": "Academy of Management Proceedings",
+     "doi": "https://doi.org/10.5465/amproc.2023.15925symposium",
+     "sim": 0.745
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4283835126",
+     "title": "Decision Centralization and Learning from Experience in Groups",
+     "year": 2022,
+     "venue": "Academy of Management Proceedings",
+     "doi": "https://doi.org/10.5465/ambpp.2022.12213abstract",
+     "sim": 0.733
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5013505631",
+   "name": "Massimo Warglien",
+   "orcid": "0000-0002-0615-4938",
+   "institution": "Ca' Foscari University of Venice",
+   "openalex_url": "https://openalex.org/A5013505631",
+   "fit": {
+    "a2": 0.451
+   },
+   "fit_best": 0.451,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1992,
+    "career_years": 32,
+    "recent_papers": 5,
+    "last_author_share": 0.87,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 23,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3210169015",
+     "title": "Context and Aggregation: An Experimental Study of Bias and Discrimination in Organizational Decisions",
+     "year": 2021,
+     "venue": "Organization Science",
+     "doi": "https://doi.org/10.1287/orsc.2021.1502",
+     "sim": 0.749
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3082554534",
+     "title": "When three’s a crowd: how relational structure and social history shape organizational codes in triads",
+     "year": 2020,
+     "venue": "Journal of Organization Design",
+     "doi": "https://doi.org/10.1186/s41469-020-00078-9",
+     "sim": 0.74
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3135222230",
+     "title": "Division of Labor Through Self-Selection",
+     "year": 2021,
+     "venue": "Organization Science",
+     "doi": "https://doi.org/10.1287/orsc.2021.1449",
+     "sim": 0.732
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5074301708",
+   "name": "Guido Conaldi",
+   "orcid": "0000-0003-3552-7307",
+   "institution": "University of Greenwich",
+   "openalex_url": "https://openalex.org/A5074301708",
+   "fit": {
+    "a2": 0.444
+   },
+   "fit_best": 0.444,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2007,
+    "career_years": 17,
+    "recent_papers": 2,
+    "last_author_share": 0.4,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4376640371",
+     "title": "A Microstructural Approach to Self-Organizing: The Emergence of Attention Networks",
+     "year": 2023,
+     "venue": "Organization Science",
+     "doi": "https://doi.org/10.1287/orsc.2023.1674",
+     "sim": 0.821
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4364380793",
+     "title": "Virtual collaborative spaces: a case study on the antecedents of collaboration in an open‐source software community",
+     "year": 2023,
+     "venue": "R and D Management",
+     "doi": "https://doi.org/10.1111/radm.12599",
+     "sim": 0.694
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3107659393",
+     "title": "Ethical implications of network data in business and management settings",
+     "year": 2020,
+     "venue": "Social Networks",
+     "doi": "https://doi.org/10.1016/j.socnet.2020.09.001",
+     "sim": 0.612
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5032792363",
+   "name": "Kaylea Champion",
+   "orcid": "0000-0001-6196-942X",
+   "institution": "University of Washington",
+   "openalex_url": "https://openalex.org/A5032792363",
+   "fit": {
+    "a1": 0.442
+   },
+   "fit_best": 0.442,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 7,
+    "recent_papers": 13,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4396959161",
+     "title": "Countering underproduction of peer produced goods",
+     "year": 2024,
+     "venue": "New Media & Society",
+     "doi": "https://doi.org/10.1177/14614448241248139",
+     "sim": 0.757
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4308426353",
+     "title": "Sociotechnical Risk in Sustaining Digital Infrastructure",
+     "year": 2022,
+     "venue": "ACM Conference on Computer Supported Cooperative Work (CSCW)",
+     "doi": "https://doi.org/10.1145/3500868.3561406",
+     "sim": 0.731
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4385848450",
+     "title": "Taboo and Collaborative Knowledge Production: Evidence from Wikipedia",
+     "year": 2023,
+     "venue": "Proceedings of the ACM on Human-Computer Interaction",
+     "doi": "https://doi.org/10.1145/3610090",
+     "sim": 0.714
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5065692438",
+   "name": "Kimmo K. Kaski",
+   "orcid": "0000-0002-3805-9687",
+   "institution": "Aalto University",
+   "openalex_url": "https://openalex.org/A5065692438",
+   "fit": {
+    "a5": 0.441
+   },
+   "fit_best": 0.441,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1974,
+    "career_years": 50,
+    "recent_papers": 35,
+    "last_author_share": 0.53,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 4,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4387096143",
+     "title": "A simple model of edit activity in Wikipedia",
+     "year": 2023,
+     "venue": "Physica A Statistical Mechanics and its Applications",
+     "doi": "https://doi.org/10.1016/j.physa.2023.129253",
+     "sim": 0.827
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4391898857",
+     "title": "Organizational changes and research performance: A multidimensional assessment",
+     "year": 2024,
+     "venue": "Research Evaluation",
+     "doi": "https://doi.org/10.1093/reseval/rvae005",
+     "sim": 0.666
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4400450439",
+     "title": "Integrating Knowledge from Individual Data to Population-Level Data",
+     "year": 2024,
+     "venue": "The MIT Press eBooks",
+     "doi": "https://doi.org/10.7551/mitpress/15532.003.0009",
+     "sim": 0.635
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5018326807",
+   "name": "Alex Yarovoy",
+   "orcid": null,
+   "institution": "University of Haifa",
+   "openalex_url": "https://openalex.org/A5018326807",
+   "fit": {
+    "a1": 0.44,
+    "a5": 0.435
+   },
+   "fit_best": 0.44,
+   "aspects_covered": [
+    "a1",
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 0,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1998, then none until 2004; career counted from 2004; no papers 2022-2024"
+   },
+   "circle": 5,
+   "conflict": null,
+   "why": "Studies how work sequences emerge and how subject-matter experts contribute in Wikipedia's peer production.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3004453351",
+     "title": "Emergent Routines in Peer-Production: Examining the Temporal Evolution of Wikipedia's Work Sequences",
+     "year": 2020,
+     "venue": "ACM Transactions on Social Computing",
+     "doi": "https://doi.org/10.1145/3366711",
+     "sim": 0.744
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W3097524992",
+     "title": "Assessing the Contribution of Subject-matter Experts to Wikipedia",
+     "year": 2020,
+     "venue": "ACM Transactions on Social Computing",
+     "doi": "https://doi.org/10.1145/3416853",
+     "sim": 0.75
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5007172071",
+   "name": "Oded Nov",
+   "orcid": "0000-0001-6410-2995",
+   "institution": "New York University",
+   "openalex_url": "https://openalex.org/A5007172071",
+   "fit": {
+    "a5": 0.438
+   },
+   "fit_best": 0.438,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 25,
+    "last_author_share": 0.51,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 5,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4367598377",
+     "title": "A game-theoretic analysis of Wikipedia’s peer production: The interplay between community’s governance and contributors’ interactions",
+     "year": 2023,
+     "venue": "PLoS ONE",
+     "doi": "https://doi.org/10.1371/journal.pone.0281725",
+     "sim": 0.759
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W2574735275",
+     "title": "Motivational Determinants of Participation Trajectories in Wikipedia",
+     "year": 2021,
+     "venue": "Proceedings of the International AAAI Conference on Web and Social Media",
+     "doi": "https://doi.org/10.1609/icwsm.v10i1.14790",
+     "sim": 0.758
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4365999000",
+     "title": "Open Data Intermediaries: Motivations, Barriers and Facilitators to Engagement",
+     "year": 2023,
+     "venue": "Proceedings of the ACM on Human-Computer Interaction",
+     "doi": "https://doi.org/10.1145/3579511",
+     "sim": 0.661
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5008658368",
+   "name": "Bo Cowgill",
+   "orcid": "0000-0002-2525-2306",
+   "institution": "Columbia University",
+   "openalex_url": "https://openalex.org/A5008658368",
+   "fit": {
+    "a2": 0.432
+   },
+   "fit_best": 0.432,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 23,
+    "last_author_share": 0.05,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4399389739",
+     "title": "Stable Matching on the Job? Theory and Evidence on Internal Talent Markets",
+     "year": 2024,
+     "venue": "Management Science",
+     "doi": "https://doi.org/10.1287/mnsc.2023.01373",
+     "sim": 0.767
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4393925047",
+     "title": "Matching Workers in Organizations",
+     "year": 2024,
+     "venue": "SSRN Electronic Journal",
+     "doi": "https://doi.org/10.2139/ssrn.4729093",
+     "sim": 0.71
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3155103891",
+     "title": "Matching for Strategic Organizations: Theory and Empirics from Internal Labor Markets",
+     "year": 2021,
+     "venue": "SSRN Electronic Journal",
+     "doi": "https://doi.org/10.2139/ssrn.3793899",
+     "sim": 0.708
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5064735018",
+   "name": "Niccolò Pescetelli",
+   "orcid": "0000-0002-8826-2202",
+   "institution": "The London Interdisciplinary School",
+   "openalex_url": "https://openalex.org/A5064735018",
+   "fit": {
+    "a3": 0.431
+   },
+   "fit_best": 0.431,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 18,
+    "last_author_share": 0.19,
+    "supervises": 1,
+    "orcid_title": "Associate Professor",
+    "note": null
+   },
+   "circle": 30,
+   "conflict": null,
+   "why": "Runs controlled experiments on how single bots affect hybrid human-machine team performance and opinion dynamics.",
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4403637443",
+     "title": "A new sociology of humans and machines",
+     "year": 2024,
+     "venue": "Nature Human Behaviour",
+     "doi": "https://doi.org/10.1038/s41562-024-02001-8",
+     "sim": 0.746
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4246752273",
+     "title": "A variational-autoencoder approach to solve the hidden profile task in hybrid human-machine teams",
+     "year": 2021,
+     "venue": "PsyArXiv (OSF Preprints)",
+     "doi": "https://doi.org/10.31234/osf.io/s67zf",
+     "sim": 0.733
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4206330105",
+     "title": "Indirect Causal Influence of a Single Bot on Opinion Dynamics Through a Simple Recommendation Algorithm",
+     "year": 2022,
+     "venue": "Studies in computational intelligence",
+     "doi": "https://doi.org/10.1007/978-3-030-93413-2_3",
+     "sim": 0.724
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 4
+  },
+  {
+   "id": "A5031081389",
+   "name": "Steve Huckle",
+   "orcid": "0000-0003-2298-8913",
+   "institution": "University of Sussex",
+   "openalex_url": "https://openalex.org/A5031081389",
+   "fit": {
+    "a1": 0.429
+   },
+   "fit_best": 0.429,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 8,
+    "recent_papers": 0,
+    "last_author_share": 1.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 20,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3035977168",
+     "title": "Loosen control without losing control: Formalization and decentralization within commons‐based peer production",
+     "year": 2020,
+     "venue": "Journal of the Association for Information Science and Technology",
+     "doi": "https://doi.org/10.1002/asi.24393",
+     "sim": 0.765
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3013823633",
+     "title": "Cryptocurrencies and beyond : using design science research to demonstrate diverse applications of blockchains",
+     "year": 2020,
+     "venue": "Sussex Research Online (University of Sussex)",
+     "doi": null,
+     "sim": 0.721
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3213251774",
+     "title": "Exploring Organization through Contributions: Using Activity Theory for the Study of Contemporary Digital Labour Practices",
+     "year": 2021,
+     "venue": "Oxford University Press eBooks",
+     "doi": "https://doi.org/10.1093/oso/9780198860679.003.0010",
+     "sim": 0.693
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5066362954",
+   "name": "Валерия Валентиновна Василькова",
+   "orcid": "0000-0001-9335-8738",
+   "institution": "St Petersburg University",
+   "openalex_url": "https://openalex.org/A5066362954",
+   "fit": {
+    "a3": 0.427
+   },
+   "fit_best": 0.427,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 10,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 22,
+   "conflict": null,
+   "why": "Studies social bots as tools of informational influence in online social networks and typologies of cyber fraud.",
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4200193177",
+     "title": "Bots in Public Arenas of Social Networks",
+     "year": 2021,
+     "venue": "Sociological Journal",
+     "doi": "https://doi.org/10.19181/socjour.2021.27.4.8647",
+     "sim": 0.775
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3126142065",
+     "title": "Social Bots As an Instrument of Influence in Social Networks: Typologization Problems",
+     "year": 2021,
+     "venue": "KnE Social Sciences",
+     "doi": "https://doi.org/10.18502/kss.v5i2.8433",
+     "sim": 0.751
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4387367142",
+     "title": "Digital Technologies as Tools of Cyber Fraud: Typological Approach",
+     "year": 2023,
+     "venue": "Теория и практика общественного развития",
+     "doi": "https://doi.org/10.24158/tipor.2023.9.1",
+     "sim": 0.62
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 5
+  },
+  {
+   "id": "A5001467582",
+   "name": "Giancarlo Ruffo",
+   "orcid": "0000-0002-3407-9234",
+   "institution": "Università degli Studi del Piemonte Orientale “Amedeo Avogadro”",
+   "openalex_url": "https://openalex.org/A5001467582",
+   "fit": {
+    "a3": 0.424
+   },
+   "fit_best": 0.424,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1996,
+    "career_years": 28,
+    "recent_papers": 13,
+    "last_author_share": 0.48,
+    "supervises": 3,
+    "orcid_title": "Full Professor",
+    "note": null
+   },
+   "circle": 31,
+   "conflict": null,
+   "why": "Studies bots, fake news spread, and polarisation on social media, measuring engagement with low-credibility sources in Twitter immigration debates.",
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4313420306",
+     "title": "Studying fake news spreading, polarisation dynamics, and manipulation by bots: A tale of networks and language",
+     "year": 2022,
+     "venue": "Computer Science Review",
+     "doi": "https://doi.org/10.1016/j.cosrev.2022.100531",
+     "sim": 0.762
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W1929461063",
+     "title": "People Are Strange When You're a Stranger: Impact and Influence of Bots on Social Networks",
+     "year": 2021,
+     "venue": "Proceedings of the International AAAI Conference on Web and Social Media",
+     "doi": "https://doi.org/10.1609/icwsm.v6i1.14236",
+     "sim": 0.756
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4280551413",
+     "title": "Measuring user engagement with low credibility media sources in a controversial online debate",
+     "year": 2022,
+     "venue": "EPJ Data Science",
+     "doi": "https://doi.org/10.1140/epjds/s13688-022-00342-w",
+     "sim": 0.641
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 17
+  },
+  {
+   "id": "A5069883636",
+   "name": "Patryk Perkowski",
+   "orcid": "0009-0000-8417-2907",
+   "institution": "Yeshiva University",
+   "openalex_url": "https://openalex.org/A5069883636",
+   "fit": {
+    "a2": 0.422
+   },
+   "fit_best": 0.422,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 11,
+    "recent_papers": 11,
+    "last_author_share": 0.8,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4399389739",
+     "title": "Stable Matching on the Job? Theory and Evidence on Internal Talent Markets",
+     "year": 2024,
+     "venue": "Management Science",
+     "doi": "https://doi.org/10.1287/mnsc.2023.01373",
+     "sim": 0.767
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3155103891",
+     "title": "Matching for Strategic Organizations: Theory and Empirics from Internal Labor Markets",
+     "year": 2021,
+     "venue": "SSRN Electronic Journal",
+     "doi": "https://doi.org/10.2139/ssrn.3793899",
+     "sim": 0.708
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4396918900",
+     "title": "Delegation in Hiring: Evidence from a Two-Sided Audit",
+     "year": 2024,
+     "venue": "SSRN Electronic Journal",
+     "doi": "https://doi.org/10.2139/ssrn.4856948",
+     "sim": 0.698
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5016113998",
+   "name": "John Mowbray",
+   "orcid": "0000-0003-0726-0166",
+   "institution": "University of Glasgow",
+   "openalex_url": "https://openalex.org/A5016113998",
+   "fit": {
+    "a4": 0.416
+   },
+   "fit_best": 0.416,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2015,
+    "career_years": 9,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2022-2024"
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W3157826358",
+     "title": "Dynamic network analysis of contact diaries",
+     "year": 2021,
+     "venue": "Social Networks",
+     "doi": "https://doi.org/10.1016/j.socnet.2021.04.001",
+     "sim": 0.833
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W3035361739",
+     "title": "Using social media during job search: The case of 16–24 year olds in Scotland",
+     "year": 2020,
+     "venue": "Journal of Information Science",
+     "doi": "https://doi.org/10.1177/0165551520927657",
+     "sim": 0.569
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5068362012",
+   "name": "Nicolas Jullien",
+   "orcid": "0000-0002-9039-9021",
+   "institution": "IMT Atlantique",
+   "openalex_url": "https://openalex.org/A5068362012",
+   "fit": {
+    "a1": 0.416
+   },
+   "fit_best": 0.416,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2000,
+    "career_years": 24,
+    "recent_papers": 16,
+    "last_author_share": 0.37,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 17,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3124333220",
+     "title": "Commun numérique de connaissance : définition et conditions d’existence",
+     "year": 2021,
+     "venue": "Innovations",
+     "doi": "https://doi.org/10.3917/inno.pr2.0080",
+     "sim": 0.756
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4379925211",
+     "title": "The feedback loop between the online citizen science platforms and their participants: an empirical study of how institutions and motivations are shaped",
+     "year": 2022,
+     "venue": "HAL",
+     "doi": null,
+     "sim": 0.712
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4313057495",
+     "title": "Regulation of Algorithmic Errors in Digital Commons Platforms: Managing the Conformity-Creativity Conundrum",
+     "year": 2022,
+     "venue": "SSRN Electronic Journal",
+     "doi": "https://doi.org/10.2139/ssrn.4294658",
+     "sim": 0.712
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5083020091",
+   "name": "Raphaël Suire",
+   "orcid": "0000-0003-1735-9709",
+   "institution": "Laboratoire d'Economie et de Management de Nantes Atlantique",
+   "openalex_url": "https://openalex.org/A5083020091",
+   "fit": {
+    "a1": 0.411
+   },
+   "fit_best": 0.411,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2002,
+    "career_years": 22,
+    "recent_papers": 18,
+    "last_author_share": 0.62,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W3155984036",
+     "title": "Reconsidering the dynamics of local knowledge creation: Middlegrounds and local innovation commons in the case of FabLabs",
+     "year": 2021,
+     "venue": "ZFW – Advances in Economic Geography",
+     "doi": "https://doi.org/10.1515/zfw-2020-0042",
+     "sim": 0.756
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3214098769",
+     "title": "Building and nurturing grassroots innovation: A policy framework based on the local commons",
+     "year": 2021,
+     "venue": "European Planning Studies",
+     "doi": "https://doi.org/10.1080/09654313.2021.1998385",
+     "sim": 0.724
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W3188207682",
+     "title": "Anatomy of a techno-creative community – the role of brokers, places, and events in the emergence of projection mapping in Nantes",
+     "year": 2021,
+     "venue": "European Planning Studies",
+     "doi": "https://doi.org/10.1080/09654313.2021.1959901",
+     "sim": 0.687
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5019283713",
+   "name": "Teresa Cardoso",
+   "orcid": "0000-0002-7918-2358",
+   "institution": "Universidade Aberta",
+   "openalex_url": "https://openalex.org/A5019283713",
+   "fit": {
+    "a5": 0.409
+   },
+   "fit_best": 0.409,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 20,
+    "recent_papers": 40,
+    "last_author_share": 0.24,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 24,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4401165034",
+     "title": "A OBSERVAÇÃO ENQUANTO PROCEDIMENTO METODOLÓGICO NA INVESTIGAÇÃO EM EDUCAÇÃO",
+     "year": 2024,
+     "venue": "Editora Artemis eBooks",
+     "doi": "https://doi.org/10.37572/edart_3107241856",
+     "sim": 0.741
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4401945955",
+     "title": "O INQUÉRITO POR ENTREVISTA ENQUANTO PROCEDIMENTO METODOLÓGICO NA INVESTIGAÇÃO EM EDUCAÇÃO",
+     "year": 2024,
+     "venue": "Editora Artemis eBooks",
+     "doi": "https://doi.org/10.37572/edart_2808242461",
+     "sim": 0.737
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4400784827",
+     "title": "WIKIPEDIA AS A TEACHING AND LEARNING RESOURCE? PERSPECTIVES FROM HIGHER EDUCATION IN MOZAMBIQUE",
+     "year": 2024,
+     "venue": "EDULEARN proceedings",
+     "doi": "https://doi.org/10.21125/edulearn.2024.0171",
+     "sim": 0.704
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5039160008",
+   "name": "Felipe Gorenstein Massa",
+   "orcid": "0000-0003-0402-4061",
+   "institution": "University of Vermont",
+   "openalex_url": "https://openalex.org/A5039160008",
+   "fit": {
+    "a2": 0.409
+   },
+   "fit_best": 0.409,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2011,
+    "career_years": 13,
+    "recent_papers": 9,
+    "last_author_share": 0.25,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 32,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W3158224042",
+     "title": "Order from Chaos: How Networked Activists Self-Organize by Creating a Participation Architecture",
+     "year": 2021,
+     "venue": "Administrative Science Quarterly",
+     "doi": "https://doi.org/10.1177/00018392211008880",
+     "sim": 0.754
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4376140021",
+     "title": "Harnessing self-management to tackle grand challenges: the points-based participation architecture of São Paulo’s housing movement",
+     "year": 2023,
+     "venue": "Journal of Organization Design",
+     "doi": "https://doi.org/10.1007/s41469-023-00140-2",
+     "sim": 0.712
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4400440883",
+     "title": "Self-Organizing and Decentralizing Work: Enabling Factors, Boundary Conditions and Opportunities",
+     "year": 2024,
+     "venue": "Academy of Management Proceedings",
+     "doi": "https://doi.org/10.5465/amproc.2024.14041symposium",
+     "sim": 0.708
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5040732712",
+   "name": "Filomena Pestana",
+   "orcid": "0000-0003-3146-8792",
+   "institution": "Universidade Aberta",
+   "openalex_url": "https://openalex.org/A5040732712",
+   "fit": {
+    "a5": 0.409
+   },
+   "fit_best": 0.409,
+   "aspects_covered": [
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 12,
+    "recent_papers": 23,
+    "last_author_share": 0.63,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 24,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a5",
+     "work_id": "W4401165034",
+     "title": "A OBSERVAÇÃO ENQUANTO PROCEDIMENTO METODOLÓGICO NA INVESTIGAÇÃO EM EDUCAÇÃO",
+     "year": 2024,
+     "venue": "Editora Artemis eBooks",
+     "doi": "https://doi.org/10.37572/edart_3107241856",
+     "sim": 0.741
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4401945955",
+     "title": "O INQUÉRITO POR ENTREVISTA ENQUANTO PROCEDIMENTO METODOLÓGICO NA INVESTIGAÇÃO EM EDUCAÇÃO",
+     "year": 2024,
+     "venue": "Editora Artemis eBooks",
+     "doi": "https://doi.org/10.37572/edart_2808242461",
+     "sim": 0.737
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4400784827",
+     "title": "WIKIPEDIA AS A TEACHING AND LEARNING RESOURCE? PERSPECTIVES FROM HIGHER EDUCATION IN MOZAMBIQUE",
+     "year": 2024,
+     "venue": "EDULEARN proceedings",
+     "doi": "https://doi.org/10.21125/edulearn.2024.0171",
+     "sim": 0.704
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5015254262",
+   "name": "Elena Karahanna",
+   "orcid": "0000-0002-1975-9231",
+   "institution": "University of Georgia",
+   "openalex_url": "https://openalex.org/A5015254262",
+   "fit": {
+    "a3": 0.405
+   },
+   "fit_best": 0.405,
+   "aspects_covered": [
+    "a3"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1993,
+    "career_years": 31,
+    "recent_papers": 8,
+    "last_author_share": 0.38,
+    "supervises": 2,
+    "orcid_title": "Distinguished Research Professor & L. Edmund Rast Professor of Business",
+    "note": null
+   },
+   "circle": 6,
+   "conflict": null,
+   "why": "Studies how bots disseminate information on Twitter, governance of firm-sponsored communities, and herding cues via field experiments.",
+   "evidence": [
+    {
+     "aspect": "a3",
+     "work_id": "W4229006528",
+     "title": "Algorithmic Processes of Social Alertness and Social Transmission: How Bots Disseminate Information on Twitter",
+     "year": 2022,
+     "venue": "MIS Quarterly",
+     "doi": "https://doi.org/10.25300/misq/2021/15598",
+     "sim": 0.783
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4399170696",
+     "title": "Firm-Sponsored Online Communities: Building Alignment Capabilities for Participatory Governance",
+     "year": 2024,
+     "venue": "Information Systems Research",
+     "doi": "https://doi.org/10.1287/isre.2021.0578",
+     "sim": 0.705
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W3196604358",
+     "title": "A Randomized Field Experiment to Explore the Impact of Herding Cues as Catalysts for Adoption",
+     "year": 2022,
+     "venue": "MIS Quarterly",
+     "doi": "https://doi.org/10.25300/misq/2022/16141",
+     "sim": 0.643
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 21
+  },
+  {
+   "id": "A5027670332",
+   "name": "B. Pablo Montagnes",
+   "orcid": "0000-0003-1316-6926",
+   "institution": "Emory University",
+   "openalex_url": "https://openalex.org/A5027670332",
+   "fit": {
+    "a2": 0.401
+   },
+   "fit_best": 0.401,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 15,
+    "recent_papers": 11,
+    "last_author_share": 0.36,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4399389739",
+     "title": "Stable Matching on the Job? Theory and Evidence on Internal Talent Markets",
+     "year": 2024,
+     "venue": "Management Science",
+     "doi": "https://doi.org/10.1287/mnsc.2023.01373",
+     "sim": 0.767
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W3155103891",
+     "title": "Matching for Strategic Organizations: Theory and Empirics from Internal Labor Markets",
+     "year": 2021,
+     "venue": "SSRN Electronic Journal",
+     "doi": "https://doi.org/10.2139/ssrn.3793899",
+     "sim": 0.708
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4402149127",
+     "title": "The Public Meeting Paradox: How NIMBY-Dominated Public Meetings Can Enable New Housing",
+     "year": 2024,
+     "venue": "Journal of Political Institutions and Political Economy",
+     "doi": "https://doi.org/10.1561/113.00000091",
+     "sim": 0.662
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  }
+ ],
+ "top": {
+  "a1": [
+   "A5021977992",
+   "A5056329576",
+   "A5021439178",
+   "A5023671017",
+   "A5081429931",
+   "A5011205760",
+   "A5055551410",
+   "A5091238108",
+   "A5002440488",
+   "A5049980988"
+  ],
+  "a2": [
+   "A5052475139",
+   "A5050375725",
+   "A5028553503",
+   "A5018108132",
+   "A5006716626",
+   "A5042333468",
+   "A5069474434",
+   "A5062199049",
+   "A5112135278",
+   "A5062746868"
+  ],
+  "a3": [
+   "A5032291051",
+   "A5025936057",
+   "A5050527920",
+   "A5025542785",
+   "A5033125725",
+   "A5069167370",
+   "A5072377119",
+   "A5104317910",
+   "A5034273194",
+   "A5060903936"
+  ],
+  "a4": [
+   "A5019873373",
+   "A5025801659",
+   "A5076820344",
+   "A5018108132",
+   "A5112135278",
+   "A5039435334",
+   "A5084821293",
+   "A5085572693",
+   "A5062746868",
+   "A5102804848"
+  ],
+  "a5": [
+   "A5060808879",
+   "A5101557062",
+   "A5084649058",
+   "A5058284930",
+   "A5080507324",
+   "A5044033087",
+   "A5051442967",
+   "A5031526995",
+   "A5100678332",
+   "A5089660405"
+  ]
+ },
+ "top_overall": [
+  "A5034273194",
+  "A5032291051",
+  "A5033125725",
+  "A5018108132",
+  "A5112135278",
+  "A5069474434",
+  "A5023671017",
+  "A5062746868",
+  "A5042312735",
+  "A5044033087",
+  "A5069167370",
+  "A5072377119",
+  "A5104317910",
+  "A5064735018",
+  "A5049980988",
+  "A5066362954",
+  "A5055551410",
+  "A5018326807",
+  "A5001467582",
+  "A5015254262"
+ ],
+ "teams": {
+  "supervisor": {
+   "members": [
+    "A5033125725",
+    "A5018108132",
+    "A5060808879",
+    "A5021977992"
+   ],
+   "covers": {
+    "a1": "A5021977992",
+    "a2": "A5018108132",
+    "a3": "A5033125725",
+    "a4": "A5018108132",
+    "a5": "A5060808879"
+   },
+   "missing": []
+  },
+  "reviewer": {
+   "members": [
+    "A5034273194",
+    "A5018108132",
+    "A5060808879",
+    "A5021977992"
+   ],
+   "covers": {
+    "a1": "A5021977992",
+    "a2": "A5018108132",
+    "a3": "A5034273194",
+    "a4": "A5018108132",
+    "a5": "A5060808879"
+   },
+   "missing": [],
+   "early_pick": "A5034273194"
+  },
+  "collaborator": {
+   "members": [
+    "A5034273194",
+    "A5018108132",
+    "A5060808879",
+    "A5021977992"
+   ],
+   "covers": {
+    "a1": "A5021977992",
+    "a2": "A5018108132",
+    "a3": "A5034273194",
+    "a4": "A5018108132",
+    "a5": "A5060808879"
+   },
+   "missing": []
+  }
+ },
+ "circles": [
+  {
+   "id": 1,
+   "members": [
+    "A5006716626",
+    "A5010455304",
+    "A5016113998",
+    "A5018108132",
+    "A5028553503",
+    "A5039435334",
+    "A5039651585",
+    "A5040878482",
+    "A5052577312",
+    "A5062746868",
+    "A5068403840",
+    "A5070711999",
+    "A5074301708",
+    "A5080304748",
+    "A5081614562",
+    "A5084821293",
+    "A5085572693",
+    "A5112135278"
+   ],
+   "label": "Relational Event Modeling"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5002809454",
+    "A5019873373",
+    "A5025801659",
+    "A5076820344",
+    "A5086283388",
+    "A5102804848",
+    "A5108119626"
+   ],
+   "label": "Relational Event Modeling"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5002440488",
+    "A5032792363",
+    "A5042103524",
+    "A5051442967",
+    "A5084649058",
+    "A5100399693"
+   ],
+   "label": "Wikipedia Editing"
+  },
+  {
+   "id": 4,
+   "members": [
+    "A5034273194",
+    "A5044033087",
+    "A5060808879",
+    "A5065692438",
+    "A5101557062"
+   ],
+   "label": "Wikipedia Editing"
+  },
+  {
+   "id": 5,
+   "members": [
+    "A5007172071",
+    "A5018326807",
+    "A5023671017",
+    "A5055551410",
+    "A5069474434"
+   ],
+   "label": "Peer Production"
+  },
+  {
+   "id": 6,
+   "members": [
+    "A5015254262",
+    "A5023663122",
+    "A5033125725",
+    "A5049980988"
+   ],
+   "label": "Bots and Automation"
+  },
+  {
+   "id": 7,
+   "members": [
+    "A5031526995",
+    "A5058284930",
+    "A5091892854"
+   ],
+   "label": "Wikipedia Editing"
+  },
+  {
+   "id": 8,
+   "members": [
+    "A5042333468",
+    "A5050375725",
+    "A5062199049"
+   ],
+   "label": "Self-Organized Task Allocation"
+  },
+  {
+   "id": 9,
+   "members": [
+    "A5069167370",
+    "A5072377119",
+    "A5104317910"
+   ],
+   "label": "Bots and Automation"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5079158384",
+    "A5083020091",
+    "A5091238108"
+   ],
+   "label": "Peer Production"
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5008658368",
+    "A5027670332",
+    "A5069883636"
+   ],
+   "label": "Self-Organized Task Allocation"
+  },
+  {
+   "id": 12,
+   "members": [
+    "A5071871123",
+    "A5080507324"
+   ],
+   "label": "Wikipedia Editing"
+  },
+  {
+   "id": 13,
+   "members": [
+    "A5032291051",
+    "A5060903936"
+   ],
+   "label": "Bots and Automation"
+  },
+  {
+   "id": 14,
+   "members": [
+    "A5089660405",
+    "A5100678332"
+   ],
+   "label": "Wikipedia Editing"
+  },
+  {
+   "id": 15,
+   "members": [
+    "A5025542785",
+    "A5050527920"
+   ],
+   "label": "Bots and Automation"
+  },
+  {
+   "id": 16,
+   "members": [
+    "A5034011439",
+    "A5071278289"
+   ],
+   "label": "Wikipedia Editing"
+  },
+  {
+   "id": 17,
+   "members": [
+    "A5021977992",
+    "A5068362012"
+   ],
+   "label": "Peer Production"
+  },
+  {
+   "id": 18,
+   "members": [
+    "A5011205760",
+    "A5056329576"
+   ],
+   "label": "Peer Production"
+  },
+  {
+   "id": 19,
+   "members": [
+    "A5041183204",
+    "A5073684612"
+   ],
+   "label": "Bots and Automation"
+  },
+  {
+   "id": 20,
+   "members": [
+    "A5021439178",
+    "A5031081389"
+   ],
+   "label": "Peer Production"
+  },
+  {
+   "id": 21,
+   "members": [
+    "A5012778268",
+    "A5013703339"
+   ],
+   "label": "Wikipedia Editing"
+  },
+  {
+   "id": 22,
+   "members": [
+    "A5042312735",
+    "A5066362954"
+   ],
+   "label": "Bots and Automation"
+  },
+  {
+   "id": 23,
+   "members": [
+    "A5013505631",
+    "A5015167951"
+   ],
+   "label": "Self-Organized Task Allocation"
+  },
+  {
+   "id": 24,
+   "members": [
+    "A5019283713",
+    "A5040732712"
+   ],
+   "label": "Wikipedia Editing"
+  },
+  {
+   "id": 25,
+   "members": [
+    "A5052475139"
+   ],
+   "label": "Self-Organized Task Allocation"
+  },
+  {
+   "id": 26,
+   "members": [
+    "A5025936057"
+   ],
+   "label": "Bots and Automation"
+  },
+  {
+   "id": 27,
+   "members": [
+    "A5081429931"
+   ],
+   "label": "Peer Production"
+  },
+  {
+   "id": 28,
+   "members": [
+    "A5088289444"
+   ],
+   "label": "Relational Event Modeling"
+  },
+  {
+   "id": 29,
+   "members": [
+    "A5025738425"
+   ],
+   "label": "Self-Organized Task Allocation"
+  },
+  {
+   "id": 30,
+   "members": [
+    "A5064735018"
+   ],
+   "label": "Bots and Automation"
+  },
+  {
+   "id": 31,
+   "members": [
+    "A5001467582"
+   ],
+   "label": "Bots and Automation"
+  },
+  {
+   "id": 32,
+   "members": [
+    "A5039160008"
+   ],
+   "label": "Self-Organized Task Allocation"
+  }
+ ],
+ "coauthor_edges": [
+  [
+   "A5002440488",
+   "A5032792363",
+   15
+  ],
+  [
+   "A5002440488",
+   "A5042103524",
+   2
+  ],
+  [
+   "A5002440488",
+   "A5051442967",
+   2
+  ],
+  [
+   "A5002809454",
+   "A5019873373",
+   1
+  ],
+  [
+   "A5002809454",
+   "A5025801659",
+   1
+  ],
+  [
+   "A5002809454",
+   "A5102804848",
+   1
+  ],
+  [
+   "A5006716626",
+   "A5018108132",
+   3
+  ],
+  [
+   "A5006716626",
+   "A5028553503",
+   2
+  ],
+  [
+   "A5006716626",
+   "A5074301708",
+   1
+  ],
+  [
+   "A5006716626",
+   "A5112135278",
+   2
+  ],
+  [
+   "A5007172071",
+   "A5023671017",
+   4
+  ],
+  [
+   "A5008658368",
+   "A5027670332",
+   5
+  ],
+  [
+   "A5008658368",
+   "A5069883636",
+   8
+  ],
+  [
+   "A5010455304",
+   "A5018108132",
+   4
+  ],
+  [
+   "A5010455304",
+   "A5028553503",
+   1
+  ],
+  [
+   "A5010455304",
+   "A5040878482",
+   1
+  ],
+  [
+   "A5010455304",
+   "A5081614562",
+   2
+  ],
+  [
+   "A5010455304",
+   "A5084821293",
+   2
+  ],
+  [
+   "A5011205760",
+   "A5056329576",
+   4
+  ],
+  [
+   "A5012778268",
+   "A5013703339",
+   6
+  ],
+  [
+   "A5013505631",
+   "A5015167951",
+   1
+  ],
+  [
+   "A5015254262",
+   "A5049980988",
+   2
+  ],
+  [
+   "A5016113998",
+   "A5018108132",
+   1
+  ],
+  [
+   "A5016113998",
+   "A5080304748",
+   1
+  ],
+  [
+   "A5016113998",
+   "A5112135278",
+   1
+  ],
+  [
+   "A5018108132",
+   "A5028553503",
+   5
+  ],
+  [
+   "A5018108132",
+   "A5039435334",
+   5
+  ],
+  [
+   "A5018108132",
+   "A5039651585",
+   1
+  ],
+  [
+   "A5018108132",
+   "A5052577312",
+   1
+  ],
+  [
+   "A5018108132",
+   "A5068403840",
+   1
+  ],
+  [
+   "A5018108132",
+   "A5074301708",
+   1
+  ],
+  [
+   "A5018108132",
+   "A5080304748",
+   1
+  ],
+  [
+   "A5018108132",
+   "A5081614562",
+   1
+  ],
+  [
+   "A5018108132",
+   "A5084821293",
+   2
+  ],
+  [
+   "A5018108132",
+   "A5112135278",
+   6
+  ],
+  [
+   "A5018326807",
+   "A5023671017",
+   2
+  ],
+  [
+   "A5018326807",
+   "A5055551410",
+   1
+  ],
+  [
+   "A5018326807",
+   "A5069474434",
+   1
+  ],
+  [
+   "A5019283713",
+   "A5040732712",
+   48
+  ],
+  [
+   "A5019873373",
+   "A5025801659",
+   17
+  ],
+  [
+   "A5019873373",
+   "A5039651585",
+   1
+  ],
+  [
+   "A5019873373",
+   "A5076820344",
+   6
+  ],
+  [
+   "A5019873373",
+   "A5086283388",
+   3
+  ],
+  [
+   "A5019873373",
+   "A5102804848",
+   3
+  ],
+  [
+   "A5019873373",
+   "A5108119626",
+   2
+  ],
+  [
+   "A5021439178",
+   "A5031081389",
+   2
+  ],
+  [
+   "A5021977992",
+   "A5068362012",
+   1
+  ],
+  [
+   "A5023663122",
+   "A5049980988",
+   2
+  ],
+  [
+   "A5023671017",
+   "A5055551410",
+   1
+  ],
+  [
+   "A5023671017",
+   "A5069474434",
+   2
+  ],
+  [
+   "A5025542785",
+   "A5050527920",
+   6
+  ],
+  [
+   "A5025801659",
+   "A5039651585",
+   1
+  ],
+  [
+   "A5025801659",
+   "A5076820344",
+   8
+  ],
+  [
+   "A5025801659",
+   "A5086283388",
+   6
+  ],
+  [
+   "A5025801659",
+   "A5102804848",
+   3
+  ],
+  [
+   "A5025801659",
+   "A5108119626",
+   2
+  ],
+  [
+   "A5027670332",
+   "A5069883636",
+   4
+  ],
+  [
+   "A5028553503",
+   "A5062746868",
+   1
+  ],
+  [
+   "A5028553503",
+   "A5070711999",
+   1
+  ],
+  [
+   "A5028553503",
+   "A5074301708",
+   1
+  ],
+  [
+   "A5028553503",
+   "A5112135278",
+   1
+  ],
+  [
+   "A5031526995",
+   "A5058284930",
+   1
+  ],
+  [
+   "A5031526995",
+   "A5091892854",
+   1
+  ],
+  [
+   "A5032291051",
+   "A5060903936",
+   6
+  ],
+  [
+   "A5033125725",
+   "A5049980988",
+   1
+  ],
+  [
+   "A5034011439",
+   "A5071278289",
+   3
+  ],
+  [
+   "A5034273194",
+   "A5044033087",
+   2
+  ],
+  [
+   "A5039435334",
+   "A5052577312",
+   3
+  ],
+  [
+   "A5039435334",
+   "A5068403840",
+   3
+  ],
+  [
+   "A5039435334",
+   "A5070711999",
+   1
+  ],
+  [
+   "A5039651585",
+   "A5081614562",
+   1
+  ],
+  [
+   "A5039651585",
+   "A5084821293",
+   1
+  ],
+  [
+   "A5040878482",
+   "A5081614562",
+   2
+  ],
+  [
+   "A5041183204",
+   "A5073684612",
+   3
+  ],
+  [
+   "A5042312735",
+   "A5066362954",
+   4
+  ],
+  [
+   "A5042333468",
+   "A5050375725",
+   3
+  ],
+  [
+   "A5042333468",
+   "A5062199049",
+   13
+  ],
+  [
+   "A5044033087",
+   "A5060808879",
+   2
+  ],
+  [
+   "A5044033087",
+   "A5065692438",
+   5
+  ],
+  [
+   "A5044033087",
+   "A5101557062",
+   2
+  ],
+  [
+   "A5050375725",
+   "A5062199049",
+   3
+  ],
+  [
+   "A5051442967",
+   "A5084649058",
+   1
+  ],
+  [
+   "A5052577312",
+   "A5068403840",
+   6
+  ],
+  [
+   "A5055551410",
+   "A5069474434",
+   1
+  ],
+  [
+   "A5058284930",
+   "A5091892854",
+   2
+  ],
+  [
+   "A5060808879",
+   "A5065692438",
+   2
+  ],
+  [
+   "A5060808879",
+   "A5101557062",
+   3
+  ],
+  [
+   "A5062746868",
+   "A5069474434",
+   1
+  ],
+  [
+   "A5062746868",
+   "A5070711999",
+   1
+  ],
+  [
+   "A5065692438",
+   "A5101557062",
+   4
+  ],
+  [
+   "A5068403840",
+   "A5084821293",
+   1
+  ],
+  [
+   "A5068403840",
+   "A5085572693",
+   5
+  ],
+  [
+   "A5069167370",
+   "A5072377119",
+   3
+  ],
+  [
+   "A5069167370",
+   "A5104317910",
+   3
+  ],
+  [
+   "A5071871123",
+   "A5080507324",
+   7
+  ],
+  [
+   "A5072377119",
+   "A5104317910",
+   3
+  ],
+  [
+   "A5074301708",
+   "A5112135278",
+   1
+  ],
+  [
+   "A5076820344",
+   "A5086283388",
+   1
+  ],
+  [
+   "A5076820344",
+   "A5108119626",
+   2
+  ],
+  [
+   "A5079158384",
+   "A5083020091",
+   3
+  ],
+  [
+   "A5079158384",
+   "A5091238108",
+   2
+  ],
+  [
+   "A5080304748",
+   "A5112135278",
+   1
+  ],
+  [
+   "A5081614562",
+   "A5084821293",
+   2
+  ],
+  [
+   "A5083020091",
+   "A5091238108",
+   2
+  ],
+  [
+   "A5084649058",
+   "A5100399693",
+   2
+  ],
+  [
+   "A5089660405",
+   "A5100678332",
+   4
+  ]
+ ],
+ "context": {
+  "submitting_authors": [],
+  "chair": null
+ },
+ "paths": {},
+ "holdout": {
+  "work_id": "W7127225279",
+  "title": "Ripples in the Water: How Bots Shape Task Allocation in Peer Production",
+  "journal": "AIS Electronic Library (AISeL)",
+  "year": 2025,
+  "doi": null,
+  "authors": [
+   {
+    "id": "A5042867745",
+    "name": "Bei Yan"
+   },
+   {
+    "id": "A5048158777",
+    "name": "Jingyi Sun"
+   },
+   {
+    "id": "A5103275717",
+    "name": "Lei Zheng"
+   },
+   {
+    "id": "A5068678967",
+    "name": "Ruqin Ren"
+   },
+   {
+    "id": "A5069474434",
+    "name": "Aron Lindberg"
+   }
+  ],
+  "before_year": 2025,
+  "excluded_work_ids": [
+   "W7127225279"
+  ],
+  "note": "Held-out paper by Aron Lindberg: the tool searched only work published before 2025, with this paper and its earlier versions hidden. The authors were not given to it.",
+  "mode": "collaborator"
+ }
+}
