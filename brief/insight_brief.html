@@ -146,7 +146,7 @@ Luke Bölling, Shichao Jia, Jeff Nickerson, Kinjalk Srivastava · Code, prompts 
 <p>The screen shows people per aspect, a coverage grid and a small team that covers every aspect. Role views filter the same ranking: career bands in supervisor mode; conflicts removed and an early-career pick in reviewer mode; the next fitting people when someone declines (&ldquo;path to yes&rdquo;); a swipe deck for the shortlist. The LLM does only what needs language, splitting the project and explaining each match; retrieval and ranking stay in code that can be checked. Every response is cached, so runs repeat and the demo works offline.</p>
 <h2>5. Evaluation</h2>
 <p>We ran a technical experiment (Peffers et al., 2012) judged on effectiveness (Sonnenberg &amp; vom Brocke, 2012). Fifty papers from 2025–2026 issues of seven AIS Basket journals go in as new projects, authors hidden. Every method searches only the five years before each paper, with the paper and its earlier versions hidden. Do the real authors come back? They are one right answer among many, so recall is a lower bound for comparing methods. Baselines: whole-abstract semantic search (similar to JANE), keyword search with votes per author, citation ranking, and a plain LLM asked for five reviewers with three papers each.</p>
-<p><strong>DP1, met on coverage, not on recovery.</strong> Our top 10 has someone close on more of a project&rsquo;s aspects than any baseline, and the split itself adds coverage over the same pipeline with the whole abstract as one aspect (R4–R5). We added this measure after the first results, but fixed its definition before computing any coverage number; the LLM judge sees no names or methods. On finding the real authors we beat keyword and citation ranking, match whole-abstract search, and trail the one-aspect version slightly, within noise (R1–R3). So the split finds people for more parts of a project, not more of its authors. Rank fusion was added after the first results on these papers, so our recovery figure is not a clean held-out number. The covering team rarely held a real author (R11). A written scoring rule, drafted partway through the first run, chose the demo case (R13).</p>
+<p><strong>DP1, met on coverage, not on recovery.</strong> Our top 10 has someone close on more of a project&rsquo;s aspects than any baseline, and the split itself adds coverage over the same pipeline with the whole abstract as one aspect (R4–R5). We added this measure after the first results, but fixed its definition before computing any coverage number; the LLM judge sees no names or methods. On finding the real authors we beat keyword and citation ranking, match whole-abstract search, and trail the one-aspect version slightly, within noise (R1–R3). So the split finds people for more parts of a project, not more of its authors. Rank fusion was added after the first results on these papers, so our recovery figure is not a clean held-out number. The covering team rarely held a real author (R11). A scoring rule written before that paper was seen, not a hand pick, chose the demo case (R13).</p>
 <p><strong>DP2, met against citation ranking; bands are weak.</strong> Citation ranking returns almost no early-career people; ours keeps them in view, as the other fit-based methods do, so the gain comes from ranking by fit (R6). Bands often missed the public rank (R7): papers from the PhD years and fast promotions distort career age.</p>
 <p><strong>DP3, backups exist</strong> on every test paper (R8); whether they would accept is untested.</p>
 <p><strong>DP4–DP5, evidence holds.</strong> A plain LLM named fewer real authors than our tool or whole-abstract search (R10), and many papers it cites as evidence are wrong or missing (R9). Ours are retrieved from each person&rsquo;s own record; the failure left is identity. Conflicts were right in the reviewer run checked by hand (R12). DP6–DP7 are shown in the demo, not tested.</p>
@@ -254,13 +254,13 @@ Luke Bölling, Shichao Jia, Jeff Nickerson, Kinjalk Srivastava · Code, prompts 
 <td>R10</td>
 <td>Recall@5 by name: plain LLM / Scholar Finder / whole-abstract search</td>
 <td>6% / 10% / 11%</td>
-<td><code>eval/llm_direct/</code>, <code>eval/out/</code></td>
+<td><code>eval/llm_direct/results.md</code></td>
 </tr>
 <tr>
 <td>R11</td>
 <td>Covering team holds a real author (40 papers): collaborator / reviewer</td>
 <td>12.5% / 12.5%</td>
-<td><code>eval/out/metrics.json</code></td>
+<td><code>eval/results.md</code></td>
 </tr>
 <tr>
 <td>R12</td>

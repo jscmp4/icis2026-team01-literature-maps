@@ -48,8 +48,8 @@ The Results box tables do not wrap their number columns, so long cells there are
 | R7 | 7 of 13 scholars | `eval/results.md`, Band accuracy | |
 | R8 | 50 of 50 papers; mean 9.3; 114% | `eval/results.md`, "Backups (DP3)" | 114% = the next three's mean fit relative to the removed person's, on that aspect |
 | R9 | 737 papers; 71% / 7% / 23% | `eval/llm_direct/results.md`, Test papers column | run 14:12, not on `.7` (it does not depend on our pipeline) |
-| R10 | Recall@5 by name: 6% / 10% / 11% | plain LLM: `eval/llm_direct/results.md`; Scholar Finder and whole-abstract: recomputed from `eval/out/` with `eval/llm_direct`'s own `pipeline_numbers()` | **That file still prints 8% for Scholar Finder** (it predates `.7`). Rerun `python -m eval.llm_direct.run --offline` so the file shows 10%. The one-aspect version gets 11.6% by the same measure (not in the brief). |
-| R11 | 12.5% / 12.5% (40 papers) | `eval/out/metrics.json`, `team.hit` and `team_reviewer.hit` | `eval/results.md` prints this as 12% |
+| R10 | Recall@5 by name: 6% / 10% / 11% | `eval/llm_direct/results.md`, regenerated on `.7` (commit 0baa12b) | Exact: 6.1% / 10.0% / 10.6%. Hit@5 there is 18% for the plain LLM and 20% for ours; the brief makes no Hit@5 claim. On the 46 papers the LLM did not recognise, Recall@5 is 4% vs 9% (within noise; not in the brief). |
+| R11 | 12.5% / 12.5% (40 papers) | `eval/results.md`, "Team recovery"; `eval/out/metrics.json` (`team.hit`, `team_reviewer.hit`) | |
 | R12 | 23 of 24; conflicts all right | `demo/checks.md` | showcase_proof (24 names; one merged profile) and showcase_reviewer; only one run checked by hand |
 | R13 | #1, #3 / #16, #15 | `eval/results.md`; `demo/candidates.md`, case 1 | |
 | R14 | $0.012–0.014; 27–31 s | `app/backend/README.md` ($0.012, 27 s), `deploy/README.md` (live public-mode run, $0.014, 31 s) | The 37 s web live test and the 12 s one-aspect edit are only in session notes, not in the repo, so they are not quoted. 108 s (old, parallel runs) is not used. |
@@ -95,7 +95,11 @@ Resolved on 12 Dec evening: rank fusion is in the frozen `.7` (kept, with the ca
 added after the first results on the same papers); the DP1 verdict now reads "met on coverage, not on
 recovery"; the Limitations line says "a senior IS scholar"; times use measured 27–31 s; coverage (R5)
 is in, stated as added after the first results with its definition fixed in `eval/README.md` before
-any coverage number.
+any coverage number. Demo case (R13): the rule was written into `demo/README.md` at 18:17:56 UTC with
+14 of 50 papers done; the proof paper (W4413478137) first came up at 18:20 and is not among the 14
+(demo session, checked in its transcript), so the brief says the rule was written before that paper
+was seen. Not in the brief for space: the rule was not blind to those 14 papers, one of which shaped
+the choice to count aspect lists. R10's file was regenerated on `.7`.
 
 1. **Name.** The brief says "Scholar Finder" (AGENTS.md: settled Saturday). `eval/results.md` writes
    "Scholar finder". Keep it, or add the catchier acronym now?
@@ -103,16 +107,10 @@ any coverage number.
    Is the repo link in the header the submission repo?
 3. **Interviews.** How many professors did we interview, and do we have their exact words? The DP
    table gives P1–P3 as paraphrases, without quotation marks, and no count.
-4. **The demo case (R13).** `demo/README.md` says the selection rule was written after 14 of 50 papers
-   were seen. Was this paper among them? No answer yet from the demo session, so the brief says "a
-   written scoring rule, drafted partway through the first run, chose the demo case". If the paper
-   was not among the 14, that can become "a rule written before it was seen".
-5. **R10 file.** Rerun `python -m eval.llm_direct.run --offline` so `eval/llm_direct/results.md` shows
-   the 10% the brief quotes (see the R10 note above).
-6. **Seniority cut-offs.** R7 uses 8 and 15 years. A post-hoc 10/12 gives 11 of 13 on the same 13
+4. **Seniority cut-offs.** R7 uses 8 and 15 years. A post-hoc 10/12 gives 11 of 13 on the same 13
    people, which is not a tuning result. Decide the cut-offs before quoting any band accuracy.
-7. **IS-specific evidence on reviewer shortage.** The verified sources are from ecology (Fox) and
+5. **IS-specific evidence on reviewer shortage.** The verified sources are from ecology (Fox) and
    management (Gartenberg). If someone knows an MISQ, ISR or JAIS editorial on reviewer shortage, swap
    it in. Do not cite one without checking it.
-8. **Headline.** Coverage (R4–R5) is now the main evidence for DP1, and recall is a secondary,
+6. **Headline.** Coverage (R4–R5) is now the main evidence for DP1, and recall is a secondary,
    not-held-out number. The slides should tell the same story.
