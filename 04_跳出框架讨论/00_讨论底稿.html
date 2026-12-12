@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>跳出框架讨论底稿</title>
+<meta name="claude:search" content="一份中文讨论底稿：从科研体系各参与方的终极目标出发，借用 AI 对齐里的 CEV 思路，重新思考学术会议和科研体系应当如何设计。包含软件与科研的自我改进飞轮对比、参与方表、已有改革提案、四个可做成 hackathon demo 的重构方案和三个讨论问题。长文档版式，白底黑字配红色强调。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#0b0c0d,#eef1f3);--panel:light-dark(#d5dbe0,#22272b);--soft:light-dark(#eef1f3,#1d2124);--line:light-dark(#c3cad0,#343a40);--red:#e8251a;--mut:light-dark(#4a5258,#a9b2b9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header.band{background:var(--panel)}
+h1,h2,h3{font-family:"Inter Tight",Inter,"PingFang SC","Microsoft YaHei",sans-serif;font-weight:700}
+header h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 10px}
+header p{margin:0;color:var(--mut);max-width:70ch}
+.thesis{font-size:clamp(18px,2.3vw,22px);line-height:1.6;margin:22px 0 0;max-width:62ch}
+.thesis b{color:var(--red)}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:26px 0 8px}
+.node{background:var(--bg);padding:16px;position:relative}
+.node+.node{border-left:3px solid var(--panel)}
+.node small{display:block;color:var(--mut);font-size:13.5px}
+.node strong{display:block;font:700 clamp(18px,2.2vw,22px)/1.25 "Inter Tight",Inter,"PingFang SC",sans-serif;margin:4px 0 6px}
+.node p{margin:0;font-size:14.5px;line-height:1.55}
+.node.hit{background:var(--red);color:#fff}
+.node.hit small,.node.hit p{color:#fff}
+.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.fork div{padding:12px 14px;font-size:15px;line-height:1.55;background:var(--soft)}
+.fork div b{display:block;font-size:14px;color:var(--mut);font-weight:600}
+.fork div.go{background:var(--ink);color:var(--bg)}
+.fork div.go b{color:var(--bg);opacity:.75}
+.ask{margin-top:18px;padding:16px 18px;border:3px solid var(--red);background:var(--bg)}
+.ask b{color:var(--red)}
+.ask p{margin:.3em 0 0}
+@media(max-width:700px){.chain,.fork{grid-template-columns:minmax(0,1fr)}.node+.node{border-left:0;border-top:3px solid var(--panel)}}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--ink);white-space:nowrap}
+nav.scroll a{flex:none;color:var(--bg);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:4px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--red);color:#fff;outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+main .wrap>p,main .wrap>ul,main .wrap>ol,main .wrap>h3{max-width:76ch}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:2em 0 .6em;padding-top:.6em;border-top:4px solid var(--ink)}
+h2:first-child{margin-top:0}
+h3{font-size:20px;line-height:1.3;margin:1.6em 0 .4em}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:2px;overflow-wrap:anywhere}
+.c{font-size:.82em;color:var(--mut)}
+.note{background:var(--soft);padding:12px 16px;margin:1em 0;max-width:76ch}
+.note p{margin:.3em 0}
+.scroll{overflow-x:auto}
+.tbl{margin:1em 0;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55}
+th{text-align:left;background:var(--soft);font-weight:600}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600}
+.kua{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:1em 0}
+.kua div{background:var(--soft);padding:14px}
+.kua b{font:700 34px/1 "Inter Tight",Inter,sans-serif;color:var(--red);display:block;margin-bottom:6px}
+@media(max-width:600px){.kua{grid-template-columns:minmax(0,1fr)}}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:1em 0}
+@media(max-width:800px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{background:var(--soft);padding:18px}
+.plan.pick{outline:3px solid var(--red)}
+.plan h3{margin:0 0 8px;font-size:19px}
+.plan h3 i{font-style:normal;color:var(--red)}
+.plan dl{margin:0}
+.plan dt{font-weight:700;font-size:14px;color:var(--mut);margin-top:10px}
+.plan dd{margin:2px 0 0;font-size:15px;line-height:1.6}
+.lean{background:var(--ink);color:var(--bg);padding:16px 18px;margin:1em 0;max-width:none}
+.lean b{color:var(--red)}
+ol.qs{padding:0;list-style:none;counter-reset:q;max-width:80ch}
+ol.qs li{counter-increment:q;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+ol.qs li::before{content:counter(q);font:700 34px/1 "Inter Tight",Inter,sans-serif;color:var(--red)}
+ol.qs p{margin:0}
+ol.qs b{display:block;font-size:17.5px;margin-bottom:4px}
+.src{font-size:14.5px}
+.src li{margin:.25em 0}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut);font-weight:600}.stack td:first-child{font-size:16px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>跳出框架：从各方的终极目标重新设计科研</h1>
+<p>讨论底稿 · 2026-12-11 晚 · 给明天 ICIS 2026 Hackathon 之前的讨论用 · 【高】一手来源或可靠摘要，【中】搜索摘要或凭记忆，【推断】是我的推演</p>
+
+<p class="thesis">AI 没有让科研变好，它让科研的<b>货币贬值</b>了。论文曾是一个昂贵的信号，LLM 让它变便宜：Organization Science 的投稿涨了 42%，写作质量反而下降。AIS 现在是在修补旧货币；跳出框架的做法是<b>换货币</b>，让贡献本身可以被观察、被验证。</p>
+
+<div class="chain" role="img" aria-label="两层代理：篇数乘刊物级别代理信用分配，信用分配代理可靠知识与人的成长">
+<div class="node hit"><small>现行货币</small><strong>篇数 × 刊物级别</strong><p>AI 把这一层信号的成本打掉了：投稿 +42%，"more rather than better"</p></div>
+<div class="node"><small>它代理的是</small><strong>A 信用和注意力分配得准</strong><p>本来只是手段</p></div>
+<div class="node"><small>A 又代理的是</small><strong>K 可靠知识 · U 人的成长</strong><p>各方理想化之后大多收敛到这里</p></div>
+</div>
+<div class="fork">
+<div><b>框内：修补第一层</b>披露声明、2+1 里给 AI 审稿一个席位、筛查伪造引用。像工厂把蒸汽机换成电动机，布局不动。</div>
+<div class="go"><b>框外：绕过第一层</b>让贡献直接可观察：论断账本、可计分的审稿、用历史当测试集。下面的 R1–R4。</div>
+</div>
+
+<div class="ask"><b>我想先问你：</b><p>科研真的没有飞轮吗？Smaldino & McElreath（2016）说科研早就有一个飞轮，只是它在选择坏科学；+42% 就是 AI 给这个旧飞轮加速。如果你同意，明天要造的是一个飞轮，还是一个评估器（奖励函数）？两者的 demo 完全不同。</p><p><a href="https://claude.ai/artifact/6Tkrxs1kZnBzvoeAtfcZxL">先看三个问题的科普 →</a></p></div>
+</div></header>
+
+<nav class="scroll" aria-label="章节"><a href="#s0">立意</a><a href="#s1">飞轮</a><a href="#s2">参与方</a><a href="#s3">经典立场</a><a href="#s4">已有改革</a><a href="#s5">四个方案</a><a href="#s6">三个问题</a><a href="#s7">来源</a></nav>
+
+<main class="band"><div class="wrap">
+
+<h2 id="s0">立意：AIS 在换电动机，我们要重画厂房</h2>
+<p>Gartenberg 等人（Organization Science 的 AI 工作组，2026）的结论是：现在的 AI 工具，加上发表或出局的激励，正在把系统推向 "more rather than better" 的均衡。投稿量自 ChatGPT 发布以来涨了 42%，写作质量下降，几乎全部可以用 AI 生成文本的增长来解释。<span class="c">【高】</span></p>
+<ul>
+<li>"论文是一个昂贵信号"这一层，是我套用 Spence 信号模型做的推断，社论里没有这么说。<span class="c">【推断】</span></li>
+<li>pitch 可以用的类比：工厂电气化初期只是把蒸汽机换成电动机，厂房布局不动，生产率几十年没有起色；要等厂房围绕电力重新设计之后才涨上去（Paul David 1990，"The Dynamo and the Computer"）。<span class="c">【中，凭记忆】</span></li>
+</ul>
+
+<h2 id="s1">飞轮：软件已经转起来了，科研缺的是评估器</h2>
+<div class="scroll tbl"><table>
+<thead><tr><th></th><th>软件</th><th>科研</th></tr></thead>
+<tbody>
+<tr><td>被改进的东西</td><td>代码</td><td>论文、研究流程</td></tr>
+<tr><td>改进者</td><td>代码本身（agent 就是代码）</td><td>人和机构；只有 AI scientist 本身是代码</td></tr>
+<tr><td>评估器</td><td>测试和 benchmark：几秒出结果、便宜、没什么好争的</td><td>同行评审：几个月、贵，给的是意见不是测量；真正的对错要等复现，几年起</td></tr>
+<tr><td>可积累的状态</td><td>代码库；DGM 的 agent 档案</td><td>文献在积累，但论断埋在 PDF 里，机器没法直接用</td></tr>
+</tbody></table></div>
+
+<h3>已经有的</h3>
+<ul>
+<li><b>Darwin Gödel Machine</b>（Sakana + UBC，ICLR 2026）：agent 改写自己的代码，用 SWE-bench 打分，好的变体存进档案继续分叉；SWE-bench 从约 20% 升到 50%。<span class="c">【中，数字凭记忆】</span></li>
+<li><b>AlphaEvolve</b>（DeepMind 2025）：LLM 提出代码修改，自动评估器打分，进化搜索；报告过让 Gemini 训练整体省时约 1%。<span class="c">【中】</span></li>
+<li><b>AI Scientist v2</b>：一篇论文通过了 ICLR 2025 workshop 的审稿，之后撤稿；Nature 2026 年发表了 AI Scientist。<span class="c">【中】</span></li>
+<li><b>Agents4Science 2025</b>：AI 当第一作者和审稿人，约 315 篇投稿收了 48 篇；问题是幻觉引用和夸大结论。<span class="c">【中】</span></li>
+<li><b>Google AI co-scientist</b> 的药物重定位假设做过体外验证；<b>Kosmos</b> 自称 79% 的结论可复现，没有独立评审。<span class="c">【中】</span></li>
+</ul>
+
+<div class="note">
+<p><b>我的判断：缺的是评估器，不是飞轮。</b><span class="c">【推断】</span></p>
+<p>科研早就有飞轮。Smaldino & McElreath（2016）用模型说明，只要发表数量决定晋升，产出多的方法和实验室就会被"复制"，哪怕方法很差，不需要任何人故意作弊。<span class="c">【高】</span>Latour & Woolgar 的 credibility cycle 也是一个飞轮：信用 → 经费 → 人手和数据 → 论文 → 信用。<span class="c">【中】</span></p>
+<p>这些飞轮的奖励是"被接收、被引用"，它只是知识的代理。所以要造的是一个更接近理想目标的评估器。有了它，AI scientist 才能像 DGM 一样自我改进；没有它，自我改进只会更快地优化代理指标。Agents4Science 就是例子：把 AI 塞进旧结构的作者和审稿人位置，得到的还是旧结构的毛病。</p>
+</div>
+
+<h2 id="s2">参与方：现在想要的几乎都是代理</h2>
+<p>CEV 的原话是 "if we knew more, thought faster, were more the people we wished we were, had grown up farther together"。<span class="c">【高，Yudkowsky 2004；他本人发表后不久就说它已过时】</span>相近的思路有 Firth 1952 的理想观察者（对非道德事实全知、无私、冷静）、Rawls 的反思平衡、Christiano 2012 的 indirect normativity。<span class="c">【高】</span></p>
+<p>下表第三列按这个逻辑推：如果这个人信息完整、想得够久、成了他自己希望成为的那种人，他会想要什么。<b>整列都是我的推演。</b></p>
+
+<div class="tbl"><table class="stack">
+<thead><tr><th>参与方</th><th>现在想要</th><th>理想化之后</th><th>体系在哪里辜负他</th></tr></thead>
+<tbody id="who"></tbody></table></div>
+
+<h3>推演出的三件事</h3>
+<div class="kua">
+<div><b>K</b>可靠、可积累的知识</div>
+<div><b>U</b>人的理解和能力在成长</div>
+<div><b>A</b>信用和注意力分配得准。它本来只是为 K 和 U 服务的手段</div>
+</div>
+<p>不收敛的地方同样要紧：tenure 名额和声望是零和的位置性物品，出版方的租金也不收敛。CEV 里的 "coherent" 是一个条件，只外推各方能收敛的部分。<span class="c">【推断】</span></p>
+
+<h2 id="s3">经典立场：知识生产，还是信用经济</h2>
+<ul>
+<li><b>Merton 1942：</b>四条规范：公有、普遍、无私利、有组织的怀疑。→ 科学是可靠知识的生产。<span class="c">【高】</span></li>
+<li><b>Polanyi 1962《Republic of Science》：</b>科学像市场，靠学者之间相互调整自发协调，外部计划只会坏事；这个共和国注定保守。→ 重构派必须回答：谁有资格来做外推？<span class="c">【高，摘要】</span></li>
+<li><b>Kuhn 1962：</b>常规科学需要共享的范式，保守有它的功能。→ 拆篱笆之前，先弄清它为什么立在那里。<span class="c">【高】</span></li>
+<li><b>Latour & Woolgar 1979；Dasgupta & David 1994：</b>credibility cycle；"信用是这个国度的货币"。→ 科学同时也是信用经济和信号系统。<span class="c">【中】</span></li>
+<li><b>我的综合：</b>两者不矛盾。信用经济之所以存在，正是因为贡献很难直接观察。一旦贡献可以观察，信用就能直接挂在贡献上。<span class="c">【推断】</span></li>
+</ul>
+
+<h2 id="s4">已有的激进改革：别说成是自己首创</h2>
+<div class="scroll tbl"><table>
+<thead><tr><th>提案</th><th>做了什么</th><th>把握</th></tr></thead>
+<tbody id="prior"></tbody></table></div>
+
+<h2 id="s5">四个重构方案，每个配一个明天能做的切片</h2>
+<div class="plans" id="plans"></div>
+<div class="lean"><b>我的倾向：R1 做 demo，R2 做愿景。</b> R1 是唯一真正演示"飞轮"的方案，而它的局限（奖励的是历史，不是理想）正好引出 CEV 和 R2 这一层立意。pitch 里可以这样讲："我们造了第一个评估器，也证明了它为什么还不够。"</div>
+
+<h2 id="s6">我最想挑战你的三个问题</h2>
+<p class="note">每个问题的背景、人物、图示、例子和可选立场，见 <a href="https://claude.ai/artifact/6Tkrxs1kZnBzvoeAtfcZxL">三个问题科普</a>。</p>
+<ol class="qs">
+<li><div><b>科研真的没有飞轮吗？</b><p>Smaldino & McElreath 说有，而且它在选择坏科学；Gartenberg 的 +42% 就是 AI 给这个旧飞轮加速。如果你同意，你明天要造的是一个飞轮，还是一个评估器（也就是奖励函数）？这两件事的 demo 完全不一样。</p></div></li>
+<li><div><b>谁来做外推？</b><p>CEV 的关键词是 coherent，只外推能收敛的部分。tenure 名额和声望是零和的，理想化之后博士生照样想赢；出版方理想化之后，大概也希望自己不被淘汰。如果各方不收敛，你的设计站在谁那边？如果答案是"让 AI 来推演"，那它和 Polanyi 反对的"计划科学"有什么不同？</p></div></li>
+<li><div><b>科研的终极目标是知识，还是人？</b><p>如果是 K，那么 AI 独立产出知识、博士生越来越少，就是对齐之后的结果。如果还包括 U，设计就得完全不同；Yoo 说的"吸尘器 AI 和脚手架 AI"就是这个分歧。你站在哪一边？pitch 必须选一边，不然评委会替你选。</p></div></li>
+</ol>
+
+<h2 id="s7">来源</h2>
+<ul class="src" id="src"></ul>
+<footer><p>Markdown 原稿：H:\stevens\ICIS Hackathon\04_跳出框架讨论\00_讨论底稿.md。审稿原文、未发表稿件和个人信息都没有发给外部服务。</p></footer>
+</div></main>
+
+<script>
+{
+const who=[
+["博士生","录用；简历上多一行；反馈；认识人；找到工作","成为能找到并解决重要问题的人；做的东西有人用","反馈是守门式的，不是成长式的；一封拒稿信的信息量很低；体系奖励数量"],
+["Tenure-track","足够数量的 A 刊","按真实贡献被评价；只要评价可信，愿意少发几篇","委员会数篇数、看刊物级别，因为贡献本身看不见"],
+["资深学者","影响力、学生的出路、领域方向","自己的想法被检验、被改进，而不只是被引用","引用分不清“在上面接着做”和“顺手引一下”"],
+["审稿人","少花时间；互惠；先看到新东西；在编辑那里攒信誉","自己的判断有后果、有反馈：我当时说得对不对","劳动看不见，没有信用，永远不知道自己判断得准不准"],
+["AE / track chair / 编辑","高效做出好决定；找得到审稿人","为领域前沿做策展：把注意力分给真正推动知识的东西","投稿暴涨，审稿信号嘈杂"],
+["AIS","会员、参会人数、收入；IS 学科的正当性","IS 的知识健康、被使用、被信任","看的是人数和篇数；“IS 身份危机”讨论了二十年"],
+["主办方、赞助方","曝光、招人","人才管道、能用的知识","会议主要是社交场，知识传递效率低"],
+["大学、雇主","排名；招聘信号（FT50、UTD 名单）","准确知道谁有能力、谁在产出知识","用刊物级别代理能力，而 AI 正在让这个代理失真"],
+["资助方","产出、报告、能展示的成果","每一块钱换来最多的可靠知识和人才","评审保守，偏向资深者；结果难以验证"],
+["出版方、索引方","收入、影响因子","可能不收敛：理想化之后的利益未必和其他各方一致","租金来自“认证”和“传播”捆在一起"],
+["实践者、读者","能用的结论、读得懂","对自己真实问题的可信答案；问题最好从他们那里来","研究问题由文献缺口驱动，而不是由实际问题驱动"],
+["社会、纳税人","基本不关注","可靠的知识改善生活；科学是公共品","可复现性危机；成果锁在付费墙后面"],
+["AI 公司","训练数据、benchmark、研究者用户、正当性","科学成为可验证任务的来源；知识能被机器读写","论断埋在 PDF 里；评估太慢"],
+["AI agent（作者、审稿人、读者）","作为工具，完成任务","如果把它当参与方：需要能读、能检验、能在上面接着做的论断","文献写给人看；没有“这句话怎么证伪”的接口"]
+];
+document.getElementById('who').innerHTML=who.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+
+const prior=[
+["eLife 新模式","送审的稿子直接作为 Reviewed Preprint 发表，不做录用或拒稿，只给评估；2025 年因此被拿掉影响因子","高"],
+["Registered Reports","先审研究设计，通过就原则上接收，结果好坏都发","高"],
+["Overlay journal","文章放在 arXiv，期刊只负责评审和背书（如 Discrete Analysis）","中"],
+["Octopus（英国）","把一项研究拆成问题、假设、方法、结果、分析、解释、应用、评审等 8 种单元分别发表","中，凭记忆"],
+["Nanopublication / ORKG","把论断变成机器可读的最小单元，或组织成知识图谱","中，凭记忆"],
+["Focused Research Organizations","非营利的“创业公司”，限时攻克一个科研瓶颈；由 Convergent Research 孵化","高"],
+["复现预测市场","Dreber 2015 用市场预测 44 项心理学复现，比个人问卷准；后续几项合计约 73% 准确","高"],
+["部分随机资助","过了资格线就抽签（新西兰 HRC、瑞士 SNSF）","中，凭记忆"],
+["Agents4Science 2025","AI 当第一作者和审稿人的会议","中"]
+];
+document.getElementById('prior').innerHTML=prior.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+
+const plans=[
+{id:"R1",t:"用历史当测试集：给科研造一个 SWE-bench",pick:true,
+v:"软件飞轮的燃料是“用历史 issue 当考题”。科研也有历史：只给 2015 年以前的文献，能不能预测 2016–2022 年哪两条研究流会相遇、哪些论断后来被推翻？这个 benchmark 会随时间自动长出新考题，研究 agent 就能像 DGM 一样改写自己的策略，并拿到可验证的分数。",
+s:"从 OpenAlex 抽一个 IS 子领域，按年份切开；预测目标是“研究流相遇”；找缺口的 agent 跑 3–5 轮，每轮读自己的错例、改自己的检索提示词或策略；画出分数随轮次的曲线，和随机基线、共引基线比较。直接复用 SOTA 报告第一名 A（Stream Bridge）。",
+p:"有数字、有基线、能复现（Huang、Abbasi）；benchmark 本身就是共享工具包，其他队都能拿去测；接得上 Lindberg 的计算理论构建。",
+w:"“后来发生了的连接”不等于“应该发生的连接”：它奖励的是领域实际走过的路，正是现行体系的偏好，不是 CEV。必须当主要局限写进 brief。先例：Science4Cast（Krenn et al. 2023）做过概念链接预测【中，凭记忆】。"},
+{id:"R2",t:"换一种货币：论断账本（claims, not papers）",pick:true,
+v:"IS 知识的最小单元不是论文，而是论断：构念 A 在情境 C 下对 B 有什么关系，证据是 E，当前状态是 S。论文只是容器。审稿审论断，引用指向论断，晋升看你的论断活得怎么样。AI agent 是这个账本的一等读者和写者。",
+s:"取 20–30 篇开放获取的 IS 论文（一个窄题目），抽出论断，链接回原文证据并用字符串匹配核验；汇总成“论断状态”页：哪些被反复支持、哪些互相矛盾、哪些只靠一篇撑着；标出同名不同构念（jingle-jangle）。",
+p:"Abbasi 合作过 TheoryOn（构念检索）；Huang 研究构念效度；Siau 关心可追溯。",
+w:"Octopus、ORKG、nanopublication 都做过拆分，要讲清差别：状态是动态的、为 agent 设计、落在 IS 构念层。抽取准确率要现场报。"},
+{id:"R3",t:"让审稿可以计分：预测加延迟奖励",
+v:"审稿人（人或 AI）除了写意见，还要下几条可检验的预测：会复现吗？五年后还站得住吗？会有后续研究建立在它上面吗？事后打分。审稿人第一次知道自己当时对不对，人和 AI 上同一张记分板。这也回答了 ECIS 2027 的 “weigh the AI feedback less heavily”：按各自的历史校准度加权。",
+s:"回溯测试：取 2014–2017 年 ICIS 或 MISQ 的一批论文，只用标题、摘要等公开元数据；让几个 LLM 审稿人预测后续结果；用 OpenAlex 上后来的引用和后续研究作为延迟真值打分，比较校准。",
+p:"测量和校准（Huang）；信任与可问责（Siau）；Dreber 的预测市场已证明群体预测有信号。",
+w:"引用量又是一个代理（Goodhart）；IS 领域真正的复现数据很少。必须明说“真值本身也是代理”。"},
+{id:"R4",t:"把认证和传播拆开：ICIS 版的 publish–review–curate",
+v:"照 eLife 的思路：投稿即公开，审稿公开，“录用”换成多维评估标签；AI 负责初筛和策展，人负责判断。Yoo 在 JAIS 2024 写过期刊应当超出守门人角色，可以直接接上他的话。",
+s:"用 OpenReview 上公开的 ICLR 审稿、rebuttal 和修改稿做“审稿意见影响追踪”，把每条意见的后果可视化，再变成审稿人的信用记录。用公开数据绕开“审稿原文不能上屏、样本只有 1 个”的问题，等于把上午的 Review Impact Trace 搬到公开数据上。",
+p:"对上 Yoo；可以复用；人类审稿劳动变得看得见。",
+w:"不是 IS 数据；ScholarRevision 已经做了“意见 → 修改”映射；离“重构”最远，更像改良。"}
+];
+document.getElementById('plans').innerHTML=plans.map(x=>'<article class="plan'+(x.pick?' pick':'')+'"><h3><i>'+x.id+'</i> '+x.t+'</h3><dl><dt>愿景</dt><dd>'+x.v+'</dd><dt>明天的切片</dt><dd>'+x.s+'</dd><dt>评委说服点</dt><dd>'+x.p+'</dd><dt>要主动讲的弱点</dt><dd>'+x.w+'</dd></dl></article>').join('');
+
+const src=[
+["Gartenberg et al. 2026, More Versus Better（Organization Science）","https://doi.org/10.1287/orsc.2026.ed.v37.n3"],
+["Yudkowsky 2004, Coherent Extrapolated Volition","https://intelligence.org/files/CEV.pdf"],
+["CEV 词条（LessWrong）","https://www.lesswrong.com/w/coherent-extrapolated-volition"],
+["Ideal observer theory（Firth 1952）","https://en.wikipedia.org/wiki/Ideal_observer_theory"],
+["Reflective equilibrium（SEP）","https://plato.stanford.edu/entries/reflective-equilibrium/"],
+["Christiano 2012, indirect normativity","https://stafforini.com/works/christiano-2012-formalization-indirect-normativity/"],
+["Darwin Gödel Machine（arXiv）","https://arxiv.org/abs/2505.22954"],
+["Darwin Gödel Machine（Sakana）","https://sakana.ai/dgm/"],
+["AlphaEvolve 等（IEEE Spectrum）","https://spectrum.ieee.org/evolutionary-ai"],
+["AI Scientist v2（arXiv）","https://arxiv.org/abs/2504.08066"],
+["AI Scientist 首篇过审论文（Sakana）","https://sakana.ai/ai-scientist-first-publication/"],
+["Agents4Science 2025（组织者论文）","https://arxiv.org/abs/2511.15534"],
+["Google AI co-scientist","https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/"],
+["Kosmos（arXiv）","https://arxiv.org/abs/2511.02824"],
+["自动化实验室的验证瓶颈（arXiv 2607.04508）","https://arxiv.org/abs/2607.04508"],
+["Smaldino & McElreath 2016","https://doi.org/10.1098/rsos.160384"],
+["Mertonian norms","https://en.wikipedia.org/wiki/Mertonian_norms"],
+["Polanyi 1962, The Republic of Science","https://link.springer.com/doi/10.1007/BF01101453"],
+["Credibility cycle 与 Dasgupta & David（二手）","https://scholarlypublications.universiteitleiden.nl/access/item%3A2911103/view"],
+["eLife 模式两年回顾","https://elifesciences.org/inside-elife/8947f033/the-elife-model-two-year-update"],
+["Focused Research Organizations（FAS）","https://fas.org/publication/focused-research-organizations-a-new-model-for-scientific-research/"],
+["Dreber et al. 2015 复现预测市场（PNAS）","https://projects.iq.harvard.edu/files/yiling/files/pnas.1516179112.pdf"]
+];
+document.getElementById('src').innerHTML=src.map(([t,u])=>'<li><a href="'+u+'">'+t+'</a></li>').join('')+'<li>AIS、ECIS 2027、评委立场：见上一份 SOTA 调研报告第二节</li>';
+}
+</script>
+</body>
+</html>

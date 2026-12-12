@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team 01 build plan</title>
+<meta name="claude:search" content="A one-page team plan for a hackathon tool that checks whether two research streams have already met. It shows a map of two paper clusters with bridge papers between them, a build pipeline diagram, an example absence receipt, which parts of an earlier mapping project get reused, judging angles, a timeline and proposed roles. Styled like a ruled planning sheet in stone, black and brick red.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#121110,#eeeae4);--panel:light-dark(#fff,#211e1b);--line:light-dark(#cdc8c0,#3b3632);--mute:light-dark(#5a554f,#aaa39b);--acc:light-dark(#c8371e,#f0674c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.w{max-width:1240px;margin:0 auto}
+.white{background:var(--panel)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:.25em 0 .4em;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:0 0 .45em;font-weight:700}
+h3{font-size:19px;line-height:1.25;margin:0 0 .35em}
+p{max-width:68ch;margin:0 0 .8em}
+a{color:inherit}
+.mute{color:var(--mute)}
+.acc{color:var(--acc)}
+.note{font-size:13.5px;color:var(--mute)}
+.kick{font-weight:600;color:var(--mute);margin:0}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.45}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:2px solid var(--ink);margin-top:24px;padding-top:10px}
+.facts b{display:block;font-size:20px;line-height:1.2}
+.facts span{color:var(--mute);font-size:14px}
+figure{margin:0}
+.box{background:var(--panel);border:1px solid var(--line);padding:8px}
+svg{display:block;width:100%;height:auto}
+figcaption{font-size:13.5px;color:var(--mute);margin-top:8px}
+nav.scroll{display:flex;gap:4px;padding:8px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+nav a{text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--panel);outline:2px solid var(--acc);outline-offset:-2px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px}
+.big{font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:700;color:var(--acc);margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);padding:18px}
+.card p:last-child{margin-bottom:0}
+.who{font-size:14px;color:var(--mute);font-weight:600;margin:0 0 4px}
+.lad{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.lad span{display:block;color:var(--mute);font-size:14.5px}
+.bar{height:14px;background:var(--line)}
+.bar i{display:block;height:100%;background:var(--acc)}
+.bar i.dash{background:repeating-linear-gradient(90deg,var(--acc) 0 6px,transparent 6px 11px)}
+.rc{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--ink);padding:18px 20px;font-variant-numeric:tabular-nums}
+.rc dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 14px;margin:12px 0;font-size:15px}
+.rc dt{color:var(--mute)}
+.rc dd{margin:0}
+.rc .res{border-top:1px dashed var(--line);padding-top:12px;font-weight:700}
+.rc .res s{color:var(--mute);font-weight:400}
+.scroll{overflow-x:auto}
+.pipe{min-width:820px;color:var(--ink)}
+.pipe text{fill:currentColor;font:13px "Schibsted Grotesk",system-ui,sans-serif}
+.pipe .t{font-size:16px;font-weight:700}
+.pipe .an{fill:var(--acc);font-weight:600}
+.pipe .mu{fill:var(--mute)}
+.nd{fill:var(--bg);stroke:currentColor;stroke-width:1.5}
+.hot{stroke:var(--acc);stroke-width:3}
+.ar{stroke:currentColor;stroke-width:1.5;fill:none}
+#map text{fill:var(--ink);font:600 17px "Schibsted Grotesk",system-ui,sans-serif}
+#map .sm{font-weight:400;font-size:15px;fill:var(--mute)}
+#map .ac{fill:var(--acc)}
+.a{fill:var(--ink)}
+.b{fill:var(--panel);stroke:var(--ink);stroke-width:2}
+.st{fill:var(--acc)}
+.wo{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:3 3}
+.ln{stroke:var(--acc);stroke-width:1.4;opacity:.55}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:left;font-size:14px;color:var(--mute);font-weight:600;padding:8px 14px 8px 0;border-bottom:2px solid var(--ink)}
+td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}
+td small{display:block;font-weight:400;color:var(--mute);font-size:13.5px}
+.steps{border-top:2px solid var(--ink)}
+.step{display:grid;grid-template-columns:minmax(0,9em) minmax(0,10em) minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.step b{font-size:17px}
+.step.key b{color:var(--acc)}
+.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 28px;padding:14px 0;border-bottom:1px solid var(--line)}
+.qa div:first-child{font-weight:700}
+ul.tight{margin:0;padding-left:1.1em}
+ul.tight li{margin:.25em 0}
+.red{background:var(--acc);color:#fff}
+.red .quote{font-size:clamp(22px,2.8vw,32px);line-height:1.25;font-weight:700;max-width:40ch;margin:.3em 0 0}
+footer{font-size:13.5px;color:var(--mute)}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero,.grid2,.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid4,.facts{grid-template-columns:minmax(0,1fr)}.step,.qa,.lad{grid-template-columns:minmax(0,1fr)}.step{gap:2px}.rc dl{grid-template-columns:minmax(0,1fr)}.rc dd{margin-bottom:6px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+ <div class="w hero">
+  <div>
+   <p class="kick">Team 01 · Literature maps · ICIS 2026 hackathon</p>
+   <h1>Has this gap already been bridged?</h1>
+   <p class="lead">Before a researcher writes “no prior study has connected X and Y”, our tool tries to prove them wrong. It returns the papers and people that already connect two research streams. If it finds none, it hands back a receipt of exactly what it searched.</p>
+   <p class="mute">Working name: Stream Bridge. A draft plan for us to agree on at the table today.</p>
+   <div class="facts">
+    <div><b>Sun 10:00</b><span>submission deadline (WET)</span></div>
+    <div><b>5 + 3 min</b><span>pitch, then live demo</span></div>
+    <div><b>Repo, brief, slides</b><span>what we hand in</span></div>
+   </div>
+  </div>
+  <figure class="box">
+   <svg id="map" viewBox="0 0 620 400" role="img" aria-label="Two clusters of papers, stream A and stream B, with a few bridge papers between them linked by citations to both sides, and one words-only match flagged as not a bridge.">
+    <g id="gen"></g>
+    <text x="40" y="58">Stream A</text>
+    <text x="40" y="80" class="sm">algorithmic management</text>
+    <text x="580" y="58" text-anchor="end">Stream B</text>
+    <text x="580" y="80" text-anchor="end" class="sm">open-source governance</text>
+    <text x="311" y="132" text-anchor="middle" class="ac">Bridge papers</text>
+    <text x="311" y="153" text-anchor="middle" class="sm">cite both sides</text>
+    <text x="311" y="380" text-anchor="middle" class="sm">words only: flagged, not a bridge</text>
+   </svg>
+   <figcaption>Illustration with an example pair from our prep, not real results. This is the core screen of the demo.</figcaption>
+  </figure>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#why">Why now</a><a href="#build">How it works</a><a href="#outcomes">Two outcomes</a><a href="#atlas">Reusing Atlas</a><a href="#proof">Proof</a><a href="#judges">Judges</a><a href="#neighbours">Other teams</a><a href="#timeline">Timeline</a><a href="#roles">Roles</a><a href="#risks">Hard questions</a>
+</nav>
+
+<section id="why" class="band">
+ <div class="w">
+  <h2>Novelty claims carry IS papers, and nobody checks them</h2>
+  <div class="why">
+   <div>
+    <div class="big">93.5% → 40.9%</div>
+    <p>LLM novelty judgments flip with the prompt. In Ai2’s novelty benchmark, GPT-5.4’s accuracy fell this far after a prompt change. A verdict from a chatbot is not evidence. <a href="https://huggingface.co/blog/allenai/novelty-bench">Ai2</a></p>
+   </div>
+   <div>
+    <div class="big">None found</div>
+    <p>In our scan of AI literature tools we found none that reports how well it covers AIS conference papers (ICIS, ECIS, AMCIS, PACIS). A “gap” may just be a hole in the database.</p>
+   </div>
+   <div>
+    <div class="big">Fewer abstracts</div>
+    <p>Some large publishers are supplying fewer abstracts to open metadata, which weakens every tool built on OpenAlex. <a href="https://scholarlykitchen.sspnet.org/2026/05/29/guest-post-scholarly-ai-search-shortcomings-and-the-need-for-better-metadata/">Scholarly Kitchen, May 2026</a></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="build" class="band white">
+ <div class="w">
+  <h2>The LLM proposes, code checks</h2>
+  <p>The LLM never adds a paper. It only labels candidates that code found, and code confirms every citation link against OpenAlex before anything reaches the screen.</p>
+  <figure>
+   <div class="scroll">
+    <svg class="pipe" viewBox="0 0 1110 300" role="img" aria-label="Pipeline: two streams go to the OpenAlex API, then a candidate finder, then LLM labels, then code verification. Verified links feed the map and the bridging authors; when nothing is verified the absence receipt is produced. A recall check scores the results.">
+     <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+     <rect class="nd" x="10" y="30" width="150" height="70"/>
+     <text class="t" x="85" y="60" text-anchor="middle">Two streams</text><text x="85" y="82" text-anchor="middle">query + seed papers</text>
+     <rect class="nd" x="245" y="30" width="150" height="70"/>
+     <text class="t" x="320" y="60" text-anchor="middle">OpenAlex API</text><text x="320" y="82" text-anchor="middle">papers + citations</text>
+     <rect class="nd" x="480" y="30" width="150" height="70"/>
+     <text class="t" x="555" y="60" text-anchor="middle">Candidate finder</text><text x="555" y="82" text-anchor="middle">citation + embedding</text>
+     <rect class="nd" x="715" y="30" width="150" height="70"/>
+     <text class="t" x="790" y="60" text-anchor="middle">LLM labels</text><text x="790" y="82" text-anchor="middle">type + one-line why</text>
+     <rect class="nd hot" x="950" y="30" width="150" height="70"/>
+     <text class="t" x="1025" y="60" text-anchor="middle">Code verifies</text><text x="1025" y="82" text-anchor="middle">each link exists</text>
+     <line class="ar" x1="162" y1="65" x2="243" y2="65" marker-end="url(#ar)"/><text x="202" y="56" text-anchor="middle">streams</text>
+     <line class="ar" x1="397" y1="65" x2="478" y2="65" marker-end="url(#ar)"/><text x="437" y="56" text-anchor="middle">papers</text>
+     <line class="ar" x1="632" y1="65" x2="713" y2="65" marker-end="url(#ar)"/><text x="672" y="56" text-anchor="middle">candidates</text>
+     <line class="ar" x1="867" y1="65" x2="948" y2="65" marker-end="url(#ar)"/><text x="907" y="56" text-anchor="middle">proposals</text>
+     <text class="an" x="320" y="124" text-anchor="middle">instead of Atlas’s 70 GB DB</text>
+     <text class="an" x="555" y="124" text-anchor="middle">reuses Atlas embed + cluster</text>
+     <text class="mu" x="790" y="124" text-anchor="middle">labels only, adds no papers</text>
+     <line class="ar" x1="1025" y1="102" x2="557" y2="198" marker-end="url(#ar)"/>
+     <line class="ar" x1="1025" y1="102" x2="792" y2="198" marker-end="url(#ar)"/>
+     <line class="ar" x1="1025" y1="102" x2="1025" y2="198" marker-end="url(#ar)"/>
+     <text x="745" y="146" text-anchor="middle">verified</text>
+     <text x="1016" y="152" text-anchor="end">none verified</text>
+     <rect class="nd" x="245" y="200" width="150" height="64"/>
+     <text class="t" x="320" y="228" text-anchor="middle">Recall check</text><text x="320" y="249" text-anchor="middle">known bridges found?</text>
+     <rect class="nd" x="480" y="200" width="150" height="64"/>
+     <text class="t" x="555" y="228" text-anchor="middle">Map</text><text x="555" y="249" text-anchor="middle">streams + bridges</text>
+     <rect class="nd" x="715" y="200" width="150" height="64"/>
+     <text class="t" x="790" y="228" text-anchor="middle">Bridging authors</text><text x="790" y="249" text-anchor="middle">published in both</text>
+     <rect class="nd" x="950" y="200" width="150" height="64"/>
+     <text class="t" x="1025" y="228" text-anchor="middle">Absence receipt</text><text x="1025" y="249" text-anchor="middle">what we searched</text>
+     <line class="ar" x1="478" y1="232" x2="397" y2="232" marker-end="url(#ar)"/><text x="437" y="223" text-anchor="middle">results</text>
+     <text class="mu" x="320" y="286" text-anchor="middle">vs keyword baseline</text>
+     <text class="an" x="555" y="286" text-anchor="middle">Atlas comparison view</text>
+     <text class="an" x="790" y="286" text-anchor="middle">Atlas tie_strength.py</text>
+     <text class="mu" x="1025" y="286" text-anchor="middle">new</text>
+    </svg>
+   </div>
+   <figcaption>Red notes mark code we lift from Academic Atlas. The red box is the step that keeps the tool honest.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section id="outcomes" class="band">
+ <div class="w">
+  <h2>Every query ends in evidence or a receipt, never a verdict</h2>
+  <div class="grid2">
+   <div>
+    <h3>Bridges found: each one is typed by its evidence</h3>
+    <div class="lad"><div><b>Direct citation</b><span>a paper in one stream cites a paper in the other</span></div><div class="bar"><i style="width:100%"></i></div></div>
+    <div class="lad"><div><b>Co-citation</b><span>later papers cite both streams together</span></div><div class="bar"><i style="width:66%"></i></div></div>
+    <div class="lad"><div><b>Words only</b><span>shared vocabulary, no citation link; shown but never counted alone</span></div><div class="bar"><i class="dash" style="width:25%"></i></div></div>
+    <p class="note" style="margin-top:10px">Bars show the ranking we use, not a measurement. Bridging authors are listed beside the papers.</p>
+   </div>
+   <div>
+    <h3>No bridge found: the receipt</h3>
+    <div class="rc">
+     <b>Digital nudging × open-source governance</b>
+     <dl>
+      <dt>Corpus</dt><dd>OpenAlex API, 2000–2026</dd>
+      <dt>Queries run</dt><dd>6, every one listed</dd>
+      <dt>Papers per stream</dt><dd>412 and 287</dd>
+      <dt>IS journals covered</dt><dd>MISQ, ISR, JMIS, JAIS, EJIS, ISJ</dd>
+      <dt>AIS conference papers</dt><dd>partial; 38% missing abstracts</dd>
+      <dt>Known papers recovered</dt><dd>3 of 4</dd>
+      <dt>Near misses</dt><dd>5, words only</dd>
+     </dl>
+     <div class="res">No verified bridge in this corpus. <s>“This is a gap.”</s></div>
+    </div>
+    <p class="note" style="margin-top:10px">Example layout. The numbers are placeholders until we run it.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="atlas" class="band white">
+ <div class="w">
+  <h2>Academic Atlas gives us most of the engine</h2>
+  <p>Atlas’s multi-author comparison already projects several sets of papers into one shared space and marks the overlap. Swap “authors” for “streams” and the overlap markers become bridge papers. We lift modules, not the whole app.</p>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>Atlas piece</th><th>What we use it for</th><th>Note</th></tr></thead>
+    <tbody>
+     <tr><td>Comparison view<small>Plotly figure in app.py</small></td><td>The map: two streams in one space, bridges highlighted</td><td>Extract the figure code only; the Dash app is 184 KB</td></tr>
+     <tr><td>embed.py<small>SPECTER2, cache, fallback</small></td><td>Embeddings for both streams</td><td>Trained on citations, which helps answer “isn’t this just topic similarity?”</td></tr>
+     <tr><td>cluster.py<small>UMAP, KMeans, BERTopic</small></td><td>2D layout and sub-topic labels on the map</td><td></td></tr>
+     <tr><td>tie_strength.py</td><td>Ranking bridging authors</td><td></td></tr>
+     <tr><td>Agent tool loop<small>Claude with tool use</small></td><td>Query expansion, now calling the OpenAlex API</td><td>Atlas called a local full-text index</td></tr>
+     <tr><td>README, “three traditions”</td><td>Related work for the brief</td><td>Swanson’s literature-based discovery, maps of science, overlay maps</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="grid2" style="margin-top:28px">
+   <div>
+    <h3>Left behind</h3>
+    <ul class="tight">
+     <li>The 70 GB local OpenAlex database: not portable, and teammates can’t run it.</li>
+     <li>The genealogy layer: it overlaps Team 14 (theory evolution). At most a “where this goes” slide.</li>
+     <li>The full Dash app.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Two cautions</h3>
+    <ul class="tight">
+     <li>The brief says plainly what existed before this weekend (Atlas) and what we built here.</li>
+     <li>The Atlas README’s demo author is Youngjin Yoo, now a judge, with an old affiliation. Fix it before linking, and decide on purpose whether to show a judge’s own map.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="proof" class="band">
+ <div class="w">
+  <h2>We show numbers, including the bad ones</h2>
+  <div class="grid2">
+   <div class="card">
+    <p class="who">Must have</p>
+    <h3>Known-item recall</h3>
+    <p>We name 3 IS stream pairs and, for each, a few bridge papers we know exist. The tool reports how many it recovers, next to a plain keyword-search baseline.</p>
+   </div>
+   <div class="card">
+    <p class="who">Stretch: our “tails of the distribution” bet</p>
+    <h3>Backtest</h3>
+    <p>Hide everything published after year T. Do the stream pairs we flag as close actually meet after T? Compare against random pairs and raw embedding distance. If it works, it is a benchmark other teams can reuse. If time runs out, it is our next-step slide.</p>
+   </div>
+  </div>
+  <p style="margin-top:22px">The 2-page brief follows the organisers’ wording: <b>what it does well, where it falls short, and what it means for rigor and transparency.</b></p>
+ </div>
+</section>
+
+<section id="judges" class="band white">
+ <div class="w">
+  <h2>Each judge gets an answer to the question we expect</h2>
+  <p>Scored on technical quality, storytelling and research potential.</p>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>Judge</th><th>Question we expect</th><th>Our answer</th></tr></thead>
+    <tbody>
+     <tr><td>Ahmed Abbasi<small>Notre Dame</small></td><td>How much better is this than keyword search, TheoryOn or Litmaps?</td><td>Recall against a baseline, live. We don’t search and we don’t give a novelty verdict; we audit a gap claim.</td></tr>
+     <tr><td>Siau Keng Leng<small>Singapore Management University</small></td><td>Can a researcher trust it, and disclose how it was used?</td><td>The receipt is the disclosure: every query, source and coverage hole on one page.</td></tr>
+     <tr><td>Youngjin Yoo<small>London School of Economics</small></td><td>Does it make researchers stronger, or just faster?</td><td>It is scaffolding: it lays out evidence and the researcher makes the call. It also points to where streams could meet next.</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="note" style="margin-top:10px">Questions are our reading of each judge’s public work, not their words.</p>
+  <div class="why" style="margin-top:28px">
+   <div><h3>Technical quality</h3><p>Every link verified by code; recall numbers against a baseline.</p></div>
+   <div><h3>Storytelling</h3><p>One question, two demo outcomes: bridges found, or a receipt. A judge can name the pair live.</p></div>
+   <div><h3>Research potential</h3><p>Positioning a paper, checking novelty, finding reviewers who know both sides, and a backtest others can reuse.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="neighbours" class="band">
+ <div class="w">
+  <h2>We take a gap claim and try to break it; nobody else does</h2>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>Team</th><th>Their focus</th><th>How we differ</th></tr></thead>
+    <tbody>
+     <tr><td>02, 11, 12<small>Search & synthesis · Multi-database search · Literature search agent</small></td><td>Finding and screening papers</td><td>We don’t return a reading list; we test one claim about two streams</td></tr>
+     <tr><td>13<small>Research Radar</small></td><td>Discovery and claim checking inside papers</td><td>We check a claim about the literature, not a claim inside one paper</td></tr>
+     <tr><td>14<small>Theory evolution</small></td><td>How one theory’s propositions move over time</td><td>Two streams meeting, not one theory changing; we skip our genealogy layer</td></tr>
+     <tr><td>15<small>Construct alignment</small></td><td>Whether measures match constructs</td><td>Different unit: streams of papers, not constructs</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section id="timeline" class="band white">
+ <div class="w">
+  <h2>Saturday night is the real deadline</h2>
+  <p>The room opens at 09:00 on Sunday and submission closes at 10:00. Sunday morning is for rehearsal only.</p>
+  <div class="steps">
+   <div class="step"><b>Sat 14:15</b><span>Sprint 1</span><span>Shared GitHub repo up. One example pair runs end to end: OpenAlex fetch, candidates, verified links.</span></div>
+   <div class="step"><b>Sat 16:45</b><span>Stand-up</span><span>60 seconds. The line is at the bottom of this page.</span></div>
+   <div class="step key"><b>Sat evening</b><span>Build, then freeze</span><span>Map view, receipt, recall numbers on 3 pairs, first draft of the brief. No new features after tonight.</span></div>
+   <div class="step"><b>Sun 09:00</b><span>Doors open</span><span>Rehearse. The demo runs on cached pairs.</span></div>
+   <div class="step key"><b>Sun 10:00</b><span>Submit</span><span>Repo link, 2-page brief, slides.</span></div>
+   <div class="step"><b>Sun 10:15</b><span>Pitch</span><span>5-minute pitch, then a 3-minute live demo.</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="roles" class="band">
+ <div class="w">
+  <h2>Four jobs, one owner each</h2>
+  <p>A proposal. Luke and Kinjalk, take whichever open job fits you, or swap anything.</p>
+  <div class="grid4">
+   <div class="card"><p class="who">Shichao Jia</p><h3>Pipeline and repo</h3><p>OpenAlex calls, embeddings, candidate finder, link verification.</p></div>
+   <div class="card"><p class="who">Open</p><h3>Map and receipt view</h3><p>The Plotly map from the Atlas comparison view, and the receipt page.</p></div>
+   <div class="card"><p class="who">Open</p><h3>Evaluation</h3><p>Known bridge papers for 3 pairs, recall against the baseline, the backtest if time allows.</p></div>
+   <div class="card"><p class="who">Jeff Nickerson</p><h3>Domain lead</h3><p>Picks the IS stream pairs for the demo; shapes the brief, the framing and Q&amp;A.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="risks" class="band white">
+ <div class="w">
+  <h2>The hard questions already have answers</h2>
+  <div style="border-top:2px solid var(--ink)">
+   <div class="qa"><div>“Not finding a bridge doesn’t mean there is none.”</div><div>Agreed. That is why the output is a receipt plus recall numbers, never a verdict.</div></div>
+   <div class="qa"><div>“OpenAlex misses many AIS conference abstracts.”</div><div>The receipt reports coverage and missing abstracts per venue. Making that hole visible is part of the point.</div></div>
+   <div class="qa"><div>“Your bridges are just topic similarity.”</div><div>Evidence is typed. Citation links come first; word-only matches are flagged and never counted alone.</div></div>
+   <div class="qa"><div>“The LLM will invent papers.”</div><div>It only labels candidates that code found, and code confirms every link.</div></div>
+   <div class="qa"><div>“What if the live demo breaks?”</div><div>The demo pairs are cached. A judge’s own pair is a bonus, not the plan.</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band red">
+ <div class="w">
+  <p style="margin:0;font-weight:600">60-second stand-up, 16:45</p>
+  <p class="quote">“We tell you whether two research streams have already met, with evidence, or with a receipt of what we searched.”</p>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="w">Draft plan, 12 December 2026, built from the organisers’ slides and our prep notes. Example figures on this page are illustrations, not results.</div>
+</footer>
+
+<script>
+{
+const gen=document.getElementById('gen');
+let s=11;
+const r=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296};
+const g=()=>(r()+r()+r()-1.5)/1.5;
+const A=[],B=[];
+for(let i=0;i<38;i++){A.push([150+g()*108,228+g()*100]);B.push([472+g()*108,224+g()*100])}
+const S=[[300,180],[324,218],[298,254],[321,292]];
+const near=(p,L)=>L.map(q=>[q,(q[0]-p[0])**2+(q[1]-p[1])**2]).sort((a,b)=>a[1]-b[1]).slice(0,2).map(x=>x[0]);
+const star=(x,y,R)=>{let d='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,k=i%2?R*.45:R;d+=(i?'L':'M')+(x+k*Math.cos(a)).toFixed(1)+' '+(y+k*Math.sin(a)).toFixed(1)}return d+'Z'};
+const f=n=>n.toFixed(1);
+let h='';
+S.forEach(p=>near(p,A).concat(near(p,B)).forEach(q=>{h+=`<line class="ln" x1="${p[0]}" y1="${p[1]}" x2="${f(q[0])}" y2="${f(q[1])}"/>`}));
+A.forEach(p=>{h+=`<circle class="a" cx="${f(p[0])}" cy="${f(p[1])}" r="6"/>`});
+B.forEach(p=>{h+=`<circle class="b" cx="${f(p[0])}" cy="${f(p[1])}" r="6"/>`});
+S.forEach(p=>{h+=`<path class="st" d="${star(p[0],p[1],12)}"/>`});
+h+=`<path class="wo" d="${star(311,345,12)}"/>`;
+gen.innerHTML=h;
+}
+</script>
+</body>
+</html>

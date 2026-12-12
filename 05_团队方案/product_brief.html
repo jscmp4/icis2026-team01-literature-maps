@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team 01 product brief</title>
+<meta name="claude:search" content="Draft 2 of a hackathon team's product brief for a tool that breaks a research project into aspects and finds the people whose recent work is closest to each one, for supervisors, reviewers and collaborators. It records what changed after a teammate's feedback, the engine, requirements, how seniority can be read from public data, a measured comparison of the OpenAlex API against an offline copy, tests, a demo storyboard, risks and open decisions. Styled like a ruled planning sheet in stone, black and brick red.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#121110,#eeeae4);--panel:light-dark(#fff,#211e1b);--line:light-dark(#cdc8c0,#3b3632);--mute:light-dark(#5a554f,#aaa39b);--acc:light-dark(#c8371e,#f0674c);--tint:light-dark(#f6ddd6,#3a201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.w{max-width:1240px;margin:0 auto}
+.white{background:var(--panel)}
+h1{font-size:clamp(36px,5.4vw,52px);line-height:1.05;margin:.25em 0 .4em;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:0 0 .45em;font-weight:700}
+h3{font-size:19px;line-height:1.25;margin:0 0 .35em}
+p{max-width:70ch;margin:0 0 .8em}
+a{color:inherit}
+.mute{color:var(--mute)}
+.note{font-size:13.5px;color:var(--mute)}
+.kick{font-weight:600;color:var(--mute);margin:0}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.45}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:2px solid var(--ink);margin-top:24px;padding-top:10px}
+.facts b{display:block;font-size:17px;line-height:1.25}
+.facts span{color:var(--mute);font-size:14.5px;display:block}
+.facts a{font-weight:600}
+figure{margin:0}
+.box{background:var(--panel);border:1px solid var(--line);padding:8px}
+svg{display:block;width:100%;height:auto}
+figcaption{font-size:13.5px;color:var(--mute);margin-top:8px}
+nav.scroll{display:flex;gap:4px;padding:8px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+nav a{text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--panel);outline:2px solid var(--acc);outline-offset:-2px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:left;font-size:14px;color:var(--mute);font-weight:600;padding:8px 14px 8px 0;border-bottom:2px solid var(--ink)}
+td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}
+td small{display:block;font-weight:400;color:var(--mute);font-size:13.5px}
+.v{font-weight:700;white-space:nowrap}
+.keep{color:var(--ink)}
+.nar{color:var(--acc)}
+.cut{color:var(--mute);text-decoration:line-through}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);padding:18px}
+.card.hot{border:2px solid var(--acc)}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:.35em 0}
+.card p:last-child{margin-bottom:0}
+.who{font-size:14px;color:var(--mute);font-weight:600;margin:0 0 4px}
+.eng{color:var(--ink)}
+.eng text{fill:currentColor;font:13px "Schibsted Grotesk",system-ui,sans-serif}
+.eng .t{font-size:16px;font-weight:700}
+.eng .an{fill:var(--acc);font-weight:600}
+.eng .mu{fill:var(--mute)}
+.nd{fill:var(--bg);stroke:currentColor;stroke-width:1.5}
+.hotb{stroke:var(--acc);stroke-width:3}
+.dsh{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 4}
+.ar{stroke:currentColor;stroke-width:1.5;fill:none}
+#mx text{fill:var(--ink);font:400 17px "Schibsted Grotesk",system-ui,sans-serif}
+#mx .hd{font-weight:700;font-size:19px}
+#mx .ch{font-weight:600;font-size:16px}
+#mx .sm{font-size:15px;fill:var(--mute)}
+#mx .tm{fill:var(--acc);font-weight:700}
+#mx .rule{stroke:var(--line);stroke-width:1}
+#mx .rule2{stroke:var(--ink);stroke-width:2}
+#mx .c0{fill:var(--line)}
+#mx .c1{fill:var(--ink)}
+#mx .c2{fill:var(--acc)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:28px}
+.nums b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.05}
+.nums span{color:var(--mute);font-size:14.5px}
+.gap{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:6px 24px;padding:12px 0;border-bottom:1px solid var(--line)}
+.gap div:first-child{font-weight:700}
+.steps{border-top:2px solid var(--ink)}
+.step{display:grid;grid-template-columns:minmax(0,5.5em) minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step b{font-variant-numeric:tabular-nums}
+.dec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:6px 28px;padding:16px 0;border-bottom:1px solid var(--line)}
+.dec .q{font-weight:700;font-size:17px}
+.dec .r b{color:var(--acc)}
+.ev{border-left:4px solid var(--acc);padding:10px 14px;background:var(--panel);font-variant-numeric:tabular-nums;margin:14px 0 0;max-width:none}
+.red{background:var(--acc);color:#fff}
+.red .quote{font-size:clamp(22px,2.8vw,32px);line-height:1.25;font-weight:700;max-width:42ch;margin:.3em 0 0}
+footer{font-size:13.5px;color:var(--mute)}
+@media(max-width:1000px){.grid4,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid4,.facts{grid-template-columns:minmax(0,1fr)}.gap,.dec,.step{grid-template-columns:minmax(0,1fr)}.step{gap:2px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+ <div class="w hero">
+  <div>
+   <p class="kick">Team 01 · Product brief, draft 2 · ICIS 2026 hackathon</p>
+   <h1>Who already works on this?</h1>
+   <p class="lead">Describe a project. We break it into the aspects it needs and find the people whose recent work is closest to each one: supervisors, reviewers or collaborators, each with the papers that put them there. A project may need several kinds of expertise from one discipline, or from many.</p>
+   <p class="mute">Draft 2, after Lorenz’s feedback. Written from a product manager’s seat, with the team as stakeholders. The API speeds and costs on this page were measured today.</p>
+   <div class="facts">
+    <div><b>Core</b><span>People matched to each aspect of a project, with evidence</span></div>
+    <div><b>Cut</b><span>Claim and reference checks, editor finder, writing help</span></div>
+    <div><b>Data</b><span><a href="#data">OpenAlex API</a> for the demo; each of us needs a free key</span></div>
+   </div>
+  </div>
+  <figure class="box">
+   <svg id="mx" viewBox="0 0 620 440" role="img" aria-label="A grid with seven researchers as rows and four aspects of one project as columns: consent logs, trust and risk, privacy calculus, and disclosure rules. Bigger dots mean closer recent work. Three researchers are marked in red as a suggested team that together covers all four aspects; two of them each cover two aspects.">
+    <text x="20" y="34" class="hd">Project: why people share data with AI</text>
+    <text x="20" y="58" class="sm">Its aspects can come from one discipline or several</text>
+    <g id="cells"></g>
+   </svg>
+   <figcaption>Illustration, not data. Rows are people, columns are the aspects of one project.</figcaption>
+  </figure>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#changes">What changed</a><a href="#engine">Engine</a><a href="#scope">Requirements</a><a href="#seniority">Seniority</a><a href="#data">Data</a><a href="#proof">Proof</a><a href="#demo">Demo</a><a href="#risks">Risks</a><a href="#decide">Decisions</a>
+</nav>
+
+<section id="changes" class="band">
+ <div class="w">
+  <h2>What changed after Lorenz’s feedback</h2>
+  <p>Draft 1 was built around one question, “who knows both fields?”. Lorenz pointed out that a real project rarely splits that neatly. This draft takes each of his points.</p>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>Lorenz said</th><th>What we changed</th></tr></thead>
+    <tbody>
+     <tr><td>Don’t restrict it to two disciplines. A topic can sit in one discipline or many, and one discipline can hold several aspects that need different experts.</td><td>The engine now breaks a project into aspects and finds experts for each, whatever discipline they sit in. “Who knows both” stays only as the opening story of the pitch.</td></tr>
+     <tr><td>Why flag fabricated claims? How does it relate to the rest?</td><td>Cut. Nothing else depended on it, so the reference check goes too.</td></tr>
+     <tr><td>Writing help out; editor search out.</td><td>Both out. They were already cut in draft 1.</td></tr>
+     <tr><td>How do we find the seniority of potential supervisors?</td><td>New section: <a href="#seniority">five public signals</a>, shown as a band with its evidence and tested today on three authors.</td></tr>
+     <tr><td>Most important: find people who work on topics similar to the project.</td><td>That is now the ranking. How close a person’s recent papers are to each aspect decides the order; seniority and conflicts only filter.</td></tr>
+     <tr><td>Do we need the offline data, or is the OpenAlex API enough? Maybe it’s faster?</td><td>The API is enough for the demo, and faster. We tested it today. <a href="#data">The catch is a daily budget</a>, so each of us needs a free API key.</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section id="engine" class="band white">
+ <div class="w">
+  <h2>Four users, one engine, people first</h2>
+  <p>Supervisor, reviewer and collaborator search use the same ranking with different filters. The new step is the first one: a project becomes a short list of aspects, and every aspect gets its own experts.</p>
+  <figure>
+   <div class="scroll">
+    <svg class="eng" viewBox="0 0 1000 420" style="min-width:780px" role="img" aria-label="Four users, a PhD student, an author, a track chair and a project lead, send an idea, abstract or paper into one engine. It breaks the project into aspects, finds the closest papers for each, ranks people by how close their recent work is, finds who covers several aspects, applies role filters for seniority and conflicts, and attaches evidence. Out come people per aspect, team coverage, and the closest papers. Claim checks, reference checks, editor finder and writing help are cut.">
+     <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+     <rect class="nd" x="10" y="40" width="230" height="54"/><text class="t" x="24" y="63">PhD student</text><text x="24" y="83">needs a supervisor</text>
+     <rect class="nd" x="10" y="110" width="230" height="54"/><text class="t" x="24" y="133">Author</text><text x="24" y="153">needs 4–5 reviewers to suggest</text>
+     <rect class="nd" x="10" y="180" width="230" height="54"/><text class="t" x="24" y="203">Track chair or AE</text><text x="24" y="223">needs reviewers for submissions</text>
+     <rect class="nd" x="10" y="250" width="230" height="54"/><text class="t" x="24" y="273">Project lead</text><text x="24" y="293">needs co-authors</text>
+     <line class="ar" x1="242" y1="67" x2="328" y2="110" marker-end="url(#ar)"/>
+     <line class="ar" x1="242" y1="137" x2="328" y2="160" marker-end="url(#ar)"/>
+     <line class="ar" x1="242" y1="207" x2="328" y2="210" marker-end="url(#ar)"/>
+     <line class="ar" x1="242" y1="277" x2="328" y2="260" marker-end="url(#ar)"/>
+     <text class="mu" x="490" y="26" text-anchor="middle">in: an idea, an abstract or a paper</text>
+     <rect class="nd hotb" x="330" y="40" width="320" height="300"/>
+     <text class="t" x="490" y="72" text-anchor="middle">One engine</text>
+     <text x="490" y="104" text-anchor="middle">1  break the project into aspects</text>
+     <text x="490" y="130" text-anchor="middle">2  find the closest papers for each aspect</text>
+     <text x="490" y="156" text-anchor="middle">3  rank people by how close their recent work is</text>
+     <text x="490" y="182" text-anchor="middle">4  find who covers several aspects</text>
+     <text x="490" y="208" text-anchor="middle">5  filter by role: seniority, conflicts</text>
+     <text x="490" y="234" text-anchor="middle">6  attach evidence to every name</text>
+     <text class="an" x="490" y="284" text-anchor="middle">OpenAlex API: semantic search</text>
+     <text class="mu" x="490" y="306" text-anchor="middle">over all of OpenAlex’s works</text>
+     <line class="ar" x1="652" y1="110" x2="738" y2="85" marker-end="url(#ar)"/>
+     <line class="ar" x1="652" y1="190" x2="738" y2="185" marker-end="url(#ar)"/>
+     <line class="ar" x1="652" y1="270" x2="738" y2="285" marker-end="url(#ar)"/>
+     <rect class="nd hotb" x="740" y="50" width="250" height="70"/><text class="t" x="756" y="78">People, per aspect</text><text x="756" y="100">closest recent work, and why</text>
+     <rect class="nd hotb" x="740" y="150" width="250" height="70"/><text class="t" x="756" y="178">Coverage</text><text x="756" y="200">a small team that covers all aspects</text>
+     <rect class="nd" x="740" y="250" width="250" height="70"/><text class="t" x="756" y="278">Papers</text><text x="756" y="300">closest work: the evidence</text>
+     <rect class="dsh" x="10" y="360" width="980" height="48"/>
+     <text class="mu" x="500" y="389" text-anchor="middle">Cut: claim checks · reference checks · editor finder · writing help</text>
+    </svg>
+   </div>
+   <figcaption>Red boxes are the core. The closest papers stay as evidence for each person, and they double as a quick look at what already exists.</figcaption>
+  </figure>
+  <h3 style="margin-top:28px">How the nine ideas from our discussion now sit</h3>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>What we said</th><th>Verdict</th><th>Where it lives</th></tr></thead>
+    <tbody>
+     <tr><td>Find a supervisor who knows CS and psychology</td><td><span class="v keep">Keep</span></td><td>Supervisor mode; also the opening story</td></tr>
+     <tr><td>Suggest 4–5 reviewers when submitting</td><td><span class="v keep">Keep</span></td><td>Reviewer mode</td></tr>
+     <tr><td>Find co-authors for an idea or extended abstract</td><td><span class="v keep">Keep</span></td><td>Collaborator mode; coverage shows which aspects have nobody yet</td></tr>
+     <tr><td>Let chairs find reviewers for submissions</td><td><span class="v keep">Keep</span></td><td>Same engine; batch mode later</td></tr>
+     <tr><td>Novelty check: closest prior papers</td><td><span class="v nar">Support</span></td><td>The closest papers per aspect, shown as evidence</td></tr>
+     <tr><td>Demo with a paper Claude writes</td><td><span class="v keep">Keep</span></td><td>The demo spine, now a project description</td></tr>
+     <tr><td>Flag fabricated claims in a paper</td><td><span class="v cut">Cut</span></td><td>Not linked to finding people</td></tr>
+     <tr><td>Find relevant editors</td><td><span class="v cut">Cut</span></td><td>OpenAlex has no editorial-board data</td></tr>
+     <tr><td>Help with writing</td><td><span class="v cut">Cut</span></td><td>Crowded, and not what our data is good for</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section id="scope" class="band">
+ <div class="w">
+  <h2>Requirements, ranked by what the demo needs</h2>
+  <div class="grid4">
+   <div class="card hot">
+    <h3>Must</h3>
+    <ul>
+     <li>Paste a project description; get 3–6 aspects that the user can edit</li>
+     <li>For each aspect, the closest people, each with the 3 papers behind them</li>
+     <li>A coverage grid: people against aspects, and a small team that covers all</li>
+     <li>Role switch: supervisor, reviewer, collaborator</li>
+     <li>Reviewer mode drops co-authors and same-institution people</li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>Should</h3>
+    <ul>
+     <li>Seniority band with its evidence, in supervisor mode</li>
+     <li>A Claude-written demo project run end to end</li>
+     <li>Evaluation numbers against a keyword baseline</li>
+     <li>A plain message when an aspect has nobody close, with what was searched</li>
+     <li>One early-career pick in every reviewer list</li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>Could</h3>
+    <ul>
+     <li>Job titles from public ORCID records</li>
+     <li>PDF upload, not just pasted text</li>
+     <li>Chair mode: reviewers for a batch of submissions</li>
+     <li>A map of the aspects, papers and people</li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>Not this weekend</h3>
+    <ul>
+     <li>Checking claims or references in a paper</li>
+     <li>Editor finder</li>
+     <li>Writing help</li>
+     <li>Contact details of any person</li>
+    </ul>
+   </div>
+  </div>
+  <div class="grid3" style="margin-top:24px">
+   <div><h3>Every name shows its evidence</h3><p>No person appears without the papers that put them there. The LLM writes the one-line “why”, using only those papers.</p></div>
+   <div><h3>Fit decides the order</h3><p>People are ranked by how close their recent work is to the aspect. Seniority and conflicts filter the list; citations barely count. We never score a person’s quality.</p></div>
+   <div><h3>Fast enough to demo</h3><p>Under 30 seconds per project, with the demo cases cached. Public bibliographic data only.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="seniority" class="band white">
+ <div class="w">
+  <h2>Seniority: five public signals, each shown with its evidence</h2>
+  <p>No database lists who is a professor or who takes students. We can read five signals from public records, show them as a band (early career, mid-career, senior) and let the user judge. Seniority filters the list in supervisor mode. It never enters the fit score.</p>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>Signal</th><th>Where it comes from</th><th>Watch out for</th></tr></thead>
+    <tbody>
+     <tr><td>Career age</td><td>First year with papers, from the OpenAlex author profile</td><td>Merged profiles can stretch a career by decades. One profile we opened today had papers back to 1970. We show the first paper so users can check.</td></tr>
+     <tr><td>Still active</td><td>Papers in the last three years</td><td>A gap for leave or industry can look like retirement.</td></tr>
+     <tr><td>Leads projects</td><td>Share of recent papers where they are the last author</td><td>In IS and economics, last place often doesn’t mean senior, and author order can be alphabetical. Strongest in CS, psychology and medicine.</td></tr>
+     <tr><td>Supervises</td><td>Early-career first authors on their last-author papers: co-authors whose first paper came at most 3 years earlier</td><td>The best sign that someone works with students. It doesn’t promise a free place.</td></tr>
+     <tr><td>Job title</td><td>ORCID employment records, where the person made them public</td><td>Many records are empty or out of date.</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="grid2" style="margin-top:24px">
+   <div>
+    <h3>Tested today on three authors</h3>
+    <p>We took three last authors from one test query. Each took 1–2 seconds and about $0.0001. The share of early-career first authors on their last-author papers came out at 0 of 7, 3 of 14 and 8 of 15. The corresponding-author flag was empty for two of the three, so we leave that signal out.</p>
+   </div>
+   <div>
+    <h3>What a user sees</h3>
+    <p>A band and one line of evidence beside each name, for example:</p>
+    <p class="ev"><b>Mid-career</b> · first paper 2008 · 36 papers since 2021, last author on 22 · 8 of 15 first authors early-career</p>
+    <p class="note" style="margin-top:8px">Proposed cut-offs: under 8 years since the first paper is early career, 15 or more is senior. The team should set these.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="data" class="band">
+ <div class="w">
+  <h2>For the demo, the OpenAlex API is enough, and faster</h2>
+  <p>We measured it today from the workstation. The API now has semantic search: paste up to 2,000 characters, such as an abstract or one aspect, and it returns the 50 closest works. It searches all of OpenAlex, where our offline embeddings cover about 50K papers.</p>
+  <div class="nums">
+   <div><b>1.2 s</b><span>semantic search with a full abstract</span></div>
+   <div><b>0.1 s</b><span>one author profile</span></div>
+   <div><b>~1¢</b><span>estimated cost of one project run</span></div>
+   <div><b>$1</b><span>free API budget per key, per day</span></div>
+  </div>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>What we need</th><th>OpenAlex API, measured today</th><th>Our offline copy</th></tr></thead>
+    <tbody>
+     <tr><td>Papers close to a paragraph of text</td><td>Semantic search, 1.2 s; relevant IS, HCI and psychology papers on our test abstract</td><td>Keyword search only; embeddings for about 50K papers</td></tr>
+     <tr><td>A person’s profile and recent papers</td><td>0.1 s for the profile, 0.2–0.5 s for their papers</td><td>Minutes when the disk is cold</td></tr>
+     <tr><td>Author order and corresponding author</td><td>Yes, on every paper</td><td>Author position was dropped from our tables</td></tr>
+     <tr><td>Runs on our laptops in Lisbon</td><td>Yes, with a key</td><td>No: it sits on one workstation back home</td></tr>
+     <tr><td>Limits</td><td>A daily budget; semantic search takes 1 request per second and returns at most 50 works</td><td>None</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="grid2" style="margin-top:24px">
+   <div class="card hot">
+    <p class="who">The catch</p>
+    <h3>The daily budget, shared by IP address</h3>
+    <p>Without a key, every request from one IP address shares $0.10 a day. At the venue, that means everyone on the Wi-Fi, including other teams that search OpenAlex. With a free key, each of us gets $1 a day.</p>
+    <p><b>Today:</b> each of us creates a free key at openalex.org/settings/api with their own email. Keys go in a local .env file, never in the repo.</p>
+   </div>
+   <div class="card">
+    <p class="who">What a run costs</p>
+    <h3>About one cent per project</h3>
+    <p>A search or semantic search costs $0.001, a filtered list $0.0001, and one profile nothing. A run with 4 aspects, 2 searches each, plus the paper lists of 30 candidates, costs about $0.011. One key covers about 90 runs a day; the 50-paper evaluation costs about $0.55.</p>
+   </div>
+  </div>
+  <h3 style="margin-top:28px">Where the offline data still helps</h3>
+  <div style="border-top:2px solid var(--ink)">
+   <div class="gap"><div>A fallback for evaluation</div><div>If our keys run out, the workstation can run the evaluation without a budget, using keyword search.</div></div>
+   <div class="gap"><div>A top-venue list</div><div>Gapspotting’s 82 venues (FT50, UTD24, the AIS basket, the main IS conferences) can serve as an optional “top venues only” filter.</div></div>
+   <div class="gap"><div>Not needed</div><div>The 48.6K full texts. They carry mixed licences, so they stay on the workstation anyway.</div></div>
+  </div>
+  <h3 style="margin-top:28px">Still missing from every source</h3>
+  <div style="border-top:2px solid var(--ink)">
+   <div class="gap"><div>Who takes students</div><div>Only the supervision signal above. We say so on screen.</div></div>
+   <div class="gap"><div>Who reviewed what</div><div>Not public. Expertise is read from what people published.</div></div>
+   <div class="gap"><div>Email addresses</div><div>Not in OpenAlex, and we won’t scrape them. We link to ORCID and public profiles.</div></div>
+   <div class="gap"><div>Clean identities</div><div>OpenAlex sometimes merges two people or splits one. Evidence papers beside every name let users catch it.</div></div>
+  </div>
+  <p class="note" style="margin-top:12px">One build note: limiting a semantic search to a pool of 40 candidate authors returned only 14 papers, so we score each person on their own list of recent papers instead. Prices are from OpenAlex’s published price list; the run cost is our estimate. Timings are from the workstation, not the venue Wi-Fi.</p>
+ </div>
+</section>
+
+<section id="proof" class="band white">
+ <div class="w">
+  <h2>Three tests we can run tonight</h2>
+  <div class="grid3">
+   <div class="card">
+    <p class="who">Main number</p>
+    <h3>Expert recovery</h3>
+    <p>Take about 50 recent IS papers. For each, search only work published before it and ask for experts on its abstract. Are its real authors in the top 10? We compare against a keyword baseline that counts matching papers per author. On today’s test query, that baseline put the most prolific authors on top rather than the closest.</p>
+   </div>
+   <div class="card">
+    <p class="who">The aspects</p>
+    <h3>Team recovery</h3>
+    <p>Take papers with three or more authors. Break each abstract into aspects. Does the suggested team include the real co-authors, and does each one land on an aspect?</p>
+   </div>
+   <div class="card">
+    <p class="who">Seniority</p>
+    <h3>Known ranks</h3>
+    <p>We list about 10 scholars whose rank we know, from PhD students to full professors. Does the band match?</p>
+   </div>
+  </div>
+  <p style="margin-top:20px">We show the misses as well as the hits. The 2-page brief covers what the tool does well, where it falls short, and what it means for rigor and transparency.</p>
+ </div>
+</section>
+
+<section id="demo" class="band">
+ <div class="w">
+  <h2>The demo follows one project from idea to team</h2>
+  <div class="grid2">
+   <div>
+    <h3>Pitch, 5 minutes</h3>
+    <div class="steps">
+     <div class="step"><b>0:00</b><span>The story: two years looking for a supervisor who knew computer science and psychology, then a changed topic.</span></div>
+     <div class="step"><b>0:40</b><span>The wider problem: most projects need several kinds of expertise, sometimes all inside one discipline. A mentor told us today that chairs struggle to find reviewers.</span></div>
+     <div class="step"><b>1:30</b><span>One engine: aspects, then people, then coverage. What we cut and why.</span></div>
+     <div class="step"><b>2:30</b><span>Evidence: expert and team recovery against the baseline, including the misses.</span></div>
+     <div class="step"><b>3:30</b><span>Rules: evidence for every name; fit decides the order; seniority filters but never scores; conflicts excluded; public data only.</span></div>
+     <div class="step"><b>4:20</b><span>What it could do for AIS: track chairs, open data, batch assignment.</span></div>
+    </div>
+   </div>
+   <div>
+    <h3>Live demo, 3 minutes</h3>
+    <div class="steps">
+     <div class="step"><b>0:00</b><span>Paste a project description that Claude wrote.</span></div>
+     <div class="step"><b>0:20</b><span>It proposes four aspects; we edit one live.</span></div>
+     <div class="step"><b>0:50</b><span>For each aspect: the closest people, with the papers behind each name.</span></div>
+     <div class="step"><b>1:40</b><span>Coverage: who spans several aspects, and a small team that covers all of them.</span></div>
+     <div class="step"><b>2:15</b><span>Supervisor mode: seniority bands with their evidence.</span></div>
+     <div class="step"><b>2:40</b><span>Reviewer mode: co-authors dropped, one early-career pick added.</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="risks" class="band white">
+ <div class="w">
+  <h2>Matching people carries risks a paper search doesn’t</h2>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>Risk</th><th>What could go wrong</th><th>Our rule</th></tr></thead>
+    <tbody>
+     <tr><td>Budget</td><td>The shared no-key budget runs out on the venue Wi-Fi in the middle of the demo</td><td>Everyone uses their own key; every demo response is cached as a file, so the demo also works offline</td></tr>
+     <tr><td>Seniority misread</td><td>Author-order conventions differ by field, and merged profiles stretch careers</td><td>Show a band and its evidence, never a number; the user decides</td></tr>
+     <tr><td>Gaming</td><td>Author-suggested reviewers have been abused before, through friends and fake accounts</td><td>Conflicts are dropped by default; any co-authorship or shared institution is shown openly</td></tr>
+     <tr><td>Fame bias</td><td>Highly cited seniors top every list and get every request</td><td>Rank by fit, keep citation weight small, one early-career pick in each reviewer list</td></tr>
+     <tr><td>Profiling</td><td>The tool turns into a rating of people</td><td>Relevance only, never quality; public bibliographic data only; no contact details</td></tr>
+     <tr><td>Wrong person</td><td>OpenAlex identity errors put someone else’s papers on a profile</td><td>Evidence papers sit beside every name, so a mismatch is visible</td></tr>
+     <tr><td>Overlap</td><td>Judges see a copy of an existing reviewer finder</td><td>Lead with aspects and coverage: a project needs several experts, not one match. We still need to check how existing tools do this.</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section id="decide" class="band">
+ <div class="w">
+  <h2>Seven decisions to settle at the table</h2>
+  <div style="border-top:2px solid var(--ink)">
+   <div class="dec"><div class="q">Two fields, or any number of aspects?</div><div class="r"><b>Aspects.</b> One discipline or many. “Knows both” survives as the opening story.</div></div>
+   <div class="dec"><div class="q">Do all paper checks go?</div><div class="r"><b>Yes.</b> Claims and references both go, with the editor finder and writing help.</div></div>
+   <div class="dec"><div class="q">Where does the data run?</div><div class="r"><b>OpenAlex API.</b> Everyone creates a free key today. Demo responses are cached. The workstation is only a fallback for evaluation.</div></div>
+   <div class="dec"><div class="q">How do we show seniority?</div><div class="r"><b>A band with its evidence,</b> used as a filter in supervisor mode only.</div></div>
+   <div class="dec"><div class="q">Do we open with the supervisor story?</div><div class="r"><b>Yes, if its owner agrees.</b> Told as “one of us”, with no name.</div></div>
+   <div class="dec"><div class="q">What do we call it?</div><div class="r"><b>Team’s call.</b> “Who Knows Both” is now too narrow for what it does.</div></div>
+   <div class="dec"><div class="q">Who owns what?</div><div class="r"><b>Proposal:</b> pipeline and data, Shichao; aspects and people ranking, open; seniority and filters, open; interface, open; evaluation and the demo project, open; story, brief and Q&amp;A, Jeff. Everyone else chooses first.</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band red">
+ <div class="w">
+  <p style="margin:0;font-weight:600">One line for anyone who asks</p>
+  <p class="quote">“Describe your project, and we show you who already works on each part of it, with the papers to prove it.”</p>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="w">Draft 2, 12 December 2026. Sources: our team discussion, Lorenz’s feedback, the organisers’ slides, OpenAlex’s documentation and price list, and API tests run today. The grid in the header is an illustration.</div>
+</footer>
+
+<script>
+{
+const ns='http://www.w3.org/2000/svg';
+const asp=[['Consent','logs'],['Trust and','risk'],['Privacy','calculus'],['Disclosure','rules']];
+const cx=[272,362,452,542];
+const rows=[['A',[3,0,1,0],1],['B',[0,3,2,0],1],['C',[2,0,0,0],0],['D',[0,1,0,2],0],['E',[1,0,3,3],1],['F',[0,2,0,0],0],['G',[0,0,1,1],0]];
+const rad=[3,7,11,15];
+let h='';
+asp.forEach((a,i)=>{h+=`<text class="ch" x="${cx[i]}" y="96" text-anchor="middle">${a[0]}</text><text class="ch" x="${cx[i]}" y="116" text-anchor="middle">${a[1]}</text>`});
+h+=`<line class="rule2" x1="20" y1="128" x2="600" y2="128"/>`;
+rows.forEach((r,j)=>{
+ const y=150+j*36;
+ h+=`<text x="20" y="${y+6}" class="${r[2]?'tm':''}">Researcher ${r[0]}</text>`;
+ r[1].forEach((v,i)=>{h+=`<circle class="${v===0?'c0':(r[2]?'c2':'c1')}" cx="${cx[i]}" cy="${y}" r="${rad[v]}"/>`});
+ h+=`<line class="rule" x1="20" y1="${y+18}" x2="600" y2="${y+18}"/>`;
+});
+h+=`<circle class="c1" cx="28" cy="414" r="7"/><text class="sm" x="42" y="419">Bigger dot: closer recent work</text>`;
+h+=`<circle class="c2" cx="306" cy="414" r="7"/><text class="sm" x="320" y="419">Suggested team: covers every aspect</text>`;
+document.getElementById('cells').innerHTML=h;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field cluster map</title>
+<meta name="claude:search" content="An interactive map of 49,773 highly cited papers from OpenAlex, placed by SPECTER2 similarity and grouped into 157 topic clusters, coloured by research domain. You zoom and pan the map, hover papers, filter by domain and year, and click clusters, fields or field pairs to see where research fields meet. Dark navy science-map look, like a star chart or a map of science.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sea:#0a2540;--deep:#081d33;--well:#061a2d;--line:#1f4468;--ink:#fff;--mut:#a9c4dd;--sky:#8fd3ff;--pink:#ff5c8a;--g0:#338ced;--g1:#00a888;--g2:#e76624}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--sea);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1{font-weight:300;font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 14px;max-width:20ch}
+h2{font-weight:300;font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:0 0 10px}
+h3{font-weight:400;font-size:22px;line-height:1.15;margin:0 0 6px}
+h4{font-weight:600;font-size:15px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.mut{color:var(--mut)}
+.lede{color:var(--mut);max-width:62ch}
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.fig b{display:block;font-weight:300;font-size:clamp(30px,3.6vw,44px);line-height:1}
+.fig b.hot{color:var(--pink)}
+.fig span{color:var(--mut);font-size:14px;line-height:1.35;display:block;margin-top:4px}
+@media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}}
+#mapband{padding-top:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+button,select{font:inherit;font-size:15px;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover,select:hover{border-color:var(--sky)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.tog[aria-pressed=false]{color:var(--mut);background:transparent}
+.tog[aria-pressed=false] .sw{background:transparent!important;box-shadow:inset 0 0 0 2px var(--mut)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px;flex:none}
+.yr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.yr label{color:var(--mut);font-size:15px}
+input[type=range]{width:min(220px,60vw);accent-color:var(--sky);height:44px}
+#yearOut{min-width:96px;font-size:15px}
+#count{color:var(--mut);font-size:14px;margin-left:auto}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px}
+@media(max-width:860px){.mapgrid{grid-template-columns:minmax(0,1fr)}#count{margin-left:0}}
+.mapbox{position:relative;height:clamp(420px,70vh,780px);background:var(--well);border-radius:14px;overflow:hidden;touch-action:none;cursor:grab}
+.mapbox.drag{cursor:grabbing}
+canvas{display:block;width:100%;height:100%}
+#tip{position:absolute;left:0;top:0;pointer-events:none;width:max-content;max-width:300px;background:rgba(4,16,30,.95);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4;display:none}
+#tip b{display:block;font-weight:600;margin-bottom:4px}
+#tip span{display:block;color:var(--mut)}
+.zoom{position:absolute;right:12px;top:12px;display:grid;gap:8px}
+.zoom button{width:44px;padding:0;font-size:20px;background:rgba(8,29,51,.9)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--mut)}
+#panel{background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:20px;align-self:start}
+#panel .lnk{display:block;width:100%;text-align:left;border-radius:10px;min-height:44px;padding:8px 12px;margin-top:6px;line-height:1.3}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;margin-top:10px;font-size:15px}
+.mrow .track{grid-column:1/-1}
+.track{height:8px;background:#12304f;border-radius:4px;overflow:hidden}
+.fill{height:100%;border-radius:4px;background:var(--sky)}
+.hint{color:var(--mut);font-size:14px;margin-top:12px}
+.pairs{border-bottom:1px solid var(--line);margin-top:20px}
+.pair{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 92px;gap:6px 20px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 4px;min-height:0}
+.pair:hover,.pair[aria-current=true]{background:#0d2c4b;border-color:var(--line)}
+.pair .nm{font-size:16px;line-height:1.35}
+.pair .nm i{font-style:normal;color:var(--mut)}
+.pair small{grid-column:1/-1;color:var(--mut);font-size:14px;line-height:1.4}
+.pair .n{font-size:15px;text-align:right}
+.tag{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid var(--pink);color:var(--pink);border-radius:10px;font-size:13px;vertical-align:1px;white-space:nowrap}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr) auto}.pair .track{grid-column:1/-1;grid-row:2}}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px;align-items:end}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:14px;padding:8px}
+td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:middle}
+tr.row{cursor:pointer}
+tr.row:hover,tr.row[aria-current=true]{background:#0d2c4b}
+.cb{display:flex;align-items:center;gap:10px}
+.cb .track{flex:1 1 90px;max-width:170px;min-width:56px}
+th:nth-child(2),th:nth-child(3){width:24%}
+.cb span{width:44px;text-align:right;flex:none}
+.note{background:var(--deep);color:var(--mut);font-size:14px}
+.note p{max-width:90ch}
+.note b{color:var(--ink);font-weight:600}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap head">
+    <div>
+      <h1>Nearly two in three topic clusters are shared by more than one field</h1>
+      <p class="lede">49,773 highly cited papers from OpenAlex, placed by what they say and grouped into 157 topic clusters. Each dot is a paper, nearby dots are similar papers, and colour is the paper's research domain.</p>
+    </div>
+    <div class="figs">
+      <div class="fig"><b class="hot">99 of 157</b><span>clusters where a second field holds at least 15% of papers</span></div>
+      <div class="fig"><b>60</b><span>clusters where no single field has a majority</span></div>
+      <div class="fig"><b>25</b><span>clusters shared across two colour domains</span></div>
+      <div class="fig"><b>58%</b><span>median share held by a cluster's leading field</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="mapband">
+  <div class="wrap">
+    <div class="bar" role="toolbar" aria-label="Map filters">
+      <button class="tog" id="g0" aria-pressed="true"><span class="sw" style="background:var(--g0)"></span>Physical sciences &amp; engineering</button>
+      <button class="tog" id="g1" aria-pressed="true"><span class="sw" style="background:var(--g1)"></span>Life &amp; health sciences</button>
+      <button class="tog" id="g2" aria-pressed="true"><span class="sw" style="background:var(--g2)"></span>Social sciences &amp; humanities</button>
+    </div>
+    <div class="bar">
+      <select id="field" aria-label="Highlight a field"><option value="">Highlight a field…</option></select>
+      <div class="yr">
+        <label for="year">Published</label>
+        <input type="range" id="year" min="1900" max="2026" step="1" value="2026">
+        <output id="yearOut" for="year">All years</output>
+        <button id="play">Play 1950–2026</button>
+      </div>
+      <span id="count" aria-live="polite"></span>
+    </div>
+    <div class="mapgrid">
+      <div class="mapbox" id="mapbox">
+        <canvas id="map" aria-label="Scatter map of papers coloured by domain, with field and cluster names"></canvas>
+        <div id="tip" role="status"></div>
+        <div class="zoom">
+          <button id="zin" aria-label="Zoom in">+</button>
+          <button id="zout" aria-label="Zoom out">−</button>
+          <button id="reset" aria-label="Reset view">⟲</button>
+        </div>
+        <p id="loading">Loading 49,773 papers…</p>
+      </div>
+      <aside id="panel" aria-live="polite"></aside>
+    </div>
+    <p class="hint">Scroll or pinch to zoom, drag to pan. Field names give way to cluster names as you zoom in. Click a dot to open its cluster.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="cols">
+      <h2>Where fields meet</h2>
+      <p class="mut">Field pairs that each hold at least 15% of the same cluster, ranked by how many clusters they share. Medicine and molecular biology meet most often. Click a row to light up those papers on the map.</p>
+    </div>
+    <div class="pairs" id="pairs"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="cols">
+      <h2>Field by field</h2>
+      <p class="mut">Spread is how many clusters it takes to hold 80% of a field's papers. Engineering needs 27, Dentistry needs 4. Click a row to highlight the field.</p>
+    </div>
+    <table class="stack" id="ftable">
+      <thead><tr><th>Field</th><th>Papers in sample</th><th>Spread (clusters)</th><th>Largest cluster</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="band note">
+  <div class="wrap">
+    <p><b>Data.</b> Academic Atlas world map v2, built 23 July 2026 from the OpenAlex snapshot (works updated up to 25 February 2026).</p>
+    <p><b>Sample.</b> For each of OpenAlex's 26 fields and each 5-year era, the top 0.1% of papers by citations, then square-root proportional quotas per field. Dot counts show this sample, not the true size of a field.</p>
+    <p><b>Fields and colours.</b> A paper's field is the OpenAlex field of its primary topic. The three colours group the 26 fields; life &amp; health combines OpenAlex's Life Sciences and Health Sciences domains.</p>
+    <p><b>Layout and clusters.</b> SPECTER2 embeddings (768 dimensions, trained on citations). Position comes from UMAP in 2-D; clusters come from KMeans on the full embeddings, each named by majority vote of its papers' OpenAlex topics. A cluster counts as shared when a second field holds at least 15% of its papers.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+const fmt = n => n.toLocaleString('en-US');
+const pct = s => Math.round(s * 100) + '%';
+const A = window.ATLAS;
+if (!A) { $('loading').textContent = 'Could not load data.js. Keep it in the same folder as this page.'; }
+else start();
+
+function start() {
+  const P = A.pts, F = A.fields, C = A.clusters, S = A.stats, B = A.bridges;
+  const GC = ['#338ced', '#00a888', '#e76624'];
+  const N = P.x.length;
+  const px = Int16Array.from(P.x), py = Int16Array.from(P.y), pf = Uint8Array.from(P.f), pc = Uint8Array.from(P.c), yr = Int16Array.from(P.yr);
+  const pg = new Uint8Array(N);
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (let i = 0; i < N; i++) {
+    pg[i] = F[pf[i]].g;
+    if (px[i] < x0) x0 = px[i]; if (px[i] > x1) x1 = px[i];
+    if (py[i] < y0) y0 = py[i]; if (py[i] > y1) y1 = py[i];
+  }
+
+  // spatial grid for hover picking
+  const G = 64, cellOf = i => (px[i] >> 6) * G + (py[i] >> 6);
+  const cs = new Int32Array(G * G + 1), idx = new Int32Array(N);
+  for (let i = 0; i < N; i++) cs[cellOf(i) + 1]++;
+  for (let j = 1; j <= G * G; j++) cs[j] += cs[j - 1];
+  const fillp = cs.slice();
+  for (let i = 0; i < N; i++) idx[fillp[cellOf(i)]++] = i;
+
+  const vis = [1, 1, 1];
+  let yearMax = S.yearMax, sel = null, hover = -1;
+  const mark = new Uint8Array(N);
+
+  const box = $('mapbox'), cv = $('map'), ctx = cv.getContext('2d'), tip = $('tip');
+  $('loading').remove();
+  let W = 0, H = 0, dpr = 1, k0 = 1, k = 1, ox = 0, oy = 0, userMoved = false, raf = 0;
+
+  function fit() {
+    k0 = Math.min(W / (x1 - x0), H / (y1 - y0)) * 0.92;
+    k = k0; ox = W / 2 - (x0 + x1) / 2 * k; oy = H / 2 + (y0 + y1) / 2 * k;
+  }
+  function size() {
+    W = box.clientWidth; H = box.clientHeight; dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    if (!userMoved) fit();
+    req();
+  }
+  const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
+
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const has = !!sel, zr = k / k0;
+    const r = Math.min(3.4, Math.max(1.1, 1.2 * Math.sqrt(zr))), d = r * 2;
+    let shown = 0;
+    for (let g = 0; g < 3; g++) {
+      if (!vis[g]) continue;
+      ctx.fillStyle = GC[g]; ctx.globalAlpha = has ? 0.07 : 0.72;
+      for (let i = 0; i < N; i++) {
+        if (pg[i] !== g || yr[i] > yearMax) continue;
+        shown++;
+        if (has && mark[i]) continue;
+        const sx = ox + px[i] * k, sy = oy - py[i] * k;
+        if (sx < -4 || sy < -4 || sx > W + 4 || sy > H + 4) continue;
+        ctx.fillRect(sx - r, sy - r, d, d);
+      }
+    }
+    if (has) {
+      const r2 = r * 1.5, d2 = r2 * 2;
+      ctx.globalAlpha = 1;
+      for (let g = 0; g < 3; g++) {
+        if (!vis[g]) continue;
+        ctx.fillStyle = GC[g];
+        for (let i = 0; i < N; i++) {
+          if (!mark[i] || pg[i] !== g || yr[i] > yearMax) continue;
+          const sx = ox + px[i] * k, sy = oy - py[i] * k;
+          if (sx < -4 || sy < -4 || sx > W + 4 || sy > H + 4) continue;
+          ctx.fillRect(sx - r2, sy - r2, d2, d2);
+        }
+      }
+    }
+    if (hover >= 0) {
+      ctx.globalAlpha = 1; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(ox + px[hover] * k, oy - py[hover] * k, r + 4, 0, 7); ctx.stroke();
+    }
+    labels(zr);
+    $('count').textContent = fmt(shown) + ' papers shown';
+  }
+
+  function labels(zr) {
+    const placed = [];
+    ctx.globalAlpha = 1; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    const put = (x, y, text, font, dot, ink) => {
+      const sx = ox + x * k, sy = oy - y * k;
+      ctx.font = font;
+      const tw = ctx.measureText(text).width, w = tw + (dot ? 14 : 0), h = 18;
+      if (sx < 0 || sx > W || sy < 12 || sy > H - 12) return;
+      const by = sy - h / 2, right = W - 6 - (by < 170 ? 56 : 0);
+      const bx = Math.max(6, Math.min(sx - w / 2, right - w));
+      if (bx + w > right) return;
+      for (const p of placed) if (bx < p[2] && bx + w > p[0] && by < p[3] && by + h > p[1]) return;
+      placed.push([bx - 6, by - 3, bx + w + 6, by + h + 3]);
+      const tx = bx + (dot ? 14 : 0);
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(6,26,45,.92)'; ctx.strokeText(text, tx, sy);
+      ctx.fillStyle = ink; ctx.fillText(text, tx, sy);
+      if (dot) { ctx.fillStyle = dot; ctx.beginPath(); ctx.arc(bx + 5, sy, 4.5, 0, 7); ctx.fill(); }
+    };
+    const cl = (c, bold) => put(C[c].x, C[c].y, C[c].label, (bold ? '600 ' : '400 ') + '13px "Hanken Grotesk",system-ui,sans-serif', null, bold ? '#fff' : '#d4ebff');
+    const fl = f => put(F[f].x, F[f].y, F[f].name, '600 ' + (F[f].n > 2500 ? 15 : 13) + 'px "Hanken Grotesk",system-ui,sans-serif', GC[F[f].g], '#fff');
+    if (sel && sel.k === 'cluster') cl(sel.c, true);
+    if (sel && sel.k === 'pair') B[sel.i][2].forEach(c => cl(c, true));
+    if (sel && sel.k === 'field') fl(sel.f);
+    if (zr < 2.2) F.forEach((f, i) => { if (vis[f.g]) fl(i); });
+    else C.map((c, i) => i).sort((a, b) => C[b].n - C[a].n).forEach(c => cl(c, false));
+  }
+
+  function pick(mx, my) {
+    const dx = (mx - ox) / k, dy = (oy - my) / k, rad = 9 / k;
+    const cx0 = Math.max(0, Math.floor((dx - rad) / 64)), cx1 = Math.min(G - 1, Math.floor((dx + rad) / 64));
+    const cy0 = Math.max(0, Math.floor((dy - rad) / 64)), cy1 = Math.min(G - 1, Math.floor((dy + rad) / 64));
+    let best = -1, bd = rad * rad;
+    for (let a = cx0; a <= cx1; a++) for (let b = cy0; b <= cy1; b++) {
+      const c = a * G + b;
+      for (let j = cs[c]; j < cs[c + 1]; j++) {
+        const i = idx[j];
+        if (!vis[pg[i]] || yr[i] > yearMax) continue;
+        const e = (px[i] - dx) ** 2 + (py[i] - dy) ** 2;
+        if (e < bd) { bd = e; best = i; }
+      }
+    }
+    return best;
+  }
+
+  function showTip(mx, my) {
+    const i = pick(mx, my);
+    if (i === hover) { if (i >= 0) place(mx, my); return; }
+    hover = i; req();
+    if (i < 0) { tip.style.display = 'none'; return; }
+    tip.replaceChildren(
+      el('b', null, P.t[i]),
+      el('span', null, P.yr[i] + ' · ' + fmt(P.cit[i]) + ' citations'),
+      el('span', null, 'Field: ' + F[pf[i]].name),
+      el('span', null, 'Cluster: ' + C[pc[i]].label));
+    tip.style.display = 'block';
+    place(mx, my);
+  }
+  function place(mx, my) {
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let x = mx + 16, y = my + 16;
+    if (x + tw > W - 8) x = mx - tw - 16;
+    if (y + th > H - 8) y = my - th - 16;
+    tip.style.transform = `translate(${Math.max(8, x)}px,${Math.max(8, y)}px)`;
+  }
+  const hideTip = () => { tip.style.display = 'none'; if (hover >= 0) { hover = -1; req(); } };
+
+  function zoomAt(mx, my, f) {
+    const nk = Math.min(k0 * 60, Math.max(k0 * 0.7, k * f)); f = nk / k;
+    ox = mx - (mx - ox) * f; oy = my - (my - oy) * f; k = nk; userMoved = true; req();
+  }
+
+  // pointer: drag to pan, pinch to zoom, tap to select a cluster
+  const ptr = new Map(); let moved = 0, pinch = 0;
+  cv.addEventListener('pointerdown', e => {
+    cv.setPointerCapture(e.pointerId);
+    ptr.set(e.pointerId, [e.offsetX, e.offsetY]); moved = 0;
+    if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+    box.classList.add('drag'); if (e.pointerType === 'mouse') hideTip();
+  });
+  cv.addEventListener('pointermove', e => {
+    const q = [e.offsetX, e.offsetY];
+    if (!ptr.has(e.pointerId)) { if (e.pointerType === 'mouse') showTip(q[0], q[1]); return; }
+    const prev = ptr.get(e.pointerId); ptr.set(e.pointerId, q);
+    if (ptr.size === 1) {
+      ox += q[0] - prev[0]; oy += q[1] - prev[1];
+      moved += Math.abs(q[0] - prev[0]) + Math.abs(q[1] - prev[1]);
+      if (moved > 4) { userMoved = true; req(); }
+    } else if (ptr.size === 2 && pinch) {
+      const [a, b] = [...ptr.values()], dd = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, dd / pinch); pinch = dd; moved = 99;
+    }
+  });
+  const up = e => {
+    if (ptr.size === 1 && moved <= 4 && e.type === 'pointerup') {
+      const i = pick(e.offsetX, e.offsetY);
+      if (i >= 0) { setSel({ k: 'cluster', c: pc[i] }); showTip(e.offsetX, e.offsetY); }
+    }
+    ptr.delete(e.pointerId); if (ptr.size < 2) pinch = 0;
+    if (!ptr.size) box.classList.remove('drag');
+  };
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+  cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  cv.addEventListener('wheel', e => { e.preventDefault(); hideTip(); zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+  $('zin').onclick = () => zoomAt(W / 2, H / 2, 1.6);
+  $('zout').onclick = () => zoomAt(W / 2, H / 2, 1 / 1.6);
+  $('reset').onclick = () => { userMoved = false; fit(); req(); };
+
+  // domain toggles
+  [0, 1, 2].forEach(g => {
+    const b = $('g' + g);
+    b.onclick = () => {
+      if (vis[g] && vis.reduce((s, v) => s + v, 0) === 1) return;
+      vis[g] = vis[g] ? 0 : 1; b.setAttribute('aria-pressed', vis[g] ? 'true' : 'false'); hideTip(); req();
+    };
+  });
+
+  // year slider + play
+  let timer = 0;
+  const syncYear = () => { $('year').value = yearMax; $('yearOut').textContent = yearMax >= S.yearMax ? 'All years' : 'Up to ' + yearMax; req(); };
+  const stop = () => { clearInterval(timer); timer = 0; $('play').textContent = 'Play 1950–2026'; };
+  $('year').oninput = e => { stop(); yearMax = +e.target.value; syncYear(); };
+  $('play').onclick = () => {
+    if (timer) return stop();
+    if (yearMax >= S.yearMax) yearMax = 1950;
+    $('play').textContent = 'Pause';
+    timer = setInterval(() => { yearMax++; syncYear(); if (yearMax >= S.yearMax) stop(); }, 90);
+  };
+
+  // field picker
+  const fsel = $('field');
+  A.groups.forEach((gname, g) => {
+    const og = document.createElement('optgroup'); og.label = gname;
+    F.forEach((f, i) => { if (f.g === g) og.append(new Option(f.name, String(i))); });
+    fsel.append(og);
+  });
+  fsel.onchange = () => setSel(fsel.value === '' ? null : { k: 'field', f: +fsel.value });
+
+  // selection
+  function setSel(s) {
+    sel = s; mark.fill(0);
+    if (s && s.k === 'field') for (let i = 0; i < N; i++) mark[i] = pf[i] === s.f ? 1 : 0;
+    if (s && s.k === 'cluster') for (let i = 0; i < N; i++) mark[i] = pc[i] === s.c ? 1 : 0;
+    if (s && s.k === 'pair') {
+      const [a, b, cl] = B[s.i], on = new Uint8Array(C.length); cl.forEach(c => on[c] = 1);
+      for (let i = 0; i < N; i++) mark[i] = on[pc[i]] && (pf[i] === a || pf[i] === b) ? 1 : 0;
+    }
+    fsel.value = s && s.k === 'field' ? String(s.f) : '';
+    document.querySelectorAll('.pair').forEach((r, i) => r.setAttribute('aria-current', s && s.k === 'pair' && s.i === i ? 'true' : 'false'));
+    document.querySelectorAll('tr.row').forEach((r, i) => r.setAttribute('aria-current', s && s.k === 'field' && s.f === i ? 'true' : 'false'));
+    panel(); req();
+  }
+  const toMap = () => $('mapband').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+
+  const dot = g => { const s = el('span', 'sw'); s.style.background = GC[g]; return s; };
+  const barRow = (g, name, share) => {
+    const r = el('div', 'mrow'), n = el('span'); n.append(dot(g), document.createTextNode(name));
+    const t = el('div', 'track'), f = el('div', 'fill'); f.style.width = (share * 100) + '%'; f.style.background = GC[g]; t.append(f);
+    r.append(n, el('span', 'mut', pct(share)), t); return r;
+  };
+  const link = (text, fn) => { const b = el('button', 'lnk', text); b.onclick = fn; return b; };
+
+  function panel() {
+    const p = $('panel'); p.replaceChildren();
+    if (!sel) { p.append(el('h3', null, 'Nothing selected'), el('p', 'mut', 'Click a dot to open its cluster, or pick a field or a field pair.')); return; }
+    if (sel.k === 'cluster') {
+      const c = C[sel.c];
+      p.append(el('h3', null, c.label), el('p', 'mut', fmt(c.n) + ' papers in this cluster'), el('h4', null, 'Leading fields'));
+      c.mix.forEach(([f, s]) => p.append(barRow(F[f].g, F[f].name, s)));
+      p.append(el('p', 'mut', c.nFields15 >= 2 ? c.nFields15 + ' fields hold at least 15% of its papers.' : 'One field holds almost all of it.'));
+      p.lastChild.style.marginTop = '10px';
+      p.append(el('h4', null, 'Most cited paper here'), el('p', null, c.top), el('p', 'mut', c.topYear + ' · ' + fmt(c.topCites) + ' citations'));
+    } else if (sel.k === 'field') {
+      const f = F[sel.f];
+      p.append(el('h3', null, f.name), el('p', 'mut', A.groups[f.g] + ' · ' + fmt(f.n) + ' papers in the sample'));
+      p.append(el('h4', null, 'Spread'), el('p', null, f.n80 + ' clusters hold 80% of its papers'));
+      p.append(el('h4', null, 'Largest cluster'), link(C[f.home].label + ' · ' + pct(f.homeShare) + ' of its papers', () => setSel({ k: 'cluster', c: f.home })));
+      p.append(el('h4', null, 'Median year'), el('p', null, String(f.medYear)));
+    } else {
+      const [a, b, cl] = B[sel.i];
+      p.append(el('h3', null, F[a].name + ' + ' + F[b].name), el('p', 'mut', cl.length + ' clusters where both hold at least 15% of papers'));
+      cl.forEach(c => p.append(link(C[c].label, () => setSel({ k: 'cluster', c }))));
+    }
+    const clr = link('Clear selection', () => setSel(null)); clr.style.marginTop = '16px'; clr.style.textAlign = 'center'; p.append(clr);
+  }
+
+  // where fields meet
+  const maxShared = B[0][2].length;
+  B.slice(0, 10).forEach(([a, b, cl], i) => {
+    const r = el('button', 'pair'), nm = el('span', 'nm');
+    nm.append(dot(F[a].g), document.createTextNode(F[a].name), el('i', null, ' + '), dot(F[b].g), document.createTextNode(F[b].name));
+    if (F[a].g !== F[b].g) nm.append(el('span', 'tag', 'crosses domains'));
+    const t = el('div', 'track'), f = el('div', 'fill'); f.style.width = (cl.length / maxShared * 100) + '%'; t.append(f);
+    const names = cl.slice(0, 4).map(c => C[c].label).join(' · ') + (cl.length > 4 ? ' · +' + (cl.length - 4) + ' more' : '');
+    r.append(nm, t, el('span', 'n', cl.length + ' clusters'), el('small', null, names));
+    r.onclick = () => { setSel({ k: 'pair', i }); toMap(); };
+    $('pairs').append(r);
+  });
+
+  // field table
+  const maxN = Math.max(...F.map(f => f.n)), maxS = Math.max(...F.map(f => f.n80));
+  const tb = $('ftable').tBodies[0];
+  F.forEach((f, i) => {
+    const tr = el('tr', 'row'); tr.tabIndex = 0;
+    const c1 = el('td'); c1.append(dot(f.g), document.createTextNode(f.name));
+    const cb = (v, max, g) => { const td = el('td'), w = el('div', 'cb'), t = el('div', 'track'), fl = el('div', 'fill'); fl.style.width = (v / max * 100) + '%'; if (g != null) fl.style.background = GC[g]; t.append(fl); w.append(el('span', null, fmt(v)), t); td.append(w); return td; };
+    tr.append(c1, cb(f.n, maxN, f.g), cb(f.n80, maxS, null), el('td', null, C[f.home].label + ' (' + pct(f.homeShare) + ')'));
+    const go = () => { setSel({ k: 'field', f: i }); toMap(); };
+    tr.onclick = go; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+    tb.append(tr);
+  });
+
+  // open mid-use on a cluster where computing and social science meet
+  const first = C.findIndex(c => c.label === 'Ethics and Social Impacts of AI');
+  setSel(first >= 0 ? { k: 'cluster', c: first } : null);
+
+  const ro = new ResizeObserver(size); ro.observe(box);
+  if (document.fonts) document.fonts.ready.then(req);
+}
+}
+</script>
+</body>
+</html>
