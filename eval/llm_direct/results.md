@@ -55,14 +55,15 @@ Numbers for the pipeline and baselines are read from `eval/out/` (not rerun). St
 | Method | Recall@5 (strict id) | Recall@5 (name) | Hit@5 | Recall@10 (strict id) |
 |---|---|---|---|---|
 | Plain LLM, 5 names | n/a (no ids) | **6%** | 18% | n/a (5 names only) |
-| Scholar finder (pipeline) | 8% | 8% | 12% | 9% |
+| Scholar finder (pipeline) | 10% | 10% | 20% | 13% |
+| Scholar finder, one aspect | 11% | 12% | 20% | 15% |
 | Semantic search baseline | 10% | 11% | 20% | 12% |
 | Keyword baseline | 3% | 3% | 4% | 3% |
 | Citation baseline | 0% | 0% | 0% | 1% |
 
-Paired, Recall@5 by name, plain LLM vs pipeline: LLM better on 5 papers, same on 40, worse on 5.
+Paired, Recall@5 by name, plain LLM vs pipeline: LLM better on 3 papers, same on 40, worse on 7.
 
-Without the leak: on the 46 papers the probe did not recognise, Recall@5 (name) is 4% for the plain LLM, 6% for the pipeline, 10% for the semantic baseline; Hit@5 11% for the LLM, 9% for the pipeline.
+Without the leak: on the 46 papers the probe did not recognise, Recall@5 (name) is 4% for the plain LLM, 9% for the pipeline, 10% for the semantic baseline; Hit@5 11% for the LLM, 17% for the pipeline.
 
 ## Examples (verbatim LLM output)
 
@@ -92,7 +93,7 @@ Without the leak: on the 46 papers the probe did not recognise, Recall@5 (name) 
 
 ## What this means
 
-Written by hand from the 12 Dec run. If a later run changes the numbers above, update this text.
+Written by hand from the 12 Dec run; recall paragraph updated for pipeline 2026-12-12.7. If a later run changes the numbers above, update this text.
 
 **The names are mostly fine; the evidence is not.** Every person the plain LLM named has an
 OpenAlex profile under that name, and 87% have at least one of their 3 cited papers confirmed.
@@ -106,11 +107,12 @@ papers, the model mixes real and invented citations in the same confident format
 
 **It does not find the real experts better than the pipeline.** On the 50 test papers, the
 plain LLM recovers 6% of the real authors in its 5 names (Recall@5 by name). The pipeline
-recovers 8% and the semantic-search baseline 10%. The LLM's Hit@5 (18%) is higher than the
-pipeline's (12%), but part of that is memory. In a separate probe, the LLM could say who wrote 4
-of the test papers, and all 4 are among its 9 hits. Without those 4, Recall@5 is 4% for the LLM,
-6% for the pipeline and 10% for the semantic baseline (Hit@5: 11% and 9%). With 50 papers, the LLM-vs-pipeline gap is within
-noise (paired: 5 papers better, 40 the same, 5 worse). So the honest claim is "no better", not
+(2026-12-12.7) recovers 10% and the semantic-search baseline 11%. Hit@5 is 18% for the LLM and
+20% for the pipeline, and part of the LLM's 18% is memory: in a separate probe, the LLM could say
+who wrote 4 of the test papers, and all 4 are among its 9 hits. Without those 4, Recall@5 by name
+is 4% for the LLM, 9% for the pipeline and 10% for the semantic baseline (Hit@5: 11% and 17%).
+With 50 papers the LLM-vs-pipeline gap is still within noise (paired: LLM better on 3 papers,
+the same on 40, worse on 7). So the honest claim is "no better than the pipeline", not
 "much worse".
 
 **For the judges' question ("why not just ask ChatGPT?").** Recall is about the same; the

@@ -465,7 +465,7 @@ def render(report, ts, papers, per_paper) -> str:
                           ("team_reviewer", "reviewer team (3-5 people, one early-career pick)")):
             t = s[key]
             L.append(f"- **Team recovery, {role}** ({t['n']} papers with 3+ authors; mean size "
-                     f"{num(t['mean_size'], 1)}): includes a real author in {pct(t['hit'])}; two real authors, "
+                     f"{num(t['mean_size'], 1)}): includes a real author in {pct(t['hit'], 1)}; two real authors, "
                      f"each covering an aspect, in {pct(t['two_real_on_aspects'])}; mean share of real authors in the "
                      f"team {pct(t['recall'])} (the same number of names from our top list: "
                      f"{pct(t['ours_topsize_recall'])}; from the keyword list: {pct(t['keyword_topsize_recall'])}). "

@@ -80,16 +80,16 @@ Aspects our top 10 left uncovered: 63 of 254, for example Stock Volatility Predi
 
 ## Scholar finder (LLM aspects): teams, backups, cost
 
-- **Team recovery, collaborator team (smallest covering set, no filter)** (40 papers with 3+ authors; mean size 3.7): includes a real author in 12%; two real authors, each covering an aspect, in 0%; mean share of real authors in the team 4% (the same number of names from our top list: 8%; from the keyword list: 3%). Members who are a real author or a past co-author of one: 6%.
-- **Team recovery, reviewer team (3-5 people, one early-career pick)** (40 papers with 3+ authors; mean size 4.0): includes a real author in 12%; two real authors, each covering an aspect, in 0%; mean share of real authors in the team 4% (the same number of names from our top list: 9%; from the keyword list: 3%). Members who are a real author or a past co-author of one: 7%.
+- **Team recovery, collaborator team (smallest covering set, no filter)** (40 papers with 3+ authors; mean size 3.7): includes a real author in 12.5%; two real authors, each covering an aspect, in 0%; mean share of real authors in the team 4% (the same number of names from our top list: 8%; from the keyword list: 3%). Members who are a real author or a past co-author of one: 6%.
+- **Team recovery, reviewer team (3-5 people, one early-career pick)** (40 papers with 3+ authors; mean size 4.0): includes a real author in 12.5%; two real authors, each covering an aspect, in 0%; mean share of real authors in the team 4% (the same number of names from our top list: 9%; from the keyword list: 3%). Members who are a real author or a past co-author of one: 7%.
 - **Backups (DP3)** (50 papers): after removing the top person, 3 or more fitting people remain on that person's best aspect in 100% (mean 9.3); the next three have on average 114% of the removed person's fit on that aspect. A co-author of the removed person is among them in 56%.
 - **Bands:** early-career share of the top 10 by the pipeline's own bands: 23%.
 - **Cost and time:** 0.0000 USD and 0.9 s per run (rerun from the cache).
 
 ## Scholar finder, one aspect (ablation): teams, backups, cost
 
-- **Team recovery, collaborator team (smallest covering set, no filter)** (40 papers with 3+ authors; mean size 1.0): includes a real author in 12%; two real authors, each covering an aspect, in 0%; mean share of real authors in the team 4% (the same number of names from our top list: 4%; from the keyword list: 1%). Members who are a real author or a past co-author of one: 20%.
-- **Team recovery, reviewer team (3-5 people, one early-career pick)** (40 papers with 3+ authors; mean size 3.4): includes a real author in 25%; two real authors, each covering an aspect, in 0%; mean share of real authors in the team 11% (the same number of names from our top list: 11%; from the keyword list: 4%). Members who are a real author or a past co-author of one: 19%.
+- **Team recovery, collaborator team (smallest covering set, no filter)** (40 papers with 3+ authors; mean size 1.0): includes a real author in 12.5%; two real authors, each covering an aspect, in 0%; mean share of real authors in the team 4% (the same number of names from our top list: 4%; from the keyword list: 1%). Members who are a real author or a past co-author of one: 20%.
+- **Team recovery, reviewer team (3-5 people, one early-career pick)** (40 papers with 3+ authors; mean size 3.4): includes a real author in 25.0%; two real authors, each covering an aspect, in 0%; mean share of real authors in the team 11% (the same number of names from our top list: 11%; from the keyword list: 4%). Members who are a real author or a past co-author of one: 19%.
 - **Backups (DP3)** (50 papers): after removing the top person, 3 or more fitting people remain on that person's best aspect in 100% (mean 9.0); the next three have on average 101% of the removed person's fit on that aspect. A co-author of the removed person is among them in 82%.
 - **Bands:** early-career share of the top 10 by the pipeline's own bands: 27%.
 - **Cost and time:** 0.0000 USD and 0.3 s per run (rerun from the cache).
