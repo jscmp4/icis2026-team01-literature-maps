@@ -25,11 +25,12 @@ Generative AI in hospital nursing. We study how nurses on hospital wards use a g
 conflict screening and "path to yes". Both are **illustrative picks from the run's own public
 co-author network, not people connected to this project**:
 
-- submitting author: Julia Adler-Milstein (`A5023154530`), picked because three people in the
-  top lists (Kenrick Cato, Thomas R. Campion, Kenneth D. Mandl) have co-authored with her, so
-  reviewer mode visibly drops them;
+- submitting author: Julia Adler-Milstein (`A5023154530`), picked because several close people
+  have co-authored with her, so reviewer mode visibly drops them. In the run made with pipeline
+  2026-12-12.6, the top lists show three conflicts: Kenrick Cato and Sarah Collins Rossetti
+  (co-authors) and Charumathi Raghu Subramanian (same institution);
 - chair: Eun-Jung Kim (`A5100462673`), picked because her co-authors reach two team members
-  (Kenrick Cato via David Westfall Bates; Mikyoung Byun via Jin Yi Choi).
+  (Sarah Collins Rossetti via David Westfall Bates; Mikyoung Byun via Jin Yi Choi).
 
 The team may prefer other people, or none, in a public demo: rerun with other ids
 (`submitting_authors`, `chair`), or pick them live in the web app.

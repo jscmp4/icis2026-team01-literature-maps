@@ -239,7 +239,8 @@ All backwards compatible: new optional fields and endpoints only.
   person's last-author papers in the recent window; the co-authorship conflict window is 5
   years; `context.chair.contacts` lists only the chair's co-authors (last 10 years) who are
   named on a path; `aspects[].thin` = fewer than 3 close people before role filters (the web
-  app applies role filters itself); `top_overall` = sum of a person's close fits.
+  app applies role filters itself); `top_overall` = sum of a person's close fits (until
+  pipeline 2026-12-12.5; see the next block for the rule from 2026-12-12.6).
 - `seniority.orcid_title` is filled from the public ORCID record (current employment) for the
   people shown; a clash with the band adds a `note`. New module `app/backend/orcid.py`.
 - LLM backends (`app/backend/llm.py`): Anthropic API, OpenRouter, or the `claude` CLI, in that
@@ -248,6 +249,31 @@ All backwards compatible: new optional fields and endpoints only.
 - `openalex.py`: semantic search text is cut to 1,500 characters (OpenAlex now refuses longer
   text); HTTP errors raise `OpenAlexError` with the API key removed (httpx's own error message
   contains it); request pacing is thread-safe, so one client can be shared across threads.
+
+**Sat 12 Dec, evening, pipeline session (pipeline `2026-12-12.6`, display fixes in `.7`)**
+
+- Each run makes one extra semantic search on the whole project text (cut to 1,500 characters).
+  Its top 25 authors by summed relevance (plus ties) join the candidate pool.
+- `top_overall` is now reciprocal rank fusion (RRF, k = 60) of the whole-text author ranking and
+  each aspect's ranking of close people by fit. Only people close on at least one aspect are
+  listed, so every name still has fit and evidence. `top[aspect]` is unchanged.
+- Teams: each role's team starts from the best-ranked person in `top_overall` eligible for
+  that role, then the greedy cover adds people (`settings.team_rule`). Shape unchanged.
+- `people[].whole_rank`: the person's rank among the whole-text search's authors (equal scores
+  share a rank), or null.
+- `settings` extra fields: `whole_text_search`, `whole_text_pool`, `rrf_k`; `top_overall_rule`
+  describes the fusion. `stats.searches` counts the whole-text search; new
+  `stats.whole_text_papers`.
+- The people shown (`top` lists and `top_overall`) all get why lines and ORCID titles.
+- `.7` (rankings identical to `.6`): `people[].institution` is checked against the person's
+  evidence papers (OpenAlex's last-known institution, if an evidence paper lists it; else an
+  institution at least 2 evidence papers agree on; else last-known), because merged profiles
+  bring a namesake's institution. Evidence holds one record per paper (two OpenAlex records
+  with the same normalised title count once). The chair is never offered as an alternate.
+- `openalex.py`: `works_by_author_each` and `authors_each` cache each author's share of a batched
+  request on its own, so an edited aspect fetches only authors not seen before, and a
+  cache-only server serves any mix of authors it has seen. A project run before this version
+  needs one online run before it works cache-only again.
 
 **Sat 12 Dec, demo-cases session (proposal; the web app does not need it for the demo to work)**
 

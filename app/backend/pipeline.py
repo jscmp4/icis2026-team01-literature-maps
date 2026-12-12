@@ -6,8 +6,9 @@
 
 Steps
 1. Split the project into 3-6 aspects with the LLM (prompts/aspect_split.md; app/backend/llm.py).
-2. Per aspect, OpenAlex semantic search: the 50 closest works in the recent window. Their
-   authors, ranked by summed relevance_score, are the candidate pool: the top
+2. OpenAlex semantic search on the whole project text and on each aspect: the 50 closest
+   works in the recent window. Their authors, ranked by summed relevance_score, are the
+   candidate pool: the top 25 of the whole-text search and the top
    min(POOL_PER_ASPECT, MAX_POOL // n_aspects) per aspect, plus anyone tied with the last
    one kept (co-authors of the same papers tie). Papers with more than 12 authors
    credit only the first 3 and the last 2, so consortium papers do not flood the pool.
@@ -17,9 +18,11 @@ Steps
    A person's raw score on an aspect is the weighted mean (0.5, 0.3, 0.2) of the cosine
    similarities of their 3 closest works to the aspect query; raw scores map linearly to 0-1
    (FIT_LO -> 0, FIT_HI -> 1) so fits compare across runs. "Close" = fit >= CLOSE_CUTOFF.
-4. Views: top 10 per aspect by fit; top 20 overall by the sum of a person's close fits; a
-   greedy covering team per role; seniority band from public signals; conflicts with the
-   submitting authors; co-author circles (Louvain); paths through the chair's co-authors.
+4. Views: top 10 per aspect by fit; top 20 overall by reciprocal rank fusion (k=60) of the
+   whole-text author ranking and each aspect's ranking of close people; a covering team per
+   role that starts from the best-ranked eligible person; seniority band from public
+   signals; conflicts with the submitting authors; co-author circles (Louvain); paths
+   through the chair's co-authors.
 5. One "why" line per shown person, written by the LLM from their 3 evidence papers only
    (prompts/why_line.md). These calls start as soon as the scores exist.
 Citations never enter the order; bands and conflicts only filter.
@@ -51,13 +54,16 @@ from .orcid import job_title, title_clash
 log = logging.getLogger("scholar.pipeline")
 _debug: dict = {}   # last run's raw scores, for calibration scripts
 
-PIPELINE_VERSION = "2026-12-12.5"   # bump when scoring changes, so eval runs can be told apart
+PIPELINE_VERSION = "2026-12-12.7"   # bump when scoring changes, so eval runs can be told apart
 
 # ---- settings (recorded in every RunResult and in notes/shichao/reproducibility_card.md) ----
 RECENT_YEARS = 5            # recent window = the last 5 publication years, current year included
 PAPERS_PER_ASPECT = 50      # semantic search results per aspect (OpenAlex maximum)
 POOL_PER_ASPECT = 25        # candidate authors kept per aspect, by summed relevance_score...
 MAX_POOL = 120              # ...but at most 120 // n_aspects per aspect (5 aspects: 24)
+WHOLE_TEXT_POOL = 25        # authors of the whole-project search added to the pool (plus ties)
+RRF_K = 60                  # reciprocal rank fusion constant, the standard value (Cormack et al. 2009)
+WHOLE_SELECT = "id,display_name,publication_year,authorships,relevance_score"
 WORKS_PER_PERSON = 30       # most recent works per person that are scored
 TEXT_WORDS = 80             # embedded text = title + the first 80 words of the abstract
 FIT_WEIGHTS = (0.5, 0.3, 0.2)  # fit = weighted mean of the person's 3 closest works
@@ -103,10 +109,18 @@ def settings_dict(llm: LLM | None) -> dict:
         "fit_scale": {"lo": FIT_LO, "hi": FIT_HI},
         "close_cutoff": CLOSE_CUTOFF,
         "evidence_per_person": EVIDENCE_PER_PERSON,
-        "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-        "team_rule": "greedy set cover: a person covers an aspect if among the 10 closest "
-                     "eligible people for it; add the person with the largest sum of fit on "
-                     "still-uncovered aspects until all are covered",
+        "whole_text_search": f"one extra semantic search on the whole project text (cut to 1,500 "
+                             f"characters); its top {WHOLE_TEXT_POOL} authors by summed "
+                             f"relevance_score (plus ties) join the candidate pool",
+        "top_overall_rule": f"reciprocal rank fusion (k={RRF_K}) of the whole-text author ranking "
+                            f"and each aspect's ranking of close people by fit; only people close "
+                            f"on at least one aspect are listed; ties by summed close fit",
+        "rrf_k": RRF_K,
+        "whole_text_pool": WHOLE_TEXT_POOL,
+        "team_rule": "start from the best-ranked person in top_overall who is eligible for the "
+                     "role; then greedy set cover: a person covers an aspect if among the 10 "
+                     "closest eligible people for it; add the person with the largest sum of "
+                     "fit on still-uncovered aspects until all are covered",
         "band_cutoffs": {"early_below_years": BAND_EARLY_BELOW,
                          "senior_from_years": BAND_SENIOR_FROM},
         "orcid_titles": "role title of the current employment in the public ORCID record, "
@@ -171,6 +185,49 @@ def _work_text(work: dict) -> str:
     return f"{title}. {abstract}".strip() if abstract else title
 
 
+def _norm_title(work: dict) -> str:
+    """Lower-case letters and digits only, so two records of one paper compare equal."""
+    return " ".join(re.findall(r"[a-z0-9]+", (work.get("display_name") or "").lower()))
+
+
+def _evidence_institution(pid: str, evidence: list[dict], works: dict[str, dict],
+                          last_known: list[str]) -> str | None:
+    """The institution shown beside a person. OpenAlex's last-known institution can come from
+    a namesake merged into the profile (Youngjin Yoo: Kangwon National University), so it is
+    checked against the institutions printed for the person on their evidence papers:
+    - last-known, if any evidence paper lists it;
+    - else the institution listed on the most evidence papers, if at least 2 agree (a single
+      paper's list is noisy: OpenAlex adds NBER or IEEE as affiliations);
+    - else last-known; with no last-known, the most recent evidence paper's first institution."""
+    per_paper: list[tuple[int, list[str]]] = []
+    for ev in evidence:
+        for x in (works.get(ev["work_id"]) or {}).get("authorships") or []:
+            if _aid(x) == pid:
+                names = [i.get("display_name") for i in x.get("institutions") or []
+                         if i.get("display_name")]
+                if names:
+                    per_paper.append((int(ev.get("year") or 0), list(dict.fromkeys(names))))
+                break
+    if not per_paper:
+        return last_known[0] if last_known else None
+    seen = {n for _, names in per_paper for n in names}
+    for n in last_known:
+        if n in seen:
+            return n
+    count: Counter = Counter(n for _, names in per_paper for n in names)
+    newest = sorted(per_paper, key=lambda t: -t[0])
+    order: dict[str, tuple[int, int]] = {}     # first place each name appears, newest first
+    for i, (_, names) in enumerate(newest):
+        for j, n in enumerate(names):
+            order.setdefault(n, (i, j))
+    best = min(count, key=lambda n: (-count[n], order.get(n, (99, 99)), n))
+    if count[best] >= 2:
+        return best
+    if last_known:
+        return last_known[0]
+    return newest[0][1][0]
+
+
 def _institution(entity: dict | None) -> tuple[str | None, list[str]]:
     insts = (entity or {}).get("last_known_institutions") or []
     names = [i.get("display_name") for i in insts if i.get("display_name")]
@@ -191,25 +248,34 @@ def _chunks(xs: list, n: int) -> list[list]:
     return [xs[i:i + n] for i in range(0, len(xs), n)]
 
 
+def _flat_works(by_author: dict[str, list[dict]]) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for a in sorted(by_author):
+        for w in by_author[a]:
+            out.setdefault(short_id(w["id"]), w)
+    return out
+
+
 def _fetch_works(oa: OpenAlex, author_ids: list[str], from_year: int, before_year: int | None,
                  select: str = WORK_SELECT, chunk: int = 25) -> dict[str, dict]:
-    """Works by any of these authors from `from_year` on, fetched in parallel chunks."""
-    def one(ids: list[str]) -> list[dict]:
-        return oa.works_by_authors(ids, from_year=from_year, before_year=before_year,
-                                   select=select, max_pages=10)
+    """Works by any of these authors from `from_year` on (cached per author, so any mix of
+    authors seen before is served from the cache), fetched in parallel chunks."""
+    def one(ids: list[str]) -> dict[str, list[dict]]:
+        return oa.works_by_author_each(ids, from_year=from_year, before_year=before_year,
+                                       select=select, max_pages=10, batch=chunk)
     out: dict[str, dict] = {}
-    for ws in _parallel(one, _chunks(sorted(author_ids), chunk)):
-        for w in ws:
-            out[short_id(w["id"])] = w
+    for part in _parallel(one, _chunks(sorted(set(author_ids)), chunk)):
+        for wid, w in _flat_works(part).items():
+            out.setdefault(wid, w)
     return out
 
 
 def _fetch_entities(oa: OpenAlex, ids: Iterable[str], select: str = AUTHOR_SELECT) -> dict[str, dict]:
+    """Author records, cached per author."""
     ids = sorted({i for i in ids if i})
     out: dict[str, dict] = {}
-    for batch in _parallel(lambda ch: oa.authors(ch, select=select), _chunks(ids, 50)):
-        for e in batch:
-            out[short_id(e["id"])] = e
+    for part in _parallel(lambda ch: oa.authors_each(ch, select=select), _chunks(ids, 50)):
+        out.update({a: e for a, e in part.items() if e})
     return out
 
 
@@ -321,11 +387,16 @@ def _cover_fit(cands: list[str], aspect_ids: list[str], fit) -> dict[str, dict[s
 
 
 def _greedy_cover(cands: list[str], aspect_ids: list[str], fit: dict[str, dict[str, float]],
-                  max_size: int | None = None) -> tuple[list[str], dict[str, str], list[str]]:
+                  max_size: int | None = None, seed: str | None = None
+                  ) -> tuple[list[str], dict[str, str], list[str]]:
+    """Greedy set cover. With `seed`, the team starts from that person."""
     cands = sorted(cands)
     cf = _cover_fit(cands, aspect_ids, fit)
     uncovered = [a for a in aspect_ids if any(cf[p].get(a) for p in cands)]
     members: list[str] = []
+    if seed is not None and seed in cf:
+        members.append(seed)
+        uncovered = [a for a in uncovered if not cf[seed].get(a)]
     while uncovered and (max_size is None or len(members) < max_size):
         pool = [p for p in cands if p not in members]
         if not pool:
@@ -351,19 +422,26 @@ def _covers(members: list[str], aspect_ids: list[str], cf) -> dict[str, str]:
 
 
 def _teams(team_pool: list[str], aspect_ids: list[str], fit, band: dict[str, str | None],
-           conflict: dict[str, str | None], exclude: set[str]) -> dict:
+           conflict: dict[str, str | None], exclude: set[str],
+           order: list[str] | None = None) -> dict:
+    """Covering team per role. With `order` (the overall ranking), each team starts from the
+    best-ranked person eligible for that role."""
+    def first(eligible: list[str]) -> str | None:
+        ok = set(eligible)
+        return next((p for p in order or [] if p in ok), None)
+
     base = [p for p in team_pool if p not in exclude]
     teams = {}
     sup = [p for p in base if band.get(p) != "early"]
-    m, c, miss = _greedy_cover(sup, aspect_ids, fit)
+    m, c, miss = _greedy_cover(sup, aspect_ids, fit, seed=first(sup))
     teams["supervisor"] = {"members": m, "covers": c, "missing": miss}
 
     col = list(base)
-    m, c, miss = _greedy_cover(col, aspect_ids, fit)
+    m, c, miss = _greedy_cover(col, aspect_ids, fit, seed=first(col))
     teams["collaborator"] = {"members": m, "covers": c, "missing": miss}
 
     rev = [p for p in base if not conflict.get(p)]
-    m, c, miss = _greedy_cover(rev, aspect_ids, fit, max_size=5)
+    m, c, miss = _greedy_cover(rev, aspect_ids, fit, max_size=5, seed=first(rev))
 
     def total_fit(p):
         return (sum(fit[p].values()), max(fit[p].values(), default=0.0))
@@ -421,6 +499,32 @@ def _rank_authors(hits: list[dict], names: dict[str, str], keep: int | None = No
     than BIG_PAPER_AUTHORS authors credit only the first 3 and the last 2. With `keep`, cut
     to the first `keep` authors but also keep everyone tied with the last one kept (at most
     BIG_PAPER_AUTHORS extra), so co-authors of the same papers are never split by id order."""
+    return [p for p, _ in _scored_authors(hits, names, keep)]
+
+
+def _tie_ranks(items: list[tuple[str, float]]) -> dict[str, int]:
+    """[(id, score)] best first -> {id: rank}; equal scores share the better rank (1, 2, 2, 4)."""
+    ranks: dict[str, int] = {}
+    for i, (p, sc) in enumerate(items):
+        if i and abs(sc - items[i - 1][1]) <= 1e-9 * max(1.0, abs(sc)):
+            ranks[p] = ranks[items[i - 1][0]]
+        else:
+            ranks[p] = i + 1
+    return ranks
+
+
+def _rrf(rankings: list[dict[str, int]], k: int = 60) -> dict[str, float]:
+    """Reciprocal rank fusion (Cormack, Clarke and Buettcher, SIGIR 2009): the sum over the
+    rankings a person appears in of 1 / (k + rank)."""
+    out: dict[str, float] = defaultdict(float)
+    for ranking in rankings:
+        for p, r in ranking.items():
+            out[p] += 1.0 / (k + r)
+    return dict(out)
+
+
+def _scored_authors(hits: list[dict], names: dict[str, str], keep: int | None = None
+                    ) -> list[tuple[str, float]]:
     score: Counter = Counter()
     for rank, w in enumerate(hits):
         rel = float(w.get("relevance_score") or 1.0 / (rank + 1))
@@ -433,13 +537,13 @@ def _rank_authors(hits: list[dict], names: dict[str, str], keep: int | None = No
             names.setdefault(pid, (x.get("author") or {}).get("display_name") or pid)
     ranked = sorted(score.items(), key=lambda kv: (-kv[1], kv[0]))
     if keep is None or len(ranked) <= keep:
-        return [p for p, _ in ranked]
+        return ranked
     last = ranked[keep - 1][1]
     cut = keep
     while (cut < len(ranked) and cut < keep + BIG_PAPER_AUTHORS
            and abs(ranked[cut][1] - last) <= 1e-9 * max(1.0, last)):
         cut += 1
-    return [p for p, _ in ranked[:cut]]
+    return ranked[:cut]
 
 
 def run(project: str,
@@ -489,6 +593,9 @@ def run(project: str,
     #      and embedded while the next search runs; side lookups start early -------------------
     emb = Embedder(text_tag=f"w{TEXT_WORDS}")
     hits: dict[str, list[dict]] = {}
+    whole_text = (project or "").strip()
+    whole_hits: list[dict] = []
+    whole_scores: list[tuple[str, float]] = []      # whole-text authors kept, best first
     names: dict[str, str] = {}
     pool: list[str] = []
     pool_set: set[str] = set()
@@ -509,23 +616,34 @@ def run(project: str,
                                       before_year, LIGHT_WORK_SELECT)
 
         def fetch_chunk(ids: list[str]) -> list[dict]:
-            return oa.works_by_authors(ids, from_year=y0, before_year=before_year,
-                                       select=WORK_SELECT, max_pages=10)
+            # cached per author: an edited aspect only fetches the authors not seen before
+            by_a = oa.works_by_author_each(ids, from_year=y0, before_year=before_year,
+                                           select=WORK_SELECT, max_pages=10, batch=10)
+            return list(_flat_works(by_a).values())
+
+        def add_to_pool(ranked: list[str]) -> None:
+            new = [p for p in ranked if p not in pool_set]
+            pool.extend(new)
+            pool_set.update(new)
+            for ch in _chunks(new, 10):
+                f = ex.submit(fetch_chunk, ch)
+                state["submitted"] += 1
+                f.add_done_callback(lambda fut, ch=ch: done_q.put(("chunk", ch, fut)))
 
         def searcher() -> None:
             try:
+                # the whole project text, cut to 1,500 characters (OpenAlex's limit)
+                if whole_text:
+                    res = oa.semantic_search(whole_text, per_page=PAPERS_PER_ASPECT,
+                                             filter=year_filter, select=WHOLE_SELECT)
+                    whole_hits.extend(w for w in res if short_id(w["id"]) not in exclude)
+                    whole_scores.extend(_scored_authors(whole_hits, names, keep=WHOLE_TEXT_POOL))
+                    add_to_pool([p for p, _ in whole_scores])
                 for a in aspects:
                     res = oa.semantic_search(a["query"], per_page=PAPERS_PER_ASPECT,
                                              filter=year_filter)
                     hits[a["id"]] = [w for w in res if short_id(w["id"]) not in exclude]
-                    new = [p for p in _rank_authors(hits[a["id"]], names, keep=per_aspect)
-                           if p not in pool_set]
-                    pool.extend(new)
-                    pool_set.update(new)
-                    for ch in _chunks(new, 10):
-                        f = ex.submit(fetch_chunk, ch)
-                        state["submitted"] += 1
-                        f.add_done_callback(lambda fut, ch=ch: done_q.put(("chunk", ch, fut)))
+                    add_to_pool(_rank_authors(hits[a["id"]], names, keep=per_aspect))
                 side["ent"] = ex.submit(_fetch_entities, oa, pool_set | sub_set |
                                         ({chair} if chair else set()))
                 done_q.put(("searched", None, None))
@@ -588,13 +706,21 @@ def run(project: str,
                 raw[pid][a] = r
                 fit_all[pid][a] = scale_fit(r)
         _debug.clear()
-        _debug.update(raw=raw, by_person=dict(by_person), hits=hits, pool=list(pool), works=works)
+        _debug.update(raw=raw, by_person=dict(by_person), hits=hits, pool=list(pool), works=works,
+                      whole_hits=whole_hits, whole_scores=list(whole_scores))
         fit = {pid: {a: round(f, 3) for a, f in fs.items() if f >= CLOSE_CUTOFF}
                for pid, fs in fit_all.items()}
         close = sorted(p for p, fs in fit.items() if fs)
         fit_best = {p: max(fit[p].values(), default=0.0) for p in fit}
         top = {a: sorted((p for p in close if a in fit[p]), key=lambda p: (-fit[p][a], p))
                for a in aspect_ids}
+        # overall order: reciprocal rank fusion of the whole-text author ranking and each
+        # aspect's ranking of close people; only close people are listed
+        whole_rank = _tie_ranks(whole_scores)
+        aspect_rank = {a: _tie_ranks([(p, fit[p][a]) for p in top[a]]) for a in aspect_ids}
+        fused = _rrf([whole_rank] + [aspect_rank[a] for a in aspect_ids], k=RRF_K)
+        overall = sorted(close, key=lambda p: (-fused.get(p, 0.0), -sum(fit[p].values()),
+                                              -fit_best[p], p))
 
         # evidence: round-robin over the person's close aspects, best paper first
         evidence: dict[str, list[dict]] = {}
@@ -602,15 +728,16 @@ def run(project: str,
             order = sorted(fit[p], key=lambda a: (-fit[p][a], a))
             per = {a: sorted(by_person[p], key=lambda w, j=aspect_ids.index(a): (-S[idx[w], j], w))
                    for a in order}
-            picked, used = [], set()
+            picked, used = [], set()       # used: work ids and normalised titles
             while len(picked) < EVIDENCE_PER_PERSON and any(per.values()):
                 for a in order:
                     lst = per[a]
-                    while lst and lst[0] in used:
+                    while lst and (lst[0] in used or _norm_title(works[lst[0]]) in used):
                         lst.pop(0)
                     if lst and len(picked) < EVIDENCE_PER_PERSON:
                         w = lst.pop(0)
                         used.add(w)
+                        used.add(_norm_title(works[w]))
                         picked.append((a, w))
             evidence[p] = [{
                 "aspect": a, "work_id": w, "title": works[w].get("display_name"),
@@ -631,7 +758,8 @@ def run(project: str,
                 items.append({"id": p, "aspects": [label_of[a] for a in fit[p]], "papers": papers})
             return items
 
-        shown = sorted({p for a in aspect_ids for p in top[a][:TOP_PER_ASPECT]})
+        shown = sorted({p for a in aspect_ids for p in top[a][:TOP_PER_ASPECT]}
+                       | set(overall[:TOP_OVERALL]))
         why_fut = ex.submit(write_why_lines, why_items(shown), llm) if why_lines else None
 
         # 5. seniority inputs, entities, conflicts (network calls run in parallel) -----------
@@ -702,8 +830,11 @@ def run(project: str,
 
         # 6. teams ----------------------------------------------------------------------------
         teams = _teams(close, aspect_ids, fit, band, conflict,
-                       exclude=sub_set | ({chair} if chair else set()))
+                       exclude=sub_set | ({chair} if chair else set()), order=overall)
         team_members = sorted({m for t in teams.values() for m in t["members"]})
+        _debug.update(fit=fit, close=close, fused=fused, overall=overall, band=band,
+                      conflict=conflict, aspect_ids=aspect_ids, teams=teams,
+                      team_exclude=sub_set | ({chair} if chair else set()))
 
         # ORCID job titles (fifth seniority signal): evidence only, never changes the band
         for p in team_members:
@@ -790,7 +921,7 @@ def run(project: str,
             for m in team_members:
                 asp = sorted({a for t in teams.values() for a, who in t["covers"].items()
                               if who == m} or set(fit[m]))
-                cands = [p for p in close if p not in team_members and p != m
+                cands = [p for p in close if p not in team_members and p != m and p != chair
                          and not conflict.get(p) and any(a in fit[p] for a in asp)]
                 cands.sort(key=lambda p: (-max(fit[p].get(a, 0) for a in asp), p))
                 paths[m]["alternates_same_circle"] = [
@@ -814,7 +945,9 @@ def run(project: str,
     # 9. assemble ---------------------------------------------------------------------------
     def person(p: str, kind: str) -> dict:
         e = ents.get(p) or {}
-        inst, _ = _institution(e)
+        inst = _evidence_institution(p, evidence.get(p, []), works,
+                                     [i.get("display_name") for i in e.get("last_known_institutions")
+                                      or [] if i.get("display_name")])
         orcid = e.get("orcid")
         fs = fit.get(p, {}) if kind == "candidate" else {}
         return {
@@ -834,6 +967,7 @@ def run(project: str,
             "why": why.get(p),
             "evidence": evidence.get(p, []),
             "kind": kind,
+            "whole_rank": whole_rank.get(p),
         }
 
     people = [person(p, "candidate") for p in close]
@@ -848,7 +982,7 @@ def run(project: str,
             listed.add(p)
     people.sort(key=lambda x: (x["kind"] != "candidate", -(x["fit_best"] or 0), x["id"]))
 
-    top_overall = sorted(close, key=lambda p: (-sum(fit[p].values()), -fit_best[p], p))[:TOP_OVERALL]
+    top_overall = overall[:TOP_OVERALL]
     aspects_out = []
     for a in aspects:
         n = len(top[a["id"]])
@@ -865,7 +999,8 @@ def run(project: str,
 
     led = oa.ledger
     stats = {
-        "searches": len(aspects),
+        "searches": len(aspects) + (1 if whole_text else 0),
+        "whole_text_papers": len(whole_hits),
         "papers_read": len(scored_ids),
         "people_scored": len(by_person),
         "cost_usd": round(led.cost_usd - led0[0], 5),

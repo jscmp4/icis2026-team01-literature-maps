@@ -236,6 +236,93 @@ class OpenAlex:
                 out[w["id"]] = w
         return list(out.values())
 
+    # ---- batched requests cached per id -------------------------------------------------
+    # A batched request (author.id:A1|A2|...) is cached under its exact id list, so a new mix
+    # of ids (one edited aspect changes the candidate pool) misses the cache for every batch.
+    # These methods cache each id's share of a batch on its own, and fetch only the ids not
+    # seen before. A cache-only client (offline=True) serves any mix of ids it has seen.
+    def _each_path(self, what: str, ident: str, params: dict[str, Any]) -> Path:
+        return self._cache_path(self._key(f"#each/{what}/{ident}", params))
+
+    def _each_get(self, what: str, ident: str, params: dict[str, Any]) -> dict | None:
+        cp = self._each_path(what, ident, params)
+        if not cp.exists():
+            return None
+        self.ledger.cache_hits += 1
+        return json.loads(cp.read_text(encoding="utf-8"))["body"]
+
+    def _each_put(self, what: str, ident: str, params: dict[str, Any], body: dict) -> None:
+        cp = self._each_path(what, ident, params)
+        cp.parent.mkdir(parents=True, exist_ok=True)
+        record = {"path": f"#each/{what}/{ident}", "params": params,
+                  "fetched": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                  "cost_usd": 0.0, "body": body}
+        tmp = cp.with_suffix(f".{threading.get_ident()}.tmp")
+        tmp.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(cp)
+
+    def works_by_author_each(self, author_ids: Iterable[str], from_year: int | None = None,
+                             before_year: int | None = None, select: str | None = None,
+                             max_pages: int = 10, batch: int = 10) -> dict[str, list[dict]]:
+        """{author id: that author's works} (same window rules as works_by_authors), cached per
+        author. Uncached authors are fetched `batch` ids per request; a batch that hits the
+        page limit is fetched again one author at a time. `select` must include authorships."""
+        if select and "authorships" not in select.split(","):
+            raise ValueError("works_by_author_each needs authorships in select")
+        ids = sorted({short_id(a) for a in author_ids if a})
+        params = {"from_year": from_year, "before_year": before_year, "select": select,
+                  "max_pages": max_pages}
+        params = {k: v for k, v in params.items() if v is not None}
+        out: dict[str, list[dict]] = {}
+        todo = []
+        for a in ids:
+            body = self._each_get("works_by_author", a, params)
+            if body is None:
+                todo.append(a)
+            else:
+                out[a] = body["results"]
+        if todo and self.offline:
+            raise CacheMiss(f"not cached: works of {len(todo)} authors ({', '.join(todo[:5])} ...)")
+        for i in range(0, len(todo), batch):
+            ch = todo[i:i + batch]
+            works = self.works_by_authors(ch, from_year=from_year, before_year=before_year,
+                                          select=select, max_pages=max_pages)
+            if len(works) >= max_pages * 200 and len(ch) > 1:     # page limit: maybe cut off
+                out.update(self.works_by_author_each(ch, from_year, before_year, select,
+                                                     max_pages, batch=1))
+                continue
+            for a in ch:
+                mine = [w for w in works
+                        if any(short_id((x.get("author") or {}).get("id")) == a
+                               for x in w.get("authorships") or [])]
+                self._each_put("works_by_author", a, params, {"results": mine})
+                out[a] = mine
+        return out
+
+    def authors_each(self, author_ids: Iterable[str], select: str | None = None
+                     ) -> dict[str, dict | None]:
+        """{author id: author record, or None if OpenAlex returned none}, cached per author;
+        uncached ids are fetched 50 per request. `select` must include id."""
+        ids = sorted({short_id(a) for a in author_ids if a})
+        params = {"select": select} if select else {}
+        out: dict[str, dict | None] = {}
+        todo = []
+        for a in ids:
+            body = self._each_get("author", a, params)
+            if body is None:
+                todo.append(a)
+            else:
+                out[a] = body.get("entity")
+        if todo and self.offline:
+            raise CacheMiss(f"not cached: {len(todo)} author records ({', '.join(todo[:5])} ...)")
+        for i in range(0, len(todo), 50):
+            ch = todo[i:i + 50]
+            got = {short_id(e["id"]): e for e in self.authors(ch, select=select)}
+            for a in ch:
+                self._each_put("author", a, params, {"entity": got.get(a)})
+                out[a] = got.get(a)
+        return out
+
     def entity(self, entity: str, openalex_id: str) -> dict:
         """One author / work / institution by id. Free."""
         return self.get(f"/{entity}/{short_id(openalex_id)}")

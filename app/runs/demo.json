@@ -2,12 +2,12 @@
  "schema": "runresult/1",
  "sample": false,
  "name": "demo",
- "created": "2026-12-12T18:26:45Z",
+ "created": "2026-12-12T19:49:42Z",
  "project": "Generative AI in hospital nursing. We study how nurses on hospital wards use a generative-AI assistant that drafts their shift handover notes from the electronic health record. Drawing on research on algorithm aversion and automation bias, we ask when nurses accept, edit or reject the drafts, and whether trust in the assistant changes with experience. We combine log data from the assistant's rollout across three hospitals with a staggered difference-in-differences design to estimate its effects on documentation time and handover errors. Interviews with nurses then explore how the assistant affects their workload and their sense of professional identity.",
  "settings": {
-  "pipeline_version": "2026-12-12.4",
+  "pipeline_version": "2026-12-12.7",
   "llm_model": "claude-opus-5-5",
-  "llm_backend": "claude-cli",
+  "llm_backend": "claude-cli, openrouter",
   "llm_effort": "low",
   "temperature": null,
   "temperature_note": "not sent: current Claude models reject sampling parameters; answers are cached by input so reruns repeat exactly",
@@ -25,8 +25,11 @@
   },
   "close_cutoff": 0.4,
   "evidence_per_person": 3,
-  "top_overall_rule": "sum of a person's close fits across aspects, ties by best fit",
-  "team_rule": "greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
+  "whole_text_search": "one extra semantic search on the whole project text (cut to 1,500 characters); its top 25 authors by summed relevance_score (plus ties) join the candidate pool",
+  "top_overall_rule": "reciprocal rank fusion (k=60) of the whole-text author ranking and each aspect's ranking of close people by fit; only people close on at least one aspect are listed; ties by summed close fit",
+  "rrf_k": 60,
+  "whole_text_pool": 25,
+  "team_rule": "start from the best-ranked person in top_overall who is eligible for the role; then greedy set cover: a person covers an aspect if among the 10 closest eligible people for it; add the person with the largest sum of fit on still-uncovered aspects until all are covered",
   "band_cutoffs": {
    "early_below_years": 8,
    "senior_from_years": 15
@@ -37,32 +40,34 @@
   "circles": "Louvain communities (networkx, seed 0) on joint papers in the fetched works; label = the aspect with the largest summed fit among members"
  },
  "stats": {
-  "searches": 5,
-  "papers_read": 1953,
-  "people_scored": 120,
+  "searches": 6,
+  "whole_text_papers": 50,
+  "papers_read": 2398,
+  "people_scored": 160,
   "cost_usd": 0.0,
-  "seconds": 21.5,
+  "seconds": 3.6,
   "openalex_date": "2026-12-12",
   "from_cache": true,
   "network_calls": 0,
-  "cache_hits": 68,
+  "cache_hits": 1089,
   "openalex_budget_left_usd": null,
   "papers_embedded_now": 0,
   "llm_calls": 0,
-  "llm_cache_hits": 7,
+  "llm_cache_hits": 9,
   "timing": {
-   "aspects": 3.5,
-   "search_done_at": 19.0,
-   "embedding_only": 0.09,
-   "search_works_embed": 15.54,
+   "aspects": 0.22,
+   "search_done_at": 2.51,
+   "embedding_only": 0.05,
+   "search_works_embed": 2.51,
    "score": 0.02,
-   "entities": 0.38,
-   "seniority": 0.08,
-   "network": 2.0,
+   "entities": 0.16,
+   "seniority": 0.06,
+   "network": 0.61,
    "why_wait": 0.0
   },
   "llm_answers_by_backend": {
-   "claude-cli": 7
+   "claude-cli": 1,
+   "openrouter": 8
   }
  },
  "aspects": [
@@ -71,18 +76,18 @@
    "label": "Clinical Documentation AI",
    "query": "We examine the use of generative AI and large language models to draft clinical documentation, such as nursing shift handover notes, from electronic health record data in hospital settings.",
    "papers_found": 50,
-   "n_close": 27,
+   "n_close": 56,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2022-2026; their top 24 authors scored on their own 2022-2026 papers; 27 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2022-2026; their top 24 authors scored on their own 2022-2026 papers; 56 close (fit >= 0.4)"
   },
   {
    "id": "a2",
    "label": "Algorithm Aversion",
    "query": "This study investigates algorithm aversion and automation bias, explaining when users accept, modify or reject algorithmic recommendations and how trust in automated systems evolves with experience.",
    "papers_found": 50,
-   "n_close": 27,
+   "n_close": 32,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2022-2026; their top 24 authors scored on their own 2022-2026 papers; 27 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2022-2026; their top 24 authors scored on their own 2022-2026 papers; 32 close (fit >= 0.4)"
   },
   {
    "id": "a3",
@@ -98,18 +103,18 @@
    "label": "Patient Handover Safety",
    "query": "This study examines nursing shift handover quality, documentation burden and handover errors as determinants of patient safety on hospital wards.",
    "papers_found": 50,
-   "n_close": 23,
+   "n_close": 30,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2022-2026; their top 24 authors scored on their own 2022-2026 papers; 23 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2022-2026; their top 24 authors scored on their own 2022-2026 papers; 30 close (fit >= 0.4)"
   },
   {
    "id": "a5",
    "label": "Nursing Professional Identity",
    "query": "Drawing on qualitative interviews, we explore how new technologies reshape nurses' workload, work practices and sense of professional identity.",
    "papers_found": 50,
-   "n_close": 11,
+   "n_close": 13,
    "thin": false,
-   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2022-2026; their top 24 authors scored on their own 2022-2026 papers; 11 close (fit >= 0.4)"
+   "searched": "OpenAlex semantic search on the text above, 50 closest works, 2022-2026; their top 24 authors scored on their own 2022-2026 papers; 13 close (fit >= 0.4)"
   }
  ],
  "people": [
@@ -136,9 +141,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 17,
    "conflict": null,
-   "why": "Runs judge–advisor experiments linking individual comfort with uncertainty to acceptance of algorithmic versus human advice.",
+   "why": "Runs preregistered judge–advisor experiments linking individual comfort with uncertainty to acceptance of algorithmic versus human advice.",
    "evidence": [
     {
      "aspect": "a2",
@@ -168,7 +173,8 @@
      "sim": 0.847
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5025837224",
@@ -193,7 +199,7 @@
     "orcid_title": "Assistant Teaching Professor",
     "note": null
    },
-   "circle": 13,
+   "circle": 17,
    "conflict": null,
    "why": "Runs preregistered judge-advisor experiments on how comfort with uncertainty shapes acceptance of algorithmic versus human advice.",
    "evidence": [
@@ -225,7 +231,8 @@
      "sim": 0.847
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5062746868",
@@ -252,7 +259,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 13,
+   "circle": 17,
    "conflict": null,
    "why": "Runs preregistered judge-advisor experiments on how uncertainty beliefs shape acceptance of algorithmic versus human advice.",
    "evidence": [
@@ -284,7 +291,8 @@
      "sim": 0.858
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5093275966",
@@ -311,9 +319,9 @@
     "orcid_title": null,
     "note": "no papers 2024-2026"
    },
-   "circle": 19,
+   "circle": 23,
    "conflict": null,
-   "why": "Reviews educational interventions for improving nursing shift handovers through a systematic review.",
+   "why": "Systematically reviews educational interventions aimed at improving nursing shift handovers.",
    "evidence": [
     {
      "aspect": "a4",
@@ -325,7 +333,8 @@
      "sim": 0.858
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5104689375",
@@ -350,9 +359,9 @@
     "orcid_title": "Senior Research Fellow",
     "note": null
    },
-   "circle": 20,
+   "circle": 24,
    "conflict": null,
-   "why": "Runs online experiments on preferences for algorithmic versus human decision makers and human oversight of automated decisions.",
+   "why": "Runs online experiments on preferences for algorithmic versus human decision makers, including human oversight and redistributive decisions.",
    "evidence": [
     {
      "aspect": "a2",
@@ -374,21 +383,22 @@
     },
     {
      "aspect": "a2",
-     "work_id": "W4391678298",
-     "title": "Putting a human in the loop: Increasing uptake, but decreasing accuracy of automated decision-making",
-     "year": 2024,
-     "venue": "PLoS ONE",
-     "doi": "https://doi.org/10.1371/journal.pone.0298037",
-     "sim": 0.803
+     "work_id": "W4281256336",
+     "title": "We and It: An interdisciplinary review of the experimental evidence on how humans interact with machines",
+     "year": 2022,
+     "venue": "Journal of Behavioral and Experimental Economics",
+     "doi": "https://doi.org/10.1016/j.socec.2022.101897",
+     "sim": 0.757
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5098910558",
    "name": "Wrick Talukdar",
    "orcid": "0009-0008-2028-4342",
-   "institution": "Amazon (United States)",
+   "institution": "Institute of Electrical and Electronics Engineers",
    "openalex_url": "https://openalex.org/A5098910558",
    "fit": {
     "a1": 0.899
@@ -407,9 +417,9 @@
     "orcid_title": "Senior Architect AI/ML & Leader",
     "note": null
    },
-   "circle": 21,
+   "circle": 25,
    "conflict": null,
-   "why": "Applies generative AI and synthetic data to clinical note generation and tests multimodal LLM document data extraction.",
+   "why": "Applies generative AI to clinical note generation and synthetic transcripts, and tests multimodal LLM extraction from skewed documents.",
    "evidence": [
     {
      "aspect": "a1",
@@ -439,7 +449,8 @@
      "sim": 0.728
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5101381944",
@@ -464,9 +475,9 @@
     "orcid_title": "Sr. AI Specialist Solutions Architect",
     "note": null
    },
-   "circle": 21,
+   "circle": 25,
    "conflict": null,
-   "why": "Applies generative AI and multimodal LLMs to clinical note generation, synthetic clinical transcripts, and document data extraction.",
+   "why": "Applies generative AI to clinical note generation and synthetic transcripts, and tests multimodal LLM extraction from skewed documents.",
    "evidence": [
     {
      "aspect": "a1",
@@ -496,7 +507,57 @@
      "sim": 0.728
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5019645503",
+   "name": "Minsul Park",
+   "orcid": "0009-0007-8882-5646",
+   "institution": "Catholic University of Korea",
+   "openalex_url": "https://openalex.org/A5019645503",
+   "fit": {
+    "a1": 0.892
+   },
+   "fit_best": 0.892,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 2,
+    "recent_papers": 2,
+    "last_author_share": 0.5,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 2 paper(s) in 2011-2015, then none until 2024; career counted from 2024"
+   },
+   "circle": 2,
+   "conflict": null,
+   "why": "Develops and evaluates generative AI that recommends nursing diagnoses and documentation, trained on virtual patient electronic nursing records.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400955192",
+     "title": "Development of a Nursing Diagnosis/Record Generative AI System Based on Virtual Patient Data",
+     "year": 2024,
+     "venue": "Studies in health technology and informatics",
+     "doi": "https://doi.org/10.3233/shti240275",
+     "sim": 0.866
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4410188138",
+     "title": "Generative AI-Based Nursing Diagnosis and Documentation Recommendation Using Virtual Patient Electronic Nursing Record Data",
+     "year": 2025,
+     "venue": "Healthcare Informatics Research",
+     "doi": "https://doi.org/10.4258/hir.2025.31.2.156",
+     "sim": 0.831
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 2
   },
   {
    "id": "A5084064645",
@@ -521,9 +582,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 14,
+   "circle": 18,
    "conflict": null,
-   "why": "Evaluates nurse patient handover practices, interventions, and student handover training using descriptive and quasi-experimental designs.",
+   "why": "Evaluates nurse patient handover practices, handover interventions, and student handover training using descriptive and quasi-experimental designs.",
    "evidence": [
     {
      "aspect": "a4",
@@ -553,7 +614,8 @@
      "sim": 0.777
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5039227022",
@@ -578,9 +640,9 @@
     "orcid_title": "Associate Professor",
     "note": "possible merged profile: 2 paper(s) in 2001-2008, then none until 2015; career counted from 2015"
    },
-   "circle": 1,
+   "circle": 4,
    "conflict": null,
-   "why": "Develops econometric estimators for staggered rollout designs and identification results for difference-in-differences with continuous treatments.",
+   "why": "Develops estimators and identification results for staggered-rollout and continuous-treatment difference-in-differences and event-study designs.",
    "evidence": [
     {
      "aspect": "a3",
@@ -602,15 +664,74 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W3186938411",
-     "title": "Difference-in-Differences with a Continuous Treatment",
-     "year": 2026,
-     "venue": "American Economic Review",
-     "doi": "https://doi.org/10.1257/aer.20240137",
-     "sim": 0.795
+     "work_id": "W4398755711",
+     "title": "Event Studies with a Continuous Treatment",
+     "year": 2024,
+     "venue": "AEA Papers and Proceedings",
+     "doi": "https://doi.org/10.1257/pandp.20241047",
+     "sim": 0.793
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5080445565",
+   "name": "Maria Hägglund",
+   "orcid": "0000-0002-6839-3651",
+   "institution": "Uppsala University",
+   "openalex_url": "https://openalex.org/A5080445565",
+   "fit": {
+    "a1": 0.825
+   },
+   "fit_best": 0.825,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2003,
+    "career_years": 23,
+    "recent_papers": 63,
+    "last_author_share": 0.39,
+    "supervises": 2,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "why": "Reviews and surveys clinicians on generative AI and ambient AI scribes for clinical documentation in practice.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7202358410",
+     "title": "Adoption of Generative Artificial Intelligence in Clinical Practice: An Online Survey of Physicians and Nurses in Sweden",
+     "year": 2026,
+     "venue": "SSRN Electronic Journal",
+     "doi": "https://doi.org/10.2139/ssrn.7270443",
+     "sim": 0.846
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7148294119",
+     "title": "Use of ambient AI scribe in physicians’ clinical documentation: a protocol for a systematic review on effectiveness, efficiency, and satisfaction",
+     "year": 2026,
+     "venue": "BMJ Open",
+     "doi": "https://doi.org/10.1136/bmjopen-2025-115562",
+     "sim": 0.837
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7248810353",
+     "title": "Health Care Professionals’ Experiences and Opinions about GenAI and Ambient Scribes in Clinical Documentation: A Scoping Review (Preprint)",
+     "year": 2026,
+     "venue": null,
+     "doi": "https://doi.org/10.2196/preprints.117832",
+     "sim": 0.811
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5108155185",
@@ -635,9 +756,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 2,
+   "circle": 1,
    "conflict": "same institution as a submitting author (University of California, San Francisco)",
-   "why": "Examines clinical deployment of LLM tools, including AI-generated discharge summaries and draft patient message replies, via health-system surveys.",
+   "why": "Studies deployment of large language models in health care, including AI-generated discharge summaries and draft replies to patient messages.",
    "evidence": [
     {
      "aspect": "a1",
@@ -667,13 +788,14 @@
      "sim": 0.798
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5061755779",
    "name": "Jann Spiess",
    "orcid": "0000-0002-4120-8241",
-   "institution": "University of Glasgow",
+   "institution": "Stanford University",
    "openalex_url": "https://openalex.org/A5061755779",
    "fit": {
     "a2": 0.808,
@@ -694,9 +816,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 4,
    "conflict": null,
-   "why": "Designs algorithmic recommendations for human-AI complementarity, tests them in online hiring experiments, and develops staggered difference-in-differences estimators.",
+   "why": "Designs algorithmic recommendations for human-AI complementarity, tests compliance in online hiring experiments, and develops robust staggered difference-in-differences estimators.",
    "evidence": [
     {
      "aspect": "a2",
@@ -726,7 +848,48 @@
      "sim": 0.825
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5162031649",
+   "name": "Hyeonsil Jeong",
+   "orcid": "0009-0004-1032-8226",
+   "institution": null,
+   "openalex_url": "https://openalex.org/A5162031649",
+   "fit": {
+    "a1": 0.806
+   },
+   "fit_best": 0.806,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2025,
+    "career_years": 1,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "CTO",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "why": "Compares generative AI nursing diagnosis and documentation recommendations with traditional methods, using virtual patient nursing records and nurse participants.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4410188138",
+     "title": "Generative AI-Based Nursing Diagnosis and Documentation Recommendation Using Virtual Patient Electronic Nursing Record Data",
+     "year": 2025,
+     "venue": "Healthcare Informatics Research",
+     "doi": "https://doi.org/10.4258/hir.2025.31.2.156",
+     "sim": 0.831
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 10
   },
   {
    "id": "A5048937462",
@@ -755,9 +918,9 @@
     "orcid_title": "Professor",
     "note": null
    },
-   "circle": 2,
+   "circle": 9,
    "conflict": "co-author of a submitting author (1 joint paper, latest 2024)",
-   "why": "Studies nursing documentation burden, EHR usability after implementation, and LLM documentation tools' effects on clinical reasoning.",
+   "why": "Studies nursing documentation burden, EHR usability, and how AI documentation tools affect clinical reasoning, using reviews and pre-post surveys.",
    "evidence": [
     {
      "aspect": "a1",
@@ -787,7 +950,8 @@
      "sim": 0.747
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5056345553",
@@ -812,9 +976,9 @@
     "orcid_title": "PhD Candidate",
     "note": null
    },
-   "circle": 20,
+   "circle": 24,
    "conflict": null,
-   "why": "Runs online experiments on algorithm aversion and how human oversight affects uptake and accuracy of automated decisions.",
+   "why": "Runs online experiments on algorithm aversion and human oversight of automated decisions, and reviews experimental human-machine interaction evidence.",
    "evidence": [
     {
      "aspect": "a2",
@@ -827,24 +991,85 @@
     },
     {
      "aspect": "a2",
-     "work_id": "W4391678298",
-     "title": "Putting a human in the loop: Increasing uptake, but decreasing accuracy of automated decision-making",
-     "year": 2024,
-     "venue": "PLoS ONE",
-     "doi": "https://doi.org/10.1371/journal.pone.0298037",
-     "sim": 0.803
-    },
-    {
-     "aspect": "a2",
      "work_id": "W4281256336",
      "title": "We and It: An interdisciplinary review of the experimental evidence on how humans interact with machines",
      "year": 2022,
      "venue": "Journal of Behavioral and Experimental Economics",
      "doi": "https://doi.org/10.1016/j.socec.2022.101897",
      "sim": 0.757
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4408441076",
+     "title": "Intellectual property and time: a behavioral example",
+     "year": 2025,
+     "venue": "Edward Elgar Publishing eBooks",
+     "doi": "https://doi.org/10.4337/9781035316762.00023",
+     "sim": 0.72
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5047828204",
+   "name": "Batia Mishan Wiesenfeld",
+   "orcid": "0000-0002-6854-1976",
+   "institution": "New York University",
+   "openalex_url": "https://openalex.org/A5047828204",
+   "fit": {
+    "a1": 0.8,
+    "a2": 0.457
+   },
+   "fit_best": 0.8,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1993,
+    "career_years": 33,
+    "recent_papers": 35,
+    "last_author_share": 0.36,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": "Evaluates generative AI tools in healthcare, including emergency handoff summaries and draft patient-message replies, using accuracy assessments and surveys.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4413113600",
+     "title": "Generative Artificial Intelligence Summaries to Facilitate Emergency Department Handoff",
+     "year": 2025,
+     "venue": "Applied Clinical Informatics",
+     "doi": "https://doi.org/10.1055/a-2681-5008",
+     "sim": 0.853
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7168156638",
+     "title": "Experimentalist Intensification Governance: Managing Worker Negative Consequences Associated with Generative AI Experimentalist Work",
+     "year": 2026,
+     "venue": "SSRN Electronic Journal",
+     "doi": "https://doi.org/10.2139/ssrn.7088100",
+     "sim": 0.749
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7248828210",
+     "title": "Health system experiences with using artificial intelligence-generated draft replies to patient messages",
+     "year": 2026,
+     "venue": "Journal of the American Medical Informatics Association",
+     "doi": "https://doi.org/10.1093/jamia/ocag209",
+     "sim": 0.811
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 6
   },
   {
    "id": "A5121813467",
@@ -869,9 +1094,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 4,
    "conflict": null,
-   "why": "Develops econometric methods for staggered rollouts, parallel trends violations in difference-in-differences, and standard errors for complex designs.",
+   "why": "Develops econometric methods for staggered rollout designs, parallel trends violations and standard errors in complex quasi-experimental designs.",
    "evidence": [
     {
      "aspect": "a3",
@@ -901,7 +1126,88 @@
      "sim": 0.774
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5136566881",
+   "name": "Takuto Imura",
+   "orcid": null,
+   "institution": "Soseikai General Hospital",
+   "openalex_url": "https://openalex.org/A5136566881",
+   "fit": {
+    "a1": 0.796
+   },
+   "fit_best": 0.796,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2026,
+    "career_years": 0,
+    "recent_papers": 1,
+    "last_author_share": 1.0,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 26,
+   "conflict": null,
+   "why": "Evaluates generative AI-assisted rehabilitation discharge summary writing in a Japanese hospital, measuring documentation efficiency, usability, and hallucinations.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7161805709",
+     "title": "Implementation of an AI-Assisted Workflow for Rehabilitation Discharge Summary Creation: Evaluation of Documentation Efficiency, Usability, and Hallucinations in a 290-Bed General Hospital in Japan",
+     "year": 2026,
+     "venue": "Cureus",
+     "doi": "https://doi.org/10.7759/cureus.109247",
+     "sim": 0.829
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 8
+  },
+  {
+   "id": "A5136591078",
+   "name": "Masaji Nakano",
+   "orcid": null,
+   "institution": "Soseikai General Hospital",
+   "openalex_url": "https://openalex.org/A5136591078",
+   "fit": {
+    "a1": 0.796
+   },
+   "fit_best": 0.796,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2026,
+    "career_years": 0,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 26,
+   "conflict": null,
+   "why": "Evaluates generative AI-assisted rehabilitation discharge summary writing in a Japanese hospital, measuring documentation efficiency, usability, and hallucinations.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7161805709",
+     "title": "Implementation of an AI-Assisted Workflow for Rehabilitation Discharge Summary Creation: Evaluation of Documentation Efficiency, Usability, and Hallucinations in a 290-Bed General Hospital in Japan",
+     "year": 2026,
+     "venue": "Cureus",
+     "doi": "https://doi.org/10.7759/cureus.109247",
+     "sim": 0.829
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 8
   },
   {
    "id": "A5006565311",
@@ -926,9 +1232,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 15,
+   "circle": 19,
    "conflict": null,
-   "why": "Studies algorithm aversion and appreciation, testing anthropomorphic and explainable AI designs and AI advice in experiments.",
+   "why": "Studies algorithm aversion and appreciation in decision-making, including anthropomorphic and explainable AI recruiter designs and online experiments.",
    "evidence": [
     {
      "aspect": "a2",
@@ -958,7 +1264,246 @@
      "sim": 0.796
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5016497952",
+   "name": "Hongshin Ju",
+   "orcid": "0000-0002-4798-1323",
+   "institution": "Ewha Womans University",
+   "openalex_url": "https://openalex.org/A5016497952",
+   "fit": {
+    "a1": 0.792
+   },
+   "fit_best": 0.792,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2024,
+    "career_years": 2,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "why": "Builds generative AI and cloud-based electronic nursing record systems using virtual patient data for nursing documentation and student practice.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400955192",
+     "title": "Development of a Nursing Diagnosis/Record Generative AI System Based on Virtual Patient Data",
+     "year": 2024,
+     "venue": "Studies in health technology and informatics",
+     "doi": "https://doi.org/10.3233/shti240275",
+     "sim": 0.866
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4410188138",
+     "title": "Generative AI-Based Nursing Diagnosis and Documentation Recommendation Using Virtual Patient Electronic Nursing Record Data",
+     "year": 2025,
+     "venue": "Healthcare Informatics Research",
+     "doi": "https://doi.org/10.4258/hir.2025.31.2.156",
+     "sim": 0.831
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391224052",
+     "title": "Development of a Cloud-Based Electronic Nursing Record System (ENR) for Nursing Student Practice",
+     "year": 2024,
+     "venue": "Studies in health technology and informatics",
+     "doi": "https://doi.org/10.3233/shti231282",
+     "sim": 0.728
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 2
+  },
+  {
+   "id": "A5076013513",
+   "name": "Dongkyun Lee",
+   "orcid": "0000-0003-2734-6346",
+   "institution": "Ajou University",
+   "openalex_url": "https://openalex.org/A5076013513",
+   "fit": {
+    "a1": 0.792
+   },
+   "fit_best": 0.792,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2016,
+    "career_years": 10,
+    "recent_papers": 3,
+    "last_author_share": 0.67,
+    "supervises": 1,
+    "orcid_title": "CEO",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "why": "Builds generative AI and cloud-based electronic nursing record systems using virtual patient data, testing documentation time and accuracy with nurses.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400955192",
+     "title": "Development of a Nursing Diagnosis/Record Generative AI System Based on Virtual Patient Data",
+     "year": 2024,
+     "venue": "Studies in health technology and informatics",
+     "doi": "https://doi.org/10.3233/shti240275",
+     "sim": 0.866
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4410188138",
+     "title": "Generative AI-Based Nursing Diagnosis and Documentation Recommendation Using Virtual Patient Electronic Nursing Record Data",
+     "year": 2025,
+     "venue": "Healthcare Informatics Research",
+     "doi": "https://doi.org/10.4258/hir.2025.31.2.156",
+     "sim": 0.831
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4391224052",
+     "title": "Development of a Cloud-Based Electronic Nursing Record System (ENR) for Nursing Student Practice",
+     "year": 2024,
+     "venue": "Studies in health technology and informatics",
+     "doi": "https://doi.org/10.3233/shti231282",
+     "sim": 0.728
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 2
+  },
+  {
+   "id": "A5046065519",
+   "name": "Charlotte Blease",
+   "orcid": "0000-0002-0205-1165",
+   "institution": "Uppsala University",
+   "openalex_url": "https://openalex.org/A5046065519",
+   "fit": {
+    "a1": 0.789,
+    "a2": 0.403
+   },
+   "fit_best": 0.789,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 16,
+    "recent_papers": 101,
+    "last_author_share": 0.28,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7202358410",
+     "title": "Adoption of Generative Artificial Intelligence in Clinical Practice: An Online Survey of Physicians and Nurses in Sweden",
+     "year": 2026,
+     "venue": "SSRN Electronic Journal",
+     "doi": "https://doi.org/10.2139/ssrn.7270443",
+     "sim": 0.846
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7202165799",
+     "title": "AI as a wiser friend? Epistemic risk, companionship and the ethics of generative AI design",
+     "year": 2026,
+     "venue": "JME Practical Bioethics",
+     "doi": "https://doi.org/10.1136/jmepb-2026-000252",
+     "sim": 0.731
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7148294119",
+     "title": "Use of ambient AI scribe in physicians’ clinical documentation: a protocol for a systematic review on effectiveness, efficiency, and satisfaction",
+     "year": 2026,
+     "venue": "BMJ Open",
+     "doi": "https://doi.org/10.1136/bmjopen-2025-115562",
+     "sim": 0.837
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5053695863",
+   "name": "Sarah Collins Rossetti",
+   "orcid": "0000-0003-2632-8867",
+   "institution": "Columbia University Irving Medical Center",
+   "openalex_url": "https://openalex.org/A5053695863",
+   "fit": {
+    "a1": 0.774,
+    "a4": 0.52,
+    "a5": 0.529
+   },
+   "fit_best": 0.774,
+   "aspects_covered": [
+    "a1",
+    "a5",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 7,
+    "recent_papers": 51,
+    "last_author_share": 0.47,
+    "supervises": 9,
+    "orcid_title": "Assistant Professor of Biomedical Informatics and Nursing",
+    "note": null
+   },
+   "circle": 9,
+   "conflict": "co-author of a submitting author (1 joint paper, latest 2024)",
+   "why": "Surveys inpatient nurses on documentation burden and Ambient AI, and examines generative AI for clinicians' information needs.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7130916949",
+     "title": "Shifting Information Needs in Clinical Practice: The Evolving Role of Generative AI in Addressing Clinician Demands for Context-Specific Knowledge",
+     "year": 2025,
+     "venue": "PubMed Central",
+     "doi": null,
+     "sim": 0.849
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W7211948955",
+     "title": "Early insights into nurses’ perceptions, opportunities, and concerns regarding Ambient artificial intelligence in nursing practice",
+     "year": 2026,
+     "venue": "medRxiv",
+     "doi": "https://doi.org/10.64898/2026.09.02.26362036",
+     "sim": 0.772
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W7161054116",
+     "title": "Caring for the EHR Rather Than the Patient: Nurses’ Perception of Documentation Burden",
+     "year": 2026,
+     "venue": "CIN Computers Informatics Nursing",
+     "doi": "https://doi.org/10.1097/cin.0000000000001549",
+     "sim": 0.76
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 7
   },
   {
    "id": "A5088705597",
@@ -985,9 +1530,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 25,
+   "circle": 10,
    "conflict": null,
-   "why": "Builds large language model tools automating nursing handover documentation across Taiwanese hospitals and predicts emergency department mortality.",
+   "why": "Builds and deploys large language model tools for nursing handover documentation across hospitals, and models emergency department mortality with data balancing.",
    "evidence": [
     {
      "aspect": "a1",
@@ -1017,7 +1562,8 @@
      "sim": 0.674
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": 1
   },
   {
    "id": "A5128374282",
@@ -1044,9 +1590,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 26,
+   "circle": 31,
    "conflict": null,
-   "why": "Builds R packages for staggered difference-in-differences with nonlinear outcomes, regression discontinuity, and temporal drift in decision systems.",
+   "why": "Builds software packages for staggered difference-in-differences with nonlinear outcomes, network interference, and temporal drift in repeated decisions.",
    "evidence": [
     {
      "aspect": "a3",
@@ -1076,7 +1622,8 @@
      "sim": 0.835
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5075394650",
@@ -1101,9 +1648,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 12,
    "conflict": null,
-   "why": "Compares SBAR and a modified handover model on handover quality and nurse perception in emergency departments quasi-experimentally.",
+   "why": "Compares the SBAR method with a modified handover model on handover quality in an emergency department quasi-experiment.",
    "evidence": [
     {
      "aspect": "a4",
@@ -1115,7 +1662,8 @@
      "sim": 0.82
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5106711726",
@@ -1140,9 +1688,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 12,
    "conflict": null,
-   "why": "Compares SBAR and a modified handover model on nursing handover quality in emergency departments using a quasi-experimental design.",
+   "why": "Compares SBAR and a modified handover model on emergency department nursing handover quality using a quasi-experimental design.",
    "evidence": [
     {
      "aspect": "a4",
@@ -1154,7 +1702,182 @@
      "sim": 0.82
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5102864317",
+   "name": "William Robert Small",
+   "orcid": "0009-0007-3105-6495",
+   "institution": "NYU Langone Health",
+   "openalex_url": "https://openalex.org/A5102864317",
+   "fit": {
+    "a1": 0.756
+   },
+   "fit_best": 0.756,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2023,
+    "career_years": 3,
+    "recent_papers": 22,
+    "last_author_share": 0.04,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7119492650",
+     "title": "Enhancing the prediction of hospital discharge disposition with extraction-based language model classification",
+     "year": 2026,
+     "venue": "npj Health Systems",
+     "doi": "https://doi.org/10.1038/s44401-025-00059-8",
+     "sim": 0.829
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7248828210",
+     "title": "Health system experiences with using artificial intelligence-generated draft replies to patient messages",
+     "year": 2026,
+     "venue": "Journal of the American Medical Informatics Association",
+     "doi": "https://doi.org/10.1093/jamia/ocag209",
+     "sim": 0.811
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7164566809",
+     "title": "General-purpose large language models outperform specialized clinical AI tools on medical benchmarks",
+     "year": 2026,
+     "venue": "Nature Medicine",
+     "doi": "https://doi.org/10.1038/s41591-026-04431-5",
+     "sim": 0.806
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 17
+  },
+  {
+   "id": "A5020006174",
+   "name": "Hyeoneui Kim",
+   "orcid": "0000-0002-5931-7286",
+   "institution": "Seoul National University",
+   "openalex_url": "https://openalex.org/A5020006174",
+   "fit": {
+    "a1": 0.753
+   },
+   "fit_best": 0.753,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1997,
+    "career_years": 29,
+    "recent_papers": 18,
+    "last_author_share": 0.67,
+    "supervises": 9,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4410188138",
+     "title": "Generative AI-Based Nursing Diagnosis and Documentation Recommendation Using Virtual Patient Electronic Nursing Record Data",
+     "year": 2025,
+     "venue": "Healthcare Informatics Research",
+     "doi": "https://doi.org/10.4258/hir.2025.31.2.156",
+     "sim": 0.831
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394869009",
+     "title": "Evaluating the validity of the nursing statements algorithmically generated based on the International Classifications of Nursing Practice for respiratory nursing care using large language models",
+     "year": 2024,
+     "venue": "Journal of the American Medical Informatics Association",
+     "doi": "https://doi.org/10.1093/jamia/ocae070",
+     "sim": 0.822
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4409638320",
+     "title": "Evaluating the impact of explainable AI on clinicians’ decision-making: A study on ICU length of stay prediction",
+     "year": 2025,
+     "venue": "International Journal of Medical Informatics",
+     "doi": "https://doi.org/10.1016/j.ijmedinf.2025.105943",
+     "sim": 0.78
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 10
+  },
+  {
+   "id": "A5025932345",
+   "name": "Adam C. Szerencsy",
+   "orcid": "0000-0002-0066-4400",
+   "institution": "NYU Langone Health",
+   "openalex_url": "https://openalex.org/A5025932345",
+   "fit": {
+    "a1": 0.753
+   },
+   "fit_best": 0.753,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 9,
+    "recent_papers": 22,
+    "last_author_share": 0.13,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 2011, then none until 2017; career counted from 2017"
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401683575",
+     "title": "Development and evaluation of an artificial intelligence-based workflow for the prioritization of patient portal messages",
+     "year": 2024,
+     "venue": "JAMIA Open",
+     "doi": "https://doi.org/10.1093/jamiaopen/ooae078",
+     "sim": 0.823
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4413929525",
+     "title": "Artificial intelligence-generated encounter summaries: early insights from ambulatory clinicians at a large academic health system",
+     "year": 2025,
+     "venue": "JAMIA Open",
+     "doi": "https://doi.org/10.1093/jamiaopen/ooaf096",
+     "sim": 0.821
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7207713260",
+     "title": "Differences in tone of AI and care team responses to patient messages by patient demographics",
+     "year": 2026,
+     "venue": "npj Digital Medicine",
+     "doi": "https://doi.org/10.1038/s41746-026-03185-1",
+     "sim": 0.802
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 17
   },
   {
    "id": "A5067854880",
@@ -1179,9 +1902,9 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1990, then none until 2005; career counted from 2005"
    },
-   "circle": 19,
+   "circle": 23,
    "conflict": null,
-   "why": "Develops and evaluates handover and intentional rounding training for nursing students using reviews and repeated-measures designs.",
+   "why": "Develops and evaluates educational programs on shift handover and intentional rounding for nursing students, including a systematic review.",
    "evidence": [
     {
      "aspect": "a4",
@@ -1211,7 +1934,8 @@
      "sim": 0.696
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5104272006",
@@ -1236,7 +1960,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 16,
+   "circle": 20,
    "conflict": null,
    "why": "Studies how increasing user autonomy affects acceptance of recommendations.",
    "evidence": [
@@ -1250,7 +1974,8 @@
      "sim": 0.816
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5079303427",
@@ -1275,9 +2000,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 4,
    "conflict": null,
-   "why": "Develops econometric methods for staggered adoption, continuous-treatment difference-in-differences, and interactive fixed effects with non-parallel trends.",
+   "why": "Develops econometric methods for staggered adoption, continuous-treatment difference-in-differences, and interactive fixed effects with few time periods.",
    "evidence": [
     {
      "aspect": "a3",
@@ -1307,13 +2032,14 @@
      "sim": 0.795
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5059133002",
    "name": "Ghada Shalaby Khalaf Mahran",
    "orcid": "0000-0003-2526-9789",
-   "institution": "Al-Ahliyya Amman University",
+   "institution": "Princess Nourah bint Abdulrahman University",
    "openalex_url": "https://openalex.org/A5059133002",
    "fit": {
     "a4": 0.729
@@ -1332,9 +2058,9 @@
     "orcid_title": "professor",
     "note": null
    },
-   "circle": 27,
+   "circle": 32,
    "conflict": null,
-   "why": "Surveys nurses on bedside handover practices and barriers, and develops a Delphi-based bundle for safe intra-hospital transport.",
+   "why": "Surveys nurses on bedside handover perceptions and barriers across ICU, emergency and ward settings, and develops intra-hospital transport bundles via Delphi.",
    "evidence": [
     {
      "aspect": "a4",
@@ -1364,7 +2090,8 @@
      "sim": 0.736
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5018877807",
@@ -1389,9 +2116,9 @@
     "orcid_title": null,
     "note": "possible merged profile: 2 paper(s) in 2012-2013, then none until 2022; career counted from 2022"
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
-   "why": "Builds transformer and LLM methods to summarize EHR hospital courses and tests sentence-level provenance interfaces for verifying summaries.",
+   "why": null,
    "evidence": [
     {
      "aspect": "a1",
@@ -1421,7 +2148,8 @@
      "sim": 0.775
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5077639884",
@@ -1446,9 +2174,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 11,
    "conflict": null,
-   "why": "Studies human responses to algorithms on ridesharing and housing platforms using field data and algorithm updates as shocks.",
+   "why": "Studies how people respond to algorithms using field data from ridesharing, Zillow's Zestimate, and e-commerce platforms.",
    "evidence": [
     {
      "aspect": "a2",
@@ -1478,13 +2206,14 @@
      "sim": 0.715
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5013724223",
    "name": "Gerardo Patriotta",
    "orcid": "0000-0002-3933-7407",
-   "institution": "University of Warwick",
+   "institution": "University of Bath",
    "openalex_url": "https://openalex.org/A5013724223",
    "fit": {
     "a1": 0.418,
@@ -1507,9 +2236,9 @@
     "orcid_title": "Professor of Organisation Studies",
     "note": null
    },
-   "circle": 17,
+   "circle": 21,
    "conflict": null,
-   "why": "Studies trust in algorithms, professionals' sensemaking of AI in radiology, and hospital routine dynamics through ethnography.",
+   "why": "Studies trust in algorithms, radiologists' sensemaking of AI, and emotions in hospital diagnostic routines through reviews and ethnography.",
    "evidence": [
     {
      "aspect": "a2",
@@ -1539,7 +2268,8 @@
      "sim": 0.745
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5059954337",
@@ -1561,12 +2291,12 @@
     "recent_papers": 18,
     "last_author_share": 0.29,
     "supervises": 4,
-    "orcid_title": "Associate Professor of Research",
+    "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": "co-author of a submitting author (1 joint paper, latest 2022)",
-   "why": "Builds transformer and LLM methods to automate discharge summary hospital courses and emergency medicine handoff notes.",
+   "why": null,
    "evidence": [
     {
      "aspect": "a1",
@@ -1596,7 +2326,8 @@
      "sim": 0.763
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5011487358",
@@ -1621,9 +2352,9 @@
     "orcid_title": "Dekan (Dean)",
     "note": null
    },
-   "circle": 9,
+   "circle": 13,
    "conflict": null,
-   "why": "Reviews how digital technologies affect nurses' professional identity, power relations, and older adults aging in place.",
+   "why": "Reviews literature on how digital technologies affect nurses' professional identity, clinical power relations, and older adults aging in place.",
    "evidence": [
     {
      "aspect": "a5",
@@ -1653,7 +2384,66 @@
      "sim": 0.715
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5057184477",
+   "name": "Vincent J. Major",
+   "orcid": "0000-0003-2604-3458",
+   "institution": "NYU Langone Health",
+   "openalex_url": "https://openalex.org/A5057184477",
+   "fit": {
+    "a1": 0.7
+   },
+   "fit_best": 0.7,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 12,
+    "recent_papers": 20,
+    "last_author_share": 0.07,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4401683575",
+     "title": "Development and evaluation of an artificial intelligence-based workflow for the prioritization of patient portal messages",
+     "year": 2024,
+     "venue": "JAMIA Open",
+     "doi": "https://doi.org/10.1093/jamiaopen/ooae078",
+     "sim": 0.823
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400682759",
+     "title": "Large Language Model–Based Responses to Patients’ In-Basket Messages",
+     "year": 2024,
+     "venue": "JAMA Network Open",
+     "doi": "https://doi.org/10.1001/jamanetworkopen.2024.22399",
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400912966",
+     "title": "The First Generative AI Prompt-A-Thon in Healthcare: A Novel Approach to Workforce Engagement with a Private Instance of ChatGPT",
+     "year": 2024,
+     "venue": "PLOS Digital Health",
+     "doi": "https://doi.org/10.1371/journal.pdig.0000394",
+     "sim": 0.772
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 17
   },
   {
    "id": "A5087221064",
@@ -1678,9 +2468,9 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1987, then none until 1995; career counted from 1995"
    },
-   "circle": 10,
+   "circle": 14,
    "conflict": null,
-   "why": "Studies estimation and weighting of heterogeneous treatment effects in staggered difference-in-differences designs for repeated cross-sections.",
+   "why": "Develops difference-in-differences estimators for heterogeneous effects in repeated cross-sections and examines weighting when aggregating treatment effects.",
    "evidence": [
     {
      "aspect": "a3",
@@ -1710,7 +2500,8 @@
      "sim": 0.773
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5022229562",
@@ -1735,9 +2526,9 @@
     "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 11,
+   "circle": 15,
    "conflict": null,
-   "why": "Develops practical guidance and stacked estimators for difference-in-differences designs with staggered treatment adoption in public health.",
+   "why": "Develops difference-in-differences methods for staggered treatment adoption, including stacked designs and simulated power analyses for Medicaid expansion.",
    "evidence": [
     {
      "aspect": "a3",
@@ -1750,24 +2541,25 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4388647944",
-     "title": "Designing Difference in Difference Studies With Staggered Treatment Adoption: Key Concepts and Practical Guidelines",
-     "year": 2023,
-     "venue": "National Bureau of Economic Research",
-     "doi": "https://doi.org/10.3386/w31842",
-     "sim": 0.814
-    },
-    {
-     "aspect": "a3",
      "work_id": "W4391116639",
      "title": "Stacked Difference-in-Differences",
      "year": 2024,
      "venue": "National Bureau of Economic Research",
      "doi": "https://doi.org/10.3386/w32054",
      "sim": 0.744
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4288421076",
+     "title": "Simulated power analyses for observational studies: An application to the Affordable Care Act Medicaid expansion",
+     "year": 2022,
+     "venue": "Journal of Public Economics",
+     "doi": "https://doi.org/10.1016/j.jpubeco.2022.104713",
+     "sim": 0.732
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5086101478",
@@ -1792,9 +2584,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 15,
    "conflict": null,
-   "why": "Develops practical guidance and stacked estimators for staggered-adoption difference-in-differences designs, with public health examples and code.",
+   "why": "Develops stacked difference-in-differences methods and practical guidance for staggered designs, applying them to Medicare surgical care pricing.",
    "evidence": [
     {
      "aspect": "a3",
@@ -1807,24 +2599,25 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4388647944",
-     "title": "Designing Difference in Difference Studies With Staggered Treatment Adoption: Key Concepts and Practical Guidelines",
-     "year": 2023,
-     "venue": "National Bureau of Economic Research",
-     "doi": "https://doi.org/10.3386/w31842",
-     "sim": 0.814
-    },
-    {
-     "aspect": "a3",
      "work_id": "W4391116639",
      "title": "Stacked Difference-in-Differences",
      "year": 2024,
      "venue": "National Bureau of Economic Research",
      "doi": "https://doi.org/10.3386/w32054",
      "sim": 0.744
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W4396849311",
+     "title": "Pricing Innovation in Surgical Care Markets",
+     "year": 2024,
+     "venue": "National Bureau of Economic Research",
+     "doi": "https://doi.org/10.3386/w32439",
+     "sim": 0.711
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5101635984",
@@ -1849,7 +2642,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 11,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -1881,7 +2674,66 @@
      "sim": 0.69
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5058763572",
+   "name": "Mihyeon Seong",
+   "orcid": "0000-0001-7189-8215",
+   "institution": "Kaya University",
+   "openalex_url": "https://openalex.org/A5058763572",
+   "fit": {
+    "a1": 0.693
+   },
+   "fit_best": 0.693,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2017,
+    "career_years": 9,
+    "recent_papers": 6,
+    "last_author_share": 0.08,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "why": "Builds generative AI systems for nursing diagnosis and record documentation using virtual patient data, and studies hemodialysis nurses' decision-making.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4400955192",
+     "title": "Development of a Nursing Diagnosis/Record Generative AI System Based on Virtual Patient Data",
+     "year": 2024,
+     "venue": "Studies in health technology and informatics",
+     "doi": "https://doi.org/10.3233/shti240275",
+     "sim": 0.866
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4410188138",
+     "title": "Generative AI-Based Nursing Diagnosis and Documentation Recommendation Using Virtual Patient Electronic Nursing Record Data",
+     "year": 2025,
+     "venue": "Healthcare Informatics Research",
+     "doi": "https://doi.org/10.4258/hir.2025.31.2.156",
+     "sim": 0.831
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4394617342",
+     "title": "Influences of Nursing Professionalism, Empathy, and Clinical Decision-Making Ability on Shared Decision-Making Awareness among Hemodialysis Nurses",
+     "year": 2024,
+     "venue": "Journal of Nursing Management",
+     "doi": "https://doi.org/10.1155/2024/2518065",
+     "sim": 0.604
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 2
   },
   {
    "id": "A5039252960",
@@ -1906,7 +2758,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 15,
+   "circle": 19,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -1938,7 +2790,8 @@
      "sim": 0.758
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5064289654",
@@ -1963,7 +2816,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 15,
+   "circle": 19,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -1995,7 +2848,8 @@
      "sim": 0.757
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5084771969",
@@ -2020,9 +2874,9 @@
     "orcid_title": "University Distinguished Professor",
     "note": null
    },
-   "circle": 10,
+   "circle": 14,
    "conflict": null,
-   "why": "Develops difference-in-differences estimators for staggered interventions with heterogeneous effects in repeated cross-section and panel data.",
+   "why": "Develops difference-in-differences estimators for staggered interventions with heterogeneous effects, repeated cross-sections, and panel data transformations.",
    "evidence": [
     {
      "aspect": "a3",
@@ -2052,7 +2906,8 @@
      "sim": 0.788
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5011743846",
@@ -2077,9 +2932,9 @@
     "orcid_title": "Research Associate",
     "note": null
    },
-   "circle": 9,
+   "circle": 13,
    "conflict": null,
-   "why": "Reviews how digital technologies affect nurses' professional identity and power, and theories behind healthcare virtual reality.",
+   "why": "Reviews literature on digital technology's effects on nurses' professional identity and power, and theoretical foundations of healthcare virtual reality.",
    "evidence": [
     {
      "aspect": "a5",
@@ -2109,7 +2964,8 @@
      "sim": 0.685
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5073381241",
@@ -2134,9 +2990,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 9,
+   "circle": 13,
    "conflict": null,
-   "why": "Reviews literature on how digital technologies affect nurses' professional identity, power relations, and virtual reality in health care.",
+   "why": "Reviews literature on how digital technologies affect nurses' professional identity and power relations, and on theoretical foundations of healthcare VR.",
    "evidence": [
     {
      "aspect": "a5",
@@ -2166,7 +3022,8 @@
      "sim": 0.685
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5011349649",
@@ -2188,12 +3045,12 @@
     "recent_papers": 39,
     "last_author_share": 0.1,
     "supervises": 4,
-    "orcid_title": "Senior Scientist",
+    "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
-   "why": "Builds shared tasks and language models extracting medical orders and nurse observations from clinical speech transcripts.",
+   "why": null,
    "evidence": [
     {
      "aspect": "a1",
@@ -2223,7 +3080,8 @@
      "sim": 0.79
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5018662278",
@@ -2248,9 +3106,9 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 1984, then none until 1991; career counted from 1991"
    },
-   "circle": 2,
+   "circle": 8,
    "conflict": "co-author of a submitting author (1 joint paper, latest 2022)",
-   "why": "Writes on data logging, memory and sharing in health AI, and surveys patients and families on generative AI in rare diseases.",
+   "why": null,
    "evidence": [
     {
      "aspect": "a1",
@@ -2280,7 +3138,8 @@
      "sim": 0.766
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5043376121",
@@ -2305,9 +3164,9 @@
     "orcid_title": "Assistant Professor",
     "note": "ORCID title 'Assistant Professor' does not fit a senior band; the profile may merge two people"
    },
-   "circle": 1,
+   "circle": 4,
    "conflict": null,
-   "why": "Develops estimators for staggered difference-in-differences, spillover experiment designs, and design-based regression specifications with heterogeneous causal effects.",
+   "why": "Develops robust imputation estimators for staggered difference-in-differences and designs experiments for estimating spillover effects.",
    "evidence": [
     {
      "aspect": "a3",
@@ -2337,7 +3196,8 @@
      "sim": 0.747
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5035296344",
@@ -2362,7 +3222,7 @@
     "orcid_title": null,
     "note": "no papers 2024-2026"
    },
-   "circle": 8,
+   "circle": 11,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -2385,7 +3245,8 @@
      "sim": 0.66
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5041641409",
@@ -2410,7 +3271,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 18,
+   "circle": 22,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -2442,7 +3303,110 @@
      "sim": 0.75
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5121319980",
+   "name": "Devin M. Mann",
+   "orcid": "0000-0002-2099-0852",
+   "institution": "New York University",
+   "openalex_url": "https://openalex.org/A5121319980",
+   "fit": {
+    "a1": 0.664,
+    "a5": 0.404
+   },
+   "fit_best": 0.664,
+   "aspects_covered": [
+    "a1",
+    "a5"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2014,
+    "career_years": 12,
+    "recent_papers": 36,
+    "last_author_share": 0.26,
+    "supervises": 5,
+    "orcid_title": "Interim Member of the Faculty of Population Health",
+    "note": null
+   },
+   "circle": 1,
+   "conflict": "co-author of a submitting author (1 joint paper, latest 2026)",
+   "why": "Studies health-care technology adoption through surveys, qualitative interviews and multisite cohorts on AI scribes, AI draft replies and remote monitoring.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7248828210",
+     "title": "Health system experiences with using artificial intelligence-generated draft replies to patient messages",
+     "year": 2026,
+     "venue": "Journal of the American Medical Informatics Association",
+     "doi": "https://doi.org/10.1093/jamia/ocag209",
+     "sim": 0.811
+    },
+    {
+     "aspect": "a5",
+     "work_id": "W4410538128",
+     "title": "A Qualitative Analysis of Remote Patient Monitoring: How a Paradox Mindset Can Support Balancing Emotional Tensions in the Design of Healthcare Technologies",
+     "year": 2025,
+     "venue": "Proceedings of the ACM on Human-Computer Interaction",
+     "doi": "https://doi.org/10.1145/3710922",
+     "sim": 0.752
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7146936748",
+     "title": "Changes in Clinician Time Expenditure and Visit Quantity With Adoption of Artificial Intelligence–Powered Scribes: A Multisite Study",
+     "year": 2026,
+     "venue": "JAMA",
+     "doi": "https://doi.org/10.1001/jama.2026.2253",
+     "sim": 0.785
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 17
+  },
+  {
+   "id": "A5126904927",
+   "name": "Mai-Szu Wu",
+   "orcid": "0000-0002-5110-0568",
+   "institution": "Taipei Medical University-Shuang Ho Hospital",
+   "openalex_url": "https://openalex.org/A5126904927",
+   "fit": {
+    "a1": 0.664,
+    "a4": 0.453
+   },
+   "fit_best": 0.664,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2026,
+    "career_years": 0,
+    "recent_papers": 1,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": "President",
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "why": "Develops and implements a large language model to streamline nursing handover documentation across multiple hospitals in Taiwan.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7131629535",
+     "title": "Integrating a Large Language Model to Streamline Nursing Handover Documentation Across Multiple Hospitals in Taiwan: Development and Implementation Study",
+     "year": 2026,
+     "venue": "Journal of Medical Internet Research",
+     "doi": "https://doi.org/10.2196/81604",
+     "sim": 0.796
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 13
   },
   {
    "id": "A5089009363",
@@ -2467,9 +3431,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
-   "why": "Builds summarization models and datasets for generating clinical notes from doctor-patient conversations and speech transcripts.",
+   "why": null,
    "evidence": [
     {
      "aspect": "a1",
@@ -2499,13 +3463,74 @@
      "sim": 0.79
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5007172071",
+   "name": "Oded Nov",
+   "orcid": "0000-0001-6410-2995",
+   "institution": "New York University",
+   "openalex_url": "https://openalex.org/A5007172071",
+   "fit": {
+    "a1": 0.614,
+    "a2": 0.659
+   },
+   "fit_best": 0.659,
+   "aspects_covered": [
+    "a2",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 22,
+    "recent_papers": 33,
+    "last_author_share": 0.5,
+    "supervises": 5,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": "Studies reliance on AI advice through surveys and online experiments, including disclaimers, usage limits, and LLM-drafted patient message replies.",
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W7248869758",
+     "title": "AI Usage Limits and Token Anxiety: The Effects of Resource Visibility on Model Selection, Prompting, and Trust in AI Recommendations",
+     "year": 2026,
+     "venue": "arXiv",
+     "doi": "https://doi.org/10.48550/arxiv.2612.11559",
+     "sim": 0.809
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400682759",
+     "title": "Large Language Model–Based Responses to Patients’ In-Basket Messages",
+     "year": 2024,
+     "venue": "JAMA Network Open",
+     "doi": "https://doi.org/10.1001/jamanetworkopen.2024.22399",
+     "sim": 0.796
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7247805346",
+     "title": "\"This AI Can Make Mistakes\": How Disclaimer Wording Affects Reliance on a Biased AI",
+     "year": 2026,
+     "venue": "arXiv",
+     "doi": "https://doi.org/10.48550/arxiv.2612.07938",
+     "sim": 0.791
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 17
   },
   {
    "id": "A5039002655",
    "name": "Betül Tosun",
    "orcid": "0000-0002-4505-5887",
-   "institution": "Kahramanmaraş Sütçü İmam University",
+   "institution": "Hacettepe University",
    "openalex_url": "https://openalex.org/A5039002655",
    "fit": {
     "a4": 0.654
@@ -2524,9 +3549,9 @@
     "orcid_title": "Professor",
     "note": null
    },
-   "circle": 14,
+   "circle": 18,
    "conflict": null,
-   "why": "Evaluates nursing patient handover interventions through quasi-experimental study and validates a Turkish handover quality scale.",
+   "why": "Evaluates nursing patient handover interventions with quasi-experimental designs and validates a Turkish handoff quality scale.",
    "evidence": [
     {
      "aspect": "a4",
@@ -2556,7 +3581,8 @@
      "sim": 0.709
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5070116931",
@@ -2581,9 +3607,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 7,
    "conflict": null,
-   "why": "Evaluates electronic nursing handover systems and health information system use in ICUs and wards using quasi-experimental and cross-sectional designs.",
+   "why": "Evaluates electronic nursing handover systems' effects on handover performance and patient safety in ICUs and general wards.",
    "evidence": [
     {
      "aspect": "a4",
@@ -2613,7 +3639,8 @@
      "sim": 0.696
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5027015945",
@@ -2638,7 +3665,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -2670,7 +3697,8 @@
      "sim": 0.78
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5036450106",
@@ -2695,7 +3723,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 3 paper(s) in 1990-1997, then none until 2003; career counted from 2003"
    },
-   "circle": 9,
+   "circle": 13,
    "conflict": null,
    "why": "Reviews literature on how digital technology use in clinical nursing affects nurses' professional identity and power relations.",
    "evidence": [
@@ -2727,7 +3755,8 @@
      "sim": 0.641
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5089437330",
@@ -2752,7 +3781,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -2784,13 +3813,14 @@
      "sim": 0.736
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5042746859",
    "name": "Francesca Cabiddu",
    "orcid": "0000-0002-2880-5009",
-   "institution": "Corvinus University of Budapest",
+   "institution": "University of Cagliari",
    "openalex_url": "https://openalex.org/A5042746859",
    "fit": {
     "a2": 0.639
@@ -2809,7 +3839,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 21,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -2841,7 +3871,66 @@
      "sim": 0.693
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5058503259",
+   "name": "Soumik Mandal",
+   "orcid": "0000-0003-3602-703X",
+   "institution": "NYU Langone Health",
+   "openalex_url": "https://openalex.org/A5058503259",
+   "fit": {
+    "a1": 0.632
+   },
+   "fit_best": 0.632,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2010,
+    "career_years": 16,
+    "recent_papers": 9,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7207713260",
+     "title": "Differences in tone of AI and care team responses to patient messages by patient demographics",
+     "year": 2026,
+     "venue": "npj Digital Medicine",
+     "doi": "https://doi.org/10.1038/s41746-026-03185-1",
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4400682759",
+     "title": "Large Language Model–Based Responses to Patients’ In-Basket Messages",
+     "year": 2024,
+     "venue": "JAMA Network Open",
+     "doi": "https://doi.org/10.1001/jamanetworkopen.2024.22399",
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4414748237",
+     "title": "Utilization of Generative AI-drafted Responses for Managing Patient-Provider Communication",
+     "year": 2025,
+     "venue": "npj Digital Medicine",
+     "doi": "https://doi.org/10.1038/s41746-025-01972-w",
+     "sim": 0.742
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 17
   },
   {
    "id": "A5026389969",
@@ -2866,7 +3955,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 16,
+   "circle": 20,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -2898,7 +3987,8 @@
      "sim": 0.73
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5004569519",
@@ -2923,9 +4013,9 @@
     "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 12,
+   "circle": 16,
    "conflict": null,
-   "why": null,
+   "why": "Explores qualitatively how newly qualified Canadian nurses and nursing students prepare for and practice in digitally enabled workplaces.",
    "evidence": [
     {
      "aspect": "a5",
@@ -2955,7 +4045,8 @@
      "sim": 0.767
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5038257773",
@@ -2982,9 +4073,9 @@
     "orcid_title": "Associate Professor",
     "note": null
    },
-   "circle": 12,
+   "circle": 16,
    "conflict": null,
-   "why": "Studies newly qualified nurses' practice in digitally enabled workplaces through qualitative interviews, and discusses AI in the nursing profession.",
+   "why": "Studies newly qualified nurses' practice in digitally enabled workplaces through qualitative interviews with managers, preceptors, and educators.",
    "evidence": [
     {
      "aspect": "a5",
@@ -3014,7 +4105,8 @@
      "sim": 0.775
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5049715404",
@@ -3041,9 +4133,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 16,
    "conflict": null,
-   "why": "Studies newly qualified nurses' practice in digitally enabled workplaces and AI readiness in nursing leadership using qualitative interviews.",
+   "why": "Studies nurses' practice with digital health and AI readiness in nursing leadership, using qualitative interviews with managers and educators.",
    "evidence": [
     {
      "aspect": "a5",
@@ -3073,7 +4165,8 @@
      "sim": 0.775
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5060513804",
@@ -3098,7 +4191,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 1,
+   "circle": 4,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -3122,15 +4215,16 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4382051359",
-     "title": "Design-Based Identification with Formula Instruments: A Review",
-     "year": 2023,
+     "work_id": "W4405172912",
+     "title": "A Practical Guide to Shift-Share Instruments",
+     "year": 2024,
      "venue": "National Bureau of Economic Research",
-     "doi": "https://doi.org/10.3386/w31393",
-     "sim": 0.724
+     "doi": "https://doi.org/10.3386/w33236",
+     "sim": 0.685
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5099513631",
@@ -3155,9 +4249,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 12,
+   "circle": 16,
    "conflict": null,
-   "why": "Studies newly qualified nurses' digital health practice and students' digital preparedness through qualitative and mixed-methods research in Canada.",
+   "why": "Explores qualitatively how newly qualified nurses and nursing students prepare for and practice in digitally enabled workplaces.",
    "evidence": [
     {
      "aspect": "a5",
@@ -3187,7 +4281,8 @@
      "sim": 0.767
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5056295546",
@@ -3212,7 +4307,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 15,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -3227,24 +4322,25 @@
     },
     {
      "aspect": "a3",
-     "work_id": "W4388647944",
-     "title": "Designing Difference in Difference Studies With Staggered Treatment Adoption: Key Concepts and Practical Guidelines",
-     "year": 2023,
-     "venue": "National Bureau of Economic Research",
-     "doi": "https://doi.org/10.3386/w31842",
-     "sim": 0.814
-    },
-    {
-     "aspect": "a3",
      "work_id": "W7225878027",
      "title": "Fixing the power transmission crisis",
      "year": 2026,
      "venue": "Science",
      "doi": "https://doi.org/10.1126/science.aeh4460",
      "sim": 0.649
+    },
+    {
+     "aspect": "a3",
+     "work_id": "W7250269696",
+     "title": "Gold-plate or glint: Market structure and capital investment in U.S. Power plants",
+     "year": 2026,
+     "venue": "Journal of Environmental Economics and Management",
+     "doi": "https://doi.org/10.1016/j.jeem.2026.103456",
+     "sim": 0.642
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5092006278",
@@ -3269,9 +4365,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 7,
    "conflict": null,
-   "why": "Evaluates electronic nursing handover systems in ICUs and general wards using quasi-experimental and comparative designs.",
+   "why": "Evaluates electronic nursing handover systems in ICU and general wards, and trials remote nurse-led education for type 2 diabetes.",
    "evidence": [
     {
      "aspect": "a4",
@@ -3301,13 +4397,56 @@
      "sim": 0.652
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5037310988",
+   "name": "Ayanna Shambe",
+   "orcid": "0000-0003-3815-2942",
+   "institution": "Washington University in St. Louis",
+   "openalex_url": "https://openalex.org/A5037310988",
+   "fit": {
+    "a1": 0.616,
+    "a4": 0.489
+   },
+   "fit_best": 0.616,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2019,
+    "career_years": 7,
+    "recent_papers": 0,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": "no papers 2024-2026"
+   },
+   "circle": 27,
+   "conflict": null,
+   "why": "Interviews nurses to explore how AI could support perioperative handoff communication, situational awareness, and patient safety.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4327661996",
+     "title": "Potential uses of AI for perioperative nursing handoffs: a qualitative study",
+     "year": 2023,
+     "venue": "JAMIA Open",
+     "doi": "https://doi.org/10.1093/jamiaopen/ooad015",
+     "sim": 0.784
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 25
   },
   {
    "id": "A5002548520",
    "name": "Meliha Yetişgen",
    "orcid": "0000-0001-9919-9811",
-   "institution": "Microsoft (United States)",
+   "institution": "University of Washington",
    "openalex_url": "https://openalex.org/A5002548520",
    "fit": {
     "a1": 0.615
@@ -3326,7 +4465,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 5 paper(s) in 2000-2002, then none until 2014; career counted from 2014"
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -3358,7 +4497,8 @@
      "sim": 0.765
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5034604517",
@@ -3383,7 +4523,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 17,
+   "circle": 21,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -3415,7 +4555,8 @@
      "sim": 0.679
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5000975072",
@@ -3440,9 +4581,9 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 7,
    "conflict": null,
-   "why": "Evaluates electronic nursing handover systems' effects on handover performance and patient safety in ICU and general wards.",
+   "why": "Evaluates electronic nursing handover systems in ICU and general wards using quasi-experimental and comparative studies, and designs pregnancy self-care apps.",
    "evidence": [
     {
      "aspect": "a4",
@@ -3472,7 +4613,8 @@
      "sim": 0.636
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5038991027",
@@ -3497,7 +4639,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 18,
+   "circle": 22,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -3529,13 +4671,14 @@
      "sim": 0.718
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5041445378",
    "name": "Naoki Egami",
    "orcid": "0000-0002-5491-2174",
-   "institution": "Massachusetts Institute of Technology",
+   "institution": "Columbia University",
    "openalex_url": "https://openalex.org/A5041445378",
    "fit": {
     "a3": 0.594
@@ -3554,7 +4697,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 22,
+   "circle": 28,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -3586,7 +4729,66 @@
      "sim": 0.735
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5101670036",
+   "name": "Xiaocheng Tang",
+   "orcid": "0000-0003-1009-9879",
+   "institution": "Meta (United States)",
+   "openalex_url": "https://openalex.org/A5101670036",
+   "fit": {
+    "a2": 0.592
+   },
+   "fit_best": 0.592,
+   "aspects_covered": [
+    "a2"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2013,
+    "career_years": 13,
+    "recent_papers": 5,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 11,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a2",
+     "work_id": "W4387306298",
+     "title": "Algorithm Aversion: Evidence from Ridesharing Drivers",
+     "year": 2023,
+     "venue": "Management Science",
+     "doi": "https://doi.org/10.1287/mnsc.2022.02475",
+     "sim": 0.879
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4386736778",
+     "title": "A Reinforcement Learning and Prediction-Based Lookahead Policy for Vehicle Repositioning in Online Ride-Hailing Systems",
+     "year": 2023,
+     "venue": "IEEE Transactions on Intelligent Transportation Systems",
+     "doi": "https://doi.org/10.1109/tits.2023.3312048",
+     "sim": 0.688
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W4291125977",
+     "title": "Reinforcement Learning in the Wild: Scalable RL Dispatching Algorithm Deployed in Ridehailing Marketplace",
+     "year": 2022,
+     "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+     "doi": "https://doi.org/10.1145/3534678.3539095",
+     "sim": 0.66
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5019034270",
@@ -3611,7 +4813,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 2,
+   "circle": 9,
    "conflict": "co-author of a submitting author (2 joint papers, latest 2023)",
    "why": null,
    "evidence": [
@@ -3643,7 +4845,68 @@
      "sim": 0.729
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5101472646",
+   "name": "Joanna Abraham",
+   "orcid": "0000-0002-3576-5279",
+   "institution": "Washington University in St. Louis",
+   "openalex_url": "https://openalex.org/A5101472646",
+   "fit": {
+    "a1": 0.583,
+    "a4": 0.542
+   },
+   "fit_best": 0.583,
+   "aspects_covered": [
+    "a1",
+    "a4"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2005,
+    "career_years": 21,
+    "recent_papers": 42,
+    "last_author_share": 0.36,
+    "supervises": 6,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 27,
+   "conflict": null,
+   "why": "Studies LLM postoperative risk prediction from clinical notes, perioperative handoff protocols, and ambient AI scribe effects on documentation burden.",
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4407354885",
+     "title": "The foundational capabilities of large language models in predicting postoperative risks using clinical notes",
+     "year": 2025,
+     "venue": "npj Digital Medicine",
+     "doi": "https://doi.org/10.1038/s41746-025-01489-2",
+     "sim": 0.786
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4410154487",
+     "title": "A Systematic Review of Postoperative Care Transition Interventions: Examining the Implementation of Handoff Protocols and Checklists",
+     "year": 2025,
+     "venue": "Obstetric Anesthesia Digest",
+     "doi": "https://doi.org/10.1097/01.aoa.0001192208.71707.50",
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7222905393",
+     "title": "Longitudinal effects of ambient artificial intelligence scribe use on documentation burden and financial productivity in primary care: a quasi-experimental study",
+     "year": 2026,
+     "venue": "Journal of the American Medical Informatics Association",
+     "doi": "https://doi.org/10.1093/jamia/ocag151",
+     "sim": 0.779
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 25
   },
   {
    "id": "A5004860467",
@@ -3668,7 +4931,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 23,
+   "circle": 29,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -3700,13 +4963,14 @@
      "sim": 0.686
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5080957742",
    "name": "Soichiro Yamauchi",
    "orcid": "0000-0003-0554-2717",
-   "institution": "University of California San Diego",
+   "institution": "Harvard University",
    "openalex_url": "https://openalex.org/A5080957742",
    "fit": {
     "a3": 0.572
@@ -3725,7 +4989,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 22,
+   "circle": 28,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -3757,13 +5021,14 @@
      "sim": 0.708
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5057119620",
    "name": "Naser Parizad",
    "orcid": "0000-0001-7393-3010",
-   "institution": "Urmia University",
+   "institution": "Urmia University of Medical Sciences",
    "openalex_url": "https://openalex.org/A5057119620",
    "fit": {
     "a4": 0.571
@@ -3782,7 +5047,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 7,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -3814,7 +5079,8 @@
      "sim": 0.697
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5009696015",
@@ -3839,7 +5105,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 1 paper(s) in 2001, then none until 2010; career counted from 2010"
    },
-   "circle": 28,
+   "circle": 33,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -3871,7 +5137,8 @@
      "sim": 0.73
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5000665508",
@@ -3896,7 +5163,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 11,
+   "circle": 15,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -3928,13 +5195,14 @@
      "sim": 0.676
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5075242841",
    "name": "Jian Feng Wu",
    "orcid": "0000-0003-0173-4463",
-   "institution": "University of Science and Technology of China",
+   "institution": "Old Dominion University",
    "openalex_url": "https://openalex.org/A5075242841",
    "fit": {
     "a1": 0.557
@@ -3953,7 +5221,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 24,
+   "circle": 30,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -3985,7 +5253,8 @@
      "sim": 0.709
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5027110240",
@@ -4010,7 +5279,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 16,
+   "circle": 20,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4042,7 +5311,8 @@
      "sim": 0.708
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5036677151",
@@ -4067,7 +5337,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 24,
+   "circle": 30,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4099,7 +5369,66 @@
      "sim": 0.709
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5047393047",
+   "name": "Safiya I. Richardson",
+   "orcid": "0000-0002-8576-1102",
+   "institution": "NYU Langone Health",
+   "openalex_url": "https://openalex.org/A5047393047",
+   "fit": {
+    "a1": 0.553
+   },
+   "fit_best": 0.553,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2012,
+    "career_years": 14,
+    "recent_papers": 16,
+    "last_author_share": 0.33,
+    "supervises": 4,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7207713260",
+     "title": "Differences in tone of AI and care team responses to patient messages by patient demographics",
+     "year": 2026,
+     "venue": "npj Digital Medicine",
+     "doi": "https://doi.org/10.1038/s41746-026-03185-1",
+     "sim": 0.802
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4414748237",
+     "title": "Utilization of Generative AI-drafted Responses for Managing Patient-Provider Communication",
+     "year": 2025,
+     "venue": "npj Digital Medicine",
+     "doi": "https://doi.org/10.1038/s41746-025-01972-w",
+     "sim": 0.742
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4283774067",
+     "title": "Comparison of Chest Radiograph Impressions for Diagnosing Pneumonia: Accounting for Categories of Language Certainty",
+     "year": 2022,
+     "venue": "Journal of the American College of Radiology",
+     "doi": "https://doi.org/10.1016/j.jacr.2022.05.020",
+     "sim": 0.724
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 17
   },
   {
    "id": "A5032557239",
@@ -4124,7 +5453,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 10,
+   "circle": 14,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4156,7 +5485,8 @@
      "sim": 0.651
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5004079719",
@@ -4181,7 +5511,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 29,
+   "circle": 34,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4213,13 +5543,14 @@
      "sim": 0.697
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5031214508",
    "name": "Peter A.D. Steel",
    "orcid": "0000-0002-2878-2804",
-   "institution": "The Royal Melbourne Hospital",
+   "institution": "Weill Cornell Medicine",
    "openalex_url": "https://openalex.org/A5031214508",
    "fit": {
     "a1": 0.536
@@ -4238,7 +5569,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4270,7 +5601,68 @@
      "sim": 0.761
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5100734028",
+   "name": "Youngjin Lee",
+   "orcid": "0000-0003-4197-0348",
+   "institution": "Ajou University",
+   "openalex_url": "https://openalex.org/A5100734028",
+   "fit": {
+    "a1": 0.529,
+    "a4": 0.536
+   },
+   "fit_best": 0.536,
+   "aspects_covered": [
+    "a4",
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2004,
+    "career_years": 22,
+    "recent_papers": 40,
+    "last_author_share": 0.47,
+    "supervises": 9,
+    "orcid_title": "Professor",
+    "note": null
+   },
+   "circle": 2,
+   "conflict": null,
+   "why": "Surveys nurses on handover errors and missed care, and tests generative AI for nursing diagnosis and documentation recommendations.",
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4391435882",
+     "title": "Effects of perceived nursing delivery type, errors in handover, and missed nursing care on the nursing performance of hospital nurses",
+     "year": 2024,
+     "venue": "Research Square",
+     "doi": "https://doi.org/10.21203/rs.3.rs-3875244/v1",
+     "sim": 0.804
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4410188138",
+     "title": "Generative AI-Based Nursing Diagnosis and Documentation Recommendation Using Virtual Patient Electronic Nursing Record Data",
+     "year": 2025,
+     "venue": "Healthcare Informatics Research",
+     "doi": "https://doi.org/10.4258/hir.2025.31.2.156",
+     "sim": 0.831
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4406872965",
+     "title": "Effectiveness of room-of-error interventions for healthcare providers: a systematic review",
+     "year": 2025,
+     "venue": "BMC Nursing",
+     "doi": "https://doi.org/10.1186/s12912-025-02751-4",
+     "sim": 0.724
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 10
   },
   {
    "id": "A5038304964",
@@ -4295,7 +5687,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4327,7 +5719,8 @@
      "sim": 0.723
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5114975992",
@@ -4354,7 +5747,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4368,13 +5761,14 @@
      "sim": 0.763
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5016958224",
    "name": "Vahid Alinejad",
    "orcid": "0000-0003-4432-777X",
-   "institution": "Urmia University",
+   "institution": "Urmia University of Medical Sciences",
    "openalex_url": "https://openalex.org/A5016958224",
    "fit": {
     "a4": 0.531
@@ -4393,7 +5787,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 7,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4425,13 +5819,14 @@
      "sim": 0.688
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5020472362",
    "name": "Ofir Turel",
    "orcid": "0000-0002-6374-6382",
-   "institution": "University of Southern California",
+   "institution": "The University of Melbourne",
    "openalex_url": "https://openalex.org/A5020472362",
    "fit": {
     "a2": 0.523
@@ -4450,7 +5845,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 23,
+   "circle": 29,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4482,13 +5877,14 @@
      "sim": 0.748
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5005669322",
    "name": "Zahra Fotokian",
    "orcid": "0000-0002-9274-7413",
-   "institution": "Islamic Azad University",
+   "institution": "Babol University of Medical Sciences",
    "openalex_url": "https://openalex.org/A5005669322",
    "fit": {
     "a4": 0.52
@@ -4507,7 +5903,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 12,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4539,7 +5935,8 @@
      "sim": 0.657
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5101844600",
@@ -4564,7 +5961,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 3 paper(s) in 1984-1987, then none until 1993; career counted from 1993"
    },
-   "circle": 30,
+   "circle": 35,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4596,13 +5993,14 @@
      "sim": 0.727
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5029790665",
    "name": "Yujuan Fu",
    "orcid": "0000-0002-6709-1539",
-   "institution": "Sir Run Run Shaw Hospital",
+   "institution": "University of Washington",
    "openalex_url": "https://openalex.org/A5029790665",
    "fit": {
     "a1": 0.505
@@ -4621,7 +6019,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 4,
+   "circle": 6,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4653,7 +6051,8 @@
      "sim": 0.749
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5100450358",
@@ -4678,7 +6077,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 8,
+   "circle": 11,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4710,13 +6109,14 @@
      "sim": 0.576
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5061379245",
    "name": "Nipin Kalal",
    "orcid": "0000-0002-1392-1787",
-   "institution": "Indian Institute of Technology Jodhpur",
+   "institution": "All India Institute of Medical Sciences Jodhpur",
    "openalex_url": "https://openalex.org/A5061379245",
    "fit": {
     "a4": 0.497
@@ -4735,7 +6135,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 3,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4767,7 +6167,8 @@
      "sim": 0.682
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5019741809",
@@ -4792,7 +6193,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 3,
+   "circle": 5,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4824,7 +6225,8 @@
      "sim": 0.661
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5048867237",
@@ -4849,7 +6251,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 3,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4881,7 +6283,106 @@
      "sim": 0.67
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5126893265",
+   "name": "Shy-Shin Chang",
+   "orcid": "0000-0001-7705-884X",
+   "institution": "Taipei Medical University Hospital",
+   "openalex_url": "https://openalex.org/A5126893265",
+   "fit": {
+    "a1": 0.481
+   },
+   "fit_best": 0.481,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2026,
+    "career_years": 0,
+    "recent_papers": 2,
+    "last_author_share": 0.5,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7131629535",
+     "title": "Integrating a Large Language Model to Streamline Nursing Handover Documentation Across Multiple Hospitals in Taiwan: Development and Implementation Study",
+     "year": 2026,
+     "venue": "Journal of Medical Internet Research",
+     "doi": "https://doi.org/10.2196/81604",
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7163874325",
+     "title": "Data balancing improves mortality prediction for emergency department patients",
+     "year": 2026,
+     "venue": "BMC Medical Informatics and Decision Making",
+     "doi": "https://doi.org/10.1186/s12911-026-03608-9",
+     "sim": 0.674
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 13
+  },
+  {
+   "id": "A5126904675",
+   "name": "Ray-Jade Chen",
+   "orcid": "0000-0002-4666-6364",
+   "institution": "Taipei Medical University Hospital",
+   "openalex_url": "https://openalex.org/A5126904675",
+   "fit": {
+    "a1": 0.481
+   },
+   "fit_best": 0.481,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2026,
+    "career_years": 0,
+    "recent_papers": 2,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7131629535",
+     "title": "Integrating a Large Language Model to Streamline Nursing Handover Documentation Across Multiple Hospitals in Taiwan: Development and Implementation Study",
+     "year": 2026,
+     "venue": "Journal of Medical Internet Research",
+     "doi": "https://doi.org/10.2196/81604",
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7163874325",
+     "title": "Data balancing improves mortality prediction for emergency department patients",
+     "year": 2026,
+     "venue": "BMC Medical Informatics and Decision Making",
+     "doi": "https://doi.org/10.1186/s12911-026-03608-9",
+     "sim": 0.674
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 13
   },
   {
    "id": "A5028138013",
@@ -4906,7 +6407,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 7,
+   "circle": 12,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4938,7 +6439,8 @@
      "sim": 0.67
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5052960012",
@@ -4963,7 +6465,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 31,
+   "circle": 36,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -4978,24 +6480,143 @@
     },
     {
      "aspect": "a4",
-     "work_id": "W7238658988",
-     "title": "How Does 24-Hour Shift-Working Affect Intensive Care Unit Nurses? A Qualitative Descriptive Study",
+     "work_id": "W4295991148",
+     "title": "Changes in Nurses’ Sense of Calling During the COVID-19 Pandemic: A Qualitative Study",
      "year": 2022,
-     "venue": "Isparta University of Applied Sciences - AVESIS",
-     "doi": null,
-     "sim": 0.755
+     "venue": "Journal of Career Development",
+     "doi": "https://doi.org/10.1177/08948453221120684",
+     "sim": 0.692
     },
     {
      "aspect": "a4",
-     "work_id": "W4226002156",
-     "title": "How Does 24-Hour Shift-Working Affect Intensive Care Unit Nurses? A Qualitative Descriptive Study",
-     "year": 2022,
-     "venue": "Advances in healthcare information systems and administration book series",
-     "doi": "https://doi.org/10.4018/978-1-7998-8868-0.ch016",
-     "sim": 0.717
+     "work_id": "W4416446045",
+     "title": "Understanding Work-Family Conflict Among Women Who Provide Informal Care: An Exploratory Research",
+     "year": 2025,
+     "venue": "Gender Issues",
+     "doi": "https://doi.org/10.1007/s12147-025-09394-4",
+     "sim": 0.673
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5026523515",
+   "name": "John Blake Torous",
+   "orcid": "0000-0002-5362-7937",
+   "institution": "Beth Israel Deaconess Medical Center",
+   "openalex_url": "https://openalex.org/A5026523515",
+   "fit": {
+    "a1": 0.462,
+    "a2": 0.429
+   },
+   "fit_best": 0.462,
+   "aspects_covered": [
+    "a1",
+    "a2"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2009,
+    "career_years": 17,
+    "recent_papers": 291,
+    "last_author_share": 0.52,
+    "supervises": 45,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 8,
+   "conflict": "co-author of a submitting author (1 joint paper, latest 2025)",
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7138134905",
+     "title": "Investigating Placebos and Controls Used in Large Language Model–Based Chatbot Intervention Trials: Protocol for a Methodological Review",
+     "year": 2026,
+     "venue": "JMIR Research Protocols",
+     "doi": "https://doi.org/10.2196/90507",
+     "sim": 0.749
+    },
+    {
+     "aspect": "a2",
+     "work_id": "W7153443798",
+     "title": "Understanding the Rapid Rise of General Purpose AI Chatbots as a Source of Mental Health Support: Insights Informed by Diffusion of Innovations Theory",
+     "year": 2026,
+     "venue": "Journal of Technology in Behavioral Science",
+     "doi": "https://doi.org/10.1007/s41347-026-00619-1",
+     "sim": 0.769
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7119493673",
+     "title": "Evaluating the effect of mental health fine-tuning relative to other model characteristics on LLM safety performance",
+     "year": 2026,
+     "venue": "medRxiv",
+     "doi": "https://doi.org/10.64898/2026.01.02.25343289",
+     "sim": 0.739
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5110852473",
+   "name": "Ranjana Verma",
+   "orcid": null,
+   "institution": "All India Institute of Medical Sciences Bhopal",
+   "openalex_url": "https://openalex.org/A5110852473",
+   "fit": {
+    "a4": 0.459
+   },
+   "fit_best": 0.459,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "mid",
+   "seniority": {
+    "first_year": 2018,
+    "career_years": 8,
+    "recent_papers": 10,
+    "last_author_share": 0.19,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4416841063",
+     "title": "Methods of Nursing Shift Handover and Their Outcome in Terms of Patient Safety in Healthcare Systems: A Systematic Review",
+     "year": 2025,
+     "venue": "National Journal of Community Medicine",
+     "doi": "https://doi.org/10.55489/njcm.161220255599",
+     "sim": 0.825
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4396558011",
+     "title": "A study to assess the effectiveness of clinical teaching on the level of knowledge regarding nursing care bundle to prevent ventilator associated pneumonia among ICU nursing officers at AIIMS Bhopal",
+     "year": 2024,
+     "venue": "International Journal of Research in Medical Sciences",
+     "doi": "https://doi.org/10.18203/2320-6012.ijrms20241236",
+     "sim": 0.67
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4385992864",
+     "title": "Revisiting the apparently lost art of compassion in the healthcare system: Challenges, barriers, or impediments",
+     "year": 2022,
+     "venue": "Bengal Journal of Cancer",
+     "doi": "https://doi.org/10.4103/bjoc.bjoc_14_23",
+     "sim": 0.655
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5050292078",
@@ -5020,7 +6641,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 14,
+   "circle": 18,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -5052,7 +6673,8 @@
      "sim": 0.727
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5064707642",
@@ -5077,9 +6699,9 @@
     "orcid_title": "Professor Permanente do PPG/EEAN",
     "note": null
    },
-   "circle": 32,
+   "circle": 37,
    "conflict": null,
-   "why": "Studies information technology in nursing work and innovation in nursing education using qualitative interviews and scoping reviews.",
+   "why": "Studies information and communication technologies in nursing work and education using qualitative interviews and a scoping review.",
    "evidence": [
     {
      "aspect": "a5",
@@ -5109,7 +6731,8 @@
      "sim": 0.701
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5040928347",
@@ -5134,7 +6757,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 3,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -5166,7 +6789,66 @@
      "sim": 0.656
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5101898635",
+   "name": "Mamta Verma",
+   "orcid": "0009-0006-8251-6896",
+   "institution": "All India Institute of Medical Sciences Bhopal",
+   "openalex_url": "https://openalex.org/A5101898635",
+   "fit": {
+    "a4": 0.44
+   },
+   "fit_best": 0.44,
+   "aspects_covered": [
+    "a4"
+   ],
+   "band": "early",
+   "seniority": {
+    "first_year": 2022,
+    "career_years": 4,
+    "recent_papers": 9,
+    "last_author_share": 0.2,
+    "supervises": 1,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 3,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a4",
+     "work_id": "W4416841063",
+     "title": "Methods of Nursing Shift Handover and Their Outcome in Terms of Patient Safety in Healthcare Systems: A Systematic Review",
+     "year": 2025,
+     "venue": "National Journal of Community Medicine",
+     "doi": "https://doi.org/10.55489/njcm.161220255599",
+     "sim": 0.825
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4385992864",
+     "title": "Revisiting the apparently lost art of compassion in the healthcare system: Challenges, barriers, or impediments",
+     "year": 2022,
+     "venue": "Bengal Journal of Cancer",
+     "doi": "https://doi.org/10.4103/bjoc.bjoc_14_23",
+     "sim": 0.655
+    },
+    {
+     "aspect": "a4",
+     "work_id": "W4391915221",
+     "title": "Perception of Nursing Profession among 12th Standard School Students of Bhopal: A Descriptive Study",
+     "year": 2024,
+     "venue": "American Journal of Educational Research",
+     "doi": "https://doi.org/10.12691/education-12-2-3",
+     "sim": 0.653
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5025914398",
@@ -5191,7 +6873,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 6,
+   "circle": 3,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -5223,7 +6905,8 @@
      "sim": 0.65
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5031626892",
@@ -5248,7 +6931,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 18,
+   "circle": 22,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -5280,13 +6963,14 @@
      "sim": 0.643
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5016432802",
    "name": "Amit Agrawal",
    "orcid": "0000-0002-3287-5448",
-   "institution": "University of Cambridge",
+   "institution": "All India Institute of Medical Sciences Bhopal",
    "openalex_url": "https://openalex.org/A5016432802",
    "fit": {
     "a2": 0.423
@@ -5305,7 +6989,7 @@
     "orcid_title": null,
     "note": "possible merged profile: 4 paper(s) in 1992-1994, then none until 2000; career counted from 2000"
    },
-   "circle": 6,
+   "circle": 3,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -5337,7 +7021,8 @@
      "sim": 0.618
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5019172957",
@@ -5362,7 +7047,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 10,
+   "circle": 14,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -5394,7 +7079,66 @@
      "sim": 0.688
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5040797494",
+   "name": "Shu‐Tai Shen Hsiao",
+   "orcid": "0000-0002-7577-9077",
+   "institution": "Taipei Medical University Hospital",
+   "openalex_url": "https://openalex.org/A5040797494",
+   "fit": {
+    "a1": 0.414
+   },
+   "fit_best": 0.414,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 20,
+    "recent_papers": 3,
+    "last_author_share": 0.0,
+    "supervises": 0,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 10,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7131629535",
+     "title": "Integrating a Large Language Model to Streamline Nursing Handover Documentation Across Multiple Hospitals in Taiwan: Development and Implementation Study",
+     "year": 2026,
+     "venue": "Journal of Medical Internet Research",
+     "doi": "https://doi.org/10.2196/81604",
+     "sim": 0.796
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4416397774",
+     "title": "Machine learning-based prediction of delirium in older patients with chronic kidney disease requiring intensive care: A hospital-based retrospective cohort study",
+     "year": 2025,
+     "venue": "Journal of Psychosomatic Research",
+     "doi": "https://doi.org/10.1016/j.jpsychores.2025.112454",
+     "sim": 0.706
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4223638286",
+     "title": "Effectiveness of prone position in acute respiratory distress syndrome and moderating factors of obesity class and treatment durations for COVID-19 patients: A meta-analysis",
+     "year": 2022,
+     "venue": "Intensive and Critical Care Nursing",
+     "doi": "https://doi.org/10.1016/j.iccn.2022.103257",
+     "sim": 0.618
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 13
   },
   {
    "id": "A5074939988",
@@ -5419,7 +7163,7 @@
     "orcid_title": null,
     "note": null
    },
-   "circle": 5,
+   "circle": 7,
    "conflict": null,
    "why": null,
    "evidence": [
@@ -5451,7 +7195,124 @@
      "sim": 0.674
     }
    ],
-   "kind": "candidate"
+   "kind": "candidate",
+   "whole_rank": null
+  },
+  {
+   "id": "A5002244799",
+   "name": "Antoinette Schoenthaler",
+   "orcid": "0000-0003-4905-5136",
+   "institution": "NYU Langone Health",
+   "openalex_url": "https://openalex.org/A5002244799",
+   "fit": {
+    "a1": 0.41
+   },
+   "fit_best": 0.41,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 2006,
+    "career_years": 20,
+    "recent_papers": 57,
+    "last_author_share": 0.2,
+    "supervises": 3,
+    "orcid_title": null,
+    "note": null
+   },
+   "circle": 1,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W7220725224",
+     "title": "Optimizing AI-Driven Messaging for Type 2 Diabetes Management: Insights from Patient Preference Elicitation",
+     "year": 2026,
+     "venue": "arXiv",
+     "doi": "https://doi.org/10.48550/arxiv.2610.05357",
+     "sim": 0.775
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7163016296",
+     "title": "Understanding Implementation of a Technology-Facilitated Hypertension Model in Federally Qualified Health Centers: A Realist Evaluation of Staff Experiences",
+     "year": 2026,
+     "venue": "Journal of General Internal Medicine",
+     "doi": "https://doi.org/10.1007/s11606-026-10505-4",
+     "sim": 0.693
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7136166915",
+     "title": "Beyond capacity: qualitative stakeholder perspectives on demand for health-related social needs navigation through patient self-navigation tools",
+     "year": 2026,
+     "venue": "BMC Health Services Research",
+     "doi": "https://doi.org/10.1186/s12913-026-14351-2",
+     "sim": 0.685
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": 17
+  },
+  {
+   "id": "A5028480620",
+   "name": "Brian McMillan",
+   "orcid": "0000-0002-0683-3877",
+   "institution": "University of Manchester",
+   "openalex_url": "https://openalex.org/A5028480620",
+   "fit": {
+    "a1": 0.41
+   },
+   "fit_best": 0.41,
+   "aspects_covered": [
+    "a1"
+   ],
+   "band": "senior",
+   "seniority": {
+    "first_year": 1999,
+    "career_years": 27,
+    "recent_papers": 53,
+    "last_author_share": 0.11,
+    "supervises": 2,
+    "orcid_title": null,
+    "note": "possible merged profile: 1 paper(s) in 1984, then none until 1999; career counted from 1999"
+   },
+   "circle": 8,
+   "conflict": null,
+   "why": null,
+   "evidence": [
+    {
+     "aspect": "a1",
+     "work_id": "W4415297281",
+     "title": "Ambient AI in primary care: an exploratory mixed methods survey of UK general practitioners",
+     "year": 2026,
+     "venue": "BMJ Health & Care Informatics",
+     "doi": "https://doi.org/10.1136/bmjhci-2025-101847",
+     "sim": 0.743
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W4411620636",
+     "title": "Generative Artificial Intelligence in Primary Care: Qualitative Study of UK General Practitioners’ Views",
+     "year": 2025,
+     "venue": "Journal of Medical Internet Research",
+     "doi": "https://doi.org/10.2196/74428",
+     "sim": 0.724
+    },
+    {
+     "aspect": "a1",
+     "work_id": "W7155569628",
+     "title": "Omission and hallucination prevalence of clinical guidelines in diagnostic large language model outputs",
+     "year": 2026,
+     "venue": "BMJ Health & Care Informatics",
+     "doi": "https://doi.org/10.1136/bmjhci-2025-101959",
+     "sim": 0.718
+    }
+   ],
+   "kind": "candidate",
+   "whole_rank": null
   },
   {
    "id": "A5023154530",
@@ -5464,11 +7325,12 @@
    "aspects_covered": [],
    "band": null,
    "seniority": null,
-   "circle": 2,
+   "circle": 9,
    "conflict": "is a submitting author",
    "why": null,
    "evidence": [],
-   "kind": "submitting_author"
+   "kind": "submitting_author",
+   "whole_rank": null
   },
   {
    "id": "A5036110536",
@@ -5481,25 +7343,26 @@
    "aspects_covered": [],
    "band": null,
    "seniority": null,
-   "circle": 2,
+   "circle": 9,
    "conflict": null,
    "why": null,
    "evidence": [],
-   "kind": "contact"
+   "kind": "contact",
+   "whole_rank": null
   }
  ],
  "top": {
   "a1": [
    "A5098910558",
    "A5101381944",
+   "A5019645503",
+   "A5080445565",
    "A5108155185",
+   "A5162031649",
    "A5048937462",
-   "A5088705597",
-   "A5018877807",
-   "A5059954337",
-   "A5011349649",
-   "A5018662278",
-   "A5089009363"
+   "A5047828204",
+   "A5136566881",
+   "A5136591078"
   ],
   "a2": [
    "A5003618564",
@@ -5546,66 +7409,52 @@
    "A5038257773",
    "A5049715404",
    "A5099513631",
-   "A5064707642",
-   "A5013724223"
+   "A5053695863",
+   "A5064707642"
   ]
  },
  "top_overall": [
-  "A5048937462",
-  "A5013724223",
-  "A5061755779",
-  "A5062746868",
-  "A5093275966",
-  "A5128374282",
+  "A5053695863",
   "A5088705597",
-  "A5038257773",
-  "A5049715404",
-  "A5114975992",
-  "A5003618564",
-  "A5025837224",
-  "A5104689375",
-  "A5098910558",
-  "A5101381944",
-  "A5084064645",
-  "A5039227022",
-  "A5108155185",
-  "A5056345553",
-  "A5121813467"
+  "A5047828204",
+  "A5048937462",
+  "A5121319980",
+  "A5100734028",
+  "A5013724223",
+  "A5126904927",
+  "A5007172071",
+  "A5101472646",
+  "A5037310988",
+  "A5019645503",
+  "A5016497952",
+  "A5076013513",
+  "A5061755779",
+  "A5162031649",
+  "A5136566881",
+  "A5136591078",
+  "A5058763572",
+  "A5128374282"
  ],
  "teams": {
   "supervisor": {
    "members": [
+    "A5088705597",
     "A5061755779",
-    "A5048937462",
-    "A5075394650"
+    "A5075394650",
+    "A5011487358"
    ],
    "covers": {
-    "a1": "A5048937462",
+    "a1": "A5088705597",
     "a2": "A5061755779",
     "a3": "A5061755779",
     "a4": "A5075394650",
-    "a5": "A5048937462"
+    "a5": "A5011487358"
    },
    "missing": []
   },
   "reviewer": {
    "members": [
-    "A5061755779",
-    "A5038257773",
-    "A5093275966"
-   ],
-   "covers": {
-    "a1": "A5038257773",
-    "a2": "A5061755779",
-    "a3": "A5061755779",
-    "a4": "A5093275966",
-    "a5": "A5038257773"
-   },
-   "missing": [],
-   "early_pick": "A5093275966"
-  },
-  "collaborator": {
-   "members": [
+    "A5088705597",
     "A5061755779",
     "A5093275966",
     "A5098910558",
@@ -5618,12 +7467,71 @@
     "a4": "A5093275966",
     "a5": "A5011487358"
    },
+   "missing": [],
+   "early_pick": "A5093275966"
+  },
+  "collaborator": {
+   "members": [
+    "A5053695863",
+    "A5061755779",
+    "A5093275966",
+    "A5098910558"
+   ],
+   "covers": {
+    "a1": "A5098910558",
+    "a2": "A5061755779",
+    "a3": "A5061755779",
+    "a4": "A5093275966",
+    "a5": "A5053695863"
+   },
    "missing": []
   }
  },
  "circles": [
   {
    "id": 1,
+   "members": [
+    "A5002244799",
+    "A5007172071",
+    "A5025932345",
+    "A5047393047",
+    "A5047828204",
+    "A5057184477",
+    "A5058503259",
+    "A5102864317",
+    "A5108155185",
+    "A5121319980"
+   ],
+   "label": "Clinical Documentation AI"
+  },
+  {
+   "id": 2,
+   "members": [
+    "A5016497952",
+    "A5019645503",
+    "A5020006174",
+    "A5058763572",
+    "A5076013513",
+    "A5100734028",
+    "A5162031649"
+   ],
+   "label": "Clinical Documentation AI"
+  },
+  {
+   "id": 3,
+   "members": [
+    "A5016432802",
+    "A5025914398",
+    "A5040928347",
+    "A5048867237",
+    "A5061379245",
+    "A5101898635",
+    "A5110852473"
+   ],
+   "label": "Patient Handover Safety"
+  },
+  {
+   "id": 4,
    "members": [
     "A5039227022",
     "A5043376121",
@@ -5635,19 +7543,7 @@
    "label": "Staggered Difference-in-Differences"
   },
   {
-   "id": 2,
-   "members": [
-    "A5018662278",
-    "A5019034270",
-    "A5023154530",
-    "A5036110536",
-    "A5048937462",
-    "A5108155185"
-   ],
-   "label": "Clinical Documentation AI"
-  },
-  {
-   "id": 3,
+   "id": 5,
    "members": [
     "A5018877807",
     "A5019741809",
@@ -5659,7 +7555,7 @@
    "label": "Clinical Documentation AI"
   },
   {
-   "id": 4,
+   "id": 6,
    "members": [
     "A5002548520",
     "A5011349649",
@@ -5671,7 +7567,7 @@
    "label": "Clinical Documentation AI"
   },
   {
-   "id": 5,
+   "id": 7,
    "members": [
     "A5000975072",
     "A5016958224",
@@ -5683,18 +7579,51 @@
    "label": "Patient Handover Safety"
   },
   {
-   "id": 6,
+   "id": 8,
    "members": [
-    "A5016432802",
-    "A5025914398",
-    "A5040928347",
-    "A5048867237",
-    "A5061379245"
+    "A5018662278",
+    "A5026523515",
+    "A5028480620",
+    "A5046065519",
+    "A5080445565"
    ],
-   "label": "Patient Handover Safety"
+   "label": "Clinical Documentation AI"
   },
   {
-   "id": 7,
+   "id": 9,
+   "members": [
+    "A5019034270",
+    "A5023154530",
+    "A5036110536",
+    "A5048937462",
+    "A5053695863"
+   ],
+   "label": "Clinical Documentation AI"
+  },
+  {
+   "id": 10,
+   "members": [
+    "A5040797494",
+    "A5088705597",
+    "A5126893265",
+    "A5126904675",
+    "A5126904927"
+   ],
+   "label": "Clinical Documentation AI"
+  },
+  {
+   "id": 11,
+   "members": [
+    "A5035296344",
+    "A5077639884",
+    "A5100450358",
+    "A5101635984",
+    "A5101670036"
+   ],
+   "label": "Algorithm Aversion"
+  },
+  {
+   "id": 12,
    "members": [
     "A5005669322",
     "A5028138013",
@@ -5704,17 +7633,7 @@
    "label": "Patient Handover Safety"
   },
   {
-   "id": 8,
-   "members": [
-    "A5035296344",
-    "A5077639884",
-    "A5100450358",
-    "A5101635984"
-   ],
-   "label": "Algorithm Aversion"
-  },
-  {
-   "id": 9,
+   "id": 13,
    "members": [
     "A5011487358",
     "A5011743846",
@@ -5724,7 +7643,7 @@
    "label": "Nursing Professional Identity"
   },
   {
-   "id": 10,
+   "id": 14,
    "members": [
     "A5019172957",
     "A5032557239",
@@ -5734,7 +7653,7 @@
    "label": "Staggered Difference-in-Differences"
   },
   {
-   "id": 11,
+   "id": 15,
    "members": [
     "A5000665508",
     "A5022229562",
@@ -5744,7 +7663,7 @@
    "label": "Staggered Difference-in-Differences"
   },
   {
-   "id": 12,
+   "id": 16,
    "members": [
     "A5004569519",
     "A5038257773",
@@ -5754,7 +7673,7 @@
    "label": "Nursing Professional Identity"
   },
   {
-   "id": 13,
+   "id": 17,
    "members": [
     "A5003618564",
     "A5025837224",
@@ -5763,7 +7682,7 @@
    "label": "Algorithm Aversion"
   },
   {
-   "id": 14,
+   "id": 18,
    "members": [
     "A5039002655",
     "A5050292078",
@@ -5772,7 +7691,7 @@
    "label": "Patient Handover Safety"
   },
   {
-   "id": 15,
+   "id": 19,
    "members": [
     "A5006565311",
     "A5039252960",
@@ -5781,7 +7700,7 @@
    "label": "Algorithm Aversion"
   },
   {
-   "id": 16,
+   "id": 20,
    "members": [
     "A5026389969",
     "A5027110240",
@@ -5790,7 +7709,7 @@
    "label": "Algorithm Aversion"
   },
   {
-   "id": 17,
+   "id": 21,
    "members": [
     "A5013724223",
     "A5034604517",
@@ -5799,7 +7718,7 @@
    "label": "Algorithm Aversion"
   },
   {
-   "id": 18,
+   "id": 22,
    "members": [
     "A5031626892",
     "A5038991027",
@@ -5808,7 +7727,7 @@
    "label": "Algorithm Aversion"
   },
   {
-   "id": 19,
+   "id": 23,
    "members": [
     "A5067854880",
     "A5093275966"
@@ -5816,7 +7735,7 @@
    "label": "Patient Handover Safety"
   },
   {
-   "id": 20,
+   "id": 24,
    "members": [
     "A5056345553",
     "A5104689375"
@@ -5824,7 +7743,7 @@
    "label": "Algorithm Aversion"
   },
   {
-   "id": 21,
+   "id": 25,
    "members": [
     "A5098910558",
     "A5101381944"
@@ -5832,7 +7751,23 @@
    "label": "Clinical Documentation AI"
   },
   {
-   "id": 22,
+   "id": 26,
+   "members": [
+    "A5136566881",
+    "A5136591078"
+   ],
+   "label": "Clinical Documentation AI"
+  },
+  {
+   "id": 27,
+   "members": [
+    "A5037310988",
+    "A5101472646"
+   ],
+   "label": "Clinical Documentation AI"
+  },
+  {
+   "id": 28,
    "members": [
     "A5041445378",
     "A5080957742"
@@ -5840,7 +7775,7 @@
    "label": "Staggered Difference-in-Differences"
   },
   {
-   "id": 23,
+   "id": 29,
    "members": [
     "A5004860467",
     "A5020472362"
@@ -5848,7 +7783,7 @@
    "label": "Algorithm Aversion"
   },
   {
-   "id": 24,
+   "id": 30,
    "members": [
     "A5036677151",
     "A5075242841"
@@ -5856,56 +7791,49 @@
    "label": "Clinical Documentation AI"
   },
   {
-   "id": 25,
-   "members": [
-    "A5088705597"
-   ],
-   "label": "Clinical Documentation AI"
-  },
-  {
-   "id": 26,
+   "id": 31,
    "members": [
     "A5128374282"
    ],
    "label": "Staggered Difference-in-Differences"
   },
   {
-   "id": 27,
+   "id": 32,
    "members": [
     "A5059133002"
    ],
    "label": "Patient Handover Safety"
   },
   {
-   "id": 28,
+   "id": 33,
    "members": [
     "A5009696015"
    ],
    "label": "Algorithm Aversion"
   },
   {
-   "id": 29,
+   "id": 34,
    "members": [
     "A5004079719"
    ],
    "label": "Staggered Difference-in-Differences"
   },
   {
-   "id": 30,
+   "id": 35,
    "members": [
     "A5101844600"
    ],
    "label": "Staggered Difference-in-Differences"
   },
   {
-   "id": 31,
+   "id": 36,
    "members": [
     "A5052960012"
    ],
    "label": "Patient Handover Safety"
   },
   {
-   "id": 32,
+   "id": 37,
    "members": [
     "A5064707642"
    ],
@@ -5952,6 +7880,46 @@
    "A5000975072",
    "A5092006278",
    2
+  ],
+  [
+   "A5002244799",
+   "A5007172071",
+   2
+  ],
+  [
+   "A5002244799",
+   "A5025932345",
+   1
+  ],
+  [
+   "A5002244799",
+   "A5047393047",
+   6
+  ],
+  [
+   "A5002244799",
+   "A5047828204",
+   1
+  ],
+  [
+   "A5002244799",
+   "A5057184477",
+   1
+  ],
+  [
+   "A5002244799",
+   "A5058503259",
+   4
+  ],
+  [
+   "A5002244799",
+   "A5102864317",
+   1
+  ],
+  [
+   "A5002244799",
+   "A5121319980",
+   16
   ],
   [
    "A5002548520",
@@ -6034,6 +8002,41 @@
    1
   ],
   [
+   "A5007172071",
+   "A5025932345",
+   3
+  ],
+  [
+   "A5007172071",
+   "A5047393047",
+   1
+  ],
+  [
+   "A5007172071",
+   "A5047828204",
+   16
+  ],
+  [
+   "A5007172071",
+   "A5057184477",
+   2
+  ],
+  [
+   "A5007172071",
+   "A5058503259",
+   3
+  ],
+  [
+   "A5007172071",
+   "A5102864317",
+   5
+  ],
+  [
+   "A5007172071",
+   "A5121319980",
+   5
+  ],
+  [
    "A5011349649",
    "A5027015945",
    30
@@ -6109,6 +8112,46 @@
    1
   ],
   [
+   "A5016432802",
+   "A5101898635",
+   2
+  ],
+  [
+   "A5016432802",
+   "A5110852473",
+   2
+  ],
+  [
+   "A5016497952",
+   "A5019645503",
+   2
+  ],
+  [
+   "A5016497952",
+   "A5020006174",
+   1
+  ],
+  [
+   "A5016497952",
+   "A5058763572",
+   2
+  ],
+  [
+   "A5016497952",
+   "A5076013513",
+   3
+  ],
+  [
+   "A5016497952",
+   "A5100734028",
+   1
+  ],
+  [
+   "A5016497952",
+   "A5162031649",
+   1
+  ],
+  [
    "A5016958224",
    "A5057119620",
    19
@@ -6134,6 +8177,26 @@
    1
   ],
   [
+   "A5018662278",
+   "A5026523515",
+   3
+  ],
+  [
+   "A5018662278",
+   "A5028480620",
+   4
+  ],
+  [
+   "A5018662278",
+   "A5046065519",
+   8
+  ],
+  [
+   "A5018662278",
+   "A5080445565",
+   6
+  ],
+  [
    "A5018877807",
    "A5019741809",
    1
@@ -6141,6 +8204,11 @@
   [
    "A5018877807",
    "A5031214508",
+   1
+  ],
+  [
+   "A5018877807",
+   "A5053695863",
    1
   ],
   [
@@ -6184,6 +8252,31 @@
    2
   ],
   [
+   "A5019645503",
+   "A5020006174",
+   1
+  ],
+  [
+   "A5019645503",
+   "A5058763572",
+   2
+  ],
+  [
+   "A5019645503",
+   "A5076013513",
+   2
+  ],
+  [
+   "A5019645503",
+   "A5100734028",
+   1
+  ],
+  [
+   "A5019645503",
+   "A5162031649",
+   1
+  ],
+  [
    "A5019741809",
    "A5031214508",
    1
@@ -6204,6 +8297,26 @@
    1
   ],
   [
+   "A5020006174",
+   "A5058763572",
+   1
+  ],
+  [
+   "A5020006174",
+   "A5076013513",
+   1
+  ],
+  [
+   "A5020006174",
+   "A5100734028",
+   1
+  ],
+  [
+   "A5020006174",
+   "A5162031649",
+   1
+  ],
+  [
    "A5022229562",
    "A5056295546",
    2
@@ -6212,6 +8325,11 @@
    "A5022229562",
    "A5086101478",
    3
+  ],
+  [
+   "A5023154530",
+   "A5026523515",
+   1
   ],
   [
    "A5023154530",
@@ -6225,7 +8343,17 @@
   ],
   [
    "A5023154530",
+   "A5053695863",
+   1
+  ],
+  [
+   "A5023154530",
    "A5059954337",
+   1
+  ],
+  [
+   "A5023154530",
+   "A5121319980",
    1
   ],
   [
@@ -6249,6 +8377,46 @@
    1
   ],
   [
+   "A5025914398",
+   "A5101898635",
+   2
+  ],
+  [
+   "A5025914398",
+   "A5110852473",
+   8
+  ],
+  [
+   "A5025932345",
+   "A5047393047",
+   2
+  ],
+  [
+   "A5025932345",
+   "A5047828204",
+   3
+  ],
+  [
+   "A5025932345",
+   "A5057184477",
+   3
+  ],
+  [
+   "A5025932345",
+   "A5058503259",
+   3
+  ],
+  [
+   "A5025932345",
+   "A5102864317",
+   3
+  ],
+  [
+   "A5025932345",
+   "A5121319980",
+   5
+  ],
+  [
    "A5026389969",
    "A5027110240",
    1
@@ -6257,6 +8425,21 @@
    "A5026389969",
    "A5104272006",
    1
+  ],
+  [
+   "A5026523515",
+   "A5028480620",
+   4
+  ],
+  [
+   "A5026523515",
+   "A5046065519",
+   21
+  ],
+  [
+   "A5026523515",
+   "A5080445565",
+   4
   ],
   [
    "A5027015945",
@@ -6287,6 +8470,16 @@
    "A5028138013",
    "A5106711726",
    1
+  ],
+  [
+   "A5028480620",
+   "A5046065519",
+   21
+  ],
+  [
+   "A5028480620",
+   "A5080445565",
+   13
   ],
   [
    "A5029790665",
@@ -6354,8 +8547,23 @@
    1
   ],
   [
+   "A5035296344",
+   "A5101670036",
+   2
+  ],
+  [
    "A5036110536",
    "A5048937462",
+   2
+  ],
+  [
+   "A5036110536",
+   "A5053695863",
+   3
+  ],
+  [
+   "A5036110536",
+   "A5121319980",
    2
   ],
   [
@@ -6367,6 +8575,11 @@
    "A5036677151",
    "A5075242841",
    2
+  ],
+  [
+   "A5037310988",
+   "A5101472646",
+   1
   ],
   [
    "A5038257773",
@@ -6414,6 +8627,26 @@
    4
   ],
   [
+   "A5040797494",
+   "A5088705597",
+   1
+  ],
+  [
+   "A5040797494",
+   "A5126893265",
+   1
+  ],
+  [
+   "A5040797494",
+   "A5126904675",
+   1
+  ],
+  [
+   "A5040797494",
+   "A5126904927",
+   1
+  ],
+  [
    "A5040928347",
    "A5048867237",
    1
@@ -6422,6 +8655,16 @@
    "A5040928347",
    "A5061379245",
    1
+  ],
+  [
+   "A5040928347",
+   "A5101898635",
+   2
+  ],
+  [
+   "A5040928347",
+   "A5110852473",
+   3
   ],
   [
    "A5041445378",
@@ -6439,9 +8682,79 @@
    2
   ],
   [
+   "A5046065519",
+   "A5080445565",
+   48
+  ],
+  [
+   "A5047393047",
+   "A5047828204",
+   1
+  ],
+  [
+   "A5047393047",
+   "A5057184477",
+   1
+  ],
+  [
+   "A5047393047",
+   "A5058503259",
+   2
+  ],
+  [
+   "A5047393047",
+   "A5102864317",
+   2
+  ],
+  [
+   "A5047393047",
+   "A5121319980",
+   9
+  ],
+  [
+   "A5047828204",
+   "A5057184477",
+   4
+  ],
+  [
+   "A5047828204",
+   "A5058503259",
+   3
+  ],
+  [
+   "A5047828204",
+   "A5102864317",
+   9
+  ],
+  [
+   "A5047828204",
+   "A5108155185",
+   2
+  ],
+  [
+   "A5047828204",
+   "A5121319980",
+   7
+  ],
+  [
    "A5048867237",
    "A5061379245",
    5
+  ],
+  [
+   "A5048867237",
+   "A5101898635",
+   1
+  ],
+  [
+   "A5048867237",
+   "A5110852473",
+   2
+  ],
+  [
+   "A5048937462",
+   "A5053695863",
+   44
   ],
   [
    "A5049715404",
@@ -6479,6 +8792,46 @@
    3
   ],
   [
+   "A5057184477",
+   "A5058503259",
+   2
+  ],
+  [
+   "A5057184477",
+   "A5102864317",
+   6
+  ],
+  [
+   "A5057184477",
+   "A5121319980",
+   1
+  ],
+  [
+   "A5058503259",
+   "A5102864317",
+   3
+  ],
+  [
+   "A5058503259",
+   "A5121319980",
+   1
+  ],
+  [
+   "A5058763572",
+   "A5076013513",
+   2
+  ],
+  [
+   "A5058763572",
+   "A5100734028",
+   1
+  ],
+  [
+   "A5058763572",
+   "A5162031649",
+   1
+  ],
+  [
    "A5059954337",
    "A5089437330",
    9
@@ -6492,6 +8845,16 @@
    "A5060513804",
    "A5061755779",
    2
+  ],
+  [
+   "A5061379245",
+   "A5101898635",
+   1
+  ],
+  [
+   "A5061379245",
+   "A5110852473",
+   1
   ],
   [
    "A5061755779",
@@ -6524,6 +8887,16 @@
    1
   ],
   [
+   "A5076013513",
+   "A5100734028",
+   1
+  ],
+  [
+   "A5076013513",
+   "A5162031649",
+   1
+  ],
+  [
    "A5077639884",
    "A5100450358",
    1
@@ -6534,9 +8907,29 @@
    1
   ],
   [
+   "A5077639884",
+   "A5101670036",
+   1
+  ],
+  [
    "A5084771969",
    "A5087221064",
    2
+  ],
+  [
+   "A5088705597",
+   "A5126893265",
+   2
+  ],
+  [
+   "A5088705597",
+   "A5126904675",
+   2
+  ],
+  [
+   "A5088705597",
+   "A5126904927",
+   1
   ],
   [
    "A5089437330",
@@ -6552,6 +8945,61 @@
    "A5100450358",
    "A5101635984",
    1
+  ],
+  [
+   "A5100450358",
+   "A5101670036",
+   1
+  ],
+  [
+   "A5100734028",
+   "A5162031649",
+   1
+  ],
+  [
+   "A5101635984",
+   "A5101670036",
+   1
+  ],
+  [
+   "A5101898635",
+   "A5110852473",
+   2
+  ],
+  [
+   "A5102864317",
+   "A5108155185",
+   2
+  ],
+  [
+   "A5102864317",
+   "A5121319980",
+   3
+  ],
+  [
+   "A5108155185",
+   "A5121319980",
+   2
+  ],
+  [
+   "A5126893265",
+   "A5126904675",
+   2
+  ],
+  [
+   "A5126893265",
+   "A5126904927",
+   1
+  ],
+  [
+   "A5126904675",
+   "A5126904927",
+   1
+  ],
+  [
+   "A5136566881",
+   "A5136591078",
+   2
   ]
  ],
  "context": {
@@ -6559,7 +9007,7 @@
    {
     "id": "A5023154530",
     "name": "Julia Adler‐Milstein",
-    "circle": 2
+    "circle": 9
    }
   ],
   "chair": {
@@ -6582,49 +9030,30 @@
    ],
    "alternates_other_circle": [
     "A5004569519",
-    "A5049715404",
-    "A5099513631"
+    "A5038257773",
+    "A5049715404"
    ],
    "aspects": [
     "a5"
    ]
   },
-  "A5038257773": {
-   "via": [],
-   "direct": 0,
-   "alternates_same_circle": [
-    "A5004569519",
-    "A5049715404",
-    "A5099513631"
-   ],
-   "alternates_other_circle": [
-    "A5101381944",
-    "A5088705597",
-    "A5018877807"
-   ],
-   "aspects": [
-    "a1",
-    "a5"
-   ]
-  },
-  "A5048937462": {
+  "A5053695863": {
    "via": [
     {
      "id": "A5036110536",
      "name": "David Westfall Bates",
-     "joint_papers": 2,
+     "joint_papers": 3,
      "joint_with_chair": 1
     }
    ],
    "direct": 0,
    "alternates_same_circle": [],
    "alternates_other_circle": [
-    "A5101381944",
-    "A5088705597",
-    "A5018877807"
+    "A5011743846",
+    "A5073381241",
+    "A5036450106"
    ],
    "aspects": [
-    "a1",
     "a5"
    ]
   },
@@ -6663,6 +9092,23 @@
     "a4"
    ]
   },
+  "A5088705597": {
+   "via": [],
+   "direct": 0,
+   "alternates_same_circle": [
+    "A5126904927",
+    "A5126893265",
+    "A5126904675"
+   ],
+   "alternates_other_circle": [
+    "A5101381944",
+    "A5019645503",
+    "A5080445565"
+   ],
+   "aspects": [
+    "a1"
+   ]
+  },
   "A5093275966": {
    "via": [
     {
@@ -6692,9 +9138,9 @@
     "A5101381944"
    ],
    "alternates_other_circle": [
-    "A5088705597",
-    "A5018877807",
-    "A5011349649"
+    "A5019645503",
+    "A5080445565",
+    "A5162031649"
    ],
    "aspects": [
     "a1"
