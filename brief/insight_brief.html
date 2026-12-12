@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scholar Finder: who already works on each part of your project?</title>
+<style>
+/* Print style for the insight brief: 2 A4 pages. Colours follow app/web/app.css. */
+@page { size: A4; margin: 10mm 12mm 9.5mm 12mm; }
+:root {
+  --ink: #1d1d1b; --muted: #5f5e58; --accent: #0f766e; --line: #d9d7cf; --soft: #f3f2ec;
+  --a1: #7F77DD; --a2: #1D9E75; --a3: #D85A30; --a4: #378ADD; --a5: #D4537E; --a6: #BA7517;
+  --sans: "Segoe UI", Calibri, system-ui, sans-serif;
+  --serif: Cambria, Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; color: var(--ink); font: 8.95pt/1.295 var(--serif); hyphens: auto; }
+@media screen { body { max-width: 210mm; margin: 0 auto; padding: 10mm 12mm; background: #fff; } html { background: #e9e8e3; } }
+
+header { border-bottom: 1.6pt solid var(--accent); padding-bottom: 2mm; margin-bottom: 2.6mm; }
+h1 { font: 700 15.5pt/1.15 var(--sans); margin: 0 0 1.2mm; letter-spacing: -0.1pt; }
+.sub { font: 8pt/1.35 var(--sans); color: var(--muted); margin: 0; }
+
+.cols { column-count: 2; column-gap: 5mm; }
+h2 { font: 700 9.6pt/1.2 var(--sans); color: var(--accent); margin: 1.9mm 0 0.7mm; break-after: avoid; }
+.cols > h2:first-child { margin-top: 0; }
+p { margin: 0 0 0.9mm; text-align: justify; }
+strong { font-weight: 700; }
+
+/* wide elements span both columns */
+.dp, .box, .flow { column-span: all; }
+
+table { border-collapse: collapse; width: 100%; font: 7.5pt/1.22 var(--sans); }
+th, td { text-align: left; vertical-align: top; padding: 0.35mm 1.4mm; border-bottom: 0.5pt solid var(--line); }
+th { font-weight: 700; border-bottom: 0.9pt solid var(--ink); }
+td p { margin: 0; text-align: left; }
+
+.dp { margin: 1.4mm 0 2.2mm; }
+.dp th:nth-child(1), .dp td:nth-child(1) { width: 15%; }
+.dp th:nth-child(2), .dp td:nth-child(2) { width: 42%; }
+.dp th:nth-child(3), .dp td:nth-child(3) { width: 22%; }
+.dp th:nth-child(4), .dp td:nth-child(4) { width: 21%; color: var(--muted); }
+
+.flow { display: flex; gap: 1.2mm; margin: 0.6mm 0 2.2mm; font: 7.4pt/1.22 var(--sans); }
+.flow span { flex: 1; background: var(--soft); border-top: 1.6pt solid var(--accent); padding: 1.1mm 1.4mm; position: relative; }
+.flow span:nth-child(2) { border-top-color: var(--a1); } .flow span:nth-child(3) { border-top-color: var(--a2); }
+.flow span:nth-child(4) { border-top-color: var(--a3); } .flow span:nth-child(5) { border-top-color: var(--a4); }
+.flow span:nth-child(6) { border-top-color: var(--a5); }
+.flow b { color: var(--accent); margin-right: 0.8mm; }
+
+.box { background: var(--soft); border-left: 2pt solid var(--accent); padding: 1.3mm 2.4mm 1.1mm; margin: 1.3mm 0 2mm; break-inside: avoid; }
+.box .boxtitle { font: 700 8.2pt/1.3 var(--sans); color: var(--accent); margin: 0 0 1mm; text-align: left; }
+.box table { margin-bottom: 1mm; }
+.box th:first-child, .box td:first-child { width: 4.5%; font-weight: 700; color: var(--accent); }
+.box table:first-of-type th:nth-child(2), .box table:first-of-type td:nth-child(2) { width: 30%; white-space: nowrap; }
+.box table:first-of-type th { white-space: nowrap; }
+.box table:first-of-type td:nth-child(n+3) { white-space: nowrap; }
+.box table:last-of-type th:nth-child(3), .box table:last-of-type td:nth-child(3),
+.box table:last-of-type th:nth-child(4), .box table:last-of-type td:nth-child(4) { width: 1%; white-space: nowrap; }
+.box p { font: 7.1pt/1.3 var(--sans); color: var(--muted); margin: 0 0 1.1mm; text-align: left; }
+.box code, .box td:last-child code { font: 6.9pt var(--sans); color: var(--muted); }
+code { font-family: Consolas, monospace; font-size: 0.92em; }
+
+.refs h2 { margin-top: 2.4mm; }
+.refs p { font: 6.4pt/1.16 var(--sans); padding-left: 3mm; text-indent: -3mm; margin: 0 0 0.15mm; text-align: left; hyphens: none; }
+</style>
+</head>
+<body>
+<header>
+<h1>Scholar Finder: who already works on each part of your project?</h1>
+<p class="sub">Insight brief · Team 01 “Literature maps” · ICIS 2026 Hackathon, Lisbon, 13 December 2026<br>
+Luke Bölling, Shichao Jia, Jeff Nickerson, Kinjalk Srivastava · Code, prompts and saved runs: github.com/jscmp4/icis2026-team01-literature-maps</p>
+</header>
+<div class="cols">
+
+<h2>1. The problem: expertise you cannot see</h2>
+<p>One of us spent two years looking for a PhD supervisor who knew both computer science and psychology. Such people existed. But every search returned one field at a time, and advice came from whoever colleagues happened to know.</p>
+<p>The same blindness returns throughout academic work. A track chair needs reviewers; an author must suggest four or five; a project lead needs a co-author for the missing part. None can see who actually works on each part of their project. So they fall back on two proxies: people they know, and people who are famous. <strong>Scholar Finder makes that expertise visible, part by part, with the papers to prove it.</strong></p>
+<h2>2. Why it matters to IS</h2>
+<p><strong>Reviewing capacity is strained.</strong> At four of six ecology journals, the share of review invitations that produced a review fell for 13 years, and people who received more invitations agreed less often (Fox et al., 2017). Generative AI adds load: submissions to <em>Organization Science</em> rose 42% after ChatGPT (Gartenberg et al., 2026).</p>
+<p><strong>Cross-field work meets judges who cover one part.</strong> The more disciplines a proposal spans, the lower its chance of funding (Bromham et al., 2016). IS draws on many reference disciplines, so many IS projects cross fields by design.</p>
+<p><strong>Fame concentrates requests.</strong> Choosing by fame repeats the Matthew effect: attention flows to those who already have most (Merton, 1968). They are overloaded and decline, while early-career experts who fit stay unseen.</p>
+<p>In IS terms, a field lacks a transactive memory, a shared directory of who knows what (Wegner, 1987). We build one on demand, project by project, from open data.</p>
+<h2>3. Design principles</h2>
+<p>We state seven principles in the form of Gregor, Kruse &amp; Seidel (2020). DP1–DP3 answer what professors and a mentor told us at the event (P1–P3, M1) and our own story (S1); DP4–DP7 keep the tool honest and usable.</p>
+<div class="dp">
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Mechanism: provide…</th>
+<th>Aim: so that…</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DP1</strong> Aspect-level matching</td>
+<td>an LLM split into aspects the user edits; people ranked per aspect; the smallest covering team</td>
+<td>users find someone for every part, not only the main topic</td>
+<td>P1: relevance is not one topic; S1</td>
+</tr>
+<tr>
+<td><strong>DP2</strong> Fit, not fame</td>
+<td>order by fit only; career bands from public signals, with evidence, as filters only; an early-career pick per reviewer set</td>
+<td>requests spread beyond the famous</td>
+<td>P2: a set diverse by experience; Merton (1968)</td>
+</tr>
+<tr>
+<td><strong>DP3</strong> Backups</td>
+<td>the next fitting people for anyone who declines</td>
+<td>a shortlist survives declines</td>
+<td>P3: extras for rejections; M1</td>
+</tr>
+<tr>
+<td><strong>DP4</strong> Evidence for every name</td>
+<td>names only from OpenAlex; three papers beside each; a one-line &ldquo;why&rdquo; the LLM writes from those papers only</td>
+<td>every suggestion can be checked</td>
+<td>LLMs alone cite papers that do not exist (R9)</td>
+</tr>
+<tr>
+<td><strong>DP5</strong> Conflict screening</td>
+<td>removal of recent co-authors and same-institution people in reviewer mode, with the reason shown</td>
+<td>reviewer lists are clean</td>
+<td>review integrity</td>
+</tr>
+<tr>
+<td><strong>DP6</strong> One engine, role views</td>
+<td>one ranking; supervisor, reviewer and collaborator views change only the filters</td>
+<td>students, authors, chairs and project leads share one tool</td>
+<td>same data, different tasks</td>
+</tr>
+<tr>
+<td><strong>DP7</strong> The human decides</td>
+<td>a shortlist, not an assignment; public data, no contacts, no person scores; a plain message when nobody is close</td>
+<td>users stay accountable; people suggested are treated fairly</td>
+<td>publication data shows expertise, not review quality</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>4. The artifact</h2>
+<div class="flow"><span><b>1</b> Paste a project</span><span><b>2</b> Aspects; you edit</span><span><b>3</b> Papers per aspect</span><span><b>4</b> Score each person</span><span><b>5</b> Coverage, a team</span><span><b>6</b> Filters, backups</span></div>
+
+<p>A user pastes a project description, an abstract or an idea. Claude Opus 5.5 splits it into three to six aspects, each a label and a search sentence, which the user can edit. For each aspect, and once for the whole text, semantic search in OpenAlex (Priem et al., 2022) returns the 50 closest works of the last five years. Their authors become candidates, each scored on their own record: we embed their 30 most recent papers (bge-small-en-v1.5) and take a weighted average of the similarity of their three closest papers to each aspect. The overall order fuses the whole-text and per-aspect rankings by reciprocal rank fusion (Cormack et al., 2009).</p>
+<p>The screen shows people per aspect, a coverage grid and a small team that covers every aspect. Role views filter the same ranking: career bands in supervisor mode; conflicts removed and an early-career pick in reviewer mode; the next fitting people when someone declines (&ldquo;path to yes&rdquo;); a swipe deck for the shortlist. The LLM does only what needs language, splitting the project and explaining each match; retrieval and ranking stay in code that can be checked. Every response is cached, so runs repeat and the demo works offline.</p>
+<h2>5. Evaluation</h2>
+<p>We ran a technical experiment (Peffers et al., 2012) judged on effectiveness (Sonnenberg &amp; vom Brocke, 2012). Fifty papers from 2025–2026 issues of seven AIS Basket journals go in as new projects, authors hidden. Every method searches only the five years before each paper, with the paper and its earlier versions hidden. Do the real authors come back? They are one right answer among many, so recall is a lower bound for comparing methods. Baselines: whole-abstract semantic search (similar to JANE), keyword search with votes per author, citation ranking, and a plain LLM asked for five reviewers with three papers each.</p>
+<p><strong>DP1, met on coverage, not on recovery.</strong> Our top 10 has someone close on more of a project&rsquo;s aspects than any baseline, and the split itself adds coverage over the same pipeline with the whole abstract as one aspect (R4–R5). We added this measure after the first results, but fixed its definition before computing any coverage number; the LLM judge sees no names or methods. On finding the real authors we beat keyword and citation ranking, match whole-abstract search, and trail the one-aspect version slightly, within noise (R1–R3). So the split finds people for more parts of a project, not more of its authors. Rank fusion was added after the first results on these papers, so our recovery figure is not a clean held-out number. The covering team rarely held a real author (R11). A written scoring rule, drafted partway through the first run, chose the demo case (R13).</p>
+<p><strong>DP2, met against citation ranking; bands are weak.</strong> Citation ranking returns almost no early-career people; ours keeps them in view, as the other fit-based methods do, so the gain comes from ranking by fit (R6). Bands often missed the public rank (R7): papers from the PhD years and fast promotions distort career age.</p>
+<p><strong>DP3, backups exist</strong> on every test paper (R8); whether they would accept is untested.</p>
+<p><strong>DP4–DP5, evidence holds.</strong> A plain LLM named fewer real authors than our tool or whole-abstract search (R10), and many papers it cites as evidence are wrong or missing (R9). Ours are retrieved from each person&rsquo;s own record; the failure left is identity. Conflicts were right in the reviewer run checked by hand (R12). DP6–DP7 are shown in the demo, not tested.</p>
+<div class="box">
+<p class="boxtitle">Results: every measured number in this brief. Final evaluation on the frozen pipeline 2026-12-12.7; all measured 12 Dec 2026.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>50 papers, 155 real authors</th>
+<th>Scholar Finder</th>
+<th>One aspect</th>
+<th>Whole-abstract</th>
+<th>Keyword</th>
+<th>Citation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Recall@10 [95% CI]</td>
+<td>13.5% [7, 21]</td>
+<td>15.3% [8, 23]</td>
+<td>12.5% [6, 19]</td>
+<td>2.9% [0, 7]</td>
+<td>1.3% [0, 3]</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Papers with a real author in the top 10</td>
+<td>26%</td>
+<td>28%</td>
+<td>24%</td>
+<td>4%</td>
+<td>4%</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Recall@10 difference [95% CI]</td>
+<td></td>
+<td>−2 [−6, +2]</td>
+<td>+1 [−5, +8]</td>
+<td>+11 [+3, +18]</td>
+<td>+12 [+5, +19]</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Aspects covered by the top 10 [95% CI]</td>
+<td>75% [70, 80]</td>
+<td>69% [64, 75]</td>
+<td>62% [56, 68]</td>
+<td>33% [26, 40]</td>
+<td>19% [14, 25]</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Coverage difference [95% CI]</td>
+<td></td>
+<td>+6 [+2, +10]</td>
+<td>+13 [+8, +18]</td>
+<td>+42 [+35, +49]</td>
+<td>+56 [+50, +62]</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Early-career share of the top 10</td>
+<td>20%</td>
+<td>23%</td>
+<td>20%</td>
+<td>21%</td>
+<td>0.2%</td>
+</tr>
+</tbody>
+</table>
+<p>Recall@10: share of a paper&rsquo;s real authors in the top 10 (ours before rank fusion: 9.1%). Coverage: share of its aspects with someone close in the top 10, by a blind LLM judge; placebo (another paper&rsquo;s top 10): 11%. One aspect: our pipeline, whole abstract as the only aspect. Differences: ours minus the method, in points; on coverage ours is better/worse on 19/6, 28/3, 43/1, 49/0 papers. Sources: <code>eval/results.md</code>, <code>eval/interpretation.md</code>, <code>eval/out/metrics.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Other checks</th>
+<th>Result</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R7</td>
+<td>Career band matches the rank on a public faculty page</td>
+<td>7 of 13 scholars</td>
+<td><code>eval/results.md</code></td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Top person removed: papers with 3+ fitting left; mean left; fit vs the removed</td>
+<td>50 of 50; 9.3; 114%</td>
+<td><code>eval/results.md</code></td>
+</tr>
+<tr>
+<td>R9</td>
+<td>A plain LLM&rsquo;s 737 cited papers: by the named person / by others / no record</td>
+<td>71% / 7% / 23%</td>
+<td><code>eval/llm_direct/results.md</code></td>
+</tr>
+<tr>
+<td>R10</td>
+<td>Recall@5 by name: plain LLM / Scholar Finder / whole-abstract search</td>
+<td>6% / 10% / 11%</td>
+<td><code>eval/llm_direct/</code>, <code>eval/out/</code></td>
+</tr>
+<tr>
+<td>R11</td>
+<td>Covering team holds a real author (40 papers): collaborator / reviewer</td>
+<td>12.5% / 12.5%</td>
+<td><code>eval/out/metrics.json</code></td>
+</tr>
+<tr>
+<td>R12</td>
+<td>Demo-case names checked by hand: identity right; conflicts right</td>
+<td>23 of 24; all</td>
+<td><code>demo/checks.md</code></td>
+</tr>
+<tr>
+<td>R13</td>
+<td>Demo case (JMIS 2025): its authors&rsquo; ranks, ours / whole-abstract</td>
+<td>#1, #3 / #16, #15</td>
+<td><code>eval/results.md</code>, <code>demo/candidates.md</code></td>
+</tr>
+<tr>
+<td>R14</td>
+<td>A new project, end to end: OpenAlex cost; time</td>
+<td>$0.012–0.014; 27–31 s</td>
+<td><code>app/backend/, deploy/ README.md</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>6. How it differs from existing work</h2>
+<p>Aspect-based reviewer matching is not new, and we claim no new algorithm. Prior work matches reviewers to a paper&rsquo;s aspects (Karimzadehgan et al., 2008), picks groups that jointly cover its topics (Karimzadehgan &amp; Zhai, 2012; Long et al., 2013), weights those topics (Kou et al., 2015), adds authority and diversity of experience (Kreutz &amp; Schenkel, 2021) and forms teams that cover required skills (Lappas et al., 2009). TPMS scores paper–reviewer pairs (Charlin &amp; Zemel, 2013); JANE sums whole-abstract similarity per author (Schuemie &amp; Kors, 2008); Prophy ranks experts per topic (Prophy, n.d.); Elsevier&rsquo;s Find Reviewers puts author-suggested names and past reviewers above content match (Elsevier, n.d.).</p>
+<p>What differs is the combination and the user. Aspects are written from the project&rsquo;s own text and stay visible and editable; set-coverage methods draw topics from a fixed topic model. The user is whoever holds the project, from student to chair, not only an organiser optimising a conference. Coverage is a grid with papers beside every name, not a term in an objective function. It runs on open data and holds no contact details.</p>
+<h2>7. Limitations</h2>
+<p><strong>Identity.</strong> OpenAlex merges and splits people: a senior IS scholar&rsquo;s main profile lists another university, and a merged profile appeared in our demo case. Evidence papers let users catch this; strict id matching undercounts hits for every method.</p>
+<p><strong>A technical experiment, not a field study.</strong> It shows that real experts can be found and that backups exist, not that invitations get accepted or that chairs decide better.</p>
+<p><strong>An LLM we cannot pin down.</strong> Claude Opus 5.5 takes no temperature setting. Answers are cached by model, prompt and input, so reruns repeat, but a fresh split of the same text may differ.</p>
+<p><strong>A narrow test.</strong> IS papers only, with wide intervals; recovery needs a fresh test set. Coverage uses our own aspects, judged by the model family that wrote them, from titles only. Earlier versions of a paper are found by title alone.</p>
+<h2>8. Research potential</h2>
+<p><strong>A field study with track chairs.</strong> Randomise submissions between the tool and the usual search. Measure invitation acceptance, time to fill a panel, how evenly requests spread, the early-career share, and editors&rsquo; ratings of the reviews. <strong>Supervisor search</strong> with doctoral consortium students: do they reach beyond their network?</p>
+<p><strong>Theory.</strong> Does visible expertise reduce reliance on status cues, and so weaken the Matthew effect in reviewing? Does evidence beside a name change trust in algorithmic advice?</p>
+<p><strong>The next AI step.</strong> An LLM reads each candidate paper against each aspect and quotes the supporting sentence, checked by two people.</p>
+<section class="refs">
+<h2>References</h2>
+<p>Bromham, L., Dinnage, R., &amp; Hua, X. (2016). Interdisciplinary research has consistently lower funding success. <em>Nature, 534</em>(7609), 684–687.</p>
+<p>Charlin, L., &amp; Zemel, R. S. (2013). The Toronto Paper Matching System: An automated paper-reviewer assignment system. <em>ICML Workshop on Peer Reviewing and Publishing Models</em>.</p>
+<p>Cormack, G. V., Clarke, C. L. A., &amp; Buettcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. <em>SIGIR &lsquo;09</em>, 758–759.</p>
+<p>Elsevier (n.d.). Find reviewers using Scopus in Editorial Manager. elsevier.support, accessed 12 Dec 2026.</p>
+<p>Fox, C. W., Albert, A. Y. K., &amp; Vines, T. H. (2017). Recruitment of reviewers is becoming harder at some journals. <em>Research Integrity and Peer Review, 2</em>, 3.</p>
+<p>Gartenberg, C., Hasan, S., Murray, A., &amp; Pierce, L. (2026). More versus better: Artificial intelligence, incentives, and the emerging crisis in peer review. <em>Organization Science, 37</em>(3), 795–812.</p>
+<p>Gregor, S., Kruse, L. C., &amp; Seidel, S. (2020). Research perspectives: The anatomy of a design principle. <em>Journal of the Association for Information Systems, 21</em>(6), 1622–1652.</p>
+<p>Karimzadehgan, M., &amp; Zhai, C. (2012). Integer linear programming for constrained multi-aspect committee review assignment. <em>Information Processing &amp; Management, 48</em>(4), 725–740.</p>
+<p>Karimzadehgan, M., Zhai, C., &amp; Belford, G. (2008). Multi-aspect expertise matching for review assignment. <em>CIKM &lsquo;08</em>, 1113–1122.</p>
+<p>Kou, N. M., U, L. H., Mamoulis, N., &amp; Gong, Z. (2015). Weighted coverage based reviewer assignment. <em>SIGMOD &lsquo;15</em>, 2031–2046.</p>
+<p>Kreutz, C. K., &amp; Schenkel, R. (2021). RevASIDE: Assignment of suitable reviewer sets for publications from fixed candidate pools. <em>iiWAS 2021</em>, 57–68.</p>
+<p>Lappas, T., Liu, K., &amp; Terzi, E. (2009). Finding a team of experts in social networks. <em>KDD &lsquo;09</em>, 467–476.</p>
+<p>Long, C., Wong, R. C.-W., Peng, Y., &amp; Ye, L. (2013). On good and fair paper-reviewer assignment. <em>ICDM 2013</em>, 1145–1150.</p>
+<p>Merton, R. K. (1968). The Matthew effect in science. <em>Science, 159</em>(3810), 56–63.</p>
+<p>Peffers, K., Rothenberger, M., Tuunanen, T., &amp; Vaezi, R. (2012). Design science research evaluation. <em>DESRIST 2012</em>, LNCS 7286, 398–410.</p>
+<p>Priem, J., Piwowar, H., &amp; Orr, R. (2022). OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv:2205.01833.</p>
+<p>Prophy (n.d.). Referee Finder. prophy.ai/referee-finder, accessed 12 Dec 2026.</p>
+<p>Schuemie, M. J., &amp; Kors, J. A. (2008). Jane: Suggesting journals, finding experts. <em>Bioinformatics, 24</em>(5), 727–728.</p>
+<p>Sonnenberg, C., &amp; vom Brocke, J. (2012). Evaluations in the science of the artificial: Reconsidering the build-evaluate pattern in design science research. <em>DESRIST 2012</em>, LNCS 7286, 381–397.</p>
+<p>Wegner, D. M. (1987). Transactive memory: A contemporary analysis of the group mind. In B. Mullen &amp; G. R. Goethals (Eds.), <em>Theories of Group Behavior</em> (pp. 185–208). Springer.</p>
+</section>
+</div>
+</body>
+</html>
