@@ -4,7 +4,10 @@ You are helping a member of Team 01 "Literature maps" at the ICIS 2026 hackathon
 ("Building AI-Enabled Tools to Empower IS Researchers", Lisbon, 12–13 Dec 2026).
 This repo holds the team's research notes, plans and prototypes. Read this file first.
 
-Last updated: Sat 12 Dec 2026, evening (Lisbon time).
+Team: Bushra Alsulayyim, Lorenz Baum, Shichao Jia, Kinjalk Srivastava. Use these names, in this
+order, wherever the team is listed (slides, brief, README).
+
+Last updated: Sun 13 Dec 2026, morning (Lisbon time).
 
 ## Ground rules
 
@@ -109,8 +112,8 @@ close on the swipe deck.
 who knew both computer science and psychology), told as "one of us", no name.
 
 **Open decisions:** the name is settled (see the next section). Still open: seniority
-cut-offs, who presents. Ownership proposal: pipeline and data = Shichao; story, brief and
-Q&A = Jeff; the rest is split among the team.
+cut-offs, who presents. Ownership proposal: pipeline and data = Shichao; the rest is split
+among the team.
 
 **Main risks:** budget running out on shared Wi-Fi; seniority misread across fields;
 gaming of author-suggested reviewers; fame bias; turning into a people-rating tool;

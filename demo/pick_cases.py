@@ -35,8 +35,8 @@ ICIS_NAMES = {"international conference on information systems"}
 # Judges and teammates: (ASCII-folded surname(s), given-name stem)
 INSIDERS = {
     "judge": [("abbasi", "ahmed"), ("siau", "keng"), ("yoo", "youngjin")],
-    "teammate": [("jia", "shichao"), ("nickerson", "jeff"), ("bolling", "luke"),
-                 ("boelling", "luke"), ("srivastava", "kinjalk")],
+    "teammate": [("alsulayyim", "bushra"), ("baum", "lorenz"), ("jia", "shichao"),
+                 ("srivastava", "kinjalk")],
 }
 INSIDER_IDS = {"A5017579509": "judge Youngjin Yoo", "A5122281037": "judge Youngjin Yoo (LSE fragment)"}
 

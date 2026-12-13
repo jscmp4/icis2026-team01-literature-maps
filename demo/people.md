@@ -19,7 +19,7 @@ the small same-name ids at the right institution were read, to find split-off pi
 | Aron Lindberg | co-chair | `A5069474434` | 0000-0001-6920-6603 | 6 of 6 | Stevens, Case Western |
 | Anna Sigríður Islind | co-chair | `A5065150090` | 0000-0002-4563-0001 | 3 of 6 | Reykjavík University, University West |
 | Ke-Wei Huang | co-chair | `A5061690540` | 0000-0002-9932-6195 | 8 of 8 | NUS |
-| Jeffrey V. Nickerson | teammate, professor | `A5084449778` | 0000-0001-8590-3898 | (not in the profile file) | Stevens |
+| Jeffrey V. Nickerson | professor | `A5084449778` | 0000-0001-8590-3898 | (not in the profile file) | Stevens |
 
 ## Problems found, per person
 

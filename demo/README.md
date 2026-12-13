@@ -17,8 +17,9 @@ reported for every paper, so anyone can check what the looser one adds.
 ## Gates (a paper must pass all three to be a showcase case)
 
 - **G1, no insiders.** No author of the paper is a judge (Ahmed Abbasi, Keng Siau, Youngjin Yoo)
-  or a teammate (Shichao Jia, Jeff Nickerson, Luke Bölling, Kinjalk Srivastava). Names are
-  matched on the ASCII-folded surname plus the start of the given name.
+  or a teammate (Bushra Alsulayyim, Lorenz Baum, Shichao Jia, Kinjalk Srivastava). Names are
+  matched on the ASCII-folded surname plus the start of the given name. (The teammate list was
+  corrected on 13 Dec; no test paper has an author with an old or a new name, so no result changes.)
 - **G2, a real win over whole-abstract search.** At least one real author (an author with earlier
   OpenAlex work, as the evaluation defines it) is *found* by our tool and *missed* by the
   whole-abstract semantic baseline.
@@ -88,7 +89,7 @@ quote a hit rate from it**: it has 7 people and up to 21 papers, chosen because 
 the room.
 
 **People.** Judges Ahmed Abbasi, Keng Leng Siau, Youngjin Yoo; co-chairs Aron Lindberg, Anna
-Sigríður Islind, Ke-Wei Huang; teammate Jeff Nickerson (a professor). Mentors and other professors
+Sigríður Islind, Ke-Wei Huang; Jeff Nickerson (Stevens professor). Mentors and other professors
 at the event are added when the user names them. Each person is resolved to OpenAlex ids by
 `people_check.py` and by hand; the ids and the checks are in `people.md`.
 

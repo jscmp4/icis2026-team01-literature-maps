@@ -15,7 +15,7 @@ Rules for this file:
 # Scholar Finder: who already works on each part of your project?
 
 <p class="sub">Insight brief · Team 01 “Literature maps” · ICIS 2026 Hackathon, Lisbon, 13 December 2026<br>
-Luke Bölling, Shichao Jia, Jeff Nickerson, Kinjalk Srivastava · Code, prompts and saved runs: github.com/jscmp4/icis2026-team01-literature-maps</p>
+Bushra Alsulayyim, Lorenz Baum, Shichao Jia, Kinjalk Srivastava · Code, prompts and saved runs: github.com/jscmp4/icis2026-team01-literature-maps</p>
 
 </header>
 

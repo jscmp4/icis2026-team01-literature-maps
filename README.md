@@ -3,6 +3,8 @@
 Research notes, plans and prototypes for Team 01 at the ICIS 2026 hackathon
 "Building AI-Enabled Tools to Empower IS Researchers" (Lisbon, 12–13 Dec 2026).
 
+**Team:** Bushra Alsulayyim, Lorenz Baum, Shichao Jia, Kinjalk Srivastava.
+
 **Where we are (Sat 12 Dec):** the current plan is
 [`05_团队方案/product_brief.html`](05_团队方案/product_brief.html) (product brief, draft 2):
 describe a project, break it into aspects, and find the people whose recent work is closest
