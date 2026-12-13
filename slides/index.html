@@ -7,7 +7,9 @@
 <!--
   Pitch deck for the 5-minute presentation. One page, no network needed.
   Keys: → Space PageDown next · ← PageUp previous · Home / End · F fullscreen · N speaker notes and timer
+        S presenter view (a second window: script, current and next slide, timers; drag it to the laptop screen)
         P play or pause the demo video · R restart the timer · ? help. A presenter clicker works (PageDown / PageUp).
+        The Presenter view button appears at the top right while the mouse moves.
   Source: slides/index.html (reads assets/ and ../video/out/demo_ai_eric.mp4).
   Single file to send around: python slides/build.py  ->  slides/out/Scholar_Finder_pitch.html
   Content and order follow the team's Google Slides draft (pages 7-14, 13 Dec morning), in the app's look.
@@ -236,6 +238,51 @@ b,strong{font-weight:680}
 .hint{position:fixed;right:16px;bottom:12px;font:13px var(--font);color:#8b8a83;z-index:19;opacity:0;transition:opacity .6s}
 .hint.show{opacity:1}
 .notes{display:none}
+
+/* presenter view: the button on the slides, and the pop-up window (body.pv) */
+.pvbtn{position:fixed;right:16px;top:14px;z-index:25;display:flex;align-items:center;gap:8px;font:600 14px var(--font);color:#eceae4;background:rgba(24,24,22,.88);border:0;border-radius:999px;padding:8px 15px 8px 12px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.pvbtn.show{opacity:1;pointer-events:auto}
+.pvbtn svg{width:18px;height:18px}
+.print .pvbtn{display:none}
+body.pv{background:#151513;color:#eceae4;height:100vh;overflow:hidden;display:flex;flex-direction:column;font-family:var(--font)}
+.pv-top{display:flex;align-items:center;gap:20px;padding:10px 18px;border-bottom:1px solid #2c2c29;font-size:15px;color:#a3a19a;flex:none}
+.pv-brand{display:flex;align-items:center;gap:10px;color:#eceae4;font-weight:650;font-size:15px}
+.pv-brand .mk{width:22px;height:22px}
+.pv-pos{font-size:20px;font-weight:720;color:#eceae4;font-variant-numeric:tabular-nums}
+.pv .sp{flex:1}
+.pv-clock{display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
+.pv-clock .lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.pv-clock b{font-size:28px;color:#eceae4;font-weight:720}
+.pv-clock b.warn{color:#f0b429}.pv-clock b.over{color:#ff6b5a}
+.pv-pace{padding:4px 12px;border-radius:999px;font-weight:680;font-size:14px;background:#1f3532;color:#7fd3c8;white-space:nowrap}
+.pv-pace.late{background:#3d2420;color:#ff8a7a}.pv-pace.idle{background:#2a2a27;color:#a3a19a}
+.pv button{font:600 15px var(--font);color:#eceae4;background:#2a2a27;border:1px solid #3a3a36;border-radius:8px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.pv button:hover{background:#34342f}
+.pv button.pri{background:var(--accent);border-color:var(--accent)}
+.pv button.pri:hover{background:var(--accent-d)}
+.pv-main{flex:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;padding:14px 18px;min-height:0}
+.pv-left,.pv-right{display:flex;flex-direction:column;gap:8px;min-height:0}
+.pv-left{overflow:hidden}
+.pv-cap{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8b8a83;font-weight:700}
+.pv-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#fff;box-shadow:0 0 0 1px #34342f;flex:none}
+.pv-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;color:var(--ink);background:radial-gradient(1400px 900px at 18% 10%,#ffffff 0%,#f7f8f5 45%,#e8ede7 100%)}
+.pv-stage .slide,.pv-stage .rv{transition:none}
+.pv-vph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#111;color:#ddd;font-size:64px;font-weight:700}
+.pv-vph span{font-size:38px;font-weight:500;color:#9a998f}
+.pv-end{position:absolute;inset:0;display:grid;place-items:center;background:#1d1d1b;color:#8b8a83;font-size:16px}
+.pv-vid{display:flex;align-items:center;gap:12px;font-size:15px;color:#a3a19a;font-variant-numeric:tabular-nums}
+.pv-vid[hidden]{display:none}
+.pv-vid .tr{flex:1;height:6px;background:#2c2c29;border-radius:3px;overflow:hidden}
+.pv-vid .tr i{display:block;height:100%;width:0;background:#2bb3a3}
+.pv-nextrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;flex:none}
+.pv-nextbox{display:flex;flex-direction:column;gap:8px}
+.pv-nt{font-size:15px;line-height:1.4;color:#a3a19a;padding-top:24px}
+.pv-script{flex:1;min-height:0;overflow:auto;background:#1d1d1b;border:1px solid #2c2c29;border-radius:10px;padding:16px 22px;font-size:var(--pvfs,26px);line-height:1.5;color:#f3f1ea}
+.pv-script p{margin:0 0 .7em}
+.pv-script em{color:#8fd3c9;font-size:.8em}
+.pv-bot{display:flex;align-items:center;gap:10px;padding:10px 18px 12px;border-top:1px solid #2c2c29;flex:none}
+.pv-tip{color:#8b8a83;font-size:13px;line-height:1.35}
+.pv-lost{position:fixed;inset:0;z-index:9;background:rgba(10,10,9,.94);display:grid;place-items:center;text-align:center;font-size:22px;line-height:1.5;padding:40px}
 </style>
 </head>
 <body>
@@ -511,8 +558,9 @@ Recording: 0:00 title · 0:02 copy an abstract · 0:07 paste, Find people · 0:1
 
 <div id="prog"></div>
 <div id="notes"><div class="top"><b id="nt"></b><span id="nn"></span><span class="clock" id="clock">0:00</span></div><div class="say" id="say"></div><div class="next" id="next"></div></div>
-<div id="help"><kbd>→</kbd>next &nbsp; <kbd>←</kbd>back<br><kbd>F</kbd>fullscreen<br><kbd>N</kbd>speaker notes and timer<br><kbd>P</kbd>play or pause the video<br><kbd>R</kbd>restart the timer<br><kbd>Home</kbd><kbd>End</kbd>first, last</div>
-<div class="hint" id="hint">Press F for fullscreen · N for notes · ? for keys</div>
+<div id="help"><kbd>→</kbd>next &nbsp; <kbd>←</kbd>back<br><kbd>S</kbd>presenter view (new window)<br><kbd>F</kbd>fullscreen<br><kbd>N</kbd>speaker notes and timer<br><kbd>P</kbd>play or pause the video<br><kbd>R</kbd>restart the timer<br><kbd>Home</kbd><kbd>End</kbd>first, last</div>
+<div class="hint" id="hint">S presenter view · F fullscreen · N notes · ? keys</div>
+<button class="pvbtn" id="pvbtn" title="Open the presenter view in a new window (S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M6 9h8M6 12h5"/></svg>Presenter view</button>
 <script id="video-b64" type="text/plain"></script>
 
 <script>
@@ -563,9 +611,15 @@ Recording: 0:00 title · 0:02 copy an abstract · 0:07 paste, Find people · 0:1
   }
   ['timeupdate', 'seeked', 'loadedmetadata'].forEach(ev => video.addEventListener(ev, syncSteps));
 
-  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const fmt = s => { s = Math.max(0, s); return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`; };
   const budget = i => slides.slice(0, i).reduce((a, s) => a + (+s.dataset.t || 0), 0);
   const TOTAL = budget(N);
+  let ts = Date.now();                                   // when the current slide came up
+  const elapsed = () => (t0 ? (Date.now() - t0) / 1000 : 0);
+  // Start or restart the talk clock as if we were at the planned start of this slide (0:00 on slide 1)
+  const restartTimer = () => { t0 = Date.now() - budget(Math.max(cur, 0)) * 1000; ts = Date.now(); tick(); };
+  const titleOf = s => (((s && s.querySelector('h2,h1,.lead')) || {}).textContent || '').trim().replace(/\s+/g, ' ');
+  const togglePlay = () => { if (slides[cur].dataset.video) video.paused ? playVideo() : video.pause(); };
 
   function show(i) {
     i = Math.max(0, Math.min(N - 1, i));
@@ -583,37 +637,180 @@ Recording: 0:00 title · 0:02 copy an abstract · 0:07 paste, Find people · 0:1
     document.getElementById('say').textContent = ((s.querySelector('.notes') || {}).textContent || '').trim();
     const nx = slides[i + 1] && (slides[i + 1].querySelector('h2,h1,.lead') || {}).textContent;
     document.getElementById('next').textContent = nx ? 'Next: ' + nx.trim().slice(0, 90) : 'Last slide';
-    if (t0 === null && i > 0) t0 = Date.now();
+    // Not started by hand: start when leaving the title, at that slide's planned start
+    if (t0 === null && i > 0) t0 = Date.now() - budget(i) * 1000;
+    ts = Date.now();
+    renderPv();
   }
-  setInterval(() => { document.getElementById('clock').textContent = t0 ? `${fmt((Date.now() - t0) / 1000)} of ${fmt(TOTAL)}` : 'timer starts on slide 2'; }, 500);
+
+  // ---- Presenter view: S or the button opens a second window for the laptop screen ----
+  // The pop-up is an about:blank window this page writes into and keeps in step, so it works
+  // from the single offline file too (no server, no second copy of the video).
+  let pv = null, pvfs = 26;
+  const PV_HTML = `
+<div class="pv-top">
+  <div class="pv-brand"><svg class="mk"><use href="#mark"/></svg>Scholar Finder · Presenter view</div>
+  <div class="pv-pos" id="pvPos"></div><div id="pvWin"></div>
+  <span class="sp"></span>
+  <span class="pv-pace idle" id="pvPace"></span>
+  <div class="pv-clock"><span class="lbl">Talk</span><b id="pvEl">–:––</b><span>/ ${fmt(TOTAL)}</span></div>
+  <div class="pv-clock"><span class="lbl">This slide</span><b id="pvSl">0:00</b><span id="pvSb"></span></div>
+  <button id="pvRestart">Start timer</button>
+</div>
+<div class="pv-main">
+  <div class="pv-left">
+    <div class="pv-cap">On screen now</div>
+    <div class="pv-frame" id="pvCur"></div>
+    <div class="pv-vid" id="pvVid" hidden><button id="pvPlay">Play / pause video</button><span class="tr"><i id="pvVbar"></i></span><span id="pvVt"></span></div>
+  </div>
+  <div class="pv-right">
+    <div class="pv-nextrow">
+      <div class="pv-nextbox"><div class="pv-cap">Next</div><div class="pv-frame" id="pvNext"></div></div>
+      <div class="pv-nt" id="pvNextT"></div>
+    </div>
+    <div class="pv-cap">Script</div>
+    <div class="pv-script" id="pvSay"></div>
+  </div>
+</div>
+<div class="pv-bot">
+  <button id="pvPrev">← Back</button><button id="pvGo" class="pri">Next →</button>
+  <span class="pv-tip">Keys work in this window too: → ← · P video · R restart timer.<br>Press F once in the slides window: fullscreen, and it lets the demo video start by itself.</span>
+  <span class="sp"></span>
+  <span class="pv-tip">Script size</span><button id="pvA1">A−</button><button id="pvA2">A+</button>
+</div>`;
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const scriptHTML = t => t.trim().replace(/^\d+:\d\d–\d+:\d\d\s*·\s*/, '').split(/\n+/).filter(p => p.trim())
+    .map(p => `<p>${esc(p.trim()).replace(/\(([^)]*)\)/g, '<em>($1)</em>')}</p>`).join('');
+  const pvAlive = () => pv && !pv.closed && pv.document.getElementById('pvSay');
+
+  function openPresenter() {
+    if (pvAlive()) { pv.focus(); return; }
+    pv = window.open('', 'sf-presenter', 'popup=yes,width=1280,height=780');
+    if (!pv) { alert('The pop-up was blocked. Allow pop-ups for this page, then press S again.'); return; }
+    const d = pv.document;
+    d.open();
+    d.write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Presenter view · Scholar Finder</title></head><body class="pv print"></body></html>');
+    d.close();
+    const base = d.createElement('base'); base.href = location.href; d.head.appendChild(base);
+    const st = d.createElement('style'); st.textContent = document.querySelector('style').textContent; d.head.appendChild(st);
+    d.body.innerHTML = document.querySelector('body > svg').outerHTML + PV_HTML;
+    d.body.style.setProperty('--pvfs', pvfs + 'px');
+    const $ = id => d.getElementById(id);
+    $('pvPrev').onclick = () => go(-1);
+    $('pvGo').onclick = () => go(1);
+    $('pvPlay').onclick = togglePlay;
+    $('pvRestart').onclick = restartTimer;
+    const size = n => { pvfs = Math.max(16, Math.min(48, pvfs + n)); d.body.style.setProperty('--pvfs', pvfs + 'px'); };
+    $('pvA1').onclick = () => size(-2);
+    $('pvA2').onclick = () => size(2);
+    pv.addEventListener('keydown', e => onKey(e, true));
+    pv.addEventListener('resize', fitPv);
+    renderPv();
+    pv.focus();
+  }
+  function mount(frame, slide) {
+    const d = frame.ownerDocument, stage = d.createElement('div');
+    stage.className = 'pv-stage';
+    const c = d.importNode(slide, true);
+    c.classList.add('on');
+    c.querySelectorAll('.notes').forEach(n => n.remove());
+    c.querySelectorAll('.vwrap').forEach(w => { w.innerHTML = '<div class="pv-vph">Demo video<span>plays on the main screen</span></div>'; });
+    stage.appendChild(c);
+    frame.replaceChildren(stage);
+  }
+  function fitPv() {
+    if (!pvAlive()) return;
+    pv.document.querySelectorAll('.pv-frame').forEach(f => {
+      const s = f.querySelector('.pv-stage');
+      if (s) s.style.transform = `scale(${f.clientWidth / 1920})`;
+    });
+  }
+  function renderPv() {
+    if (!pvAlive()) return;
+    const $ = id => pv.document.getElementById(id), s = slides[cur], nx = slides[cur + 1];
+    $('pvPos').textContent = `${cur + 1} / ${N}`;
+    $('pvWin').textContent = +s.dataset.t ? `planned ${fmt(budget(cur))}–${fmt(budget(cur + 1))}` : 'after the 5 minutes';
+    $('pvSay').innerHTML = scriptHTML((s.querySelector('.notes') || {}).textContent || '');
+    $('pvSay').scrollTop = 0;
+    mount($('pvCur'), s);
+    if (nx) { mount($('pvNext'), nx); $('pvNextT').textContent = titleOf(nx); }
+    else { $('pvNext').innerHTML = '<div class="pv-end">End of the deck</div>'; $('pvNextT').textContent = ''; }
+    $('pvVid').hidden = !s.dataset.video;
+    fitPv(); tick();
+  }
+  function tick() {
+    document.getElementById('clock').textContent = t0 ? `${fmt(elapsed())} of ${fmt(TOTAL)}` : 'timer starts on slide 2 (R starts it now)';
+    if (!pvAlive()) return;
+    const $ = id => pv.document.getElementById(id);
+    const el = elapsed(), s = slides[cur], bud = +s.dataset.t || 0, on = (Date.now() - ts) / 1000;
+    $('pvEl').textContent = t0 ? fmt(el) : '–:––';
+    $('pvEl').className = !t0 ? '' : el > TOTAL ? 'over' : el > TOTAL - 30 ? 'warn' : '';
+    $('pvSl').textContent = fmt(on);
+    $('pvSb').textContent = bud ? `/ ${fmt(bud)}` : '';
+    $('pvSl').className = !bud ? '' : on > bud ? 'over' : on > bud * 0.8 ? 'warn' : '';
+    const pace = $('pvPace');
+    if (!t0) { pace.textContent = 'Timer not started'; pace.className = 'pv-pace idle'; }
+    else if (!bud) { pace.textContent = 'Feedback and Q&A'; pace.className = 'pv-pace idle'; }
+    else {
+      const late = el - budget(cur + 1), early = budget(cur) - el;
+      if (late > 0) { pace.textContent = `${Math.round(late)} s behind plan`; pace.className = 'pv-pace late'; }
+      else if (early > 5) { pace.textContent = `${Math.round(early)} s ahead of plan`; pace.className = 'pv-pace'; }
+      else { pace.textContent = 'On time'; pace.className = 'pv-pace'; }
+    }
+    $('pvRestart').textContent = t0 ? 'Restart timer' : 'Start timer';
+    if (s.dataset.video) {
+      const t = video.currentTime || 0, du = video.duration || 0;
+      let step = '';
+      pills.forEach(p => { if (t >= +p.dataset.at) step = p.textContent; });
+      $('pvVt').textContent = `${fmt(t)} / ${fmt(du)} · ${step}${video.paused ? ' · paused' : ''}`;
+      $('pvVbar').style.width = du ? `${(100 * t) / du}%` : '0';
+    }
+  }
+  setInterval(tick, 500);
+  addEventListener('pagehide', () => {
+    if (!pvAlive()) return;
+    try { pv.document.body.insertAdjacentHTML('beforeend', '<div class="pv-lost">The slides window was closed or reloaded.<br>Press S there to open the presenter view again.</div>'); } catch (e) {}
+  });
 
   const go = d => show(cur + d);
   function fullscreen() {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
     else document.exitFullscreen();
   }
-  addEventListener('keydown', e => {
+  // Keys from the slides window and from the presenter window (fromPv) go through here
+  function onKey(e, fromPv) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key;
     if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(k)) { e.preventDefault(); go(1); }
     else if (['ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].includes(k)) { e.preventDefault(); go(-1); }
     else if (k === 'Home') show(0);
     else if (k === 'End') show(N - 1);
+    else if (k === 'p' || k === 'P' || k === 'k') togglePlay();
+    else if (k === 'r' || k === 'R') restartTimer();
+    else if (k === 's' || k === 'S') openPresenter();
+    else if (fromPv) return;
     else if (k === 'f' || k === 'F') fullscreen();
     else if (k === 'n' || k === 'N') notes.classList.toggle('show');
-    else if (k === 'p' || k === 'P' || k === 'k') { if (slides[cur].dataset.video) video.paused ? playVideo() : video.pause(); }
     else if (k === '?' || k === 'h' || k === 'H') help.classList.toggle('show');
-    else if (k === 'r' || k === 'R') { t0 = Date.now(); }
-    else if (k === 'Escape') { help.classList.remove('show'); }
-  });
+    else if (k === 'Escape') help.classList.remove('show');
+  }
+  addEventListener('keydown', e => onKey(e, false));
   deck.addEventListener('click', e => { if (!e.target.closest('a,button,video')) go(e.clientX < innerWidth * 0.2 ? -1 : 1); });
+
+  // The presenter button shows while the mouse moves, then hides so it never sits on a slide
+  const pvbtn = document.getElementById('pvbtn');
+  let pvHide = 0;
+  const flashBtn = ms => { pvbtn.classList.add('show'); clearTimeout(pvHide); pvHide = setTimeout(() => pvbtn.classList.remove('show'), ms); };
+  pvbtn.addEventListener('click', e => { e.stopPropagation(); openPresenter(); });
+  addEventListener('mousemove', () => flashBtn(2500));
+  flashBtn(4000);
 
   if (location.search.includes('print')) document.body.classList.add('print');
   const start = parseInt((location.hash || '').slice(1), 10);
   show(Number.isFinite(start) ? start - 1 : 0);
   const hint = document.getElementById('hint');
   hint.classList.add('show'); setTimeout(() => hint.classList.remove('show'), 4000);
-  window.__deck = { show, count: N };
+  window.__deck = { show, count: N, openPresenter };
 })();
 </script>
 </body>
