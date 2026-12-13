@@ -21,9 +21,9 @@ Bushra Alsulayyim, Lorenz Baum, Shichao Jia, Kinjalk Srivastava · Code, prompts
 
 ## 1. The problem: expertise you cannot see
 
-One of us spent two years looking for a PhD supervisor who knew both computer science and psychology. Such people existed. But every search returned one field at a time, and advice came from whoever colleagues happened to know.
+One of us spent two years as a PhD student looking for a supervisor in information systems, psychology and qualitative research. Every search returned one field at a time, and advice came from whoever colleagues happened to know. She never found one, and changed her topic.
 
-A project on how AI chatbots in mental-health forums change trust in peer advice needs IS, psychology and health care at once, and the few people at the overlap stay invisible. The same blindness returns throughout academic work. A track chair needs reviewers; an author must suggest four or five; a project lead needs a co-author for the missing part. None can see who actually works on each part of their project. So they fall back on two proxies: people they know, and people who are famous. **Scholar Finder makes that expertise visible, part by part, with the papers to prove it.**
+Her project needed three fields at once, and the few people at the overlap stayed invisible. The same blindness returns throughout academic work. A track chair needs reviewers; an author must suggest four or five; a project lead needs a co-author for the missing part. None can see who actually works on each part of their project. So they fall back on two proxies: people they know, and people who are famous. **Scholar Finder makes that expertise visible, part by part, with the papers to prove it.**
 
 ## 2. Why it matters to IS
 
@@ -31,7 +31,7 @@ A project on how AI chatbots in mental-health forums change trust in peer advice
 
 **Cross-field work meets judges who cover one part.** The more disciplines a proposal spans, the lower its chance of funding (Bromham et al., 2016). IS draws on many reference disciplines, so many IS projects cross fields by design.
 
-**Fame concentrates requests.** Choosing by fame repeats the Matthew effect: attention flows to those who already have most (Merton, 1968). They are overloaded and decline, while early-career experts who fit stay unseen.
+**Fame concentrates requests.** Choosing by fame repeats the Matthew effect: attention flows to those who already have most (Merton, 1968). They are overloaded and decline, while early-career experts who fit stay unseen: 55% of early-career researchers in one survey had never been invited to review (McDowell et al., 2019).
 
 In IS terms, a field lacks a transactive memory, a shared directory of who knows what (Wegner, 1987). We build one on demand, project by project, from open data.
 
@@ -49,7 +49,7 @@ We asked the hackathon's professors and a mentor what a finder must do (P1–P3,
 
 </div>
 
-**Three rules keep suggestions checkable.** *Evidence for every name:* names only from OpenAlex, three papers beside each, and a "why" the LLM writes from those papers only. *Fit decides the order:* citations barely count; we never score a person's quality. *Filters, not scores:* bands, role views and conflict screening (reviewer mode drops recent co-authors and same-institution people) only filter one ranking. Public data, no contact details; the user decides.
+**Three rules keep suggestions checkable.** *Evidence for every name:* names only from OpenAlex, three papers beside each, and a "why" the LLM writes from those papers only. *Fit decides the order:* citations play no part; we never score a person's quality. *Filters, not scores:* bands, role views and conflict screening (reviewer mode drops recent co-authors and same-institution people) only filter one ranking. Public data, no contact details; the user decides.
 
 ## 4. The artifact
 
@@ -150,6 +150,8 @@ Kreutz, C. K., & Schenkel, R. (2021). RevASIDE: Assignment of suitable reviewer 
 Lappas, T., Liu, K., & Terzi, E. (2009). Finding a team of experts in social networks. *KDD '09*, 467–476.
 
 Long, C., Wong, R. C.-W., Peng, Y., & Ye, L. (2013). On good and fair paper-reviewer assignment. *ICDM 2013*, 1145–1150.
+
+McDowell, G. S., Knutsen, J. D., Graham, J. M., Oelker, S. K., & Lijek, R. S. (2019). Co-reviewing and ghostwriting by early-career researchers in the peer review of manuscripts. *eLife, 8*, e48425.
 
 Merton, R. K. (1968). The Matthew effect in science. *Science, 159*(3810), 56–63.
 

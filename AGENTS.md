@@ -109,7 +109,7 @@ mode with seniority bands → reviewer mode with co-authors dropped and one earl
 close on the swipe deck.
 
 **Pitch (5 min):** opens with a team member's own story (two years looking for a supervisor
-who knew both computer science and psychology), told as "one of us", no name.
+in information systems, psychology and qualitative research, then changing topic), told as "one of us", no name.
 
 **Open decisions:** the name is settled (see the next section). Still open: seniority
 cut-offs, who presents. Ownership proposal: pipeline and data = Shichao; the rest is split
