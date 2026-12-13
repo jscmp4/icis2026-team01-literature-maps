@@ -4,14 +4,18 @@
 //
 //   node video/render.mjs --part intro
 //   node video/render.mjs --part intro --timing video/takes/timing_intro.json --audio video/takes/voice_intro.webm
+//   node video/render.mjs --page demo.html
 //
-// Options: --part all|intro|outro  --fps 30  --out file.mp4  --timing take.json  --audio voice.webm
-//          --cap (burn in captions)  --from s  --to s  (render a slice to check it)  --chrome path
+// Options: --page pitch.html|demo.html  --part all|intro|outro (pitch only)  --fps 30  --out file.mp4
+//          --timing take.json  --audio voice.webm  --cap (burn in captions, pitch only)
+//          --from s  --to s  (render a slice to check it)  --chrome path
+// The pages are served from the repo root on a private port, so demo.html can drive the app in app/web.
 import { spawn } from 'node:child_process';
+import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
@@ -24,6 +28,8 @@ const opt = (name, def) => {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const die = msg => { console.error(msg); process.exit(1); };
 
+const page = opt('page', 'pitch.html');
+const isPitch = page === 'pitch.html';
 const part = opt('part', 'all');
 const fps = +opt('fps', 30);
 const timing = opt('timing', null);
@@ -31,7 +37,8 @@ const audio = opt('audio', null);
 const cap = !!opt('cap', false);
 const from = +opt('from', 0);
 const to = opt('to', null);
-const out = path.resolve(opt('out', path.join(HERE, 'out', `${part}${timing ? '' : '_default'}.mp4`)));
+const base = isPitch ? part : path.basename(page, '.html');
+const out = path.resolve(opt('out', path.join(HERE, 'out', `${base}${timing ? '' : '_default'}.mp4`)));
 const chrome = opt('chrome', null) || [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
@@ -42,6 +49,23 @@ if (timing && !fs.existsSync(timing)) die(`No timing file: ${timing}`);
 if (audio && audio !== true && !fs.existsSync(audio)) die(`No audio file: ${audio}`);
 fs.mkdirSync(path.dirname(out), { recursive: true });
 
+// 0. A static file server for the repo root (127.0.0.1 only)
+const ROOT = path.resolve(HERE, '..');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
+const server = http.createServer((req, res) => {
+  let f;
+  try { f = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname)); } catch { res.writeHead(400); return res.end(); }
+  if (f !== ROOT && !f.startsWith(ROOT + path.sep)) { res.writeHead(403); return res.end(); }
+  fs.readFile(f, (e, b) => {
+    if (e) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    res.end(b);
+  });
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const sport = server.address().port;
+
 // 1. Headless browser with a DevTools port
 const udd = fs.mkdtempSync(path.join(os.tmpdir(), 'pitch-render-'));
 const browser = spawn(chrome, ['--headless', '--remote-debugging-port=0', `--user-data-dir=${udd}`, '--hide-scrollbars',
@@ -51,7 +75,7 @@ let port;
 for (let i = 0; i < 150 && !port; i++) {
   try { port = fs.readFileSync(path.join(udd, 'DevToolsActivePort'), 'utf8').split('\n')[0].trim(); } catch { await sleep(100); }
 }
-if (!port) { browser.kill(); die('Chrome did not open a DevTools port'); }
+if (!port) { browser.kill(); server.close(); die('Chrome did not open a DevTools port'); }
 
 // 2. A tiny DevTools Protocol client
 const pages = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
@@ -81,16 +105,17 @@ const evaluate = async expression => {
 // 3. Load the page at 1920×1080
 await send('Page.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
-const url = pathToFileURL(path.join(HERE, 'pitch.html')).href + `?render=1&part=${encodeURIComponent(part)}${cap ? '&cap=1' : ''}`;
+const url = `http://127.0.0.1:${sport}/video/${page}?render=1` + (isPitch ? `&part=${encodeURIComponent(part)}${cap ? '&cap=1' : ''}` : '');
 const loaded = once('Page.loadEventFired');
 await send('Page.navigate', { url });
 await loaded;
-for (let i = 0; i < 100 && !(await evaluate('window.__ready === true')); i++) await sleep(100);
+for (let i = 0; i < 300 && !(await evaluate('window.__ready === true')); i++) await sleep(100);
+if (!(await evaluate('window.__ready === true'))) { browser.kill(); server.close(); die(`${page} did not get ready`); }
 if (timing) await evaluate(`__setTiming(${fs.readFileSync(timing, 'utf8')})`);
 const total = await evaluate('__duration()');
 const end = to != null ? Math.min(+to, total) : total;
 const frames = Math.max(1, Math.round((end - from) * fps));
-console.log(`${part}: ${total.toFixed(1)} s timeline, rendering ${from}–${end.toFixed(1)} s = ${frames} frames → ${out}`);
+console.log(`${base}: ${total.toFixed(1)} s timeline, rendering ${from}–${end.toFixed(1)} s = ${frames} frames → ${out}`);
 
 // 4. Frames → ffmpeg (H.264, plus the voice if given)
 const ff = ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-'];
@@ -111,7 +136,7 @@ for (let f = 0; f < frames; f++) {
 }
 enc.stdin.end();
 const code = await encDone;
-ws.close(); browser.kill();
+ws.close(); browser.kill(); server.close();
 await sleep(300);
 try { fs.rmSync(udd, { recursive: true, force: true }); } catch { /* Chrome may still hold a file */ }
 if (code !== 0) die(`\nffmpeg exited with ${code}`);

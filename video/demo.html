@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product demo video</title>
+<!--
+  Product demo: the real web app (app/web) in a browser window, driven by a script.
+  A saved run (CFG.run) is loaded into the app; the cursor, camera, captions and the app's own
+  states (steps, messages, selection, role) all follow the clock T, so render.mjs can step it
+  frame by frame. Open it over http from the repo root (the app sits in a same-origin iframe):
+  http://127.0.0.1:8803/video/demo.html
+  Keys: Space play/pause · → next beat · ← previous · P prompter · R record voice · S script · Home restart.
+-->
+<style>
+:root{--ink:#1d1d1b;--muted:#6b6a64;--accent:#0f766e;--line:#e4e2da;
+ --font:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b1b19;font-family:var(--font);color:var(--ink)}
+body.render{cursor:none}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;
+ background:radial-gradient(1300px 900px at 16% 6%,#ffffff 0,#f0f3ef 42%,#dfe7e2 100%)}
+#world{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.win{position:absolute;background:#fff;border-radius:16px;overflow:hidden;
+ box-shadow:0 34px 90px rgba(20,45,38,.22),0 0 0 1px rgba(0,0,0,.07)}
+.bar{height:48px;background:#f3f3f0;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;gap:9px;position:relative}
+.bar i{width:13px;height:13px;border-radius:50%;background:#d6d4cc}
+.bar .url{position:absolute;left:50%;transform:translateX(-50%);top:9px;height:30px;min-width:440px;border-radius:9px;background:#fff;
+ border:1px solid var(--line);font-size:15px;color:#55544e;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px}
+#browser{left:120px;top:60px;width:1680px;height:960px}
+#browser .vp{position:absolute;left:0;top:48px;width:1680px;height:912px;overflow:hidden;background:#f6f6f3}
+#app{border:0;width:1680px;height:912px;display:block;background:#f6f6f3}
+#doc{left:300px;top:140px;width:1320px;height:800px;z-index:5}
+#doc .page{position:relative;padding:50px 90px;font-size:27px;line-height:1.62}
+#doc .kick{font-size:18px;letter-spacing:.12em;text-transform:uppercase;color:#8b8a83;font-weight:650}
+#doc h1{font-size:46px;margin:8px 0 24px;letter-spacing:-.01em;line-height:1.1}
+#doc h3{font-size:19px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+#doc .w.sel{background:#b6d4fb}
+#cursor{position:absolute;left:0;top:0;z-index:50;pointer-events:none}
+#cursor svg{position:absolute;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+#arrow{left:-3px;top:-2px;width:28px;height:38px}
+#ibeam{left:-8px;top:-17px;width:16px;height:34px}
+#ripple{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:3px solid var(--accent);opacity:0}
+#ring{position:absolute;left:0;top:0;border-radius:16px;border:4px solid var(--accent);box-shadow:0 0 0 7px rgba(15,118,110,.16);opacity:0;pointer-events:none;z-index:40}
+#ring.spot{box-shadow:0 0 0 7px rgba(15,118,110,.16),0 0 0 5000px rgba(28,34,31,.30)}
+#cap{position:absolute;left:64px;bottom:56px;max-width:1040px;display:flex;gap:24px;align-items:center;z-index:45;
+ background:linear-gradient(135deg,rgba(16,26,23,.94),rgba(22,36,32,.92));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+ border:1px solid rgba(255,255,255,.10);border-radius:24px;padding:24px 38px 26px 24px;
+ box-shadow:0 24px 70px rgba(8,20,16,.42),0 2px 0 rgba(255,255,255,.05) inset;opacity:0}
+#cap .n{flex:none;width:62px;height:62px;border-radius:50%;background:#2dd4bf;color:#062a25;display:grid;place-items:center;font-size:30px;font-weight:800;
+ box-shadow:0 0 0 6px rgba(45,212,191,.16)}
+#cap .n:empty{display:none}
+#cap h2{margin:0;font-size:38px;line-height:1.15;font-weight:720;color:#fff;letter-spacing:-.005em}
+#cap p{margin:7px 0 0;font-size:25px;color:rgba(226,236,232,.78);line-height:1.3}
+#keys{position:absolute;right:72px;bottom:64px;display:flex;justify-content:flex-end;align-items:center;gap:14px;opacity:0;z-index:46}
+.key{min-width:80px;height:80px;padding:0 24px;border-radius:15px;background:#1c2724;color:#fff;border:1px solid #33433e;box-shadow:0 6px 0 #0c1311,0 18px 38px rgba(0,0,0,.30);
+ display:grid;place-items:center;font-size:32px;font-weight:650}
+.plus{font-size:36px;color:#3d4a46;font-weight:700}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;
+ background:radial-gradient(1300px 900px at 30% 18%,#ffffff 0,#eef2ee 55%,#dbe5df 100%)}
+.ov .logo{display:flex;align-items:center;gap:26px;font-size:112px;font-weight:780;letter-spacing:-.03em}
+.ov .logo svg{width:104px;height:104px}
+.ov p{font-size:40px;color:var(--muted);margin:26px 0 0;max-width:1400px;line-height:1.3}
+.ov .foot{position:absolute;bottom:64px;font-size:24px;color:#8b8a83}
+
+/* controls, outside the stage; never rendered */
+#hud{position:fixed;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#111110;color:#d8d6cf;font:14px system-ui,sans-serif;z-index:10}
+#hud button{background:#26261f;color:#e9e7e0;border:1px solid #3a3a33;border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+#hud button.on{background:#0f766e;border-color:#0f766e;color:#fff}
+#hud button.rec{background:#a12c2c;border-color:#a12c2c;color:#fff}
+#bar{flex:1;height:22px;position:relative;cursor:pointer;background:#26261f;border-radius:6px;overflow:hidden}
+#fillbar{position:absolute;left:0;top:0;bottom:0;background:#0f766e66}
+.tick{position:absolute;top:0;bottom:0;width:2px;background:#8c8a83}
+.tick span{position:absolute;left:4px;top:3px;font-size:11px;color:#bdbbb3;white-space:nowrap}
+#time{min-width:96px;text-align:right;font-variant-numeric:tabular-nums}
+#prompter{position:fixed;left:0;right:0;bottom:52px;height:200px;background:#0b0b0a;color:#f2f0ea;padding:18px 40px;font:34px/1.35 system-ui,sans-serif;z-index:10;overflow:hidden}
+#pnow{font-size:38px;font-weight:600}
+#pnext{margin-top:12px;color:#8c8a83;font-size:26px}
+#pstat{position:absolute;right:16px;top:10px;font-size:14px;color:#8c8a83}
+.panel{position:fixed;right:16px;top:16px;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;background:#fff;color:#1d1d1b;border-radius:14px;padding:18px 20px;font:15px/1.45 system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.4);z-index:20}
+.panel h3{margin:0 0 8px;font-size:17px}
+.panel .bt{display:flex;gap:10px;margin:4px 0}
+.panel .bt em{font-style:normal;color:#6b6a64;min-width:110px;font-variant-numeric:tabular-nums}
+.panel a,.panel button{margin-right:10px}
+#loading{position:fixed;left:20px;top:20px;color:#d8d6cf;font:15px system-ui,sans-serif;z-index:30}
+body.render #hud,body.render #prompter,body.render .panel,body.render #loading{display:none!important}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div class="win" id="browser">
+      <div class="bar"><i></i><i></i><i></i><div class="url"><svg width="12" height="14" viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="7.5" rx="1.6" fill="#8b8a83"/><path d="M3.3 6V4.4a2.7 2.7 0 015.4 0V6" fill="none" stroke="#8b8a83" stroke-width="1.6"/></svg><span id="urltext">Scholar finder</span></div></div>
+      <div class="vp"><iframe id="app" title="Scholar finder"></iframe></div>
+    </div>
+    <div class="win" id="doc">
+      <div class="bar"><i></i><i></i><i></i><div class="url" style="min-width:380px">Research proposal (draft)</div></div>
+      <div class="page"><div class="kick">Research proposal · draft</div><h1>Who could supervise this?</h1><h3>Abstract</h3><div id="abs"></div></div>
+    </div>
+    <div id="ring"></div>
+    <div id="cursor">
+      <svg id="arrow" viewBox="0 0 28 38"><path d="M2 2 L2 30 L9 23.5 L14 35 L19 33 L14 21.5 L23.5 21.5 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
+      <svg id="ibeam" viewBox="0 0 16 34"><path d="M3 2h10M3 32h10M8 2v30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M3 2h10M3 32h10M8 2v30" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <div id="ripple"></div>
+    </div>
+  </div>
+  <div id="cap"><div class="n"></div><div><h2></h2><p></p></div></div>
+  <div id="keys"></div>
+  <div class="ov" id="title">
+    <div class="logo"><svg viewBox="0 0 104 104"><circle cx="38" cy="40" r="26" fill="#7F77DD" fill-opacity=".85"/><circle cx="66" cy="40" r="26" fill="#1D9E75" fill-opacity=".8"/><circle cx="52" cy="64" r="26" fill="#D85A30" fill-opacity=".8"/></svg><span class="pname"></span></div>
+    <p>Who already works on each part of your project?</p>
+  </div>
+  <div class="ov" id="end">
+    <div class="logo"><svg viewBox="0 0 104 104"><circle cx="38" cy="40" r="26" fill="#7F77DD" fill-opacity=".85"/><circle cx="66" cy="40" r="26" fill="#1D9E75" fill-opacity=".8"/><circle cx="52" cy="64" r="26" fill="#D85A30" fill-opacity=".8"/></svg><span class="pname"></span></div>
+    <p>Describe your project. See who already works on each part of it,<br>with the papers to prove it.</p>
+    <div class="foot" id="endfoot"></div>
+  </div>
+</div>
+
+<div id="loading">Loading the app…</div>
+<div id="prompter" hidden><div id="pstat"></div><div id="pnow"></div><div id="pnext"></div></div>
+<div id="hud">
+  <button id="bprev" title="Previous beat (←)">⏮</button>
+  <button id="bplay" title="Play / pause (Space)">▶</button>
+  <button id="bnext" title="Next beat (→)">⏭</button>
+  <div id="bar"><div id="fillbar"></div><div id="ticks"></div></div>
+  <span id="time">0:00 / 0:00</span>
+  <button id="bpr" title="Prompter (P)">Prompter</button>
+  <button id="bscript" title="Script and timings (S)">Script</button>
+  <button id="brec" title="Record voice: each beat waits for →, then save voice + timings (R)">● Record voice</button>
+</div>
+<div class="panel" id="outp" hidden></div>
+<div class="panel" id="scriptp" hidden></div>
+
+<script>
+/* ---------- settings ---------- */
+const CFG = {
+  name: 'Scholar finder',                                   // product name: still open
+  run: '../app/runs/showcase_story.json',                   // the saved run the app shows
+  app: '../app/web/index.html?run=../runs/showcase_story.json&mode=supervisor&theme=light',
+  person: 'Wim De Neys',                                    // the name the cursor clicks
+  foot: 'Team 01 · ICIS 2026 Hackathon · Public data from OpenAlex'
+};
+
+/* ---------- beats: one line of narration each; dur = default seconds (a voice take replaces them) ---------- */
+const BEATS = [
+  { id: 'title',    dur: 2.6, say: 'Meet Scholar finder.' },
+  { id: 'copy',     dur: 5.0, say: 'Start with what you already have: an abstract, or a few lines about your project.' },
+  { id: 'paste',    dur: 4.0, say: 'Paste it in, and press Find people.' },
+  { id: 'run',      dur: 6.5, say: 'It splits your project into aspects, finds the closest papers for each, and scores the people who wrote them.' },
+  { id: 'aspects',  dur: 5.0, say: 'These are your aspects. The LLM drafts them, and you can edit any of them.' },
+  { id: 'map',      dur: 6.0, say: 'For each aspect, the closest people, ranked by their own recent work. Those in the middle span several aspects.' },
+  { id: 'person',   dur: 5.0, say: 'Click a name to see their fit on every aspect, and their career stage, from public signals only.' },
+  { id: 'evidence', dur: 6.5, say: 'And every name comes with its evidence: the papers behind it, and a one-line why, written from those papers only.' },
+  { id: 'team',     dur: 6.0, say: 'It also suggests a small team that covers every aspect of your project.' },
+  { id: 'roles',    dur: 7.5, say: 'One engine, three roles. Switch to reviewer mode: same ranking, different filters, and an early-career pick.' },
+  { id: 'end',      dur: 4.5, say: 'Scholar finder. Every name, with the papers to prove it.' }
+];
+const CAP_OF = { copy: 'paste', paste: 'paste', run: 'run', aspects: 'aspects', map: 'people', person: 'person', evidence: 'evidence', team: 'team', roles: 'roles' };
+const CAPS = {
+  paste:    { n: '1', h: 'Paste an abstract or a project description', p: 'A few sentences are enough. Then press Find people.' },
+  run:      { n: '',  h: 'Aspects, papers, people, team', p: 'Semantic search on OpenAlex, about $0.01 for a new project' },
+  aspects:  { n: '2', h: 'Your project, split into aspects', p: 'Written by the LLM, yours to edit' },
+  people:   { n: '3', h: 'The closest people for each aspect', p: 'Ranked by how close their own recent papers are' },
+  person:   { n: '',  h: 'Click a name: fit on every aspect', p: 'Career stage from public signals: first paper, recent papers, early-career co-authors' },
+  evidence: { n: '4', h: 'Every name comes with its evidence', p: 'The papers behind it, and a one-line why written from those papers only' },
+  team:     { n: '5', h: 'A small team that covers every aspect', p: '' },
+  roles:    { n: '6', h: 'One engine, three roles', p: 'Same ranking, different filters. Reviewer mode adds an early-career pick.' }
+};
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+const RENDER = qs.has('render');
+if (RENDER) document.body.classList.add('render');
+const clamp = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const lerp = (a, b, p) => a + (b - a) * p;
+const lerpR = (a, b, p) => ({ x: lerp(a.x, b.x, p), y: lerp(a.y, b.y, p), w: lerp(a.w, b.w, p), h: lerp(a.h, b.h, p) });
+const win = (t, a, b, f = 0.3) => Math.min(clamp((t - a) / f), 1 - clamp((t - (b - f)) / f)); // 0→1→0 window
+const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const world = $('world'), cursorEl = $('cursor');
+const VP = { x: 120, y: 60 + 48 };            // the app's viewport inside the world
+const BROWSER = { x: 120, y: 60, w: 1680, h: 960 }, DOC = { x: 300, y: 140, w: 1320, h: 800 };
+
+let RUN = null, W = null, AD = null, E = {};  // saved run, app window, app document, app elements
+let cues = [], total = 0, T = 0, lastT = 0, PLAN = null;
+let playing = false, playT0 = 0, playW0 = 0, manual = false, openCue = 0, prompterOn = false;
+let recState = null, playback = null;
+
+/* ---------- timeline ---------- */
+function relayout() { let t = 0; for (const c of cues) { c.start = t; t += c.dur; } total = t; PLAN = plan(); drawTicks(); }
+// offsets are written for the default length; a longer or shorter voice line stretches the beat's moves with it
+const at = (id, off = 0) => { const c = cues.find(c => c.id === id); return c.start + off * (c.dur / c.def); };
+const cueAt = t => { let i = 0; while (i + 1 < cues.length && cues[i + 1].start <= t + 1e-6) i++; return i; };
+
+/* ---------- the app inside the iframe ---------- */
+const wr = (el, pad = 0) => { const r = el.getBoundingClientRect(); return { x: VP.x + r.left - pad, y: VP.y + r.top - pad, w: r.width + 2 * pad, h: r.height + 2 * pad }; };
+const absTop = el => el.getBoundingClientRect().top + W.scrollY;
+const maxScroll = () => AD.documentElement.scrollHeight - W.innerHeight;
+const union = (a, b) => { const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y); return { x, y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y }; };
+function byText(root, text) { // the smallest element whose own text is exactly `text`
+  let best = null;
+  for (const el of root.querySelectorAll('*')) if (el.textContent.trim() === text && (!best || best.contains(el))) best = el;
+  return best;
+}
+function setSteps(st) { E.steps.querySelectorAll('li').forEach((l, i) => { l.className = st[i] || ''; }); }
+function stepAnims(dt) {
+  for (const a of AD.getAnimations()) {
+    if (a._sf == null) { a.pause(); a._sf = a.currentTime || 0; }
+    else a._sf += dt * 1000;
+    try { a.currentTime = a._sf; } catch (e) { /* ignore */ }
+  }
+}
+function finishAnims() {
+  for (const a of AD.getAnimations()) {
+    try {
+      const end = a.effect.getComputedTiming().endTime;
+      a.pause(); a._sf = isFinite(end) ? end : (a.currentTime || 0); a.currentTime = a._sf;
+    } catch (e) { /* ignore */ }
+  }
+}
+function resetApp() {
+  W.ScholarFinder.load(RUN, 'demo');
+  AD.getElementById('m-supervisor').click();
+  AD.getElementById('v-aspect').click();
+  E.project.value = ''; E.project.scrollTop = 0;
+  setSteps(['', '', '', '']); E.runmsg.textContent = '';
+  W.scrollTo(0, 0);
+  finishAnims();
+}
+
+/* ---------- the plan: every move, in beat-relative times ---------- */
+function plan() {
+  const P = planRaw();
+  for (const k of ['cam', 'scroll', 'cursor']) P[k].sort((x, y) => x.t - y.t);
+  P.events.sort((x, y) => x.t - y.t);
+  return P;
+}
+function planRaw() {
+  const tClick = at('paste', 3.4), tSplit = at('run', 1.3), tScore = at('run', 4.6), tBuild = at('run', 5.0), tDone = at('run', 5.4);
+  const person = RUN.people.find(p => p.name === CFG.person) || RUN.people.find(p => p.id === RUN.top_overall[1]);
+  const node = () => AD.querySelector(`#map .pn[data-p="${CSS.escape(person.id)}"]`) || E.map;
+  const card = el => el.closest('.card');
+  const pad = (r, p = 30, bottom = 0.2) => ({ x: r.x - p, y: r.y - p, w: r.w + 2 * p, h: r.h + 2 * p + r.h * bottom });
+  const why = () => byText(E.detail, 'Why') || E.detail;
+  const evid = () => { const w = wr(why(), 0), d = wr(E.detail, 0); return { x: d.x, y: w.y - 10, w: d.w, h: d.y + d.h - w.y + 10 }; };
+  const mapR = () => { const r = wr(E.res), m = wr(E.map), lg = E.res.querySelector('.legend'), b = lg ? wr(lg) : m; return { x: r.x, y: r.y, w: r.w, h: b.y + b.h - r.y + 16 }; };
+  const mainR = () => { const m = mapR(), d = wr(E.detail); return { x: m.x, y: m.y, w: d.x + d.w - m.x, h: m.h }; };
+  const scrollMap = () => Math.min(maxScroll(), absTop(E.res) - 14);
+  const scrollTeam = () => Math.min(maxScroll(), absTop(card(E.team)) - 300);
+  const scrollWhy = () => Math.min(maxScroll(), absTop(why()) - 220);
+  const words = () => DOCW;
+  return {
+    tClick, tSplit, tScore, tBuild, tDone,
+    events: [
+      { t: at('paste', 1.6), do: () => { E.project.value = RUN.project; E.project.scrollTop = 0; } },
+      { t: tClick + 0.1, do: () => { setSteps(['run', '', '', '']); E.runmsg.textContent = 'Splitting the project into aspects…'; } },
+      { t: tSplit, do: () => setSteps(['done', 'run', '', '']) },
+      { t: tScore, do: () => setSteps(['done', 'done', 'run', '']) },
+      { t: tBuild, do: () => setSteps(['done', 'done', 'done', 'run']) },
+      { t: tDone, do: () => { setSteps(['done', 'done', 'done', 'done']); const c = (RUN.stats || {}).cost_usd; const sec = (RUN.stats || {}).seconds; E.runmsg.textContent = `Done in ${sec != null ? Math.round(sec) : Math.round(tDone - tClick)} s${c != null ? `, OpenAlex cost $${Number(c).toFixed(3)}` : ''}.`; } },
+      { t: at('person', 1.55), do: () => node().dispatchEvent(new W.MouseEvent('click', { bubbles: true })) },
+      { t: at('roles', 1.85), do: () => AD.getElementById('m-reviewer').click() }
+    ],
+    cam: [
+      { t: 0, d: 0.01, r: () => pad(DOC, 40, 0.12) },
+      { t: at('copy', 4.0), d: 1.1, r: () => pad(BROWSER, 20, 0.04) },
+      { t: at('paste', 0.4), d: 1.0, r: () => pad(wr(card(E.project)), 40, 0.25) },
+      { t: at('run', 1.0), d: 1.1, r: () => pad(wr(E.top), 30, 0.3) },
+      { t: at('aspects', 0.1), d: 1.0, r: () => pad(wr(card(E.chips)), 40, 0.3) },
+      { t: at('map', 0.2), d: 1.3, r: () => pad(mainR(), 16, 0.14) },
+      { t: at('person', 2.1), d: 1.2, r: () => { const d = wr(E.detail); return pad({ x: d.x, y: d.y, w: d.w, h: Math.min(d.h, 600) }, 30, 0.2); } },
+      { t: at('evidence', 0.3), d: 1.2, r: () => pad(evid(), 40, 0.25) },
+      { t: at('team', 0.2), d: 1.2, r: () => pad(wr(card(E.team)), 50, 0.5) },
+      { t: at('roles', 0.0), d: 1.1, r: () => pad(BROWSER, 20, 0.04) },
+      { t: at('roles', 3.6), d: 1.1, r: () => pad(wr(card(E.team)), 50, 0.5) }
+    ],
+    scroll: [
+      { t: at('map', 0.0), d: 1.1, y: scrollMap },
+      { t: at('evidence', 0.0), d: 1.2, y: scrollWhy },
+      { t: at('team', 0.0), d: 1.2, y: scrollTeam },
+      { t: at('roles', 0.0), d: 1.0, y: scrollMap },
+      { t: at('roles', 3.5), d: 1.1, y: scrollTeam }
+    ],
+    cursor: [
+      { t: 0, d: 0.01, p: () => ({ x: 1760, y: 1000 }) },
+      { t: at('copy', 0.2), d: 0.8, p: () => { const w = words()[0]; return { x: w.x - 4, y: w.y }; } },
+      { t: at('copy', 1.0), d: 2.1, drag: true },
+      { t: at('paste', 0.3), d: 0.8, p: () => { const r = wr(E.project); return { x: r.x + r.w * 0.55, y: r.y + r.h * 0.5 }; } },
+      { t: at('paste', 2.2), d: 0.9, p: () => { const r = wr(E.run); return { x: r.x + r.w * 0.55, y: r.y + r.h * 0.6 }; } },
+      { t: at('aspects', 1.2), d: 1.0, p: () => { const c = E.chips.querySelectorAll('.chip')[3] || E.chips; const r = wr(c); return { x: r.x + r.w * 0.45, y: r.y + r.h * 0.6 }; } },
+      { t: at('run', 5.6), d: 0.8, p: () => { const r = wr(E.run); return { x: r.x + r.w * 1.6, y: r.y + r.h * 1.9 }; } },
+      { t: at('map', 1.0), d: 1.2, p: () => { const r = mapR(); return { x: r.x + r.w * 0.93, y: r.y + r.h * 0.12 }; } },
+      { t: at('person', 0.3), d: 1.1, p: () => { const r = wr(node()); return { x: r.x + r.w * 0.5, y: r.y + r.h * 0.55 }; } },
+      { t: at('evidence', 1.4), d: 1.0, p: () => { const r = evid(); return { x: r.x + r.w * 0.45, y: r.y + r.h * 0.42 }; } },
+      { t: at('team', 1.4), d: 1.0, p: () => { const r = wr(card(E.team)); return { x: r.x + r.w * 0.86, y: r.y + r.h * 0.45 }; } },
+      { t: at('roles', 0.6), d: 1.0, p: () => { const r = wr(AD.getElementById('m-reviewer')); return { x: r.x + r.w * 0.5, y: r.y + r.h * 0.6 }; } },
+      { t: at('roles', 3.7), d: 1.0, p: () => { const r = wr(card(E.team)); return { x: r.x + r.w * 0.8, y: r.y + r.h * 0.75 }; } }
+    ],
+    clicks: [at('paste', 1.1), tClick, at('person', 1.5), at('roles', 1.8)],
+    ibeam: [[at('copy', 0.2), at('copy', 3.4)], [at('paste', 0.7), at('paste', 2.4)]],
+    keys: [[at('copy', 3.2), at('copy', 4.4), 'C'], [at('paste', 1.25), at('paste', 2.3), 'V']],
+    rings: [
+      { a: tClick + 0.1, b: tDone + 0.6, r: () => union(wr(E.steps, 8), wr(E.runmsg, 8)) },
+      { a: at('aspects', 0.6), b: at('aspects', 4.7), r: () => wr(E.chips, 10) },
+      { a: at('evidence', 1.4), b: at('evidence', 6.2), r: () => evid(), spot: true },
+      { a: at('team', 1.2), b: at('team', 5.7), r: () => wr(E.team, 12) },
+      { a: at('roles', 1.2), b: at('roles', 3.4), r: () => wr(E.modes, 8) }
+    ]
+  };
+}
+
+/* ---------- applying the plan at time T ---------- */
+let applied = -1;   // index of the last event applied
+function syncApp() {
+  const ev = PLAN.events;
+  if (applied >= 0 && ev[applied].t > T + 1e-9) { resetApp(); applied = -1; for (let i = 0; i < ev.length && ev[i].t <= T; i++) { ev[i].do(); applied = i; } finishAnims(); return true; }
+  while (applied + 1 < ev.length && ev[applied + 1].t <= T) { applied++; ev[applied].do(); }
+  return false;
+}
+function chain(keys, val, start) { // keyframes that ease from wherever the last one left off
+  let cur = start;
+  for (const k of keys) { if (T < k.t) break; const p = ease(clamp((T - k.t) / k.d)); cur = val(k, cur, p); }
+  return cur;
+}
+function camera() {
+  const r = chain(PLAN.cam, (k, cur, p) => lerpR(cur, k.r(), p), PLAN.cam[0].r());
+  // keep a little room: never zoom in more than 2.1×
+  const minW = 1920 / 2.1, minH = 1080 / 2.1;
+  if (r.w < minW) { r.x -= (minW - r.w) / 2; r.w = minW; }
+  if (r.h < minH) { r.y -= (minH - r.h) / 2; r.h = minH; }
+  const s = Math.min(1920 / r.w, 1080 / r.h), cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+  world.style.transform = `translate(${(960 - s * cx).toFixed(2)}px,${(540 - s * cy).toFixed(2)}px) scale(${s.toFixed(5)})`;
+}
+let DOCW = [];      // words of the abstract, with their world positions
+function docWords() {
+  const abs = $('abs');
+  abs.innerHTML = RUN.project.split(' ').map(w => `<span class="w">${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')} </span>`).join('');
+  const page = abs.closest('.page');
+  DOCW = [...abs.querySelectorAll('.w')].map(el => ({ el, x: DOC.x + page.offsetLeft + el.offsetLeft, y: DOC.y + 48 + el.offsetTop + el.offsetHeight / 2, r: DOC.x + page.offsetLeft + el.offsetLeft + el.offsetWidth - 8 }));
+}
+let selN = -1;
+function stageFrame() {
+  const P = PLAN;
+  // the abstract being selected, then the document leaving
+  const sp = clamp((T - at('copy', 1.0)) / 2.1), n = Math.round(sp * DOCW.length);
+  if (n !== selN) { DOCW.forEach((w, i) => w.el.classList.toggle('sel', i < n)); selN = n; }
+  const out = ease(clamp((T - at('copy', 4.1)) / 0.8));
+  $('doc').style.opacity = (1 - out).toFixed(3);
+  $('doc').style.transform = `translateY(${(out * 60).toFixed(1)}px) scale(${(1 - out * 0.04).toFixed(4)})`;
+  $('doc').style.visibility = out >= 1 ? 'hidden' : 'visible';
+  camera();
+  // cursor
+  const pt = chain(P.cursor, (k, cur, p) => {
+    if (k.drag) { const i = Math.max(0, Math.min(DOCW.length - 1, Math.round(clamp((T - k.t) / k.d) * DOCW.length) - 1)); const w = DOCW[i]; return T - k.t <= 0 ? cur : { x: w.r, y: w.y }; }
+    const to = k.p(), arc = Math.sin(Math.PI * p) * Math.min(40, Math.hypot(to.x - cur.x, to.y - cur.y) * 0.08);
+    return { x: lerp(cur.x, to.x, p), y: lerp(cur.y, to.y, p) - arc };
+  }, P.cursor[0].p());
+  let press = 0, rip = null;
+  for (const c of P.clicks) { const d = T - c; if (d >= 0 && d < 0.14) press = 1; if (d >= 0 && d < 0.5) rip = d / 0.5; }
+  const ib = P.ibeam.some(([a, b]) => T >= a && T < b);
+  const vis = win(T, at('copy', 0.1), at('end', 0.2), 0.3);
+  cursorEl.style.transform = `translate(${pt.x.toFixed(1)}px,${pt.y.toFixed(1)}px) scale(${press ? 0.86 : 1})`;
+  cursorEl.style.opacity = vis.toFixed(3);
+  $('arrow').style.display = ib ? 'none' : ''; $('ibeam').style.display = ib ? '' : 'none';
+  const rp = $('ripple');
+  if (rip != null) { rp.style.opacity = (0.9 * (1 - rip)).toFixed(3); rp.style.transform = `scale(${(0.4 + rip).toFixed(3)})`; } else rp.style.opacity = 0;
+  // key caps
+  const kk = P.keys.find(([a, b]) => T >= a - 0.2 && T < b + 0.2), ke = $('keys');
+  if (kk) {
+    const o = win(T, kk[0], kk[1], 0.2);
+    if (ke._k !== kk[2]) { ke.innerHTML = `<span class="key">Ctrl</span><span class="plus">+</span><span class="key">${kk[2]}</span>`; ke._k = kk[2]; }
+    ke.style.opacity = o.toFixed(3); ke.style.transform = `translateY(${((1 - o) * 20).toFixed(1)}px)`;
+  } else ke.style.opacity = 0;
+  // highlight ring (and spotlight)
+  const rg = P.rings.find(g => T >= g.a && T < g.b), ring = $('ring');
+  if (rg) {
+    const r = rg.r(); ring.className = rg.spot ? 'spot' : '';
+    ring.style.left = r.x - 8 + 'px'; ring.style.top = r.y - 8 + 'px'; ring.style.width = r.w + 16 + 'px'; ring.style.height = r.h + 16 + 'px';
+    ring.style.opacity = ease(win(T, rg.a, rg.b, rg.spot ? 0.8 : 0.4)).toFixed(3);  // the spotlight dims and clears slowly
+  } else ring.style.opacity = 0;
+  // caption
+  const ci = cueAt(T), key = CAP_OF[cues[ci].id], cap = $('cap');
+  if (key) {
+    let a = ci, b = ci; while (a > 0 && CAP_OF[cues[a - 1].id] === key) a--; while (b + 1 < cues.length && CAP_OF[cues[b + 1].id] === key) b++;
+    const ga = cues[a].start, gb = cues[b].start + cues[b].dur, o = win(T, ga + 0.3, gb - 0.05, 0.4);
+    if (cap._k !== key) {
+      const c = CAPS[key]; cap.querySelector('.n').textContent = c.n; cap.querySelector('h2').textContent = c.h; cap.querySelector('p').textContent = c.p; cap.querySelector('p').hidden = !c.p; cap._k = key;
+    }
+    cap.style.opacity = o.toFixed(3); cap.style.transform = `translateY(${((1 - o) * 24).toFixed(1)}px)`;
+  } else cap.style.opacity = 0;
+  // title and end cards
+  const tt = 1 - clamp((T - (at('copy') - 0.4)) / 0.7);
+  $('title').style.opacity = tt.toFixed(3); $('title').style.visibility = tt > 0 ? 'visible' : 'hidden';
+  const en = clamp((T - at('end')) / 0.7);
+  $('end').style.opacity = en.toFixed(3); $('end').style.visibility = en > 0 ? 'visible' : 'hidden';
+}
+function appFrame() {
+  const P = PLAN;
+  // results appear: chips after the split, the rest when the run is done
+  const chips = E.chips.querySelectorAll('.chip');
+  chips.forEach((c, i) => { const p = easeOut(clamp((T - P.tSplit - i * 0.09) / 0.35)); c.style.opacity = p.toFixed(3); c.style.transform = p < 1 ? `translateY(${((1 - p) * 10).toFixed(1)}px)` : ''; });
+  const st = clamp((T - P.tDone) / 0.4);
+  E.stats.style.opacity = st.toFixed(3);
+  const mn = clamp((T - P.tDone - 0.2) / 0.5);
+  E.main.style.opacity = mn.toFixed(3);
+  const cl = easeOut(clamp((T - P.tDone - 0.2) / 1.3));
+  E.map.style.clipPath = cl < 1 ? `circle(${(cl * 75).toFixed(2)}% at 50% 50%)` : '';
+  for (const c of E.later) c.style.opacity = mn.toFixed(3);
+  // the live counter the app shows while it searches
+  if (T >= P.tSplit && T < P.tDone) { const sec = (RUN.stats || {}).seconds || (P.tDone - P.tClick), s = `Searching papers and scoring people… ${Math.round((T - P.tClick) / (P.tDone - P.tClick) * sec)} s`; if (E.runmsg.textContent !== s) E.runmsg.textContent = s; }
+  // the button being pressed
+  E.run.style.transform = T >= P.tClick && T < P.tClick + 0.14 ? 'scale(.95)' : '';
+  // page scroll
+  const y = chain(P.scroll, (k, cur, p) => lerp(cur, k.y(), p), 0);
+  if (Math.abs(W.scrollY - y) > 0.5) W.scrollTo(0, y);
+}
+
+function render() {
+  if (!RUN) return;
+  const reset = syncApp();
+  appFrame();
+  const dt = T - lastT;
+  if (!reset && dt > 0 && dt < 1) stepAnims(dt); else if (dt !== 0) finishAnims();
+  lastT = T;
+  stageFrame();
+  if (!RENDER) hud();
+}
+
+/* ---------- clock, beats, voice ---------- */
+function play() { if (T >= total - 1e-6) T = 0; playT0 = T; playW0 = performance.now(); playing = true; }
+function pause() { playing = false; if (playback) playback.pause(); }
+function seek(t) { T = Math.max(0, Math.min(total, t)); playT0 = T; playW0 = performance.now(); if (playback) playback.currentTime = T; render(); }
+function tick(now) {
+  if (playing) {
+    T = playback && !playback.paused ? playback.currentTime : playT0 + (now - playW0) / 1000;
+    if (manual) { const c = cues[openCue]; if (c && !c.closed && c.start + c.dur < T + 0.5) { c.dur = T + 0.5 - c.start; relayout(); } }
+    if (T >= total) { T = total; playing = false; if (recState === 'rec') stopRecording(); if (playback) playback.pause(); }
+  }
+  render();
+  requestAnimationFrame(tick);
+}
+function next() {
+  if (manual && playing) { const c = cues[openCue]; if (!c) return; c.dur = Math.max(0.3, T - c.start) + (openCue === cues.length - 1 ? 0.7 : 0); c.closed = true; relayout(); openCue++; return; }
+  const i = cueAt(T); seek(i + 1 < cues.length ? cues[i + 1].start : total);
+}
+function prev() { const i = cueAt(T); seek(T - cues[i].start > 0.6 ? cues[i].start : cues[Math.max(0, i - 1)].start); }
+
+let mrec = null, chunks = [], stream = null;
+async function startRecording() {
+  if (recState) return;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } }); }
+  catch (e) { alert('No microphone: ' + e.message + '\nOpen this page from http://127.0.0.1 in Chrome or Edge, and allow the microphone.'); return; }
+  if (playback) { playback.pause(); playback = null; }
+  $('outp').hidden = true;
+  for (const c of cues) { c.dur = c.def; c.closed = false; } relayout();
+  manual = true; openCue = 0; prompterOn = true; fit(); seek(0); playing = false;
+  recState = 'countdown';
+  for (const n of [3, 2, 1]) { $('pnow').textContent = `Recording starts in ${n}…`; $('pnext').textContent = cues[0].say; await new Promise(r => setTimeout(r, 1000)); if (recState !== 'countdown') return; }
+  chunks = [];
+  const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
+  mrec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+  mrec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  mrec.onstop = finishRecording;
+  mrec.onstart = () => { recState = 'rec'; T = 0; play(); };
+  mrec.start(250);
+}
+function stopRecording() {
+  if (recState === 'countdown') { recState = null; manual = false; stream.getTracks().forEach(t => t.stop()); return; }
+  if (recState !== 'rec') return;
+  playing = false;
+  for (let i = openCue; i < cues.length; i++) if (!cues[i].closed) { cues[i].dur = i === openCue ? Math.max(0.3, T - cues[i].start) : cues[i].def; cues[i].closed = true; }
+  relayout(); mrec.stop();
+}
+const timingJSON = () => ({ page: 'demo', total: +total.toFixed(3), recorded: new Date().toISOString(), cues: cues.map(c => ({ scene: c.id, beat: 0, dur: +c.dur.toFixed(3) })) });
+function finishRecording() {
+  recState = null; manual = false; stream.getTracks().forEach(t => t.stop());
+  const au = URL.createObjectURL(new Blob(chunks, { type: chunks[0]?.type || 'audio/webm' }));
+  const tj = URL.createObjectURL(new Blob([JSON.stringify(timingJSON(), null, 1)], { type: 'application/json' }));
+  seek(0);
+  const o = $('outp');
+  o.innerHTML = `<h3>Take saved in this tab (${fmt(total)})</h3>
+    <p>Download both files into <code>video/takes/</code>, then render:<br><code>node video/render.mjs --page demo.html --timing video/takes/timing_demo.json --audio video/takes/voice_demo.webm</code></p>
+    <p><button id="pb">▶ Play back with this voice</button><a href="${au}" download="voice_demo.webm">voice_demo.webm</a><a href="${tj}" download="timing_demo.json">timing_demo.json</a></p>
+    <p style="color:#6b6a64">Not happy? Press R to record again. Esc closes this box.</p>`;
+  o.hidden = false;
+  playback = new Audio(au);
+  $('pb').onclick = () => { seek(0); playback.currentTime = 0; playback.play(); play(); };
+}
+function setTiming(obj) {
+  const m = new Map((obj.cues || []).map(c => [c.scene, c.dur]));
+  for (const c of cues) { const d = m.get(c.id); if (d != null) { c.dur = d; c.closed = true; } }
+  relayout(); seek(0); return total;
+}
+
+/* ---------- HUD ---------- */
+function drawTicks() {
+  if (RENDER || !total) return;
+  $('ticks').innerHTML = cues.map(c => `<div class="tick" style="left:${(c.start / total * 100).toFixed(3)}%"><span>${c.id}</span></div>`).join('');
+}
+function hud() {
+  $('fillbar').style.width = (T / total * 100) + '%';
+  $('time').textContent = `${fmt(T)} / ${fmt(total)}`;
+  $('bplay').textContent = playing ? '❚❚' : '▶';
+  $('bpr').classList.toggle('on', prompterOn);
+  const br = $('brec'); br.classList.toggle('rec', !!recState); br.textContent = recState ? '■ Stop' : '● Record voice';
+  const pr = $('prompter');
+  if (pr.hidden === prompterOn) { pr.hidden = !prompterOn; fit(); }
+  if (prompterOn && recState !== 'countdown') {
+    const ci = manual && playing ? Math.min(openCue, cues.length - 1) : cueAt(T), c = cues[ci], n = cues[ci + 1];
+    if (pr._ci !== ci) { $('pnow').textContent = c.say; $('pnext').textContent = n ? 'Next: ' + n.say : '(last line: press → to finish)'; pr._ci = ci; }
+    $('pstat').textContent = `${recState === 'rec' ? '● REC  ' : ''}${c.id}${manual ? '  ·  press → when you have said this line' : ''}`;
+  } else if (recState === 'countdown') pr._ci = -1;
+}
+function showScript() {
+  const p = $('scriptp'); if (!p.hidden) { p.hidden = true; return; }
+  p.innerHTML = `<h3>Narration (${fmt(total)})</h3><p style="color:#6b6a64;margin:0 0 8px">Edit BEATS in demo.html.</p>` +
+    cues.map(c => `<div class="bt"><em>${fmt(c.start)} ${c.id} +${c.dur.toFixed(1)}s</em><span>${c.say}</span></div>`).join('');
+  p.hidden = false;
+}
+function fit() {
+  const st = $('stage'), hudH = RENDER ? 0 : 52, prH = !RENDER && prompterOn ? 200 : 0;
+  const Wd = innerWidth, H = innerHeight - hudH - prH, s = Math.min(Wd / 1920, H / 1080);
+  st.style.transform = `translate(${((Wd - 1920 * s) / 2).toFixed(1)}px,${((H - 1080 * s) / 2).toFixed(1)}px) scale(${s})`;
+}
+addEventListener('resize', fit);
+$('bplay').onclick = () => playing ? pause() : (playback ? (playback.currentTime = T, playback.play()) : 0, play());
+$('bnext').onclick = next; $('bprev').onclick = prev;
+$('bpr').onclick = () => { prompterOn = !prompterOn; fit(); };
+$('bscript').onclick = showScript;
+$('brec').onclick = () => recState ? stopRecording() : startRecording();
+$('bar').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * total); };
+addEventListener('keydown', e => {
+  const k = e.key;
+  if (k === ' ') { e.preventDefault(); $('bplay').click(); }
+  else if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); next(); }
+  else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); if (!recState) prev(); }
+  else if (k === 'Home') seek(0);
+  else if (k === 'p' || k === 'P') { prompterOn = !prompterOn; fit(); }
+  else if (k === 's' || k === 'S') showScript();
+  else if (k === 'r' || k === 'R') recState ? stopRecording() : startRecording();
+  else if (k === 'Escape') { $('outp').hidden = true; $('scriptp').hidden = true; }
+});
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', async e => {
+  e.preventDefault();
+  for (const f of e.dataTransfer.files) {
+    if (f.name.endsWith('.json')) setTiming(JSON.parse(await f.text()));
+    else if (f.type.startsWith('audio') || /\.(webm|m4a|mp3|wav|ogg)$/i.test(f.name)) playback = new Audio(URL.createObjectURL(f));
+  }
+  seek(0);
+});
+
+/* ---------- start ---------- */
+window.__seek = t => { playing = false; T = t; render(); return T; };
+window.__duration = () => total;
+window.__setTiming = setTiming;
+
+async function init() {
+  document.querySelectorAll('.pname').forEach(e => e.textContent = CFG.name);
+  $('urltext').textContent = CFG.name;
+  $('endfoot').textContent = CFG.foot;
+  fit();
+  RUN = await (await fetch(CFG.run, { cache: 'no-cache' })).json();
+  const fr = $('app');
+  await new Promise(res => { fr.onload = res; fr.src = CFG.app; });
+  W = fr.contentWindow; AD = fr.contentDocument;
+  for (let i = 0; i < 200 && !(W.ScholarFinder && AD.querySelector('#map .pn')); i++) await new Promise(r => setTimeout(r, 50));
+  const css = AD.createElement('style');
+  css.textContent = `.srcbar{visibility:hidden!important}.runmsg:empty{display:block!important;min-height:1.4em}html{scroll-behavior:auto!important;scrollbar-width:none}::-webkit-scrollbar{display:none}
+    #stats,.main,.card.needs-run,#chips .chip,#map,#run{transition:none!important}`;
+  AD.head.append(css);
+  const g = id => AD.getElementById(id);
+  E = { project: g('project'), run: g('run'), steps: g('steps'), runmsg: g('runmsg'), chips: g('chips'), stats: g('stats'), main: AD.querySelector('.main'),
+        res: g('res'), map: g('map'), detail: g('detail'), team: g('team'), modes: g('modes'), top: AD.querySelector('.top') };
+  E.later = [...AD.querySelectorAll('.card.needs-run')].filter(c => !c.contains(E.stats));
+  const tm = RUN.teams && RUN.teams.supervisor;
+  if (tm) CAPS.team.p = `Here, ${RUN.aspects.length - (tm.missing || []).length} of ${RUN.aspects.length} aspects covered`;
+  docWords();
+  cues = BEATS.map(b => ({ ...b, def: b.dur, closed: false }));
+  relayout();
+  resetApp(); applied = -1; lastT = 0; T = 0;
+  await document.fonts.ready;
+  if (qs.has('t')) T = +qs.get('t');
+  render();
+  $('loading').hidden = true;
+  window.__ready = true;
+  requestAnimationFrame(tick);
+}
+init().catch(e => { $('loading').textContent = 'Could not start: ' + e.message + ' (open this page over http from the repo root)'; console.error(e); });
+</script>
+</body>
+</html>

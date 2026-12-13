@@ -1,20 +1,62 @@
-# Pitch video
+# Pitch and demo videos
 
-Motion graphics for the recorded pitch: an **intro** before the app demo (the story, the
-problem, how the engine works) and an **outro** after it (evaluation, rules, close). The demo
-in the middle is a screen recording of the real app. Everyone speaks over it; nobody animates.
+Two pages, each rendered to MP4 frame by frame, with the voice recorded by us:
+
+- `demo.html`: **the product demo** (about 1 minute). The real web app from `app/web`, loaded
+  with a saved real run (`app/runs/showcase_story.json`), inside a browser window. A script moves
+  the cursor (copy an abstract, paste it, press Find people), shows the app's own steps and
+  messages, zooms the camera, and adds a caption for each feature.
+- `pitch.html`: motion graphics for the story before and after the demo (intro: the story, the
+  problem, the engine; outro: evaluation, rules, close). Other teammates own this part.
 
 | File | What |
 |---|---|
-| `pitch.html` | All scenes. `SCRIPT` holds the narration and default beat lengths; `CFG` holds the product name, repo and evaluation numbers |
-| `render.mjs` | Renders the page to MP4 frame by frame (Node 22+, Chrome or Edge, ffmpeg; no npm packages) |
+| `demo.html` | Product demo. `BEATS` = narration and default lengths; `CAPS` = on-screen captions; `CFG` = run, person clicked, name; `planRaw()` = every cursor, camera and app move |
+| `pitch.html` | All pitch scenes. `SCRIPT` holds the narration and default beat lengths; `CFG` holds the product name, repo and evaluation numbers |
+| `render.mjs` | Renders a page to MP4 frame by frame (Node 22+, Chrome or Edge, ffmpeg; no npm packages). It serves the repo root on a private port |
 | `takes/` | Your voice recordings and their timings (git-ignored) |
 | `out/` | Rendered videos (git-ignored) |
 
-## Look at it
+## The product demo
 
-Start the `video` server in `.claude/launch.json`, or run
-`python -m http.server 8803 --directory video` and open http://127.0.0.1:8803/pitch.html.
+Open http://127.0.0.1:8803/video/demo.html (the `video` server in `.claude/launch.json`, or
+`python -m http.server 8803 --bind 127.0.0.1` from the repo root). It must be served over http
+from the repo root: the app sits in a same-origin iframe. Same keys as below, including R to
+record the voice. Render:
+
+```
+node video/render.mjs --page demo.html
+node video/render.mjs --page demo.html --timing video/takes/timing_demo.json --audio video/takes/voice_demo.webm
+```
+
+### AI voice-over (ElevenLabs)
+
+`voice.mjs` has ElevenLabs read the whole narration (the `say` lines in `BEATS`) in **one take**, so
+the delivery runs on without restarting at every line. It asks for character timestamps, cuts the
+take halfway through the pause between lines, fits each beat to its line (the beat's cursor and
+camera moves stretch or shrink with it), lays the pieces on one track and renders the MP4:
+
+1. Put `ELEVENLABS_API_KEY=...` in the repo's `.env` (git-ignored; never commit it).
+2. `node video/voice.mjs --list-voices` and pick a voice. The team chose **Eric** (smooth,
+   trustworthy, American).
+3. `node video/voice.mjs --voice Eric --model eleven_v4 --render` → `video/out/demo_ai.mp4`.
+
+One take is about 880 characters; the free plan gives 10,000 a month. The take is cached in
+`video/takes/tts/`; any change to the text or settings voices the whole take again. Settings:
+`--stability 0.45` (lower = more expressive, higher = steadier; raise it if you hear stutters),
+`--style 0.15`, `--speed 1.0`, `--min 0.8` (shortest a beat may get, as a share of its default).
+`--per-line` voices each line on its own (choppier). `--provider local` uses a Windows voice instead
+(no key, robotic) to check timing.
+
+What is real and what is staged: every name, paper, aspect, number and screen comes from the app
+and a real pipeline run (made from the cache in 6.1 s; the stats card says so). The click on
+"Find people" does not call the server: the page shows the app's own step and message states on
+a timer that matches that run (about 6 s), then loads the saved run. The source bar ("Showing …
+from ../runs/…") is hidden.
+
+## Look at the pitch
+
+Open http://127.0.0.1:8803/video/pitch.html (same server).
 
 Keys: Space play/pause · → next beat · ← previous · S script with timings · P prompter ·
 C captions · M hold each beat until → · R record voice · Home restart.
