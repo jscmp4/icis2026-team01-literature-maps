@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scholar Finder · Team 01 · ICIS 2026 Hackathon</title>
+<!--
+  Pitch deck for the 5-minute presentation. One page, no network needed.
+  Keys: → Space PageDown next · ← PageUp previous · Home / End · F fullscreen · N speaker notes and timer
+        P play or pause the demo video · R restart the timer · ? help. A presenter clicker works (PageDown / PageUp).
+  Source: slides/index.html (reads assets/ and ../video/out/demo_ai_eric.mp4).
+  Single file to send around: python slides/build.py  ->  slides/out/Scholar_Finder_pitch.html
+  Content and order follow the team's Google Slides draft (pages 7-14, 13 Dec morning), in the app's look.
+  Timing: 5:00 in total. The demo video is 58.8 s (video/takes/timing_demo_ai.json), so the demo slot is 65 s
+  instead of the draft's 100 s, and the time saved goes to the evaluation slide.
+  Numbers: brief/insight_brief.md and eval/results.md (measured 12 Dec 2026).
+-->
+<style>
+:root{
+  --bg:#f6f6f3;--card:#fff;--line:#e4e2da;--line2:#c9c7bd;--ink:#1d1d1b;--muted:#6b6a64;--soft:#eeede8;
+  --accent:#0f766e;--accent-s:#e3f1ef;--accent-d:#0b5d57;
+  --a1c:#7F77DD;--a1t:#3C3489;--a1s:#EEEDFE;
+  --a2c:#1D9E75;--a2t:#085041;--a2s:#E1F5EE;
+  --a3c:#D85A30;--a3t:#712B13;--a3s:#FAECE7;
+  --a4c:#378ADD;--a4t:#0C447C;--a4s:#E6F1FB;
+  --a5c:#D4537E;--a5t:#72243E;--a5s:#FBEAF0;
+  --a6c:#BA7517;--a6t:#633806;--a6s:#FAEEDA;
+  --font:"Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --pad:110px;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#e9ece7;font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+#deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+  background:radial-gradient(1400px 900px at 18% 10%,#ffffff 0%,#f7f8f5 45%,#e8ede7 100%)}
+.slide{position:absolute;inset:0;padding:92px var(--pad) 120px;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 110ms + 80ms)}
+.slide.on .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv,.slide{transition:none!important;transform:none!important}}
+.print .rv{opacity:1;transform:none;transition:none}
+
+/* type */
+.kicker{font-size:24px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+h1{font-size:92px;line-height:1.05;font-weight:760;letter-spacing:-.028em;text-wrap:balance}
+h2{font-size:62px;line-height:1.1;font-weight:730;letter-spacing:-.02em;max-width:1700px;text-wrap:balance}
+.lead,p{text-wrap:pretty}
+.lead{font-size:40px;line-height:1.35;color:var(--muted);font-weight:430}
+b,strong{font-weight:680}
+.src{position:absolute;left:var(--pad);right:var(--pad);bottom:80px;font-size:19px;line-height:1.4;color:#8b8a83}
+.rule-top{height:2px;background:var(--line);margin-top:26px}
+
+/* footer */
+.foot{position:absolute;left:var(--pad);right:var(--pad);bottom:34px;display:flex;align-items:center;gap:14px;font-size:20px;color:#8b8a83}
+.foot .mk{width:30px;height:30px}
+.foot b{color:var(--ink);font-weight:650}
+.foot .num{margin-left:auto;font-variant-numeric:tabular-nums}
+.mk{display:inline-block;flex:none}
+.mk circle{mix-blend-mode:multiply}
+
+/* shared parts */
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:26px;box-shadow:0 14px 44px rgba(29,29,27,.06)}
+.chip{display:inline-flex;align-items:center;gap:12px;font-size:24px;font-weight:650;padding:7px 20px 9px 16px;border-radius:999px;background:var(--s);color:var(--t);border:2px solid var(--c);white-space:nowrap}
+.chip i{width:13px;height:13px;border-radius:50%;background:var(--c);flex:none}
+.c1{--c:var(--a1c);--t:var(--a1t);--s:var(--a1s)}.c2{--c:var(--a2c);--t:var(--a2t);--s:var(--a2s)}.c3{--c:var(--a3c);--t:var(--a3t);--s:var(--a3s)}
+.c4{--c:var(--a4c);--t:var(--a4t);--s:var(--a4s)}.c5{--c:var(--a5c);--t:var(--a5t);--s:var(--a5s)}.c6{--c:var(--a6c);--t:var(--a6t);--s:var(--a6s)}
+.cn{--c:var(--line2);--t:var(--muted);--s:#fff}
+.ar{flex:none;width:52px;height:38px}
+.pts{display:flex;flex-direction:column}
+.pt{display:flex;gap:28px;align-items:flex-start}
+.pt .ar{margin-top:8px}
+
+/* 1 title */
+.s1{padding:0}
+.s1 .left{position:absolute;left:var(--pad);top:0;bottom:0;width:1060px;display:flex;flex-direction:column;justify-content:center;padding-top:120px}
+.icis{position:absolute;left:0;top:78px;height:112px;width:auto}
+.s1 h1{margin-bottom:40px}
+.s1 .lead{max-width:1000px}
+.s1 .lead b{color:var(--ink);font-weight:680}
+.s1 .lead .mk{width:44px;height:44px;vertical-align:-8px;margin-right:14px}
+.byline{margin-top:70px;font-size:26px;line-height:1.6;color:var(--muted)}
+.byline b{display:block;color:var(--ink);font-weight:640;font-size:30px}
+.s1 .panel{position:absolute;right:0;top:0;bottom:0;width:720px;background:linear-gradient(160deg,#12867d 0%,var(--accent) 45%,var(--accent-d) 100%);display:grid;place-items:center}
+.paper{width:500px;background:#fff;border-radius:6px;padding:48px 46px 56px;box-shadow:0 34px 90px rgba(0,0,0,.28)}
+.paper .pt1{font-size:27px;font-weight:720;line-height:1.3;text-align:center;letter-spacing:-.005em}
+.paper .pm{font-size:19px;color:var(--muted);text-align:center;margin:16px 0 30px}
+.paper .ps{font-size:20px;font-weight:700;margin:26px 0 16px}
+.paper .ln{display:block;height:10px;border-radius:5px;background:#eae9e3;margin:0 0 12px 4px}
+.paper .hl{margin:18px 0 20px 4px;padding:16px 20px;border:2px solid var(--accent);background:var(--accent-s);border-radius:8px;display:flex;flex-direction:column;gap:9px}
+.paper .hl span{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:640;color:var(--ink)}
+.paper .hl i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.paper .hl em{font-style:normal;font-weight:760;color:var(--t);min-width:44px}
+
+/* 2 projects cross fields */
+.s2 .grid{display:grid;grid-template-columns:700px 1fr;gap:90px;align-items:center;margin-top:20px}
+.venn{width:700px;height:700px;display:block}
+.venn text{font-family:var(--font)}
+.s2 .pts{gap:58px}
+.s2 .pt p{font-size:40px;line-height:1.34;color:var(--muted)}
+.s2 .pt p b{color:var(--ink)}
+
+/* 3 peer review */
+.s3 .grid{display:grid;grid-template-columns:600px 1fr;gap:86px;align-items:center;margin-top:46px}
+.meme{padding:14px;border-radius:24px}
+.meme img{display:block;width:572px;height:572px;border-radius:14px}
+.s3 .stats{display:flex;flex-direction:column;gap:30px}
+.stat{display:flex;align-items:center;gap:40px}
+.stat .n{font-size:128px;font-weight:780;letter-spacing:-.045em;color:var(--accent);line-height:.95;width:300px;flex:none}
+.stat p{font-size:36px;line-height:1.3;color:var(--muted)}
+.stat p b{color:var(--ink)}
+.stat sup{font-size:.55em;color:var(--muted)}
+.ask{margin-top:14px;padding:30px 36px;display:flex;gap:26px;align-items:flex-start;border:2.5px solid var(--accent);box-shadow:0 12px 40px rgba(15,118,110,.12)}
+.ask p{font-size:30px;line-height:1.35;color:var(--muted)}
+.ask p strong{display:block;font-size:40px;line-height:1.2;color:var(--ink);font-weight:720;margin-top:6px}
+
+/* 4 design principles */
+.dps{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:56px}
+.dp{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.dp .bar{height:12px;background:var(--c)}
+.dp .in{padding:36px 40px 40px;display:flex;flex-direction:column;flex:1}
+.dp .tag{font-size:24px;font-weight:760;letter-spacing:.12em;color:var(--t)}
+.dp h3{font-size:42px;line-height:1.12;font-weight:730;letter-spacing:-.015em;margin:12px 0 30px;min-height:94px}
+.dp .lbl{font-size:19px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9a998f;margin-bottom:8px}
+.dp .why{font-size:29px;line-height:1.38;color:var(--muted);margin-bottom:26px}
+.dp .how{padding-top:24px;border-top:1.5px solid var(--line);flex:1}
+.dp .how p{font-size:30px;line-height:1.38}
+.dp .how b{color:var(--t)}
+.dpnote{margin-top:34px;font-size:25px;color:var(--muted);line-height:1.45;font-style:italic}
+
+/* 5 instantiation */
+.flow{display:grid;grid-template-columns:1fr 64px 1fr 64px 1fr 64px 1fr;margin-top:60px}
+.stp{padding:30px 28px 30px;display:flex;flex-direction:column;gap:20px;border:2px dashed var(--line2);border-radius:26px;background:rgba(255,255,255,.55)}
+.stp .k{font-size:23px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center}
+.stp .box{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:26px 24px;font-size:32px;font-weight:700;line-height:1.24;min-height:212px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 30px rgba(29,29,27,.05)}
+.stp .det{font-size:22px;line-height:1.42;color:var(--muted);flex:1;text-align:center;padding:0 4px}
+.stp .tg{align-self:center}
+.flow > .ar{align-self:center;justify-self:center}
+.engine{margin-top:48px;align-items:center}
+.engine p{font-size:36px;line-height:1.35;color:var(--muted)}
+.engine p b{color:var(--ink)}
+
+/* 6 rules */
+.r3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:72px}
+.r3 > div{padding:0 56px;border-left:3px solid #cfe6e2}
+.r3 > div:first-child{padding-left:0;border-left:0}
+.r3 .big{font-size:150px;font-weight:800;color:var(--accent);line-height:.9;letter-spacing:-.04em}
+.r3 h3{font-size:44px;font-weight:730;letter-spacing:-.012em;margin:34px 0 22px}
+.r3 p{font-size:31px;line-height:1.45;color:var(--muted)}
+.r3 p strong{color:var(--ink);font-weight:650}
+
+/* 7 demo */
+.sd{padding:50px var(--pad) 0}
+.sd .head{display:flex;align-items:baseline;gap:24px;margin-bottom:20px;width:1504px;margin-left:auto;margin-right:auto}
+.sd .head .kicker{margin:0}
+.sd .head h2{font-size:40px;font-weight:700;letter-spacing:-.012em}
+.sd .head .meta{margin-left:auto;font-size:21px;color:#8b8a83}
+.vwrap{position:relative;width:1504px;height:846px;margin:0 auto;border-radius:20px;overflow:hidden;background:#111;box-shadow:0 24px 70px rgba(29,29,27,.22)}
+.vwrap video{width:100%;height:100%;display:block;object-fit:contain;background:#111}
+.vbar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.12)}
+.vbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#2bb3a3;transition:width .25s linear}
+.vplay{position:absolute;inset:0;display:none;place-items:center;background:rgba(17,17,17,.35);border:0;cursor:pointer}
+.vplay.show{display:grid}
+.vplay span{width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.vplay span::before{content:"";margin-left:12px;border-left:52px solid var(--accent);border-top:32px solid transparent;border-bottom:32px solid transparent}
+.vmiss{position:absolute;inset:0;display:none;place-items:center;color:#ddd;font-size:30px;text-align:center;padding:60px;line-height:1.5}
+.vmiss.show{display:grid}
+.vsteps{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:20px}
+.vsteps .st{font-size:21px;font-weight:640;padding:6px 18px 8px;border-radius:999px;border:2px solid var(--line);color:#9a998f;background:#fff;transition:background .3s,color .3s,border-color .3s}
+.vsteps .st.done{border-color:#9fd0c9;color:var(--accent-d)}
+.vsteps .st.now{background:var(--accent);border-color:var(--accent);color:#fff}
+.vsteps .sep{width:22px;height:2px;background:var(--line2)}
+
+/* 8 evaluation */
+.chart{display:grid;grid-template-columns:330px repeat(3,1fr);column-gap:44px;margin-top:44px;align-items:center}
+.chart .hd{font-size:24px;font-weight:700;color:var(--muted);padding-bottom:16px;border-bottom:1.5px solid var(--line);align-self:end;line-height:1.3}
+.chart .m{font-size:28px;padding:16px 0;font-weight:520}
+.chart .m.ours{font-weight:720;color:var(--accent)}
+.hbar{display:flex;align-items:center;gap:14px;padding:16px 0}
+.hbar .tr{flex:1;height:30px;border-radius:8px;background:var(--soft);position:relative;overflow:hidden}
+.hbar .tr i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:8px;background:#b9b8b0;transition:width .9s cubic-bezier(.2,.7,.2,1);transition-delay:.5s}
+.hbar.ours .tr i{background:var(--accent)}
+.slide.on .hbar .tr i{width:var(--w)}
+.print .hbar .tr i{width:var(--w);transition:none}
+.hbar .v{width:88px;text-align:right;font-size:28px;font-weight:620;font-variant-numeric:tabular-nums}
+.hbar.ours .v{color:var(--accent);font-weight:740}
+.chart .take{font-size:23px;line-height:1.35;color:var(--ink);padding-top:18px;border-top:1.5px solid var(--line);align-self:start}
+.chart .take.lbl{color:var(--muted);font-weight:650}
+.bot{margin-top:30px;padding:22px 34px;display:flex;gap:26px;align-items:center;font-size:26px;line-height:1.4}
+.bot .ic{flex:none;width:52px;height:52px;border-radius:14px;background:var(--a3s);display:grid;place-items:center;color:var(--a3t);font-size:30px;font-weight:800}
+
+/* 9 contribution */
+.contrib{display:block;width:1700px;height:640px;margin-top:34px}
+.contrib text{font-family:var(--font)}
+.s9c .engine{margin-top:22px}
+
+/* 10 close */
+.s10{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:150px}
+.brand{display:flex;align-items:center;gap:22px;font-size:46px;font-weight:760;letter-spacing:-.02em}
+.s10 .brand{font-size:104px;margin-bottom:30px;gap:34px}
+.s10 .brand .mk{width:118px;height:118px}
+.s10 .lead{font-size:44px;max-width:1300px;color:var(--muted)}
+.try{margin-top:64px;display:flex;align-items:center;gap:44px;padding:34px 50px 34px 34px;text-align:left}
+.try img{width:190px;height:190px;display:block}
+.try .k{font-size:22px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.try .u{font-size:44px;font-weight:700;letter-spacing:-.01em}
+.try .g{font-size:23px;color:var(--muted);margin-top:14px;line-height:1.45}
+.thanks{position:absolute;left:0;right:0;bottom:92px;font-size:26px;color:var(--muted)}
+.thanks b{color:var(--ink)}
+
+/* 11 backup: limits */
+.backup{display:inline-block;font-size:20px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8b8a83;border:1.5px solid var(--line2);border-radius:8px;padding:3px 12px;margin-left:14px;vertical-align:4px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:52px}
+.col{padding:42px 46px}
+.col h3{font-size:34px;font-weight:720;margin-bottom:24px;display:flex;align-items:center;gap:16px}
+.col h3 i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+.col ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:22px}
+.col li{font-size:28px;line-height:1.38;padding-left:30px;position:relative}
+.col li::before{content:"";position:absolute;left:0;top:.6em;width:12px;height:2.5px;background:var(--line2)}
+.col li span{color:var(--muted)}
+.rp{margin-top:34px;padding:26px 40px;display:flex;gap:28px;align-items:center;font-size:28px;line-height:1.4}
+.rp .k{flex:none;font-size:22px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.rp span{color:var(--muted)}
+
+/* chrome: progress, notes, help */
+#prog{position:fixed;left:0;bottom:0;height:4px;background:var(--accent);width:0;transition:width .35s ease;z-index:20;opacity:.85}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:rgba(24,24,22,.96);color:#eceae4;padding:18px 28px 22px;
+  font:17px/1.55 var(--font);z-index:30;display:none;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+#notes.show{display:block}
+#notes .top{display:flex;gap:18px;align-items:baseline;color:#a3a19a;font-size:14px;margin-bottom:6px;letter-spacing:.04em}
+#notes .top b{color:#2bb3a3;font-size:15px}
+#notes .top .clock{margin-left:auto;font-variant-numeric:tabular-nums;color:#eceae4;font-size:16px}
+#notes .say{font-size:19px;max-width:1300px;white-space:pre-line}
+#notes .next{color:#a3a19a;font-size:14px;margin-top:8px}
+#help{position:fixed;right:18px;top:18px;background:rgba(24,24,22,.94);color:#eceae4;padding:16px 20px;border-radius:12px;font:15px/1.7 var(--font);z-index:31;display:none}
+#help.show{display:block}
+#help kbd{display:inline-block;min-width:26px;padding:0 6px;border-radius:5px;background:#3a3a36;text-align:center;font:inherit;font-size:13px;margin-right:6px}
+.hint{position:fixed;right:16px;bottom:12px;font:13px var(--font);color:#8b8a83;z-index:19;opacity:0;transition:opacity .6s}
+.hint.show{opacity:1}
+.notes{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40"><circle cx="14" cy="14" r="10.5" fill="#7F77DD" opacity=".9"/><circle cx="26" cy="14" r="10.5" fill="#1D9E75" opacity=".9"/><circle cx="20" cy="25" r="10.5" fill="#D85A30" opacity=".9"/></symbol>
+  <symbol id="arr" viewBox="0 0 52 38"><path d="M3 19h38M28 5l15 14-15 14" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div id="deck">
+
+<!-- 1 ─────────────────────────── title (0:00–0:10) -->
+<section class="slide s1" data-t="10">
+  <div class="left">
+    <img class="icis rv" src="assets/icis2026_logo.png" alt="ICIS 2026, Lisbon, Portugal, December 13–16, 2026">
+    <h1 class="rv" style="--d:1">Who already works on each part of your project?</h1>
+    <p class="lead rv" style="--d:2"><svg class="mk"><use href="#mark"/></svg><b>Scholar Finder:</b> an AI-enabled expertise recommender for IS researchers</p>
+    <div class="byline rv" style="--d:3"><b>Team 01 · Bushra Alsulayyim · Lorenz Baum · Shichao Jia · Kinjalk Srivastava</b>Hackathon: Building AI-Enabled Tools to Empower IS Researchers</div>
+  </div>
+  <div class="panel">
+    <div class="paper rv" style="--d:3">
+      <div class="pt1">Who Already Works on Each Part of Your Project? Designing Scholar Finder</div>
+      <div class="pm">Team 01 · ICIS 2026</div>
+      <div class="ps">Abstract</div>
+      <i class="ln" style="width:96%"></i><i class="ln" style="width:84%"></i><i class="ln" style="width:96%"></i><i class="ln" style="width:62%"></i>
+      <div class="ps">1 Design principles</div>
+      <i class="ln" style="width:90%"></i><i class="ln" style="width:66%"></i>
+      <div class="hl">
+        <span class="c1"><i></i><em>DP1</em>Match every aspect</span>
+        <span class="c2"><i></i><em>DP2</em>A pool diverse in experience</span>
+        <span class="c3"><i></i><em>DP3</em>A deep bench for declines</span>
+      </div>
+      <i class="ln" style="width:96%"></i><i class="ln" style="width:80%"></i>
+    </div>
+  </div>
+  <aside class="notes">0:00–0:10 · Good morning, we are Team 01. Our question: who already works on each part of your project? Scholar Finder is a design science artifact: built from design principles, and shown working.</aside>
+</section>
+
+<!-- 2 ─────────────────────────── projects cross fields (0:10–0:40) -->
+<section class="slide s2" data-t="30">
+  <h2 class="rv">Projects cross fields, search does not</h2>
+  <div class="rule-top rv"></div>
+  <div class="grid">
+    <svg class="venn rv" style="--d:1" viewBox="0 0 700 700" role="img" aria-label="Three overlapping fields with an empty, unknown centre">
+      <circle cx="240" cy="270" r="195" fill="#7F77DD" fill-opacity=".09" stroke="#7F77DD" stroke-width="4"/>
+      <circle cx="460" cy="270" r="195" fill="#1D9E75" fill-opacity=".09" stroke="#1D9E75" stroke-width="4"/>
+      <circle cx="350" cy="452" r="195" fill="#D85A30" fill-opacity=".08" stroke="#D85A30" stroke-width="4"/>
+      <text x="160" y="48" text-anchor="middle" font-size="31" font-weight="700" fill="#3C3489">Information systems</text>
+      <text x="560" y="48" text-anchor="middle" font-size="31" font-weight="700" fill="#085041">Psychology</text>
+      <text x="350" y="692" text-anchor="middle" font-size="31" font-weight="700" fill="#712B13">Health care</text>
+      <g fill="#7F77DD"><circle cx="130" cy="220" r="10"/><circle cx="178" cy="292" r="10"/><circle cx="118" cy="352" r="10"/></g>
+      <g fill="#1D9E75"><circle cx="570" cy="220" r="10"/><circle cx="522" cy="292" r="10"/><circle cx="582" cy="352" r="10"/></g>
+      <g fill="#D85A30"><circle cx="290" cy="584" r="10"/><circle cx="350" cy="614" r="10"/><circle cx="410" cy="584" r="10"/></g>
+      <circle cx="350" cy="334" r="50" fill="#fff" stroke="#1d1d1b" stroke-width="4" stroke-dasharray="12 10"/>
+      <text x="350" y="360" text-anchor="middle" font-size="72" font-weight="800" fill="#1d1d1b">?</text>
+    </svg>
+    <div class="pts">
+      <div class="pt rv" style="--d:2"><svg class="ar"><use href="#arr"/></svg><p><b>Take one project:</b> how AI chatbots in online mental-health forums change trust in peer advice.</p></div>
+      <div class="pt rv" style="--d:3"><svg class="ar"><use href="#arr"/></svg><p><b>It needs three fields at once,</b> but search returns papers one topic at a time.</p></div>
+      <div class="pt rv" style="--d:4"><svg class="ar"><use href="#arr"/></svg><p><b>The few people at the overlap stay invisible,</b> so the same well-known names get asked.</p></div>
+    </div>
+  </div>
+  <footer class="foot"></footer>
+  <aside class="notes">0:10–0:40 · (Optional opener: one of us spent two years looking for a PhD supervisor who knew both computer science and psychology.)
+Take one project: how AI chatbots in online mental-health forums change trust in peer advice. It needs information systems, psychology and health care at once. But search returns papers one topic at a time. The few people at the overlap stay invisible, so the same well-known names get asked.</aside>
+</section>
+
+<!-- 3 ─────────────────────────── peer review runs on few people (0:40–1:15) -->
+<section class="slide s3" data-t="35">
+  <h2 class="rv">It is not only students: peer review runs on a few people</h2>
+  <div class="rule-top rv"></div>
+  <div class="grid">
+    <div class="card meme rv" style="--d:1"><img src="assets/meme_endgame.jpg" alt="Meme: a reviewer profile reads Reviews completed 1, invitations accepted 2, invitations sent 2+, above the film line We are in the endgame now"></div>
+    <div class="stats">
+      <div class="stat rv" style="--d:2"><div class="n">20%</div><p>of researchers do <b>69–94% of all reviews</b><sup>1</sup></p></div>
+      <div class="stat rv" style="--d:3"><div class="n">75%</div><p>of editors say <b>finding reviewers who accept</b> is the hardest part<sup>2</sup></p></div>
+      <div class="card ask rv" style="--d:4"><svg class="ar"><use href="#arr"/></svg><p>PhD students, authors, track chairs and project leads all ask:<strong>Who already works on each part of my project?</strong></p></div>
+    </div>
+  </div>
+  <p class="src">1 Kovanis et al. (2016), PLOS ONE, biomedical journals. 2 Publons, Global State of Peer Review (2018).</p>
+  <footer class="foot"></footer>
+  <aside class="notes">0:40–1:15 · (Let the meme land. Pause two seconds.)
+It is not only students. Peer review runs on a few people: twenty percent of researchers do most of the reviews, and three in four editors say finding reviewers who accept is the hardest part. PhD students, authors, track chairs and project leads all ask the same question: who already works on each part of my project?</aside>
+</section>
+
+<!-- 4 ─────────────────────────── design principles (1:15–1:50) -->
+<section class="slide s4" data-t="35">
+  <h2 class="rv">From problems to design principles</h2>
+  <div class="rule-top rv"></div>
+  <div class="dps">
+    <div class="card dp c1 rv" style="--d:1"><div class="bar"></div><div class="in">
+      <div class="tag">DP1</div><h3>Relevance is not limited to one topic</h3>
+      <div class="lbl">Problem</div><p class="why">Real projects span several topics.</p>
+      <div class="how"><div class="lbl">Principle</div><p>Match experts to <b>each aspect</b> of a project.</p></div></div></div>
+    <div class="card dp c2 rv" style="--d:2"><div class="bar"></div><div class="in">
+      <div class="tag">DP2</div><h3>A pool diverse in experience</h3>
+      <div class="lbl">Problem</div><p class="why">The same senior names get every request.</p>
+      <div class="how"><div class="lbl">Principle</div><p>Use career length to place <b>early, mid and senior</b> scholars side by side.</p></div></div></div>
+    <div class="card dp c3 rv" style="--d:3"><div class="bar"></div><div class="in">
+      <div class="tag">DP3</div><h3>A deep bench for declines</h3>
+      <div class="lbl">Problem</div><p class="why">Invitations get declined.</p>
+      <div class="how"><div class="lbl">Principle</div><p>Use the co-author graph to suggest <b>alternates from other circles</b>.</p></div></div></div>
+  </div>
+  <p class="dpnote rv" style="--d:4">Derived from the feedback of the hackathon’s professors and mentors; stated in the form of Gregor, Kruse &amp; Seidel (2020).</p>
+  <footer class="foot"></footer>
+  <aside class="notes">1:15–1:50 · We turned what the professors and mentors here told us into three design principles. Problem first, then the principle. Real projects span several topics, so we match experts to each aspect. The same senior names get every request, so we place early, mid and senior scholars side by side. And invitations get declined, so we suggest alternates from other circles.</aside>
+</section>
+
+<!-- 5 ─────────────────────────── instantiation (1:50–2:20) -->
+<section class="slide s5" data-t="30">
+  <h2 class="rv">Instantiation: how Scholar Finder works</h2>
+  <div class="rule-top rv"></div>
+  <div class="flow">
+    <div class="stp rv" style="--d:1"><div class="k">1 · Aspects</div><div class="box">An LLM splits the project into aspects you can edit</div><div class="det">Three to six aspects, drafted from your text</div><span class="chip tg c1"><i></i>DP1</span></div>
+    <svg class="ar rv" style="--d:1"><use href="#arr"/></svg>
+    <div class="stp rv" style="--d:2"><div class="k">2 · Papers</div><div class="box">Closest papers per aspect, found by meaning</div><div class="det">OpenAlex semantic search, last five years</div><span class="chip tg cn"><i></i>Evidence</span></div>
+    <svg class="ar rv" style="--d:2"><use href="#arr"/></svg>
+    <div class="stp rv" style="--d:3"><div class="k">3 · People</div><div class="box">Ranked by fit, shown with their career band</div><div class="det">Each author scored on their own recent papers</div><span class="chip tg c2"><i></i>DP2</span></div>
+    <svg class="ar rv" style="--d:3"><use href="#arr"/></svg>
+    <div class="stp rv" style="--d:4"><div class="k">4 · Team</div><div class="box">Smallest covering team, plus alternates</div><div class="det">Alternates from the same and other co-author circles</div><span class="chip tg c3"><i></i>DP1 · DP3</span></div>
+  </div>
+  <div class="pt engine rv" style="--d:5"><svg class="ar"><use href="#arr"/></svg><p><b>One engine for supervisors, reviewers and collaborators:</b> only the filters change.</p></div>
+  <footer class="foot"></footer>
+  <aside class="notes">1:50–2:20 · Walk left to right; the coloured labels show where each principle lives. An LLM splits the project into aspects you can edit. OpenAlex finds the closest papers for each aspect, by meaning. People are ranked by how close their own recent work is, and shown with their career band. And it suggests the smallest team that covers every aspect, with alternates. One engine: for supervisors, reviewers and collaborators, only the filters change.</aside>
+</section>
+
+<!-- 6 ─────────────────────────── rules (2:20–2:40) -->
+<section class="slide s6" data-t="20">
+  <h2 class="rv">Every name shows its papers, and fit alone sets the order</h2>
+  <div class="rule-top rv"></div>
+  <div class="r3">
+    <div class="rv" style="--d:1"><div class="big">1</div><h3>Evidence for every name</h3><p>Three papers beside each person, and a one-line why the LLM writes <strong>from those papers only</strong>. Names come from OpenAlex; the LLM cannot add a person.</p></div>
+    <div class="rv" style="--d:2"><div class="big">2</div><h3>Fit decides the order</h3><p>Closeness of their own recent work ranks people. <strong>Citations play no part.</strong> We never score a person’s quality.</p></div>
+    <div class="rv" style="--d:3"><div class="big">3</div><h3>Filters, not scores</h3><p>Seniority bands come with their evidence. Reviewer mode drops co-authors and colleagues. <strong>Public data only.</strong></p></div>
+  </div>
+  <footer class="foot"></footer>
+  <aside class="notes">2:20–2:40 · Three rules make the output trustworthy. Every name shows its papers, and the LLM cannot add a person. Fit alone decides the order: citations play no part. And seniority and conflicts only filter. Let’s see it working.</aside>
+</section>
+
+<!-- 7 ─────────────────────────── demo (2:40–3:45) -->
+<section class="slide sd" data-t="65" data-video="1">
+  <div class="head rv"><div class="kicker">Demo</div><h2>A project in, a covering team out</h2><span class="meta">Recorded from the working app, on a real run · 59 s</span></div>
+  <div class="vwrap rv" style="--d:1">
+    <video id="demo" data-src="../video/out/demo_ai_eric.mp4" preload="auto" playsinline></video>
+    <div class="vbar"><i id="vbar"></i></div>
+    <button class="vplay" id="vplay" aria-label="Play the demo"><span></span></button>
+    <div class="vmiss" id="vmiss">Demo video not found.<br>Build the single file with <b>python slides/build.py</b>, or render video/out/demo_ai_eric.mp4.</div>
+  </div>
+  <!-- Step times come from the rendered take: video/takes/timing_demo_ai.json (cumulative beat starts). -->
+  <div class="vsteps rv" style="--d:2" id="vsteps">
+    <span class="st" data-at="0">Project in</span><i class="sep"></i>
+    <span class="st" data-at="16.84">Aspects</span><i class="sep"></i>
+    <span class="st" data-at="21.84">People per aspect</span><i class="sep"></i>
+    <span class="st" data-at="34.90">Evidence</span><i class="sep"></i>
+    <span class="st" data-at="42.12">Covering team</span><i class="sep"></i>
+    <span class="st" data-at="46.92">Roles and filters</span>
+  </div>
+  <aside class="notes">2:40–3:45 · Let’s see it on a real project. (The video starts by itself: 59 seconds with its own voice-over. Stay quiet. P pauses. Press → when it ends.)
+Recording: 0:00 title · 0:02 copy an abstract · 0:07 paste, Find people · 0:10 the run · 0:17 aspects · 0:22 people around each aspect · 0:29 one person · 0:35 evidence · 0:42 covering team · 0:47 reviewer mode · 0:54 end card.</aside>
+</section>
+
+<!-- 8 ─────────────────────────── evaluation (3:45–4:35) -->
+<section class="slide s8" data-t="50">
+  <div class="kicker rv">Evaluation</div>
+  <h2 class="rv" style="--d:1">We hid 50 recent IS papers. Do their real authors come back?</h2>
+  <div class="chart rv" style="--d:2">
+    <div></div><div class="hd">A real author in the top 10</div><div class="hd">Aspects covered by the top 10</div><div class="hd">Early-career share of the top 10</div>
+
+    <div class="m ours">Scholar Finder</div>
+    <div class="hbar ours"><div class="tr"><i style="--w:26%"></i></div><span class="v">26%</span></div>
+    <div class="hbar ours"><div class="tr"><i style="--w:75%"></i></div><span class="v">75%</span></div>
+    <div class="hbar ours"><div class="tr"><i style="--w:20%"></i></div><span class="v">20%</span></div>
+
+    <div class="m">Whole-abstract search</div>
+    <div class="hbar"><div class="tr"><i style="--w:24%"></i></div><span class="v">24%</span></div>
+    <div class="hbar"><div class="tr"><i style="--w:62%"></i></div><span class="v">62%</span></div>
+    <div class="hbar"><div class="tr"><i style="--w:20%"></i></div><span class="v">20%</span></div>
+
+    <div class="m">Keyword search</div>
+    <div class="hbar"><div class="tr"><i style="--w:4%"></i></div><span class="v">4%</span></div>
+    <div class="hbar"><div class="tr"><i style="--w:33%"></i></div><span class="v">33%</span></div>
+    <div class="hbar"><div class="tr"><i style="--w:21%"></i></div><span class="v">21%</span></div>
+
+    <div class="m">Citation ranking</div>
+    <div class="hbar"><div class="tr"><i style="--w:4%"></i></div><span class="v">4%</span></div>
+    <div class="hbar"><div class="tr"><i style="--w:19%"></i></div><span class="v">19%</span></div>
+    <div class="hbar"><div class="tr"><i style="--w:0.6%"></i></div><span class="v">0.2%</span></div>
+
+    <div class="take lbl">What it shows</div>
+    <div class="take">On par with whole-abstract search; far ahead of keyword and citation ranking.</div>
+    <div class="take">What the aspects add: someone close on more parts of the project.</div>
+    <div class="take">Ranking by fit keeps early-career people in view; ranking by citations does not.</div>
+  </div>
+  <div class="card bot rv" style="--d:3"><div class="ic">?</div><div><b>Just ask a chatbot?</b> A plain LLM named fewer real authors (6% vs 10%, Recall@5), and 30% of the papers it cited were someone else’s or could not be found.</div></div>
+  <p class="src">50 papers from 2025–26 issues of seven AIS Basket journals, 155 real authors. Each method searches only the five years before the paper. The real authors are one right answer among many, so these numbers are a lower bound for comparing methods. Coverage judged blind by an LLM (placebo 11%). Our pipeline with the whole abstract as one aspect: 28% and 69%. Measured 12 Dec 2026; eval/results.md.</p>
+  <footer class="foot"></footer>
+  <aside class="notes">3:45–4:35 · Does it work? We hid fifty recent papers from AIS Basket journals and gave the tool only each abstract and the literature before it. For 26 percent of the papers, a real author is in our top 10. Whole-abstract search: 24 percent, so on finding authors we are on par. Keyword and citation ranking: 4 percent. What the aspects add is coverage: someone close on 75 percent of a paper’s parts, against 62. And simply asking a chatbot named fewer real authors, and cited papers that are not theirs.</aside>
+</section>
+
+<!-- 9 ─────────────────────────── contribution (4:35–5:00) -->
+<section class="slide s9c" data-t="25">
+  <h2 class="rv">Our contribution: Scholar Finder</h2>
+  <div class="rule-top rv"></div>
+  <svg class="contrib rv" style="--d:1" viewBox="0 0 1700 640" role="img" aria-label="Scholar Finder serves PhD students, authors and chairs, and project leads, and rests on three design principles">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a4a46"/></marker></defs>
+    <rect x="2" y="6" width="520" height="628" rx="22" fill="rgba(255,255,255,.55)" stroke="#c9c7bd" stroke-width="2.5" stroke-dasharray="12 10"/>
+    <rect x="1178" y="6" width="520" height="628" rx="22" fill="rgba(255,255,255,.55)" stroke="#c9c7bd" stroke-width="2.5" stroke-dasharray="12 10"/>
+    <text x="262" y="62" text-anchor="middle" font-size="30" font-weight="700" fill="#0f766e" letter-spacing="1">WHO IT SERVES</text>
+    <text x="1438" y="62" text-anchor="middle" font-size="30" font-weight="700" fill="#0f766e" letter-spacing="1">DESIGN PRINCIPLES</text>
+    <g stroke="#4a4a46" stroke-width="3.5" fill="none" marker-end="url(#ah)">
+      <line x1="648" y1="300" x2="342" y2="196"/><line x1="648" y1="340" x2="350" y2="340"/><line x1="648" y1="380" x2="342" y2="484"/>
+      <line x1="1052" y1="300" x2="1358" y2="196"/><line x1="1052" y1="340" x2="1350" y2="340"/><line x1="1052" y1="380" x2="1358" y2="484"/>
+    </g>
+    <g fill="#fff" stroke="#1d1d1b" stroke-width="3"><circle cx="262" cy="170" r="80"/><circle cx="262" cy="340" r="80"/><circle cx="262" cy="510" r="80"/></g>
+    <g font-size="27" font-weight="700" fill="#1d1d1b" text-anchor="middle">
+      <text x="262" y="164">PhD</text><text x="262" y="196">students</text>
+      <text x="262" y="334">Authors</text><text x="262" y="366">and chairs</text>
+      <text x="262" y="504">Project</text><text x="262" y="536">leads</text>
+    </g>
+    <circle cx="1438" cy="170" r="80" fill="#EEEDFE" stroke="#7F77DD" stroke-width="3.5"/>
+    <circle cx="1438" cy="340" r="80" fill="#E1F5EE" stroke="#1D9E75" stroke-width="3.5"/>
+    <circle cx="1438" cy="510" r="80" fill="#FAECE7" stroke="#D85A30" stroke-width="3.5"/>
+    <g font-size="26" font-weight="700" text-anchor="middle">
+      <text x="1438" y="160" fill="#3C3489">Many</text><text x="1438" y="190" fill="#3C3489">aspects</text><text x="1438" y="220" font-size="21" fill="#3C3489">DP1</text>
+      <text x="1438" y="330" fill="#085041">Career</text><text x="1438" y="360" fill="#085041">mix</text><text x="1438" y="390" font-size="21" fill="#085041">DP2</text>
+      <text x="1438" y="500" fill="#712B13">Deep</text><text x="1438" y="530" fill="#712B13">bench</text><text x="1438" y="560" font-size="21" fill="#712B13">DP3</text>
+    </g>
+    <rect x="650" y="282" width="400" height="116" rx="20" fill="#0f766e"/>
+    <g transform="translate(686 316) scale(1.2)"><use href="#mark" width="40" height="40"/></g>
+    <text x="882" y="355" text-anchor="middle" font-size="42" font-weight="760" fill="#fff" letter-spacing="-.5">Scholar Finder</text>
+  </svg>
+  <div class="pt engine rv" style="--d:2"><svg class="ar"><use href="#arr"/></svg><p><b>For AIS:</b> track chairs could assign reviewers to every part of a submission, on open data.</p></div>
+  <footer class="foot"></footer>
+  <aside class="notes">4:35–5:00 · To sum up: one engine for PhD students, for authors and chairs, and for project leads, built on three principles: many aspects, a career mix, and a deep bench. For AIS, track chairs could assign reviewers to every part of a submission, on open data. Thank you.</aside>
+</section>
+
+<!-- 10 ────────────────────────── close (during the judges' feedback) -->
+<section class="slide s10" data-t="0">
+  <div class="brand rv"><svg class="mk"><use href="#mark"/></svg>Scholar Finder</div>
+  <p class="lead rv" style="--d:1">Describe your project. See who already works on each part of it, with the papers to prove it.</p>
+  <div class="card try rv" style="--d:2">
+    <img src="assets/qr.svg" alt="QR code for scholar-finder-icis.fly.dev, an example run">
+    <div><div class="k">Browse an example run</div><div class="u">scholar-finder-icis.fly.dev</div>
+      <div class="g">Code, prompts and saved runs:<br>github.com/jscmp4/icis2026-team01-literature-maps</div></div>
+  </div>
+  <p class="thanks rv" style="--d:3"><b>Thank you.</b> Bushra Alsulayyim · Lorenz Baum · Shichao Jia · Kinjalk Srivastava · Team 01, ICIS 2026 Hackathon</p>
+  <aside class="notes">Leave this up during the judges’ feedback. (The public link shows a saved example only; live search is off there. Do not invite people to paste their own project.)</aside>
+</section>
+
+<!-- 11 ────────────────────────── backup for Q&A: limits -->
+<section class="slide s11" data-t="0">
+  <div class="kicker rv">Honest limits <span class="backup">Backup for Q&amp;A</span></div>
+  <h2 class="rv" style="--d:1">Where it falls short, and what comes next</h2>
+  <div class="cols">
+    <div class="card col c3 rv" style="--d:2"><h3><i></i>Where it falls short</h3><ul>
+      <li><b>Identity.</b> <span>OpenAlex merges and splits people; the papers beside each name let you catch it.</span></li>
+      <li><b>Career bands are rough.</b> <span>They matched the public rank for 7 of 13 scholars.</span></li>
+      <li><b>Abstracts only.</b> <span>It reads titles and abstracts, not full papers.</span></li>
+      <li><b>A technical test, not a field study.</b> <span>It cannot tell who will accept.</span></li>
+    </ul></div>
+    <div class="card col c2 rv" style="--d:3"><h3><i></i>What comes next</h3><ul>
+      <li><b>A field study with track chairs.</b> <span>Acceptance, time to fill a panel, how evenly requests spread.</span></li>
+      <li><b>Supervisor search</b> <span>with doctoral consortium students: do they reach beyond their network?</span></li>
+      <li><b>The next AI step.</b> <span>An LLM reads each paper against each aspect and quotes the supporting sentence.</span></li>
+      <li><b>For AIS.</b> <span>Track chairs assign reviewers to every part of a submission, on open data.</span></li>
+    </ul></div>
+  </div>
+  <div class="card rp rv" style="--d:4"><div class="k">Research potential</div><div><b>Does visible expertise weaken the Matthew effect in reviewing?</b> <span>And does evidence beside a name change trust in algorithmic advice?</span></div></div>
+  <footer class="foot"></footer>
+  <aside class="notes">Backup, only if asked. OpenAlex sometimes merges or splits people, which is why the papers sit beside every name. Career bands are rough. It reads abstracts only, and this is a technical test, not a field study. Next: a field study with track chairs, and an LLM that reads each paper against each aspect and quotes the sentence that supports it.</aside>
+</section>
+
+</div>
+
+<div id="prog"></div>
+<div id="notes"><div class="top"><b id="nt"></b><span id="nn"></span><span class="clock" id="clock">0:00</span></div><div class="say" id="say"></div><div class="next" id="next"></div></div>
+<div id="help"><kbd>→</kbd>next &nbsp; <kbd>←</kbd>back<br><kbd>F</kbd>fullscreen<br><kbd>N</kbd>speaker notes and timer<br><kbd>P</kbd>play or pause the video<br><kbd>R</kbd>restart the timer<br><kbd>Home</kbd><kbd>End</kbd>first, last</div>
+<div class="hint" id="hint">Press F for fullscreen · N for notes · ? for keys</div>
+<script id="video-b64" type="text/plain"></script>
+
+<script>
+(() => {
+  const deck = document.getElementById('deck');
+  const slides = [...deck.querySelectorAll('.slide')];
+  const N = slides.length;
+  const video = document.getElementById('demo'), vplay = document.getElementById('vplay'), vmiss = document.getElementById('vmiss');
+  const notes = document.getElementById('notes'), help = document.getElementById('help');
+  let cur = -1, t0 = null;
+
+  // Footer on every slide that has one
+  slides.forEach((s, i) => {
+    const f = s.querySelector('.foot');
+    if (f) f.innerHTML = `<svg class="mk"><use href="#mark"/></svg><b>Scholar Finder</b><span>·</span><span>Team 01 · ICIS 2026 Hackathon</span><span class="num">${i + 1} / ${N}</span>`;
+  });
+
+  // Fit the 1920×1080 stage to the window
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    deck.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px,${(innerHeight - 1080 * s) / 2}px) scale(${s})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // Video: the single-file build carries it as base64; the source deck reads the file next to it
+  const b64 = document.getElementById('video-b64').textContent.trim();
+  if (b64) {
+    fetch('data:video/mp4;base64,' + b64).then(r => r.blob()).then(b => { video.src = URL.createObjectURL(b); });
+  } else {
+    video.src = video.dataset.src;
+  }
+  video.addEventListener('error', () => vmiss.classList.add('show'));
+  const playVideo = () => {
+    const p = video.play();
+    if (p) p.then(() => vplay.classList.remove('show')).catch(() => vplay.classList.add('show'));
+  };
+  vplay.addEventListener('click', e => { e.stopPropagation(); playVideo(); });
+  video.addEventListener('click', e => { e.stopPropagation(); video.paused ? playVideo() : video.pause(); });
+
+  // Step bar under the video follows the recording
+  const pills = [...document.querySelectorAll('#vsteps .st')], vbar = document.getElementById('vbar');
+  function syncSteps() {
+    const t = video.currentTime || 0;
+    let k = 0;
+    pills.forEach((p, i) => { if (t >= +p.dataset.at) k = i; });
+    pills.forEach((p, i) => { p.classList.toggle('now', i === k); p.classList.toggle('done', i < k); });
+    if (video.duration) vbar.style.width = `${(100 * t) / video.duration}%`;
+  }
+  ['timeupdate', 'seeked', 'loadedmetadata'].forEach(ev => video.addEventListener(ev, syncSteps));
+
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const budget = i => slides.slice(0, i).reduce((a, s) => a + (+s.dataset.t || 0), 0);
+  const TOTAL = budget(N);
+
+  function show(i) {
+    i = Math.max(0, Math.min(N - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('on');
+    if (cur >= 0 && slides[cur].dataset.video) video.pause();
+    cur = i;
+    slides[i].classList.add('on');
+    if (slides[i].dataset.video) { try { video.currentTime = 0; } catch (e) {} syncSteps(); playVideo(); }
+    document.getElementById('prog').style.width = `${(100 * (i + 1)) / N}%`;
+    history.replaceState(null, '', '#' + (i + 1));
+    const s = slides[i];
+    document.getElementById('nt').textContent = `${i + 1} / ${N}`;
+    document.getElementById('nn').textContent = +s.dataset.t ? `planned ${fmt(budget(i))}–${fmt(budget(i + 1))}` : 'after the 5 minutes';
+    document.getElementById('say').textContent = ((s.querySelector('.notes') || {}).textContent || '').trim();
+    const nx = slides[i + 1] && (slides[i + 1].querySelector('h2,h1,.lead') || {}).textContent;
+    document.getElementById('next').textContent = nx ? 'Next: ' + nx.trim().slice(0, 90) : 'Last slide';
+    if (t0 === null && i > 0) t0 = Date.now();
+  }
+  setInterval(() => { document.getElementById('clock').textContent = t0 ? `${fmt((Date.now() - t0) / 1000)} of ${fmt(TOTAL)}` : 'timer starts on slide 2'; }, 500);
+
+  const go = d => show(cur + d);
+  function fullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen();
+  }
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(k)) { e.preventDefault(); go(1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].includes(k)) { e.preventDefault(); go(-1); }
+    else if (k === 'Home') show(0);
+    else if (k === 'End') show(N - 1);
+    else if (k === 'f' || k === 'F') fullscreen();
+    else if (k === 'n' || k === 'N') notes.classList.toggle('show');
+    else if (k === 'p' || k === 'P' || k === 'k') { if (slides[cur].dataset.video) video.paused ? playVideo() : video.pause(); }
+    else if (k === '?' || k === 'h' || k === 'H') help.classList.toggle('show');
+    else if (k === 'r' || k === 'R') { t0 = Date.now(); }
+    else if (k === 'Escape') { help.classList.remove('show'); }
+  });
+  deck.addEventListener('click', e => { if (!e.target.closest('a,button,video')) go(e.clientX < innerWidth * 0.2 ? -1 : 1); });
+
+  if (location.search.includes('print')) document.body.classList.add('print');
+  const start = parseInt((location.hash || '').slice(1), 10);
+  show(Number.isFinite(start) ? start - 1 : 0);
+  const hint = document.getElementById('hint');
+  hint.classList.add('show'); setTimeout(() => hint.classList.remove('show'), 4000);
+  window.__deck = { show, count: N };
+})();
+</script>
+</body>
+</html>
