@@ -191,6 +191,11 @@ part shares. `app/fixtures/sample_run.json` is the mock's made-up data in that s
 `app/web/deck.html` is the swipe shortlist that closes the demo. It reads the same
 `RunResult` (`?run=…&mode=…`) and is not linked from `index.html` yet.
 
+Pitch deck: `slides/index.html` (source; S opens the presenter view with the script).
+`python slides/build.py` packs it, with the images and the demo video, into one offline file,
+`slides/out/Scholar_Finder_pitch.html` (about 22 MB). That file is committed after every rebuild,
+so teammates download it from GitHub: open it in Chrome or Edge.
+
 ## File map
 
 | Path | Contents | Language |

@@ -5,6 +5,9 @@ are embedded, so the file can be sent as is (WhatsApp, email, USB stick).
     python slides/build.py --video video/out/other_take.mp4
     -> slides/out/Scholar_Finder_pitch.html
 
+The output is committed (slides/.gitignore keeps only it from out/), so after a rebuild commit it
+too: teammates download the latest deck from GitHub.
+
 Open it in Chrome or Edge. Keys: → next, ← back, F fullscreen, N notes, P play/pause.
 """
 from __future__ import annotations
