@@ -67,7 +67,8 @@ The Results box tables do not wrap their number columns, so long cells there are
 |---|---|---|
 | two years (supervisor search) | §1 | S1, a team member's own story (`notes/shichao/design_principles_draft.md`) |
 | four or five reviewers | §1 | Team discussion: journals ask for about five (`AGENTS.md`) |
-| seven principles, DP1–DP7 | §3 | `notes/shichao/design_principles_draft.md` |
+| three principles DP1–DP3 and three rules | §3 | Wording follows the pitch deck (`slides/index.html`, slides 4 and 6) and Kinjalk's Google Slides, 13 Dec; mechanisms from `notes/shichao/design_principles_draft.md`. Old DP4–DP7 are now the three rules. DP3's other-circle alternates: `app/backend/pipeline.py` (Louvain circles) |
+| 20% of researchers do 69–94% of reviews; 75% of editors | §2 | Kovanis et al. (2016); Publons (2018). Same figures as deck slide 3. Fox et al. (2017) and the Elsevier sentence were cut on 13 Dec to keep 2 pages |
 | three to six aspects; 50 closest works; last five years; 30 most recent papers; three closest papers (weights 0.5/0.3/0.2); three evidence papers; rank fusion (k = 60) | §3, §4 | `notes/shichao/reproducibility_card.md`; `app/backend/pipeline.py` |
 | 50 papers, seven AIS Basket journals, 2025–2026, five years before each paper | §5 | `eval/results.md`, Set-up; `eval/README.md` |
 | five reviewers with three papers each (plain LLM) | §5 | `eval/llm_direct/results.md`, Set-up |

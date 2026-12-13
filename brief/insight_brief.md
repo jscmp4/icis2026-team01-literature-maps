@@ -23,11 +23,11 @@ Bushra Alsulayyim, Lorenz Baum, Shichao Jia, Kinjalk Srivastava · Code, prompts
 
 One of us spent two years looking for a PhD supervisor who knew both computer science and psychology. Such people existed. But every search returned one field at a time, and advice came from whoever colleagues happened to know.
 
-The same blindness returns throughout academic work. A track chair needs reviewers; an author must suggest four or five; a project lead needs a co-author for the missing part. None can see who actually works on each part of their project. So they fall back on two proxies: people they know, and people who are famous. **Scholar Finder makes that expertise visible, part by part, with the papers to prove it.**
+A project on how AI chatbots in mental-health forums change trust in peer advice needs IS, psychology and health care at once, and the few people at the overlap stay invisible. The same blindness returns throughout academic work. A track chair needs reviewers; an author must suggest four or five; a project lead needs a co-author for the missing part. None can see who actually works on each part of their project. So they fall back on two proxies: people they know, and people who are famous. **Scholar Finder makes that expertise visible, part by part, with the papers to prove it.**
 
 ## 2. Why it matters to IS
 
-**Reviewing capacity is strained.** At four of six ecology journals, the share of review invitations that produced a review fell for 13 years, and people who received more invitations agreed less often (Fox et al., 2017). Generative AI adds load: submissions to *Organization Science* rose 42% after ChatGPT (Gartenberg et al., 2026).
+**Reviewing runs on few people.** About 20% of researchers do 69–94% of all reviews (Kovanis et al., 2016), and 75% of editors call finding reviewers who accept the hardest part of their job (Publons, 2018). Generative AI adds load: submissions to *Organization Science* rose 42% after ChatGPT (Gartenberg et al., 2026).
 
 **Cross-field work meets judges who cover one part.** The more disciplines a proposal spans, the lower its chance of funding (Bromham et al., 2016). IS draws on many reference disciplines, so many IS projects cross fields by design.
 
@@ -37,21 +37,19 @@ In IS terms, a field lacks a transactive memory, a shared directory of who knows
 
 ## 3. Design principles
 
-We state seven principles in the form of Gregor, Kruse & Seidel (2020). DP1–DP3 answer what professors and a mentor told us at the event (P1–P3, M1) and our own story (S1); DP4–DP7 keep the tool honest and usable.
+We asked the hackathon's professors and a mentor what a finder must do (P1–P3, M1), and one of us lived the problem (S1). Their feedback gave three design principles, stated in the form of Gregor, Kruse & Seidel (2020).
 
 <div class="dp" markdown="1">
 
-| Principle | Mechanism: provide… | Aim: so that… | Rationale |
+| Principle | Problem | Mechanism: provide… | Aim: so that… |
 |---|---|---|---|
-| **DP1** Aspect-level matching | an LLM split into aspects the user edits; people ranked per aspect; the smallest covering team | users find someone for every part, not only the main topic | P1: relevance is not one topic; S1 |
-| **DP2** Fit, not fame | order by fit only; career bands from public signals, with evidence, as filters only; an early-career pick per reviewer set | requests spread beyond the famous | P2: a set diverse by experience; Merton (1968) |
-| **DP3** Backups | the next fitting people for anyone who declines | a shortlist survives declines | P3: extras for rejections; M1 |
-| **DP4** Evidence for every name | names only from OpenAlex; three papers beside each; a one-line "why" the LLM writes from those papers only | every suggestion can be checked | LLMs alone cite papers that do not exist (R9) |
-| **DP5** Conflict screening | removal of recent co-authors and same-institution people in reviewer mode, with the reason shown | reviewer lists are clean | review integrity |
-| **DP6** One engine, role views | one ranking; supervisor, reviewer and collaborator views change only the filters | students, authors, chairs and project leads share one tool | same data, different tasks |
-| **DP7** The human decides | a shortlist, not an assignment; public data, no contacts, no person scores; a plain message when nobody is close | users stay accountable; people suggested are treated fairly | publication data shows expertise, not review quality |
+| **DP1** Relevance is not limited to one topic | real projects span several topics (P1, S1) | an LLM split into three to six aspects the user edits; people ranked per aspect; the smallest team that covers them all | users find someone for every part of a project, not only its main topic |
+| **DP2** A pool diverse in experience | the same senior names get every request (P2; Merton, 1968) | a career band (early, mid, senior) from public signals, shown with its evidence; an early-career pick in every reviewer set | early, mid and senior scholars appear side by side |
+| **DP3** A deep bench for declines | invitations get declined; chairs struggle to find reviewers (P3, M1) | for anyone who declines, the next fitting people on that aspect, from the same and from other co-author circles | a shortlist survives declines |
 
 </div>
+
+**Three rules keep suggestions checkable.** *Evidence for every name:* names only from OpenAlex, three papers beside each, and a "why" the LLM writes from those papers only. *Fit decides the order:* citations barely count; we never score a person's quality. *Filters, not scores:* bands, role views and conflict screening (reviewer mode drops recent co-authors and same-institution people) only filter one ranking. Public data, no contact details; the user decides.
 
 ## 4. The artifact
 
@@ -59,7 +57,7 @@ We state seven principles in the form of Gregor, Kruse & Seidel (2020). DP1–DP
 
 A user pastes a project description, an abstract or an idea. Claude Opus 5.5 splits it into three to six aspects, each a label and a search sentence, which the user can edit. For each aspect, and once for the whole text, semantic search in OpenAlex (Priem et al., 2022) returns the 50 closest works of the last five years. Their authors become candidates, each scored on their own record: we embed their 30 most recent papers (bge-small-en-v1.5) and take a weighted average of the similarity of their three closest papers to each aspect. The overall order fuses the whole-text and per-aspect rankings by reciprocal rank fusion (Cormack et al., 2009).
 
-The screen shows people per aspect, a coverage grid and a small team that covers every aspect. Role views filter the same ranking: career bands in supervisor mode; conflicts removed and an early-career pick in reviewer mode; the next fitting people when someone declines ("path to yes"); a swipe deck for the shortlist. The LLM does only what needs language, splitting the project and explaining each match; retrieval and ranking stay in code that can be checked. Every response is cached, so runs repeat and the demo works offline.
+The screen shows people per aspect, a coverage grid and a small team that covers every aspect. Role views filter the same ranking: career bands in supervisor mode; conflicts removed and an early-career pick in reviewer mode; the next fitting people when someone declines, from the same and other co-author circles; a swipe deck for the shortlist. The LLM does only what needs language, splitting the project and explaining each match; retrieval and ranking stay in code that can be checked. Every response is cached, so runs repeat and the demo works offline.
 
 ## 5. Evaluation
 
@@ -71,7 +69,7 @@ We ran a technical experiment (Peffers et al., 2012) judged on effectiveness (So
 
 **DP3, backups exist** on every test paper (R8); whether they would accept is untested.
 
-**DP4–DP5, evidence holds.** A plain LLM named fewer real authors than our tool or whole-abstract search (R10), and many papers it cites as evidence are wrong or missing (R9). Ours are retrieved from each person's own record; the failure left is identity. Conflicts were right in the reviewer run checked by hand (R12). DP6–DP7 are shown in the demo, not tested.
+**The rules: evidence holds.** A plain LLM named fewer real authors than our tool or whole-abstract search (R10), and many papers it cites as evidence are wrong or missing (R9). Ours are retrieved from each person's own record; the failure left is identity. Conflicts were right in the reviewer run checked by hand (R12). Role views and the shortlist are shown in the demo, not tested.
 
 <div class="box" markdown="1">
 
@@ -103,7 +101,7 @@ Recall@10: share of a paper's real authors in the top 10 (ours before rank fusio
 
 ## 6. How it differs from existing work
 
-Aspect-based reviewer matching is not new, and we claim no new algorithm. Prior work matches reviewers to a paper's aspects (Karimzadehgan et al., 2008), picks groups that jointly cover its topics (Karimzadehgan & Zhai, 2012; Long et al., 2013), weights those topics (Kou et al., 2015), adds authority and diversity of experience (Kreutz & Schenkel, 2021) and forms teams that cover required skills (Lappas et al., 2009). TPMS scores paper–reviewer pairs (Charlin & Zemel, 2013); JANE sums whole-abstract similarity per author (Schuemie & Kors, 2008); Prophy ranks experts per topic (Prophy, n.d.); Elsevier's Find Reviewers puts author-suggested names and past reviewers above content match (Elsevier, n.d.).
+Aspect-based reviewer matching is not new, and we claim no new algorithm. Prior work matches reviewers to a paper's aspects (Karimzadehgan et al., 2008), picks groups that jointly cover its topics (Karimzadehgan & Zhai, 2012; Long et al., 2013), weights those topics (Kou et al., 2015), adds authority and diversity of experience (Kreutz & Schenkel, 2021) and forms teams that cover required skills (Lappas et al., 2009). TPMS scores paper–reviewer pairs (Charlin & Zemel, 2013); JANE sums whole-abstract similarity per author (Schuemie & Kors, 2008); Prophy ranks experts per topic (Prophy, n.d.).
 
 What differs is the combination and the user. Aspects are written from the project's own text and stay visible and editable; set-coverage methods draw topics from a fixed topic model. The user is whoever holds the project, from student to chair, not only an organiser optimising a conference. Coverage is a grid with papers beside every name, not a term in an objective function. It runs on open data and holds no contact details.
 
@@ -115,13 +113,13 @@ What differs is the combination and the user. Aspects are written from the proje
 
 **An LLM we cannot pin down.** Claude Opus 5.5 takes no temperature setting. Answers are cached by model, prompt and input, so reruns repeat, but a fresh split of the same text may differ.
 
-**A narrow test.** IS papers only, with wide intervals; recovery needs a fresh test set. Coverage uses our own aspects, judged by the model family that wrote them, from titles only. Earlier versions of a paper are found by title alone.
+**A narrow test.** IS papers only, with wide intervals; recovery needs a fresh test set. Coverage uses our own aspects, judged by the model family that wrote them, from titles only.
 
 ## 8. Research potential
 
 **A field study with track chairs.** Randomise submissions between the tool and the usual search. Measure invitation acceptance, time to fill a panel, how evenly requests spread, the early-career share, and editors' ratings of the reviews. **Supervisor search** with doctoral consortium students: do they reach beyond their network?
 
-**Theory.** Does visible expertise reduce reliance on status cues, and so weaken the Matthew effect in reviewing? Does evidence beside a name change trust in algorithmic advice?
+**Theory.** Does visible expertise reduce reliance on status cues, and so weaken the Matthew effect in reviewing?
 
 **The next AI step.** An LLM reads each candidate paper against each aspect and quotes the supporting sentence, checked by two people.
 
@@ -135,10 +133,6 @@ Charlin, L., & Zemel, R. S. (2013). The Toronto Paper Matching System: An automa
 
 Cormack, G. V., Clarke, C. L. A., & Buettcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. *SIGIR '09*, 758–759.
 
-Elsevier (n.d.). Find reviewers using Scopus in Editorial Manager. elsevier.support, accessed 12 Dec 2026.
-
-Fox, C. W., Albert, A. Y. K., & Vines, T. H. (2017). Recruitment of reviewers is becoming harder at some journals. *Research Integrity and Peer Review, 2*, 3.
-
 Gartenberg, C., Hasan, S., Murray, A., & Pierce, L. (2026). More versus better: Artificial intelligence, incentives, and the emerging crisis in peer review. *Organization Science, 37*(3), 795–812.
 
 Gregor, S., Kruse, L. C., & Seidel, S. (2020). Research perspectives: The anatomy of a design principle. *Journal of the Association for Information Systems, 21*(6), 1622–1652.
@@ -146,6 +140,8 @@ Gregor, S., Kruse, L. C., & Seidel, S. (2020). Research perspectives: The anatom
 Karimzadehgan, M., & Zhai, C. (2012). Integer linear programming for constrained multi-aspect committee review assignment. *Information Processing & Management, 48*(4), 725–740.
 
 Karimzadehgan, M., Zhai, C., & Belford, G. (2008). Multi-aspect expertise matching for review assignment. *CIKM '08*, 1113–1122.
+
+Kovanis, M., Porcher, R., Ravaud, P., & Trinquart, L. (2016). The global burden of journal peer review in the biomedical literature: Strong imbalance in the collective enterprise. *PLOS ONE, 11*(11), e0166387.
 
 Kou, N. M., U, L. H., Mamoulis, N., & Gong, Z. (2015). Weighted coverage based reviewer assignment. *SIGMOD '15*, 2031–2046.
 
@@ -160,6 +156,8 @@ Merton, R. K. (1968). The Matthew effect in science. *Science, 159*(3810), 56–
 Peffers, K., Rothenberger, M., Tuunanen, T., & Vaezi, R. (2012). Design science research evaluation. *DESRIST 2012*, LNCS 7286, 398–410.
 
 Priem, J., Piwowar, H., & Orr, R. (2022). OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv:2205.01833.
+
+Publons (2018). *Global State of Peer Review 2018*. Clarivate Analytics.
 
 Prophy (n.d.). Referee Finder. prophy.ai/referee-finder, accessed 12 Dec 2026.
 
